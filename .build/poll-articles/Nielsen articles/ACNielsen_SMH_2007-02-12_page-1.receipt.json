@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/1173CFF1E3F02E18",
+  "title": "Rudd rockets into league of political stars",
+  "published": "February 12, 2007",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1173CFF1E3F02E18",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2007-02-12_page-1.pdf",
+  "captureSha256": "22b501e7bd09ecbeef3fe0dd59e5523db1be92e2d321eedb76a6be9255fc0caa",
+  "pdfSha256": "22b501e7bd09ecbeef3fe0dd59e5523db1be92e2d321eedb76a6be9255fc0caa",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2007-02-12_page-1.txt",
+  "bodyTextSha256": "0c7134ae14b4fb0e0d935b9c1cda566e58e97760d67a3dd7928263f66511fb1f"
+}

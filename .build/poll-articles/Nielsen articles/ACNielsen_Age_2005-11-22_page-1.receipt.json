@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/10E0A3DEDCA99DB0",
+  "title": "Labor surges to lead as IR fury bites - · Poll shows Howard, Coalition in dramatic slide",
+  "published": "November 22, 2005",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10E0A3DEDCA99DB0",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2005-11-22_page-1.pdf",
+  "captureSha256": "595b236ad0db93ceb62a0d3689933f01ec0a512fe774a112d65e7f17d1fd9c43",
+  "pdfSha256": "595b236ad0db93ceb62a0d3689933f01ec0a512fe774a112d65e7f17d1fd9c43",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2005-11-22_page-1.txt",
+  "bodyTextSha256": "4d315fc685c752919eb138e04290f7e2be0ef507cc238d0f99fd05d5c0e511b9"
+}

@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/105463D3819FCCDC",
+  "title": "Latham would win in landslide: poll",
+  "published": "March 3, 2004",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F105463D3819FCCDC",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2004-03-03_page-1.pdf",
+  "captureSha256": "7b86b1635f8fd961fe651c748e939d1ead530c93da52587aa2b09a5630caeb99",
+  "pdfSha256": "7b86b1635f8fd961fe651c748e939d1ead530c93da52587aa2b09a5630caeb99",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2004-03-03_page-1.txt",
+  "bodyTextSha256": "36944bdf0d46733d0db4a59d73b8a9b586e15ab8b46f28747ef58736b8f809b0"
+}

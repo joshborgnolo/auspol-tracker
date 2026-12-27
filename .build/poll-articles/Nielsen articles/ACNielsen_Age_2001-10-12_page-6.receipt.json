@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/105460BA5B5B50E8",
+  "title": "Poll reveals Beazley's ominous assignment - Elections 2001 - COMMENT",
+  "published": "October 12, 2001",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "6",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F105460BA5B5B50E8",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2001-10-12_page-6.pdf",
+  "captureSha256": "6779320b0a30f4246ebfecbaabc5edc7694db289a08f7c4ab8b7251f71e62372",
+  "pdfSha256": "6779320b0a30f4246ebfecbaabc5edc7694db289a08f7c4ab8b7251f71e62372",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2001-10-12_page-6.txt",
+  "bodyTextSha256": "abbe36ce277db91eedae93759269b75d2f27897c13501525dc582853a3a1e5c1"
+}

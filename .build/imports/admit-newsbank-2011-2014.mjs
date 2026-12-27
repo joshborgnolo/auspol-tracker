@@ -167,7 +167,7 @@ export function admitNielsen(row, doc, where) {
   assert.match(doc.title || "", /\S/, `${where}: report title is required`);
   // the Herald and The Age printed the polls of May 1996 to May 1997 as AGB McNair (owner's call, 27 Dec 2026)
   const mcnair = row.date < "1997-06-01";
-  assert((mcnair ? /AGB[ -]?McNair|Nielsen/ : /Nielsen/).test(doc.text), `${where}: the pollster is not identified in the report`);
+  assert((mcnair ? /AGB[ -]?McNair|Nielsen/i : /Nielsen|Neilsen/i).test(doc.text), `${where}: the pollster is not identified in the report`);
   assert(!/token|cookie|session|attemptId/i.test(doc.documentUrl), `${where}: record URL must not contain session material`);
   const published = isoPublication(doc.date);
   const lag = (Date.parse(`${published}T00:00:00Z`) - Date.parse(`${row.date}T00:00:00Z`)) / 86400000;

@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/118AF7BC3047DD00",
+  "title": "Rudd keeps on rockin' - * Voters give Howard more grief * Costello switch would spell disaster",
+  "published": "April 23, 2007",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F118AF7BC3047DD00",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2007-04-23_page-1.pdf",
+  "captureSha256": "ca3c4f867b103983c7fb13d75c3a03926754757e491d17ad6331d1819d8d6189",
+  "pdfSha256": "ca3c4f867b103983c7fb13d75c3a03926754757e491d17ad6331d1819d8d6189",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2007-04-23_page-1.txt",
+  "bodyTextSha256": "69d00832cbd56f8c48f4899f778489a471a9bf8c2e9a09afc37628a29ab6d970"
+}

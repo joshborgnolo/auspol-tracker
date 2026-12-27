@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/105460A790BE4C56",
+  "title": "ALP poll recovery stumbles",
+  "published": "October 30, 2001",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F105460A790BE4C56",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2001-10-30_page-1.pdf",
+  "captureSha256": "f763231145c7496ceb73c2ec4371d8878da6619a270d80cf66d77a9a4b88b89b",
+  "pdfSha256": "f763231145c7496ceb73c2ec4371d8878da6619a270d80cf66d77a9a4b88b89b",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2001-10-30_page-1.txt",
+  "bodyTextSha256": "26633be0ca0367c3548aac9b77f2d4d20dbf0e7565c1873ea6dc56d8e1628e6e"
+}

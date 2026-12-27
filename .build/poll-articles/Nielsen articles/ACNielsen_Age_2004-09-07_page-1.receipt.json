@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/104F2327D1A1610A",
+  "title": "Coalition draws level in poll",
+  "published": "September 7, 2004",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F104F2327D1A1610A",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2004-09-07_page-1.pdf",
+  "captureSha256": "8e5ec27a999927f2eceaf6de8b9655b20533d26d35396991ae0e404685d8a127",
+  "pdfSha256": "8e5ec27a999927f2eceaf6de8b9655b20533d26d35396991ae0e404685d8a127",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2004-09-07_page-1.txt",
+  "bodyTextSha256": "7124ac44dc82e75cfff05584d6d9206ddb2081c31df53dbd568b314838b89cae"
+}

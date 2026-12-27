@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/10B27C2F0E9E0CD8",
+  "title": "PM's industrial revolution gets a poll shock - * Howard's biggest plunge since 1996 * Voters bite back on workplace changes",
+  "published": "July 5, 2005",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10B27C2F0E9E0CD8",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2005-07-05_page-1.pdf",
+  "captureSha256": "e0288e62aad04a885b1511217a4e55c78d4e0ee2c58a1e4a4151d2bcd150adca",
+  "pdfSha256": "e0288e62aad04a885b1511217a4e55c78d4e0ee2c58a1e4a4151d2bcd150adca",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2005-07-05_page-1.txt",
+  "bodyTextSha256": "3078755a7b9e061033ba79a6020adad86970b008aa347ab717af002b563d21ff"
+}

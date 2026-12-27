@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/1058B3924D686254",
+  "title": "Who to believe: the polls or the pollies?",
+  "published": "October 6, 2004",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "19",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1058B3924D686254",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2004-10-06_page-19.pdf",
+  "captureSha256": "fda4f59d0f703dc7437157a6b7a953cc9553d8f9a62b1434800cf33fef86944c",
+  "pdfSha256": "fda4f59d0f703dc7437157a6b7a953cc9553d8f9a62b1434800cf33fef86944c",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2004-10-06_page-19.txt",
+  "bodyTextSha256": "476f7bd84f62898eb92d558bdda28e5d46e613d497650e01e92fb643ba646ed5"
+}

@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/1048389106163E70",
+  "title": "Howard's popularity in the poll doldrums",
+  "published": "August 17, 2004",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "4",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1048389106163E70",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2004-08-17_page-4.pdf",
+  "captureSha256": "28d0e678d4b5908750e73fde75a5015c4c30c43d149c6f959a329f4dedee1ee5",
+  "pdfSha256": "28d0e678d4b5908750e73fde75a5015c4c30c43d149c6f959a329f4dedee1ee5",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2004-08-17_page-4.txt",
+  "bodyTextSha256": "94d87c44466fdb9b52d196c4a4692b2340ffc0f435099da63a145c79ed967ca7"
+}

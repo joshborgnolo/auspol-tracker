@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/105A55E2A70847BE",
+  "title": "Opinion peddlers go close, AgePoll goes closest - Election 2004 - The Verdict - THE POLLSTERS",
+  "published": "October 11, 2004",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "4",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F105A55E2A70847BE",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2004-10-11_page-4.pdf",
+  "captureSha256": "ced838fd221d6d54f828e7cfc626424f0955b26c11b55ee7ca9cf860cb72bea4",
+  "pdfSha256": "ced838fd221d6d54f828e7cfc626424f0955b26c11b55ee7ca9cf860cb72bea4",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2004-10-11_page-4.txt",
+  "bodyTextSha256": "4cc4b1f087ff1fb6ec4e78bee362b45140ecd2428523c0c4a36f5d0b21d85c4a"
+}

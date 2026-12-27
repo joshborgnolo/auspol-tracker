@@ -212,6 +212,12 @@
       "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2001-02-13_page-1.receipt.json"
     },
     {
+      "end": "2001-03-11",
+      "firm": "ACNielsen",
+      "docref": "news/1054619ED5E7907F",
+      "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2001-03-13_page-1.receipt.json"
+    },
+    {
       "end": "2001-04-08",
       "firm": "ACNielsen",
       "docref": "news/105461807781F865",
@@ -222,6 +228,102 @@
       "firm": "ACNielsen",
       "docref": "news/1054614D93398F95",
       "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2001-05-29_page-1.receipt.json"
+    },
+    {
+      "end": "2001-10-10",
+      "firm": "ACNielsen",
+      "docref": "news/105460BA5B5B50E8",
+      "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2001-10-12_page-6.receipt.json"
+    },
+    {
+      "end": "2001-10-28",
+      "firm": "ACNielsen",
+      "docref": "news/105460A790BE4C56",
+      "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2001-10-30_page-1.receipt.json"
+    },
+    {
+      "end": "2003-05-18",
+      "firm": "ACNielsen",
+      "docref": "news/10546DCF9E387CEF",
+      "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2003-05-20_page-1.receipt.json"
+    },
+    {
+      "end": "2003-12-07",
+      "firm": "ACNielsen",
+      "docref": "news/10546C87A1D9C1DA",
+      "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2003-12-09_page-1.receipt.json"
+    },
+    {
+      "end": "2004-02-29",
+      "firm": "ACNielsen",
+      "docref": "news/105463D3819FCCDC",
+      "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2004-03-03_page-1.receipt.json"
+    },
+    {
+      "end": "2004-07-18",
+      "firm": "ACNielsen",
+      "docref": "news/103F5873E8E35937",
+      "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2004-07-20_page-1.receipt.json"
+    },
+    {
+      "end": "2004-08-15",
+      "firm": "ACNielsen",
+      "docref": "news/1048389106163E70",
+      "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2004-08-17_page-4.receipt.json"
+    },
+    {
+      "end": "2004-09-05",
+      "firm": "ACNielsen",
+      "docref": "news/104F2327D1A1610A",
+      "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2004-09-07_page-1.receipt.json"
+    },
+    {
+      "end": "2004-10-02",
+      "firm": "ACNielsen",
+      "docref": "news/1058B3924D686254",
+      "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2004-10-06_page-19.receipt.json"
+    },
+    {
+      "end": "2004-10-07",
+      "firm": "ACNielsen",
+      "docref": "news/105A55E2A70847BE",
+      "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2004-10-11_page-4.receipt.json"
+    },
+    {
+      "end": "2005-07-03",
+      "firm": "ACNielsen",
+      "docref": "news/10B27C2F0E9E0CD8",
+      "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2005-07-05_page-1.receipt.json"
+    },
+    {
+      "end": "2005-11-20",
+      "firm": "ACNielsen",
+      "docref": "news/10E0A3DEDCA99DB0",
+      "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2005-11-22_page-1.receipt.json"
+    },
+    {
+      "end": "2007-02-10",
+      "firm": "ACNielsen",
+      "docref": "news/1173CFF1E3F02E18",
+      "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2007-02-12_page-1.receipt.json"
+    },
+    {
+      "end": "2007-04-21",
+      "firm": "ACNielsen",
+      "docref": "news/118AF7BC3047DD00",
+      "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2007-04-23_page-1.receipt.json"
+    },
+    {
+      "end": "2007-05-19",
+      "firm": "ACNielsen",
+      "docref": "news/11941964AC093D38",
+      "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2007-05-21_page-1.receipt.json"
+    },
+    {
+      "end": "2007-09-08",
+      "firm": "ACNielsen",
+      "docref": "news/11B90B1ED776AB08",
+      "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2007-09-10_page-1.receipt.json"
     },
     {
       "end": "2010-10-23",

@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/1054619ED5E7907F",
+  "title": "Poll shock for PM",
+  "published": "March 13, 2001",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1054619ED5E7907F",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2001-03-13_page-1.pdf",
+  "captureSha256": "8231d5d1ca9c5005540f16b428fcd662cb41dc3c00ec394bfa91729630dc046a",
+  "pdfSha256": "8231d5d1ca9c5005540f16b428fcd662cb41dc3c00ec394bfa91729630dc046a",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2001-03-13_page-1.txt",
+  "bodyTextSha256": "ebbaae63a18090c6298ba8629c646419abe07831e77c3415588812f9293efa11"
+}

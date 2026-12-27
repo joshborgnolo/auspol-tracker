@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/10546DCF9E387CEF",
+  "title": "Poll results put a spring in Crean's step",
+  "published": "May 20, 2003",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10546DCF9E387CEF",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2003-05-20_page-1.pdf",
+  "captureSha256": "ffe63c54bf10a8104450243b65570c7101d2dac99481da4a9800e9c4895b65f6",
+  "pdfSha256": "ffe63c54bf10a8104450243b65570c7101d2dac99481da4a9800e9c4895b65f6",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2003-05-20_page-1.txt",
+  "bodyTextSha256": "c7591e2ec96baf974c9b072d3ad24aa0412f4b7124dc66e6fb9633c502c9caa7"
+}

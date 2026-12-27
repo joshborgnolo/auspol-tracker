@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/10546C87A1D9C1DA",
+  "title": "Voters approve of Latham's ascension",
+  "published": "December 9, 2003",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10546C87A1D9C1DA",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2003-12-09_page-1.pdf",
+  "captureSha256": "ae8a560c2a6665cb308fcba530762f5ecee37df597948c7db02d6f1f85a74390",
+  "pdfSha256": "ae8a560c2a6665cb308fcba530762f5ecee37df597948c7db02d6f1f85a74390",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2003-12-09_page-1.txt",
+  "bodyTextSha256": "d7e2e78d07b6b344c30abf75825699f9f6da34dd43607531f2a3fc8adf794bc5"
+}

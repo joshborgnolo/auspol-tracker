@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11941964AC093D38",
+  "title": "IR anger keeps Rudd on top - 'Inkling of hope' for Howard, but no budget bounce",
+  "published": "May 21, 2007",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11941964AC093D38",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2007-05-21_page-1.pdf",
+  "captureSha256": "b1aeed9933a8c69ec18eee6672e486fbc0d23acec415fe22179f6b78860c2ab5",
+  "pdfSha256": "b1aeed9933a8c69ec18eee6672e486fbc0d23acec415fe22179f6b78860c2ab5",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2007-05-21_page-1.txt",
+  "bodyTextSha256": "26868972575d4d3dfd74bb0956877d56ab61f80e85ad8a6fc39671a785506bd3"
+}

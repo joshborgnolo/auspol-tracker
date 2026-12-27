@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/103F5873E8E35937",
+  "title": "Flagging Labor clings to lead",
+  "published": "July 20, 2004",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F103F5873E8E35937",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2004-07-20_page-1.pdf",
+  "captureSha256": "c24b326232974fd728645ef3a0632b563492a8bdbd9546490d17b5ab84ee8d44",
+  "pdfSha256": "c24b326232974fd728645ef3a0632b563492a8bdbd9546490d17b5ab84ee8d44",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2004-07-20_page-1.txt",
+  "bodyTextSha256": "daf8dc2fbca880786e636ae1166dcbf5741f5901b87f36b33e004c0bcc40302f"
+}

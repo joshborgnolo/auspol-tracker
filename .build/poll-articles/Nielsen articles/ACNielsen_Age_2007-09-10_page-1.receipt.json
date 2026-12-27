@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11B90B1ED776AB08",
+  "title": "Rudd surges as nation waits on Howard's election call - · Age poll finds 61 per cent of electorate expect Labor to win",
+  "published": "September 10, 2007",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11B90B1ED776AB08",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2007-09-10_page-1.pdf",
+  "captureSha256": "29728a627fc7dff0c5ffaca88242d795d48970bce941c6fa328c22ed4588169f",
+  "pdfSha256": "29728a627fc7dff0c5ffaca88242d795d48970bce941c6fa328c22ed4588169f",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2007-09-10_page-1.txt",
+  "bodyTextSha256": "21d1b516e0022d983eec7abe8a63e506025eb24df6b711f4c4fb6af8b7f6d5e2"
+}
