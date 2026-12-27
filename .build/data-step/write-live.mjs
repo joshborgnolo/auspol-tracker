@@ -507,8 +507,8 @@ if (!JUR && LDM && leaderModel) {
     const groups = leaderGroupLines(weeks, series, { r1, r2 }).map(({ set, group, rank, lines }) => {
       const dots = [], seen = lines.flatMap((l) => l.rs).sort((a, b) => a.date < b.date ? -1 : 1).at(-1), key = groupPoll(seen), P = key && onPage.get(key);
       lines.forEach((l, s) => { for (const r of l.rs) { const k = groupPoll(r), on = k && onPage.get(k);
-        dots.push({ ...(k ? { k } : {}), h: on ? on.pollster : r.house, m: isoD(r.day), f: on ? on.field : null, s, net: r1(r.net) }); } });
-      return { set, group, rank, latestPoll: { h: P ? P.pollster : seen.house, ...(P && P.published ? { pub: P.published } : {}) },
+        dots.push({ ...(k ? { k } : {}), h: on ? latestPollOf(on).h : r.house, m: isoD(r.day), f: on ? on.field : null, s, net: r1(r.net) }); } });
+      return { set, group, rank, latestPoll: P ? latestPollOf(P) : { h: seen.house },
         series: lines.map((l) => { const { id, role, person, party, from, to } = series[l.s].out; return { id, role, person, party, from, ...(to ? { to } : {}), i0: l.i0, v: l.v, lo: l.lo, hi: l.hi, since: l.since, gap: l.gap }; }), polls: dots };
     });
     writeAtomic(path.join(OUT_DIR, "dawn-leader-groups.json"), steady({ v: 1, asOf: isoD(t1), groups }));
