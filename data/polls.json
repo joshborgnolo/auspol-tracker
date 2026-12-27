@@ -19189,7 +19189,17 @@
         "oth": 0,
         "tpp_alp": 54.5,
         "tpp_lnp": 45.5,
-        "tppEra": "1980"
+        "tppEra": "1980",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/McNair-Anderson_SMH_1983-02-11_page-11.pdf",
+            "publisher": "SMH"
+          }
+        ],
+        "published": "1983-02-10",
+        "sample": 1105,
+        "dateStart": "1983-02-05"
       },
       {
         "date": "1983-02-07",
@@ -19390,7 +19400,15 @@
         "oth": 0,
         "tpp_lnp": 44.1,
         "tpp_alp": 55.9,
-        "tppEra": "1980"
+        "tppEra": "1980",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/McNair-Anderson_SMH_1983-03-04_page-2.pdf",
+            "publisher": "SMH"
+          }
+        ],
+        "dateStart": "1983-02-26"
       },
       {
         "date": "1983-02-27",

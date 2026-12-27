@@ -13659,9 +13659,33 @@
     },
     {
       "house": "McNair Anderson",
+      "end": "1983-02-06",
+      "field": "published",
+      "value": "1983-02-10"
+    },
+    {
+      "house": "McNair Anderson",
+      "end": "1983-02-06",
+      "field": "sample",
+      "value": 1105
+    },
+    {
+      "house": "McNair Anderson",
+      "end": "1983-02-06",
+      "field": "start",
+      "value": "1983-02-05"
+    },
+    {
+      "house": "McNair Anderson",
       "end": "1983-02-27",
       "field": "sample",
       "value": 2183
+    },
+    {
+      "house": "McNair Anderson",
+      "end": "1983-02-27",
+      "field": "start",
+      "value": "1983-02-26"
     },
     {
       "house": "McNair Anderson",

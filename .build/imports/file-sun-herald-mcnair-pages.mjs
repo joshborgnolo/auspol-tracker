@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /* The McNair Anderson (Gallup) polls of 1980-85, from their own papers' pages in Google News Archive.
-   Each page was read by eye. A page dates its poll only where it is the paper's first report of it; a
-   fieldwork start is set only where the report names the weekends. No vote figure is changed.
+   Each page was read by eye. A page dates its poll only where it is, or names, the first report of it; a
+   fieldwork start is set only where the report names the weekends.
+   A scan folder may hold a ready PDF (page, then an enlarged clipping) in place of the page image. No vote figure is changed.
    node .build/imports/file-sun-herald-mcnair-pages.mjs <folder of page scans> [--apply] */
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -27,6 +28,10 @@ const PAGES = [
   ["1985-08-11", "Sun-Herald", "1985-08-18", 2, true, "1985-08-03"],
   ["1985-09-15", "Sun-Herald", "1985-09-22", 3, true, "1985-09-07"],
   ["1985-12-15", "SMH", "1985-12-27", 3, false, null],
+  // the Herald of 11 February reports the Sydney Sun's first Gallup of the campaign, out the day before
+  ["1983-02-06", "SMH", "1983-02-11", 11, true, "1983-02-05", { published: "1983-02-10", sample: 1105 }],
+  // one column of the Herald's election-eve table; it prints a sample, but the middle digit is not legible
+  ["1983-02-27", "SMH", "1983-03-04", 2, false, "1983-02-26"],
 ];
 /* The Sun-Herald of 21 September 1980 also tables every Gallup result from May 1978: [wave, Lib-NCP, ALP] */
 const TABLE = [["1978-05-15", 50, 36], ["1978-08-13", 46, 43], ["1978-10-15", 40, 49], ["1978-12-15", 43, 45], ["1979-02-15", 44, 45], ["1979-04-15", 44, 45], ["1979-05-15", 43, 46], ["1979-08-12", 41, 48], ["1979-10-14", 44, 46], ["1980-02-15", 44, 47], ["1980-04-15", 44, 46], ["1980-05-11", 44, 47], ["1980-06-15", 47, 46], ["1980-07-13", 44, 46], ["1980-08-15", 43, 46]];
@@ -45,14 +50,19 @@ function fill(row, field, key, value) {
   row[key] = value;
   if (!facts.waves.some(w => w.house === FIRM && w.end === row.date && w.field === field)) facts.waves.push({ house: FIRM, end: row.date, field, value });
 }
-for (const [end, paper, issue, page, first, start] of PAGES) {
+for (const [end, paper, issue, page, first, start, said = {}] of PAGES) {
   const name = `McNair-Anderson_${paper}_${issue}_page-${page}.pdf`, row = rowOf(end);
   named.set(end, name);
   if (!(name in addresses)) added.push(name);
   addresses[name] = `https://news.google.com/newspapers?nid=lL5f5cZgq8MC&dat=${issue.replaceAll("-", "")}&printsec=frontpage&hl=en`;
-  if (APPLY && !fs.existsSync(`${DIR}/${name}`)) execFileSync("/usr/bin/sips", ["-s", "format", "pdf", `${SCANS}/${end}.png`, "--out", `${DIR}/${name}`]);
+  if (APPLY && !fs.existsSync(`${DIR}/${name}`)) {
+    const ready = `${SCANS}/${end}.pdf`;
+    if (fs.existsSync(ready)) fs.copyFileSync(ready, `${DIR}/${name}`);
+    else execFileSync("/usr/bin/sips", ["-s", "format", "pdf", `${SCANS}/${end}.png`, "--out", `${DIR}/${name}`]);
+  }
   link(row, name, paper);
-  if (first) fill(row, "published", "published", issue);
+  if (first) fill(row, "published", "published", said.published || issue);
+  fill(row, "sample", "sample", said.sample);
   fill(row, "start", "dateStart", start);
 }
 for (const [end, lnp, alp] of TABLE) {
