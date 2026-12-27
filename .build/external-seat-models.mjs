@@ -174,6 +174,7 @@ function fixtureContext(source) {
     const parsed = JSON.parse(text);
     return source.mode === "licensed-api" ? parsed : { payload: parsed.payload || parsed };
   }
+  if (source.mode === "on-the-margins") return JSON.parse(text);
   if (source.mode === "six-news") {
     const value = JSON.parse(text);
     return { ocrRows: value.rows, ...value };
@@ -184,7 +185,15 @@ function fixtureContext(source) {
 
 async function collect(source) {
   const context = {};
-  if (source.mode === "plain" || source.mode === "browser") {
+  if (source.mode === "on-the-margins") {
+    const html = await fetchRemote(source.url);
+    Object.assign(context, {
+      text: textOf(html),
+      stateTable: html.match(/<div data-fl-panel="state"[^>]*>[\s\S]*?<\/table>/)?.[0] || "",
+    });
+    capture(source, context);
+    return readSource(source, context.text, context);
+  } else if (source.mode === "plain" || source.mode === "browser") {
     const text = source.mode === "plain" ? textOf(await fetchRemote(source.url)) : await browserText(source);
     capture(source, text);
     return readSource(source, text, context);
@@ -266,7 +275,7 @@ for (const source of sources) {
   try {
     if (FIXTURE) {
       const context = fixtureContext(source);
-      const input = source.mode === "demosau" ? context.poll : source.mode === "plain-json" ? context.payload : context;
+      const input = source.mode === "demosau" ? context.poll : source.mode === "plain-json" ? context.payload : source.mode === "on-the-margins" ? context.text : context;
       result = readSource(source, input, context);
     } else {
       try {

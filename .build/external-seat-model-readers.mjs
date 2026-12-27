@@ -126,18 +126,43 @@ export const SOURCES = [
   },
   {
     id: "on-the-margins", name: "On The Margins", model: "weekly",
-    url: "https://onthemargins.au/", mode: "plain",
-    read(text) {
-      const section = groups(text, "Favoured", "Federal 2027/28");
-      const parsed = [...section.matchAll(/(Labor|One Nation|Coalition|Independents|Greens|Others)\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)/g)];
-      if (parsed.length !== 6) throw new Error(`On the Margins: expected six party rows, got ${parsed.length}`);
+    url: "https://onthemargins.au/federal.html", mode: "on-the-margins",
+    read(text, context) {
+      const averageSection = groups(text, "Average Change vs 2025 result", "Seats won in our single central count");
+      const average = [...averageSection.matchAll(/(Labor|One Nation|Coalition|Independents|Greens|Others)\s+([\d.]+)\s+[+\u2212-][\d.]+/g)];
+      if (average.length !== 6) throw new Error(`On the Margins: expected six average rows, got ${average.length}`);
+      const centralSection = groups(text, "Seats Change vs 2025 result", "Lost to Gained from Projected");
+      const central = [...centralSection.matchAll(/(Labor|One Nation|Coalition|Independents|Greens|Others)\s+(\d+)\s+[+\u2212-]?\d+/g)];
+      if (central.length !== 6) throw new Error(`On the Margins: expected six central-count rows, got ${central.length}`);
+      const stateRows = [...(context.stateTable || "").matchAll(/<tr data-summary-state="([A-Z]+)">([\s\S]*?)<\/tr>/g)];
+      const expectedStates = ["NSW", "VIC", "QLD", "WA", "SA", "TAS", "ACT", "NT"];
+      if (stateRows.map((match) => match[1]).join(",") !== expectedStates.join(",")) {
+        throw new Error("On the Margins: expected eight state/territory favourite rows");
+      }
+      const labels = ["Labor", "One Nation", "Coalition", "Independents", "Greens", "Others"];
+      const favoured = new Map(labels.map((label) => [label, 0]));
+      for (const [, state, body] of stateRows) {
+        const declared = Number(body.match(/<small>\((\d+)\)<\/small>/)?.[1]);
+        const ariaLabel = body.match(/aria-label="([^"]+)"/)?.[1];
+        if (!Number.isInteger(declared) || !ariaLabel) throw new Error(`On the Margins: incomplete ${state} favourite row`);
+        let stateTotal = 0;
+        const seen = new Set();
+        for (const entry of ariaLabel.split(", ")) {
+          const match = entry.match(/^(Labor|One Nation|Coalition|Independents|Greens|Others) (\d+)$/);
+          if (!match || seen.has(match[1])) throw new Error(`On the Margins: unrecognised ${state} party structure`);
+          seen.add(match[1]);
+          stateTotal += Number(match[2]);
+          favoured.set(match[1], favoured.get(match[1]) + Number(match[2]));
+        }
+        if (stateTotal !== declared) throw new Error(`On the Margins: ${state} favourites total ${stateTotal}, expected ${declared}`);
+      }
       return result([
-        stat("average", parsed.map((m) => row(m[1], m[2]))),
-        stat("centralCount", parsed.map((m) => row(m[1], m[3]))),
-        stat("favoured", parsed.map((m) => row(m[1], m[4]))),
+        stat("average", average.map((m) => row(m[1], m[2]))),
+        stat("centralCount", central.map((m) => row(m[1], m[2]))),
+        stat("favoured", labels.map((label) => row(label, favoured.get(label)))),
       ], { periodLabel: "Weekly" });
     },
-    publication: /Federal 2027\/28\s+Weekly\s+· updated ([^\n]+)/,
+    publication: /Federal 2027\/28\s+Weekly forecast · updated (\d{1,2} [A-Za-z]+)/,
   },
   {
     id: "australian-polls", name: "Australian Polls", model: "held-today",
@@ -395,7 +420,7 @@ export const sourceSupportedOn = (source, platform) => source.mode !== "six-news
 export const isNavigationTimeout = (error) => /^Navigation timeout/.test(error?.message || "");
 
 export function readSource(source, input, context = {}) {
-  const text = source.mode === "plain" || source.mode === "browser" ? input : null;
+  const text = ["plain", "browser", "on-the-margins"].includes(source.mode) ? input : null;
   if (text !== null && !["string", "undefined"].includes(typeof text)) throw new Error(`${source.name}: text reader expects a string`);
   if (text?.includes("You need to enable JavaScript")) throw new Error(`${source.name}: JavaScript shell not rendered`);
   const meta = context && typeof context === "object" ? context : {};
