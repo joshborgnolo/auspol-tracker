@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/1053836C722D1481",
+  "title": "Latham dream run trips on Iraq",
+  "published": "March 30, 2004",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1053836C722D1481",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2004-03-30_page-1.pdf",
+  "captureSha256": "6e5d1f8ca60f752c901da5e5f9b2aff89192e6f34e5b2f9dfb6fffa38ab301df",
+  "pdfSha256": "6e5d1f8ca60f752c901da5e5f9b2aff89192e6f34e5b2f9dfb6fffa38ab301df",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2004-03-30_page-1.txt",
+  "bodyTextSha256": "684f8875eaa3f4cad1df3bc3d686bda2e37d97c23e246d683280bbe6a6f1a977"
+}

@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/107CF121F932C5CD",
+  "title": "Beazley leads, but PM dominant",
+  "published": "January 24, 2005",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F107CF121F932C5CD",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2005-01-24_page-1.pdf",
+  "captureSha256": "b306a13b46f8aa8fff70e3c127aa40a33f0e62e9936958189b7cf78ad2be738d",
+  "pdfSha256": "b306a13b46f8aa8fff70e3c127aa40a33f0e62e9936958189b7cf78ad2be738d",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2005-01-24_page-1.txt",
+  "bodyTextSha256": "2353ecf79cd28c5a26fecec0500d19f0dbbfa519c184a8fbade316f7a849952a"
+}

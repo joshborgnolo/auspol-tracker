@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/1056207EED4D1A75",
+  "title": "Coalition, Howard surge ahead - Election 2004 - AGEPOLL",
+  "published": "September 25, 2004",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "8",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1056207EED4D1A75",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2004-09-25_page-8.pdf",
+  "captureSha256": "00188d0ec4be35e7604199f3e4f9f7eed5294e12510a2a3626b4fdff08842f13",
+  "pdfSha256": "00188d0ec4be35e7604199f3e4f9f7eed5294e12510a2a3626b4fdff08842f13",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2004-09-25_page-8.txt",
+  "bodyTextSha256": "b0ad2d66674f773094f3887594ce5cd14eecd9853869818d6e56f03e1d88d068"
+}

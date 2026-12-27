@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BC99BC6E1F8A78",
+  "title": "Voters' favour swings back to Coalition",
+  "published": "July 20, 1999",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "2",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC99BC6E1F8A78",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_1999-07-20_page-2.pdf",
+  "captureSha256": "7fba6665c9e44d380b647a2c18db72ff52c2f16b53ae093a224bc730b6b6ee15",
+  "pdfSha256": "7fba6665c9e44d380b647a2c18db72ff52c2f16b53ae093a224bc730b6b6ee15",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_1999-07-20_page-2.txt",
+  "bodyTextSha256": "1b5602119364167c2a13d1ddf169772c0f06b07b35d18fe7d099d086eb6d2fa5"
+}

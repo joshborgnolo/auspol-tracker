@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/10562075473FAEFF",
+  "title": "AgePoll puts Coalition on top by a nose",
+  "published": "September 18, 2004",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10562075473FAEFF",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2004-09-18_page-1.pdf",
+  "captureSha256": "ed984dc546d7ff4c99409c10f44987b9322cc28cb8d365e2032e7c4d7e1c8640",
+  "pdfSha256": "ed984dc546d7ff4c99409c10f44987b9322cc28cb8d365e2032e7c4d7e1c8640",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2004-09-18_page-1.txt",
+  "bodyTextSha256": "a7b93a365ed3f9de38e51bc66fe36b02072c859b356110bce0f42179958827f2"
+}

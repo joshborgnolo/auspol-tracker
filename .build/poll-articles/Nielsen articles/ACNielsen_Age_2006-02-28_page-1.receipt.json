@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/1100C72B8A7B3A40",
+  "title": "70% reject denials by Coalition on wheat scandal - Former AWB chief claims he can't remember kickback conversations",
+  "published": "February 28, 2006",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1100C72B8A7B3A40",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2006-02-28_page-1.pdf",
+  "captureSha256": "246c5c152b19ae0f550995cc5c7961576b00af30c00f81c5d6b97537761127d5",
+  "pdfSha256": "246c5c152b19ae0f550995cc5c7961576b00af30c00f81c5d6b97537761127d5",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2006-02-28_page-1.txt",
+  "bodyTextSha256": "5d4b2ab8fbd4d73f938cae8028fa54b46a61a4c711a6e45d330d2434172b4430"
+}

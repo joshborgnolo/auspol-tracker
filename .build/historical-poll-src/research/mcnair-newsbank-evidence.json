@@ -263,6 +263,16 @@
       }
     },
     {
+      "end": "1995-10-07",
+      "firm": "AGB McNair",
+      "docref": "news/11BCA7C8B3FFE7A8",
+      "receipt": ".build/poll-articles/McNair articles/AGB-McNair_SMH_1995-10-10_page-1.receipt.json",
+      "quoted": {
+        "alp": "51 per cent to 35 per cent",
+        "lnp": "51 per cent to 35 per cent"
+      }
+    },
+    {
       "end": "1995-10-21",
       "firm": "AGB McNair",
       "docref": "news/11BCA7AB92B5E6D8",
@@ -287,6 +297,18 @@
       "firm": "AGB McNair",
       "docref": "news/11BC0A0C8564DFE8",
       "receipt": ".build/poll-articles/McNair articles/AGB-McNair_Age_1996-02-12_page-1.receipt.json"
+    },
+    {
+      "end": "1996-02-16",
+      "firm": "AGB McNair",
+      "docref": "news/11BC09FE6F666258",
+      "receipt": ".build/poll-articles/McNair articles/AGB-McNair_Age_1996-02-19_page-1.receipt.json"
+    },
+    {
+      "end": "1996-02-23",
+      "firm": "AGB McNair",
+      "docref": "news/11BCA557342B31B0",
+      "receipt": ".build/poll-articles/McNair articles/AGB-McNair_SMH_1996-02-26_page-1.receipt.json"
     }
   ]
 }

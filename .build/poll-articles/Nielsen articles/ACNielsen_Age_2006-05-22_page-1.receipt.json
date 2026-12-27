@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/111C1D6EA7E224E0",
+  "title": "ALP vote up as Beazley's rating lifts - · Voters want petrol excise reduced",
+  "published": "May 22, 2006",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F111C1D6EA7E224E0",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2006-05-22_page-1.pdf",
+  "captureSha256": "b90db8cf692ddb3b47d2eda692f0416e51a5bb3448358ccc5088046feea55079",
+  "pdfSha256": "b90db8cf692ddb3b47d2eda692f0416e51a5bb3448358ccc5088046feea55079",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2006-05-22_page-1.txt",
+  "bodyTextSha256": "fb72c67dd5199f0f74b1fee865e01d6750448d403c8b346d958e7961f50a81c0"
+}

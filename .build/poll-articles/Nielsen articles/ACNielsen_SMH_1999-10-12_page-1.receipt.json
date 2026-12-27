@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/1053824FF0DC6D47",
+  "title": "The deadlocked republic",
+  "published": "October 12, 1999",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1053824FF0DC6D47",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_1999-10-12_page-1.pdf",
+  "captureSha256": "56a8d255428cc832f851525b3763eeeeb7dc97c2e4384a65b803dcf1a34f1ed8",
+  "pdfSha256": "56a8d255428cc832f851525b3763eeeeb7dc97c2e4384a65b803dcf1a34f1ed8",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_1999-10-12_page-1.txt",
+  "bodyTextSha256": "75af9405fb2bc4cce3a78ec1f4ce3bed1417c87d3a04d6571e522b31b7a21ef1"
+}

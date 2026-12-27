@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCA7C8B3FFE7A8",
+  "title": "Keating dons his hard hat as the voters rumble",
+  "published": "October 10, 1995",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCA7C8B3FFE7A8",
+  "pdf": ".build/poll-articles/McNair articles/AGB-McNair_SMH_1995-10-10_page-1.pdf",
+  "captureSha256": "45ca067b241bd946d1fe57ff414f43f25f7087faefd6c15b765aa0ff846e88ef",
+  "pdfSha256": "45ca067b241bd946d1fe57ff414f43f25f7087faefd6c15b765aa0ff846e88ef",
+  "bodyTextFile": ".build/poll-articles/McNair articles/AGB-McNair_SMH_1995-10-10_page-1.txt",
+  "bodyTextSha256": "44f7a1d0f81bfa60611bdb28e5dd185ed1bbe74005111eb1468c3d4a49a51168"
+}

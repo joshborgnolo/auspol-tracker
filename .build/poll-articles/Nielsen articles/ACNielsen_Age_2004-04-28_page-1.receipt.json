@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/102697A519D8CA6B",
+  "title": "Tax cuts not an automatic winner: poll - AGE POLL",
+  "published": "April 28, 2004",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F102697A519D8CA6B",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2004-04-28_page-1.pdf",
+  "captureSha256": "441910d11e795a5679e999d7fd760210635e2523d5a41ac3f2ba88f7baf54094",
+  "pdfSha256": "441910d11e795a5679e999d7fd760210635e2523d5a41ac3f2ba88f7baf54094",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2004-04-28_page-1.txt",
+  "bodyTextSha256": "a72f3830cb8bf86287c945ff3a18b82114af1dd8ff0045aafc01b9a8f0152bed"
+}

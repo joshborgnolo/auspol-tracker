@@ -48,6 +48,16 @@
       "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_1996-08-13_page-1.receipt.json"
     },
     {
+      "end": "1996-08-25",
+      "firm": "ACNielsen",
+      "docref": "news/11BC08DA9504C878",
+      "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_1996-08-27_page-1.receipt.json",
+      "quoted": {
+        "alp": "support for the coalition stands unchanged at 45 per cent, while the ALP has dropped three points to 36",
+        "lnp": "support for the coalition stands unchanged at 45 per cent, while the ALP has dropped three points to 36"
+      }
+    },
+    {
       "end": "1996-10-06",
       "firm": "ACNielsen",
       "docref": "news/11BCA36A6952E350",
@@ -128,6 +138,12 @@
       "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_1998-04-21_page-4.receipt.json"
     },
     {
+      "end": "1998-05-24",
+      "firm": "ACNielsen",
+      "docref": "news/11BC9D95E0656D30",
+      "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_1998-05-26_page-1.receipt.json"
+    },
+    {
       "end": "1998-06-21",
       "firm": "ACNielsen",
       "docref": "news/11BC029E80625BB0",
@@ -194,10 +210,22 @@
       "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_1999-06-07_page-1.receipt.json"
     },
     {
+      "end": "1999-07-18",
+      "firm": "ACNielsen",
+      "docref": "news/11BC99BC6E1F8A78",
+      "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_1999-07-20_page-2.receipt.json"
+    },
+    {
       "end": "1999-08-15",
       "firm": "ACNielsen",
       "docref": "news/11BBFE6D43FAA958",
       "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_1999-08-17_page-1.receipt.json"
+    },
+    {
+      "end": "1999-10-10",
+      "firm": "ACNielsen",
+      "docref": "news/1053824FF0DC6D47",
+      "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_1999-10-12_page-1.receipt.json"
     },
     {
       "end": "2000-02-13",
@@ -256,10 +284,35 @@
       }
     },
     {
+      "end": "2001-09-02",
+      "firm": "ACNielsen",
+      "docref": "news/1053AFD7CF984C74",
+      "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2001-09-07_page-14.receipt.json",
+      "published": "2001-09-04",
+      "publishedEvidence": {
+        "docref": "news/105460E4C3173602",
+        "title": "Poll says Howard on a winner",
+        "publisher": "The Age",
+        "quote": "Overall the Coalition has lifted its primary vote by two points to draw level with Labor for the first time this year."
+      }
+    },
+    {
+      "end": "2001-09-23",
+      "firm": "ACNielsen",
+      "docref": "news/1053AFBA89F0BBEC",
+      "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2001-09-25_page-6.receipt.json"
+    },
+    {
       "end": "2001-10-10",
       "firm": "ACNielsen",
       "docref": "news/105460BA5B5B50E8",
       "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2001-10-12_page-6.receipt.json"
+    },
+    {
+      "end": "2001-10-21",
+      "firm": "ACNielsen",
+      "docref": "news/1053AF8BCBB1E2DA",
+      "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2001-10-23_page-8.receipt.json"
     },
     {
       "end": "2001-10-28",
@@ -278,10 +331,22 @@
       }
     },
     {
+      "end": "2003-05-04",
+      "firm": "ACNielsen",
+      "docref": "news/1053B4BE8B23B5D8",
+      "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2003-05-06_page-2.receipt.json"
+    },
+    {
       "end": "2003-05-18",
       "firm": "ACNielsen",
       "docref": "news/10546DCF9E387CEF",
       "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2003-05-20_page-1.receipt.json"
+    },
+    {
+      "end": "2003-09-21",
+      "firm": "ACNielsen",
+      "docref": "news/10546D01206843CF",
+      "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2003-09-23_page-1.receipt.json"
     },
     {
       "end": "2003-12-07",
@@ -294,6 +359,18 @@
       "firm": "ACNielsen",
       "docref": "news/105463D3819FCCDC",
       "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2004-03-03_page-1.receipt.json"
+    },
+    {
+      "end": "2004-03-28",
+      "firm": "ACNielsen",
+      "docref": "news/1053836C722D1481",
+      "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2004-03-30_page-1.receipt.json"
+    },
+    {
+      "end": "2004-04-25",
+      "firm": "ACNielsen",
+      "docref": "news/102697A519D8CA6B",
+      "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2004-04-28_page-1.receipt.json"
     },
     {
       "end": "2004-07-18",
@@ -314,6 +391,18 @@
       "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2004-09-07_page-1.receipt.json"
     },
     {
+      "end": "2004-09-16",
+      "firm": "ACNielsen",
+      "docref": "news/10562075473FAEFF",
+      "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2004-09-18_page-1.receipt.json"
+    },
+    {
+      "end": "2004-09-23",
+      "firm": "ACNielsen",
+      "docref": "news/1056207EED4D1A75",
+      "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2004-09-25_page-8.receipt.json"
+    },
+    {
       "end": "2004-10-02",
       "firm": "ACNielsen",
       "docref": "news/1058B3924D686254",
@@ -326,16 +415,94 @@
       "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2004-10-11_page-4.receipt.json"
     },
     {
+      "end": "2005-01-22",
+      "firm": "ACNielsen",
+      "docref": "news/107CF121F932C5CD",
+      "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2005-01-24_page-1.receipt.json"
+    },
+    {
+      "end": "2005-04-10",
+      "firm": "ACNielsen",
+      "docref": "news/1096A93D139A7CB3",
+      "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2005-04-12_page-1.receipt.json"
+    },
+    {
       "end": "2005-07-03",
       "firm": "ACNielsen",
       "docref": "news/10B27C2F0E9E0CD8",
       "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2005-07-05_page-1.receipt.json"
     },
     {
+      "end": "2005-07-31",
+      "firm": "ACNielsen",
+      "docref": "news/10BB91B40240C458",
+      "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2005-08-02_page-1.receipt.json"
+    },
+    {
+      "end": "2005-08-28",
+      "firm": "ACNielsen",
+      "docref": "news/10C4D58BF36B44E0",
+      "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2005-08-30_page-1.receipt.json"
+    },
+    {
+      "end": "2005-09-25",
+      "firm": "ACNielsen",
+      "docref": "news/10CE29334A96D4A8",
+      "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2005-09-27_page-1.receipt.json"
+    },
+    {
+      "end": "2005-10-23",
+      "firm": "ACNielsen",
+      "docref": "news/10D76F12A9192228",
+      "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2005-10-25_page-1.receipt.json"
+    },
+    {
       "end": "2005-11-20",
       "firm": "ACNielsen",
       "docref": "news/10E0A3DEDCA99DB0",
       "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2005-11-22_page-1.receipt.json"
+    },
+    {
+      "end": "2005-12-18",
+      "firm": "ACNielsen",
+      "docref": "news/10E9AFD29B299530",
+      "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2005-12-20_page-8.receipt.json"
+    },
+    {
+      "end": "2006-01-29",
+      "firm": "ACNielsen",
+      "docref": "news/10F7899399655F90",
+      "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2006-01-31_page-1.receipt.json"
+    },
+    {
+      "end": "2006-02-26",
+      "firm": "ACNielsen",
+      "docref": "news/1100C72B8A7B3A40",
+      "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2006-02-28_page-1.receipt.json"
+    },
+    {
+      "end": "2006-03-26",
+      "firm": "ACNielsen",
+      "docref": "news/110A2DD10AB69590",
+      "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2006-03-28_page-1.receipt.json"
+    },
+    {
+      "end": "2006-04-23",
+      "firm": "ACNielsen",
+      "docref": "news/1112E5F312044248",
+      "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2006-04-24_page-1.receipt.json"
+    },
+    {
+      "end": "2006-05-20",
+      "firm": "ACNielsen",
+      "docref": "news/111C1D6EA7E224E0",
+      "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2006-05-22_page-1.receipt.json"
+    },
+    {
+      "end": "2006-06-17",
+      "firm": "ACNielsen",
+      "docref": "news/11255CDC5D6BCCA0",
+      "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2006-06-19_page-1.receipt.json"
     },
     {
       "end": "2007-02-10",
@@ -354,6 +521,24 @@
       "firm": "ACNielsen",
       "docref": "news/11941964AC093D38",
       "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2007-05-21_page-1.receipt.json"
+    },
+    {
+      "end": "2007-06-16",
+      "firm": "ACNielsen",
+      "docref": "news/119DAD71B11A8A98",
+      "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2007-06-19_page-3.receipt.json"
+    },
+    {
+      "end": "2007-07-14",
+      "firm": "ACNielsen",
+      "docref": "news/11A693E3314DCF98",
+      "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2007-07-16_page-1.receipt.json"
+    },
+    {
+      "end": "2007-08-11",
+      "firm": "ACNielsen",
+      "docref": "news/11AFD052C9CE0280",
+      "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2007-08-13_page-1.receipt.json"
     },
     {
       "end": "2007-09-08",

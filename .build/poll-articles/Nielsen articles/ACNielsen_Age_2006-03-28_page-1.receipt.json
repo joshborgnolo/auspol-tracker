@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/110A2DD10AB69590",
+  "title": "Beazley flops in poll as Blair hits Iraq policy - AGE POLL",
+  "published": "March 28, 2006",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F110A2DD10AB69590",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2006-03-28_page-1.pdf",
+  "captureSha256": "19c48fbc06795cc82ba71c79c3f4f7975d978f2e66841d17ed012f4fb7b5c4f2",
+  "pdfSha256": "19c48fbc06795cc82ba71c79c3f4f7975d978f2e66841d17ed012f4fb7b5c4f2",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2006-03-28_page-1.txt",
+  "bodyTextSha256": "80b8b72abbfaaf18b96c9049027a33fafec58a89562a9abf596976998503034c"
+}

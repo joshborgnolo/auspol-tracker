@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/10E9AFD29B299530",
+  "title": "Howard weathers the voters' storm",
+  "published": "December 20, 2005",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "8",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10E9AFD29B299530",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2005-12-20_page-8.pdf",
+  "captureSha256": "e714743c420c1354185ba7e1700bace85fd6a2954f03eb6150fab366a1da562c",
+  "pdfSha256": "e714743c420c1354185ba7e1700bace85fd6a2954f03eb6150fab366a1da562c",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2005-12-20_page-8.txt",
+  "bodyTextSha256": "2f6f6d5d01fb226f5eab3f9351cfb0162450a4de17390d8eb660be1bbee3c5a8"
+}

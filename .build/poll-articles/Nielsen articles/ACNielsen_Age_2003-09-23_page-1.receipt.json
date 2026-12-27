@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/10546D01206843CF",
+  "title": "Labor voters desert Crean",
+  "published": "September 23, 2003",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10546D01206843CF",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2003-09-23_page-1.pdf",
+  "captureSha256": "d507881ac9d0dd0f893b62740852e32694756b58b7742150bc7351387c8edca6",
+  "pdfSha256": "d507881ac9d0dd0f893b62740852e32694756b58b7742150bc7351387c8edca6",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2003-09-23_page-1.txt",
+  "bodyTextSha256": "331dda5e3452548e09b113473953b0aef7dd2001c2ff536af099903c8c4a3558"
+}

@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BC09FE6F666258",
+  "title": "Keating closing the gap - AgePoll",
+  "published": "February 19, 1996",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC09FE6F666258",
+  "pdf": ".build/poll-articles/McNair articles/AGB-McNair_Age_1996-02-19_page-1.pdf",
+  "captureSha256": "36cc70763fa307885d1189afdb82d4c00504ae2dc235fe4f799fb9a4fa5301d6",
+  "pdfSha256": "36cc70763fa307885d1189afdb82d4c00504ae2dc235fe4f799fb9a4fa5301d6",
+  "bodyTextFile": ".build/poll-articles/McNair articles/AGB-McNair_Age_1996-02-19_page-1.txt",
+  "bodyTextSha256": "36096557282cda086934668b2bf6f726c53cda27b2b47f4076c24db9dbd34b8e"
+}

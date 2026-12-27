@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/119DAD71B11A8A98",
+  "title": "PM holds lead with companies",
+  "published": "June 19, 2007",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "3",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F119DAD71B11A8A98",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2007-06-19_page-3.pdf",
+  "captureSha256": "80505a9460de7fc22d59ac1456f8a4aec7f6936793df0b0ab0e68aa0ba2179fd",
+  "pdfSha256": "80505a9460de7fc22d59ac1456f8a4aec7f6936793df0b0ab0e68aa0ba2179fd",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2007-06-19_page-3.txt",
+  "bodyTextSha256": "97757419b9f46e4863a227ad3b42940915b1c1dc9c629b06678d8d6a3ca5bcd4"
+}

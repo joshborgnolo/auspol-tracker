@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BC08DA9504C878",
+  "title": "Federal Budget was fair, say most voters",
+  "published": "August 27, 1996",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC08DA9504C878",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_1996-08-27_page-1.pdf",
+  "captureSha256": "30a60dfd1778310a3c837f6d333778231eaf895269365a7c8bb3d6c6c1d0b2c8",
+  "pdfSha256": "30a60dfd1778310a3c837f6d333778231eaf895269365a7c8bb3d6c6c1d0b2c8",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_Age_1996-08-27_page-1.txt",
+  "bodyTextSha256": "70a3ca733e06b85971d6312d93144aa29266348d056643c4f1b4a2ac1b43aede"
+}

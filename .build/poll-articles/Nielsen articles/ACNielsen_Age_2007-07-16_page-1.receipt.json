@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11A693E3314DCF98",
+  "title": "Rudd keeps whopping lead in polls Tax cuts, security issues fail to boost Coalition - AGE POLL",
+  "published": "July 16, 2007",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11A693E3314DCF98",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2007-07-16_page-1.pdf",
+  "captureSha256": "1002a898adebfc90d7590e2629dedc6b22f63c0c88646897001c6bb07ce87f77",
+  "pdfSha256": "1002a898adebfc90d7590e2629dedc6b22f63c0c88646897001c6bb07ce87f77",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2007-07-16_page-1.txt",
+  "bodyTextSha256": "6f8342e4d4f44bb801241a942c6531cbbacc15a7e8f4cf02a3591c70df74c432"
+}

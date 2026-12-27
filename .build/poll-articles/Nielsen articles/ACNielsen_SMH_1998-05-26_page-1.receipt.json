@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BC9D95E0656D30",
+  "title": "GST jitters remain, poll finds",
+  "published": "May 26, 1998",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC9D95E0656D30",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_1998-05-26_page-1.pdf",
+  "captureSha256": "f99504c9724aa72ad7060d02f5e28e56b88f9d1f5996ba9ded5a651d02869d22",
+  "pdfSha256": "f99504c9724aa72ad7060d02f5e28e56b88f9d1f5996ba9ded5a651d02869d22",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_1998-05-26_page-1.txt",
+  "bodyTextSha256": "a10cf5144e3a586fba9ffee70bac0493300c5a3ac6880b3f7249d23f769731fe"
+}

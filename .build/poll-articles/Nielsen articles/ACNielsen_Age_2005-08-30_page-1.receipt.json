@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/10C4D58BF36B44E0",
+  "title": "Labor fortunes plunge as Beazley form fades",
+  "published": "August 30, 2005",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10C4D58BF36B44E0",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2005-08-30_page-1.pdf",
+  "captureSha256": "d0a7db966e3af1e2438d401f1a1ac8207b6703604ca669c1c8f05373bd47ff63",
+  "pdfSha256": "d0a7db966e3af1e2438d401f1a1ac8207b6703604ca669c1c8f05373bd47ff63",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2005-08-30_page-1.txt",
+  "bodyTextSha256": "16ab22b298da8bbc01cbdf7e7e89f5aafc6d3e1d746e7b09c9b8a67ca7fd2ee8"
+}

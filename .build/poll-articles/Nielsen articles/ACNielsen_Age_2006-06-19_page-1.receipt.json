@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11255CDC5D6BCCA0",
+  "title": "Labor vote falls in spite of IR battle - · Howard approval up, Beazley clings to gains",
+  "published": "June 19, 2006",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11255CDC5D6BCCA0",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2006-06-19_page-1.pdf",
+  "captureSha256": "ca5d95209549e49ff00cbd1e4f4a1d9866c562082a602ec3b9077474ab789bf7",
+  "pdfSha256": "ca5d95209549e49ff00cbd1e4f4a1d9866c562082a602ec3b9077474ab789bf7",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2006-06-19_page-1.txt",
+  "bodyTextSha256": "cf8cde393bcdce8757dbaba1c7f0124ca5bddadfaaac25723680634297b4f8e3"
+}

@@ -34,7 +34,7 @@ for (const { end, firm, docref, receipt: file, quoted } of registry.candidates) 
   const { receipt, text: pdfText } = normaliseNewsBankReceipt(read(file), { root: ROOT, receiptPath: path.join(ROOT, file) });
   assert.equal(receipt.docref, docref, `${where}: registry and receipt IDs must match`);
   const text = plain(pdfText);
-  assert(/AGB[ :-]?McNair/i.test(text), `${where}: the pollster is not identified in the report`);
+  assert(/(AGB|Herald|Age)[ :-]?McNair/i.test(text), `${where}: the pollster is not identified in the report`);
   const matches = rows.filter(row => row.firm === firm && row.date === end);
   assert.equal(matches.length, 1, `${where}: exactly one canonical wave is required`);
   const row = matches[0];

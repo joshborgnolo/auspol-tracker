@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/1053AFBA89F0BBEC",
+  "title": "Australians back Howard to the battlefield",
+  "published": "September 25, 2001",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "6",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1053AFBA89F0BBEC",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2001-09-25_page-6.pdf",
+  "captureSha256": "4ea0d9fd787fc0e3f88cdf3fcc757300b98b5726deec3f0a0f2825c9e5e70643",
+  "pdfSha256": "4ea0d9fd787fc0e3f88cdf3fcc757300b98b5726deec3f0a0f2825c9e5e70643",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2001-09-25_page-6.txt",
+  "bodyTextSha256": "e40b576e00b9f06fbcf0b215d82e86c65767709820c3addef2bc59cf1c566237"
+}

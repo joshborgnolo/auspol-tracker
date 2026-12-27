@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/1053AF8BCBB1E2DA",
+  "title": "Smoke clears to show chinks in armour - The Choice : Election 2001 : ANALYSIS",
+  "published": "October 23, 2001",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "8",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1053AF8BCBB1E2DA",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2001-10-23_page-8.pdf",
+  "captureSha256": "6b94ff58cc028249a459dfea8859e91763d3d60236998adb0718e540fcf53acb",
+  "pdfSha256": "6b94ff58cc028249a459dfea8859e91763d3d60236998adb0718e540fcf53acb",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2001-10-23_page-8.txt",
+  "bodyTextSha256": "224a3d021e37b6f82581e70e1214d28f2b4add2c99dc1d5b584a0179092103e6"
+}

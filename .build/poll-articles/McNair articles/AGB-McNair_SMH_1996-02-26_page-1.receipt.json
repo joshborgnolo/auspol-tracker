@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCA557342B31B0",
+  "title": "Howard retains edge in new poll",
+  "published": "February 26, 1996",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCA557342B31B0",
+  "pdf": ".build/poll-articles/McNair articles/AGB-McNair_SMH_1996-02-26_page-1.pdf",
+  "captureSha256": "d444aa876fd5097f665e847a769fa6e66080ad2b09600b15f090196e6b0433b5",
+  "pdfSha256": "d444aa876fd5097f665e847a769fa6e66080ad2b09600b15f090196e6b0433b5",
+  "bodyTextFile": ".build/poll-articles/McNair articles/AGB-McNair_SMH_1996-02-26_page-1.txt",
+  "bodyTextSha256": "c7e2837ef688c4dff5485cc83fe7e2d0cad078504cfd316404173de0f996103d"
+}

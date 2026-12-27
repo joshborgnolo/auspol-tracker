@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/1096A93D139A7CB3",
+  "title": "Voters back Howard over Costello",
+  "published": "April 12, 2005",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1096A93D139A7CB3",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2005-04-12_page-1.pdf",
+  "captureSha256": "9ea80b1a56fc60c0b7e2875156807a106caa11047bce4bde4de2deac33515249",
+  "pdfSha256": "9ea80b1a56fc60c0b7e2875156807a106caa11047bce4bde4de2deac33515249",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2005-04-12_page-1.txt",
+  "bodyTextSha256": "77789ae300d073e673c9e9269592945260c63c9da0fe9e6e9458ad96baabc862"
+}

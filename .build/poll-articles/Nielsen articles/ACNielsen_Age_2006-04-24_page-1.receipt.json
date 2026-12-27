@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/1112E5F312044248",
+  "title": "Voters don't believe PM on kickbacks - Beazley approval rating hits another low",
+  "published": "April 24, 2006",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1112E5F312044248",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2006-04-24_page-1.pdf",
+  "captureSha256": "79f6c61ddd70424ef97e229b0158ca9f17d847549e61c9c87a7e39947f2f8fa6",
+  "pdfSha256": "79f6c61ddd70424ef97e229b0158ca9f17d847549e61c9c87a7e39947f2f8fa6",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2006-04-24_page-1.txt",
+  "bodyTextSha256": "971daae665a342d707404256e0aab2a446ba04f46d0cc65e26512e2528213a98"
+}

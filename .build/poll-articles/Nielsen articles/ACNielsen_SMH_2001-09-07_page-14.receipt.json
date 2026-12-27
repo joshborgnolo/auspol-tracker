@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/1053AFD7CF984C74",
+  "title": "PM grasps tight the slippery poll of success",
+  "published": "September 7, 2001",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "14",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1053AFD7CF984C74",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2001-09-07_page-14.pdf",
+  "captureSha256": "898868d1b0387bf66787f6e15b463575b5c2745c7640e32ae04dec3d154e89dc",
+  "pdfSha256": "898868d1b0387bf66787f6e15b463575b5c2745c7640e32ae04dec3d154e89dc",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2001-09-07_page-14.txt",
+  "bodyTextSha256": "ca6bc871757631f12c1b22c1a95dd1d0716804977a0b5c8bb3577c5a64e2a59d"
+}

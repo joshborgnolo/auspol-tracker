@@ -29856,7 +29856,23 @@
         "onp": null,
         "oth": 10,
         "tpp_lnp": 58,
-        "tpp_alp": 42
+        "tpp_alp": 42,
+        "sources": [
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCA7C8B3FFE7A8",
+            "publisher": "Sydney Morning Herald, The (Australia)"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/AGB-McNair_SMH_1995-10-10_page-1.pdf",
+            "publisher": "Sydney Morning Herald, The (Australia)"
+          }
+        ],
+        "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCA7C8B3FFE7A8",
+        "sourceNote": "Keating dons his hard hat as the voters rumble, Sydney Morning Herald, The (Australia), 1995-10-10; the paper's report of its AGB McNair poll, retained as a NewsBank record.",
+        "published": "1995-10-10",
+        "sample": 2053
       },
       {
         "date": "1995-10-08",
@@ -30279,7 +30295,22 @@
         "onp": null,
         "oth": 12,
         "tpp_lnp": 53,
-        "tpp_alp": 47
+        "tpp_alp": 47,
+        "sources": [
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC09FE6F666258",
+            "publisher": "Age, The (Melbourne, Australia)"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/AGB-McNair_Age_1996-02-19_page-1.pdf",
+            "publisher": "Age, The (Melbourne, Australia)"
+          }
+        ],
+        "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC09FE6F666258",
+        "sourceNote": "Keating closing the gap - AgePoll, Age, The (Melbourne, Australia), 1996-02-19; the paper's report of its AGB McNair poll, retained as a NewsBank record.",
+        "published": "1996-02-19"
       },
       {
         "date": "1996-02-17",
@@ -30312,7 +30343,22 @@
         "onp": null,
         "oth": 11,
         "tpp_lnp": 53,
-        "tpp_alp": 47
+        "tpp_alp": 47,
+        "sources": [
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCA557342B31B0",
+            "publisher": "Sydney Morning Herald, The (Australia)"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/AGB-McNair_SMH_1996-02-26_page-1.pdf",
+            "publisher": "Sydney Morning Herald, The (Australia)"
+          }
+        ],
+        "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCA557342B31B0",
+        "sourceNote": "Howard retains edge in new poll, Sydney Morning Herald, The (Australia), 1996-02-26; the paper's report of its AGB McNair poll, retained as a NewsBank record.",
+        "published": "1996-02-26"
       },
       {
         "date": "1996-02-25",
@@ -30915,7 +30961,23 @@
         "tpp_lnp": 52,
         "tpp_alp": 48,
         "dateStart": "1996-08-23",
-        "sample": 2057
+        "sample": 2057,
+        "published": "1996-08-27",
+        "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC08DA9504C878",
+        "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC08DA9504C878",
+        "sourceNote": "Federal Budget was fair, say most voters, Age, The (Melbourne, Australia), 1996-08-27; a contemporary AGB McNair report retained as a NewsBank original PDF.",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/ACNielsen_Age_1996-08-27_page-1.pdf",
+            "publisher": "Age, The (Melbourne, Australia)"
+          },
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC08DA9504C878",
+            "publisher": "Age, The (Melbourne, Australia)"
+          }
+        ]
       },
       {
         "date": "1996-08-25",
@@ -32969,7 +33031,23 @@
         "tpp_lnp": 48,
         "tpp_alp": 52,
         "dateStart": "1998-05-22",
-        "sample": 2054
+        "sample": 2054,
+        "published": "1998-05-26",
+        "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC9D95E0656D30",
+        "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC9D95E0656D30",
+        "sourceNote": "GST jitters remain, poll finds, Sydney Morning Herald, The (Australia), 1998-05-26; a contemporary Nielsen report retained as a NewsBank original PDF.",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/ACNielsen_SMH_1998-05-26_page-1.pdf",
+            "publisher": "Sydney Morning Herald, The (Australia)"
+          },
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC9D95E0656D30",
+            "publisher": "Sydney Morning Herald, The (Australia)"
+          }
+        ]
       },
       {
         "date": "1998-05-27",
@@ -34268,7 +34346,23 @@
         "tpp_lnp": 50,
         "tpp_alp": 50,
         "dateStart": "1999-07-16",
-        "sample": 2061
+        "sample": 2061,
+        "published": "1999-07-20",
+        "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC99BC6E1F8A78",
+        "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC99BC6E1F8A78",
+        "sourceNote": "Voters' favour swings back to Coalition, Sydney Morning Herald, The (Australia), 1999-07-20; a contemporary Nielsen report retained as a NewsBank original PDF.",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/ACNielsen_SMH_1999-07-20_page-2.pdf",
+            "publisher": "Sydney Morning Herald, The (Australia)"
+          },
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC99BC6E1F8A78",
+            "publisher": "Sydney Morning Herald, The (Australia)"
+          }
+        ]
       },
       {
         "date": "1999-07-18",
@@ -34476,7 +34570,23 @@
         "tpp_lnp": 49,
         "tpp_alp": 51,
         "dateStart": "1999-10-08",
-        "sample": 2057
+        "sample": 2057,
+        "published": "1999-10-12",
+        "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1053824FF0DC6D47",
+        "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1053824FF0DC6D47",
+        "sourceNote": "The deadlocked republic, Sydney Morning Herald, The (Australia), 1999-10-12; a contemporary Nielsen report retained as a NewsBank original PDF.",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/ACNielsen_SMH_1999-10-12_page-1.pdf",
+            "publisher": "Sydney Morning Herald, The (Australia)"
+          },
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1053824FF0DC6D47",
+            "publisher": "Sydney Morning Herald, The (Australia)"
+          }
+        ]
       },
       {
         "date": "1999-10-10",
@@ -36075,7 +36185,23 @@
         "tpp_lnp": 48,
         "tpp_alp": 52,
         "dateStart": "2001-08-31",
-        "sample": 2058
+        "sample": 2058,
+        "published": "2001-09-04",
+        "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1053AFD7CF984C74",
+        "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1053AFD7CF984C74",
+        "sourceNote": "PM grasps tight the slippery poll of success, Sydney Morning Herald, The (Australia), 2001-09-07; a contemporary Nielsen report retained as a NewsBank original PDF.",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/ACNielsen_SMH_2001-09-07_page-14.pdf",
+            "publisher": "Sydney Morning Herald, The (Australia)"
+          },
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1053AFD7CF984C74",
+            "publisher": "Sydney Morning Herald, The (Australia)"
+          }
+        ]
       },
       {
         "date": "2001-09-02",
@@ -36150,7 +36276,23 @@
         "tpp_lnp": 57,
         "tpp_alp": 43,
         "dateStart": "2001-09-21",
-        "sample": 2070
+        "sample": 2070,
+        "published": "2001-09-25",
+        "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1053AFBA89F0BBEC",
+        "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1053AFBA89F0BBEC",
+        "sourceNote": "Australians back Howard to the battlefield, Sydney Morning Herald, The (Australia), 2001-09-25; a contemporary Nielsen report retained as a NewsBank original PDF.",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/ACNielsen_SMH_2001-09-25_page-6.pdf",
+            "publisher": "Sydney Morning Herald, The (Australia)"
+          },
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1053AFBA89F0BBEC",
+            "publisher": "Sydney Morning Herald, The (Australia)"
+          }
+        ]
       },
       {
         "date": "2001-09-23",
@@ -36280,7 +36422,23 @@
         "tpp_lnp": 51,
         "tpp_alp": 49,
         "dateStart": "2001-10-18",
-        "sample": 2068
+        "sample": 2068,
+        "published": "2001-10-23",
+        "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1053AF8BCBB1E2DA",
+        "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1053AF8BCBB1E2DA",
+        "sourceNote": "Smoke clears to show chinks in armour - The Choice : Election 2001 : ANALYSIS, Sydney Morning Herald, The (Australia), 2001-10-23; a contemporary Nielsen report retained as a NewsBank original PDF.",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/ACNielsen_SMH_2001-10-23_page-8.pdf",
+            "publisher": "Sydney Morning Herald, The (Australia)"
+          },
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1053AF8BCBB1E2DA",
+            "publisher": "Sydney Morning Herald, The (Australia)"
+          }
+        ]
       },
       {
         "date": "2001-10-21",
@@ -37338,7 +37496,23 @@
         "tpp_lnp": 53,
         "tpp_alp": 47,
         "dateStart": "2003-05-02",
-        "sample": 1400
+        "sample": 1400,
+        "published": "2003-05-06",
+        "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1053B4BE8B23B5D8",
+        "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1053B4BE8B23B5D8",
+        "sourceNote": "Crean's Labor hits 100-year low, Sydney Morning Herald, The (Australia), 2003-05-06; a contemporary Nielsen report retained as a NewsBank original PDF.",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/ACNielsen_SMH_2003-05-06_page-2.pdf",
+            "publisher": "Sydney Morning Herald, The (Australia)"
+          },
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1053B4BE8B23B5D8",
+            "publisher": "Sydney Morning Herald, The (Australia)"
+          }
+        ]
       },
       {
         "date": "2003-05-04",
@@ -37640,7 +37814,23 @@
         "tpp_lnp": 52,
         "tpp_alp": 48,
         "dateStart": "2003-09-19",
-        "sample": 1423
+        "sample": 1423,
+        "published": "2003-09-23",
+        "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10546D01206843CF",
+        "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10546D01206843CF",
+        "sourceNote": "Labor voters desert Crean, Age, The (Melbourne, Australia), 2003-09-23; a contemporary Nielsen report retained as a NewsBank original PDF.",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/ACNielsen_Age_2003-09-23_page-1.pdf",
+            "publisher": "Age, The (Melbourne, Australia)"
+          },
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10546D01206843CF",
+            "publisher": "Age, The (Melbourne, Australia)"
+          }
+        ]
       },
       {
         "date": "2003-09-21",
@@ -38056,7 +38246,23 @@
         "tpp_lnp": 45,
         "tpp_alp": 55,
         "dateStart": "2004-03-26",
-        "sample": 1403
+        "sample": 1403,
+        "published": "2004-03-30",
+        "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1053836C722D1481",
+        "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1053836C722D1481",
+        "sourceNote": "Latham dream run trips on Iraq, Sydney Morning Herald, The (Australia), 2004-03-30; a contemporary Nielsen report retained as a NewsBank original PDF.",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/ACNielsen_SMH_2004-03-30_page-1.pdf",
+            "publisher": "Sydney Morning Herald, The (Australia)"
+          },
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1053836C722D1481",
+            "publisher": "Sydney Morning Herald, The (Australia)"
+          }
+        ]
       },
       {
         "date": "2004-04-04",
@@ -38121,7 +38327,23 @@
         "tpp_lnp": 47,
         "tpp_alp": 53,
         "dateStart": "2004-04-23",
-        "sample": 1411
+        "sample": 1411,
+        "published": "2004-04-28",
+        "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F102697A519D8CA6B",
+        "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F102697A519D8CA6B",
+        "sourceNote": "Tax cuts not an automatic winner: poll - AGE POLL, Age, The (Melbourne, Australia), 2004-04-28; a contemporary Nielsen report retained as a NewsBank original PDF.",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/ACNielsen_Age_2004-04-28_page-1.pdf",
+            "publisher": "Age, The (Melbourne, Australia)"
+          },
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F102697A519D8CA6B",
+            "publisher": "Age, The (Melbourne, Australia)"
+          }
+        ]
       },
       {
         "date": "2004-05-02",
@@ -38621,7 +38843,23 @@
         "tpp_lnp": 51,
         "tpp_alp": 49,
         "dateStart": "2004-09-14",
-        "sample": 1408
+        "sample": 1408,
+        "published": "2004-09-18",
+        "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10562075473FAEFF",
+        "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10562075473FAEFF",
+        "sourceNote": "AgePoll puts Coalition on top by a nose, Age, The (Melbourne, Australia), 2004-09-18; a contemporary Nielsen report retained as a NewsBank original PDF.",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/ACNielsen_Age_2004-09-18_page-1.pdf",
+            "publisher": "Age, The (Melbourne, Australia)"
+          },
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10562075473FAEFF",
+            "publisher": "Age, The (Melbourne, Australia)"
+          }
+        ]
       },
       {
         "date": "2004-09-16",
@@ -38693,7 +38931,23 @@
         "tpp_lnp": 54,
         "tpp_alp": 46,
         "dateStart": "2004-09-21",
-        "sample": 1417
+        "sample": 1417,
+        "published": "2004-09-25",
+        "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1056207EED4D1A75",
+        "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1056207EED4D1A75",
+        "sourceNote": "Coalition, Howard surge ahead - Election 2004 - AGEPOLL, Age, The (Melbourne, Australia), 2004-09-25; a contemporary Nielsen report retained as a NewsBank original PDF.",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/ACNielsen_Age_2004-09-25_page-8.pdf",
+            "publisher": "Age, The (Melbourne, Australia)"
+          },
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1056207EED4D1A75",
+            "publisher": "Age, The (Melbourne, Australia)"
+          }
+        ]
       },
       {
         "date": "2004-09-26",
@@ -38971,7 +39225,23 @@
         "tpp_lnp": 57,
         "tpp_alp": 43,
         "dateStart": "2005-01-21",
-        "sample": 1413
+        "sample": 1413,
+        "published": "2005-01-24",
+        "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F107CF121F932C5CD",
+        "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F107CF121F932C5CD",
+        "sourceNote": "Beazley leads, but PM dominant, Age, The (Melbourne, Australia), 2005-01-24; a contemporary Nielsen report retained as a NewsBank original PDF.",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/ACNielsen_Age_2005-01-24_page-1.pdf",
+            "publisher": "Age, The (Melbourne, Australia)"
+          },
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F107CF121F932C5CD",
+            "publisher": "Age, The (Melbourne, Australia)"
+          }
+        ]
       },
       {
         "date": "2005-01-23",
@@ -39177,7 +39447,23 @@
         "tpp_lnp": 48,
         "tpp_alp": 52,
         "dateStart": "2005-04-08",
-        "sample": 1384
+        "sample": 1384,
+        "published": "2005-04-12",
+        "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1096A93D139A7CB3",
+        "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1096A93D139A7CB3",
+        "sourceNote": "Voters back Howard over Costello, Age, The (Melbourne, Australia), 2005-04-12; a contemporary Nielsen report retained as a NewsBank original PDF.",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/ACNielsen_Age_2005-04-12_page-1.pdf",
+            "publisher": "Age, The (Melbourne, Australia)"
+          },
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1096A93D139A7CB3",
+            "publisher": "Age, The (Melbourne, Australia)"
+          }
+        ]
       },
       {
         "date": "2005-04-17",
@@ -39453,7 +39739,23 @@
         "tpp_lnp": 48,
         "tpp_alp": 52,
         "dateStart": "2005-07-29",
-        "sample": 1428
+        "sample": 1428,
+        "published": "2005-08-02",
+        "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10BB91B40240C458",
+        "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10BB91B40240C458",
+        "sourceNote": "Beazley slips as voters give nod to Carr, Age, The (Melbourne, Australia), 2005-08-02; a contemporary Nielsen report retained as a NewsBank original PDF.",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/ACNielsen_Age_2005-08-02_page-1.pdf",
+            "publisher": "Age, The (Melbourne, Australia)"
+          },
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10BB91B40240C458",
+            "publisher": "Age, The (Melbourne, Australia)"
+          }
+        ]
       },
       {
         "date": "2005-08-07",
@@ -39518,7 +39820,23 @@
         "tpp_lnp": 50,
         "tpp_alp": 50,
         "dateStart": "2005-08-26",
-        "sample": 1360
+        "sample": 1360,
+        "published": "2005-08-30",
+        "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10C4D58BF36B44E0",
+        "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10C4D58BF36B44E0",
+        "sourceNote": "Labor fortunes plunge as Beazley form fades, Age, The (Melbourne, Australia), 2005-08-30; a contemporary Nielsen report retained as a NewsBank original PDF.",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/ACNielsen_Age_2005-08-30_page-1.pdf",
+            "publisher": "Age, The (Melbourne, Australia)"
+          },
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10C4D58BF36B44E0",
+            "publisher": "Age, The (Melbourne, Australia)"
+          }
+        ]
       },
       {
         "date": "2005-09-04",
@@ -39594,7 +39912,23 @@
         "tpp_lnp": 51,
         "tpp_alp": 49,
         "dateStart": "2005-09-22",
-        "sample": 1418
+        "sample": 1418,
+        "published": "2005-09-27",
+        "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10CE29334A96D4A8",
+        "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10CE29334A96D4A8",
+        "sourceNote": "Beazley sinks to record poll low - Voters warming to Gillard, Age, The (Melbourne, Australia), 2005-09-27; a contemporary Nielsen report retained as a NewsBank original PDF.",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/ACNielsen_Age_2005-09-27_page-1.pdf",
+            "publisher": "Age, The (Melbourne, Australia)"
+          },
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10CE29334A96D4A8",
+            "publisher": "Age, The (Melbourne, Australia)"
+          }
+        ]
       },
       {
         "date": "2005-10-02",
@@ -39659,7 +39993,23 @@
         "tpp_lnp": 48,
         "tpp_alp": 52,
         "dateStart": "2005-10-20",
-        "sample": 1409
+        "sample": 1409,
+        "published": "2005-10-25",
+        "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10D76F12A9192228",
+        "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10D76F12A9192228",
+        "sourceNote": "Voters oppose 'shoot to kill' power, Age, The (Melbourne, Australia), 2005-10-25; a contemporary Nielsen report retained as a NewsBank original PDF.",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/ACNielsen_Age_2005-10-25_page-1.pdf",
+            "publisher": "Age, The (Melbourne, Australia)"
+          },
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10D76F12A9192228",
+            "publisher": "Age, The (Melbourne, Australia)"
+          }
+        ]
       },
       {
         "date": "2005-10-30",
@@ -39827,7 +40177,23 @@
         "tpp_lnp": 45,
         "tpp_alp": 55,
         "dateStart": "2005-12-16",
-        "sample": 1423
+        "sample": 1423,
+        "published": "2005-12-20",
+        "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10E9AFD29B299530",
+        "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10E9AFD29B299530",
+        "sourceNote": "Howard weathers the voters' storm, Sydney Morning Herald, The (Australia), 2005-12-20; a contemporary Nielsen report retained as a NewsBank original PDF.",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/ACNielsen_SMH_2005-12-20_page-8.pdf",
+            "publisher": "Sydney Morning Herald, The (Australia)"
+          },
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10E9AFD29B299530",
+            "publisher": "Sydney Morning Herald, The (Australia)"
+          }
+        ]
       },
       {
         "date": "2006-01-15",
@@ -39892,7 +40258,23 @@
         "tpp_lnp": 51,
         "tpp_alp": 49,
         "dateStart": "2006-01-26",
-        "sample": 1325
+        "sample": 1325,
+        "published": "2006-01-31",
+        "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10F7899399655F90",
+        "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10F7899399655F90",
+        "sourceNote": "Coalition pulls ahead as voters back Howard to stay on for the long haul, Age, The (Melbourne, Australia), 2006-01-31; a contemporary Nielsen report retained as a NewsBank original PDF.",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/ACNielsen_Age_2006-01-31_page-1.pdf",
+            "publisher": "Age, The (Melbourne, Australia)"
+          },
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10F7899399655F90",
+            "publisher": "Age, The (Melbourne, Australia)"
+          }
+        ]
       },
       {
         "date": "2006-02-05",
@@ -39957,7 +40339,23 @@
         "tpp_lnp": 48,
         "tpp_alp": 52,
         "dateStart": "2006-02-23",
-        "sample": 1399
+        "sample": 1399,
+        "published": "2006-02-28",
+        "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1100C72B8A7B3A40",
+        "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1100C72B8A7B3A40",
+        "sourceNote": "70% reject denials by Coalition on wheat scandal - Former AWB chief claims he can't remember kickback conversations, Age, The (Melbourne, Australia), 2006-02-28; a contemporary Nielsen report retained as a NewsBank original PDF.",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/ACNielsen_Age_2006-02-28_page-1.pdf",
+            "publisher": "Age, The (Melbourne, Australia)"
+          },
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1100C72B8A7B3A40",
+            "publisher": "Age, The (Melbourne, Australia)"
+          }
+        ]
       },
       {
         "date": "2006-03-05",
@@ -40022,7 +40420,23 @@
         "tpp_lnp": 50,
         "tpp_alp": 50,
         "dateStart": "2006-03-23",
-        "sample": 1442
+        "sample": 1442,
+        "published": "2006-03-28",
+        "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F110A2DD10AB69590",
+        "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F110A2DD10AB69590",
+        "sourceNote": "Beazley flops in poll as Blair hits Iraq policy - AGE POLL, Age, The (Melbourne, Australia), 2006-03-28; a contemporary Nielsen report retained as a NewsBank original PDF.",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/ACNielsen_Age_2006-03-28_page-1.pdf",
+            "publisher": "Age, The (Melbourne, Australia)"
+          },
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F110A2DD10AB69590",
+            "publisher": "Age, The (Melbourne, Australia)"
+          }
+        ]
       },
       {
         "date": "2006-04-02",
@@ -40072,7 +40486,23 @@
         "tpp_lnp": 49,
         "tpp_alp": 51,
         "dateStart": "2006-04-20",
-        "sample": 1189
+        "sample": 1189,
+        "published": "2006-04-24",
+        "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1112E5F312044248",
+        "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1112E5F312044248",
+        "sourceNote": "Voters don't believe PM on kickbacks - Beazley approval rating hits another low, Age, The (Melbourne, Australia), 2006-04-24; a contemporary Nielsen report retained as a NewsBank original PDF.",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/ACNielsen_Age_2006-04-24_page-1.pdf",
+            "publisher": "Age, The (Melbourne, Australia)"
+          },
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1112E5F312044248",
+            "publisher": "Age, The (Melbourne, Australia)"
+          }
+        ]
       },
       {
         "date": "2006-04-30",
@@ -40148,7 +40578,23 @@
         "tpp_lnp": 46,
         "tpp_alp": 54,
         "dateStart": "2006-05-18",
-        "sample": 1427
+        "sample": 1427,
+        "published": "2006-05-22",
+        "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F111C1D6EA7E224E0",
+        "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F111C1D6EA7E224E0",
+        "sourceNote": "ALP vote up as Beazley's rating lifts - · Voters want petrol excise reduced, Age, The (Melbourne, Australia), 2006-05-22; a contemporary Nielsen report retained as a NewsBank original PDF.",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/ACNielsen_Age_2006-05-22_page-1.pdf",
+            "publisher": "Age, The (Melbourne, Australia)"
+          },
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F111C1D6EA7E224E0",
+            "publisher": "Age, The (Melbourne, Australia)"
+          }
+        ]
       },
       {
         "date": "2006-05-28",
@@ -40198,7 +40644,23 @@
         "tpp_lnp": 49,
         "tpp_alp": 51,
         "dateStart": "2006-06-15",
-        "sample": 1425
+        "sample": 1425,
+        "published": "2006-06-19",
+        "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11255CDC5D6BCCA0",
+        "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11255CDC5D6BCCA0",
+        "sourceNote": "Labor vote falls in spite of IR battle - · Howard approval up, Beazley clings to gains, Age, The (Melbourne, Australia), 2006-06-19; a contemporary Nielsen report retained as a NewsBank original PDF.",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/ACNielsen_Age_2006-06-19_page-1.pdf",
+            "publisher": "Age, The (Melbourne, Australia)"
+          },
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11255CDC5D6BCCA0",
+            "publisher": "Age, The (Melbourne, Australia)"
+          }
+        ]
       },
       {
         "date": "2006-06-18",
@@ -41075,7 +41537,23 @@
         "tpp_lnp": 43,
         "tpp_alp": 57,
         "dateStart": "2007-06-14",
-        "sample": 1403
+        "sample": 1403,
+        "published": "2007-06-19",
+        "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F119DAD71B11A8A98",
+        "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F119DAD71B11A8A98",
+        "sourceNote": "PM holds lead with companies, Age, The (Melbourne, Australia), 2007-06-19; a contemporary Nielsen report retained as a NewsBank original PDF.",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/ACNielsen_Age_2007-06-19_page-3.pdf",
+            "publisher": "Age, The (Melbourne, Australia)"
+          },
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F119DAD71B11A8A98",
+            "publisher": "Age, The (Melbourne, Australia)"
+          }
+        ]
       },
       {
         "date": "2007-06-17",
@@ -41151,7 +41629,23 @@
         "tpp_lnp": 42,
         "tpp_alp": 58,
         "dateStart": "2007-07-12",
-        "sample": 1412
+        "sample": 1412,
+        "published": "2007-07-16",
+        "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11A693E3314DCF98",
+        "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11A693E3314DCF98",
+        "sourceNote": "Rudd keeps whopping lead in polls Tax cuts, security issues fail to boost Coalition - AGE POLL, Age, The (Melbourne, Australia), 2007-07-16; a contemporary Nielsen report retained as a NewsBank original PDF.",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/ACNielsen_Age_2007-07-16_page-1.pdf",
+            "publisher": "Age, The (Melbourne, Australia)"
+          },
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11A693E3314DCF98",
+            "publisher": "Age, The (Melbourne, Australia)"
+          }
+        ]
       },
       {
         "date": "2007-07-15",
@@ -41227,7 +41721,23 @@
         "tpp_lnp": 45,
         "tpp_alp": 55,
         "dateStart": "2007-08-09",
-        "sample": 1410
+        "sample": 1410,
+        "published": "2007-08-13",
+        "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11AFD052C9CE0280",
+        "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11AFD052C9CE0280",
+        "sourceNote": "Howard's back in the game - Voters trim Labor's big lead, Sydney Morning Herald, The (Australia), 2007-08-13; a contemporary Nielsen report retained as a NewsBank original PDF.",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/ACNielsen_SMH_2007-08-13_page-1.pdf",
+            "publisher": "Sydney Morning Herald, The (Australia)"
+          },
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11AFD052C9CE0280",
+            "publisher": "Sydney Morning Herald, The (Australia)"
+          }
+        ]
       },
       {
         "date": "2007-08-12",

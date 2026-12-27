@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/10D76F12A9192228",
+  "title": "Voters oppose 'shoot to kill' power",
+  "published": "October 25, 2005",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10D76F12A9192228",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2005-10-25_page-1.pdf",
+  "captureSha256": "24ebeff5b8c342166e7938de4f5703bc06c15928fda757999959cd7f53ebf1ab",
+  "pdfSha256": "24ebeff5b8c342166e7938de4f5703bc06c15928fda757999959cd7f53ebf1ab",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2005-10-25_page-1.txt",
+  "bodyTextSha256": "7ee526884df717946ecaddeabe79ab6945bcc681b0189bf68790107e7c8c0c58"
+}

@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/10F7899399655F90",
+  "title": "Coalition pulls ahead as voters back Howard to stay on for the long haul",
+  "published": "January 31, 2006",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F10F7899399655F90",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2006-01-31_page-1.pdf",
+  "captureSha256": "941bc864f9258bc66d0d060d142884cd242b9d3aab42aad5e5b83c0ccb4c2568",
+  "pdfSha256": "941bc864f9258bc66d0d060d142884cd242b9d3aab42aad5e5b83c0ccb4c2568",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_Age_2006-01-31_page-1.txt",
+  "bodyTextSha256": "1b93531a98b3d18c44dd9ef578f22e1d0aed7e3412dfbabefc7c389c07ba4079"
+}

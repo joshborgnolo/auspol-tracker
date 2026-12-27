@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/1053B4BE8B23B5D8",
+  "title": "Crean's Labor hits 100-year low",
+  "published": "May 6, 2003",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "2",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1053B4BE8B23B5D8",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2003-05-06_page-2.pdf",
+  "captureSha256": "6a4ae7497dbcc151999f6d13b9eb54a56be6c174adb10908a27b09bb15d11b7f",
+  "pdfSha256": "6a4ae7497dbcc151999f6d13b9eb54a56be6c174adb10908a27b09bb15d11b7f",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2003-05-06_page-2.txt",
+  "bodyTextSha256": "087984558e1d88ed8b73208e6d2043257a8b1136a929b775941be1bedc39544e"
+}
