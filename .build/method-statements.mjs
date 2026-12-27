@@ -76,7 +76,7 @@ function sidecar(url) {
   if (!sidecars) {
     sidecars = new Map();
     for (const [dir, key] of [["redbridge-src", "pdfUrl"], ["ipsos-src", "pdf"], ["foxhedgehog-src", "method"]])
-      for (const f of readdirSync(join(HERE, dir)).filter((x) => x.endsWith(".json"))) {
+      for (const f of (existsSync(join(HERE, dir)) ? readdirSync(join(HERE, dir)) : []).filter((x) => x.endsWith(".json"))) {
         const j = JSON.parse(readFileSync(join(HERE, dir, f), "utf8")), stem = f.replace(/\.json$/, "");
         if (j[key]) sidecars.set(j[key], { text: read(dir, stem + (key === "method" ? "-method.txt" : ".txt")), year: +(j.date || "").slice(0, 4) || null });
       }
