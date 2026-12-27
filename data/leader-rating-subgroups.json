@@ -1,5 +1,5 @@
 {
-  "_about": "Federal leader-rating subpopulation tables, deterministically rebuilt by .build/leader-rating-subgroups.mjs from the cited pollster sources. House-specific questions and response schemas are preserved; performance approval, approval, favourability and positive/neutral/negative opinion are not interchangeable as levels. No inferred subgroup bases or missing gross cells. This term's waves are read by .build/data-step/leader-groups.mjs, as each group's gap from all voters in the same poll, for the leadership page's groups; earlier terms' are stored only.",
+  "_about": "Federal leader-rating subpopulation tables, deterministically rebuilt by .build/leader-rating-subgroups.mjs from the cited pollster sources. House-specific questions and response schemas are preserved; performance approval, approval, satisfaction, favourability and positive/neutral/negative opinion are not interchangeable as levels. No inferred subgroup bases or missing gross cells. This term's waves are read by .build/data-step/leader-groups.mjs, as each group's gap from all voters in the same poll, for the leadership page's groups; earlier terms' are stored only. Newspoll here is 2013 to 2025; its quarters since the 2025 election are in data/newspoll-quarterly-leadership.json.",
   "houses": [
     {
       "house": "Resolve",
@@ -79,6 +79,19 @@
       ],
       "firstDate": "2008-09-20",
       "lastDate": "2014-03-15"
+    },
+    {
+      "house": "Newspoll",
+      "waves": 17,
+      "leaders": 34,
+      "people": 7,
+      "nationalObservations": 34,
+      "subgroupObservations": 572,
+      "measures": [
+        "satisfaction"
+      ],
+      "firstDate": "2013-09-05",
+      "lastDate": "2024-09-20"
     }
   ],
   "waves": [
@@ -78744,6 +78757,4001 @@
                 "approve": 33,
                 "disapprove": 57,
                 "dontKnow": 9
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "house": "Newspoll",
+      "pollster": "Newspoll",
+      "date": "2013-09-05",
+      "dateStart": "2013-09-03",
+      "sample": 2511,
+      "sampleEff": null,
+      "article": null,
+      "measure": "satisfaction",
+      "question": "Are you satisfied or dissatisfied with the way the leader is doing his job as Prime Minister (Leader of the Opposition)?",
+      "leaders": [
+        {
+          "leader": "rudd",
+          "name": "Kevin Rudd",
+          "roleAtWave": "Prime Minister",
+          "source": {
+            "kind": "table",
+            "url": "https://web.archive.org/web/20140112042354/http://resources.news.com.au/files/2013/12/28/1226790/997138-aus-newspoll-fed-cume-dec-13.pdf"
+          },
+          "total": {
+            "satisfied": 33,
+            "dissatisfied": 58,
+            "uncommitted": 9
+          },
+          "dims": {
+            "state": {
+              "NSW": {
+                "satisfied": 33,
+                "dissatisfied": 56,
+                "uncommitted": 11
+              },
+              "Vic": {
+                "satisfied": 33,
+                "dissatisfied": 59,
+                "uncommitted": 8
+              },
+              "Qld": {
+                "satisfied": 35,
+                "dissatisfied": 58,
+                "uncommitted": 7
+              },
+              "SA": {
+                "satisfied": 32,
+                "dissatisfied": 60,
+                "uncommitted": 8
+              },
+              "WA": {
+                "satisfied": 29,
+                "dissatisfied": 61,
+                "uncommitted": 10
+              }
+            },
+            "gender": {
+              "Men": {
+                "satisfied": 33,
+                "dissatisfied": 59,
+                "uncommitted": 8
+              },
+              "Women": {
+                "satisfied": 34,
+                "dissatisfied": 56,
+                "uncommitted": 10
+              }
+            },
+            "age": {
+              "18–34": {
+                "satisfied": 44,
+                "dissatisfied": 43,
+                "uncommitted": 13
+              },
+              "35–49": {
+                "satisfied": 31,
+                "dissatisfied": 59,
+                "uncommitted": 10
+              },
+              "50+": {
+                "satisfied": 29,
+                "dissatisfied": 65,
+                "uncommitted": 6
+              }
+            },
+            "location": {
+              "Five capital cities": {
+                "satisfied": 34,
+                "dissatisfied": 57,
+                "uncommitted": 9
+              },
+              "Elsewhere": {
+                "satisfied": 33,
+                "dissatisfied": 58,
+                "uncommitted": 9
+              }
+            }
+          }
+        },
+        {
+          "leader": "abbott",
+          "name": "Tony Abbott",
+          "roleAtWave": "Leader of the Opposition",
+          "source": {
+            "kind": "table",
+            "url": "https://web.archive.org/web/20140112042354/http://resources.news.com.au/files/2013/12/28/1226790/997138-aus-newspoll-fed-cume-dec-13.pdf"
+          },
+          "total": {
+            "satisfied": 44,
+            "dissatisfied": 50,
+            "uncommitted": 6
+          },
+          "dims": {
+            "state": {
+              "NSW": {
+                "satisfied": 46,
+                "dissatisfied": 46,
+                "uncommitted": 8
+              },
+              "Vic": {
+                "satisfied": 39,
+                "dissatisfied": 56,
+                "uncommitted": 5
+              },
+              "Qld": {
+                "satisfied": 48,
+                "dissatisfied": 47,
+                "uncommitted": 5
+              },
+              "SA": {
+                "satisfied": 46,
+                "dissatisfied": 50,
+                "uncommitted": 4
+              },
+              "WA": {
+                "satisfied": 43,
+                "dissatisfied": 48,
+                "uncommitted": 9
+              }
+            },
+            "gender": {
+              "Men": {
+                "satisfied": 48,
+                "dissatisfied": 46,
+                "uncommitted": 6
+              },
+              "Women": {
+                "satisfied": 40,
+                "dissatisfied": 53,
+                "uncommitted": 7
+              }
+            },
+            "age": {
+              "18–34": {
+                "satisfied": 36,
+                "dissatisfied": 55,
+                "uncommitted": 9
+              },
+              "35–49": {
+                "satisfied": 42,
+                "dissatisfied": 51,
+                "uncommitted": 7
+              },
+              "50+": {
+                "satisfied": 49,
+                "dissatisfied": 46,
+                "uncommitted": 5
+              }
+            },
+            "location": {
+              "Five capital cities": {
+                "satisfied": 42,
+                "dissatisfied": 51,
+                "uncommitted": 7
+              },
+              "Elsewhere": {
+                "satisfied": 46,
+                "dissatisfied": 48,
+                "uncommitted": 6
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "house": "Newspoll",
+      "pollster": "Newspoll (pooled)",
+      "date": "2013-12-08",
+      "dateStart": "2013-10-25",
+      "sample": 4564,
+      "sampleEff": null,
+      "article": null,
+      "measure": "satisfaction",
+      "question": "Are you satisfied or dissatisfied with the way the leader is doing his job as Prime Minister (Leader of the Opposition)?",
+      "leaders": [
+        {
+          "leader": "abbott",
+          "name": "Tony Abbott",
+          "roleAtWave": "Prime Minister",
+          "source": {
+            "kind": "table",
+            "url": "https://web.archive.org/web/20140112042354/http://resources.news.com.au/files/2013/12/28/1226790/997138-aus-newspoll-fed-cume-dec-13.pdf"
+          },
+          "total": {
+            "satisfied": 43,
+            "dissatisfied": 40,
+            "uncommitted": 17
+          },
+          "dims": {
+            "state": {
+              "NSW": {
+                "satisfied": 45,
+                "dissatisfied": 38,
+                "uncommitted": 17
+              },
+              "Vic": {
+                "satisfied": 40,
+                "dissatisfied": 44,
+                "uncommitted": 16
+              },
+              "Qld": {
+                "satisfied": 47,
+                "dissatisfied": 37,
+                "uncommitted": 16
+              },
+              "SA": {
+                "satisfied": 41,
+                "dissatisfied": 39,
+                "uncommitted": 20
+              },
+              "WA": {
+                "satisfied": 41,
+                "dissatisfied": 39,
+                "uncommitted": 20
+              }
+            },
+            "gender": {
+              "Men": {
+                "satisfied": 46,
+                "dissatisfied": 38,
+                "uncommitted": 16
+              },
+              "Women": {
+                "satisfied": 41,
+                "dissatisfied": 41,
+                "uncommitted": 18
+              }
+            },
+            "age": {
+              "18–34": {
+                "satisfied": 39,
+                "dissatisfied": 42,
+                "uncommitted": 19
+              },
+              "35–49": {
+                "satisfied": 42,
+                "dissatisfied": 39,
+                "uncommitted": 19
+              },
+              "50+": {
+                "satisfied": 48,
+                "dissatisfied": 38,
+                "uncommitted": 14
+              }
+            },
+            "location": {
+              "Five capital cities": {
+                "satisfied": 43,
+                "dissatisfied": 40,
+                "uncommitted": 17
+              },
+              "Elsewhere": {
+                "satisfied": 45,
+                "dissatisfied": 38,
+                "uncommitted": 17
+              }
+            }
+          }
+        },
+        {
+          "leader": "shorten",
+          "name": "Bill Shorten",
+          "roleAtWave": "Leader of the Opposition",
+          "source": {
+            "kind": "table",
+            "url": "https://web.archive.org/web/20140112042354/http://resources.news.com.au/files/2013/12/28/1226790/997138-aus-newspoll-fed-cume-dec-13.pdf"
+          },
+          "total": {
+            "satisfied": 38,
+            "dissatisfied": 25,
+            "uncommitted": 37
+          },
+          "dims": {
+            "state": {
+              "NSW": {
+                "satisfied": 40,
+                "dissatisfied": 24,
+                "uncommitted": 36
+              },
+              "Vic": {
+                "satisfied": 38,
+                "dissatisfied": 27,
+                "uncommitted": 35
+              },
+              "Qld": {
+                "satisfied": 35,
+                "dissatisfied": 27,
+                "uncommitted": 38
+              },
+              "SA": {
+                "satisfied": 38,
+                "dissatisfied": 26,
+                "uncommitted": 36
+              },
+              "WA": {
+                "satisfied": 38,
+                "dissatisfied": 21,
+                "uncommitted": 41
+              }
+            },
+            "gender": {
+              "Men": {
+                "satisfied": 39,
+                "dissatisfied": 27,
+                "uncommitted": 34
+              },
+              "Women": {
+                "satisfied": 38,
+                "dissatisfied": 23,
+                "uncommitted": 39
+              }
+            },
+            "age": {
+              "18–34": {
+                "satisfied": 37,
+                "dissatisfied": 21,
+                "uncommitted": 42
+              },
+              "35–49": {
+                "satisfied": 37,
+                "dissatisfied": 25,
+                "uncommitted": 38
+              },
+              "50+": {
+                "satisfied": 39,
+                "dissatisfied": 29,
+                "uncommitted": 32
+              }
+            },
+            "location": {
+              "Five capital cities": {
+                "satisfied": 39,
+                "dissatisfied": 25,
+                "uncommitted": 36
+              },
+              "Elsewhere": {
+                "satisfied": 37,
+                "dissatisfied": 25,
+                "uncommitted": 38
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "house": "Newspoll",
+      "pollster": "Newspoll (pooled)",
+      "date": "2015-06-14",
+      "dateStart": "2015-04-10",
+      "sample": 5771,
+      "sampleEff": null,
+      "article": null,
+      "measure": "satisfaction",
+      "question": "Are you satisfied or dissatisfied with the way the leader is doing his job as Prime Minister (Leader of the Opposition)?",
+      "leaders": [
+        {
+          "leader": "abbott",
+          "name": "Tony Abbott",
+          "roleAtWave": "Prime Minister",
+          "source": {
+            "kind": "table",
+            "url": "https://web.archive.org/web/20160327221117/http://resources.news.com.au/files/2016/03/27/1227804/788150-160328newspoll.pdf"
+          },
+          "total": {
+            "satisfied": 35,
+            "dissatisfied": 56,
+            "uncommitted": 9
+          },
+          "dims": {
+            "state": {
+              "NSW": {
+                "satisfied": 38,
+                "dissatisfied": 54,
+                "uncommitted": 8
+              },
+              "Vic": {
+                "satisfied": 31,
+                "dissatisfied": 61,
+                "uncommitted": 8
+              },
+              "Qld": {
+                "satisfied": 41,
+                "dissatisfied": 48,
+                "uncommitted": 11
+              },
+              "SA": {
+                "satisfied": 33,
+                "dissatisfied": 60,
+                "uncommitted": 7
+              },
+              "WA": {
+                "satisfied": 31,
+                "dissatisfied": 59,
+                "uncommitted": 10
+              }
+            },
+            "gender": {
+              "Men": {
+                "satisfied": 36,
+                "dissatisfied": 57,
+                "uncommitted": 7
+              },
+              "Women": {
+                "satisfied": 35,
+                "dissatisfied": 55,
+                "uncommitted": 10
+              }
+            },
+            "age": {
+              "18–34": {
+                "satisfied": 29,
+                "dissatisfied": 60,
+                "uncommitted": 11
+              },
+              "35–49": {
+                "satisfied": 35,
+                "dissatisfied": 57,
+                "uncommitted": 8
+              },
+              "50+": {
+                "satisfied": 41,
+                "dissatisfied": 52,
+                "uncommitted": 7
+              }
+            },
+            "location": {
+              "Five capital cities": {
+                "satisfied": 33,
+                "dissatisfied": 59,
+                "uncommitted": 8
+              },
+              "Elsewhere": {
+                "satisfied": 40,
+                "dissatisfied": 51,
+                "uncommitted": 9
+              }
+            }
+          }
+        },
+        {
+          "leader": "shorten",
+          "name": "Bill Shorten",
+          "roleAtWave": "Leader of the Opposition",
+          "source": {
+            "kind": "table",
+            "url": "https://web.archive.org/web/20160327221117/http://resources.news.com.au/files/2016/03/27/1227804/788150-160328newspoll.pdf"
+          },
+          "total": {
+            "satisfied": 33,
+            "dissatisfied": 50,
+            "uncommitted": 17
+          },
+          "dims": {
+            "state": {
+              "NSW": {
+                "satisfied": 30,
+                "dissatisfied": 53,
+                "uncommitted": 17
+              },
+              "Vic": {
+                "satisfied": 32,
+                "dissatisfied": 50,
+                "uncommitted": 18
+              },
+              "Qld": {
+                "satisfied": 35,
+                "dissatisfied": 47,
+                "uncommitted": 18
+              },
+              "SA": {
+                "satisfied": 38,
+                "dissatisfied": 47,
+                "uncommitted": 15
+              },
+              "WA": {
+                "satisfied": 31,
+                "dissatisfied": 51,
+                "uncommitted": 18
+              }
+            },
+            "gender": {
+              "Men": {
+                "satisfied": 32,
+                "dissatisfied": 54,
+                "uncommitted": 14
+              },
+              "Women": {
+                "satisfied": 33,
+                "dissatisfied": 47,
+                "uncommitted": 20
+              }
+            },
+            "age": {
+              "18–34": {
+                "satisfied": 35,
+                "dissatisfied": 40,
+                "uncommitted": 25
+              },
+              "35–49": {
+                "satisfied": 32,
+                "dissatisfied": 52,
+                "uncommitted": 16
+              },
+              "50+": {
+                "satisfied": 31,
+                "dissatisfied": 56,
+                "uncommitted": 13
+              }
+            },
+            "location": {
+              "Five capital cities": {
+                "satisfied": 31,
+                "dissatisfied": 52,
+                "uncommitted": 17
+              },
+              "Elsewhere": {
+                "satisfied": 35,
+                "dissatisfied": 48,
+                "uncommitted": 17
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "house": "Newspoll",
+      "pollster": "Newspoll (pooled)",
+      "date": "2015-09-20",
+      "dateStart": "2015-07-04",
+      "sample": 8357,
+      "sampleEff": null,
+      "article": null,
+      "measure": "satisfaction",
+      "question": "Are you satisfied or dissatisfied with the way the leader is doing his job as Prime Minister (Leader of the Opposition)?",
+      "leaders": [
+        {
+          "leader": "abbott",
+          "name": "Tony Abbott",
+          "roleAtWave": "Prime Minister",
+          "source": {
+            "kind": "table",
+            "url": "https://web.archive.org/web/20160327221117/http://resources.news.com.au/files/2016/03/27/1227804/788150-160328newspoll.pdf"
+          },
+          "total": {
+            "satisfied": 32,
+            "dissatisfied": 61,
+            "uncommitted": 7
+          },
+          "dims": {
+            "state": {
+              "NSW": {
+                "satisfied": 37,
+                "dissatisfied": 57,
+                "uncommitted": 6
+              },
+              "Vic": {
+                "satisfied": 29,
+                "dissatisfied": 65,
+                "uncommitted": 6
+              },
+              "Qld": {
+                "satisfied": 33,
+                "dissatisfied": 60,
+                "uncommitted": 7
+              },
+              "SA": {
+                "satisfied": 27,
+                "dissatisfied": 68,
+                "uncommitted": 5
+              },
+              "WA": {
+                "satisfied": 27,
+                "dissatisfied": 66,
+                "uncommitted": 7
+              }
+            },
+            "gender": {
+              "Men": {
+                "satisfied": 35,
+                "dissatisfied": 59,
+                "uncommitted": 6
+              },
+              "Women": {
+                "satisfied": 29,
+                "dissatisfied": 63,
+                "uncommitted": 8
+              }
+            },
+            "age": {
+              "18–34": {
+                "satisfied": 30,
+                "dissatisfied": 61,
+                "uncommitted": 9
+              },
+              "35–49": {
+                "satisfied": 29,
+                "dissatisfied": 65,
+                "uncommitted": 6
+              },
+              "50+": {
+                "satisfied": 35,
+                "dissatisfied": 59,
+                "uncommitted": 6
+              }
+            },
+            "location": {
+              "Five capital cities": {
+                "satisfied": 31,
+                "dissatisfied": 62,
+                "uncommitted": 7
+              },
+              "Elsewhere": {
+                "satisfied": 33,
+                "dissatisfied": 60,
+                "uncommitted": 7
+              }
+            }
+          }
+        },
+        {
+          "leader": "shorten",
+          "name": "Bill Shorten",
+          "roleAtWave": "Leader of the Opposition",
+          "source": {
+            "kind": "table",
+            "url": "https://web.archive.org/web/20160327221117/http://resources.news.com.au/files/2016/03/27/1227804/788150-160328newspoll.pdf"
+          },
+          "total": {
+            "satisfied": 30,
+            "dissatisfied": 56,
+            "uncommitted": 14
+          },
+          "dims": {
+            "state": {
+              "NSW": {
+                "satisfied": 29,
+                "dissatisfied": 57,
+                "uncommitted": 14
+              },
+              "Vic": {
+                "satisfied": 31,
+                "dissatisfied": 54,
+                "uncommitted": 15
+              },
+              "Qld": {
+                "satisfied": 29,
+                "dissatisfied": 57,
+                "uncommitted": 14
+              },
+              "SA": {
+                "satisfied": 32,
+                "dissatisfied": 54,
+                "uncommitted": 14
+              },
+              "WA": {
+                "satisfied": 28,
+                "dissatisfied": 58,
+                "uncommitted": 14
+              }
+            },
+            "gender": {
+              "Men": {
+                "satisfied": 31,
+                "dissatisfied": 59,
+                "uncommitted": 10
+              },
+              "Women": {
+                "satisfied": 29,
+                "dissatisfied": 54,
+                "uncommitted": 17
+              }
+            },
+            "age": {
+              "18–34": {
+                "satisfied": 33,
+                "dissatisfied": 47,
+                "uncommitted": 20
+              },
+              "35–49": {
+                "satisfied": 30,
+                "dissatisfied": 56,
+                "uncommitted": 14
+              },
+              "50+": {
+                "satisfied": 27,
+                "dissatisfied": 63,
+                "uncommitted": 10
+              }
+            },
+            "location": {
+              "Five capital cities": {
+                "satisfied": 31,
+                "dissatisfied": 55,
+                "uncommitted": 14
+              },
+              "Elsewhere": {
+                "satisfied": 28,
+                "dissatisfied": 59,
+                "uncommitted": 13
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "house": "Newspoll",
+      "pollster": "Newspoll (pooled)",
+      "date": "2015-12-06",
+      "dateStart": "2015-10-09",
+      "sample": null,
+      "sampleEff": null,
+      "article": null,
+      "measure": "satisfaction",
+      "question": "Are you satisfied or dissatisfied with the way the leader is doing his job as Prime Minister (Leader of the Opposition)?",
+      "leaders": [
+        {
+          "leader": "turnbull",
+          "name": "Malcolm Turnbull",
+          "roleAtWave": "Prime Minister",
+          "source": {
+            "kind": "table",
+            "url": "https://web.archive.org/web/20160327221117/http://resources.news.com.au/files/2016/03/27/1227804/788150-160328newspoll.pdf"
+          },
+          "total": {
+            "satisfied": 55,
+            "dissatisfied": 25,
+            "uncommitted": 20
+          },
+          "dims": {
+            "state": {
+              "NSW": {
+                "satisfied": 54,
+                "dissatisfied": 26,
+                "uncommitted": 20
+              },
+              "Vic": {
+                "satisfied": 54,
+                "dissatisfied": 25,
+                "uncommitted": 21
+              },
+              "Qld": {
+                "satisfied": 57,
+                "dissatisfied": 24,
+                "uncommitted": 19
+              },
+              "SA": {
+                "satisfied": 56,
+                "dissatisfied": 24,
+                "uncommitted": 20
+              },
+              "WA": {
+                "satisfied": 60,
+                "dissatisfied": 21,
+                "uncommitted": 19
+              }
+            },
+            "gender": {
+              "Men": {
+                "satisfied": 58,
+                "dissatisfied": 25,
+                "uncommitted": 17
+              },
+              "Women": {
+                "satisfied": 53,
+                "dissatisfied": 24,
+                "uncommitted": 23
+              }
+            },
+            "age": {
+              "18–34": {
+                "satisfied": 55,
+                "dissatisfied": 25,
+                "uncommitted": 20
+              },
+              "35–49": {
+                "satisfied": 52,
+                "dissatisfied": 27,
+                "uncommitted": 21
+              },
+              "50+": {
+                "satisfied": 57,
+                "dissatisfied": 24,
+                "uncommitted": 19
+              }
+            },
+            "location": {
+              "Five capital cities": {
+                "satisfied": 56,
+                "dissatisfied": 24,
+                "uncommitted": 20
+              },
+              "Elsewhere": {
+                "satisfied": 54,
+                "dissatisfied": 26,
+                "uncommitted": 20
+              }
+            }
+          }
+        },
+        {
+          "leader": "shorten",
+          "name": "Bill Shorten",
+          "roleAtWave": "Leader of the Opposition",
+          "source": {
+            "kind": "table",
+            "url": "https://web.archive.org/web/20160327221117/http://resources.news.com.au/files/2016/03/27/1227804/788150-160328newspoll.pdf"
+          },
+          "total": {
+            "satisfied": 26,
+            "dissatisfied": 57,
+            "uncommitted": 17
+          },
+          "dims": {
+            "state": {
+              "NSW": {
+                "satisfied": 27,
+                "dissatisfied": 56,
+                "uncommitted": 17
+              },
+              "Vic": {
+                "satisfied": 25,
+                "dissatisfied": 58,
+                "uncommitted": 17
+              },
+              "Qld": {
+                "satisfied": 25,
+                "dissatisfied": 60,
+                "uncommitted": 15
+              },
+              "SA": {
+                "satisfied": 24,
+                "dissatisfied": 55,
+                "uncommitted": 21
+              },
+              "WA": {
+                "satisfied": 29,
+                "dissatisfied": 55,
+                "uncommitted": 16
+              }
+            },
+            "gender": {
+              "Men": {
+                "satisfied": 27,
+                "dissatisfied": 61,
+                "uncommitted": 12
+              },
+              "Women": {
+                "satisfied": 25,
+                "dissatisfied": 54,
+                "uncommitted": 21
+              }
+            },
+            "age": {
+              "18–34": {
+                "satisfied": 30,
+                "dissatisfied": 48,
+                "uncommitted": 22
+              },
+              "35–49": {
+                "satisfied": 26,
+                "dissatisfied": 57,
+                "uncommitted": 17
+              },
+              "50+": {
+                "satisfied": 23,
+                "dissatisfied": 64,
+                "uncommitted": 13
+              }
+            },
+            "location": {
+              "Five capital cities": {
+                "satisfied": 27,
+                "dissatisfied": 56,
+                "uncommitted": 17
+              },
+              "Elsewhere": {
+                "satisfied": 25,
+                "dissatisfied": 59,
+                "uncommitted": 16
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "house": "Newspoll",
+      "pollster": "Newspoll (pooled)",
+      "date": "2016-03-20",
+      "dateStart": "2016-01-28",
+      "sample": 7508,
+      "sampleEff": null,
+      "article": null,
+      "measure": "satisfaction",
+      "question": "Are you satisfied or dissatisfied with the way the leader is doing his job as Prime Minister (Leader of the Opposition)?",
+      "leaders": [
+        {
+          "leader": "turnbull",
+          "name": "Malcolm Turnbull",
+          "roleAtWave": "Prime Minister",
+          "source": {
+            "kind": "table",
+            "url": "https://web.archive.org/web/20160327221117/http://resources.news.com.au/files/2016/03/27/1227804/788150-160328newspoll.pdf"
+          },
+          "total": {
+            "satisfied": 46,
+            "dissatisfied": 38,
+            "uncommitted": 16
+          },
+          "dims": {
+            "state": {
+              "NSW": {
+                "satisfied": 43,
+                "dissatisfied": 41,
+                "uncommitted": 16
+              },
+              "Vic": {
+                "satisfied": 48,
+                "dissatisfied": 37,
+                "uncommitted": 15
+              },
+              "Qld": {
+                "satisfied": 49,
+                "dissatisfied": 37,
+                "uncommitted": 14
+              },
+              "SA": {
+                "satisfied": 45,
+                "dissatisfied": 38,
+                "uncommitted": 17
+              },
+              "WA": {
+                "satisfied": 49,
+                "dissatisfied": 35,
+                "uncommitted": 16
+              }
+            },
+            "gender": {
+              "Men": {
+                "satisfied": 48,
+                "dissatisfied": 40,
+                "uncommitted": 12
+              },
+              "Women": {
+                "satisfied": 44,
+                "dissatisfied": 38,
+                "uncommitted": 18
+              }
+            },
+            "age": {
+              "18–34": {
+                "satisfied": 46,
+                "dissatisfied": 35,
+                "uncommitted": 19
+              },
+              "35–49": {
+                "satisfied": 44,
+                "dissatisfied": 41,
+                "uncommitted": 15
+              },
+              "50+": {
+                "satisfied": 47,
+                "dissatisfied": 39,
+                "uncommitted": 14
+              }
+            },
+            "location": {
+              "Five capital cities": {
+                "satisfied": 47,
+                "dissatisfied": 38,
+                "uncommitted": 15
+              },
+              "Elsewhere": {
+                "satisfied": 44,
+                "dissatisfied": 40,
+                "uncommitted": 16
+              }
+            }
+          }
+        },
+        {
+          "leader": "shorten",
+          "name": "Bill Shorten",
+          "roleAtWave": "Leader of the Opposition",
+          "source": {
+            "kind": "table",
+            "url": "https://web.archive.org/web/20160327221117/http://resources.news.com.au/files/2016/03/27/1227804/788150-160328newspoll.pdf"
+          },
+          "total": {
+            "satisfied": 28,
+            "dissatisfied": 56,
+            "uncommitted": 16
+          },
+          "dims": {
+            "state": {
+              "NSW": {
+                "satisfied": 28,
+                "dissatisfied": 57,
+                "uncommitted": 15
+              },
+              "Vic": {
+                "satisfied": 29,
+                "dissatisfied": 54,
+                "uncommitted": 17
+              },
+              "Qld": {
+                "satisfied": 27,
+                "dissatisfied": 57,
+                "uncommitted": 16
+              },
+              "SA": {
+                "satisfied": 25,
+                "dissatisfied": 60,
+                "uncommitted": 15
+              },
+              "WA": {
+                "satisfied": 29,
+                "dissatisfied": 54,
+                "uncommitted": 17
+              }
+            },
+            "gender": {
+              "Men": {
+                "satisfied": 30,
+                "dissatisfied": 58,
+                "uncommitted": 12
+              },
+              "Women": {
+                "satisfied": 25,
+                "dissatisfied": 54,
+                "uncommitted": 21
+              }
+            },
+            "age": {
+              "18–34": {
+                "satisfied": 32,
+                "dissatisfied": 46,
+                "uncommitted": 22
+              },
+              "35–49": {
+                "satisfied": 27,
+                "dissatisfied": 57,
+                "uncommitted": 16
+              },
+              "50+": {
+                "satisfied": 25,
+                "dissatisfied": 63,
+                "uncommitted": 12
+              }
+            },
+            "location": {
+              "Five capital cities": {
+                "satisfied": 28,
+                "dissatisfied": 56,
+                "uncommitted": 16
+              },
+              "Elsewhere": {
+                "satisfied": 27,
+                "dissatisfied": 57,
+                "uncommitted": 16
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "house": "Newspoll",
+      "pollster": "Newspoll (pooled)",
+      "date": "2016-05-22",
+      "dateStart": "2016-03-31",
+      "sample": 6819,
+      "sampleEff": null,
+      "article": null,
+      "measure": "satisfaction",
+      "question": "Are you satisfied or dissatisfied with the way the leader is doing his job as Prime Minister (Leader of the Opposition)?",
+      "leaders": [
+        {
+          "leader": "turnbull",
+          "name": "Malcolm Turnbull",
+          "roleAtWave": "Prime Minister",
+          "source": {
+            "kind": "table",
+            "url": "https://web.archive.org/web/20180914033516/https://theaustralianatnewscorpau.files.wordpress.com/2016/06/web_news_fed_elect_newspoll.pdf"
+          },
+          "total": {
+            "satisfied": 38,
+            "dissatisfied": 49,
+            "uncommitted": 13
+          },
+          "dims": {
+            "state": {
+              "NSW": {
+                "satisfied": 36,
+                "dissatisfied": 51,
+                "uncommitted": 13
+              },
+              "Vic": {
+                "satisfied": 38,
+                "dissatisfied": 47,
+                "uncommitted": 15
+              },
+              "Qld": {
+                "satisfied": 39,
+                "dissatisfied": 49,
+                "uncommitted": 12
+              },
+              "SA": {
+                "satisfied": 34,
+                "dissatisfied": 51,
+                "uncommitted": 15
+              },
+              "WA": {
+                "satisfied": 41,
+                "dissatisfied": 44,
+                "uncommitted": 15
+              }
+            },
+            "gender": {
+              "Men": {
+                "satisfied": 40,
+                "dissatisfied": 51,
+                "uncommitted": 9
+              },
+              "Women": {
+                "satisfied": 35,
+                "dissatisfied": 47,
+                "uncommitted": 18
+              }
+            },
+            "age": {
+              "18–34": {
+                "satisfied": 41,
+                "dissatisfied": 42,
+                "uncommitted": 17
+              },
+              "35–49": {
+                "satisfied": 37,
+                "dissatisfied": 50,
+                "uncommitted": 13
+              },
+              "50+": {
+                "satisfied": 35,
+                "dissatisfied": 53,
+                "uncommitted": 12
+              }
+            },
+            "location": {
+              "Five capital cities": {
+                "satisfied": 38,
+                "dissatisfied": 48,
+                "uncommitted": 14
+              },
+              "Elsewhere": {
+                "satisfied": 36,
+                "dissatisfied": 51,
+                "uncommitted": 13
+              }
+            }
+          }
+        },
+        {
+          "leader": "shorten",
+          "name": "Bill Shorten",
+          "roleAtWave": "Leader of the Opposition",
+          "source": {
+            "kind": "table",
+            "url": "https://web.archive.org/web/20180914033516/https://theaustralianatnewscorpau.files.wordpress.com/2016/06/web_news_fed_elect_newspoll.pdf"
+          },
+          "total": {
+            "satisfied": 33,
+            "dissatisfied": 52,
+            "uncommitted": 15
+          },
+          "dims": {
+            "state": {
+              "NSW": {
+                "satisfied": 34,
+                "dissatisfied": 51,
+                "uncommitted": 15
+              },
+              "Vic": {
+                "satisfied": 33,
+                "dissatisfied": 50,
+                "uncommitted": 17
+              },
+              "Qld": {
+                "satisfied": 33,
+                "dissatisfied": 54,
+                "uncommitted": 13
+              },
+              "SA": {
+                "satisfied": 29,
+                "dissatisfied": 54,
+                "uncommitted": 17
+              },
+              "WA": {
+                "satisfied": 34,
+                "dissatisfied": 51,
+                "uncommitted": 15
+              }
+            },
+            "gender": {
+              "Men": {
+                "satisfied": 36,
+                "dissatisfied": 53,
+                "uncommitted": 11
+              },
+              "Women": {
+                "satisfied": 30,
+                "dissatisfied": 50,
+                "uncommitted": 20
+              }
+            },
+            "age": {
+              "18–34": {
+                "satisfied": 35,
+                "dissatisfied": 42,
+                "uncommitted": 23
+              },
+              "35–49": {
+                "satisfied": 33,
+                "dissatisfied": 51,
+                "uncommitted": 16
+              },
+              "50+": {
+                "satisfied": 32,
+                "dissatisfied": 58,
+                "uncommitted": 10
+              }
+            },
+            "location": {
+              "Five capital cities": {
+                "satisfied": 34,
+                "dissatisfied": 50,
+                "uncommitted": 16
+              },
+              "Elsewhere": {
+                "satisfied": 33,
+                "dissatisfied": 53,
+                "uncommitted": 14
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "house": "Newspoll",
+      "pollster": "Newspoll (pooled)",
+      "date": "2016-06-28",
+      "dateStart": "2016-06-01",
+      "sample": 5385,
+      "sampleEff": null,
+      "article": null,
+      "measure": "satisfaction",
+      "question": "Are you satisfied or dissatisfied with the way the leader is doing his job as Prime Minister (Leader of the Opposition)?",
+      "leaders": [
+        {
+          "leader": "turnbull",
+          "name": "Malcolm Turnbull",
+          "roleAtWave": "Prime Minister",
+          "source": {
+            "kind": "table",
+            "url": "https://web.archive.org/web/20180914033516/https://theaustralianatnewscorpau.files.wordpress.com/2016/06/web_news_fed_elect_newspoll.pdf"
+          },
+          "total": {
+            "satisfied": 37,
+            "dissatisfied": 51,
+            "uncommitted": 12
+          },
+          "dims": {
+            "state": {
+              "NSW": {
+                "satisfied": 34,
+                "dissatisfied": 54,
+                "uncommitted": 12
+              },
+              "Vic": {
+                "satisfied": 37,
+                "dissatisfied": 49,
+                "uncommitted": 14
+              },
+              "Qld": {
+                "satisfied": 42,
+                "dissatisfied": 47,
+                "uncommitted": 11
+              },
+              "SA": {
+                "satisfied": 35,
+                "dissatisfied": 53,
+                "uncommitted": 12
+              },
+              "WA": {
+                "satisfied": 39,
+                "dissatisfied": 47,
+                "uncommitted": 14
+              }
+            },
+            "gender": {
+              "Men": {
+                "satisfied": 38,
+                "dissatisfied": 53,
+                "uncommitted": 9
+              },
+              "Women": {
+                "satisfied": 35,
+                "dissatisfied": 49,
+                "uncommitted": 16
+              }
+            },
+            "age": {
+              "18–34": {
+                "satisfied": 38,
+                "dissatisfied": 47,
+                "uncommitted": 15
+              },
+              "35–49": {
+                "satisfied": 33,
+                "dissatisfied": 55,
+                "uncommitted": 12
+              },
+              "50+": {
+                "satisfied": 38,
+                "dissatisfied": 51,
+                "uncommitted": 11
+              }
+            },
+            "location": {
+              "Five capital cities": {
+                "satisfied": 37,
+                "dissatisfied": 50,
+                "uncommitted": 13
+              },
+              "Elsewhere": {
+                "satisfied": 36,
+                "dissatisfied": 53,
+                "uncommitted": 11
+              }
+            }
+          }
+        },
+        {
+          "leader": "shorten",
+          "name": "Bill Shorten",
+          "roleAtWave": "Leader of the Opposition",
+          "source": {
+            "kind": "table",
+            "url": "https://web.archive.org/web/20180914033516/https://theaustralianatnewscorpau.files.wordpress.com/2016/06/web_news_fed_elect_newspoll.pdf"
+          },
+          "total": {
+            "satisfied": 34,
+            "dissatisfied": 51,
+            "uncommitted": 15
+          },
+          "dims": {
+            "state": {
+              "NSW": {
+                "satisfied": 36,
+                "dissatisfied": 50,
+                "uncommitted": 14
+              },
+              "Vic": {
+                "satisfied": 35,
+                "dissatisfied": 49,
+                "uncommitted": 16
+              },
+              "Qld": {
+                "satisfied": 33,
+                "dissatisfied": 53,
+                "uncommitted": 14
+              },
+              "SA": {
+                "satisfied": 29,
+                "dissatisfied": 56,
+                "uncommitted": 15
+              },
+              "WA": {
+                "satisfied": 38,
+                "dissatisfied": 48,
+                "uncommitted": 14
+              }
+            },
+            "gender": {
+              "Men": {
+                "satisfied": 36,
+                "dissatisfied": 53,
+                "uncommitted": 11
+              },
+              "Women": {
+                "satisfied": 33,
+                "dissatisfied": 49,
+                "uncommitted": 18
+              }
+            },
+            "age": {
+              "18–34": {
+                "satisfied": 35,
+                "dissatisfied": 44,
+                "uncommitted": 21
+              },
+              "35–49": {
+                "satisfied": 35,
+                "dissatisfied": 49,
+                "uncommitted": 16
+              },
+              "50+": {
+                "satisfied": 33,
+                "dissatisfied": 57,
+                "uncommitted": 10
+              }
+            },
+            "location": {
+              "Five capital cities": {
+                "satisfied": 34,
+                "dissatisfied": 51,
+                "uncommitted": 15
+              },
+              "Elsewhere": {
+                "satisfied": 36,
+                "dissatisfied": 51,
+                "uncommitted": 13
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "house": "Newspoll",
+      "pollster": "Newspoll (pooled)",
+      "date": "2016-09-25",
+      "dateStart": "2016-08-25",
+      "sample": 5038,
+      "sampleEff": null,
+      "article": null,
+      "measure": "satisfaction",
+      "question": "Are you satisfied or dissatisfied with the way the leader is doing his job as Prime Minister (Leader of the Opposition)?",
+      "leaders": [
+        {
+          "leader": "turnbull",
+          "name": "Malcolm Turnbull",
+          "roleAtWave": "Prime Minister",
+          "source": {
+            "kind": "table",
+            "url": "https://web.archive.org/web/20161026141237/https://theaustralianatnewscorpau.files.wordpress.com/2016/10/newspoll.pdf"
+          },
+          "total": {
+            "satisfied": 33,
+            "dissatisfied": 54,
+            "uncommitted": 13
+          },
+          "dims": {
+            "state": {
+              "NSW": {
+                "satisfied": 32,
+                "dissatisfied": 57,
+                "uncommitted": 11
+              },
+              "Vic": {
+                "satisfied": 35,
+                "dissatisfied": 50,
+                "uncommitted": 15
+              },
+              "Qld": {
+                "satisfied": 32,
+                "dissatisfied": 54,
+                "uncommitted": 14
+              },
+              "SA": {
+                "satisfied": 36,
+                "dissatisfied": 49,
+                "uncommitted": 15
+              },
+              "WA": {
+                "satisfied": 35,
+                "dissatisfied": 51,
+                "uncommitted": 14
+              }
+            },
+            "gender": {
+              "Men": {
+                "satisfied": 35,
+                "dissatisfied": 55,
+                "uncommitted": 10
+              },
+              "Women": {
+                "satisfied": 32,
+                "dissatisfied": 52,
+                "uncommitted": 16
+              }
+            },
+            "age": {
+              "18–34": {
+                "satisfied": 36,
+                "dissatisfied": 48,
+                "uncommitted": 16
+              },
+              "35–49": {
+                "satisfied": 33,
+                "dissatisfied": 55,
+                "uncommitted": 12
+              },
+              "50+": {
+                "satisfied": 32,
+                "dissatisfied": 56,
+                "uncommitted": 12
+              }
+            },
+            "location": {
+              "Five capital cities": {
+                "satisfied": 35,
+                "dissatisfied": 51,
+                "uncommitted": 14
+              },
+              "Elsewhere": {
+                "satisfied": 30,
+                "dissatisfied": 58,
+                "uncommitted": 12
+              }
+            }
+          }
+        },
+        {
+          "leader": "shorten",
+          "name": "Bill Shorten",
+          "roleAtWave": "Leader of the Opposition",
+          "source": {
+            "kind": "table",
+            "url": "https://web.archive.org/web/20161026141237/https://theaustralianatnewscorpau.files.wordpress.com/2016/10/newspoll.pdf"
+          },
+          "total": {
+            "satisfied": 36,
+            "dissatisfied": 51,
+            "uncommitted": 13
+          },
+          "dims": {
+            "state": {
+              "NSW": {
+                "satisfied": 38,
+                "dissatisfied": 50,
+                "uncommitted": 12
+              },
+              "Vic": {
+                "satisfied": 37,
+                "dissatisfied": 49,
+                "uncommitted": 14
+              },
+              "Qld": {
+                "satisfied": 30,
+                "dissatisfied": 57,
+                "uncommitted": 13
+              },
+              "SA": {
+                "satisfied": 37,
+                "dissatisfied": 49,
+                "uncommitted": 14
+              },
+              "WA": {
+                "satisfied": 36,
+                "dissatisfied": 51,
+                "uncommitted": 13
+              }
+            },
+            "gender": {
+              "Men": {
+                "satisfied": 39,
+                "dissatisfied": 51,
+                "uncommitted": 10
+              },
+              "Women": {
+                "satisfied": 33,
+                "dissatisfied": 51,
+                "uncommitted": 16
+              }
+            },
+            "age": {
+              "18–34": {
+                "satisfied": 39,
+                "dissatisfied": 43,
+                "uncommitted": 18
+              },
+              "35–49": {
+                "satisfied": 34,
+                "dissatisfied": 52,
+                "uncommitted": 14
+              },
+              "50+": {
+                "satisfied": 35,
+                "dissatisfied": 56,
+                "uncommitted": 9
+              }
+            },
+            "location": {
+              "Five capital cities": {
+                "satisfied": 37,
+                "dissatisfied": 49,
+                "uncommitted": 14
+              },
+              "Elsewhere": {
+                "satisfied": 34,
+                "dissatisfied": 54,
+                "uncommitted": 12
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "house": "Newspoll",
+      "pollster": "Newspoll (pooled)",
+      "date": "2018-03-25",
+      "dateStart": null,
+      "sample": null,
+      "sampleEff": null,
+      "article": null,
+      "measure": "satisfaction",
+      "question": "Are you satisfied or dissatisfied with the way the leader is doing his job as Prime Minister (Leader of the Opposition)?",
+      "leaders": [
+        {
+          "leader": "turnbull",
+          "name": "Malcolm Turnbull",
+          "roleAtWave": "Prime Minister",
+          "source": {
+            "kind": "table",
+            "url": "https://web.archive.org/web/20190419072413/https://theaustralianatnewscorpau.files.wordpress.com/2019/03/newspoll-1.pdf"
+          },
+          "total": {
+            "satisfied": 34,
+            "dissatisfied": 54,
+            "uncommitted": 12
+          },
+          "dims": {
+            "state": {
+              "NSW": {
+                "satisfied": 34,
+                "dissatisfied": 55,
+                "uncommitted": 11
+              },
+              "Vic": {
+                "satisfied": 34,
+                "dissatisfied": 53,
+                "uncommitted": 13
+              },
+              "Qld": {
+                "satisfied": 35,
+                "dissatisfied": 55,
+                "uncommitted": 10
+              },
+              "SA": {
+                "satisfied": 32,
+                "dissatisfied": 54,
+                "uncommitted": 14
+              },
+              "WA": {
+                "satisfied": 36,
+                "dissatisfied": 52,
+                "uncommitted": 12
+              }
+            },
+            "gender": {
+              "Men": {
+                "satisfied": 36,
+                "dissatisfied": 55,
+                "uncommitted": 9
+              },
+              "Women": {
+                "satisfied": 32,
+                "dissatisfied": 54,
+                "uncommitted": 14
+              }
+            },
+            "age": {
+              "18–34": {
+                "satisfied": 42,
+                "dissatisfied": 45,
+                "uncommitted": 13
+              },
+              "35–49": {
+                "satisfied": 33,
+                "dissatisfied": 56,
+                "uncommitted": 11
+              },
+              "50+": {
+                "satisfied": 30,
+                "dissatisfied": 59,
+                "uncommitted": 11
+              }
+            },
+            "location": {
+              "Five capital cities": {
+                "satisfied": 36,
+                "dissatisfied": 53,
+                "uncommitted": 11
+              },
+              "Elsewhere": {
+                "satisfied": 30,
+                "dissatisfied": 57,
+                "uncommitted": 13
+              }
+            }
+          }
+        },
+        {
+          "leader": "shorten",
+          "name": "Bill Shorten",
+          "roleAtWave": "Leader of the Opposition",
+          "source": {
+            "kind": "table",
+            "url": "https://web.archive.org/web/20190419072413/https://theaustralianatnewscorpau.files.wordpress.com/2019/03/newspoll-1.pdf"
+          },
+          "total": {
+            "satisfied": 34,
+            "dissatisfied": 54,
+            "uncommitted": 12
+          },
+          "dims": {
+            "state": {
+              "NSW": {
+                "satisfied": 35,
+                "dissatisfied": 53,
+                "uncommitted": 12
+              },
+              "Vic": {
+                "satisfied": 34,
+                "dissatisfied": 53,
+                "uncommitted": 13
+              },
+              "Qld": {
+                "satisfied": 29,
+                "dissatisfied": 61,
+                "uncommitted": 10
+              },
+              "SA": {
+                "satisfied": 34,
+                "dissatisfied": 50,
+                "uncommitted": 16
+              },
+              "WA": {
+                "satisfied": 35,
+                "dissatisfied": 53,
+                "uncommitted": 12
+              }
+            },
+            "gender": {
+              "Men": {
+                "satisfied": 35,
+                "dissatisfied": 55,
+                "uncommitted": 10
+              },
+              "Women": {
+                "satisfied": 32,
+                "dissatisfied": 53,
+                "uncommitted": 15
+              }
+            },
+            "age": {
+              "18–34": {
+                "satisfied": 42,
+                "dissatisfied": 41,
+                "uncommitted": 17
+              },
+              "35–49": {
+                "satisfied": 35,
+                "dissatisfied": 52,
+                "uncommitted": 13
+              },
+              "50+": {
+                "satisfied": 28,
+                "dissatisfied": 63,
+                "uncommitted": 9
+              }
+            },
+            "location": {
+              "Five capital cities": {
+                "satisfied": 35,
+                "dissatisfied": 53,
+                "uncommitted": 12
+              },
+              "Elsewhere": {
+                "satisfied": 31,
+                "dissatisfied": 56,
+                "uncommitted": 13
+              }
+            }
+          }
+        }
+      ],
+      "note": "The table names this period by its months only; it is dated to the last Newspoll of the period."
+    },
+    {
+      "house": "Newspoll",
+      "pollster": "Newspoll (pooled)",
+      "date": "2018-12-09",
+      "dateStart": null,
+      "sample": null,
+      "sampleEff": null,
+      "article": null,
+      "measure": "satisfaction",
+      "question": "Are you satisfied or dissatisfied with the way the leader is doing his job as Prime Minister (Leader of the Opposition)?",
+      "leaders": [
+        {
+          "leader": "morrison",
+          "name": "Scott Morrison",
+          "roleAtWave": "Prime Minister",
+          "source": {
+            "kind": "table",
+            "url": "https://web.archive.org/web/20190419072413/https://theaustralianatnewscorpau.files.wordpress.com/2019/03/newspoll-1.pdf"
+          },
+          "total": {
+            "satisfied": 41,
+            "dissatisfied": 45,
+            "uncommitted": 14
+          },
+          "dims": {
+            "state": {
+              "NSW": {
+                "satisfied": 42,
+                "dissatisfied": 45,
+                "uncommitted": 13
+              },
+              "Vic": {
+                "satisfied": 40,
+                "dissatisfied": 45,
+                "uncommitted": 15
+              },
+              "Qld": {
+                "satisfied": 42,
+                "dissatisfied": 45,
+                "uncommitted": 13
+              },
+              "SA": {
+                "satisfied": 40,
+                "dissatisfied": 46,
+                "uncommitted": 14
+              },
+              "WA": {
+                "satisfied": 43,
+                "dissatisfied": 38,
+                "uncommitted": 19
+              }
+            },
+            "gender": {
+              "Men": {
+                "satisfied": 43,
+                "dissatisfied": 46,
+                "uncommitted": 11
+              },
+              "Women": {
+                "satisfied": 39,
+                "dissatisfied": 44,
+                "uncommitted": 17
+              }
+            },
+            "age": {
+              "18–34": {
+                "satisfied": 41,
+                "dissatisfied": 43,
+                "uncommitted": 16
+              },
+              "35–49": {
+                "satisfied": 39,
+                "dissatisfied": 48,
+                "uncommitted": 13
+              },
+              "50+": {
+                "satisfied": 42,
+                "dissatisfied": 45,
+                "uncommitted": 13
+              }
+            },
+            "location": {
+              "Five capital cities": {
+                "satisfied": 42,
+                "dissatisfied": 44,
+                "uncommitted": 14
+              },
+              "Elsewhere": {
+                "satisfied": 39,
+                "dissatisfied": 47,
+                "uncommitted": 14
+              }
+            }
+          }
+        },
+        {
+          "leader": "shorten",
+          "name": "Bill Shorten",
+          "roleAtWave": "Leader of the Opposition",
+          "source": {
+            "kind": "table",
+            "url": "https://web.archive.org/web/20190419072413/https://theaustralianatnewscorpau.files.wordpress.com/2019/03/newspoll-1.pdf"
+          },
+          "total": {
+            "satisfied": 36,
+            "dissatisfied": 50,
+            "uncommitted": 14
+          },
+          "dims": {
+            "state": {
+              "NSW": {
+                "satisfied": 36,
+                "dissatisfied": 51,
+                "uncommitted": 13
+              },
+              "Vic": {
+                "satisfied": 38,
+                "dissatisfied": 46,
+                "uncommitted": 16
+              },
+              "Qld": {
+                "satisfied": 34,
+                "dissatisfied": 56,
+                "uncommitted": 10
+              },
+              "SA": {
+                "satisfied": 39,
+                "dissatisfied": 48,
+                "uncommitted": 13
+              },
+              "WA": {
+                "satisfied": 31,
+                "dissatisfied": 52,
+                "uncommitted": 17
+              }
+            },
+            "gender": {
+              "Men": {
+                "satisfied": 38,
+                "dissatisfied": 52,
+                "uncommitted": 10
+              },
+              "Women": {
+                "satisfied": 34,
+                "dissatisfied": 49,
+                "uncommitted": 17
+              }
+            },
+            "age": {
+              "18–34": {
+                "satisfied": 42,
+                "dissatisfied": 38,
+                "uncommitted": 20
+              },
+              "35–49": {
+                "satisfied": 36,
+                "dissatisfied": 50,
+                "uncommitted": 14
+              },
+              "50+": {
+                "satisfied": 31,
+                "dissatisfied": 59,
+                "uncommitted": 10
+              }
+            },
+            "location": {
+              "Five capital cities": {
+                "satisfied": 38,
+                "dissatisfied": 49,
+                "uncommitted": 13
+              },
+              "Elsewhere": {
+                "satisfied": 33,
+                "dissatisfied": 53,
+                "uncommitted": 14
+              }
+            }
+          }
+        }
+      ],
+      "note": "The table names this period by its months only; it is dated to the last Newspoll of the period."
+    },
+    {
+      "house": "Newspoll",
+      "pollster": "Newspoll (pooled)",
+      "date": "2019-03-10",
+      "dateStart": "2019-01-24",
+      "sample": 6393,
+      "sampleEff": null,
+      "article": null,
+      "measure": "satisfaction",
+      "question": "Are you satisfied or dissatisfied with the way the leader is doing his job as Prime Minister (Leader of the Opposition)?",
+      "leaders": [
+        {
+          "leader": "morrison",
+          "name": "Scott Morrison",
+          "roleAtWave": "Prime Minister",
+          "source": {
+            "kind": "table",
+            "url": "https://web.archive.org/web/20190419072413/https://theaustralianatnewscorpau.files.wordpress.com/2019/03/newspoll-1.pdf"
+          },
+          "total": {
+            "satisfied": 42,
+            "dissatisfied": 46,
+            "uncommitted": 12
+          },
+          "dims": {
+            "state": {
+              "NSW": {
+                "satisfied": 42,
+                "dissatisfied": 47,
+                "uncommitted": 11
+              },
+              "Vic": {
+                "satisfied": 42,
+                "dissatisfied": 45,
+                "uncommitted": 13
+              },
+              "Qld": {
+                "satisfied": 45,
+                "dissatisfied": 45,
+                "uncommitted": 10
+              },
+              "SA": {
+                "satisfied": 40,
+                "dissatisfied": 45,
+                "uncommitted": 15
+              },
+              "WA": {
+                "satisfied": 41,
+                "dissatisfied": 45,
+                "uncommitted": 14
+              }
+            },
+            "gender": {
+              "Men": {
+                "satisfied": 46,
+                "dissatisfied": 46,
+                "uncommitted": 8
+              },
+              "Women": {
+                "satisfied": 39,
+                "dissatisfied": 46,
+                "uncommitted": 15
+              }
+            },
+            "age": {
+              "18–34": {
+                "satisfied": 39,
+                "dissatisfied": 47,
+                "uncommitted": 14
+              },
+              "35–49": {
+                "satisfied": 40,
+                "dissatisfied": 47,
+                "uncommitted": 13
+              },
+              "50+": {
+                "satisfied": 45,
+                "dissatisfied": 45,
+                "uncommitted": 10
+              }
+            },
+            "location": {
+              "Five capital cities": {
+                "satisfied": 43,
+                "dissatisfied": 45,
+                "uncommitted": 12
+              },
+              "Elsewhere": {
+                "satisfied": 40,
+                "dissatisfied": 48,
+                "uncommitted": 12
+              }
+            }
+          }
+        },
+        {
+          "leader": "shorten",
+          "name": "Bill Shorten",
+          "roleAtWave": "Leader of the Opposition",
+          "source": {
+            "kind": "table",
+            "url": "https://web.archive.org/web/20190419072413/https://theaustralianatnewscorpau.files.wordpress.com/2019/03/newspoll-1.pdf"
+          },
+          "total": {
+            "satisfied": 36,
+            "dissatisfied": 51,
+            "uncommitted": 13
+          },
+          "dims": {
+            "state": {
+              "NSW": {
+                "satisfied": 37,
+                "dissatisfied": 50,
+                "uncommitted": 13
+              },
+              "Vic": {
+                "satisfied": 39,
+                "dissatisfied": 47,
+                "uncommitted": 14
+              },
+              "Qld": {
+                "satisfied": 33,
+                "dissatisfied": 57,
+                "uncommitted": 10
+              },
+              "SA": {
+                "satisfied": 31,
+                "dissatisfied": 55,
+                "uncommitted": 14
+              },
+              "WA": {
+                "satisfied": 31,
+                "dissatisfied": 53,
+                "uncommitted": 16
+              }
+            },
+            "gender": {
+              "Men": {
+                "satisfied": 38,
+                "dissatisfied": 53,
+                "uncommitted": 9
+              },
+              "Women": {
+                "satisfied": 34,
+                "dissatisfied": 50,
+                "uncommitted": 16
+              }
+            },
+            "age": {
+              "18–34": {
+                "satisfied": 43,
+                "dissatisfied": 42,
+                "uncommitted": 15
+              },
+              "35–49": {
+                "satisfied": 36,
+                "dissatisfied": 48,
+                "uncommitted": 16
+              },
+              "50+": {
+                "satisfied": 31,
+                "dissatisfied": 59,
+                "uncommitted": 10
+              }
+            },
+            "location": {
+              "Five capital cities": {
+                "satisfied": 38,
+                "dissatisfied": 50,
+                "uncommitted": 12
+              },
+              "Elsewhere": {
+                "satisfied": 34,
+                "dissatisfied": 53,
+                "uncommitted": 13
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "house": "Newspoll",
+      "pollster": "Newspoll (pooled)",
+      "date": "2022-12-03",
+      "dateStart": "2022-07-27",
+      "sample": 5771,
+      "sampleEff": null,
+      "article": null,
+      "measure": "satisfaction",
+      "question": "Are you satisfied or dissatisfied with the way the leader is doing his job as Prime Minister (Leader of the Opposition)?",
+      "leaders": [
+        {
+          "leader": "albanese",
+          "name": "Anthony Albanese",
+          "roleAtWave": "Prime Minister",
+          "source": {
+            "kind": "infogram",
+            "url": "https://e.infogram.com/_/XkGawHbJSNtv34ne9ZuK"
+          },
+          "total": {
+            "satisfied": 61,
+            "dissatisfied": 29,
+            "uncommitted": 10
+          },
+          "dims": {
+            "state": {
+              "NSW": {
+                "satisfied": 63,
+                "dissatisfied": 27,
+                "uncommitted": 10
+              },
+              "Vic": {
+                "satisfied": 62,
+                "dissatisfied": 27,
+                "uncommitted": 11
+              },
+              "Qld": {
+                "satisfied": 56,
+                "dissatisfied": 35,
+                "uncommitted": 9
+              },
+              "SA": {
+                "satisfied": 60,
+                "dissatisfied": 29,
+                "uncommitted": 11
+              },
+              "WA": {
+                "satisfied": 58,
+                "dissatisfied": 32,
+                "uncommitted": 10
+              }
+            },
+            "gender": {
+              "Men": {
+                "satisfied": 62,
+                "dissatisfied": 30,
+                "uncommitted": 8
+              },
+              "Women": {
+                "satisfied": 60,
+                "dissatisfied": 28,
+                "uncommitted": 12
+              }
+            },
+            "age": {
+              "18–34": {
+                "satisfied": 64,
+                "dissatisfied": 22,
+                "uncommitted": 14
+              },
+              "35–49": {
+                "satisfied": 61,
+                "dissatisfied": 29,
+                "uncommitted": 10
+              },
+              "50–64": {
+                "satisfied": 59,
+                "dissatisfied": 32,
+                "uncommitted": 9
+              },
+              "65+": {
+                "satisfied": 57,
+                "dissatisfied": 35,
+                "uncommitted": 8
+              }
+            },
+            "education": {
+              "No tertiary": {
+                "satisfied": 57,
+                "dissatisfied": 31,
+                "uncommitted": 12
+              },
+              "TAFE": {
+                "satisfied": 56,
+                "dissatisfied": 32,
+                "uncommitted": 12
+              },
+              "University": {
+                "satisfied": 70,
+                "dissatisfied": 24,
+                "uncommitted": 6
+              }
+            },
+            "income": {
+              "Under $50k": {
+                "satisfied": 56,
+                "dissatisfied": 34,
+                "uncommitted": 10
+              },
+              "$50–99k": {
+                "satisfied": 61,
+                "dissatisfied": 30,
+                "uncommitted": 9
+              },
+              "$100–149k": {
+                "satisfied": 63,
+                "dissatisfied": 28,
+                "uncommitted": 9
+              },
+              "$150k+": {
+                "satisfied": 64,
+                "dissatisfied": 28,
+                "uncommitted": 8
+              }
+            },
+            "working": {
+              "Full time": {
+                "satisfied": 64,
+                "dissatisfied": 27,
+                "uncommitted": 9
+              },
+              "Part time": {
+                "satisfied": 60,
+                "dissatisfied": 29,
+                "uncommitted": 11
+              },
+              "Retired": {
+                "satisfied": 58,
+                "dissatisfied": 33,
+                "uncommitted": 9
+              },
+              "Other": {
+                "satisfied": 54,
+                "dissatisfied": 32,
+                "uncommitted": 14
+              }
+            },
+            "language": {
+              "English only": {
+                "satisfied": 60,
+                "dissatisfied": 30,
+                "uncommitted": 10
+              },
+              "Other language": {
+                "satisfied": 64,
+                "dissatisfied": 24,
+                "uncommitted": 12
+              }
+            },
+            "religion": {
+              "Christian": {
+                "satisfied": 58,
+                "dissatisfied": 33,
+                "uncommitted": 9
+              },
+              "No religion": {
+                "satisfied": 64,
+                "dissatisfied": 26,
+                "uncommitted": 10
+              }
+            }
+          }
+        },
+        {
+          "leader": "dutton",
+          "name": "Peter Dutton",
+          "roleAtWave": "Leader of the Opposition",
+          "source": {
+            "kind": "infogram",
+            "url": "https://e.infogram.com/_/OP7xfa905BgnxM9AMgj3"
+          },
+          "total": {
+            "satisfied": 37,
+            "dissatisfied": 44,
+            "uncommitted": 19
+          },
+          "dims": {
+            "state": {
+              "NSW": {
+                "satisfied": 39,
+                "dissatisfied": 42,
+                "uncommitted": 19
+              },
+              "Vic": {
+                "satisfied": 33,
+                "dissatisfied": 48,
+                "uncommitted": 19
+              },
+              "Qld": {
+                "satisfied": 43,
+                "dissatisfied": 41,
+                "uncommitted": 16
+              },
+              "SA": {
+                "satisfied": 39,
+                "dissatisfied": 40,
+                "uncommitted": 21
+              },
+              "WA": {
+                "satisfied": 37,
+                "dissatisfied": 39,
+                "uncommitted": 24
+              }
+            },
+            "gender": {
+              "Men": {
+                "satisfied": 40,
+                "dissatisfied": 47,
+                "uncommitted": 13
+              },
+              "Women": {
+                "satisfied": 35,
+                "dissatisfied": 41,
+                "uncommitted": 24
+              }
+            },
+            "age": {
+              "18–34": {
+                "satisfied": 34,
+                "dissatisfied": 44,
+                "uncommitted": 22
+              },
+              "35–49": {
+                "satisfied": 39,
+                "dissatisfied": 42,
+                "uncommitted": 19
+              },
+              "50–64": {
+                "satisfied": 33,
+                "dissatisfied": 47,
+                "uncommitted": 20
+              },
+              "65+": {
+                "satisfied": 44,
+                "dissatisfied": 42,
+                "uncommitted": 14
+              }
+            },
+            "education": {
+              "No tertiary": {
+                "satisfied": 35,
+                "dissatisfied": 43,
+                "uncommitted": 22
+              },
+              "TAFE": {
+                "satisfied": 36,
+                "dissatisfied": 43,
+                "uncommitted": 21
+              },
+              "University": {
+                "satisfied": 42,
+                "dissatisfied": 45,
+                "uncommitted": 13
+              }
+            },
+            "income": {
+              "Under $50k": {
+                "satisfied": 34,
+                "dissatisfied": 47,
+                "uncommitted": 19
+              },
+              "$50–99k": {
+                "satisfied": 41,
+                "dissatisfied": 43,
+                "uncommitted": 16
+              },
+              "$100–149k": {
+                "satisfied": 40,
+                "dissatisfied": 42,
+                "uncommitted": 18
+              },
+              "$150k+": {
+                "satisfied": 41,
+                "dissatisfied": 44,
+                "uncommitted": 15
+              }
+            },
+            "working": {
+              "Full time": {
+                "satisfied": 42,
+                "dissatisfied": 43,
+                "uncommitted": 15
+              },
+              "Part time": {
+                "satisfied": 31,
+                "dissatisfied": 44,
+                "uncommitted": 25
+              },
+              "Retired": {
+                "satisfied": 43,
+                "dissatisfied": 42,
+                "uncommitted": 15
+              },
+              "Other": {
+                "satisfied": 24,
+                "dissatisfied": 49,
+                "uncommitted": 27
+              }
+            },
+            "language": {
+              "English only": {
+                "satisfied": 37,
+                "dissatisfied": 44,
+                "uncommitted": 19
+              },
+              "Other language": {
+                "satisfied": 32,
+                "dissatisfied": 47,
+                "uncommitted": 21
+              }
+            },
+            "religion": {
+              "Christian": {
+                "satisfied": 47,
+                "dissatisfied": 37,
+                "uncommitted": 16
+              },
+              "No religion": {
+                "satisfied": 31,
+                "dissatisfied": 49,
+                "uncommitted": 20
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "house": "Newspoll",
+      "pollster": "Newspoll (pooled)",
+      "date": "2023-04-03",
+      "dateStart": "2023-02-01",
+      "sample": 4756,
+      "sampleEff": null,
+      "article": null,
+      "measure": "satisfaction",
+      "question": "Are you satisfied or dissatisfied with the way the leader is doing his job as Prime Minister (Leader of the Opposition)?",
+      "leaders": [
+        {
+          "leader": "albanese",
+          "name": "Anthony Albanese",
+          "roleAtWave": "Prime Minister",
+          "source": {
+            "kind": "infogram",
+            "url": "https://e.infogram.com/_/xaLVKFSkQIOXQVA0ayL5"
+          },
+          "total": {
+            "satisfied": 56,
+            "dissatisfied": 35,
+            "uncommitted": 9
+          },
+          "dims": {
+            "state": {
+              "NSW": {
+                "satisfied": 58,
+                "dissatisfied": 34,
+                "uncommitted": 8
+              },
+              "Vic": {
+                "satisfied": 57,
+                "dissatisfied": 33,
+                "uncommitted": 10
+              },
+              "Qld": {
+                "satisfied": 49,
+                "dissatisfied": 41,
+                "uncommitted": 10
+              },
+              "SA": {
+                "satisfied": 62,
+                "dissatisfied": 30,
+                "uncommitted": 8
+              },
+              "WA": {
+                "satisfied": 55,
+                "dissatisfied": 38,
+                "uncommitted": 7
+              }
+            },
+            "gender": {
+              "Men": {
+                "satisfied": 57,
+                "dissatisfied": 36,
+                "uncommitted": 7
+              },
+              "Women": {
+                "satisfied": 54,
+                "dissatisfied": 35,
+                "uncommitted": 11
+              }
+            },
+            "age": {
+              "18–34": {
+                "satisfied": 64,
+                "dissatisfied": 26,
+                "uncommitted": 10
+              },
+              "35–49": {
+                "satisfied": 57,
+                "dissatisfied": 32,
+                "uncommitted": 11
+              },
+              "50–64": {
+                "satisfied": 51,
+                "dissatisfied": 41,
+                "uncommitted": 8
+              },
+              "65+": {
+                "satisfied": 50,
+                "dissatisfied": 44,
+                "uncommitted": 6
+              }
+            },
+            "education": {
+              "No tertiary": {
+                "satisfied": 52,
+                "dissatisfied": 38,
+                "uncommitted": 10
+              },
+              "TAFE": {
+                "satisfied": 51,
+                "dissatisfied": 39,
+                "uncommitted": 10
+              },
+              "University": {
+                "satisfied": 66,
+                "dissatisfied": 27,
+                "uncommitted": 7
+              }
+            },
+            "income": {
+              "Under $50k": {
+                "satisfied": 52,
+                "dissatisfied": 40,
+                "uncommitted": 8
+              },
+              "$50–99k": {
+                "satisfied": 56,
+                "dissatisfied": 36,
+                "uncommitted": 8
+              },
+              "$100–149k": {
+                "satisfied": 60,
+                "dissatisfied": 32,
+                "uncommitted": 8
+              },
+              "$150k+": {
+                "satisfied": 56,
+                "dissatisfied": 35,
+                "uncommitted": 9
+              }
+            },
+            "working": {
+              "Full time": {
+                "satisfied": 58,
+                "dissatisfied": 33,
+                "uncommitted": 9
+              },
+              "Part time": {
+                "satisfied": 55,
+                "dissatisfied": 35,
+                "uncommitted": 10
+              },
+              "Retired": {
+                "satisfied": 51,
+                "dissatisfied": 44,
+                "uncommitted": 5
+              },
+              "Other": {
+                "satisfied": 57,
+                "dissatisfied": 29,
+                "uncommitted": 14
+              }
+            },
+            "language": {
+              "English only": {
+                "satisfied": 56,
+                "dissatisfied": 35,
+                "uncommitted": 9
+              },
+              "Other language": {
+                "satisfied": 57,
+                "dissatisfied": 32,
+                "uncommitted": 11
+              }
+            },
+            "religion": {
+              "Christian": {
+                "satisfied": 52,
+                "dissatisfied": 40,
+                "uncommitted": 8
+              },
+              "No religion": {
+                "satisfied": 61,
+                "dissatisfied": 30,
+                "uncommitted": 9
+              }
+            },
+            "housing": {
+              "Owned Outright": {
+                "satisfied": 54,
+                "dissatisfied": 40,
+                "uncommitted": 6
+              },
+              "Owned with Mortgage": {
+                "satisfied": 56,
+                "dissatisfied": 35,
+                "uncommitted": 9
+              },
+              "Rented": {
+                "satisfied": 56,
+                "dissatisfied": 34,
+                "uncommitted": 10
+              }
+            }
+          }
+        },
+        {
+          "leader": "dutton",
+          "name": "Peter Dutton",
+          "roleAtWave": "Leader of the Opposition",
+          "source": {
+            "kind": "infogram",
+            "url": "https://e.infogram.com/_/vd3BAHAEYio3KFsajmxR"
+          },
+          "total": {
+            "satisfied": 37,
+            "dissatisfied": 47,
+            "uncommitted": 16
+          },
+          "dims": {
+            "state": {
+              "NSW": {
+                "satisfied": 38,
+                "dissatisfied": 47,
+                "uncommitted": 15
+              },
+              "Vic": {
+                "satisfied": 34,
+                "dissatisfied": 49,
+                "uncommitted": 17
+              },
+              "Qld": {
+                "satisfied": 40,
+                "dissatisfied": 44,
+                "uncommitted": 16
+              },
+              "SA": {
+                "satisfied": 33,
+                "dissatisfied": 52,
+                "uncommitted": 15
+              },
+              "WA": {
+                "satisfied": 33,
+                "dissatisfied": 48,
+                "uncommitted": 19
+              }
+            },
+            "gender": {
+              "Men": {
+                "satisfied": 38,
+                "dissatisfied": 51,
+                "uncommitted": 11
+              },
+              "Women": {
+                "satisfied": 35,
+                "dissatisfied": 43,
+                "uncommitted": 22
+              }
+            },
+            "age": {
+              "18–34": {
+                "satisfied": 34,
+                "dissatisfied": 47,
+                "uncommitted": 19
+              },
+              "35–49": {
+                "satisfied": 36,
+                "dissatisfied": 46,
+                "uncommitted": 18
+              },
+              "50–64": {
+                "satisfied": 33,
+                "dissatisfied": 51,
+                "uncommitted": 16
+              },
+              "65+": {
+                "satisfied": 43,
+                "dissatisfied": 45,
+                "uncommitted": 12
+              }
+            },
+            "education": {
+              "No tertiary": {
+                "satisfied": 35,
+                "dissatisfied": 46,
+                "uncommitted": 19
+              },
+              "TAFE": {
+                "satisfied": 34,
+                "dissatisfied": 48,
+                "uncommitted": 18
+              },
+              "University": {
+                "satisfied": 42,
+                "dissatisfied": 47,
+                "uncommitted": 11
+              }
+            },
+            "income": {
+              "Under $50k": {
+                "satisfied": 36,
+                "dissatisfied": 48,
+                "uncommitted": 16
+              },
+              "$50–99k": {
+                "satisfied": 42,
+                "dissatisfied": 44,
+                "uncommitted": 14
+              },
+              "$100–149k": {
+                "satisfied": 36,
+                "dissatisfied": 48,
+                "uncommitted": 16
+              },
+              "$150k+": {
+                "satisfied": 38,
+                "dissatisfied": 49,
+                "uncommitted": 13
+              }
+            },
+            "working": {
+              "Full time": {
+                "satisfied": 41,
+                "dissatisfied": 45,
+                "uncommitted": 14
+              },
+              "Part time": {
+                "satisfied": 30,
+                "dissatisfied": 50,
+                "uncommitted": 20
+              },
+              "Retired": {
+                "satisfied": 42,
+                "dissatisfied": 46,
+                "uncommitted": 12
+              },
+              "Other": {
+                "satisfied": 25,
+                "dissatisfied": 49,
+                "uncommitted": 26
+              }
+            },
+            "language": {
+              "English only": {
+                "satisfied": 37,
+                "dissatisfied": 47,
+                "uncommitted": 16
+              },
+              "Other language": {
+                "satisfied": 36,
+                "dissatisfied": 48,
+                "uncommitted": 16
+              }
+            },
+            "religion": {
+              "Christian": {
+                "satisfied": 45,
+                "dissatisfied": 41,
+                "uncommitted": 14
+              },
+              "No religion": {
+                "satisfied": 29,
+                "dissatisfied": 53,
+                "uncommitted": 18
+              }
+            },
+            "housing": {
+              "Owned Outright": {
+                "satisfied": 46,
+                "dissatisfied": 43,
+                "uncommitted": 11
+              },
+              "Owned with Mortgage": {
+                "satisfied": 36,
+                "dissatisfied": 47,
+                "uncommitted": 17
+              },
+              "Rented": {
+                "satisfied": 31,
+                "dissatisfied": 50,
+                "uncommitted": 19
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "house": "Newspoll",
+      "pollster": "Newspoll (pooled)",
+      "date": "2024-03-22",
+      "dateStart": "2024-01-31",
+      "sample": 3691,
+      "sampleEff": null,
+      "article": null,
+      "measure": "satisfaction",
+      "question": "Are you satisfied or dissatisfied with the way the leader is doing his job as Prime Minister (Leader of the Opposition)?",
+      "leaders": [
+        {
+          "leader": "albanese",
+          "name": "Anthony Albanese",
+          "roleAtWave": "Prime Minister",
+          "source": {
+            "kind": "infogram",
+            "url": "https://e.infogram.com/_/nCAuIBrGs5Kwn0BHAAIw"
+          },
+          "total": {
+            "satisfied": 43,
+            "dissatisfied": 51,
+            "uncommitted": 6
+          },
+          "dims": {
+            "state": {
+              "NSW": {
+                "satisfied": 43,
+                "dissatisfied": 52,
+                "uncommitted": 5
+              },
+              "Vic": {
+                "satisfied": 43,
+                "dissatisfied": 49,
+                "uncommitted": 8
+              },
+              "Qld": {
+                "satisfied": 38,
+                "dissatisfied": 56,
+                "uncommitted": 6
+              },
+              "SA": {
+                "satisfied": 41,
+                "dissatisfied": 50,
+                "uncommitted": 9
+              },
+              "WA": {
+                "satisfied": 45,
+                "dissatisfied": 52,
+                "uncommitted": 3
+              }
+            },
+            "gender": {
+              "Men": {
+                "satisfied": 44,
+                "dissatisfied": 52,
+                "uncommitted": 4
+              },
+              "Women": {
+                "satisfied": 42,
+                "dissatisfied": 50,
+                "uncommitted": 8
+              }
+            },
+            "age": {
+              "18–34": {
+                "satisfied": 48,
+                "dissatisfied": 43,
+                "uncommitted": 9
+              },
+              "35–49": {
+                "satisfied": 43,
+                "dissatisfied": 49,
+                "uncommitted": 8
+              },
+              "50–64": {
+                "satisfied": 41,
+                "dissatisfied": 55,
+                "uncommitted": 4
+              },
+              "65+": {
+                "satisfied": 38,
+                "dissatisfied": 58,
+                "uncommitted": 4
+              }
+            },
+            "education": {
+              "No tertiary": {
+                "satisfied": 39,
+                "dissatisfied": 55,
+                "uncommitted": 6
+              },
+              "TAFE": {
+                "satisfied": 40,
+                "dissatisfied": 53,
+                "uncommitted": 7
+              },
+              "University": {
+                "satisfied": 51,
+                "dissatisfied": 43,
+                "uncommitted": 6
+              }
+            },
+            "income": {
+              "Under $50k": {
+                "satisfied": 42,
+                "dissatisfied": 52,
+                "uncommitted": 6
+              },
+              "$50–99k": {
+                "satisfied": 43,
+                "dissatisfied": 50,
+                "uncommitted": 7
+              },
+              "$100–149k": {
+                "satisfied": 45,
+                "dissatisfied": 51,
+                "uncommitted": 4
+              },
+              "$150k+": {
+                "satisfied": 47,
+                "dissatisfied": 48,
+                "uncommitted": 5
+              }
+            },
+            "working": {
+              "Full time": {
+                "satisfied": 45,
+                "dissatisfied": 49,
+                "uncommitted": 6
+              },
+              "Part time": {
+                "satisfied": 43,
+                "dissatisfied": 49,
+                "uncommitted": 8
+              },
+              "Retired": {
+                "satisfied": 40,
+                "dissatisfied": 56,
+                "uncommitted": 4
+              },
+              "Other": {
+                "satisfied": 38,
+                "dissatisfied": 52,
+                "uncommitted": 10
+              }
+            },
+            "language": {
+              "English only": {
+                "satisfied": 43,
+                "dissatisfied": 51,
+                "uncommitted": 6
+              },
+              "Other language": {
+                "satisfied": 41,
+                "dissatisfied": 52,
+                "uncommitted": 7
+              }
+            },
+            "religion": {
+              "Christian": {
+                "satisfied": 39,
+                "dissatisfied": 57,
+                "uncommitted": 4
+              },
+              "No religion": {
+                "satisfied": 48,
+                "dissatisfied": 45,
+                "uncommitted": 7
+              }
+            },
+            "housing": {
+              "Owned Outright": {
+                "satisfied": 42,
+                "dissatisfied": 54,
+                "uncommitted": 4
+              },
+              "Owned with Mortgage": {
+                "satisfied": 44,
+                "dissatisfied": 49,
+                "uncommitted": 7
+              },
+              "Rented": {
+                "satisfied": 44,
+                "dissatisfied": 49,
+                "uncommitted": 7
+              }
+            }
+          }
+        },
+        {
+          "leader": "dutton",
+          "name": "Peter Dutton",
+          "roleAtWave": "Leader of the Opposition",
+          "source": {
+            "kind": "infogram",
+            "url": "https://e.infogram.com/_/wjAq4layxDr708XOAcWx"
+          },
+          "total": {
+            "satisfied": 37,
+            "dissatisfied": 51,
+            "uncommitted": 12
+          },
+          "dims": {
+            "state": {
+              "NSW": {
+                "satisfied": 38,
+                "dissatisfied": 51,
+                "uncommitted": 11
+              },
+              "Vic": {
+                "satisfied": 33,
+                "dissatisfied": 52,
+                "uncommitted": 15
+              },
+              "Qld": {
+                "satisfied": 40,
+                "dissatisfied": 49,
+                "uncommitted": 11
+              },
+              "SA": {
+                "satisfied": 30,
+                "dissatisfied": 58,
+                "uncommitted": 12
+              },
+              "WA": {
+                "satisfied": 43,
+                "dissatisfied": 42,
+                "uncommitted": 15
+              }
+            },
+            "gender": {
+              "Men": {
+                "satisfied": 38,
+                "dissatisfied": 54,
+                "uncommitted": 8
+              },
+              "Women": {
+                "satisfied": 36,
+                "dissatisfied": 48,
+                "uncommitted": 16
+              }
+            },
+            "age": {
+              "18–34": {
+                "satisfied": 34,
+                "dissatisfied": 51,
+                "uncommitted": 15
+              },
+              "35–49": {
+                "satisfied": 32,
+                "dissatisfied": 53,
+                "uncommitted": 15
+              },
+              "50–64": {
+                "satisfied": 36,
+                "dissatisfied": 53,
+                "uncommitted": 11
+              },
+              "65+": {
+                "satisfied": 46,
+                "dissatisfied": 47,
+                "uncommitted": 7
+              }
+            },
+            "education": {
+              "No tertiary": {
+                "satisfied": 41,
+                "dissatisfied": 46,
+                "uncommitted": 13
+              },
+              "TAFE": {
+                "satisfied": 35,
+                "dissatisfied": 51,
+                "uncommitted": 14
+              },
+              "University": {
+                "satisfied": 34,
+                "dissatisfied": 58,
+                "uncommitted": 8
+              }
+            },
+            "income": {
+              "Under $50k": {
+                "satisfied": 38,
+                "dissatisfied": 50,
+                "uncommitted": 12
+              },
+              "$50–99k": {
+                "satisfied": 37,
+                "dissatisfied": 52,
+                "uncommitted": 11
+              },
+              "$100–149k": {
+                "satisfied": 37,
+                "dissatisfied": 52,
+                "uncommitted": 11
+              },
+              "$150k+": {
+                "satisfied": 38,
+                "dissatisfied": 51,
+                "uncommitted": 11
+              }
+            },
+            "working": {
+              "Full time": {
+                "satisfied": 37,
+                "dissatisfied": 51,
+                "uncommitted": 12
+              },
+              "Part time": {
+                "satisfied": 33,
+                "dissatisfied": 52,
+                "uncommitted": 15
+              },
+              "Retired": {
+                "satisfied": 45,
+                "dissatisfied": 48,
+                "uncommitted": 7
+              },
+              "Other": {
+                "satisfied": 28,
+                "dissatisfied": 54,
+                "uncommitted": 18
+              }
+            },
+            "language": {
+              "English only": {
+                "satisfied": 37,
+                "dissatisfied": 51,
+                "uncommitted": 12
+              },
+              "Other language": {
+                "satisfied": 35,
+                "dissatisfied": 51,
+                "uncommitted": 14
+              }
+            },
+            "religion": {
+              "Christian": {
+                "satisfied": 45,
+                "dissatisfied": 44,
+                "uncommitted": 11
+              },
+              "No religion": {
+                "satisfied": 29,
+                "dissatisfied": 58,
+                "uncommitted": 13
+              }
+            },
+            "housing": {
+              "Owned Outright": {
+                "satisfied": 42,
+                "dissatisfied": 49,
+                "uncommitted": 9
+              },
+              "Owned with Mortgage": {
+                "satisfied": 37,
+                "dissatisfied": 50,
+                "uncommitted": 13
+              },
+              "Rented": {
+                "satisfied": 29,
+                "dissatisfied": 56,
+                "uncommitted": 15
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "house": "Newspoll",
+      "pollster": "Newspoll (pooled)",
+      "date": "2024-06-28",
+      "dateStart": "2024-04-15",
+      "sample": 4957,
+      "sampleEff": null,
+      "article": null,
+      "measure": "satisfaction",
+      "question": "Are you satisfied or dissatisfied with the way the leader is doing his job as Prime Minister (Leader of the Opposition)?",
+      "leaders": [
+        {
+          "leader": "albanese",
+          "name": "Anthony Albanese",
+          "roleAtWave": "Prime Minister",
+          "source": {
+            "kind": "infogram",
+            "url": "https://e.infogram.com/_/Y9QXtrdj1jkP2w5nrB2O"
+          },
+          "total": {
+            "satisfied": 44,
+            "dissatisfied": 50,
+            "uncommitted": 6
+          },
+          "dims": {
+            "state": {
+              "NSW": {
+                "satisfied": 44,
+                "dissatisfied": 49,
+                "uncommitted": 7
+              },
+              "Vic": {
+                "satisfied": 46,
+                "dissatisfied": 48,
+                "uncommitted": 6
+              },
+              "Qld": {
+                "satisfied": 39,
+                "dissatisfied": 55,
+                "uncommitted": 6
+              },
+              "SA": {
+                "satisfied": 43,
+                "dissatisfied": 49,
+                "uncommitted": 8
+              },
+              "WA": {
+                "satisfied": 43,
+                "dissatisfied": 51,
+                "uncommitted": 6
+              }
+            },
+            "gender": {
+              "Men": {
+                "satisfied": 45,
+                "dissatisfied": 51,
+                "uncommitted": 4
+              },
+              "Women": {
+                "satisfied": 43,
+                "dissatisfied": 49,
+                "uncommitted": 8
+              }
+            },
+            "age": {
+              "18–34": {
+                "satisfied": 46,
+                "dissatisfied": 46,
+                "uncommitted": 8
+              },
+              "35–49": {
+                "satisfied": 46,
+                "dissatisfied": 45,
+                "uncommitted": 9
+              },
+              "50–64": {
+                "satisfied": 44,
+                "dissatisfied": 52,
+                "uncommitted": 4
+              },
+              "65+": {
+                "satisfied": 38,
+                "dissatisfied": 57,
+                "uncommitted": 5
+              }
+            },
+            "education": {
+              "No tertiary": {
+                "satisfied": 41,
+                "dissatisfied": 52,
+                "uncommitted": 7
+              },
+              "TAFE": {
+                "satisfied": 41,
+                "dissatisfied": 53,
+                "uncommitted": 6
+              },
+              "University": {
+                "satisfied": 51,
+                "dissatisfied": 43,
+                "uncommitted": 6
+              }
+            },
+            "income": {
+              "Under $50k": {
+                "satisfied": 42,
+                "dissatisfied": 51,
+                "uncommitted": 7
+              },
+              "$50–99k": {
+                "satisfied": 43,
+                "dissatisfied": 51,
+                "uncommitted": 6
+              },
+              "$100–149k": {
+                "satisfied": 44,
+                "dissatisfied": 50,
+                "uncommitted": 6
+              },
+              "$150k+": {
+                "satisfied": 48,
+                "dissatisfied": 48,
+                "uncommitted": 4
+              }
+            },
+            "working": {
+              "Full time": {
+                "satisfied": 45,
+                "dissatisfied": 50,
+                "uncommitted": 5
+              },
+              "Part time": {
+                "satisfied": 44,
+                "dissatisfied": 47,
+                "uncommitted": 9
+              },
+              "Retired": {
+                "satisfied": 41,
+                "dissatisfied": 55,
+                "uncommitted": 4
+              },
+              "Other": {
+                "satisfied": 41,
+                "dissatisfied": 49,
+                "uncommitted": 10
+              }
+            },
+            "language": {
+              "English only": {
+                "satisfied": 44,
+                "dissatisfied": 50,
+                "uncommitted": 6
+              },
+              "Other language": {
+                "satisfied": 42,
+                "dissatisfied": 49,
+                "uncommitted": 9
+              }
+            },
+            "religion": {
+              "Christian": {
+                "satisfied": 38,
+                "dissatisfied": 57,
+                "uncommitted": 5
+              },
+              "No religion": {
+                "satisfied": 49,
+                "dissatisfied": 44,
+                "uncommitted": 7
+              }
+            },
+            "housing": {
+              "Owned Outright": {
+                "satisfied": 44,
+                "dissatisfied": 52,
+                "uncommitted": 4
+              },
+              "Owned with Mortgage": {
+                "satisfied": 45,
+                "dissatisfied": 48,
+                "uncommitted": 7
+              },
+              "Rented": {
+                "satisfied": 41,
+                "dissatisfied": 50,
+                "uncommitted": 9
+              }
+            }
+          }
+        },
+        {
+          "leader": "dutton",
+          "name": "Peter Dutton",
+          "roleAtWave": "Leader of the Opposition",
+          "source": {
+            "kind": "infogram",
+            "url": "https://e.infogram.com/_/25ZrAOqSBkTvi30KGe2k"
+          },
+          "total": {
+            "satisfied": 38,
+            "dissatisfied": 51,
+            "uncommitted": 11
+          },
+          "dims": {
+            "state": {
+              "NSW": {
+                "satisfied": 40,
+                "dissatisfied": 49,
+                "uncommitted": 11
+              },
+              "Vic": {
+                "satisfied": 37,
+                "dissatisfied": 51,
+                "uncommitted": 12
+              },
+              "Qld": {
+                "satisfied": 40,
+                "dissatisfied": 49,
+                "uncommitted": 11
+              },
+              "SA": {
+                "satisfied": 31,
+                "dissatisfied": 57,
+                "uncommitted": 12
+              },
+              "WA": {
+                "satisfied": 37,
+                "dissatisfied": 51,
+                "uncommitted": 12
+              }
+            },
+            "gender": {
+              "Men": {
+                "satisfied": 41,
+                "dissatisfied": 52,
+                "uncommitted": 7
+              },
+              "Women": {
+                "satisfied": 35,
+                "dissatisfied": 50,
+                "uncommitted": 15
+              }
+            },
+            "age": {
+              "18–34": {
+                "satisfied": 33,
+                "dissatisfied": 52,
+                "uncommitted": 15
+              },
+              "35–49": {
+                "satisfied": 34,
+                "dissatisfied": 52,
+                "uncommitted": 14
+              },
+              "50–64": {
+                "satisfied": 39,
+                "dissatisfied": 52,
+                "uncommitted": 9
+              },
+              "65+": {
+                "satisfied": 46,
+                "dissatisfied": 47,
+                "uncommitted": 7
+              }
+            },
+            "education": {
+              "No tertiary": {
+                "satisfied": 40,
+                "dissatisfied": 47,
+                "uncommitted": 13
+              },
+              "TAFE": {
+                "satisfied": 37,
+                "dissatisfied": 51,
+                "uncommitted": 12
+              },
+              "University": {
+                "satisfied": 36,
+                "dissatisfied": 55,
+                "uncommitted": 9
+              }
+            },
+            "income": {
+              "Under $50k": {
+                "satisfied": 37,
+                "dissatisfied": 52,
+                "uncommitted": 11
+              },
+              "$50–99k": {
+                "satisfied": 36,
+                "dissatisfied": 53,
+                "uncommitted": 11
+              },
+              "$100–149k": {
+                "satisfied": 38,
+                "dissatisfied": 50,
+                "uncommitted": 12
+              },
+              "$150k+": {
+                "satisfied": 42,
+                "dissatisfied": 51,
+                "uncommitted": 7
+              }
+            },
+            "working": {
+              "Full time": {
+                "satisfied": 39,
+                "dissatisfied": 51,
+                "uncommitted": 10
+              },
+              "Part time": {
+                "satisfied": 33,
+                "dissatisfied": 51,
+                "uncommitted": 16
+              },
+              "Retired": {
+                "satisfied": 44,
+                "dissatisfied": 49,
+                "uncommitted": 7
+              },
+              "Other": {
+                "satisfied": 27,
+                "dissatisfied": 57,
+                "uncommitted": 16
+              }
+            },
+            "language": {
+              "English only": {
+                "satisfied": 38,
+                "dissatisfied": 51,
+                "uncommitted": 11
+              },
+              "Other language": {
+                "satisfied": 34,
+                "dissatisfied": 53,
+                "uncommitted": 13
+              }
+            },
+            "religion": {
+              "Christian": {
+                "satisfied": 47,
+                "dissatisfied": 44,
+                "uncommitted": 9
+              },
+              "No religion": {
+                "satisfied": 29,
+                "dissatisfied": 58,
+                "uncommitted": 13
+              }
+            },
+            "housing": {
+              "Owned Outright": {
+                "satisfied": 43,
+                "dissatisfied": 49,
+                "uncommitted": 8
+              },
+              "Owned with Mortgage": {
+                "satisfied": 39,
+                "dissatisfied": 48,
+                "uncommitted": 13
+              },
+              "Rented": {
+                "satisfied": 27,
+                "dissatisfied": 59,
+                "uncommitted": 14
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "house": "Newspoll",
+      "pollster": "Newspoll (pooled)",
+      "date": "2024-09-20",
+      "dateStart": "2024-07-15",
+      "sample": 5035,
+      "sampleEff": null,
+      "article": null,
+      "measure": "satisfaction",
+      "question": "Are you satisfied or dissatisfied with the way the leader is doing his job as Prime Minister (Leader of the Opposition)?",
+      "leaders": [
+        {
+          "leader": "albanese",
+          "name": "Anthony Albanese",
+          "roleAtWave": "Prime Minister",
+          "source": {
+            "kind": "infogram",
+            "url": "https://e.infogram.com/_/wF3bN8v7NORMTLoIXspu"
+          },
+          "total": {
+            "satisfied": 43,
+            "dissatisfied": 52,
+            "uncommitted": 5
+          },
+          "dims": {
+            "state": {
+              "NSW": {
+                "satisfied": 43,
+                "dissatisfied": 52,
+                "uncommitted": 5
+              },
+              "Vic": {
+                "satisfied": 44,
+                "dissatisfied": 50,
+                "uncommitted": 6
+              },
+              "Qld": {
+                "satisfied": 38,
+                "dissatisfied": 56,
+                "uncommitted": 6
+              },
+              "SA": {
+                "satisfied": 43,
+                "dissatisfied": 54,
+                "uncommitted": 3
+              },
+              "WA": {
+                "satisfied": 42,
+                "dissatisfied": 52,
+                "uncommitted": 6
+              }
+            },
+            "gender": {
+              "Men": {
+                "satisfied": 44,
+                "dissatisfied": 52,
+                "uncommitted": 4
+              },
+              "Women": {
+                "satisfied": 42,
+                "dissatisfied": 51,
+                "uncommitted": 7
+              }
+            },
+            "age": {
+              "18–34": {
+                "satisfied": 47,
+                "dissatisfied": 45,
+                "uncommitted": 8
+              },
+              "35–49": {
+                "satisfied": 43,
+                "dissatisfied": 50,
+                "uncommitted": 7
+              },
+              "50–64": {
+                "satisfied": 41,
+                "dissatisfied": 55,
+                "uncommitted": 4
+              },
+              "65+": {
+                "satisfied": 39,
+                "dissatisfied": 58,
+                "uncommitted": 3
+              }
+            },
+            "education": {
+              "No tertiary": {
+                "satisfied": 41,
+                "dissatisfied": 54,
+                "uncommitted": 5
+              },
+              "TAFE": {
+                "satisfied": 39,
+                "dissatisfied": 55,
+                "uncommitted": 6
+              },
+              "University": {
+                "satisfied": 49,
+                "dissatisfied": 46,
+                "uncommitted": 5
+              }
+            },
+            "income": {
+              "Under $50k": {
+                "satisfied": 42,
+                "dissatisfied": 53,
+                "uncommitted": 5
+              },
+              "$50–99k": {
+                "satisfied": 43,
+                "dissatisfied": 52,
+                "uncommitted": 5
+              },
+              "$100–149k": {
+                "satisfied": 44,
+                "dissatisfied": 51,
+                "uncommitted": 5
+              },
+              "$150k+": {
+                "satisfied": 45,
+                "dissatisfied": 49,
+                "uncommitted": 6
+              }
+            },
+            "working": {
+              "Full time": {
+                "satisfied": 44,
+                "dissatisfied": 51,
+                "uncommitted": 5
+              },
+              "Part time": {
+                "satisfied": 43,
+                "dissatisfied": 50,
+                "uncommitted": 7
+              },
+              "Retired": {
+                "satisfied": 40,
+                "dissatisfied": 57,
+                "uncommitted": 3
+              },
+              "Other": {
+                "satisfied": 42,
+                "dissatisfied": 50,
+                "uncommitted": 8
+              }
+            },
+            "language": {
+              "English only": {
+                "satisfied": 43,
+                "dissatisfied": 52,
+                "uncommitted": 5
+              },
+              "Other language": {
+                "satisfied": 42,
+                "dissatisfied": 50,
+                "uncommitted": 8
+              }
+            },
+            "religion": {
+              "Christian": {
+                "satisfied": 38,
+                "dissatisfied": 58,
+                "uncommitted": 4
+              },
+              "No religion": {
+                "satisfied": 47,
+                "dissatisfied": 47,
+                "uncommitted": 6
+              }
+            },
+            "housing": {
+              "Owned Outright": {
+                "satisfied": 42,
+                "dissatisfied": 54,
+                "uncommitted": 4
+              },
+              "Owned with Mortgage": {
+                "satisfied": 42,
+                "dissatisfied": 52,
+                "uncommitted": 6
+              },
+              "Rented": {
+                "satisfied": 47,
+                "dissatisfied": 47,
+                "uncommitted": 6
+              }
+            }
+          }
+        },
+        {
+          "leader": "dutton",
+          "name": "Peter Dutton",
+          "roleAtWave": "Leader of the Opposition",
+          "source": {
+            "kind": "infogram",
+            "url": "https://e.infogram.com/_/b1KOwZ21Us5WP4v28hIs"
+          },
+          "total": {
+            "satisfied": 39,
+            "dissatisfied": 51,
+            "uncommitted": 10
+          },
+          "dims": {
+            "state": {
+              "NSW": {
+                "satisfied": 40,
+                "dissatisfied": 50,
+                "uncommitted": 10
+              },
+              "Vic": {
+                "satisfied": 37,
+                "dissatisfied": 54,
+                "uncommitted": 9
+              },
+              "Qld": {
+                "satisfied": 42,
+                "dissatisfied": 48,
+                "uncommitted": 10
+              },
+              "SA": {
+                "satisfied": 37,
+                "dissatisfied": 52,
+                "uncommitted": 11
+              },
+              "WA": {
+                "satisfied": 42,
+                "dissatisfied": 46,
+                "uncommitted": 12
+              }
+            },
+            "gender": {
+              "Men": {
+                "satisfied": 42,
+                "dissatisfied": 51,
+                "uncommitted": 7
+              },
+              "Women": {
+                "satisfied": 37,
+                "dissatisfied": 50,
+                "uncommitted": 13
+              }
+            },
+            "age": {
+              "18–34": {
+                "satisfied": 35,
+                "dissatisfied": 52,
+                "uncommitted": 13
+              },
+              "35–49": {
+                "satisfied": 34,
+                "dissatisfied": 55,
+                "uncommitted": 11
+              },
+              "50–64": {
+                "satisfied": 41,
+                "dissatisfied": 50,
+                "uncommitted": 9
+              },
+              "65+": {
+                "satisfied": 49,
+                "dissatisfied": 44,
+                "uncommitted": 7
+              }
+            },
+            "education": {
+              "No tertiary": {
+                "satisfied": 42,
+                "dissatisfied": 47,
+                "uncommitted": 11
+              },
+              "TAFE": {
+                "satisfied": 37,
+                "dissatisfied": 51,
+                "uncommitted": 12
+              },
+              "University": {
+                "satisfied": 37,
+                "dissatisfied": 56,
+                "uncommitted": 7
+              }
+            },
+            "income": {
+              "Under $50k": {
+                "satisfied": 40,
+                "dissatisfied": 49,
+                "uncommitted": 11
+              },
+              "$50–99k": {
+                "satisfied": 38,
+                "dissatisfied": 53,
+                "uncommitted": 9
+              },
+              "$100–149k": {
+                "satisfied": 37,
+                "dissatisfied": 54,
+                "uncommitted": 9
+              },
+              "$150k+": {
+                "satisfied": 45,
+                "dissatisfied": 46,
+                "uncommitted": 9
+              }
+            },
+            "working": {
+              "Full time": {
+                "satisfied": 40,
+                "dissatisfied": 50,
+                "uncommitted": 10
+              },
+              "Part time": {
+                "satisfied": 34,
+                "dissatisfied": 54,
+                "uncommitted": 12
+              },
+              "Retired": {
+                "satisfied": 47,
+                "dissatisfied": 46,
+                "uncommitted": 7
+              },
+              "Other": {
+                "satisfied": 30,
+                "dissatisfied": 56,
+                "uncommitted": 14
+              }
+            },
+            "language": {
+              "English only": {
+                "satisfied": 39,
+                "dissatisfied": 51,
+                "uncommitted": 10
+              },
+              "Other language": {
+                "satisfied": 39,
+                "dissatisfied": 47,
+                "uncommitted": 14
+              }
+            },
+            "religion": {
+              "Christian": {
+                "satisfied": 48,
+                "dissatisfied": 43,
+                "uncommitted": 9
+              },
+              "No religion": {
+                "satisfied": 32,
+                "dissatisfied": 58,
+                "uncommitted": 10
+              }
+            },
+            "housing": {
+              "Owned Outright": {
+                "satisfied": 44,
+                "dissatisfied": 48,
+                "uncommitted": 8
+              },
+              "Owned with Mortgage": {
+                "satisfied": 40,
+                "dissatisfied": 49,
+                "uncommitted": 11
+              },
+              "Rented": {
+                "satisfied": 30,
+                "dissatisfied": 59,
+                "uncommitted": 11
               }
             }
           }

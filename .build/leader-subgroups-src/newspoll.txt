@@ -1,0 +1,222 @@
+# The federal leaders by group in Newspoll's pooled and quarterly breakdowns of past terms, read on 27 December 2026.
+#
+# Two kinds of table:
+#   old   2013 to 2019: the printed tables of The Australian, saved in .build/analysis/election-demographics/src/newspoll/
+#         (its NOTES.md says where each came from); the address on each poll's line is the one that file was saved from.
+#         The table of March 2019 is a picture, read by eye; the rest are text. It names two of its three periods by month
+#         only ("Feb-Mar 2018", "Oct-Dec 2018"): those are dated to the last Newspoll of the period, with no first day.
+#   new   December 2022 to April 2025: the Infogram charts inside The Australian's quarterly articles, read one tab at a
+#         time. The address of each chart stands above its figures.
+#
+# A poll opens with "@": last night of fieldwork | first night | respondents | prime minister | opposition leader | kind | table
+# Then a line for each answer:
+#   pma pmd pmu   the prime minister: satisfied, dissatisfied, uncommitted
+#   ola old olu   the opposition leader: the same
+#   ppm ppo ppu   better prime minister: the prime minister, the opposition leader, uncommitted
+# The figures on it:
+#   old   total | NSW (with the ACT) Vic Qld SA WA | men women | 18-34 35-49 50+ | five capitals, elsewhere
+#   new   total | NSW Vic Qld SA WA Tas | men women | 18-34 35-49 50-64 65+ | no tertiary, TAFE, university |
+#         under $50k, $50-99k, $100-149k, $150k+ | full time, part time, retired, other | English only, other language |
+#         Christian, no religion | owned outright, mortgage, rented
+# "-" where the table prints no figure. A block is left out where the chart no longer holds that quarter: the paper wrote a
+# later quarter over some of them (the prime minister's and opposition leader's ratings for October and December 2023 and
+# April 2025, better prime minister for April 2023).
+#
+# July to September 2015 is Tony Abbott's: the table names Abbott for the whole quarter, though Malcolm Turnbull took over on
+# 15 September. The June 2024 chart gives 26 June as its last day; the poll it ends with ran to 28 June, the date the site has.
+@2013-09-05|2013-09-03|2511|rudd|abbott|old|https://web.archive.org/web/20140112042354/http://resources.news.com.au/files/2013/12/28/1226790/997138-aus-newspoll-fed-cume-dec-13.pdf
+pma 33 | 33 33 35 32 29 | 33 34 | 44 31 29 | 34 33
+pmd 58 | 56 59 58 60 61 | 59 56 | 43 59 65 | 57 58
+pmu 9 | 11 8 7 8 10 | 8 10 | 13 10 6 | 9 9
+ola 44 | 46 39 48 46 43 | 48 40 | 36 42 49 | 42 46
+old 50 | 46 56 47 50 48 | 46 53 | 55 51 46 | 51 48
+olu 6 | 8 5 5 4 9 | 6 7 | 9 7 5 | 7 6
+ppm 43 | 43 45 41 41 40 | 41 44 | 54 42 37 | 44 41
+ppo 45 | 46 42 51 43 46 | 50 42 | 36 45 51 | 44 48
+ppu 12 | 11 13 8 16 14 | 9 14 | 10 13 12 | 12 11
+@2013-12-08|2013-10-25|4564|abbott|shorten|old|https://web.archive.org/web/20140112042354/http://resources.news.com.au/files/2013/12/28/1226790/997138-aus-newspoll-fed-cume-dec-13.pdf
+pma 43 | 45 40 47 41 41 | 46 41 | 39 42 48 | 43 45
+pmd 40 | 38 44 37 39 39 | 38 41 | 42 39 38 | 40 38
+pmu 17 | 17 16 16 20 20 | 16 18 | 19 19 14 | 17 17
+ola 38 | 40 38 35 38 38 | 39 38 | 37 37 39 | 39 37
+old 25 | 24 27 27 26 21 | 27 23 | 21 25 29 | 25 25
+olu 37 | 36 35 38 36 41 | 34 39 | 42 38 32 | 36 38
+ppm 44 | 45 42 49 45 40 | 46 42 | 40 45 47 | 43 46
+ppo 32 | 31 35 28 30 30 | 31 32 | 34 32 29 | 33 30
+ppu 24 | 24 23 23 25 30 | 23 26 | 26 23 24 | 24 24
+@2015-06-14|2015-04-10|5771|abbott|shorten|old|https://web.archive.org/web/20160327221117/http://resources.news.com.au/files/2016/03/27/1227804/788150-160328newspoll.pdf
+pma 35 | 38 31 41 33 31 | 36 35 | 29 35 41 | 33 40
+pmd 56 | 54 61 48 60 59 | 57 55 | 60 57 52 | 59 51
+pmu 9 | 8 8 11 7 10 | 7 10 | 11 8 7 | 8 9
+ola 33 | 30 32 35 38 31 | 32 33 | 35 32 31 | 31 35
+old 50 | 53 50 47 47 51 | 54 47 | 40 52 56 | 52 48
+olu 17 | 17 18 18 15 18 | 14 20 | 25 16 13 | 17 17
+ppm 39 | 42 34 41 33 38 | 40 37 | 30 39 44 | 37 41
+ppo 39 | 37 43 36 45 37 | 41 37 | 48 39 33 | 41 36
+ppu 22 | 21 23 23 22 25 | 19 26 | 22 22 23 | 22 23
+@2015-09-20|2015-07-04|8357|abbott|shorten|old|https://web.archive.org/web/20160327221117/http://resources.news.com.au/files/2016/03/27/1227804/788150-160328newspoll.pdf
+pma 32 | 37 29 33 27 27 | 35 29 | 30 29 35 | 31 33
+pmd 61 | 57 65 60 68 66 | 59 63 | 61 65 59 | 62 60
+pmu 7 | 6 6 7 5 7 | 6 8 | 9 6 6 | 7 7
+ola 30 | 29 31 29 32 28 | 31 29 | 33 30 27 | 31 28
+old 56 | 57 54 57 54 58 | 59 54 | 47 56 63 | 55 59
+olu 14 | 14 15 14 14 14 | 10 17 | 20 14 10 | 14 13
+ppm 38 | 40 34 39 35 36 | 41 34 | 32 33 44 | 36 40
+ppo 39 | 38 43 36 39 33 | 39 39 | 42 42 34 | 40 37
+ppu 23 | 22 23 25 26 31 | 20 27 | 26 25 22 | 24 23
+@2015-12-06|2015-10-09|-|turnbull|shorten|old|https://web.archive.org/web/20160327221117/http://resources.news.com.au/files/2016/03/27/1227804/788150-160328newspoll.pdf
+pma 55 | 54 54 57 56 60 | 58 53 | 55 52 57 | 56 54
+pmd 25 | 26 25 24 24 21 | 25 24 | 25 27 24 | 24 26
+pmu 20 | 20 21 19 20 19 | 17 23 | 20 21 19 | 20 20
+ola 26 | 27 25 25 24 29 | 27 25 | 30 26 23 | 27 25
+old 57 | 56 58 60 55 55 | 61 54 | 48 57 64 | 56 59
+olu 17 | 17 17 15 21 16 | 12 21 | 22 17 13 | 17 16
+ppm 61 | 60 60 63 60 62 | 64 58 | 57 58 65 | 61 61
+ppo 17 | 17 17 16 16 16 | 17 16 | 19 18 15 | 16 17
+ppu 22 | 23 23 21 24 22 | 19 26 | 24 24 20 | 23 22
+@2016-03-20|2016-01-28|7508|turnbull|shorten|old|https://web.archive.org/web/20160327221117/http://resources.news.com.au/files/2016/03/27/1227804/788150-160328newspoll.pdf
+pma 46 | 43 48 49 45 49 | 48 44 | 46 44 47 | 47 44
+pmd 38 | 41 37 37 38 35 | 40 38 | 35 41 39 | 38 40
+pmu 16 | 16 15 14 17 16 | 12 18 | 19 15 14 | 15 16
+ola 28 | 28 29 27 25 29 | 30 25 | 32 27 25 | 28 27
+old 56 | 57 54 57 60 54 | 58 54 | 46 57 63 | 56 57
+olu 16 | 15 17 16 15 17 | 12 21 | 22 16 12 | 16 16
+ppm 55 | 55 54 57 57 55 | 58 52 | 50 55 59 | 56 53
+ppo 21 | 20 23 20 20 22 | 22 20 | 23 20 20 | 21 21
+ppu 24 | 25 23 23 23 23 | 20 28 | 27 25 21 | 23 26
+@2016-05-22|2016-03-31|6819|turnbull|shorten|old|https://web.archive.org/web/20180914033516/https://theaustralianatnewscorpau.files.wordpress.com/2016/06/web_news_fed_elect_newspoll.pdf
+pma 38 | 36 38 39 34 41 | 40 35 | 41 37 35 | 38 36
+pmd 49 | 51 47 49 51 44 | 51 47 | 42 50 53 | 48 51
+pmu 13 | 13 15 12 15 15 | 9 18 | 17 13 12 | 14 13
+ola 33 | 34 33 33 29 34 | 36 30 | 35 33 32 | 34 33
+old 52 | 51 50 54 54 51 | 53 50 | 42 51 58 | 50 53
+olu 15 | 15 17 13 17 15 | 11 20 | 23 16 10 | 16 14
+ppm 48 | 47 47 49 46 49 | 50 45 | 44 47 51 | 48 47
+ppo 28 | 29 30 28 27 26 | 32 25 | 31 27 27 | 28 29
+ppu 24 | 24 23 23 27 25 | 18 30 | 25 26 22 | 24 24
+@2016-06-28|2016-06-01|5385|turnbull|shorten|old|https://web.archive.org/web/20180914033516/https://theaustralianatnewscorpau.files.wordpress.com/2016/06/web_news_fed_elect_newspoll.pdf
+pma 37 | 34 37 42 35 39 | 38 35 | 38 33 38 | 37 36
+pmd 51 | 54 49 47 53 47 | 53 49 | 47 55 51 | 50 53
+pmu 12 | 12 14 11 12 14 | 9 16 | 15 12 11 | 13 11
+ola 34 | 36 35 33 29 38 | 36 33 | 35 35 33 | 34 36
+old 51 | 50 49 53 56 48 | 53 49 | 44 49 57 | 51 51
+olu 15 | 14 16 14 15 14 | 11 18 | 21 16 10 | 15 13
+ppm 45 | 44 45 49 45 46 | 48 43 | 40 41 52 | 46 45
+ppo 30 | 31 31 28 29 30 | 32 28 | 34 32 27 | 30 31
+ppu 25 | 25 24 23 26 24 | 20 29 | 26 27 21 | 24 24
+@2016-09-25|2016-08-25|5038|turnbull|shorten|old|https://web.archive.org/web/20161026141237/https://theaustralianatnewscorpau.files.wordpress.com/2016/10/newspoll.pdf
+pma 33 | 32 35 32 36 35 | 35 32 | 36 33 32 | 35 30
+pmd 54 | 57 50 54 49 51 | 55 52 | 48 55 56 | 51 58
+pmu 13 | 11 15 14 15 14 | 10 16 | 16 12 12 | 14 12
+ola 36 | 38 37 30 37 36 | 39 33 | 39 34 35 | 37 34
+old 51 | 50 49 57 49 51 | 51 51 | 43 52 56 | 49 54
+olu 13 | 12 14 13 14 13 | 10 16 | 18 14 9 | 14 12
+ppm 43 | 42 45 45 42 47 | 45 42 | 40 42 47 | 44 43
+ppo 32 | 34 31 29 36 31 | 35 29 | 35 34 29 | 32 32
+ppu 25 | 24 24 26 22 22 | 20 29 | 25 24 24 | 24 25
+@2018-03-25|-|-|turnbull|shorten|old|https://web.archive.org/web/20190419072413/https://theaustralianatnewscorpau.files.wordpress.com/2019/03/newspoll-1.pdf
+pma 34 | 34 34 35 32 36 | 36 32 | 42 33 30 | 36 30
+pmd 54 | 55 53 55 54 52 | 55 54 | 45 56 59 | 53 57
+pmu 12 | 11 13 10 14 12 | 9 14 | 13 11 11 | 11 13
+ola 34 | 35 34 29 34 35 | 35 32 | 42 35 28 | 35 31
+old 54 | 53 53 61 50 53 | 55 53 | 41 52 63 | 53 56
+olu 12 | 12 13 10 16 12 | 10 15 | 17 13 9 | 12 13
+ppm 40 | 39 41 44 39 42 | 42 39 | 39 39 43 | 41 39
+ppo 34 | 33 35 32 33 33 | 35 32 | 36 35 31 | 34 34
+ppu 26 | 28 24 24 28 25 | 23 29 | 25 26 26 | 25 27
+@2018-12-09|-|-|morrison|shorten|old|https://web.archive.org/web/20190419072413/https://theaustralianatnewscorpau.files.wordpress.com/2019/03/newspoll-1.pdf
+pma 41 | 42 40 42 40 43 | 43 39 | 41 39 42 | 42 39
+pmd 45 | 45 45 45 46 38 | 46 44 | 43 48 45 | 44 47
+pmu 14 | 13 15 13 14 19 | 11 17 | 16 13 13 | 14 14
+ola 36 | 36 38 34 39 31 | 38 34 | 42 36 31 | 38 33
+old 50 | 51 46 56 48 52 | 52 49 | 38 50 59 | 49 53
+olu 14 | 13 16 10 13 17 | 10 17 | 20 14 10 | 13 14
+ppm 44 | 46 42 46 40 44 | 45 43 | 36 42 50 | 43 45
+ppo 35 | 35 36 35 37 33 | 37 33 | 40 36 32 | 36 35
+ppu 21 | 19 22 19 23 23 | 18 24 | 24 22 18 | 21 20
+@2019-03-10|2019-01-24|6393|morrison|shorten|old|https://web.archive.org/web/20190419072413/https://theaustralianatnewscorpau.files.wordpress.com/2019/03/newspoll-1.pdf
+pma 42 | 42 42 45 40 41 | 46 39 | 39 40 45 | 43 40
+pmd 46 | 47 45 45 45 45 | 46 46 | 47 47 45 | 45 48
+pmu 12 | 11 13 10 15 14 | 8 15 | 14 13 10 | 12 12
+ola 36 | 37 39 33 31 31 | 38 34 | 43 36 31 | 38 34
+old 51 | 50 47 57 55 53 | 53 50 | 42 48 59 | 50 53
+olu 13 | 13 14 10 14 16 | 9 16 | 15 16 10 | 12 13
+ppm 44 | 43 43 48 42 43 | 46 41 | 35 40 52 | 45 42
+ppo 35 | 36 38 31 36 32 | 37 34 | 41 36 31 | 35 35
+ppu 21 | 21 19 21 22 25 | 17 25 | 24 24 17 | 20 23
+@2022-12-03|2022-07-27|5771|albanese|dutton|new|-
+pm https://e.infogram.com/_/XkGawHbJSNtv34ne9ZuK
+pma 61 | 63 62 56 60 58 - | 62 60 | 64 61 59 57 | 57 56 70 | 56 61 63 64 | 64 60 58 54 | 60 64 | 58 64 | - - -
+pmd 29 | 27 27 35 29 32 - | 30 28 | 22 29 32 35 | 31 32 24 | 34 30 28 28 | 27 29 33 32 | 30 24 | 33 26 | - - -
+pmu 10 | 10 11 9 11 10 - | 8 12 | 14 10 9 8 | 12 12 6 | 10 9 9 8 | 9 11 9 14 | 10 12 | 9 10 | - - -
+ol https://e.infogram.com/_/OP7xfa905BgnxM9AMgj3
+ola 37 | 39 33 43 39 37 - | 40 35 | 34 39 33 44 | 35 36 42 | 34 41 40 41 | 42 31 43 24 | 37 32 | 47 31 | - - -
+old 44 | 42 48 41 40 39 - | 47 41 | 44 42 47 42 | 43 43 45 | 47 43 42 44 | 43 44 42 49 | 44 47 | 37 49 | - - -
+olu 19 | 19 19 16 21 24 - | 13 24 | 22 19 20 14 | 22 21 13 | 19 16 18 15 | 15 25 15 27 | 19 21 | 16 20 | - - -
+pp https://e.infogram.com/_/b6KhR8VrOXK77o5qIow3
+ppm 58 | 58 61 53 58 56 - | 58 58 | 62 59 59 51 | 56 55 64 | 55 58 60 60 | 60 60 53 57 | 58 64 | 52 64 | - - -
+ppo 25 | 23 22 31 25 28 - | 27 23 | 17 22 26 36 | 26 25 23 | 27 28 25 24 | 24 22 35 19 | 25 18 | 34 17 | - - -
+ppu 17 | 19 17 16 17 16 - | 15 19 | 21 19 15 13 | 18 20 13 | 18 14 15 16 | 16 18 12 24 | 17 18 | 14 19 | - - -
+@2023-04-03|2023-02-01|4756|albanese|dutton|new|-
+pm https://e.infogram.com/_/xaLVKFSkQIOXQVA0ayL5
+pma 56 | 58 57 49 62 55 - | 57 54 | 64 57 51 50 | 52 51 66 | 52 56 60 56 | 58 55 51 57 | 56 57 | 52 61 | 54 56 56
+pmd 35 | 34 33 41 30 38 - | 36 35 | 26 32 41 44 | 38 39 27 | 40 36 32 35 | 33 35 44 29 | 35 32 | 40 30 | 40 35 34
+pmu 9 | 8 10 10 8 7 - | 7 11 | 10 11 8 6 | 10 10 7 | 8 8 8 9 | 9 10 5 14 | 9 11 | 8 9 | 6 9 10
+ol https://e.infogram.com/_/vd3BAHAEYio3KFsajmxR
+ola 37 | 38 34 40 33 33 - | 38 35 | 34 36 33 43 | 35 34 42 | 36 42 36 38 | 41 30 42 25 | 37 36 | 45 29 | 46 36 31
+old 47 | 47 49 44 52 48 - | 51 43 | 47 46 51 45 | 46 48 47 | 48 44 48 49 | 45 50 46 49 | 47 48 | 41 53 | 43 47 50
+olu 16 | 15 17 16 15 19 - | 11 22 | 19 18 16 12 | 19 18 11 | 16 14 16 13 | 14 20 12 26 | 16 16 | 14 18 | 11 17 19
+@2023-10-12|2023-08-28|6378|albanese|dutton|new|-
+pp https://e.infogram.com/_/WPwfCzT9Mtaz9ZJleSlG
+ppm 51 | 55 54 41 51 48 59 | 50 52 | 58 51 48 44 | 49 46 59 | 50 51 50 54 | 50 55 46 53 | 50 52 | 45 56 | 46 51 56
+ppo 31 | 27 31 40 29 31 21 | 35 27 | 21 28 34 44 | 33 32 27 | 30 32 33 33 | 32 25 41 21 | 32 27 | 39 25 | 40 29 23
+ppu 18 | 18 15 19 20 21 20 | 15 21 | 21 21 18 12 | 18 22 14 | 20 17 17 13 | 18 20 13 26 | 18 21 | 16 19 | 14 20 21
+@2023-12-15|2023-10-31|3655|albanese|dutton|new|-
+pp https://e.infogram.com/_/JdxcI3fre1BVpngIVbAW
+ppm 46 | 45 53 40 47 43 - | 48 45 | 54 48 44 39 | 44 43 54 | 45 46 52 48 | 47 50 39 52 | 46 50 | 40 53 | 41 47 53
+ppo 35 | 35 32 41 33 32 - | 36 34 | 24 30 38 49 | 36 36 32 | 34 35 34 36 | 33 30 48 25 | 36 28 | 44 27 | 44 33 25
+ppu 19 | 20 15 19 20 25 - | 16 21 | 22 22 18 12 | 20 21 14 | 21 19 14 16 | 20 20 13 23 | 18 22 | 16 20 | 15 20 22
+@2024-03-22|2024-01-31|3691|albanese|dutton|new|-
+pm https://e.infogram.com/_/nCAuIBrGs5Kwn0BHAAIw
+pma 43 | 43 43 38 41 45 - | 44 42 | 48 43 41 38 | 39 40 51 | 42 43 45 47 | 45 43 40 38 | 43 41 | 39 48 | 42 44 44
+pmd 51 | 52 49 56 50 52 - | 52 50 | 43 49 55 58 | 55 53 43 | 52 50 51 48 | 49 49 56 52 | 51 52 | 57 45 | 54 49 49
+pmu 6 | 5 8 6 9 3 - | 4 8 | 9 8 4 4 | 6 7 6 | 6 7 4 5 | 6 8 4 10 | 6 7 | 4 7 | 4 7 7
+ol https://e.infogram.com/_/wjAq4layxDr708XOAcWx
+ola 37 | 38 33 40 30 43 - | 38 36 | 34 32 36 46 | 41 35 34 | 38 37 37 38 | 37 33 45 28 | 37 35 | 45 29 | 42 37 29
+old 51 | 51 52 49 58 42 - | 54 48 | 51 53 53 47 | 46 51 58 | 50 52 52 51 | 51 52 48 54 | 51 51 | 44 58 | 49 50 56
+olu 12 | 11 15 11 12 15 - | 8 16 | 15 15 11 7 | 13 14 8 | 12 11 11 11 | 12 15 7 18 | 12 14 | 11 13 | 9 13 15
+pp https://e.infogram.com/_/3hdbPogSDhBFfW9CjUix
+ppm 47 | 47 50 41 48 43 - | 47 46 | 53 49 44 41 | 41 44 57 | 46 47 50 50 | 48 48 43 45 | 47 47 | 41 53 | 43 48 50
+ppo 35 | 36 30 41 36 34 - | 37 33 | 28 28 38 46 | 39 36 29 | 34 33 36 37 | 34 32 44 28 | 35 31 | 44 27 | 42 33 28
+ppu 18 | 17 20 18 16 23 - | 16 21 | 19 23 18 13 | 20 20 14 | 20 20 14 13 | 18 20 13 27 | 18 22 | 15 20 | 15 19 22
+@2024-06-28|2024-04-15|4957|albanese|dutton|new|-
+pm https://e.infogram.com/_/Y9QXtrdj1jkP2w5nrB2O
+pma 44 | 44 46 39 43 43 - | 45 43 | 46 46 44 38 | 41 41 51 | 42 43 44 48 | 45 44 41 41 | 44 42 | 38 49 | 44 45 41
+pmd 50 | 49 48 55 49 51 - | 51 49 | 46 45 52 57 | 52 53 43 | 51 51 50 48 | 50 47 55 49 | 50 49 | 57 44 | 52 48 50
+pmu 6 | 7 6 6 8 6 - | 4 8 | 8 9 4 5 | 7 6 6 | 7 6 6 4 | 5 9 4 10 | 6 9 | 5 7 | 4 7 9
+ol https://e.infogram.com/_/25ZrAOqSBkTvi30KGe2k
+ola 38 | 40 37 40 31 37 - | 41 35 | 33 34 39 46 | 40 37 36 | 37 36 38 42 | 39 33 44 27 | 38 34 | 47 29 | 43 39 27
+old 51 | 49 51 49 57 51 - | 52 50 | 52 52 52 47 | 47 51 55 | 52 53 50 51 | 51 51 49 57 | 51 53 | 44 58 | 49 48 59
+olu 11 | 11 12 11 12 12 - | 7 15 | 15 14 9 7 | 13 12 9 | 11 11 12 7 | 10 16 7 16 | 11 13 | 9 13 | 8 13 14
+pp https://e.infogram.com/_/QWIPW8KhSzPWcPV0cYq4
+ppm 48 | 47 52 41 50 46 - | 47 48 | 53 49 46 41 | 45 44 55 | 45 48 48 51 | 48 49 44 49 | 47 48 | 40 55 | 46 48 51
+ppo 36 | 38 33 43 30 34 - | 40 33 | 28 32 41 47 | 39 37 32 | 36 37 36 37 | 36 34 44 28 | 37 33 | 47 27 | 42 36 28
+ppu 16 | 15 15 16 20 20 - | 13 19 | 19 19 13 12 | 16 19 13 | 19 15 16 12 | 16 17 12 23 | 16 19 | 13 18 | 12 16 21
+@2024-09-20|2024-07-15|5035|albanese|dutton|new|-
+pm https://e.infogram.com/_/wF3bN8v7NORMTLoIXspu
+pma 43 | 43 44 38 43 42 - | 44 42 | 47 43 41 39 | 41 39 49 | 42 43 44 45 | 44 43 40 42 | 43 42 | 38 47 | 42 42 47
+pmd 52 | 52 50 56 54 52 - | 52 51 | 45 50 55 58 | 54 55 46 | 53 52 51 49 | 51 50 57 50 | 52 50 | 58 47 | 54 52 47
+pmu 5 | 5 6 6 3 6 - | 4 7 | 8 7 4 3 | 5 6 5 | 5 5 5 6 | 5 7 3 8 | 5 8 | 4 6 | 4 6 6
+ol https://e.infogram.com/_/b1KOwZ21Us5WP4v28hIs
+ola 39 | 40 37 42 37 42 - | 42 37 | 35 34 41 49 | 42 37 37 | 40 38 37 45 | 40 34 47 30 | 39 39 | 48 32 | 44 40 30
+old 51 | 50 54 48 52 46 - | 51 50 | 52 55 50 44 | 47 51 56 | 49 53 54 46 | 50 54 46 56 | 51 47 | 43 58 | 48 49 59
+olu 10 | 10 9 10 11 12 - | 7 13 | 13 11 9 7 | 11 12 7 | 11 9 9 9 | 10 12 7 14 | 10 14 | 9 10 | 8 11 11
+pp https://e.infogram.com/_/vsAj9v8ab0y7Zk1J3Jvb
+ppm 46 | 46 51 40 44 41 - | 46 46 | 53 48 42 39 | 44 43 53 | 45 46 49 46 | 46 49 41 48 | 46 43 | 38 53 | 43 44 55
+ppo 38 | 39 34 44 37 37 - | 41 35 | 28 32 43 51 | 39 38 35 | 38 39 34 40 | 37 33 48 31 | 39 34 | 48 29 | 44 39 26
+ppu 16 | 15 15 16 19 22 - | 13 19 | 19 20 15 10 | 17 19 12 | 17 15 17 14 | 17 18 11 21 | 15 23 | 14 18 | 13 17 19
+@2025-04-17|2025-03-27|5033|albanese|dutton|new|-
+pp https://e.infogram.com/2a865057-04ae-4d6c-825f-a02336321620
+ppm 49 | 48 49 45 57 51 - | 49 50 | 61 52 45 38 | 47 46 57 | 51 45 53 52 | 49 55 41 58 | 49 54 | 39 58 | 42 50 60
+ppo 38 | 38 39 44 30 36 - | 41 36 | 25 34 42 53 | 41 39 33 | 36 40 36 38 | 39 31 50 23 | 39 32 | 49 29 | 48 37 24
+ppu 13 | 14 12 11 13 13 - | 10 14 | 14 14 13 9 | 12 15 10 | 13 15 11 10 | 12 14 9 19 | 12 14 | 12 13 | 10 13 16

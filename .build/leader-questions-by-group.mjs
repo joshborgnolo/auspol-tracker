@@ -15,7 +15,7 @@
                   the September 2026 quarter's two charts)
      DemosAU      its trends page and November 2026 interactive
      Freshwater   its workbooks
-     Nielsen, Essential's archive    .build/leader-subgroups-src/
+     Nielsen, Essential's archive, Newspoll to 2025    .build/leader-subgroups-src/
      Essential    data/essential-report.csv
 
    Usage: node .build/leader-questions-by-group.mjs [--check] [--accept] */
@@ -31,7 +31,7 @@ import { loadInteractive, loadTrends } from "./demosau-trends.mjs";
 import { NOVEMBER_URL, NOVEMBER_PATH, TRENDS_PATH } from "./leader-subgroups-demosau.mjs";
 import { TRENDS_URL } from "./demosau-trends.mjs";
 import { preferredPmWaves as freshwaterPreferred } from "./leader-subgroups-freshwater.mjs";
-import { essentialArchivePreferredWaves, nielsenPreferredWaves } from "./leader-subgroups-past.mjs";
+import { essentialArchivePreferredWaves, newspollPastPreferredWaves, nielsenPreferredWaves } from "./leader-subgroups-past.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, "..");
@@ -272,7 +272,7 @@ const sorted = (waves, id) => {
   return [...waves].sort((a, b) => HOUSES.indexOf(a.house) - HOUSES.indexOf(b.house) || a.date.localeCompare(b.date) || id(a).localeCompare(id(b)));
 };
 export async function buildPreferred() {
-  const waves = sorted([...resolvePreferred(), ...newspollPreferred(), ...await demosauPreferred(), ...freshwaterPreferred(), ...nielsenPreferredWaves(), ...essentialArchivePreferredWaves()], preferredId);
+  const waves = sorted([...resolvePreferred(), ...newspollPastPreferredWaves(), ...newspollPreferred(), ...await demosauPreferred(), ...freshwaterPreferred(), ...nielsenPreferredWaves(), ...essentialArchivePreferredWaves()], preferredId);
   return { _about: "Preferred prime minister by group of voters, from each pollster's own tables, rebuilt by .build/leader-questions-by-group.mjs. Percentages as printed. The measures are different questions (a choice of two or of three, better or preferred, first of a ranking, a contest after preferences) and are not interchangeable. `withheld` names a column whose printed answers can't come to 100.", houses: summary(waves), waves };
 }
 export async function buildQuestions() {

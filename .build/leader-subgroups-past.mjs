@@ -1,6 +1,6 @@
-/* Leader ratings and preferred prime minister by group from two houses' own
-   printed tables of past terms: Nielsen (2008-14) and the Essential Report's
-   archive (2010-21). Both were read by hand into .build/leader-subgroups-src/,
+/* Leader ratings and preferred prime minister by group from three houses' own
+   printed tables of past terms: Nielsen (2008-14), the Essential Report's
+   archive (2010-21) and Newspoll's quarters (2013-25). All were read into .build/leader-subgroups-src/,
    whose headers say how each line is laid out; this file only checks and
    shapes them. Nothing here goes near the network. */
 import fs from "node:fs";
@@ -16,10 +16,10 @@ const num = (cell, where) => {
 };
 const NAMES = {
   rudd: "Kevin Rudd", gillard: "Julia Gillard", nelson: "Brendan Nelson", turnbull: "Malcolm Turnbull", abbott: "Tony Abbott",
-  shorten: "Bill Shorten", albanese: "Anthony Albanese", morrison: "Scott Morrison",
+  shorten: "Bill Shorten", albanese: "Anthony Albanese", morrison: "Scott Morrison", dutton: "Peter Dutton",
 };
 const PM = "Prime Minister", OPP = "Leader of the Opposition";
-const PMS = [["rudd", "2007-12-03"], ["gillard", "2010-06-24"], ["rudd", "2013-06-27"], ["abbott", "2013-09-18"], ["turnbull", "2015-09-15"], ["morrison", "2018-08-24"]];
+const PMS = [["rudd", "2007-12-03"], ["gillard", "2010-06-24"], ["rudd", "2013-06-27"], ["abbott", "2013-09-18"], ["turnbull", "2015-09-15"], ["morrison", "2018-08-24"], ["albanese", "2022-05-23"]];
 export const pmOn = (date) => PMS.filter(([, from]) => from <= date).at(-1)[0];
 const person = (id, date, other) => {
   if (!NAMES[id]) throw new Error(`${date}: unknown leader ${id}`);
@@ -166,5 +166,65 @@ export function essentialArchivePreferredWaves(readings = readEssentialArchive()
       question: "Who do you think would make the better Prime Minister?", options: r.who.map((id) => person(id, r.date)),
       source: { kind: "archive", url: ARCHIVE + r.page }, total: t.total, dims: t.dims, ...t.extra,
     });
+  });
+}
+
+/* ---- Newspoll's quarters --------------------------------------------------- */
+const NEWSPOLL_KINDS = {
+  old: { state: ["NSW", "Vic", "Qld", "SA", "WA"], gender: ["Men", "Women"], age: ["18–34", "35–49", "50+"], location: ["Five capital cities", "Elsewhere"] },
+  new: {
+    state: ["NSW", "Vic", "Qld", "SA", "WA", "Tas"], gender: ["Men", "Women"], age: ["18–34", "35–49", "50–64", "65+"], education: ["No tertiary", "TAFE", "University"],
+    income: ["Under $50k", "$50–99k", "$100–149k", "$150k+"], working: ["Full time", "Part time", "Retired", "Other"], language: ["English only", "Other language"],
+    religion: ["Christian", "No religion"], housing: ["Owned Outright", "Owned with Mortgage", "Rented"],
+  },
+};
+export function readNewspoll(text = src("newspoll.txt")) {
+  const polls = [], isDay = (d) => /^\d{4}-\d\d-\d\d$/.test(d);
+  for (const line of lines(text)) {
+    if (line.startsWith("@")) {
+      const [date, first, sample, pm, opp, kind, table] = line.slice(1).split("|");
+      const dateStart = first === "-" ? null : first;
+      if (!isDay(date) || (dateStart && !(isDay(dateStart) && dateStart <= date)) || !(sample === "-" || +sample > 0) || !NEWSPOLL_KINDS[kind] || !(table === "-" ? kind === "new" : /^https:\/\//.test(table))) throw new Error(`Newspoll: bad poll line ${line}`);
+      polls.push({ date, dateStart, sample: sample === "-" ? null : +sample, pm, opp, kind, table: table === "-" ? null : table, charts: {}, rows: {} });
+      continue;
+    }
+    const poll = polls.at(-1), chart = /^(pm|ol|pp) (https:\/\/e\.infogram\.com\/[\w/-]+)$/.exec(line);
+    if (chart) { poll.charts[chart[1]] = chart[2]; continue; }
+    const [key, ...cells] = line.replaceAll("|", " ").split(/\s+/);
+    if (!/^(pm[adu]|ol[adu]|pp[mou])$/.test(key)) throw new Error(`Newspoll: unknown answer ${key}`);
+    if (poll.rows[key]) throw new Error(`Newspoll ${poll.date}: ${key} twice`);
+    poll.rows[key] = cells.map((c) => num(c, `Newspoll ${poll.date} ${key}`));
+  }
+  return polls;
+}
+/* One poll (September 2013) among pools of several; the site calls the pools "Newspoll (pooled)". */
+const newspollWave = (p, measure, question, rest) => ({
+  house: "Newspoll", pollster: p.dateStart && Date.parse(p.date) - Date.parse(p.dateStart) <= 5 * 864e5 ? "Newspoll" : "Newspoll (pooled)", date: p.date, dateStart: p.dateStart, sample: p.sample, sampleEff: null,
+  article: null, measure, question, ...rest, ...(p.dateStart ? {} : { note: "The table names this period by its months only; it is dated to the last Newspoll of the period." }),
+});
+const newspollBlock = (p, block, answers, keys) => {
+  const rows = answers.map((k) => p.rows[k]);
+  if (rows.every((r) => !r)) return null;
+  const where = `Newspoll ${p.date} ${block}`, dims = NEWSPOLL_KINDS[p.kind], url = p.table ?? p.charts[block];
+  if (rows.some((r) => !r) || !url) throw new Error(`${where}: an answer or its address is missing`);
+  const { cells, withheld } = columns(rows, keys, ["Total", ...Object.values(dims).flat()], 1, where);
+  if (!cells.Total) throw new Error(`${where}: no national figure`);
+  return { source: { kind: p.table ? "table" : "infogram", url }, total: cells.Total, dims: split(cells, dims), ...(withheld.length ? { withheld } : {}) };
+};
+/* The table names its leader; for July to September 2015 that is still Tony Abbott. */
+const newspollPerson = (id, role) => ({ leader: id, name: NAMES[id], roleAtWave: role });
+export function newspollPastRatingWaves(polls = readNewspoll()) {
+  return polls.map((p) => {
+    const leaders = [["pm", p.pm, PM], ["ol", p.opp, OPP]].flatMap(([block, id, role]) => {
+      const t = newspollBlock(p, block, ["a", "d", "u"].map((s) => block + s), ["satisfied", "dissatisfied", "uncommitted"]);
+      return t ? [{ ...newspollPerson(id, role), ...t }] : [];
+    });
+    return newspollWave(p, "satisfaction", "Are you satisfied or dissatisfied with the way the leader is doing his job as Prime Minister (Leader of the Opposition)?", { leaders });
+  }).filter((w) => w.leaders.length);
+}
+export function newspollPastPreferredWaves(polls = readNewspoll()) {
+  return polls.flatMap((p) => {
+    const t = newspollBlock(p, "pp", ["ppm", "ppo", "ppu"], [p.pm, p.opp, "uncommitted"]);
+    return t ? [newspollWave(p, "preferred-pm", "Who do you think would make the better prime minister?", { options: [newspollPerson(p.pm, PM), newspollPerson(p.opp, OPP)], ...t })] : [];
   });
 }

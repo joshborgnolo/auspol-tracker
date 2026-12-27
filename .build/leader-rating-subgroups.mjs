@@ -8,13 +8,13 @@ import { buildWaves as demosauWaves } from "./leader-subgroups-demosau.mjs";
 import { buildWaves as essentialWaves } from "./leader-subgroups-essential.mjs";
 import { buildWaves as freshwaterWaves } from "./leader-subgroups-freshwater.mjs";
 import { buildWaves as redbridgeWaves } from "./leader-subgroups-redbridge.mjs";
-import { essentialArchiveRatingWaves, nielsenRatingWaves } from "./leader-subgroups-past.mjs";
+import { essentialArchiveRatingWaves, newspollPastRatingWaves, nielsenRatingWaves } from "./leader-subgroups-past.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, "..");
 const LIB_MODE = !process.argv[1] || path.resolve(process.argv[1]) !== fileURLToPath(import.meta.url);
-const LANES = [resolveWaves, demosauWaves, essentialWaves, freshwaterWaves, redbridgeWaves, essentialArchiveRatingWaves, nielsenRatingWaves];
-const HOUSE_ORDER = ["Resolve", "DemosAU", "Essential", "Freshwater Strategy", "RedBridge/Accent", "Nielsen"];
+const LANES = [resolveWaves, demosauWaves, essentialWaves, freshwaterWaves, redbridgeWaves, essentialArchiveRatingWaves, nielsenRatingWaves, newspollPastRatingWaves];
+const HOUSE_ORDER = ["Resolve", "DemosAU", "Essential", "Freshwater Strategy", "RedBridge/Accent", "Nielsen", "Newspoll"];
 
 export const recordId = (wave, leader) => [wave.house, wave.date, wave.measure, leader.leader].join("|");
 export const subgroupCount = (leader) => Object.values(leader.dims).reduce((n, groups) => n + Object.keys(groups).length, 0);
@@ -53,7 +53,7 @@ export async function buildStore() {
     };
   });
   return {
-    _about: "Federal leader-rating subpopulation tables, deterministically rebuilt by .build/leader-rating-subgroups.mjs from the cited pollster sources. House-specific questions and response schemas are preserved; performance approval, approval, favourability and positive/neutral/negative opinion are not interchangeable as levels. No inferred subgroup bases or missing gross cells. This term's waves are read by .build/data-step/leader-groups.mjs, as each group's gap from all voters in the same poll, for the leadership page's groups; earlier terms' are stored only.",
+    _about: "Federal leader-rating subpopulation tables, deterministically rebuilt by .build/leader-rating-subgroups.mjs from the cited pollster sources. House-specific questions and response schemas are preserved; performance approval, approval, satisfaction, favourability and positive/neutral/negative opinion are not interchangeable as levels. No inferred subgroup bases or missing gross cells. This term's waves are read by .build/data-step/leader-groups.mjs, as each group's gap from all voters in the same poll, for the leadership page's groups; earlier terms' are stored only. Newspoll here is 2013 to 2025; its quarters since the 2025 election are in data/newspoll-quarterly-leadership.json.",
     houses,
     waves,
   };

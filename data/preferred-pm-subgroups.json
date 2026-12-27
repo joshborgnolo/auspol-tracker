@@ -10,9 +10,9 @@
   },
   {
    "house": "Newspoll",
-   "questions": 5,
-   "groupReadings": 136,
-   "firstDate": "2025-11-20",
+   "questions": 24,
+   "groupReadings": 481,
+   "firstDate": "2013-09-05",
    "lastDate": "2026-09-18"
   },
   {
@@ -5908,6 +5908,2599 @@
       "taylor": 20.47,
       "hanson": 24.66,
       "undecided": 25.33
+     }
+    }
+   }
+  },
+  {
+   "house": "Newspoll",
+   "pollster": "Newspoll",
+   "date": "2013-09-05",
+   "dateStart": "2013-09-03",
+   "sample": 2511,
+   "sampleEff": null,
+   "article": null,
+   "measure": "preferred-pm",
+   "question": "Who do you think would make the better prime minister?",
+   "options": [
+    {
+     "leader": "rudd",
+     "name": "Kevin Rudd",
+     "roleAtWave": "Prime Minister"
+    },
+    {
+     "leader": "abbott",
+     "name": "Tony Abbott",
+     "roleAtWave": "Leader of the Opposition"
+    }
+   ],
+   "source": {
+    "kind": "table",
+    "url": "https://web.archive.org/web/20140112042354/http://resources.news.com.au/files/2013/12/28/1226790/997138-aus-newspoll-fed-cume-dec-13.pdf"
+   },
+   "total": {
+    "rudd": 43,
+    "abbott": 45,
+    "uncommitted": 12
+   },
+   "dims": {
+    "state": {
+     "NSW": {
+      "rudd": 43,
+      "abbott": 46,
+      "uncommitted": 11
+     },
+     "Vic": {
+      "rudd": 45,
+      "abbott": 42,
+      "uncommitted": 13
+     },
+     "Qld": {
+      "rudd": 41,
+      "abbott": 51,
+      "uncommitted": 8
+     },
+     "SA": {
+      "rudd": 41,
+      "abbott": 43,
+      "uncommitted": 16
+     },
+     "WA": {
+      "rudd": 40,
+      "abbott": 46,
+      "uncommitted": 14
+     }
+    },
+    "gender": {
+     "Men": {
+      "rudd": 41,
+      "abbott": 50,
+      "uncommitted": 9
+     },
+     "Women": {
+      "rudd": 44,
+      "abbott": 42,
+      "uncommitted": 14
+     }
+    },
+    "age": {
+     "18–34": {
+      "rudd": 54,
+      "abbott": 36,
+      "uncommitted": 10
+     },
+     "35–49": {
+      "rudd": 42,
+      "abbott": 45,
+      "uncommitted": 13
+     },
+     "50+": {
+      "rudd": 37,
+      "abbott": 51,
+      "uncommitted": 12
+     }
+    },
+    "location": {
+     "Five capital cities": {
+      "rudd": 44,
+      "abbott": 44,
+      "uncommitted": 12
+     },
+     "Elsewhere": {
+      "rudd": 41,
+      "abbott": 48,
+      "uncommitted": 11
+     }
+    }
+   }
+  },
+  {
+   "house": "Newspoll",
+   "pollster": "Newspoll (pooled)",
+   "date": "2013-12-08",
+   "dateStart": "2013-10-25",
+   "sample": 4564,
+   "sampleEff": null,
+   "article": null,
+   "measure": "preferred-pm",
+   "question": "Who do you think would make the better prime minister?",
+   "options": [
+    {
+     "leader": "abbott",
+     "name": "Tony Abbott",
+     "roleAtWave": "Prime Minister"
+    },
+    {
+     "leader": "shorten",
+     "name": "Bill Shorten",
+     "roleAtWave": "Leader of the Opposition"
+    }
+   ],
+   "source": {
+    "kind": "table",
+    "url": "https://web.archive.org/web/20140112042354/http://resources.news.com.au/files/2013/12/28/1226790/997138-aus-newspoll-fed-cume-dec-13.pdf"
+   },
+   "total": {
+    "abbott": 44,
+    "shorten": 32,
+    "uncommitted": 24
+   },
+   "dims": {
+    "state": {
+     "NSW": {
+      "abbott": 45,
+      "shorten": 31,
+      "uncommitted": 24
+     },
+     "Vic": {
+      "abbott": 42,
+      "shorten": 35,
+      "uncommitted": 23
+     },
+     "Qld": {
+      "abbott": 49,
+      "shorten": 28,
+      "uncommitted": 23
+     },
+     "SA": {
+      "abbott": 45,
+      "shorten": 30,
+      "uncommitted": 25
+     },
+     "WA": {
+      "abbott": 40,
+      "shorten": 30,
+      "uncommitted": 30
+     }
+    },
+    "gender": {
+     "Men": {
+      "abbott": 46,
+      "shorten": 31,
+      "uncommitted": 23
+     },
+     "Women": {
+      "abbott": 42,
+      "shorten": 32,
+      "uncommitted": 26
+     }
+    },
+    "age": {
+     "18–34": {
+      "abbott": 40,
+      "shorten": 34,
+      "uncommitted": 26
+     },
+     "35–49": {
+      "abbott": 45,
+      "shorten": 32,
+      "uncommitted": 23
+     },
+     "50+": {
+      "abbott": 47,
+      "shorten": 29,
+      "uncommitted": 24
+     }
+    },
+    "location": {
+     "Five capital cities": {
+      "abbott": 43,
+      "shorten": 33,
+      "uncommitted": 24
+     },
+     "Elsewhere": {
+      "abbott": 46,
+      "shorten": 30,
+      "uncommitted": 24
+     }
+    }
+   }
+  },
+  {
+   "house": "Newspoll",
+   "pollster": "Newspoll (pooled)",
+   "date": "2015-06-14",
+   "dateStart": "2015-04-10",
+   "sample": 5771,
+   "sampleEff": null,
+   "article": null,
+   "measure": "preferred-pm",
+   "question": "Who do you think would make the better prime minister?",
+   "options": [
+    {
+     "leader": "abbott",
+     "name": "Tony Abbott",
+     "roleAtWave": "Prime Minister"
+    },
+    {
+     "leader": "shorten",
+     "name": "Bill Shorten",
+     "roleAtWave": "Leader of the Opposition"
+    }
+   ],
+   "source": {
+    "kind": "table",
+    "url": "https://web.archive.org/web/20160327221117/http://resources.news.com.au/files/2016/03/27/1227804/788150-160328newspoll.pdf"
+   },
+   "total": {
+    "abbott": 39,
+    "shorten": 39,
+    "uncommitted": 22
+   },
+   "dims": {
+    "state": {
+     "NSW": {
+      "abbott": 42,
+      "shorten": 37,
+      "uncommitted": 21
+     },
+     "Vic": {
+      "abbott": 34,
+      "shorten": 43,
+      "uncommitted": 23
+     },
+     "Qld": {
+      "abbott": 41,
+      "shorten": 36,
+      "uncommitted": 23
+     },
+     "SA": {
+      "abbott": 33,
+      "shorten": 45,
+      "uncommitted": 22
+     },
+     "WA": {
+      "abbott": 38,
+      "shorten": 37,
+      "uncommitted": 25
+     }
+    },
+    "gender": {
+     "Men": {
+      "abbott": 40,
+      "shorten": 41,
+      "uncommitted": 19
+     },
+     "Women": {
+      "abbott": 37,
+      "shorten": 37,
+      "uncommitted": 26
+     }
+    },
+    "age": {
+     "18–34": {
+      "abbott": 30,
+      "shorten": 48,
+      "uncommitted": 22
+     },
+     "35–49": {
+      "abbott": 39,
+      "shorten": 39,
+      "uncommitted": 22
+     },
+     "50+": {
+      "abbott": 44,
+      "shorten": 33,
+      "uncommitted": 23
+     }
+    },
+    "location": {
+     "Five capital cities": {
+      "abbott": 37,
+      "shorten": 41,
+      "uncommitted": 22
+     },
+     "Elsewhere": {
+      "abbott": 41,
+      "shorten": 36,
+      "uncommitted": 23
+     }
+    }
+   }
+  },
+  {
+   "house": "Newspoll",
+   "pollster": "Newspoll (pooled)",
+   "date": "2015-09-20",
+   "dateStart": "2015-07-04",
+   "sample": 8357,
+   "sampleEff": null,
+   "article": null,
+   "measure": "preferred-pm",
+   "question": "Who do you think would make the better prime minister?",
+   "options": [
+    {
+     "leader": "abbott",
+     "name": "Tony Abbott",
+     "roleAtWave": "Prime Minister"
+    },
+    {
+     "leader": "shorten",
+     "name": "Bill Shorten",
+     "roleAtWave": "Leader of the Opposition"
+    }
+   ],
+   "source": {
+    "kind": "table",
+    "url": "https://web.archive.org/web/20160327221117/http://resources.news.com.au/files/2016/03/27/1227804/788150-160328newspoll.pdf"
+   },
+   "total": {
+    "abbott": 38,
+    "shorten": 39,
+    "uncommitted": 23
+   },
+   "dims": {
+    "state": {
+     "NSW": {
+      "abbott": 40,
+      "shorten": 38,
+      "uncommitted": 22
+     },
+     "Vic": {
+      "abbott": 34,
+      "shorten": 43,
+      "uncommitted": 23
+     },
+     "Qld": {
+      "abbott": 39,
+      "shorten": 36,
+      "uncommitted": 25
+     },
+     "SA": {
+      "abbott": 35,
+      "shorten": 39,
+      "uncommitted": 26
+     },
+     "WA": {
+      "abbott": 36,
+      "shorten": 33,
+      "uncommitted": 31
+     }
+    },
+    "gender": {
+     "Men": {
+      "abbott": 41,
+      "shorten": 39,
+      "uncommitted": 20
+     },
+     "Women": {
+      "abbott": 34,
+      "shorten": 39,
+      "uncommitted": 27
+     }
+    },
+    "age": {
+     "18–34": {
+      "abbott": 32,
+      "shorten": 42,
+      "uncommitted": 26
+     },
+     "35–49": {
+      "abbott": 33,
+      "shorten": 42,
+      "uncommitted": 25
+     },
+     "50+": {
+      "abbott": 44,
+      "shorten": 34,
+      "uncommitted": 22
+     }
+    },
+    "location": {
+     "Five capital cities": {
+      "abbott": 36,
+      "shorten": 40,
+      "uncommitted": 24
+     },
+     "Elsewhere": {
+      "abbott": 40,
+      "shorten": 37,
+      "uncommitted": 23
+     }
+    }
+   }
+  },
+  {
+   "house": "Newspoll",
+   "pollster": "Newspoll (pooled)",
+   "date": "2015-12-06",
+   "dateStart": "2015-10-09",
+   "sample": null,
+   "sampleEff": null,
+   "article": null,
+   "measure": "preferred-pm",
+   "question": "Who do you think would make the better prime minister?",
+   "options": [
+    {
+     "leader": "turnbull",
+     "name": "Malcolm Turnbull",
+     "roleAtWave": "Prime Minister"
+    },
+    {
+     "leader": "shorten",
+     "name": "Bill Shorten",
+     "roleAtWave": "Leader of the Opposition"
+    }
+   ],
+   "source": {
+    "kind": "table",
+    "url": "https://web.archive.org/web/20160327221117/http://resources.news.com.au/files/2016/03/27/1227804/788150-160328newspoll.pdf"
+   },
+   "total": {
+    "turnbull": 61,
+    "shorten": 17,
+    "uncommitted": 22
+   },
+   "dims": {
+    "state": {
+     "NSW": {
+      "turnbull": 60,
+      "shorten": 17,
+      "uncommitted": 23
+     },
+     "Vic": {
+      "turnbull": 60,
+      "shorten": 17,
+      "uncommitted": 23
+     },
+     "Qld": {
+      "turnbull": 63,
+      "shorten": 16,
+      "uncommitted": 21
+     },
+     "SA": {
+      "turnbull": 60,
+      "shorten": 16,
+      "uncommitted": 24
+     },
+     "WA": {
+      "turnbull": 62,
+      "shorten": 16,
+      "uncommitted": 22
+     }
+    },
+    "gender": {
+     "Men": {
+      "turnbull": 64,
+      "shorten": 17,
+      "uncommitted": 19
+     },
+     "Women": {
+      "turnbull": 58,
+      "shorten": 16,
+      "uncommitted": 26
+     }
+    },
+    "age": {
+     "18–34": {
+      "turnbull": 57,
+      "shorten": 19,
+      "uncommitted": 24
+     },
+     "35–49": {
+      "turnbull": 58,
+      "shorten": 18,
+      "uncommitted": 24
+     },
+     "50+": {
+      "turnbull": 65,
+      "shorten": 15,
+      "uncommitted": 20
+     }
+    },
+    "location": {
+     "Five capital cities": {
+      "turnbull": 61,
+      "shorten": 16,
+      "uncommitted": 23
+     },
+     "Elsewhere": {
+      "turnbull": 61,
+      "shorten": 17,
+      "uncommitted": 22
+     }
+    }
+   }
+  },
+  {
+   "house": "Newspoll",
+   "pollster": "Newspoll (pooled)",
+   "date": "2016-03-20",
+   "dateStart": "2016-01-28",
+   "sample": 7508,
+   "sampleEff": null,
+   "article": null,
+   "measure": "preferred-pm",
+   "question": "Who do you think would make the better prime minister?",
+   "options": [
+    {
+     "leader": "turnbull",
+     "name": "Malcolm Turnbull",
+     "roleAtWave": "Prime Minister"
+    },
+    {
+     "leader": "shorten",
+     "name": "Bill Shorten",
+     "roleAtWave": "Leader of the Opposition"
+    }
+   ],
+   "source": {
+    "kind": "table",
+    "url": "https://web.archive.org/web/20160327221117/http://resources.news.com.au/files/2016/03/27/1227804/788150-160328newspoll.pdf"
+   },
+   "total": {
+    "turnbull": 55,
+    "shorten": 21,
+    "uncommitted": 24
+   },
+   "dims": {
+    "state": {
+     "NSW": {
+      "turnbull": 55,
+      "shorten": 20,
+      "uncommitted": 25
+     },
+     "Vic": {
+      "turnbull": 54,
+      "shorten": 23,
+      "uncommitted": 23
+     },
+     "Qld": {
+      "turnbull": 57,
+      "shorten": 20,
+      "uncommitted": 23
+     },
+     "SA": {
+      "turnbull": 57,
+      "shorten": 20,
+      "uncommitted": 23
+     },
+     "WA": {
+      "turnbull": 55,
+      "shorten": 22,
+      "uncommitted": 23
+     }
+    },
+    "gender": {
+     "Men": {
+      "turnbull": 58,
+      "shorten": 22,
+      "uncommitted": 20
+     },
+     "Women": {
+      "turnbull": 52,
+      "shorten": 20,
+      "uncommitted": 28
+     }
+    },
+    "age": {
+     "18–34": {
+      "turnbull": 50,
+      "shorten": 23,
+      "uncommitted": 27
+     },
+     "35–49": {
+      "turnbull": 55,
+      "shorten": 20,
+      "uncommitted": 25
+     },
+     "50+": {
+      "turnbull": 59,
+      "shorten": 20,
+      "uncommitted": 21
+     }
+    },
+    "location": {
+     "Five capital cities": {
+      "turnbull": 56,
+      "shorten": 21,
+      "uncommitted": 23
+     },
+     "Elsewhere": {
+      "turnbull": 53,
+      "shorten": 21,
+      "uncommitted": 26
+     }
+    }
+   }
+  },
+  {
+   "house": "Newspoll",
+   "pollster": "Newspoll (pooled)",
+   "date": "2016-05-22",
+   "dateStart": "2016-03-31",
+   "sample": 6819,
+   "sampleEff": null,
+   "article": null,
+   "measure": "preferred-pm",
+   "question": "Who do you think would make the better prime minister?",
+   "options": [
+    {
+     "leader": "turnbull",
+     "name": "Malcolm Turnbull",
+     "roleAtWave": "Prime Minister"
+    },
+    {
+     "leader": "shorten",
+     "name": "Bill Shorten",
+     "roleAtWave": "Leader of the Opposition"
+    }
+   ],
+   "source": {
+    "kind": "table",
+    "url": "https://web.archive.org/web/20180914033516/https://theaustralianatnewscorpau.files.wordpress.com/2016/06/web_news_fed_elect_newspoll.pdf"
+   },
+   "total": {
+    "turnbull": 48,
+    "shorten": 28,
+    "uncommitted": 24
+   },
+   "dims": {
+    "state": {
+     "NSW": {
+      "turnbull": 47,
+      "shorten": 29,
+      "uncommitted": 24
+     },
+     "Vic": {
+      "turnbull": 47,
+      "shorten": 30,
+      "uncommitted": 23
+     },
+     "Qld": {
+      "turnbull": 49,
+      "shorten": 28,
+      "uncommitted": 23
+     },
+     "SA": {
+      "turnbull": 46,
+      "shorten": 27,
+      "uncommitted": 27
+     },
+     "WA": {
+      "turnbull": 49,
+      "shorten": 26,
+      "uncommitted": 25
+     }
+    },
+    "gender": {
+     "Men": {
+      "turnbull": 50,
+      "shorten": 32,
+      "uncommitted": 18
+     },
+     "Women": {
+      "turnbull": 45,
+      "shorten": 25,
+      "uncommitted": 30
+     }
+    },
+    "age": {
+     "18–34": {
+      "turnbull": 44,
+      "shorten": 31,
+      "uncommitted": 25
+     },
+     "35–49": {
+      "turnbull": 47,
+      "shorten": 27,
+      "uncommitted": 26
+     },
+     "50+": {
+      "turnbull": 51,
+      "shorten": 27,
+      "uncommitted": 22
+     }
+    },
+    "location": {
+     "Five capital cities": {
+      "turnbull": 48,
+      "shorten": 28,
+      "uncommitted": 24
+     },
+     "Elsewhere": {
+      "turnbull": 47,
+      "shorten": 29,
+      "uncommitted": 24
+     }
+    }
+   }
+  },
+  {
+   "house": "Newspoll",
+   "pollster": "Newspoll (pooled)",
+   "date": "2016-06-28",
+   "dateStart": "2016-06-01",
+   "sample": 5385,
+   "sampleEff": null,
+   "article": null,
+   "measure": "preferred-pm",
+   "question": "Who do you think would make the better prime minister?",
+   "options": [
+    {
+     "leader": "turnbull",
+     "name": "Malcolm Turnbull",
+     "roleAtWave": "Prime Minister"
+    },
+    {
+     "leader": "shorten",
+     "name": "Bill Shorten",
+     "roleAtWave": "Leader of the Opposition"
+    }
+   ],
+   "source": {
+    "kind": "table",
+    "url": "https://web.archive.org/web/20180914033516/https://theaustralianatnewscorpau.files.wordpress.com/2016/06/web_news_fed_elect_newspoll.pdf"
+   },
+   "total": {
+    "turnbull": 45,
+    "shorten": 30,
+    "uncommitted": 25
+   },
+   "dims": {
+    "state": {
+     "NSW": {
+      "turnbull": 44,
+      "shorten": 31,
+      "uncommitted": 25
+     },
+     "Vic": {
+      "turnbull": 45,
+      "shorten": 31,
+      "uncommitted": 24
+     },
+     "Qld": {
+      "turnbull": 49,
+      "shorten": 28,
+      "uncommitted": 23
+     },
+     "SA": {
+      "turnbull": 45,
+      "shorten": 29,
+      "uncommitted": 26
+     },
+     "WA": {
+      "turnbull": 46,
+      "shorten": 30,
+      "uncommitted": 24
+     }
+    },
+    "gender": {
+     "Men": {
+      "turnbull": 48,
+      "shorten": 32,
+      "uncommitted": 20
+     },
+     "Women": {
+      "turnbull": 43,
+      "shorten": 28,
+      "uncommitted": 29
+     }
+    },
+    "age": {
+     "18–34": {
+      "turnbull": 40,
+      "shorten": 34,
+      "uncommitted": 26
+     },
+     "35–49": {
+      "turnbull": 41,
+      "shorten": 32,
+      "uncommitted": 27
+     },
+     "50+": {
+      "turnbull": 52,
+      "shorten": 27,
+      "uncommitted": 21
+     }
+    },
+    "location": {
+     "Five capital cities": {
+      "turnbull": 46,
+      "shorten": 30,
+      "uncommitted": 24
+     },
+     "Elsewhere": {
+      "turnbull": 45,
+      "shorten": 31,
+      "uncommitted": 24
+     }
+    }
+   }
+  },
+  {
+   "house": "Newspoll",
+   "pollster": "Newspoll (pooled)",
+   "date": "2016-09-25",
+   "dateStart": "2016-08-25",
+   "sample": 5038,
+   "sampleEff": null,
+   "article": null,
+   "measure": "preferred-pm",
+   "question": "Who do you think would make the better prime minister?",
+   "options": [
+    {
+     "leader": "turnbull",
+     "name": "Malcolm Turnbull",
+     "roleAtWave": "Prime Minister"
+    },
+    {
+     "leader": "shorten",
+     "name": "Bill Shorten",
+     "roleAtWave": "Leader of the Opposition"
+    }
+   ],
+   "source": {
+    "kind": "table",
+    "url": "https://web.archive.org/web/20161026141237/https://theaustralianatnewscorpau.files.wordpress.com/2016/10/newspoll.pdf"
+   },
+   "total": {
+    "turnbull": 43,
+    "shorten": 32,
+    "uncommitted": 25
+   },
+   "dims": {
+    "state": {
+     "NSW": {
+      "turnbull": 42,
+      "shorten": 34,
+      "uncommitted": 24
+     },
+     "Vic": {
+      "turnbull": 45,
+      "shorten": 31,
+      "uncommitted": 24
+     },
+     "Qld": {
+      "turnbull": 45,
+      "shorten": 29,
+      "uncommitted": 26
+     },
+     "SA": {
+      "turnbull": 42,
+      "shorten": 36,
+      "uncommitted": 22
+     },
+     "WA": {
+      "turnbull": 47,
+      "shorten": 31,
+      "uncommitted": 22
+     }
+    },
+    "gender": {
+     "Men": {
+      "turnbull": 45,
+      "shorten": 35,
+      "uncommitted": 20
+     },
+     "Women": {
+      "turnbull": 42,
+      "shorten": 29,
+      "uncommitted": 29
+     }
+    },
+    "age": {
+     "18–34": {
+      "turnbull": 40,
+      "shorten": 35,
+      "uncommitted": 25
+     },
+     "35–49": {
+      "turnbull": 42,
+      "shorten": 34,
+      "uncommitted": 24
+     },
+     "50+": {
+      "turnbull": 47,
+      "shorten": 29,
+      "uncommitted": 24
+     }
+    },
+    "location": {
+     "Five capital cities": {
+      "turnbull": 44,
+      "shorten": 32,
+      "uncommitted": 24
+     },
+     "Elsewhere": {
+      "turnbull": 43,
+      "shorten": 32,
+      "uncommitted": 25
+     }
+    }
+   }
+  },
+  {
+   "house": "Newspoll",
+   "pollster": "Newspoll (pooled)",
+   "date": "2018-03-25",
+   "dateStart": null,
+   "sample": null,
+   "sampleEff": null,
+   "article": null,
+   "measure": "preferred-pm",
+   "question": "Who do you think would make the better prime minister?",
+   "options": [
+    {
+     "leader": "turnbull",
+     "name": "Malcolm Turnbull",
+     "roleAtWave": "Prime Minister"
+    },
+    {
+     "leader": "shorten",
+     "name": "Bill Shorten",
+     "roleAtWave": "Leader of the Opposition"
+    }
+   ],
+   "source": {
+    "kind": "table",
+    "url": "https://web.archive.org/web/20190419072413/https://theaustralianatnewscorpau.files.wordpress.com/2019/03/newspoll-1.pdf"
+   },
+   "total": {
+    "turnbull": 40,
+    "shorten": 34,
+    "uncommitted": 26
+   },
+   "dims": {
+    "state": {
+     "NSW": {
+      "turnbull": 39,
+      "shorten": 33,
+      "uncommitted": 28
+     },
+     "Vic": {
+      "turnbull": 41,
+      "shorten": 35,
+      "uncommitted": 24
+     },
+     "Qld": {
+      "turnbull": 44,
+      "shorten": 32,
+      "uncommitted": 24
+     },
+     "SA": {
+      "turnbull": 39,
+      "shorten": 33,
+      "uncommitted": 28
+     },
+     "WA": {
+      "turnbull": 42,
+      "shorten": 33,
+      "uncommitted": 25
+     }
+    },
+    "gender": {
+     "Men": {
+      "turnbull": 42,
+      "shorten": 35,
+      "uncommitted": 23
+     },
+     "Women": {
+      "turnbull": 39,
+      "shorten": 32,
+      "uncommitted": 29
+     }
+    },
+    "age": {
+     "18–34": {
+      "turnbull": 39,
+      "shorten": 36,
+      "uncommitted": 25
+     },
+     "35–49": {
+      "turnbull": 39,
+      "shorten": 35,
+      "uncommitted": 26
+     },
+     "50+": {
+      "turnbull": 43,
+      "shorten": 31,
+      "uncommitted": 26
+     }
+    },
+    "location": {
+     "Five capital cities": {
+      "turnbull": 41,
+      "shorten": 34,
+      "uncommitted": 25
+     },
+     "Elsewhere": {
+      "turnbull": 39,
+      "shorten": 34,
+      "uncommitted": 27
+     }
+    }
+   },
+   "note": "The table names this period by its months only; it is dated to the last Newspoll of the period."
+  },
+  {
+   "house": "Newspoll",
+   "pollster": "Newspoll (pooled)",
+   "date": "2018-12-09",
+   "dateStart": null,
+   "sample": null,
+   "sampleEff": null,
+   "article": null,
+   "measure": "preferred-pm",
+   "question": "Who do you think would make the better prime minister?",
+   "options": [
+    {
+     "leader": "morrison",
+     "name": "Scott Morrison",
+     "roleAtWave": "Prime Minister"
+    },
+    {
+     "leader": "shorten",
+     "name": "Bill Shorten",
+     "roleAtWave": "Leader of the Opposition"
+    }
+   ],
+   "source": {
+    "kind": "table",
+    "url": "https://web.archive.org/web/20190419072413/https://theaustralianatnewscorpau.files.wordpress.com/2019/03/newspoll-1.pdf"
+   },
+   "total": {
+    "morrison": 44,
+    "shorten": 35,
+    "uncommitted": 21
+   },
+   "dims": {
+    "state": {
+     "NSW": {
+      "morrison": 46,
+      "shorten": 35,
+      "uncommitted": 19
+     },
+     "Vic": {
+      "morrison": 42,
+      "shorten": 36,
+      "uncommitted": 22
+     },
+     "Qld": {
+      "morrison": 46,
+      "shorten": 35,
+      "uncommitted": 19
+     },
+     "SA": {
+      "morrison": 40,
+      "shorten": 37,
+      "uncommitted": 23
+     },
+     "WA": {
+      "morrison": 44,
+      "shorten": 33,
+      "uncommitted": 23
+     }
+    },
+    "gender": {
+     "Men": {
+      "morrison": 45,
+      "shorten": 37,
+      "uncommitted": 18
+     },
+     "Women": {
+      "morrison": 43,
+      "shorten": 33,
+      "uncommitted": 24
+     }
+    },
+    "age": {
+     "18–34": {
+      "morrison": 36,
+      "shorten": 40,
+      "uncommitted": 24
+     },
+     "35–49": {
+      "morrison": 42,
+      "shorten": 36,
+      "uncommitted": 22
+     },
+     "50+": {
+      "morrison": 50,
+      "shorten": 32,
+      "uncommitted": 18
+     }
+    },
+    "location": {
+     "Five capital cities": {
+      "morrison": 43,
+      "shorten": 36,
+      "uncommitted": 21
+     },
+     "Elsewhere": {
+      "morrison": 45,
+      "shorten": 35,
+      "uncommitted": 20
+     }
+    }
+   },
+   "note": "The table names this period by its months only; it is dated to the last Newspoll of the period."
+  },
+  {
+   "house": "Newspoll",
+   "pollster": "Newspoll (pooled)",
+   "date": "2019-03-10",
+   "dateStart": "2019-01-24",
+   "sample": 6393,
+   "sampleEff": null,
+   "article": null,
+   "measure": "preferred-pm",
+   "question": "Who do you think would make the better prime minister?",
+   "options": [
+    {
+     "leader": "morrison",
+     "name": "Scott Morrison",
+     "roleAtWave": "Prime Minister"
+    },
+    {
+     "leader": "shorten",
+     "name": "Bill Shorten",
+     "roleAtWave": "Leader of the Opposition"
+    }
+   ],
+   "source": {
+    "kind": "table",
+    "url": "https://web.archive.org/web/20190419072413/https://theaustralianatnewscorpau.files.wordpress.com/2019/03/newspoll-1.pdf"
+   },
+   "total": {
+    "morrison": 44,
+    "shorten": 35,
+    "uncommitted": 21
+   },
+   "dims": {
+    "state": {
+     "NSW": {
+      "morrison": 43,
+      "shorten": 36,
+      "uncommitted": 21
+     },
+     "Vic": {
+      "morrison": 43,
+      "shorten": 38,
+      "uncommitted": 19
+     },
+     "Qld": {
+      "morrison": 48,
+      "shorten": 31,
+      "uncommitted": 21
+     },
+     "SA": {
+      "morrison": 42,
+      "shorten": 36,
+      "uncommitted": 22
+     },
+     "WA": {
+      "morrison": 43,
+      "shorten": 32,
+      "uncommitted": 25
+     }
+    },
+    "gender": {
+     "Men": {
+      "morrison": 46,
+      "shorten": 37,
+      "uncommitted": 17
+     },
+     "Women": {
+      "morrison": 41,
+      "shorten": 34,
+      "uncommitted": 25
+     }
+    },
+    "age": {
+     "18–34": {
+      "morrison": 35,
+      "shorten": 41,
+      "uncommitted": 24
+     },
+     "35–49": {
+      "morrison": 40,
+      "shorten": 36,
+      "uncommitted": 24
+     },
+     "50+": {
+      "morrison": 52,
+      "shorten": 31,
+      "uncommitted": 17
+     }
+    },
+    "location": {
+     "Five capital cities": {
+      "morrison": 45,
+      "shorten": 35,
+      "uncommitted": 20
+     },
+     "Elsewhere": {
+      "morrison": 42,
+      "shorten": 35,
+      "uncommitted": 23
+     }
+    }
+   }
+  },
+  {
+   "house": "Newspoll",
+   "pollster": "Newspoll (pooled)",
+   "date": "2022-12-03",
+   "dateStart": "2022-07-27",
+   "sample": 5771,
+   "sampleEff": null,
+   "article": null,
+   "measure": "preferred-pm",
+   "question": "Who do you think would make the better prime minister?",
+   "options": [
+    {
+     "leader": "albanese",
+     "name": "Anthony Albanese",
+     "roleAtWave": "Prime Minister"
+    },
+    {
+     "leader": "dutton",
+     "name": "Peter Dutton",
+     "roleAtWave": "Leader of the Opposition"
+    }
+   ],
+   "source": {
+    "kind": "infogram",
+    "url": "https://e.infogram.com/_/b6KhR8VrOXK77o5qIow3"
+   },
+   "total": {
+    "albanese": 58,
+    "dutton": 25,
+    "uncommitted": 17
+   },
+   "dims": {
+    "state": {
+     "NSW": {
+      "albanese": 58,
+      "dutton": 23,
+      "uncommitted": 19
+     },
+     "Vic": {
+      "albanese": 61,
+      "dutton": 22,
+      "uncommitted": 17
+     },
+     "Qld": {
+      "albanese": 53,
+      "dutton": 31,
+      "uncommitted": 16
+     },
+     "SA": {
+      "albanese": 58,
+      "dutton": 25,
+      "uncommitted": 17
+     },
+     "WA": {
+      "albanese": 56,
+      "dutton": 28,
+      "uncommitted": 16
+     }
+    },
+    "gender": {
+     "Men": {
+      "albanese": 58,
+      "dutton": 27,
+      "uncommitted": 15
+     },
+     "Women": {
+      "albanese": 58,
+      "dutton": 23,
+      "uncommitted": 19
+     }
+    },
+    "age": {
+     "18–34": {
+      "albanese": 62,
+      "dutton": 17,
+      "uncommitted": 21
+     },
+     "35–49": {
+      "albanese": 59,
+      "dutton": 22,
+      "uncommitted": 19
+     },
+     "50–64": {
+      "albanese": 59,
+      "dutton": 26,
+      "uncommitted": 15
+     },
+     "65+": {
+      "albanese": 51,
+      "dutton": 36,
+      "uncommitted": 13
+     }
+    },
+    "education": {
+     "No tertiary": {
+      "albanese": 56,
+      "dutton": 26,
+      "uncommitted": 18
+     },
+     "TAFE": {
+      "albanese": 55,
+      "dutton": 25,
+      "uncommitted": 20
+     },
+     "University": {
+      "albanese": 64,
+      "dutton": 23,
+      "uncommitted": 13
+     }
+    },
+    "income": {
+     "Under $50k": {
+      "albanese": 55,
+      "dutton": 27,
+      "uncommitted": 18
+     },
+     "$50–99k": {
+      "albanese": 58,
+      "dutton": 28,
+      "uncommitted": 14
+     },
+     "$100–149k": {
+      "albanese": 60,
+      "dutton": 25,
+      "uncommitted": 15
+     },
+     "$150k+": {
+      "albanese": 60,
+      "dutton": 24,
+      "uncommitted": 16
+     }
+    },
+    "working": {
+     "Full time": {
+      "albanese": 60,
+      "dutton": 24,
+      "uncommitted": 16
+     },
+     "Part time": {
+      "albanese": 60,
+      "dutton": 22,
+      "uncommitted": 18
+     },
+     "Retired": {
+      "albanese": 53,
+      "dutton": 35,
+      "uncommitted": 12
+     },
+     "Other": {
+      "albanese": 57,
+      "dutton": 19,
+      "uncommitted": 24
+     }
+    },
+    "language": {
+     "English only": {
+      "albanese": 58,
+      "dutton": 25,
+      "uncommitted": 17
+     },
+     "Other language": {
+      "albanese": 64,
+      "dutton": 18,
+      "uncommitted": 18
+     }
+    },
+    "religion": {
+     "Christian": {
+      "albanese": 52,
+      "dutton": 34,
+      "uncommitted": 14
+     },
+     "No religion": {
+      "albanese": 64,
+      "dutton": 17,
+      "uncommitted": 19
+     }
+    }
+   }
+  },
+  {
+   "house": "Newspoll",
+   "pollster": "Newspoll (pooled)",
+   "date": "2023-10-12",
+   "dateStart": "2023-08-28",
+   "sample": 6378,
+   "sampleEff": null,
+   "article": null,
+   "measure": "preferred-pm",
+   "question": "Who do you think would make the better prime minister?",
+   "options": [
+    {
+     "leader": "albanese",
+     "name": "Anthony Albanese",
+     "roleAtWave": "Prime Minister"
+    },
+    {
+     "leader": "dutton",
+     "name": "Peter Dutton",
+     "roleAtWave": "Leader of the Opposition"
+    }
+   ],
+   "source": {
+    "kind": "infogram",
+    "url": "https://e.infogram.com/_/WPwfCzT9Mtaz9ZJleSlG"
+   },
+   "total": {
+    "albanese": 51,
+    "dutton": 31,
+    "uncommitted": 18
+   },
+   "dims": {
+    "state": {
+     "NSW": {
+      "albanese": 55,
+      "dutton": 27,
+      "uncommitted": 18
+     },
+     "Vic": {
+      "albanese": 54,
+      "dutton": 31,
+      "uncommitted": 15
+     },
+     "Qld": {
+      "albanese": 41,
+      "dutton": 40,
+      "uncommitted": 19
+     },
+     "SA": {
+      "albanese": 51,
+      "dutton": 29,
+      "uncommitted": 20
+     },
+     "WA": {
+      "albanese": 48,
+      "dutton": 31,
+      "uncommitted": 21
+     },
+     "Tas": {
+      "albanese": 59,
+      "dutton": 21,
+      "uncommitted": 20
+     }
+    },
+    "gender": {
+     "Men": {
+      "albanese": 50,
+      "dutton": 35,
+      "uncommitted": 15
+     },
+     "Women": {
+      "albanese": 52,
+      "dutton": 27,
+      "uncommitted": 21
+     }
+    },
+    "age": {
+     "18–34": {
+      "albanese": 58,
+      "dutton": 21,
+      "uncommitted": 21
+     },
+     "35–49": {
+      "albanese": 51,
+      "dutton": 28,
+      "uncommitted": 21
+     },
+     "50–64": {
+      "albanese": 48,
+      "dutton": 34,
+      "uncommitted": 18
+     },
+     "65+": {
+      "albanese": 44,
+      "dutton": 44,
+      "uncommitted": 12
+     }
+    },
+    "education": {
+     "No tertiary": {
+      "albanese": 49,
+      "dutton": 33,
+      "uncommitted": 18
+     },
+     "TAFE": {
+      "albanese": 46,
+      "dutton": 32,
+      "uncommitted": 22
+     },
+     "University": {
+      "albanese": 59,
+      "dutton": 27,
+      "uncommitted": 14
+     }
+    },
+    "income": {
+     "Under $50k": {
+      "albanese": 50,
+      "dutton": 30,
+      "uncommitted": 20
+     },
+     "$50–99k": {
+      "albanese": 51,
+      "dutton": 32,
+      "uncommitted": 17
+     },
+     "$100–149k": {
+      "albanese": 50,
+      "dutton": 33,
+      "uncommitted": 17
+     },
+     "$150k+": {
+      "albanese": 54,
+      "dutton": 33,
+      "uncommitted": 13
+     }
+    },
+    "working": {
+     "Full time": {
+      "albanese": 50,
+      "dutton": 32,
+      "uncommitted": 18
+     },
+     "Part time": {
+      "albanese": 55,
+      "dutton": 25,
+      "uncommitted": 20
+     },
+     "Retired": {
+      "albanese": 46,
+      "dutton": 41,
+      "uncommitted": 13
+     },
+     "Other": {
+      "albanese": 53,
+      "dutton": 21,
+      "uncommitted": 26
+     }
+    },
+    "language": {
+     "English only": {
+      "albanese": 50,
+      "dutton": 32,
+      "uncommitted": 18
+     },
+     "Other language": {
+      "albanese": 52,
+      "dutton": 27,
+      "uncommitted": 21
+     }
+    },
+    "religion": {
+     "Christian": {
+      "albanese": 45,
+      "dutton": 39,
+      "uncommitted": 16
+     },
+     "No religion": {
+      "albanese": 56,
+      "dutton": 25,
+      "uncommitted": 19
+     }
+    },
+    "housing": {
+     "Owned Outright": {
+      "albanese": 46,
+      "dutton": 40,
+      "uncommitted": 14
+     },
+     "Owned with Mortgage": {
+      "albanese": 51,
+      "dutton": 29,
+      "uncommitted": 20
+     },
+     "Rented": {
+      "albanese": 56,
+      "dutton": 23,
+      "uncommitted": 21
+     }
+    }
+   }
+  },
+  {
+   "house": "Newspoll",
+   "pollster": "Newspoll (pooled)",
+   "date": "2023-12-15",
+   "dateStart": "2023-10-31",
+   "sample": 3655,
+   "sampleEff": null,
+   "article": null,
+   "measure": "preferred-pm",
+   "question": "Who do you think would make the better prime minister?",
+   "options": [
+    {
+     "leader": "albanese",
+     "name": "Anthony Albanese",
+     "roleAtWave": "Prime Minister"
+    },
+    {
+     "leader": "dutton",
+     "name": "Peter Dutton",
+     "roleAtWave": "Leader of the Opposition"
+    }
+   ],
+   "source": {
+    "kind": "infogram",
+    "url": "https://e.infogram.com/_/JdxcI3fre1BVpngIVbAW"
+   },
+   "total": {
+    "albanese": 46,
+    "dutton": 35,
+    "uncommitted": 19
+   },
+   "dims": {
+    "state": {
+     "NSW": {
+      "albanese": 45,
+      "dutton": 35,
+      "uncommitted": 20
+     },
+     "Vic": {
+      "albanese": 53,
+      "dutton": 32,
+      "uncommitted": 15
+     },
+     "Qld": {
+      "albanese": 40,
+      "dutton": 41,
+      "uncommitted": 19
+     },
+     "SA": {
+      "albanese": 47,
+      "dutton": 33,
+      "uncommitted": 20
+     },
+     "WA": {
+      "albanese": 43,
+      "dutton": 32,
+      "uncommitted": 25
+     }
+    },
+    "gender": {
+     "Men": {
+      "albanese": 48,
+      "dutton": 36,
+      "uncommitted": 16
+     },
+     "Women": {
+      "albanese": 45,
+      "dutton": 34,
+      "uncommitted": 21
+     }
+    },
+    "age": {
+     "18–34": {
+      "albanese": 54,
+      "dutton": 24,
+      "uncommitted": 22
+     },
+     "35–49": {
+      "albanese": 48,
+      "dutton": 30,
+      "uncommitted": 22
+     },
+     "50–64": {
+      "albanese": 44,
+      "dutton": 38,
+      "uncommitted": 18
+     },
+     "65+": {
+      "albanese": 39,
+      "dutton": 49,
+      "uncommitted": 12
+     }
+    },
+    "education": {
+     "No tertiary": {
+      "albanese": 44,
+      "dutton": 36,
+      "uncommitted": 20
+     },
+     "TAFE": {
+      "albanese": 43,
+      "dutton": 36,
+      "uncommitted": 21
+     },
+     "University": {
+      "albanese": 54,
+      "dutton": 32,
+      "uncommitted": 14
+     }
+    },
+    "income": {
+     "Under $50k": {
+      "albanese": 45,
+      "dutton": 34,
+      "uncommitted": 21
+     },
+     "$50–99k": {
+      "albanese": 46,
+      "dutton": 35,
+      "uncommitted": 19
+     },
+     "$100–149k": {
+      "albanese": 52,
+      "dutton": 34,
+      "uncommitted": 14
+     },
+     "$150k+": {
+      "albanese": 48,
+      "dutton": 36,
+      "uncommitted": 16
+     }
+    },
+    "working": {
+     "Full time": {
+      "albanese": 47,
+      "dutton": 33,
+      "uncommitted": 20
+     },
+     "Part time": {
+      "albanese": 50,
+      "dutton": 30,
+      "uncommitted": 20
+     },
+     "Retired": {
+      "albanese": 39,
+      "dutton": 48,
+      "uncommitted": 13
+     },
+     "Other": {
+      "albanese": 52,
+      "dutton": 25,
+      "uncommitted": 23
+     }
+    },
+    "language": {
+     "English only": {
+      "albanese": 46,
+      "dutton": 36,
+      "uncommitted": 18
+     },
+     "Other language": {
+      "albanese": 50,
+      "dutton": 28,
+      "uncommitted": 22
+     }
+    },
+    "religion": {
+     "Christian": {
+      "albanese": 40,
+      "dutton": 44,
+      "uncommitted": 16
+     },
+     "No religion": {
+      "albanese": 53,
+      "dutton": 27,
+      "uncommitted": 20
+     }
+    },
+    "housing": {
+     "Owned Outright": {
+      "albanese": 41,
+      "dutton": 44,
+      "uncommitted": 15
+     },
+     "Owned with Mortgage": {
+      "albanese": 47,
+      "dutton": 33,
+      "uncommitted": 20
+     },
+     "Rented": {
+      "albanese": 53,
+      "dutton": 25,
+      "uncommitted": 22
+     }
+    }
+   }
+  },
+  {
+   "house": "Newspoll",
+   "pollster": "Newspoll (pooled)",
+   "date": "2024-03-22",
+   "dateStart": "2024-01-31",
+   "sample": 3691,
+   "sampleEff": null,
+   "article": null,
+   "measure": "preferred-pm",
+   "question": "Who do you think would make the better prime minister?",
+   "options": [
+    {
+     "leader": "albanese",
+     "name": "Anthony Albanese",
+     "roleAtWave": "Prime Minister"
+    },
+    {
+     "leader": "dutton",
+     "name": "Peter Dutton",
+     "roleAtWave": "Leader of the Opposition"
+    }
+   ],
+   "source": {
+    "kind": "infogram",
+    "url": "https://e.infogram.com/_/3hdbPogSDhBFfW9CjUix"
+   },
+   "total": {
+    "albanese": 47,
+    "dutton": 35,
+    "uncommitted": 18
+   },
+   "dims": {
+    "state": {
+     "NSW": {
+      "albanese": 47,
+      "dutton": 36,
+      "uncommitted": 17
+     },
+     "Vic": {
+      "albanese": 50,
+      "dutton": 30,
+      "uncommitted": 20
+     },
+     "Qld": {
+      "albanese": 41,
+      "dutton": 41,
+      "uncommitted": 18
+     },
+     "SA": {
+      "albanese": 48,
+      "dutton": 36,
+      "uncommitted": 16
+     },
+     "WA": {
+      "albanese": 43,
+      "dutton": 34,
+      "uncommitted": 23
+     }
+    },
+    "gender": {
+     "Men": {
+      "albanese": 47,
+      "dutton": 37,
+      "uncommitted": 16
+     },
+     "Women": {
+      "albanese": 46,
+      "dutton": 33,
+      "uncommitted": 21
+     }
+    },
+    "age": {
+     "18–34": {
+      "albanese": 53,
+      "dutton": 28,
+      "uncommitted": 19
+     },
+     "35–49": {
+      "albanese": 49,
+      "dutton": 28,
+      "uncommitted": 23
+     },
+     "50–64": {
+      "albanese": 44,
+      "dutton": 38,
+      "uncommitted": 18
+     },
+     "65+": {
+      "albanese": 41,
+      "dutton": 46,
+      "uncommitted": 13
+     }
+    },
+    "education": {
+     "No tertiary": {
+      "albanese": 41,
+      "dutton": 39,
+      "uncommitted": 20
+     },
+     "TAFE": {
+      "albanese": 44,
+      "dutton": 36,
+      "uncommitted": 20
+     },
+     "University": {
+      "albanese": 57,
+      "dutton": 29,
+      "uncommitted": 14
+     }
+    },
+    "income": {
+     "Under $50k": {
+      "albanese": 46,
+      "dutton": 34,
+      "uncommitted": 20
+     },
+     "$50–99k": {
+      "albanese": 47,
+      "dutton": 33,
+      "uncommitted": 20
+     },
+     "$100–149k": {
+      "albanese": 50,
+      "dutton": 36,
+      "uncommitted": 14
+     },
+     "$150k+": {
+      "albanese": 50,
+      "dutton": 37,
+      "uncommitted": 13
+     }
+    },
+    "working": {
+     "Full time": {
+      "albanese": 48,
+      "dutton": 34,
+      "uncommitted": 18
+     },
+     "Part time": {
+      "albanese": 48,
+      "dutton": 32,
+      "uncommitted": 20
+     },
+     "Retired": {
+      "albanese": 43,
+      "dutton": 44,
+      "uncommitted": 13
+     },
+     "Other": {
+      "albanese": 45,
+      "dutton": 28,
+      "uncommitted": 27
+     }
+    },
+    "language": {
+     "English only": {
+      "albanese": 47,
+      "dutton": 35,
+      "uncommitted": 18
+     },
+     "Other language": {
+      "albanese": 47,
+      "dutton": 31,
+      "uncommitted": 22
+     }
+    },
+    "religion": {
+     "Christian": {
+      "albanese": 41,
+      "dutton": 44,
+      "uncommitted": 15
+     },
+     "No religion": {
+      "albanese": 53,
+      "dutton": 27,
+      "uncommitted": 20
+     }
+    },
+    "housing": {
+     "Owned Outright": {
+      "albanese": 43,
+      "dutton": 42,
+      "uncommitted": 15
+     },
+     "Owned with Mortgage": {
+      "albanese": 48,
+      "dutton": 33,
+      "uncommitted": 19
+     },
+     "Rented": {
+      "albanese": 50,
+      "dutton": 28,
+      "uncommitted": 22
+     }
+    }
+   }
+  },
+  {
+   "house": "Newspoll",
+   "pollster": "Newspoll (pooled)",
+   "date": "2024-06-28",
+   "dateStart": "2024-04-15",
+   "sample": 4957,
+   "sampleEff": null,
+   "article": null,
+   "measure": "preferred-pm",
+   "question": "Who do you think would make the better prime minister?",
+   "options": [
+    {
+     "leader": "albanese",
+     "name": "Anthony Albanese",
+     "roleAtWave": "Prime Minister"
+    },
+    {
+     "leader": "dutton",
+     "name": "Peter Dutton",
+     "roleAtWave": "Leader of the Opposition"
+    }
+   ],
+   "source": {
+    "kind": "infogram",
+    "url": "https://e.infogram.com/_/QWIPW8KhSzPWcPV0cYq4"
+   },
+   "total": {
+    "albanese": 48,
+    "dutton": 36,
+    "uncommitted": 16
+   },
+   "dims": {
+    "state": {
+     "NSW": {
+      "albanese": 47,
+      "dutton": 38,
+      "uncommitted": 15
+     },
+     "Vic": {
+      "albanese": 52,
+      "dutton": 33,
+      "uncommitted": 15
+     },
+     "Qld": {
+      "albanese": 41,
+      "dutton": 43,
+      "uncommitted": 16
+     },
+     "SA": {
+      "albanese": 50,
+      "dutton": 30,
+      "uncommitted": 20
+     },
+     "WA": {
+      "albanese": 46,
+      "dutton": 34,
+      "uncommitted": 20
+     }
+    },
+    "gender": {
+     "Men": {
+      "albanese": 47,
+      "dutton": 40,
+      "uncommitted": 13
+     },
+     "Women": {
+      "albanese": 48,
+      "dutton": 33,
+      "uncommitted": 19
+     }
+    },
+    "age": {
+     "18–34": {
+      "albanese": 53,
+      "dutton": 28,
+      "uncommitted": 19
+     },
+     "35–49": {
+      "albanese": 49,
+      "dutton": 32,
+      "uncommitted": 19
+     },
+     "50–64": {
+      "albanese": 46,
+      "dutton": 41,
+      "uncommitted": 13
+     },
+     "65+": {
+      "albanese": 41,
+      "dutton": 47,
+      "uncommitted": 12
+     }
+    },
+    "education": {
+     "No tertiary": {
+      "albanese": 45,
+      "dutton": 39,
+      "uncommitted": 16
+     },
+     "TAFE": {
+      "albanese": 44,
+      "dutton": 37,
+      "uncommitted": 19
+     },
+     "University": {
+      "albanese": 55,
+      "dutton": 32,
+      "uncommitted": 13
+     }
+    },
+    "income": {
+     "Under $50k": {
+      "albanese": 45,
+      "dutton": 36,
+      "uncommitted": 19
+     },
+     "$50–99k": {
+      "albanese": 48,
+      "dutton": 37,
+      "uncommitted": 15
+     },
+     "$100–149k": {
+      "albanese": 48,
+      "dutton": 36,
+      "uncommitted": 16
+     },
+     "$150k+": {
+      "albanese": 51,
+      "dutton": 37,
+      "uncommitted": 12
+     }
+    },
+    "working": {
+     "Full time": {
+      "albanese": 48,
+      "dutton": 36,
+      "uncommitted": 16
+     },
+     "Part time": {
+      "albanese": 49,
+      "dutton": 34,
+      "uncommitted": 17
+     },
+     "Retired": {
+      "albanese": 44,
+      "dutton": 44,
+      "uncommitted": 12
+     },
+     "Other": {
+      "albanese": 49,
+      "dutton": 28,
+      "uncommitted": 23
+     }
+    },
+    "language": {
+     "English only": {
+      "albanese": 47,
+      "dutton": 37,
+      "uncommitted": 16
+     },
+     "Other language": {
+      "albanese": 48,
+      "dutton": 33,
+      "uncommitted": 19
+     }
+    },
+    "religion": {
+     "Christian": {
+      "albanese": 40,
+      "dutton": 47,
+      "uncommitted": 13
+     },
+     "No religion": {
+      "albanese": 55,
+      "dutton": 27,
+      "uncommitted": 18
+     }
+    },
+    "housing": {
+     "Owned Outright": {
+      "albanese": 46,
+      "dutton": 42,
+      "uncommitted": 12
+     },
+     "Owned with Mortgage": {
+      "albanese": 48,
+      "dutton": 36,
+      "uncommitted": 16
+     },
+     "Rented": {
+      "albanese": 51,
+      "dutton": 28,
+      "uncommitted": 21
+     }
+    }
+   }
+  },
+  {
+   "house": "Newspoll",
+   "pollster": "Newspoll (pooled)",
+   "date": "2024-09-20",
+   "dateStart": "2024-07-15",
+   "sample": 5035,
+   "sampleEff": null,
+   "article": null,
+   "measure": "preferred-pm",
+   "question": "Who do you think would make the better prime minister?",
+   "options": [
+    {
+     "leader": "albanese",
+     "name": "Anthony Albanese",
+     "roleAtWave": "Prime Minister"
+    },
+    {
+     "leader": "dutton",
+     "name": "Peter Dutton",
+     "roleAtWave": "Leader of the Opposition"
+    }
+   ],
+   "source": {
+    "kind": "infogram",
+    "url": "https://e.infogram.com/_/vsAj9v8ab0y7Zk1J3Jvb"
+   },
+   "total": {
+    "albanese": 46,
+    "dutton": 38,
+    "uncommitted": 16
+   },
+   "dims": {
+    "state": {
+     "NSW": {
+      "albanese": 46,
+      "dutton": 39,
+      "uncommitted": 15
+     },
+     "Vic": {
+      "albanese": 51,
+      "dutton": 34,
+      "uncommitted": 15
+     },
+     "Qld": {
+      "albanese": 40,
+      "dutton": 44,
+      "uncommitted": 16
+     },
+     "SA": {
+      "albanese": 44,
+      "dutton": 37,
+      "uncommitted": 19
+     },
+     "WA": {
+      "albanese": 41,
+      "dutton": 37,
+      "uncommitted": 22
+     }
+    },
+    "gender": {
+     "Men": {
+      "albanese": 46,
+      "dutton": 41,
+      "uncommitted": 13
+     },
+     "Women": {
+      "albanese": 46,
+      "dutton": 35,
+      "uncommitted": 19
+     }
+    },
+    "age": {
+     "18–34": {
+      "albanese": 53,
+      "dutton": 28,
+      "uncommitted": 19
+     },
+     "35–49": {
+      "albanese": 48,
+      "dutton": 32,
+      "uncommitted": 20
+     },
+     "50–64": {
+      "albanese": 42,
+      "dutton": 43,
+      "uncommitted": 15
+     },
+     "65+": {
+      "albanese": 39,
+      "dutton": 51,
+      "uncommitted": 10
+     }
+    },
+    "education": {
+     "No tertiary": {
+      "albanese": 44,
+      "dutton": 39,
+      "uncommitted": 17
+     },
+     "TAFE": {
+      "albanese": 43,
+      "dutton": 38,
+      "uncommitted": 19
+     },
+     "University": {
+      "albanese": 53,
+      "dutton": 35,
+      "uncommitted": 12
+     }
+    },
+    "income": {
+     "Under $50k": {
+      "albanese": 45,
+      "dutton": 38,
+      "uncommitted": 17
+     },
+     "$50–99k": {
+      "albanese": 46,
+      "dutton": 39,
+      "uncommitted": 15
+     },
+     "$100–149k": {
+      "albanese": 49,
+      "dutton": 34,
+      "uncommitted": 17
+     },
+     "$150k+": {
+      "albanese": 46,
+      "dutton": 40,
+      "uncommitted": 14
+     }
+    },
+    "working": {
+     "Full time": {
+      "albanese": 46,
+      "dutton": 37,
+      "uncommitted": 17
+     },
+     "Part time": {
+      "albanese": 49,
+      "dutton": 33,
+      "uncommitted": 18
+     },
+     "Retired": {
+      "albanese": 41,
+      "dutton": 48,
+      "uncommitted": 11
+     },
+     "Other": {
+      "albanese": 48,
+      "dutton": 31,
+      "uncommitted": 21
+     }
+    },
+    "language": {
+     "English only": {
+      "albanese": 46,
+      "dutton": 39,
+      "uncommitted": 15
+     },
+     "Other language": {
+      "albanese": 43,
+      "dutton": 34,
+      "uncommitted": 23
+     }
+    },
+    "religion": {
+     "Christian": {
+      "albanese": 38,
+      "dutton": 48,
+      "uncommitted": 14
+     },
+     "No religion": {
+      "albanese": 53,
+      "dutton": 29,
+      "uncommitted": 18
+     }
+    },
+    "housing": {
+     "Owned Outright": {
+      "albanese": 43,
+      "dutton": 44,
+      "uncommitted": 13
+     },
+     "Owned with Mortgage": {
+      "albanese": 44,
+      "dutton": 39,
+      "uncommitted": 17
+     },
+     "Rented": {
+      "albanese": 55,
+      "dutton": 26,
+      "uncommitted": 19
+     }
+    }
+   }
+  },
+  {
+   "house": "Newspoll",
+   "pollster": "Newspoll (pooled)",
+   "date": "2025-04-17",
+   "dateStart": "2025-03-27",
+   "sample": 5033,
+   "sampleEff": null,
+   "article": null,
+   "measure": "preferred-pm",
+   "question": "Who do you think would make the better prime minister?",
+   "options": [
+    {
+     "leader": "albanese",
+     "name": "Anthony Albanese",
+     "roleAtWave": "Prime Minister"
+    },
+    {
+     "leader": "dutton",
+     "name": "Peter Dutton",
+     "roleAtWave": "Leader of the Opposition"
+    }
+   ],
+   "source": {
+    "kind": "infogram",
+    "url": "https://e.infogram.com/2a865057-04ae-4d6c-825f-a02336321620"
+   },
+   "total": {
+    "albanese": 49,
+    "dutton": 38,
+    "uncommitted": 13
+   },
+   "dims": {
+    "state": {
+     "NSW": {
+      "albanese": 48,
+      "dutton": 38,
+      "uncommitted": 14
+     },
+     "Vic": {
+      "albanese": 49,
+      "dutton": 39,
+      "uncommitted": 12
+     },
+     "Qld": {
+      "albanese": 45,
+      "dutton": 44,
+      "uncommitted": 11
+     },
+     "SA": {
+      "albanese": 57,
+      "dutton": 30,
+      "uncommitted": 13
+     },
+     "WA": {
+      "albanese": 51,
+      "dutton": 36,
+      "uncommitted": 13
+     }
+    },
+    "gender": {
+     "Men": {
+      "albanese": 49,
+      "dutton": 41,
+      "uncommitted": 10
+     },
+     "Women": {
+      "albanese": 50,
+      "dutton": 36,
+      "uncommitted": 14
+     }
+    },
+    "age": {
+     "18–34": {
+      "albanese": 61,
+      "dutton": 25,
+      "uncommitted": 14
+     },
+     "35–49": {
+      "albanese": 52,
+      "dutton": 34,
+      "uncommitted": 14
+     },
+     "50–64": {
+      "albanese": 45,
+      "dutton": 42,
+      "uncommitted": 13
+     },
+     "65+": {
+      "albanese": 38,
+      "dutton": 53,
+      "uncommitted": 9
+     }
+    },
+    "education": {
+     "No tertiary": {
+      "albanese": 47,
+      "dutton": 41,
+      "uncommitted": 12
+     },
+     "TAFE": {
+      "albanese": 46,
+      "dutton": 39,
+      "uncommitted": 15
+     },
+     "University": {
+      "albanese": 57,
+      "dutton": 33,
+      "uncommitted": 10
+     }
+    },
+    "income": {
+     "Under $50k": {
+      "albanese": 51,
+      "dutton": 36,
+      "uncommitted": 13
+     },
+     "$50–99k": {
+      "albanese": 45,
+      "dutton": 40,
+      "uncommitted": 15
+     },
+     "$100–149k": {
+      "albanese": 53,
+      "dutton": 36,
+      "uncommitted": 11
+     },
+     "$150k+": {
+      "albanese": 52,
+      "dutton": 38,
+      "uncommitted": 10
+     }
+    },
+    "working": {
+     "Full time": {
+      "albanese": 49,
+      "dutton": 39,
+      "uncommitted": 12
+     },
+     "Part time": {
+      "albanese": 55,
+      "dutton": 31,
+      "uncommitted": 14
+     },
+     "Retired": {
+      "albanese": 41,
+      "dutton": 50,
+      "uncommitted": 9
+     },
+     "Other": {
+      "albanese": 58,
+      "dutton": 23,
+      "uncommitted": 19
+     }
+    },
+    "language": {
+     "English only": {
+      "albanese": 49,
+      "dutton": 39,
+      "uncommitted": 12
+     },
+     "Other language": {
+      "albanese": 54,
+      "dutton": 32,
+      "uncommitted": 14
+     }
+    },
+    "religion": {
+     "Christian": {
+      "albanese": 39,
+      "dutton": 49,
+      "uncommitted": 12
+     },
+     "No religion": {
+      "albanese": 58,
+      "dutton": 29,
+      "uncommitted": 13
+     }
+    },
+    "housing": {
+     "Owned Outright": {
+      "albanese": 42,
+      "dutton": 48,
+      "uncommitted": 10
+     },
+     "Owned with Mortgage": {
+      "albanese": 50,
+      "dutton": 37,
+      "uncommitted": 13
+     },
+     "Rented": {
+      "albanese": 60,
+      "dutton": 24,
+      "uncommitted": 16
      }
     }
    }
