@@ -1,11 +1,12 @@
-# Leader polls of one state or a few seats
+# Polls of one state or a few seats
 
 Seven polls that asked about the federal leaders but interviewed voters in one state, or in a few
 seats, only. They sat in the national leader ratings for 2022 to 2025 (`cycleApproval["2022"]` in
 `data/polls.json`) until 26 December 2026, when Josh asked for five of them to come out and for a record
-of what each one polled. The other two, RedBridge/Accent's of February 2025, followed the next day. This
-is that record. Nothing builds from it, and `.build/test-state-seat-leader-polls.mjs` fails if any of the
-seven goes back into the national ratings.
+of what each one polled. The other two, RedBridge/Accent's of February 2025, followed the next day, and on
+28 December he had them taken out of that term's voting polls (`cyclePolls["2025"]`) as well, which moved
+the term's lines by no more than 0.24 of a point (the Coalition's, in February 2025). This is that record. Nothing builds from it, and `.build/test-state-seat-leader-polls.mjs` fails if any of the seven goes
+back into the national ratings or the national voting polls.
 
 | Pollster | Fieldwork | Voters polled | Sample | Albanese | Dutton | Preferred PM (Albanese, Dutton) | Filed as | Source |
 |---|---|---|---|---|---|---|---|---|
@@ -18,8 +19,14 @@ seven goes back into the national ratings.
 | DemosAU | 24 to 26 March 2025 | New South Wales | 1,013 | not on file | not on file | 39, 38 | 2025-03-29 | [DemosAU](https://demosau.com/news/nsw-poll-march-2025/) |
 
 "Filed as" is the date the row carried. DemosAU's New South Wales poll was filed three days after its
-fieldwork ended. The two RedBridge/Accent waves are still in the voting-intention list for that term
-(`cyclePolls["2025"]`), where they count towards the national figures.
+fieldwork ended.
 
-Another poll like these belongs here, not in the national ratings: add its row to the table and the
+What the two RedBridge/Accent waves found on the vote, in those 20 seats, as it was filed:
+
+| Filed as | Labor | Coalition | Greens | Others | Two-party, Labor to Coalition |
+|---|---|---|---|---|---|
+| 2025-02-11 | 33 | 43 | 12 | 12 | 48 to 52 |
+| 2025-02-25 | 34 | 41 | 12 | 13 | 49.5 to 50.5 |
+
+Another poll like these belongs here, not in the national lists: add its row to the table and the
 test covers it.

@@ -92,7 +92,7 @@ new and worth looking at.
   (`approval[]` shape), filed on its own whenever a wave has voting figures
   but no approval row — so a cloud-landed YouGov wave still shows its
   ratings until the laptop's Chrome run lands the real ones.
-- Leader ratings here are **national**. A poll of one state or a few seats goes in
+- Votes and leader ratings here are **national**. A poll of one state or a few seats goes in
   [state-and-seat-leader-polls.md](state-and-seat-leader-polls.md) instead, with who it polled.
 - Leadership rows must key to **fieldwork end**, matching their poll. An
   unexplained "leadership-only" row in the build output usually means a date has
