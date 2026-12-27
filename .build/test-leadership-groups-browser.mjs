@@ -36,12 +36,15 @@ const LAST = DATA.weeks.length - 1, ROLES = ["pm", "opp", "han"];
 const want = (set, i) => ROLES.map((role, o) => { const s = set.series.find((x) => x.role === role && i >= x.i0 && i < x.i0 + x.v.length), r = set.rank[i][o]; return s && [s.person, (r < 0 ? "=" : "") + Math.abs(r), s.v[i - s.i0], s.v[0]]; }).filter(Boolean).sort((a, b) => b[2] - a[2]);
 const sgn = (v) => { const r = Math.round(v * 10) / 10; return (r > 0 ? "+" : r < 0 ? "−" : "") + Math.abs(r).toFixed(1); };
 
-const browser = await puppeteer.launch({ executablePath: CHROME, headless: process.env.CHROME_HEADLESS || "new", args: ["--no-sandbox"], env: process.env });
+/* a browser a page: full Chrome draws nothing in a tab behind another, so a page there never finishes a move */
+const browsers = [];
 let n = 0;
 const ok = (c, m) => { assert.ok(c, m); n++; }, eq = (a, b, m) => { assert.deepEqual(a, b, m); n++; }, sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const errors = [];
 async function open(width, height) {
-  const page = await browser.newPage(); page.on("pageerror", (e) => errors.push(e.message));
+  const browser = await puppeteer.launch({ executablePath: CHROME, headless: process.env.CHROME_HEADLESS || "new", args: ["--no-sandbox"], env: process.env });
+  browsers.push(browser);
+  const page = (await browser.pages())[0] || await browser.newPage(); page.on("pageerror", (e) => errors.push(e.message));
   await page.setViewport({ width, height, isMobile: width < 900, hasTouch: width < 900 });
   await page.goto(URL_, { waitUntil: "load" });
   await page.waitForFunction(() => document.querySelector("#top .hero-voters .fd-trigger") && !document.documentElement.classList.contains("wait"));
@@ -116,7 +119,7 @@ await Promise.all([[320, 568], [375, 667], [390, 844], [1280, 800]].map(async ([
     ok(s.fig >= 225 && s.wide <= w, `${w}: ${g.group}: room for the chart ${s.fig}`);
     if (h > 600) eq((await size()).h, before.h, `${w}: the panel is the size it was`);
   }
-  if (SHOTS) await page.screenshot({ path: path.join(SHOTS, `chart-${w}.png`) });
+  if (SHOTS) { await page.evaluate(() => document.querySelector("#ratings").scrollIntoView()); await sleep(900); await page.screenshot({ path: path.join(SHOTS, `chart-${w}.png`) }); }
   await pick(page, "#ratings", "");
   const back = await page.evaluate(() => ({ off: [...document.querySelectorAll("#ratings [data-w]")].some((b) => b.disabled), head: document.querySelector("#ratings-h").textContent, view: document.querySelector('#ratings [data-view="approval"]').disabled }));
   ok(!back.off && !back.view && !/than all voters do/.test(back.head), `${w}: all voters again, every window open ${JSON.stringify(back)}`);
@@ -134,5 +137,5 @@ await Promise.all([[320, 568], [375, 667], [390, 844], [1280, 800]].map(async ([
   await page.close();
 }
 eq(errors, [], "no page errors");
-await browser.close(); server.close();
+await Promise.all(browsers.map((b) => b.close().catch(() => {}))); server.close();
 console.log(`PASS: leadership groups in the browser – ${FILE.length} groups, ${n} checks`);
