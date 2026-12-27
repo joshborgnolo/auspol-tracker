@@ -27,6 +27,10 @@ const PAGES = [
   ["1976-08-15", "Sun-Herald", "1976-08-22", 7, true, "1976-08-07"],
   // an approval-ratings release a fortnight on, which repeats the voting figures
   ["1976-12-12", "Sun-Herald", "1976-12-26", 5, false, "1976-12-04"],
+  // an approval-ratings release that repeats the voting figures; its sample replaces one of unknown origin
+  ["1977-11-13", "Sun-Herald", "1977-11-20", 7, false, "1977-11-05", { sample: 2043, sampleWas: 1953 }],
+  // a round-up naming the Sydney Sun's issue of 17 February as this poll's appearance
+  ["1983-02-13", "Sun-Herald", "1983-02-20", 2, true, "1983-02-12", { published: "1983-02-17", sample: 1096 }],
   ["1980-05-11", "SMH", "1980-05-22", 9, false, null],
   ["1980-09-14", "Sun-Herald", "1980-09-21", 2, true, "1980-09-06"],
   ["1981-10-11", "Sun-Herald", "1981-10-18", 2, true, "1981-10-03"],
@@ -89,6 +93,11 @@ for (const [end, paper, issue, page, first, start, said = {}] of PAGES) {
     if (fact) fact.value = row.published; else facts.waves.push({ house: FIRM, end, field: "published", value: row.published });
   }
   if (first) fill(row, "published", "published", said.published || issue);
+  if (said.sampleWas && row.sample === said.sampleWas) {
+    row.sample = said.sample;
+    const fact = facts.waves.find(w => w.house === FIRM && w.end === end && w.field === "sample");
+    if (fact) fact.value = said.sample; else facts.waves.push({ house: FIRM, end, field: "sample", value: said.sample });
+  }
   fill(row, "sample", "sample", said.sample);
   fill(row, "start", "dateStart", start);
 }

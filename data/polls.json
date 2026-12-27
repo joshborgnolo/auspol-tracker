@@ -16778,10 +16778,18 @@
         "dem": null,
         "dlp": null,
         "oth": 11,
-        "sample": 1953,
+        "sample": 2043,
         "tpp_alp": 51,
         "tpp_lnp": 49,
-        "tppEra": "1975"
+        "tppEra": "1975",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/McNair-Anderson_Sun-Herald_1977-11-20_page-7.pdf",
+            "publisher": "Sun-Herald"
+          }
+        ],
+        "dateStart": "1977-11-05"
       },
       {
         "date": "1977-11-20",
@@ -19482,7 +19490,17 @@
         "oth": 0,
         "tpp_alp": 53.2,
         "tpp_lnp": 46.8,
-        "tppEra": "1980"
+        "tppEra": "1980",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/McNair-Anderson_Sun-Herald_1983-02-20_page-2.pdf",
+            "publisher": "Sun-Herald"
+          }
+        ],
+        "published": "1983-02-17",
+        "sample": 1096,
+        "dateStart": "1983-02-12"
       },
       {
         "date": "1983-02-13",
