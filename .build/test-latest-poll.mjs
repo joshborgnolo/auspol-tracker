@@ -39,6 +39,7 @@ const own = (p, house) => POLLS.filter((q) => q.pollster === house && (q.dateSta
 const counts = (p) => {
   const [, house, kind] = /^(.*?)(?: \((MRP|pooled)\))?$/.exec(p.pollster);
   if (kind === "MRP") return house !== "DemosAU" && !own(p, house).length;
+  if (kind === "pooled" && p.ind == null && p.oth == null) return false;
   return kind !== "pooled" || Math.abs(own(p, house).reduce((n, q) => n + (q.sample || 0), 0) - p.sample) <= 0.01 * p.sample;
 };
 const tables = WAVES.map((w) => ({ w, p: pollOf(w) })).filter(({ p }) => p && counts(p)).map(({ w, p }) => {

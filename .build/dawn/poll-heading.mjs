@@ -34,6 +34,7 @@ const out = stamp => {
    Self-contained, because the downloads page carries a copy of this function's text. */
 export function pollsterLabel(house, date, start) {
   const day = String(date || "").slice(0, 10), gallup = /^(APOP )?Gallup$/.test(house);
+  if (house === "Resolve (pooled)") return "Resolve (quarterly)";
   if (house === "Newspoll (pooled)") {
     const days = day && start ? (Date.parse(day) - Date.parse(String(start).slice(0, 10))) / 86400000 : 90;
     return days >= 30 && days <= 100 ? "Newspoll (quarterly)" : house;

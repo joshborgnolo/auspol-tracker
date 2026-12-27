@@ -79,6 +79,7 @@ export function validate(D) {
     "Roy Morgan (SMS)",  // single SMS-mode Morgan release, mode tag not a house
     "Roy Morgan (pooled)", // finding 10341's 7-month Single Source cross-section
     "Newspoll (pooled)", // quarterly aggregate releases, no aggregate weight
+    "Resolve (pooled)", // quarterly aggregates of the monthly Political Monitor
     "Agenda C Synesis",  // one-off news.com.au poll
     "EMRS (Tas)",        // Tasmanian-only federal waves, machine-read since
                          // 2026-10-10 (extract-emrs.mjs), canon-verified per run

@@ -60,7 +60,7 @@ const metricOf = (firm, lk, date) => {
   if (o && o.metric === "fav" && (!date || date < o.before)) return "fav";
   return "approval";
 };
-const NO_AGG = new Set(["Roy Morgan (SMS)", "Roy Morgan (pooled)", "Newspoll (pooled)", "EMRS (Tas)"]);
+const NO_AGG = new Set(["Roy Morgan (SMS)", "Roy Morgan (pooled)", "Newspoll (pooled)", "Resolve (pooled)", "EMRS (Tas)"]);
 
 const ratings = [], ppm = [];
 /* ---- current term ---- */

@@ -16929,6 +16929,87 @@
    }
   },
   {
+   "pollster": "Resolve (pooled)",
+   "date": "2026-12-05",
+   "dateStart": "2026-10-06",
+   "dateEnd": "2026-12-05",
+   "sample": 6750,
+   "article": "https://www.smh.com.au/politics/federal/labor-loses-dad-vote-to-one-nation-while-women-turn-from-coalition-to-hanson-20261228-p61mji.html",
+   "source": "https://datawrapper.dwcdn.net/Tg93r/2/dataset.csv",
+   "read": "published tables",
+   "dims": {
+    "gender": {
+     "Men": {
+      "grn": 12,
+      "alp": 27,
+      "oth": 10,
+      "lnp": 25,
+      "onp": 26
+     },
+     "Women": {
+      "grn": 13,
+      "alp": 27,
+      "oth": 12,
+      "lnp": 22,
+      "onp": 25
+     }
+    },
+    "age": {
+     "18–34": {
+      "grn": 24,
+      "alp": 33,
+      "oth": 11,
+      "lnp": 17,
+      "onp": 16
+     },
+     "35–54": {
+      "grn": 12,
+      "alp": 28,
+      "oth": 12,
+      "lnp": 22,
+      "onp": 27
+     },
+     "55+": {
+      "grn": 5,
+      "alp": 23,
+      "oth": 11,
+      "lnp": 30,
+      "onp": 32
+     }
+    },
+    "income": {
+     "Lower income": {
+      "grn": 10,
+      "alp": 25,
+      "oth": 13,
+      "lnp": 24,
+      "onp": 27
+     },
+     "Middle income": {
+      "grn": 13,
+      "alp": 28,
+      "oth": 10,
+      "lnp": 22,
+      "onp": 27
+     },
+     "Higher income": {
+      "grn": 14,
+      "alp": 31,
+      "oth": 9,
+      "lnp": 24,
+      "onp": 21
+     }
+    }
+   },
+   "total": {
+    "alp": 27,
+    "lnp": 24,
+    "onp": 25,
+    "grn": null,
+    "oth": null
+   }
+  },
+  {
    "pollster": "Resolve",
    "date": "2026-12-06",
    "source": "https://www.smh.com.au/national/resolve-political-monitor-20210322-p57cvx.html",

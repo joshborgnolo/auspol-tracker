@@ -1946,10 +1946,28 @@ try {
       pend(k, String(e.message || e).slice(0, 160));
     }
   }
+  // Resolve quarterly aggregates reuse the monthly waves, so their poll rows
+  // are NO_AGG while their complete printed subgroup tables still join here.
+  const rqFile = (() => {
+    try { return JSON.parse(fs.readFileSync(path.join(ROOT, "data", "resolve-quarterly.json"), "utf8")); }
+    catch { return null; }
+  })();
+  for (const w of rqFile?.waves ?? []) {
+    const k = "Resolve (pooled)|" + w.date;
+    if (!refresh && have.has(k)) { waves.push(have.get(k)); continue; }
+    const p = polls.find((x) => x.pollster === "Resolve (pooled)" && x.date === w.date);
+    if (!p) { pend(k, "no Resolve (pooled) poll row for this wave's date yet"); continue; }
+    const bad = dimsProblem(w.dims) || totalProblem(w.total, p);
+    if (bad) { pend(k, `the Resolve quarterly table failed the gate – ${bad}`); continue; }
+    push({ pollster: "Resolve (pooled)", date: w.date, dateStart: p.dateStart ?? null, dateEnd: p.dateEnd ?? p.date ?? null,
+           sample: p.sample ?? null, article: p.url ?? null, source: w.sources?.gender ?? w.article,
+           read: "published tables", dims: w.dims, total: w.total });
+    console.log(`${k}: ${Object.entries(w.dims).map(([dm, g]) => `${dm}(${Object.keys(g).join("/")})`).join(" ")}`);
+  }
   // Roy Morgan: hand-entered breakdowns (ROYMORGAN_DEMO) — most releases
   // carry none, so waves with none are left alone, not pending. Two figure
-  // sources merge here, hand-entered keys winning: ROYMORGAN_DEMO, and the
-  // machine layer data/roymorgan-demo.json written and re-verified against
+  // sources merge here, hand-entered keys winning: ROYMORGAN_DEMO, and
+  // the machine layer data/roymorgan-demo.json written and re-verified against
   // its recorded table images every run by extract-roymorgan-demo.mjs (the
   // release pages' Primary Vote by State / by City-Country PNGs, read by
   // macOS Vision OCR — 29 Sep 2026's release was the first ever with them).

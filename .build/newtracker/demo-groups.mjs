@@ -82,7 +82,8 @@
    household-income houses, adults by personal income for DemosAU's
    tables), each wave's dollars deflated to census dollars by the wage
    index at its own fieldwork. Both bases pool (INCOME_POOL_BASES). RedBridge's "Prefer not to say" cell never joins
-   a grid. Resolve and Morgan print no income cut at all. */
+   a grid. The monthly Resolve series and Morgan print no income cut. Resolve's quarterly pooled tables print only
+   Lower/Middle/Higher income labels, with no dollar thresholds, so they stay out of the grid. */
 
 export const DEMO_TABS = [
   { id: "age", label: "Age" },

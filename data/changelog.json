@@ -239,6 +239,7 @@
       "2026-12-03|RedBridge/Accent",
       "2026-12-03|RedBridge/Accent (MRP)",
       "2026-12-05|Resolve",
+      "2026-12-05|Resolve (pooled)",
       "2026-12-10|Newspoll",
       "2026-12-10|Newspoll (pooled)",
       "2026-12-13|Roy Morgan",
@@ -358,8 +359,8 @@
     "leaders": {
       "alb_fav": -25.1,
       "alb_net": -25.7,
-      "hanson_fav": -0.7,
-      "hanson_net": 3.1,
+      "hanson_fav": -0.8,
+      "hanson_net": 3.3,
       "taylor_fav": 5.5,
       "taylor_net": 0
     },
@@ -1673,6 +1674,13 @@
       "label": "27 Dec 2026",
       "kind": "finding",
       "text": "Renting voters (by housing) no longer show a significant move away from the Coalition relative to all voters since polling day."
+    },
+    {
+      "date": "2026-12-28",
+      "label": "28 Dec 2026",
+      "kind": "poll",
+      "text": "Resolve (pooled) (fieldwork 6 Oct–5 Dec, n=6,750) added — the two-party preferred estimate held at 48.2 (Labor v the Coalition, implied flows). Primary votes held. Leader ratings: Hanson’s net approval +3.1 → +3.3, Hanson’s net favourability −0.7 → −0.8.",
+      "url": "https://www.smh.com.au/politics/federal/labor-loses-dad-vote-to-one-nation-while-women-turn-from-coalition-to-hanson-20261228-p61mji.html"
     }
   ]
 }
