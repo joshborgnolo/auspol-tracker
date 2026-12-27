@@ -578,7 +578,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   eq(st(50, 53, 1, 1), LOST, "not clear against One Nation");
   eq(st(54, 51, 1, 1), LOST, "not clear against the Coalition");
   eq(st(52.5, 52.5, 1, 1), KEPT, "clear over both rivals");
-  ok(/The two contests have run within .+ of each other since [A-Z][a-z]+(?: \d{4})?\.$/.test(tppStory(D0).dek), "the comparison ends with its dynamic starting month");
+  eq(tppStory(D0).dek, "% preferring Labor over its rivals after preferences are distributed in the major two-party-preferred contests", "the subtitle names the measure, not the lines' movement");
 }
 /* the flow diagram's curated heading; its numerical verdicts stay live */
 {

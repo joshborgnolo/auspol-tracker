@@ -100,46 +100,20 @@ export function votesDek(D) {
   return "% of each party’s first-preference vote";
 }
 
-/* the two-party chart's story: the site's rule, word for word (rd-hero.jsx
-   story), read from the same monthly implied lines */
+/* the two-party head follows the same monthly implied lines; its subtitle
+   names the measure rather than retelling the lines' movement */
 export function tppStory(D) {
   const on = D.months.on.map(([ym, a, ci95]) => ({ ym, a, ci95 })), co = D.months.imp.map(([ym, a, ci95]) => ({ ym, a, ci95 }));
   const coBy = Object.fromEntries(co.map((d) => [d.ym, d]));
   const both = on.filter((d) => coBy[d.ym]);
-  if (both.length < 3) return { head: "Labor’s two-party vote against each rival", dek: "" };
-  const f = both[0], l = both[both.length - 1];
-  const on0 = f.a, on1 = l.a, co0 = coBy[f.ym].a, co1 = coBy[l.ym].a, gap = on1 - co1;
-  /* Owner's wording (25 Nov 2026 / 7 Dec 2026), kept separate from the
-     data-led comparison in the dek below. The lead is "clear" on the site's
-     margin rule: Labor's share clears 50 by more than its 95% interval. */
+  const dek = "% preferring Labor over its rivals after preferences are distributed in the major two-party-preferred contests";
+  if (both.length < 3) return { head: "Labor’s two-party vote against each rival", dek };
+  const l = both[both.length - 1];
+  /* Owner's wording (25 Nov 2026 / 7 Dec 2026). The lead is "clear" on the
+     site's margin rule: Labor's share clears 50 by more than its 95% interval. */
   const clear = (d) => d.a - 50 > d.ci95;
   const head = clear(l) && clear(coBy[l.ym]) ? "Labor retains a narrow 2PP lead over both rivals" : "Labor has lost its clear 2PP lead";
-  const verb = (a, b) => (b < a ? (a - b >= 10 ? "plunged" : "fallen") : "risen");
-  const pc = (v) => Math.round(v) + "%";
-  let dek = "Labor’s 2PP against One Nation has " + (Math.round(on0) === Math.round(on1) ? "held near " + pc(on1) + " since " + monthYear(f.ym)
-    : verb(on0, on1) + " from " + pc(on0) + " in " + monthYear(f.ym) + " to " + pc(on1) + " now")
-    + "; against the Coalition, " + (Math.round(co0) === Math.round(co1) ? "it has held near " + pc(co1) : "from " + pc(co0) + " to " + pc(co1)) + ".";
-  let k = both.length - 1, worst = Math.abs(gap);
-  while (k > 0) {
-    const g = Math.abs(both[k - 1].a - coBy[both[k - 1].ym].a);
-    if (Math.max(worst, g) > 1.5) break;
-    worst = Math.max(worst, g); k--;
-  }
-  const runLen = both.length - k, phrase = pointsPhrase(Math.max(worst, 0.01));
-  if (runLen >= 3 && phrase && k > 0) {
-    const [yy, mm] = both[k].ym.split("-").map(Number);
-    dek += " The two contests have run within " + phrase + " of each other since " + MONF[mm - 1] + (yy === Number(l.ym.slice(0, 4)) ? "" : " " + yy) + ".";
-  }
   return { head, dek };
-}
-/* rd.jsx rdPointsPhrase */
-function pointsPhrase(v) {
-  if (v <= 0.5) return "half a point";
-  if (v <= 1) return "a point";
-  if (v <= 1.5) return "a point and a half";
-  if (v <= 2) return "two points";
-  if (v <= 3) return "three points";
-  return null;
 }
 
 /* each contest's verdict today: { v, ci95, lead, margin, who: "alp" | rival | null } */
