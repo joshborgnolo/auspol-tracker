@@ -240,15 +240,18 @@
       "2026-12-03|RedBridge/Accent (MRP)",
       "2026-12-05|Resolve",
       "2026-12-10|Newspoll",
+      "2026-12-10|Newspoll (pooled)",
       "2026-12-13|Roy Morgan",
       "2026-12-15|Essential",
       "2026-12-15|YouGov"
     ],
     "moves": {
+      "alp|education|University": 1,
       "lnp|education|University": 1,
-      "lnp|housing|Renting": -1,
+      "lnp|education|Year 12 or less": -1,
       "lnp|state|Vic": 1,
       "onp|education|TAFE or trade": -1,
+      "onp|education|University": 1,
       "onp|generation|Gen Z": 1,
       "onp|location|Inner metro": 1,
       "onp|location|Provincial": -1,
@@ -256,6 +259,14 @@
       "oth|generation|Gen Z": 1
     },
     "movesMeta": {
+      "alp|education|University": {
+        "party": "alp",
+        "group": "University",
+        "setLabel": "Education",
+        "model": true,
+        "r0": 1.08,
+        "r1": 1.18
+      },
       "lnp|education|University": {
         "party": "lnp",
         "group": "University",
@@ -264,13 +275,13 @@
         "r0": 0.98,
         "r1": 1.08
       },
-      "lnp|housing|Renting": {
+      "lnp|education|Year 12 or less": {
         "party": "lnp",
-        "group": "Renting",
-        "setLabel": "By housing",
+        "group": "Year 12 or less",
+        "setLabel": "Education",
         "model": true,
-        "r0": 0.69,
-        "r1": 0.59
+        "r0": 1.07,
+        "r1": 0.98
       },
       "lnp|state|Vic": {
         "party": "lnp",
@@ -278,7 +289,7 @@
         "setLabel": "By state",
         "model": true,
         "r0": 1.01,
-        "r1": 1.18
+        "r1": 1.2
       },
       "onp|education|TAFE or trade": {
         "party": "onp",
@@ -287,6 +298,14 @@
         "model": true,
         "r0": 1.33,
         "r1": 1.13
+      },
+      "onp|education|University": {
+        "party": "onp",
+        "group": "University",
+        "setLabel": "Education",
+        "model": true,
+        "r0": 0.54,
+        "r1": 0.64
       },
       "onp|generation|Gen Z": {
         "party": "onp",
@@ -318,7 +337,7 @@
         "setLabel": "By age",
         "model": true,
         "r0": 0.82,
-        "r1": 1.01
+        "r1": 0.99
       },
       "oth|generation|Gen Z": {
         "party": "oth",
@@ -337,12 +356,12 @@
       "oth": 9.1
     },
     "leaders": {
-      "alb_fav": -25.5,
-      "alb_net": -25.9,
+      "alb_fav": -25.1,
+      "alb_net": -25.7,
       "hanson_fav": -0.7,
       "hanson_net": 3.1,
-      "taylor_fav": 5.9,
-      "taylor_net": 0.2
+      "taylor_fav": 5.5,
+      "taylor_net": 0
     },
     "lean": {
       "key": "alp_lnp|imp",
@@ -1623,6 +1642,37 @@
       "label": "22 Dec 2026",
       "kind": "conf",
       "text": "Economic sentiment: Westpac–MI consumer sentiment 78.2 → 83.5."
+    },
+    {
+      "date": "2026-12-27",
+      "label": "27 Dec 2026",
+      "kind": "poll",
+      "text": "Newspoll (pooled) (fieldwork 5 Oct–10 Dec, n=4,902) added — the two-party preferred estimate held at 48.2 (Labor v the Coalition, implied flows). Primary votes held. Leader ratings: Albanese’s net approval −25.9 → −25.7, Albanese’s net favourability −25.5 → −25.1, Taylor’s net approval +0.2 → 0.0, Taylor’s net favourability +5.9 → +5.5.",
+      "url": "https://www.theaustralian.com.au/nation/politics/newspoll-women-youth-and-parttimers-abandon-anthony-albanese-in-new-quarterly-analysis-of-polls/news-story/50656f027ea090ef56540a7fdea0d53b"
+    },
+    {
+      "date": "2026-12-27",
+      "label": "27 Dec 2026",
+      "kind": "finding",
+      "text": "University voters (by education) now show a significant move toward Labor relative to all voters since polling day (1.08× → 1.18× the national share)."
+    },
+    {
+      "date": "2026-12-27",
+      "label": "27 Dec 2026",
+      "kind": "finding",
+      "text": "Year 12 or less voters (by education) now show a significant move away from the Coalition relative to all voters since polling day (1.07× → 0.98× the national share)."
+    },
+    {
+      "date": "2026-12-27",
+      "label": "27 Dec 2026",
+      "kind": "finding",
+      "text": "University voters (by education) now show a significant move toward One Nation relative to all voters since polling day (0.54× → 0.64× the national share)."
+    },
+    {
+      "date": "2026-12-27",
+      "label": "27 Dec 2026",
+      "kind": "finding",
+      "text": "Renting voters (by housing) no longer show a significant move away from the Coalition relative to all voters since polling day."
     }
   ]
 }

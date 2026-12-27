@@ -46,6 +46,7 @@ assert.equal(proseDate("interviewed November 20 and again", "2025-12-01"), "2025
 assert.equal(proseSample(Q4_TXT), 3774);
 assert.equal(proseSample(Q1_TXT), 4927);
 assert.equal(proseSample("a sample of 5,123 voters"), 5123);
+assert.equal(proseSample("encompassing a combined sample size of 4902 voters"), 4902);
 assert.equal(proseSample("respondents (n = 4,001) were"), 4001);
 assert.equal(proseSample("online, with 811 voters polled"), null, "a three-digit n is not a quarterly sample");
 console.log("1. prose parsers: OK");
@@ -143,7 +144,7 @@ console.log("7. polls.json round-trip: OK");
 // run() against a tmp tree: real polls.json minus the 2026 pooled rows (they
 // re-file from fixtures), the real demographics.json (read-only recon 2),
 // and sandboxed validate.mjs + its imports for the gate checks.
-function sandbox({ q1Text = Q1_TXT, undatedQ1 = false, dropRows = ["2026-03-26", "2026-06-26", "2026-09-18"] } = {}) {
+function sandbox({ q1Text = Q1_TXT, undatedQ1 = false, dropRows = ["2026-03-26", "2026-06-26", "2026-09-18", "2026-12-10"] } = {}) {
   const sb = fs.mkdtempSync(path.join(os.tmpdir(), "npq-test-"));
   fs.mkdirSync(path.join(sb, "data"), { recursive: true });
   fs.mkdirSync(path.join(sb, ".build", "newtracker"), { recursive: true });
@@ -172,7 +173,7 @@ function sandbox({ q1Text = Q1_TXT, undatedQ1 = false, dropRows = ["2026-03-26",
       <a href="${Q4_PDF}">last quarter's tables</a> still worth a look.</html>`,
   };
   const rss = `<?xml version="1.0"?><rss><channel>
-    <item><title>Newspoll quarterly tables January to March</title><link>${Q1_ART}</link>${undatedQ1 ? "" : "<pubDate>Sun, 05 Apr 2026 09:00:00 GMT</pubDate>"}</item>
+    <item><title>Newspoll quarterly tables January to March</title><link>http://www.bing.com/news/apiclick.aspx?ref=FexRss&amp;aid=abc&amp;url=${encodeURIComponent(Q1_ART)}&amp;c=123</link>${undatedQ1 ? "" : "<pubDate>Sun, 05 Apr 2026 09:00:00 GMT</pubDate>"}</item>
     <item><title>Newspoll quarterly aggregate July to September</title><link>${Q3_ART}</link><pubDate>Sat, 19 Sep 2026 00:05:00 GMT</pubDate></item>
     <item><title>Not a quarterly story</title><link>https://news.com.au/fake/other</link><pubDate>Sat, 19 Sep 2026 00:05:00 GMT</pubDate></item>
     </channel></rss>`;

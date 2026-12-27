@@ -77,7 +77,7 @@ export function proseWindow(text, anchorIso) {
 }
 
 export function proseSample(text) {
-  const m = /with\s+([\d,]{4,})\s+voters|sample\s+of\s+([\d,]{4,})|\bn\s*=\s*([\d,]{4,})/.exec(text);
+  const m = /with\s+([\d,]{4,})\s+voters|sample(?:\s+size)?\s+of\s+([\d,]{4,})|\bn\s*=\s*([\d,]{4,})/.exec(text);
   return m ? +((m[1] ?? m[2] ?? m[3]).replace(/,/g, "")) : null;
 }
 
@@ -282,7 +282,7 @@ async function discover(ctx, latestPooled) {
     const rss = await ctx.fetchText("https://www.bing.com/news/search?q=newspoll+quarterly&format=rss&mkt=en-AU");
     for (const m of rss.matchAll(/<item>([\s\S]*?)<\/item>/g)) {
       const title = /<title>([\s\S]*?)<\/title>/.exec(m[1])?.[1].replace(/<!\[CDATA\[|\]\]>/g, "").trim() ?? "";
-      const link = /<link>([\s\S]*?)<\/link>/.exec(m[1])?.[1].trim() ?? "";
+      const link = /<link>([\s\S]*?)<\/link>/.exec(m[1])?.[1].trim().replaceAll("&amp;", "&") ?? "";
       const pub = /<pubDate>([\s\S]*?)<\/pubDate>/.exec(m[1])?.[1].trim() ?? "";
       let url = link;
       const q = /[?&]url=([^&]+)/.exec(link);

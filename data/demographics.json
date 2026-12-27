@@ -17006,6 +17006,246 @@
    }
   },
   {
+   "pollster": "Newspoll (pooled)",
+   "date": "2026-12-10",
+   "dateStart": "2026-10-05",
+   "dateEnd": "2026-12-10",
+   "sample": 4902,
+   "article": "https://www.theaustralian.com.au/nation/politics/newspoll-women-youth-and-parttimers-abandon-anthony-albanese-in-new-quarterly-analysis-of-polls/news-story/50656f027ea090ef56540a7fdea0d53b",
+   "source": "https://www.theaustralian.com.au/nation/politics/newspoll-women-youth-and-parttimers-abandon-anthony-albanese-in-new-quarterly-analysis-of-polls/news-story/50656f027ea090ef56540a7fdea0d53b",
+   "read": "Infogram chart",
+   "dims": {
+    "state": {
+     "NSW": {
+      "alp": 29,
+      "lnp": 19,
+      "grn": 14,
+      "onp": 28,
+      "oth": 10
+     },
+     "Vic": {
+      "alp": 23,
+      "lnp": 28,
+      "grn": 17,
+      "onp": 22,
+      "oth": 10
+     },
+     "Qld": {
+      "alp": 23,
+      "lnp": 24,
+      "grn": 12,
+      "onp": 32,
+      "oth": 9
+     },
+     "SA": {
+      "alp": 29,
+      "lnp": 20,
+      "grn": 13,
+      "onp": 30,
+      "oth": 8
+     },
+     "WA": {
+      "alp": 30,
+      "lnp": 21,
+      "grn": 13,
+      "onp": 28,
+      "oth": 8
+     }
+    },
+    "gender": {
+     "Men": {
+      "alp": 29,
+      "lnp": 23,
+      "grn": 11,
+      "onp": 28,
+      "oth": 9
+     },
+     "Women": {
+      "alp": 25,
+      "lnp": 21,
+      "grn": 17,
+      "onp": 27,
+      "oth": 10
+     }
+    },
+    "age": {
+     "18–34": {
+      "alp": 27,
+      "lnp": 15,
+      "grn": 31,
+      "onp": 19,
+      "oth": 8
+     },
+     "35–49": {
+      "alp": 27,
+      "lnp": 21,
+      "grn": 13,
+      "onp": 29,
+      "oth": 10
+     },
+     "50–64": {
+      "alp": 25,
+      "lnp": 24,
+      "grn": 7,
+      "onp": 33,
+      "oth": 11
+     },
+     "65+": {
+      "alp": 28,
+      "lnp": 30,
+      "grn": 4,
+      "onp": 29,
+      "oth": 9
+     }
+    },
+    "education": {
+     "No tertiary": {
+      "alp": 23,
+      "lnp": 21,
+      "grn": 14,
+      "onp": 34,
+      "oth": 8
+     },
+     "TAFE": {
+      "alp": 24,
+      "lnp": 21,
+      "grn": 13,
+      "onp": 32,
+      "oth": 10
+     },
+     "University": {
+      "alp": 33,
+      "lnp": 24,
+      "grn": 15,
+      "onp": 17,
+      "oth": 11
+     }
+    },
+    "income": {
+     "Under $50k": {
+      "alp": 28,
+      "lnp": 20,
+      "grn": 11,
+      "onp": 30,
+      "oth": 11
+     },
+     "$50–99k": {
+      "alp": 26,
+      "lnp": 22,
+      "grn": 13,
+      "onp": 30,
+      "oth": 9
+     },
+     "$100–149k": {
+      "alp": 27,
+      "lnp": 19,
+      "grn": 16,
+      "onp": 28,
+      "oth": 10
+     },
+     "$150k+": {
+      "alp": 29,
+      "lnp": 25,
+      "grn": 15,
+      "onp": 22,
+      "oth": 9
+     }
+    },
+    "working": {
+     "Full time": {
+      "alp": 28,
+      "lnp": 21,
+      "grn": 14,
+      "onp": 28,
+      "oth": 9
+     },
+     "Part time": {
+      "alp": 24,
+      "lnp": 21,
+      "grn": 19,
+      "onp": 26,
+      "oth": 10
+     },
+     "Retired": {
+      "alp": 30,
+      "lnp": 29,
+      "grn": 4,
+      "onp": 27,
+      "oth": 10
+     },
+     "Other": {
+      "alp": 22,
+      "lnp": 14,
+      "grn": 29,
+      "onp": 25,
+      "oth": 10
+     }
+    },
+    "language": {
+     "English only": {
+      "alp": 27,
+      "lnp": 22,
+      "grn": 13,
+      "onp": 29,
+      "oth": 9
+     },
+     "Other language": {
+      "alp": 28,
+      "lnp": 21,
+      "grn": 21,
+      "onp": 19,
+      "oth": 11
+     }
+    },
+    "religion": {
+     "Christian": {
+      "alp": 24,
+      "lnp": 27,
+      "grn": 6,
+      "onp": 34,
+      "oth": 9
+     },
+     "No religion": {
+      "alp": 29,
+      "lnp": 18,
+      "grn": 20,
+      "onp": 22,
+      "oth": 11
+     }
+    },
+    "housing": {
+     "Own outright": {
+      "alp": 28,
+      "lnp": 28,
+      "grn": 7,
+      "onp": 27,
+      "oth": 10
+     },
+     "Mortgage": {
+      "alp": 27,
+      "lnp": 23,
+      "grn": 13,
+      "onp": 28,
+      "oth": 9
+     },
+     "Renting": {
+      "alp": 27,
+      "lnp": 14,
+      "grn": 22,
+      "onp": 26,
+      "oth": 11
+     }
+    }
+   },
+   "total": {
+    "alp": 27,
+    "lnp": 22,
+    "grn": 14,
+    "onp": 27,
+    "oth": 10
+   }
+  },
+  {
    "pollster": "Essential",
    "date": "2026-12-15",
    "dateStart": "2026-12-10",
