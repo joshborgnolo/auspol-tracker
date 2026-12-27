@@ -285,6 +285,9 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const TRACK={direction:'Mood of the Nation',issues:'Issues Monitor'};   // the site's names for the two monitors (RD_CAL_TRACK)
 const TRACKW={direction:'a direction survey',issues:'an issues survey'};
 const SUB_RE=/^(.*\S)\s+\((MRP|pooled)\)$/;
+/* the name a reader sees (poll-heading.mjs); every lookup here runs on the stored one */
+/*{{POLLSTERLABEL}}*/
+const nameOf=h=>pollsterLabel(h);
 const CAD=new Map([...(ND.pollCadence||[]),...(ND.subCadence||[])].map(c=>[c.pollster,c]));
 const relN=h=>(ND.rel[h]||[]).length;
 const AHEAD=28,BACK=49,FWD=49;
@@ -303,7 +306,7 @@ const isLate=r=>r.loose?r.missed:(r.overdue&&r.inDays<0);
 const siteOf=h=>{const m=SUB_RE.exec(h),own=CAD.get(h),up=m&&CAD.get(m[1]);return (own&&own.site)||(up&&up.site)||''};
 /* a pollster's name, linked to that page wherever the page names one as an entry (not in its prose).
    The word joiner keeps the arrow on the name's line */
-const named=h=>{const u=siteOf(h),m=SUB_RE.exec(h);return u?`<a class="pn" href="${esc(u)}" target="_blank" rel="noopener noreferrer" title="Where ${esc(m?m[1]:h)} publishes">${esc(h)}\u2060<i aria-hidden="true">↗︎</i></a>`:esc(h)};
+const named=h=>{const u=siteOf(h),m=SUB_RE.exec(h);return u?`<a class="pn" href="${esc(u)}" target="_blank" rel="noopener noreferrer" title="Where ${esc(m?m[1]:h)} publishes">${esc(nameOf(h))}\u2060<i aria-hidden="true">↗︎</i></a>`:esc(nameOf(h))};
 const rhythmOf=r=>SUB_RE.test(r.pollster)?W.subRhythm(r,relN(r.pollster)):W.rhythm(r);
 
 /* ---- the weeks ahead: late slots first, then each day's, then the windows, then anyone further out ---- */
@@ -391,7 +394,7 @@ const idOf=h=>'r-'+h.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'
 function row(h,rows,pr,sub){
   const c=CAD.get(h)||rows[0],next=rows.find(r=>r.ahead===0)||rows[0],nw=W.nextWords(next,pr.now,sub),id=idOf(h);
   const tag=sub?'':tagOf(next);
-  return `<li class="rw${sub?' subr':''}" id="${id}"><div class="hit"><span class="nm"><b>${named(h)}</b>${tag?`<small>${esc(tag)}</small>`:''}</span><span class="rh">${esc(rhythmWords(next,sub))}</span><span class="st">${strip(h,rows,c,pr)}</span><button type="button" class="tg nx${nw.missed||isLate(next)?' miss':''}" aria-haspopup="dialog" data-h="${esc(h)}" aria-label="${esc(h+': '+nw.date+', '+nw.sub+'. How this date is worked out')}"><b>${esc(nw.date)}</b><small>${esc(nw.sub)}</small></button></div></li>`;
+  return `<li class="rw${sub?' subr':''}" id="${id}"><div class="hit"><span class="nm"><b>${named(h)}</b>${tag?`<small>${esc(tag)}</small>`:''}</span><span class="rh">${esc(rhythmWords(next,sub))}</span><span class="st">${strip(h,rows,c,pr)}</span><button type="button" class="tg nx${nw.missed||isLate(next)?' miss':''}" aria-haspopup="dialog" data-h="${esc(h)}" aria-label="${esc(nameOf(h)+': '+nw.date+', '+nw.sub+'. How this date is worked out')}"><b>${esc(nw.date)}</b><small>${esc(nw.sub)}</small></button></div></li>`;
 }
 function rhythms(pr){
   const by=new Map(),subBy=new Map();
@@ -505,7 +508,7 @@ function render(){
 /* a pollster's working opens on a sheet; a tap outside it, the cross or Escape closes it */
 const pd=$('#pd');
 $('main').addEventListener('click',e=>{const b=e.target.closest('.rw .tg');if(!b)return;const h=b.dataset.h,sub=b.closest('.rw').classList.contains('subr'),rows=[...PR.P.rows,...PR.S.rows].filter(r=>r.pollster===h);
-  $('#pd-b').innerHTML=`<h2 id="pd-h">${esc(h)}</h2><button type="button" class="x" aria-label="Close"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>`+detail(h,rows,CAD.get(h)||rows[0],PR,sub);
+  $('#pd-b').innerHTML=`<h2 id="pd-h">${esc(nameOf(h))}</h2><button type="button" class="x" aria-label="Close"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>`+detail(h,rows,CAD.get(h)||rows[0],PR,sub);
   pd.showModal();pd.scrollTop=0;document.documentElement.style.overflow='hidden'});
 pd.addEventListener('click',e=>{if(e.target===pd||e.target.closest('.x'))pd.close()});
 pd.addEventListener('close',()=>{document.documentElement.style.overflow=''});

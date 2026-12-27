@@ -509,7 +509,7 @@ for(const open of $$('[aria-haspopup="dialog"]')){
         });
         rows.forEach(function (r) {
           if (!r.method) r.method = modeCode(r.survey_mode);
-          r.house = pollsterLabel(r.house, r.end);
+          r.house = pollsterLabel(r.house, r.end, r.start);
         });
         rows.sort(byDate);
         return toCSV(["series", "cycle", "start", "end", "date_approx", "published", "house", "client", "client_basis", "method", "survey_mode", "survey_mode_basis",

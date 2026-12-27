@@ -205,6 +205,12 @@ export const reusesWaves = (p) => {
    The December 2026 RedBridge MRP joins the aggregates (user call
    2026-12-16); every other respondent-reusing MRP stays out. */
 export const noAggPoll = (p) => p.includeAgg !== true && (NO_AGG_HOUSES.has(p.pollster) || p.noAgg != null || reusesWaves(p));
+/* the release that came out last among these poll rows; of two out at the same
+   minute, the one whose fieldwork ended later */
+export const lastOut = (rows) => rows.reduce((b, p) => {
+  const x = p.published || p.date, y = b ? b.published || b.date : "";
+  return x > y || (x === y && p.date > b.date) ? p : b;
+}, null);
 /* why each no-aggregate house's figures sit outside the aggregates - the
    archive detail rail's note line (the SMS label keeps its established
    selection-bias wording; the pooled label reads as the timespan average) */

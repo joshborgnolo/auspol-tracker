@@ -11,6 +11,7 @@ import http from "node:http";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import puppeteer from "puppeteer-core";
+import { pollsterLabel } from "./dawn/poll-heading.mjs";
 
 const ROOT = path.resolve(fileURLToPath(new URL("..", import.meta.url)));
 const CHROME = process.env.CHROME || ["/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/usr/bin/google-chrome-stable", "/usr/bin/google-chrome"].find((p) => fs.existsSync(p));
@@ -93,7 +94,7 @@ async function nextPolls() {
   await page.evaluate(() => document.querySelector("#calendars").scrollIntoView()); await settle(page);
   for (const h of await page.$$eval(".rw .tg", (b) => b.map((e) => e.dataset.h))) {
     const m = await page.evaluate((q) => { const y = scrollY; [...document.querySelectorAll(".rw .tg")].find((b) => b.dataset.h === q).click(); const d = document.querySelector("#pd"), r = d.getBoundingClientRect(); return { open: d.open, name: d.querySelector("h2").textContent, inside: r.top >= 0 && r.bottom <= innerHeight && r.left >= 0 && r.right <= innerWidth, moved: scrollY - y, words: d.textContent.length }; }, h);
-    ok(m.open && m.name === h && m.inside && !m.moved && m.words > 60, `next: ${h}'s working opens on the screen (${JSON.stringify(m)})`);
+    ok(m.open && m.name === pollsterLabel(h) && m.inside && !m.moved && m.words > 60, `next: ${h}'s working opens on the screen (${JSON.stringify(m)})`);
     if (h === "Essential") await shot(page, "next-390-sheet");
     await page.evaluate(() => { document.querySelector("#pd .x").click(); return new Promise((r) => setTimeout(r, 30)); });
     ok(await page.$eval("#pd", (d) => !d.open && document.documentElement.style.overflow === ""), `next: ${h}'s sheet closes and the page scrolls again`);
