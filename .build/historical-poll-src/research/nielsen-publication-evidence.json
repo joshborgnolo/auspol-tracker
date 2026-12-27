@@ -684,6 +684,19 @@
       "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_SMH_2007-02-12_page-1.receipt.json"
     },
     {
+      "end": "2007-03-10",
+      "firm": "ACNielsen",
+      "docref": "news/182BA44B435B19B0",
+      "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_AAP_2007-03-11_page-none.receipt.json",
+      "published": "2007-03-12",
+      "publishedEvidence": {
+        "docref": "news/182BA44B435B19B0",
+        "publisher": "AAP",
+        "quote": "The AC Nielsen poll, published in Fairfax newspapers today",
+        "dateline": "SYDNEY, March 12 AAP"
+      }
+    },
+    {
       "end": "2007-04-21",
       "firm": "ACNielsen",
       "docref": "news/118AF7BC3047DD00",

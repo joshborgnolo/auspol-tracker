@@ -1668,6 +1668,23 @@
     },
     {
       "cycle": "2007",
+      "date": "2007-03-10",
+      "firm": "ACNielsen",
+      "source": {
+        "articleId": "news/182BA44B435B19B0",
+        "title": "Fed: Labor and Rudd surge ahead in poll",
+        "publisher": "Australian Associated Press (Australia)",
+        "provider": "newsbank",
+        "kind": "newsbank-original-pdf",
+        "receipt": ".build/poll-articles/Nielsen articles/ACNielsen_AAP_2007-03-11_page-none.receipt.json",
+        "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_AAP_2007-03-11_page-none.pdf",
+        "sourceUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F182BA44B435B19B0",
+        "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F182BA44B435B19B0",
+        "pdfLabel": "Self-hosted article PDF"
+      }
+    },
+    {
+      "cycle": "2007",
       "date": "2007-04-21",
       "firm": "ACNielsen",
       "source": {

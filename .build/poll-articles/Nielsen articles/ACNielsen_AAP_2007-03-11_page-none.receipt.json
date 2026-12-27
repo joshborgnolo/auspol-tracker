@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/182BA44B435B19B0",
+  "title": "Fed: Labor and Rudd surge ahead in poll",
+  "published": "March 11, 2007",
+  "source": "Australian Associated Press (Australia)",
+  "page": null,
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F182BA44B435B19B0",
+  "pdf": ".build/poll-articles/Nielsen articles/ACNielsen_AAP_2007-03-11_page-none.pdf",
+  "captureSha256": "6d01e9655c7ed759a8df07fd7253071f52fbc6dd2e5d6d7b87c914b49857e843",
+  "pdfSha256": "6d01e9655c7ed759a8df07fd7253071f52fbc6dd2e5d6d7b87c914b49857e843",
+  "bodyTextFile": ".build/poll-articles/Nielsen articles/ACNielsen_AAP_2007-03-11_page-none.txt",
+  "bodyTextSha256": "dbe1d0025fe130b5a9a12657adbe0c29ae7fe4ad0b20db5de4a9c6b6969f19df"
+}

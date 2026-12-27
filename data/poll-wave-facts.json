@@ -2290,6 +2290,18 @@
     {
       "house": "ACNielsen",
       "end": "2007-03-10",
+      "field": "method_url",
+      "value": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F182BA44B435B19B0"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2007-03-10",
+      "field": "published",
+      "value": "2007-03-12"
+    },
+    {
+      "house": "ACNielsen",
+      "end": "2007-03-10",
       "field": "sample",
       "value": 1404
     },
@@ -3582,6 +3594,12 @@
       "end": "1994-10-26",
       "field": "method_url",
       "value": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCAB520FBABFA8"
+    },
+    {
+      "house": "AGB McNair",
+      "end": "1994-11-23",
+      "field": "method_url",
+      "value": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F18BD4C61DCE92368"
     },
     {
       "house": "AGB McNair",

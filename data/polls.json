@@ -28855,7 +28855,21 @@
         "onp": null,
         "oth": 11,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "sources": [
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F18BD4C61DCE92368",
+            "publisher": "Australian Financial Review, The (Australia)"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/AGB-McNair_AFR_1994-12-05_page-3.pdf",
+            "publisher": "Australian Financial Review, The (Australia)"
+          }
+        ],
+        "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F18BD4C61DCE92368",
+        "sourceNote": "DOWNER POISED TO SURVIVE 1994, Australian Financial Review, The (Australia), 1994-12-05; a newspaper report of this AGB McNair poll, retained as a NewsBank record."
       },
       {
         "date": "1994-11-30",
@@ -41509,7 +41523,23 @@
         "tpp_lnp": 39,
         "tpp_alp": 61,
         "dateStart": "2007-03-08",
-        "sample": 1404
+        "sample": 1404,
+        "published": "2007-03-12",
+        "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F182BA44B435B19B0",
+        "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F182BA44B435B19B0",
+        "sourceNote": "Fed: Labor and Rudd surge ahead in poll, Australian Associated Press (Australia), 2007-03-11; a contemporary Nielsen report retained as a NewsBank original PDF.",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/ACNielsen_AAP_2007-03-11_page-none.pdf",
+            "publisher": "Australian Associated Press (Australia)"
+          },
+          {
+            "label": "NewsBank record",
+            "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F182BA44B435B19B0",
+            "publisher": "Australian Associated Press (Australia)"
+          }
+        ]
       },
       {
         "date": "2007-03-11",

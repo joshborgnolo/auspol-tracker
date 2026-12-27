@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/18BD4C61DCE92368",
+  "title": "DOWNER POISED TO SURVIVE 1994",
+  "published": "December 5, 1994",
+  "source": "Australian Financial Review, The (Australia)",
+  "page": "3",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F18BD4C61DCE92368",
+  "pdf": ".build/poll-articles/McNair articles/AGB-McNair_AFR_1994-12-05_page-3.pdf",
+  "captureSha256": "45f47a25c6bb2b8ebe02e6a8acf2ab0247aea2d20cbeaa9d51cc6c552c687d62",
+  "pdfSha256": "45f47a25c6bb2b8ebe02e6a8acf2ab0247aea2d20cbeaa9d51cc6c552c687d62",
+  "bodyTextFile": ".build/poll-articles/McNair articles/AGB-McNair_AFR_1994-12-05_page-3.txt",
+  "bodyTextSha256": "c9a61463028f4d010c5e39a86a014ddb9e1c0adce16c1ab9e4a98ca123d32657"
+}

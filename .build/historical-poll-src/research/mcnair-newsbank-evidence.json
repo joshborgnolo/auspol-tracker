@@ -157,6 +157,12 @@
       }
     },
     {
+      "end": "1994-11-23",
+      "firm": "AGB McNair",
+      "docref": "news/18BD4C61DCE92368",
+      "receipt": ".build/poll-articles/McNair articles/AGB-McNair_AFR_1994-12-05_page-3.receipt.json"
+    },
+    {
       "end": "1995-01-28",
       "firm": "AGB McNair",
       "docref": "news/11BCA9C03888DEB0",
