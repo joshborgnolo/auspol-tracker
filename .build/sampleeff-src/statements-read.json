@@ -1,0 +1,442 @@
+{
+ "https://essentialreport.com.au/wp-content/uploads/2025/09/Essential-Report-Disclosure-Statement-30_09_25-Full-Questionnaire.pdf": {
+  "waves": [
+   {
+    "start": "2025-09-24",
+    "end": "2025-09-29",
+    "sample": 1001
+   }
+  ],
+  "read": "read on 28 December 2026; this copy prints the two dates the wrong way round, and the October statement has them right"
+ },
+ "https://essentialreport.com.au/wp-content/uploads/2025/10/Essential-Report-Disclosure-Statement-29_10_25-Full-Questionnaire.pdf": {
+  "waves": [
+   {
+    "start": "2025-10-22",
+    "end": "2025-10-27",
+    "sample": 1041
+   }
+  ],
+  "read": "read on 28 December 2026"
+ },
+ "https://essentialreport.com.au/wp-content/uploads/2025/11/Essential-Report-Disclosure-Statement-26_11_25-Full-Questionnaire.pdf": {
+  "waves": [
+   {
+    "start": "2025-11-19",
+    "end": "2025-11-24",
+    "sample": 1020
+   }
+  ],
+  "read": "read on 28 December 2026"
+ },
+ "https://essentialreport.com.au/wp-content/uploads/2025/12/Essential-Report-Disclosure-Statement-10_12_25-Full-Questionnaire.pdf": {
+  "waves": [
+   {
+    "start": "2025-12-03",
+    "end": "2025-12-08",
+    "sample": 1030
+   }
+  ],
+  "read": "read on 28 December 2026"
+ },
+ "https://essentialreport.com.au/wp-content/uploads/2026/01/Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf": {
+  "waves": [
+   {
+    "start": "2026-01-19",
+    "end": "2026-01-23",
+    "sample": 1022
+   }
+  ],
+  "read": "read on 28 December 2026; this copy prints the dates one column out, and the February statement has them right"
+ },
+ "https://essentialreport.com.au/wp-content/uploads/2026/02/Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf": {
+  "waves": [
+   {
+    "start": "2026-02-18",
+    "end": "2026-02-23",
+    "sample": 1002
+   }
+  ],
+  "read": "read on 28 December 2026"
+ },
+ "https://essentialreport.com.au/wp-content/uploads/2026/03/Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf": {
+  "waves": [
+   {
+    "start": "2026-03-18",
+    "end": "2026-03-23",
+    "sample": 1008
+   }
+  ],
+  "read": "read on 28 December 2026"
+ },
+ "https://essentialreport.com.au/wp-content/uploads/2026/04/Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf": {
+  "waves": [
+   {
+    "start": "2026-04-22",
+    "end": "2026-04-27",
+    "sample": 1067
+   }
+  ],
+  "read": "read on 28 December 2026"
+ },
+ "https://essentialreport.com.au/wp-content/uploads/2026/06/Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf": {
+  "waves": [
+   {
+    "start": "2026-05-20",
+    "end": "2026-05-25",
+    "sample": 1062
+   }
+  ],
+  "read": "read on 28 December 2026"
+ },
+ "https://essentialreport.com.au/wp-content/uploads/2026/06/Essential-Report-Disclosure-Statement-Full-Questionnaire-2.pdf": {
+  "waves": [
+   {
+    "start": "2026-06-24",
+    "end": "2026-06-29",
+    "sample": 1017
+   }
+  ],
+  "read": "read on 28 December 2026"
+ },
+ "https://essentialreport.com.au/wp-content/uploads/2026/07/Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf": {
+  "waves": [
+   {
+    "start": "2026-07-22",
+    "end": "2026-07-27",
+    "sample": 1060
+   }
+  ],
+  "read": "read on 28 December 2026"
+ },
+ "https://essentialreport.com.au/wp-content/uploads/2026/09/Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf": {
+  "waves": [
+   {
+    "start": "2026-08-26",
+    "end": "2026-08-31",
+    "sample": 1017
+   }
+  ],
+  "read": "read on 28 December 2026"
+ },
+ "https://essentialreport.com.au/wp-content/uploads/2026/09/Essential-Report-Disclosure-Statement-Full-Questionnaire-2.pdf": {
+  "waves": [
+   {
+    "start": "2026-09-23",
+    "end": "2026-09-28",
+    "sample": 1008
+   }
+  ],
+  "read": "read on 28 December 2026"
+ },
+ "https://essentialreport.com.au/wp-content/uploads/2026/10/Essential-Report-Disclosure-Statement-Full-Questionnaire-.pdf": {
+  "waves": [
+   {
+    "start": "2026-10-21",
+    "end": "2026-10-26",
+    "sample": 1003
+   }
+  ],
+  "read": "read on 28 December 2026"
+ },
+ "https://essentialreport.com.au/wp-content/uploads/2026/11/Essential-Report-Disclosure-Statement-Full-Questionnaire-1.pdf": {
+  "waves": [
+   {
+    "start": "2026-11-18",
+    "end": "2026-11-23",
+    "sample": 1017
+   }
+  ],
+  "read": "read on 28 December 2026"
+ },
+ "https://essentialreport.com.au/wp-content/uploads/2026/12/Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf": {
+  "waves": [
+   {
+    "start": "2026-12-09",
+    "end": "2026-12-14",
+    "sample": 1010
+   },
+   {
+    "start": "2021-12-08",
+    "end": "2021-12-13",
+    "sample": 1095
+   }
+  ],
+  "read": "read on 28 December 2026; the 13 December 2021 poll has no statement of its own and links this one, whose table lists it"
+ },
+ "https://www.pollbludger.net/wp-content/blogs.dir/6/files/2025/09/RedBridge-report-Shifts-in-Federal-vote-intention-since-the-May-election-Sept-2025.pdf": {
+  "waves": [
+   {
+    "start": "2025-06-19",
+    "end": "2025-06-30",
+    "sample": 4036
+   },
+   {
+    "start": "2025-08-19",
+    "end": "2025-09-08",
+    "sample": 5326
+   }
+  ],
+  "read": "read on 28 December 2026"
+ },
+ "https://6b72024e-077a-44e2-88f5-dc1a0ed81099.usrfiles.com/ugd/b86980_bfa36468f2104c90ba79a9bc66da0ab5.pdf": {
+  "waves": [
+   {
+    "start": "2025-09-25",
+    "end": "2025-10-07",
+    "sample": 1997
+   }
+  ],
+  "read": "read on 28 December 2026"
+ },
+ "https://6b72024e-077a-44e2-88f5-dc1a0ed81099.usrfiles.com/ugd/b86980_59aef60e2d644fc38ed58658564239b1.pdf": {
+  "waves": [
+   {
+    "start": "2025-11-07",
+    "end": "2025-11-26",
+    "sample": 4775
+   }
+  ],
+  "read": "read on 28 December 2026"
+ },
+ "https://6b72024e-077a-44e2-88f5-dc1a0ed81099.usrfiles.com/ugd/b86980_93009c71944d4ab1b6ae52afef76e20f.pdf": {
+  "waves": [
+   {
+    "start": "2026-03-06",
+    "end": "2026-03-19",
+    "sample": 5563
+   }
+  ],
+  "read": "read on 28 December 2026"
+ },
+ "https://6b72024e-077a-44e2-88f5-dc1a0ed81099.usrfiles.com/ugd/b86980_604e597b92a843e3bef4ee2825c88406.pdf": {
+  "waves": [
+   {
+    "start": "2026-04-29",
+    "end": "2026-05-14",
+    "sample": 6015
+   }
+  ],
+  "read": "read on 28 December 2026"
+ },
+ "https://6b72024e-077a-44e2-88f5-dc1a0ed81099.usrfiles.com/ugd/b86980_22dddd0076194654a4d06ad4b283e3c8.pdf": {
+  "waves": [
+   {
+    "start": "2026-11-16",
+    "end": "2026-12-03",
+    "sample": 4461
+   }
+  ],
+  "read": "read on 28 December 2026"
+ },
+ "https://cdn.australiainstitute.org.au/2026/05/18024445/Polling-Gas-tax-LDS-March-2026.pdf": {
+  "waves": [
+   {
+    "start": "2026-03-12",
+    "end": "2026-03-19",
+    "sample": 1502
+   }
+  ],
+  "read": "read on 28 December 2026"
+ },
+ "https://cdn.australiainstitute.org.au/2026/02/18022737/RedBridge-Survey-for-The-Australia-Institute-Long-Disclosure-Statement.pdf": {
+  "waves": [
+   {
+    "start": "2026-02-06",
+    "end": "2026-02-12",
+    "sample": 2010
+   }
+  ],
+  "read": "read on 28 December 2026"
+ },
+ "https://commercial.yougov.com/rs/464-VHH-988/images/YouGov_AU_Public_Data_Public_Polling_Methodolology_Statement_17_11_23.pdf": {
+  "waves": [
+   {
+    "start": "2023-11-10",
+    "end": "2023-11-14",
+    "sample": 1582
+   }
+  ],
+  "read": "read on 28 December 2026"
+ },
+ "https://commercial.yougov.com/rs/464-VHH-988/images/yougov-APC-methodology-statement-Public-data-poll-Jan18th-2024.pdf": {
+  "waves": [
+   {
+    "start": "2024-01-12",
+    "end": "2024-01-17",
+    "sample": 1532
+   }
+  ],
+  "read": "read on 28 December 2026"
+ },
+ "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGov_Public_Data_Public_Polling_Methodolology_Statement100424_CQ9xZeM_lBiBmvl.pdf": {
+  "waves": [
+   {
+    "start": "2024-05-10",
+    "end": "2024-05-14",
+    "sample": 1506
+   }
+  ],
+  "read": "read on 28 December 2026"
+ },
+ "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGov_Public_Data_Public_Polling_Methodolology_Statement24012024_HVXGUaA.pdf": {
+  "waves": [
+   {
+    "start": "2024-05-31",
+    "end": "2024-06-04",
+    "sample": 1500
+   }
+  ],
+  "read": "read on 28 December 2026"
+ },
+ "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGov_Polling_Methodolology_StatementLateAu24_LKyBv1r.pdf": {
+  "waves": [
+   {
+    "start": "2024-08-23",
+    "end": "2024-08-28",
+    "sample": 1543
+   }
+  ],
+  "read": "read on 28 December 2026"
+ },
+ "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGov_Polling_Methodolology_Statement_230924_IhfRPc0.pdf": {
+  "waves": [
+   {
+    "start": "2024-09-13",
+    "end": "2024-09-20",
+    "sample": 1619
+   }
+  ],
+  "read": "read on 28 December 2026"
+ },
+ "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGov_Public_Data_Public_Polling_Methodolology_Nov24_71mCBHp.pdf": {
+  "waves": [
+   {
+    "start": "2024-11-15",
+    "end": "2024-11-21",
+    "sample": 1515
+   }
+  ],
+  "read": "read on 28 December 2026"
+ },
+ "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGov_Polling_Methodolology_Statement_Jan25_YeCOEVG.pdf": {
+  "waves": [
+   {
+    "start": "2025-01-09",
+    "end": "2025-01-15",
+    "sample": 1504
+   }
+  ],
+  "read": "read on 28 December 2026"
+ },
+ "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGovAPCmethodologystatement28022025_2RPXYrC.pdf": {
+  "waves": [
+   {
+    "start": "2025-02-21",
+    "end": "2025-02-27",
+    "sample": 1501
+   }
+  ],
+  "read": "read on 28 December 2026"
+ },
+ "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGovAPCmethodologystatement07032025_fqyL75t.pdf": {
+  "waves": [
+   {
+    "start": "2025-02-28",
+    "end": "2025-03-06",
+    "sample": 1504
+   }
+  ],
+  "read": "read on 28 December 2026"
+ },
+ "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGovAPCmethodologystatement14032025_W3FOLJx.pdf": {
+  "waves": [
+   {
+    "start": "2025-03-07",
+    "end": "2025-03-11",
+    "sample": 1526
+   }
+  ],
+  "read": "read on 28 December 2026"
+ },
+ "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGovMRPFeb162025APCmethodologystatement_BYSxKOx.pdf": {
+  "waves": [
+   {
+    "start": "2025-01-22",
+    "end": "2025-02-12",
+    "sample": 40689
+   }
+  ],
+  "read": "read on 28 December 2026"
+ },
+ "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGov_MRP_Polling_Methodolology_300325_atdExOI_P3BcmJg.pdf": {
+  "waves": [
+   {
+    "start": "2025-03-07",
+    "end": "2025-03-24",
+    "sample": 38629
+   }
+  ],
+  "read": "read on 28 December 2026"
+ },
+ "https://www.ipsos.com/sites/default/files/2022-04/20220404%20AFR%20APC%20Methodology%20Disclosure%20Statement%202022_0.pdf": {
+  "waves": [
+   {
+    "start": "2022-03-30",
+    "end": "2022-04-02",
+    "sample": 2563
+   }
+  ],
+  "read": "read on 28 December 2026"
+ },
+ "https://www.ipsos.com/sites/default/files/2022-04/20220426%20TAPC%20Methodology%20Disclosure%20Statement_Poll.pdf": {
+  "waves": [
+   {
+    "start": "2022-04-20",
+    "end": "2022-04-23",
+    "sample": 2302
+   }
+  ],
+  "read": "read on 28 December 2026"
+ },
+ "https://www.ipsos.com/sites/default/files/2022-05/Ipsos%20-%20TAPC%20Methodology%20Disclosure%20Statement_Poll%20%23%203_FINAL_v3.pdf": {
+  "waves": [
+   {
+    "start": "2022-05-04",
+    "end": "2022-05-07",
+    "sample": 2311
+   }
+  ],
+  "read": "read on 28 December 2026"
+ },
+ "https://demosau.com/wp-content/uploads/2025/04/DemosAUQuestionPro-National-Poll-April-22-23-2025-1.pdf": {
+  "waves": [
+   {
+    "start": "2025-04-22",
+    "end": "2025-04-23",
+    "sample": 1073
+   }
+  ],
+  "read": "read on 28 December 2026"
+ },
+ "https://demosau.com/wp-content/uploads/2025/05/DemosAU-Report-Final-Poll-May-2025-Australian-Election-1.pdf": {
+  "waves": [
+   {
+    "start": "2025-04-27",
+    "end": "2025-04-30",
+    "sample": 4100
+   }
+  ],
+  "read": "read on 28 December 2026"
+ },
+ "https://drive.google.com/file/d/14VSwAKi4y0xqvgnHYtm0IP_92OnbNSk9/view": {
+  "waves": [
+   {
+    "start": "2026-01-05",
+    "end": "2026-01-06",
+    "sample": 1608
+   }
+  ],
+  "read": "from the report it is part of, kept in foxhedgehog-src/, on 28 December 2026"
+ }
+}

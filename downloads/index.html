@@ -801,7 +801,7 @@ main{overflow:clip}
         <li>The vote file marks each row&rsquo;s series: <em>this term</em>, <em>history</em> (2004&ndash;2025) or <em>past cycle</em>. History and past-cycle rows overlap from 2004, so filter on the series before counting polls.</li>
         <li>The model file identifies each parliamentary term with <em>term_start</em> and <em>term_end</em>; this term is weekly from the 2025 count, while past terms are monthly. The <em>lo95</em> and <em>hi95</em> columns bound each estimate&rsquo;s 95% credible interval. A party cell is blank where that term&rsquo;s model has no lane for it. <em>published_tpp_alp</em> is the separate model of pollsters&rsquo; published Labor&ndash;Coalition two-party preferred; Labor v One Nation has no election-day figure.</li>
         <li>Dates are the last day of fieldwork. Past-cycle polls published only by month carry the middle of that month and say so in the <em>date_approx</em> column.</li>
-        <li>The vote file carries methodology for this term&rsquo;s houses and each election&rsquo;s final polls, and shares fieldwork dates, sample, method, and base across matching historical rows. A basis of <em>era</em> means the period&rsquo;s usual method or client, not a statement about that poll. Blank means not established.</li>
+        <li>The vote file carries methodology for this term&rsquo;s houses and each election&rsquo;s final polls, and shares fieldwork dates, sample, method, and base across matching historical rows. A basis of <em>era</em> means the period&rsquo;s usual method or client, not a statement about that poll. Blank means not established. From May 2021, when pollsters began publishing a statement for each poll, <em>method_url</em> is that poll&rsquo;s own statement or a general account of the pollster&rsquo;s method, and blank where there is neither.</li>
         <li>From July 1973 two polls used the Gallup name: McNair Anderson&rsquo;s, for the newspapers that owned the original, and Roy Morgan&rsquo;s, in The Bulletin. By convention, <em>house</em> calls only McNair Anderson&rsquo;s Gallup. Roy Morgan&rsquo;s was printed as the Morgan Gallup Poll until April 1992.</li>
         <li>From June 1996 to October 1998 Roy Morgan ran telephone and face-to-face polls side by side. The vote file&rsquo;s <em>method</em> column says how each was taken.</li>
         <li>The base codes are D (decided only), D+L (leaners included, remaining undecided set aside), A (undecided kept), F (forced choice) and R (the pollster&rsquo;s own redistribution). <em>base_basis</em> says whether the base is stated for that poll, bracketed by the pollster&rsquo;s adjacent releases, taken from the pollster&rsquo;s usual practice (<em>house</em>), or taken from the compiled poll history (<em>compiled</em>).</li>
@@ -1236,9 +1236,13 @@ for(const open of $$('[aria-haspopup="dialog"]')){
   function historyHouse(firm, date) {
     return firm === "Galaxy" && String(date).slice(0, 4) === "2019" ? "YouGov-Galaxy" : finalHouse(firm);
   }
-  function currentMethod(houses, firm) {
-    var base = String(firm).replace(/ \((MRP|pooled)\)$/, "");
-    return houses[base] || houses[{ Redbridge: "RedBridge/Accent" }[base]] || null;
+  /* the house's method, with this poll's own statement as its link. Without one the facts are the house's usual
+     method (era) and link only a general account of its polling, never another poll's statement. */
+  function currentMethod(houses, p) {
+    var base = String(p.pollster).replace(/ \((MRP|pooled)\)$/, ""), m = houses[base] || houses[{ Redbridge: "RedBridge/Accent" }[base]] || null;
+    if (!m) return p.methodUrl ? { methodUrl: p.methodUrl } : null;
+    var own = p.methodUrl || (m.of === p.date ? m.url : null);
+    return { mode: m.mode, sampling: m.sampling, weighting: m.weighting, tier: own ? m.tier : "era", methodUrl: own || (m.of === "general" ? m.url : null) };
   }
   function finalDetailIndex(P, F, B, L) {
     var index = {};
@@ -1355,8 +1359,9 @@ for(const open of $$('[aria-haspopup="dialog"]')){
       if (x.houses.indexOf(r.house) < 0 || r.end < x.from || r.end > x.to) return;
       if (x.outsideCampaigns && electionDays.some(function (e) { return e >= day && e - day <= 60 * 86400000; })) return;
       fill(r, x.field, x.value, "era");
-      /* the rule's own methodology source, only where the row says what the source says */
-      if (x.methodUrl && !r.method_url && r[COLUMN[x.field]] === x.value) r.method_url = x.methodUrl;
+      /* the rule's own methodology source, only where the row says what the source says. Since May 2021 pollsters
+         have put out a statement for each poll, so from then a poll without its own links none: the rule's is another poll's */
+      if (x.methodUrl && !r.method_url && r.end < "2021-05-01" && r[COLUMN[x.field]] === x.value) r.method_url = x.methodUrl;
     });
     return r;
   }
@@ -1413,11 +1418,21 @@ for(const open of $$('[aria-haspopup="dialog"]')){
         return r.text();
       }).then(parsePlainCSV);
       return Promise.all([getJSON("polls"), getJSON("history-polls-2004-2025"), getJSON("poll-methods"), getJSON("final-poll-methods"), getJSON("final-poll-bases"), getJSON("final-poll-links"),
-        getJSON("poll-house-bases"), getJSON("poll-eras"), nielsen, getJSON("poll-wave-facts")]).then(function (d) {
+        getJSON("poll-house-bases"), getJSON("poll-eras"), nielsen, getJSON("poll-wave-facts"), getJSON("cycle-sample-evidence")]).then(function (d) {
         var P = d[0], H = d[1], houses = d[2].houses, finals = finalDetailIndex(P, d[3], d[4], d[5]), history = historyIndex(H), rows = [];
         var near = nearMatches(P, H, history), bases = d[6].houses, rules = d[7].rules, facts = waveIndex(d[9].waves), sheet = {}, filled = new Map();
         d[8].forEach(function (p) { if (p.sample) sheet[p.date + "|" + (+p.alp)] = +p.sample; });
         var electionDays = Object.keys(P.elections).map(function (k) { return new Date(P.elections[k].date).getTime(); }).filter(Boolean);
+        /* past polls' own statements, by house and day, as the polls page links them */
+        var statements = {};
+        Object.keys(d[10]).forEach(function (k) {
+          var x = d[10][k];
+          if (x.methodUrl && !x.ambiguous) statements[historyHouse(x.firm, x.date) + "|" + x.date] = x.methodUrl;
+        });
+        var ownStatement = function (r, house, p) {
+          if (!r.method_url) r.method_url = first(p.methodUrl, statements[historyHouse(house, r.end) + "|" + r.end]);
+          return r;
+        };
         P.polls.forEach(function (p) {
           var base = currentBase(p), basis = base ? "stated" : null;
           if (!base && !p.isElection) { base = houseBase(bases, p.pollster); basis = base ? "house" : null; }
@@ -1425,7 +1440,7 @@ for(const open of $$('[aria-haspopup="dialog"]')){
             client_basis: p.client && p.client !== "\u2014" ? "stated" : null, base: base, base_basis: basis,
             sample: p.sample, sample_effective: p.sampleEff, alp: p.alp, lnp: p.lnp, grn: p.grn, onp: p.onp, ind: p.ind, oth: p.oth,
             undecided: first(p.undecided, p.undecidedIn), tpp_alp: p.tpp_alp, tpp_lnp: p.tpp_lnp, election_result: p.isElection ? "yes" : "",
-            source_url: first(p.url, p.releaseUrl) }, currentMethod(houses, p.pollster)));
+            source_url: first(p.url, p.releaseUrl) }, currentMethod(houses, p)));
           if (!p.isElection) withResearch(rows[rows.length - 1], facts, rules, electionDays);
         });
         H.polls.forEach(function (p) {
@@ -1433,6 +1448,7 @@ for(const open of $$('[aria-haspopup="dialog"]')){
           var r = withResearch(withMetadata({ series: "history", end: p.end, start: p.start, published: p.published, house: p.house, method: p.method,
             sample: p.n, sample_effective: p.nEff, alp: p.alp, lnp: p.lnp, grn: p.grn, onp: p.onp, oth: p.oth, undecided: p.und },
             detail && detail.method, detail, p), facts, rules, electionDays);
+          ownStatement(r, p.house, p);
           filled.set(p, r);
           rows.push(r);
         });
@@ -1445,7 +1461,7 @@ for(const open of $$('[aria-haspopup="dialog"]')){
               tpp_alp: p.tpp_alp, tpp_lnp: p.tpp_lnp, source_url: p.releaseUrl }, detail && detail.method, detail,
               twin);
             if (r.sample == null && /Nielsen$/.test(p.firm)) r.sample = sheet[p.date + "|" + p.alp];
-            withResearch(fromTwin(r, twin && filled.get(twin)), facts, rules, electionDays);
+            ownStatement(withResearch(fromTwin(r, twin && filled.get(twin)), facts, rules, electionDays), p.firm, twin || p);
             rows.push(r);
           });
         });

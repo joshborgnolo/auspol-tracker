@@ -155,7 +155,19 @@ assert.ok(current, "the CSV has a current YouGov poll");
 assert.equal(current.survey_mode, "Online", "current poll exports its survey mode");
 assert.equal(current.sampling_method, "Quota sample from an online panel", "current poll exports its sampling method");
 assert.ok(current.weighting.startsWith("Rim weighting"), "current poll exports its weighting");
-assert.ok(current.method_url.includes("APC_Methodology"), "current poll exports its methodology URL");
+/* its own statement, as the polls page links it, never the house's latest (Josh, 28 Dec 2026) */
+const pollsNow = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "polls.json"), "utf8")).polls, housesNow = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "poll-methods.json"), "utf8")).houses;
+const thisTerm = rows.filter((r) => r.series === "this term" && r.election_result !== "yes");
+assert.ok(thisTerm.length > 200 && thisTerm.some((r) => r.house === "Newspoll (quarterly)" && r.method_url === "" && r.weighting_basis === "era"), "a Newspoll quarterly has no statement, and its method is the house's usual one");
+for (const r of thisTerm) {
+  const p = pollsNow.find((q) => q.date === r.end && (q.dateStart || "") === r.start && pollsterLabel(q.pollster, q.date, q.dateStart) === r.house), of = Object.values(housesNow).filter((m) => m.url === r.method_url).map((m) => m.of);
+  if (r.method_url) assert.ok(r.method_url === p.methodUrl || of.includes("general") || of.includes(r.end), `${r.house} ${r.end} exports another poll's statement: ${r.method_url}`);
+  else assert.ok(!p.methodUrl, `${r.house} ${r.end} exports its own statement`);
+}
+for (const r of rows) if (r.series !== "this term" && r.end >= "2021-05-01" && r.method_url) {
+  const sharing = new Set(rows.filter((q) => q.method_url === r.method_url && q.house.split(/[ /-]/)[0] === r.house.split(/[ /-]/)[0]).map((q) => q.end));
+  assert.ok(sharing.size <= 2 || /press-files\.anu\.edu\.au/.test(r.method_url), `${sharing.size} ${r.house} polls export ${r.method_url}`);
+}
 const currentMrp = rows.find((r) => r.series === "this term" && r.house === "YouGov (MRP)");
 assert.ok(currentMrp && currentMrp.survey_mode === "Online", "MRP rows use their house's method, as on the polls page");
 const redbridge = rows.find((r) => r.series === "this term" && r.house === "Redbridge");
@@ -239,7 +251,7 @@ const canon = { "Newspoll-YouGov": "Newspoll", "Resolve Strategic": "Resolve", "
 const finalEnds = new Map(JSON.parse(fs.readFileSync(path.join(ROOT, "data", "final-poll-links.json"), "utf8")).polls.map((l) => [l.year + "|" + l.firm, l.fieldEnd]));
 const finalRow = ({ year, firm }) => {
   const method = methods.find((m) => m.year === year && m.firm === firm), stored = firm === "Roy Morgan (second series)" ? "Morgan (second series)" : firm;
-  const cites = rows.filter((r) => r.series === "past cycle" && r.cycle === String(year) && (canon[r.house] === firm || r.house === pollsterLabel(stored, r.end)) && r.method_url === method?.methodUrl);
+  const cites = rows.filter((r) => r.series === "past cycle" && r.cycle === String(year) && (canon[r.house] === firm || r.house === pollsterLabel(stored, r.end)) && r.method_url === (method?.methodUrl || ""));
   // one release can cover two of a house's polls (Morgan, 2 October 1998): its own last day picks the final out;
   // else it is the last row citing the page, since era rules can cite the same page earlier
   return cites.find((r) => r.end === finalEnds.get(year + "|" + firm)) || cites.at(-1);
@@ -247,7 +259,7 @@ const finalRow = ({ year, firm }) => {
 for (const method of methods) {
   const row = finalRow(method);
   assert.ok(row, `method store row lands in the CSV: ${method.year} ${method.firm}`);
-  assert.equal(row.method_url, method.methodUrl, `${method.year} ${method.firm}: exact-wave methodology source`);
+  assert.equal(row.method_url, method.methodUrl || "", `${method.year} ${method.firm}: exact-wave methodology source`);
   for (const [from, to] of [["mode", "survey_mode"], ["modeTier", "survey_mode_basis"], ["sampling", "sampling_method"], ["samplingTier", "sampling_method_basis"], ["weighting", "weighting"], ["weightingTier", "weighting_basis"]])
     if (method[from] != null) assert.equal(row[to], method[from], `${method.year} ${method.firm}: preserves ${to}`);
 }

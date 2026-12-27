@@ -442,8 +442,9 @@ const PRIM_ = ["alp", "lnp", "grn", "onp", "oth"];
     ok(polls.includes('"methods":{"YouGov"'), "the polls data carries the per-house methods");
     const at = polls.indexOf("function methodLine(p)"), end = polls.indexOf("function detail(p)", at), methodSrc = polls.slice(at, end);
     const methodFor = (p) => vm.runInNewContext(methodSrc + "\nmethodLine(P)", { P: p, esc: String, DATA: { methods: {
-      DemosAU: { mode: "Online", sampling: "Online panel", weighting: "Rim weighted", url: "https://example.test/ordinary.pdf", tier: "stated" },
-      Newspoll: { mode: "Online", sampling: "Online panel", weighting: "Rim weighted", url: "https://example.test/newspoll.pdf", tier: "stated" },
+      DemosAU: { mode: "Online", sampling: "Online panel", weighting: "Rim weighted", url: "https://example.test/ordinary.pdf", of: "2026-11-22", tier: "stated" },
+      Newspoll: { mode: "Online", sampling: "Online panel", weighting: "Rim weighted", url: "https://example.test/newspoll.pdf", of: "2026-11-19", tier: "stated" },
+      "Roy Morgan": { mode: "Online", url: "https://example.test/chapter.pdf", of: "general", tier: "era" },
     } } });
     const pending = methodFor({ h: "DemosAU (MRP)", links: [{ k: "cite", href: "https://example.test/report" }] });
     ok(pending.includes("Interview mode, sampling and weighting: not stated") && !pending.includes("ordinary.pdf"), "an MRP without its own statement never borrows the ordinary house methodology");
@@ -451,8 +452,12 @@ const PRIM_ = ["alp", "lnp", "grn", "onp", "oth"];
       const out = methodFor({ h: "DemosAU (MRP)", links: [link] });
       ok(out.includes(link.href) && !out.includes("ordinary.pdf"), "an MRP's own method source wins over the ordinary house fallback: " + link.k);
     }
-    ok(methodFor({ h: "DemosAU" }).includes("ordinary.pdf"), "the ordinary house keeps its methodology fallback");
-    ok(methodFor({ h: "Newspoll (pooled)" }).includes("newspoll.pdf"), "a pooled house still shares its base methodology");
+    /* a poll never opens another poll's statement (Josh, 28 Dec 2026); test-method-statements.mjs reads every real one */
+    eq(methodFor({ h: "DemosAU", d: "2026-10-26" }), "<p>DemosAU’s usual method, not a statement about this poll. Interview mode: Online. Sampling: Online panel. Weighting: Rim weighted.</p>", "a poll with no statement shows its house's usual method, says so, and links nothing");
+    ok(methodFor({ h: "DemosAU", d: "2026-11-22" }).includes("ordinary.pdf") && !methodFor({ h: "DemosAU", d: "2026-11-22" }).includes("usual method"), "the poll that statement is about opens it");
+    ok(methodFor({ h: "Newspoll (pooled)", d: "2026-12-10" }).startsWith("<p>Newspoll’s usual method, not a statement about this poll. ") && !methodFor({ h: "Newspoll (pooled)", d: "2026-12-10" }).includes("<a "), "a quarterly shares its house's usual method, not its statement");
+    ok(methodFor({ h: "Newspoll (pooled)", d: "2026-12-10", links: [{ k: "method", href: "https://example.test/quarterly.pdf" }] }).includes("quarterly.pdf"), "and opens its own once it has one");
+    ok(/usual method.*chapter\.pdf"[^>]*>last disclosed/.test(methodFor({ h: "Roy Morgan", d: "2026-12-13" })), "a general account of a house's polling is still linked, as last disclosed");
     const dawnData = JSON.parse(fs.readFileSync(path.join(ROOT, ".build", "newtracker", "assets", "dawn-polls.json"), "utf8"));
     const builtMethodFor = (p) => vm.runInNewContext(methodSrc + "\nmethodLine(P)", { P: p, esc: String, DATA: dawnData });
     for (const [h, d, mode, sampling, weighting] of [
@@ -2204,8 +2209,9 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   eq(new Set(METHODS.polls.map((s) => `${s.year}|${s.firm.toLowerCase().replace(/[^a-z]/g, "")}`)).size, METHODS.polls.length, "methods: each year and pollster has one record, never first duplicate wins");
   for (const m of METHODS.polls) {
     const r = methodOf(m.year, m.firm);
-    ok(r && /^https?:\/\/\S+$/.test(m.methodUrl) && m.evidence && (!m.modeTier || ["stated", "era"].includes(m.modeTier)) && (!m.samplingTier || ["stated", "era"].includes(m.samplingTier)), `methods ${m.year} ${m.firm}: located with evidence and finite evidence tiers`);
+    ok(r && /^https?:\/\/\S+$/.test(m.methodUrl || m.usualMethodSource) && !(m.methodUrl && m.usualMethodSource) && m.evidence && (!m.modeTier || ["stated", "era"].includes(m.modeTier)) && (!m.samplingTier || ["stated", "era"].includes(m.samplingTier)), `methods ${m.year} ${m.firm}: located with evidence and finite evidence tiers`);
     if (r) {
+      if (m.usualMethodSource) ok(!r.methodUrl && !r.methodLinks.length, `methods ${m.year} ${m.firm}: another poll's document is never linked as this one's`);
       eq(r.mode, m.mode, `methods ${m.year} ${m.firm}: interview mode reaches the row`);
       eq(r.weighting ?? null, m.weighting ?? null, `methods ${m.year} ${m.firm}: weighting reaches the row`);
       ok(!/CATI|CAWI|IVR|panel/i.test(m.mode || ""), `methods ${m.year} ${m.firm}: the mode is in the polls table's plain vocabulary`);

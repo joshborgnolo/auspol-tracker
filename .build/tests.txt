@@ -23,6 +23,7 @@ test-redbridge-afr.mjs
 test-spectre.mjs
 test-leaner-details.mjs
 test-yougov-undecided.mjs
+test-method-statements.mjs
 newtracker/test-leaner-series.mjs
 test-newspoll-read.mjs
 test-demosau-read.mjs

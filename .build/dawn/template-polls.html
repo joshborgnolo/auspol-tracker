@@ -1843,7 +1843,10 @@ function dirQuestionMarkup(p){
   const m=q.match(/^(.*?[?.…])\s+(\(.*\))$/),words=m?m[1]:q,aside=m?' '+m[2]:'';
   return `<p class="dir-q">Question: “${esc(words)}”${esc(aside)}</p>`;
 }
-/* how the poll was taken: interview mode and sampling, from the house's methodology (data/poll-methods.json) */
+/* how the poll was taken: interview mode, sampling and weighting. A methodology link opens this poll's own statement, or an
+   account of the house's polling that belongs to no single poll ("last disclosed"); never another poll's. A poll with none of
+   its own shows its house's usual method (data/poll-methods.json, whose `of` says which poll each entry was read from), says
+   so, and links nothing until its statement is out. Checked by .build/test-method-statements.mjs. */
 function methodLine(p){
   const linked=(p.links||[]).find(l=>l.k==='method'||(l.k==='release'&&/with methodology/i.test(l.t))),
     waveUrl=p.methodUrl||linked?.href,wave=(DATA.methodWaves||{})[waveUrl],
@@ -1852,8 +1855,10 @@ function methodLine(p){
   const m=wave?{...wave,url:waveUrl}:specific?{mode:p.methodMode,sampling:p.methodSampling,weighting:p.methodWeighting,url:p.methodUrl,tier:'stated'}:linked?{...(inherited||{}),url:linked.href,tier:'stated'}:inherited;
   if(!m)return '<p>Interview mode, sampling and weighting: not stated.</p>';
   const tier=[m.tier,p.methodTier,p.methodModeTier,p.modeTier,p.methodSamplingTier,p.samplingTier,p.methodWeightingTier,p.weightingTier].includes('era')?'era':'stated';
-  const src=m.url?` <a href="${esc(m.url)}" target="_blank" rel="noopener noreferrer">${tier==='era'?'last disclosed':'methodology'} ↗︎</a>`:'';
-  return '<p>Interview mode: '+(m.mode?esc(m.mode):'not stated')+'. Sampling: '+(m.sampling?esc(m.sampling):'not stated')+'. Weighting: '+(m.weighting?esc(m.weighting):'not stated')+'.'+src+'</p>';
+  const own=!!(waveUrl||(m===inherited&&m.of&&m.of===p.d)),url=own||m.of==='general'?m.url:null,
+    usual=!own&&(m===inherited||tier==='era')&&p.h?esc(p.h.replace(/ \([^)]*\)$/,''))+'’s usual method, not a statement about this poll. ':'';
+  const src=url?` <a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${tier==='era'?'last disclosed':'methodology'} ↗︎</a>`:'';
+  return '<p>'+usual+'Interview mode: '+(m.mode?esc(m.mode):'not stated')+'. Sampling: '+(m.sampling?esc(m.sampling):'not stated')+'. Weighting: '+(m.weighting?esc(m.weighting):'not stated')+'.'+src+'</p>';
 }
 function historyIssueHeading(p){
   const timing=p.iss?.date?(p.f?'Fieldwork '+p.f:'Fieldwork ending '+fday(p.date)):esc(periodText(p.period?.label||p.period?.sort||'Source period'))+'; exact fieldwork dates not stated';
