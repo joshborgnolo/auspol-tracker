@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1988-02-05_page-3.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCF3C90F1EC5F8",
+  "title": "GOOD POLL NEWS FOR NSW LABOR SYDNEY MORNING HERALD SAULWICK POLL",
+  "published": "February 5, 1988",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "3",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCF3C90F1EC5F8",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "2f60ae5110e42e018face74612964f677cb90719920f986865a54f97f2aaaddf",
+  "pdfSha256": "2f60ae5110e42e018face74612964f677cb90719920f986865a54f97f2aaaddf",
+  "bodyTextFile": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1988-02-05_page-3.txt",
+  "bodyTextSha256": "cd3a555a2ecc00ba65d3acbbf4eee70a39408adcf68a7e29af5600d93f3c3a66"
+}

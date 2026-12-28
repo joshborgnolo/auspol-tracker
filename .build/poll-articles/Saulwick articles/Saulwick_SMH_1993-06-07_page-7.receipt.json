@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1993-06-07_page-7.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCB18AE414EC58",
+  "title": "COALITION BACK ON TOP IN - POLL",
+  "published": "June 7, 1993",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "7",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCB18AE414EC58",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "ba764a7a6483a30350455fa546e075fae953164d7baab55bd6fa6640002868b4",
+  "pdfSha256": "ba764a7a6483a30350455fa546e075fae953164d7baab55bd6fa6640002868b4",
+  "bodyTextFile": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1993-06-07_page-7.txt",
+  "bodyTextSha256": "0d5ec03d2bcd9372aad23dce91cf74d1ce8c055db90af78b77c709909988d3d2"
+}

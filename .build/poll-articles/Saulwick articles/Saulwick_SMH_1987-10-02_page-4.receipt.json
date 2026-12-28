@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1987-10-02_page-4.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCF4B4229FDC70",
+  "title": "LIBS STEADY DESPITE ID CARD VICTORY",
+  "published": "October 2, 1987",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "4",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCF4B4229FDC70",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "3a5897d7f65d26712a1ed0382d34f8fb954e8c1b8015cf39d39556db3b6b5834",
+  "pdfSha256": "3a5897d7f65d26712a1ed0382d34f8fb954e8c1b8015cf39d39556db3b6b5834",
+  "bodyTextFile": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1987-10-02_page-4.txt",
+  "bodyTextSha256": "25cfbfb6d93b4d727f13d5f4577419a5f863e56f4f31ffa06c93c1108b857701"
+}

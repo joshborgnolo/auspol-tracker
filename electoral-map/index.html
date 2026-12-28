@@ -22,12 +22,12 @@
 <meta property="og:title" content="auspol tracker – Electoral map">
 <meta property="og:description" content="Every federal electorate's results, election by election, on a map.">
 <meta property="og:url" content="https://auspoltracker.com/electoral-map/">
-<meta property="og:image" content="https://auspoltracker.com/assets/auspol-card.png?v=2026-12-28-c803db53">
+<meta property="og:image" content="https://auspoltracker.com/assets/auspol-card.png?v=2026-12-28-07cded5e">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="auspol tracker scoreboard for 28 December 2026. Two-party preferred on implied preference flows: Labor 48.2, Coalition 51.8, Coalition ahead by 3.6, outside the ±2.6 margin. First preferences: Coalition 26.7 and One Nation 26.1, level inside the margin; Labor 24.6; Greens 13.6; Others 9.1.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://auspoltracker.com/assets/auspol-card.png?v=2026-12-28-c803db53">
+<meta name="twitter:image" content="https://auspoltracker.com/assets/auspol-card.png?v=2026-12-28-07cded5e">
 <link rel="alternate" type="application/rss+xml" title="auspol tracker – new polls" href="https://auspoltracker.com/feed.xml">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
 <link rel="apple-touch-icon" href="/assets/favicon-192.png">
@@ -37,7 +37,7 @@
 <!-- the page opens on the last election; a link's own hash is kept (the map reads it) -->
 <script>document.documentElement.classList.add('mp-dawn');if(!/=/.test(location.hash))history.replaceState(null,'','#y=2025')</script>
 <!-- the full map's stylesheet, then Dawn's own, which wins where they meet -->
-<link rel="stylesheet" href="/map/map.css?v=4a96a55f">
+<link rel="stylesheet" href="/map/map.css?v=ca80198c">
 <style>
 
 html.wait{background:#0a1230}html.wait body{visibility:hidden}
@@ -102,8 +102,10 @@ main>section.sec:last-child{--ext:0px}
   .pulls main>section.sec:last-child{--ext:120px;height:calc(100lvh + var(--ext));min-height:calc(100lvh + var(--ext));padding-bottom:calc(max(0px,12px + env(safe-area-inset-bottom) - var(--more,0px)) + var(--tbs) + var(--ext))}
   .pulls main>#tpp:last-child:has(#cmp-ext),.pulls main>#tpp:last-child:has(#cmp-pub[aria-checked="true"]):has(#cmp-ext[aria-checked="true"]){height:calc(100lvh + var(--ext))}
   .pulls main>section.sec:last-child>.wrap{will-change:translate;animation:stretch 1ms linear both;animation-duration:auto;animation-timeline:scroll(root block);animation-range:var(--at,0px) calc(var(--at,0px) + 150lvh)}
-  .pulls main>section.sec:last-child>.snap::after{content:"";position:absolute;top:1px;left:0;width:1px;height:calc(200lvh + var(--ext) - 2px);scroll-snap-align:start}
-  .pulls main::after{content:"";display:block;height:100lvh}
+  .pulls main>section.sec:last-child{height:calc(100lvh + var(--ext) + var(--long,0px))!important;overflow:clip!important;scroll-snap-align:none}
+  .pulls main>section.sec:last-child>.snap{display:block}
+  .pulls main>section.sec:last-child>.snap::after{content:"";position:absolute;top:1px;left:0;width:1px;height:calc(200lvh + var(--ext) + var(--long,0px) - 2px);scroll-snap-align:start}
+  .pulls main::after{content:"";display:block;height:calc(100lvh + var(--spare,0px))}
 }
 .tbd{position:absolute;left:0;bottom:0;width:0;height:calc(var(--tbd) + var(--ext))}
 .sky{position:absolute;inset:0;background:linear-gradient(to bottom,var(--z) 0%,var(--m) 42%,var(--l) 74%,var(--h) 100%)}
@@ -521,7 +523,7 @@ section.hero{margin-top:0}
 .mp svg text,.mp-tip svg text{paint-order:normal;stroke:none}
 
 
-.dm{--dm-top:calc(var(--navh) + env(safe-area-inset-top));--dm-barh:52px;--dm-peek:clamp(176px,calc(100vh - 492px),300px);--dm-lap:20px;--dm-tab:var(--dm-top)}
+.dm{--dm-top:calc(var(--navh) + env(safe-area-inset-top));--dm-barh:52px;--dm-peek:clamp(176px,calc(100vh - 492px),300px);--dm-lap:20px;--dm-tab:var(--dm-top);--dm-up:var(--dm-top);--dm-pin:calc(var(--dm-up) + var(--dm-barh))}
 @supports (height:100svh){.dm{--dm-peek:clamp(176px,calc(100svh - 492px),300px)}}
 
 main>section.sec.mp.dm:last-child{overflow-anchor:none;display:block;height:auto;min-height:100vh;min-height:100lvh;overflow:visible;padding:var(--dm-top) 0 0;scroll-snap-align:start;scroll-snap-stop:always}
@@ -580,10 +582,9 @@ main>section.sec.mp.dm:last-child{overflow-anchor:none;display:block;height:auto
 
 
 main .dm .dm-view.mp-view{position:sticky;top:calc(var(--dm-top) - var(--dm-lift,0px));z-index:1;grid-column:auto;grid-row:auto;display:block;height:calc(100vh - var(--dm-top) - var(--dm-peek) + var(--dm-lap));height:calc(100svh - var(--dm-top) - var(--dm-peek) + var(--dm-lap));min-height:0;max-height:none;margin:0;container-type:normal}
-main .dm .dm-view .mp-stage{position:absolute;inset:0;height:auto;min-height:0;border:0;border-radius:0;overflow:hidden;background:var(--dm-sea)}
-.dm{--dm-sea:#ecebf6}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .dm{--dm-sea:#0d1230}}
-:root[data-theme=dark] .dm{--dm-sea:#0d1230}
+
+main .dm .dm-view .mp-stage{position:absolute;inset:calc(-1*var(--dm-up)) 0 0;height:auto;min-height:0;border:0;border-radius:0;overflow:hidden;background:var(--dm-sea)}
+
 .dm-view.v-chamber .mp-stage,.dm-view.v-list .mp-stage{background:var(--bg)!important}
 .dm-view.v-chamber .dm-key{background:none}
 .dm-key .k-side{display:none}
@@ -608,17 +609,17 @@ main .dm .dm-view .mp-stage{position:absolute;inset:0;height:auto;min-height:0;b
 .dm-view.v-chamber .dm-key .k-e{margin-top:2px;font-size:11px;line-height:13px}
 .dm-view.v-chamber .dm-key .k-h{justify-content:center;margin-top:1px;font-size:11px;line-height:13px}
 }
-html.mp-dawn:not(.mp-retro) .dm .mp-view:not(.fs) .mp-zoom{gap:7px;top:calc(var(--dm-barh) + 44px);right:max(10px,env(safe-area-inset-right));border:0;background:none;box-shadow:none;border-radius:0;overflow:visible}
+html.mp-dawn:not(.mp-retro) .dm .mp-view:not(.fs) .mp-zoom{gap:7px;top:calc(var(--dm-pin) + 44px);right:max(10px,env(safe-area-inset-right));border:0;background:none;box-shadow:none;border-radius:0;overflow:visible}
 .dm .mp-view:not(.fs) .mp-zoom button{border:0!important;width:38px;height:38px;border-radius:999px;color:var(--ink);background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 10%,transparent),0 2px 10px rgb(20 10 40/.10)}
 .dm .mp-view:not(.fs) .mp-zoom #zfs{display:none}
 
 .dm .mp-view[data-sen="1"]:not(.fs) :is(#zin,#zout){display:none}
 
 @media(pointer:coarse){.dm .mp-view:not(.fs) :is(#zin,#zout){display:none}
-html.mp-dawn:not(.mp-retro) .dm .mp-view:not(.fs) .mp-zoom{top:calc(var(--dm-barh) + 2px);right:auto;left:max(10px,env(safe-area-inset-left))}
+html.mp-dawn:not(.mp-retro) .dm .mp-view:not(.fs) .mp-zoom{top:calc(var(--dm-pin) + 2px);right:auto;left:max(10px,env(safe-area-inset-left))}
 .dm .mp-view:not(.fs) :is(.mp-near,.mp-filter){margin-left:46px}}
-.dm .mp-view:not(.fs) :is(.mp-back,.mp-near){top:calc(var(--dm-barh) + 4px);left:max(10px,env(safe-area-inset-left))}
-.dm .mp-view:not(.fs) .mp-filter{top:calc(var(--dm-barh) + 4px);left:max(10px,env(safe-area-inset-left));transform:none;max-width:calc(100% - 140px)}
+.dm .mp-view:not(.fs) :is(.mp-back,.mp-near){top:calc(var(--dm-pin) + 4px);left:max(10px,env(safe-area-inset-left))}
+.dm .mp-view:not(.fs) .mp-filter{top:calc(var(--dm-pin) + 4px);left:max(10px,env(safe-area-inset-left));transform:none;max-width:calc(100% - 140px)}
 .dm .mp-view:not(.fs) .mp-credit{bottom:calc(var(--dm-lap) + 3px)}
 
 .dm-view #legend,.dm-view #frames-jump,.dm-view #time,.dm-view #mapfoot,.mp-off{display:none!important}
@@ -928,11 +929,11 @@ html.mp-dawn .fs.bare .fs-toast{left:calc(var(--fs-g) + var(--fs-bar) + 20px)}
 main .dm .dm-view.mp-view:is(.v-list,.v-chamber,.ch-on *){height:calc(100vh - var(--dm-top) - 38px);height:calc(100svh - var(--dm-top) - 38px)}
 
 main .dm .dm-view.mp-view.v-chamber{height:min(100vh - var(--dm-top) - 38px,115vw + 188px);height:min(100svh - var(--dm-top) - 38px,115vw + 188px)}
-.dm .mp-view.v-list:not(.fs) .mp-list{top:calc(var(--dm-barh) + 40px);bottom:var(--dm-lap);padding:0 max(18px,env(safe-area-inset-right)) 0 var(--g)}
+.dm .mp-view.v-list:not(.fs) .mp-list{top:calc(var(--dm-pin) + 40px);bottom:var(--dm-lap);padding:0 max(18px,env(safe-area-inset-right)) 0 var(--g)}
 .dm .mp-view:not(.fs) .ls-bar{margin:0 calc(-1*max(18px,env(safe-area-inset-right))) 0 calc(-1*var(--g));padding-inline:var(--g) max(18px,env(safe-area-inset-right))}
 .dm .mp-view:not(.fs) .ls-head{padding-inline:0}
 .dm .mp-view:not(.fs) .ls-row{left:0;right:0}
-.dm .mp-view:not(.fs) .mp-chart{padding:calc(var(--dm-barh) + 8px) max(16px,env(safe-area-inset-right)) calc(var(--dm-lap) + 8px) max(16px,env(safe-area-inset-left))}
+.dm .mp-view:not(.fs) .mp-chart{padding:calc(var(--dm-pin) + 8px) max(16px,env(safe-area-inset-right)) calc(var(--dm-lap) + 8px) max(16px,env(safe-area-inset-left))}
 
 .dm .mp-view:not(.fs) .ch-hed{text-wrap:wrap}
 .dm .mp-view:not(.fs) .ch-hed::before{content:"";float:right;width:104px;height:30px}
@@ -981,7 +982,7 @@ main .dm .dm-view.mp-view.v-chamber{height:min(100vh - var(--dm-top) - 38px,115v
 @media (min-width:900px),(min-width:600px) and (max-height:560px){
 :root{--em-foot:56px;--em-bar:56px;--em-sq:min(calc(100vh - var(--navh) - env(safe-area-inset-top) - var(--em-bar) - var(--em-foot) - 16px),calc(100vw - 2*var(--g) - 440px));--em-w:max(1180px,calc(var(--em-sq) + 40px + min(600px,calc(100vw - 2*var(--g) - 40px - var(--em-sq)))));--col:max(var(--g),calc((100vw - var(--em-w))/2))}
 .nav{padding-right:max(6px,env(safe-area-inset-right),calc(var(--col) - 12px))}
-.dm{--dm-barh:var(--em-bar);--dm-lap:0px;--dm-tab:calc(var(--dm-top) + var(--dm-barh))}
+.dm{--dm-barh:var(--em-bar);--dm-lap:0px;--dm-up:0px;--dm-tab:calc(var(--dm-top) + var(--dm-barh))}
 main>section.sec.mp.dm:last-child{display:grid;grid-template-columns:minmax(0,1fr) var(--em-sq);column-gap:40px;align-items:start;align-content:start;padding:var(--dm-top) max(var(--col),env(safe-area-inset-right)) 0 var(--col)}
 .dm-bar{grid-column:1/-1;grid-row:1;z-index:5;gap:12px;margin:0;padding:0;background:var(--bg)}
 .dm-bar .seg,.dm-yr,.dm-as .t{-webkit-backdrop-filter:none;backdrop-filter:none;background:color-mix(in srgb,var(--ink) 6%,transparent);box-shadow:none}
@@ -1842,11 +1843,20 @@ onScroll();tintTop(nav.classList.contains('over'));
        and before it 1 time in 100 */
     const GLIDE=100,EASED=.4,SLOW=.3,now=()=>performance.now();
     let top=-1,was=scrollY,when=0,fingers=0,moves=[],here=false,out=0,peak=0,asked=-1e4,due=-1e4,wait=0;
-    /* a panel taller than the screen is read by scrolling, so it keeps Safari's bounce */
+    /* top: where the page rests before a pull, the panel's top or, on one longer than the screen, its end. How much longer
+       is always measured on the one-screen panel, so the answer can't change what it is an answer to */
+    let long=0,length=0;
     const fit=()=>{
-      root.classList.toggle('pulls',touch.matches&&body.scrollHeight-body.clientHeight<=2&&last.offsetHeight-parseFloat(getComputedStyle(last).minHeight)<=2);
-      const y=last.getBoundingClientRect().top+scrollY;
+      const on=touch.matches,set=v=>last.style.setProperty('--long',v+'px');
+      root.classList.toggle('pulls',on);
+      if(long){root.style.setProperty('--spare',long+'px');set(0)}
+      const over=on?body.scrollHeight-body.clientHeight:0,was=long;long=over>2?over:0;
+      if(was||long)set(long);
+      if(was)root.style.removeProperty('--spare');
+      const y=last.getBoundingClientRect().top+scrollY+long,l=root.scrollHeight;
       if(Math.abs(y-top)>.4){top=y;last.style.setProperty('--at',y.toFixed(2)+'px')}
+      /* a page that changes length can leave the stretch keyed to the old one, so it starts afresh */
+      if(on&&l!==length){length=l;body.style.animationName='none';void body.offsetHeight;body.style.animationName=''}
     };
     const watch=new ResizeObserver(fit);for(const el of [document.body,body,...body.children])watch.observe(el);
     touch.addEventListener('change',fit);last.addEventListener('toggle',fit,true);fit();
@@ -1875,7 +1885,7 @@ onScroll();tintTop(nav.classList.contains('over'));
       fingers=e.touches.length;if(fingers||!moves.length)return;
       /* a swipe back up the page from a panel still out of its place: Safari would stop it at the panel */
       const b=moves[moves.length-1],a=moves.find(m=>b.t-m.t<=60),went=b.y-moves[0].y,prev=last.previousElementSibling;
-      if((out>1||past()>1)&&went>20&&past()>-60&&(b.y-a.y)/Math.max(8,b.t-a.t)>.3&&prev&&$(':scope>.snap',prev)){ask(prev.offsetTop);return}
+      if(!long&&(out>1||past()>1)&&went>20&&past()>-60&&(b.y-a.y)/Math.max(8,b.t-a.t)>.3&&prev&&$(':scope>.snap',prev)){ask(prev.offsetTop);return}
       /* not the swipe that brings the panel in: a pull may follow close behind it */
       if(here){due=now()+GLIDE;later(GLIDE)}
     },{passive:true,capture:true});
@@ -1892,8 +1902,7 @@ if(/[?&]debug=scroll\b/.test(location.search)){
   box.append(btn,pre);document.body.append(box);
   const t0=performance.now(),log=[],all=[],last=()=>$('main>section.sec:last-child');
   const vv=window.visualViewport;
-  /* whether the last panel's pull is on, how far its content runs past its box and its box past the screen (either turns it
-     off), its place, and how far what is seen of it stands from there */
+  /* whether the last panel's pull is on, how far its content runs past its box and its box past the screen, its place, and how far what is seen of it stands from there */
   const pull=l=>{const w=l&&$(':scope>.wrap',l);if(!w)return{};const c=getComputedStyle(l),r=l.getBoundingClientRect();
     return{on:+root.classList.contains('pulls'),over:w.scrollHeight-w.clientHeight,more:Math.round(l.offsetHeight-parseFloat(c.minHeight)),at:l.style.getPropertyValue('--at'),held:Math.round((w.getBoundingClientRect().top-r.top-parseFloat(c.paddingTop))*10)/10}};
   const snap=()=>{const l=last(),de=document.documentElement;return{ih:innerHeight,vh:vv?Math.round(vv.height*10)/10:null,vt:vv?Math.round(vv.offsetTop*10)/10:null,
@@ -1953,7 +1962,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(paintNow);
 </script>
 <script src="/map/vendor/d3-7.9.0.min.js"></script>
 <script src="/map/vendor/topojson-client-3.1.0.min.js"></script>
-<script src="/map/map.js?v=1764eeb9"></script>
+<script src="/map/map.js?v=00ad89d5"></script>
 <script defer src="../ticker.8e45ffb4.js"></script>
 <script>
 const clearPageNumber=(()=>{/* Shared page-number shortcuts for the Dawn menu. The build turns this into a

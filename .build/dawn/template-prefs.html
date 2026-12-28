@@ -40,7 +40,41 @@
 .pf-marks{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px;font-size:12.5px;color:var(--mute)}
 .pf-marks span{display:inline-flex;align-items:center;gap:6px}
 #over-svg{--dot:.95}
+/* the same answers as a table, in the chart's place: every poll listed, so the panel grows rather than clipping them */
+#over.as-table.sec{height:auto;min-height:calc(100vh + var(--ext));min-height:calc(100lvh + var(--ext))}
+#over.as-table :is(#over-fig,#over-key,#over-reads){display:none}
+#over-rows:not(.sr){flex:1 0 auto;margin-top:14px}
+#over-table{border-collapse:collapse;width:100%;max-width:760px;font-size:14.5px;font-variant-numeric:tabular-nums}
+#over-table caption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#over-table :is(th,td){padding:7px 0 7px 14px;text-align:right;border-bottom:1px solid var(--rule);font-weight:400}
+#over-table :is(th,td):first-child{padding-left:0;text-align:left}
+#over-table thead th{color:var(--mute);font-size:13px;font-weight:500;vertical-align:bottom;line-height:1.25}
+#over-table tbody th small{display:block;font-size:12.5px;color:var(--mute)}
+#over-table a{color:var(--ink);text-underline-offset:2px}
+#over-table .used :is(th,td){color:var(--mute);border-bottom:0}
+@media(max-width:720px){#over-table :is(th,td){padding:6px 0 6px 8px}}
+/* respondents' own preferences since 1993: a short screen lengthens the panel rather than squashing the plot */
+#flows.sec{height:auto;min-height:calc(100vh + var(--ext));min-height:calc(100lvh + var(--ext))}
+#flows .fig{min-height:260px}
+#flows-svg{--dot:.2}
+#flows-key span[hidden]{display:none}
+@media(max-width:720px) and (max-height:700px){#flows .fig{min-height:230px}#flows .src{font-size:11.5px}}
 #record .src a{color:inherit}
+#onflow .fig{min-height:260px}
+/* a chart's note in full, or cut to what a phone needs */
+.nt-ph{display:none}@media(max-width:720px){.nt-wide{display:none}.nt-ph{display:inline}}
+/* the two views' heads, keys and notes share one cell each, so switching moves nothing */
+.of-stack{display:grid}.of-stack>*{grid-area:1/1;min-width:0}.of-stack>.off,#onflow-since.off{visibility:hidden}
+#onflow-key{display:grid;gap:0}#onflow-key>div{grid-area:1/1;display:flex;flex-wrap:wrap;align-content:start;gap:4px 14px}#onflow-key>.off{visibility:hidden}
+@media(max-width:720px){#onflow-who .of-more{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}#onflow .ctl{column-gap:6px}#onflow .ctl .seg button{padding-left:10px;padding-right:10px}}
+@media(max-width:720px) and (max-height:700px){#onflow .fig{min-height:230px}#onflow .src{font-size:11.5px}}
+/* eleven rows: a short screen lengthens the panel rather than squashing them */
+#finals.sec{height:auto;min-height:calc(100vh + var(--ext));min-height:calc(100lvh + var(--ext))}
+#finals .fig{min-height:390px}
+/* (on a phone the plot takes what the words leave, down to the least its rows can be read at, so the panel shows whole) */
+@media(max-width:720px){#finals .fig{min-height:266px}#finals .src{font-size:11.5px}}
+@media(max-width:720px) and (max-height:700px){#finals .fig{margin-top:4px}}
+.pf-marks .mk-i{width:14px;height:16px}
 /* the elections: a short screen lengthens the panel rather than squashing the plot */
 #record.sec{height:auto;min-height:calc(100vh + var(--ext));min-height:calc(100lvh + var(--ext))}
 #record .fig{min-height:250px}
@@ -129,12 +163,13 @@
   <i class="snap" aria-hidden="true"></i>
   <div class="wrap votes pfp">
     <header class="hd"><h2 id="over-h">{{overHead}}</h2><p class="dek" id="over-dek"></p></header>
-    <div class="ctl"><div class="seg" role="radiogroup" aria-label="Two-party contest" data-contest></div></div>
+    <div class="ctl"><div class="seg" role="radiogroup" aria-label="Two-party contest" data-contest></div>
+      <div class="seg" id="over-view" role="radiogroup" aria-label="Show as"><button type="button" role="radio" aria-checked="true" data-v="chart">Chart</button><button type="button" role="radio" aria-checked="false" tabindex="-1" data-v="table">Table</button></div></div>
     <div class="pf-reads" id="over-reads"></div>
     <div class="fig" id="over-fig"><div class="tip" aria-live="polite"></div><svg id="over-svg" tabindex="0" aria-label="Line chart of each voter group’s preferences as asked. Use the left and right arrow keys to read values."></svg></div>
+    <div class="sr" id="over-rows"><table id="over-table"></table></div>
     <div class="pf-marks" id="over-key"></div>
     <p class="src" id="over-src"></p>
-    <div class="sr"><table id="over-table"></table></div>
   </div>
 </section>
 
@@ -146,6 +181,18 @@
     <div class="pf-marks ct-key" id="counts-key"></div>
     <div class="ct" id="counts-rows"></div>
     <p class="src" id="counts-src"></p>
+  </div>
+</section>
+
+<section class="sec" id="onflow" data-sec="prefs" aria-labelledby="onflow-h">
+  <i class="snap" aria-hidden="true"></i>
+  <div class="wrap votes pfp">
+    <header class="hd of-stack"><div data-who="onp"><h2 id="onflow-h">{{onHead}}</h2><p class="dek">% of One Nation voters putting Labor ahead of the Coalition: counts, surveys and an estimate from both</p></div><div data-who="coal" class="off"><h2 id="onflow-h-coal">{{coalHead}}</h2><p class="dek">% of Coalition voters putting Labor ahead of One Nation: counts and surveys</p></div></header>
+    <div class="ctl"><div class="seg" id="onflow-who" role="radiogroup" aria-label="Whose preferences"><button type="button" role="radio" aria-checked="true" data-v="onp">One Nation<span class="of-more"> voters</span></button><button type="button" role="radio" aria-checked="false" tabindex="-1" data-v="coal">Coalition<span class="of-more"> voters</span></button></div><div class="seg" id="onflow-since" role="radiogroup" aria-label="Period"><button type="button" role="radio" aria-checked="true" data-v="2016">Since 2016</button><button type="button" role="radio" aria-checked="false" tabindex="-1" data-v="2026">2026</button></div></div>
+    <div class="fig" id="onflow-fig"><div class="tip" aria-live="polite"></div><svg id="onflow-svg" tabindex="0" aria-label="Chart of the share of One Nation voters who put Labor ahead of the Coalition, in counts and surveys, with an estimate. Left and right arrows move between readings."></svg></div>
+    <div class="pf-marks" id="onflow-key"></div>
+    <p class="src of-stack" id="onflow-src"></p>
+    <div class="sr"><table id="onflow-table"></table></div>
   </div>
 </section>
 
@@ -179,6 +226,30 @@
     <div class="sr"><table id="drift-table"></table></div>
   </div>
 </section>
+
+<section class="sec" id="flows" data-sec="prefs" aria-labelledby="flows-h">
+  <i class="snap" aria-hidden="true"></i>
+  <div class="wrap votes pfp">
+    <header class="hd"><h2 id="flows-h">{{flowsHead}}</h2><p class="dek">{{flowsDek}}</p></header>
+    <div class="ctl"><div class="win" data-win aria-label="Time window" role="group"></div>
+      <div class="opts"><button type="button" class="tgl" role="switch" aria-checked="true" data-smooth hidden><i aria-hidden="true"></i><span><b>Smoothed</b></span></button></div></div>
+    <div class="fig" id="flows-fig"><div class="tip" aria-live="polite"></div><svg id="flows-svg" tabindex="0" aria-label="Line chart of the share of minor-party preferences going to Labor: as respondents allocated them, on last-election flows, and as counted. Use the left and right arrow keys to read values."></svg></div>
+    <div class="pf-marks" id="flows-key"></div>
+    <p class="src" id="flows-src"></p>
+    <div class="sr"><table id="flows-table"></table></div>
+  </div>
+</section>
+
+<section class="sec" id="finals" data-sec="prefs" aria-labelledby="finals-h">
+  <i class="snap" aria-hidden="true"></i>
+  <div class="wrap votes pfp">
+    <header class="hd"><h2 id="finals-h">{{finalsHead}}</h2><p class="dek">{{finalsDek}}</p></header>
+    <div class="fig" id="finals-fig"><div class="tip" aria-live="polite"></div><svg id="finals-svg" tabindex="0" aria-label="Dot chart, a row an election: each final poll’s two-party miss from preferences alone, on respondents’ own and on last-election flows. Up and down arrows move between elections."></svg></div>
+    <div class="pf-marks" id="finals-key"></div>
+    <p class="src" id="finals-src"></p>
+    <div class="sr"><table id="finals-table"></table></div>
+  </div>
+</section>
 </main>
 
 <script id="dawn-data" type="application/json">{{DATA}}</script>
@@ -198,20 +269,28 @@ const ELX=isoX(DATA.election.date),NOWX=isoX(DATA.asOf),YR=+DATA.asOf.slice(0,4)
 const EVENTS=DATA.events.map(e=>({...e,x:isoX(e.d)}));
 const TERMS=DATA.terms.map((t,i,a)=>({...t,a:isoX(t.e),b:a[i+1]?isoX(a[i+1].e):null}));
 const CUR=TERMS.find(t=>t.current)||TERMS[TERMS.length-1];
-const HIST={terms:[{a:0}]},PVSEL=new Set();
+/* the flows chart's window reaches back to its first poll */
+const HIST={terms:[{a:isoX(DATA.flows.dots[0][0])}]},PVSEL=new Set();
+let SMOOTH=true;
 
 /*{{SHARED:window}}*/
-function setWin(){}
+/* only the flows chart takes a window; the other charts keep this term's ticks */
+const BASE=WIN;
+let FWIN={kind:'all'};
+function setWin(w){WIN=FWIN=w;paintFlows();flows.clear();flows.draw()}
 
 const POLLS_HREF='../polls/';
 /*{{SHARED:chart}}*/
+
+/*{{SHARED:smoothing}}*/
 
 /*{{SHARED:events}}*/
 
 const sideName=s=>s.id==='lnp'?'Coalition':s.name;
 const toWhom=s=>s.id==='lnp'?'the Coalition':s.name;
 const C=()=>DATA.contests.find(c=>c.id===CON);
-let CON=DATA.lead;
+const askedFor=new URLSearchParams(location.search).get('contest');   // from an opened poll on the polls page
+let CON=DATA.contests.some(c=>c.id===askedFor)?askedFor:DATA.lead,OVER_TABLE=false;
 const num=v=>Math.round(v*10)%10===0?String(Math.round(v)):v.toFixed(1);
 const RB='RedBridge',DM='DemosAU';
 /* a group's newest answer: whichever pollster's fieldwork ends latest */
@@ -260,7 +339,7 @@ function overScene(narrow){
   return S;
 }
 const firstWords=()=>{const x=Math.min(...allWaves(C()).map(w=>w.x));return {head:'Since '+xMonth(x,true),sub:''}};
-const over=chart({fig:$('#over-fig'),svg:$('#over-svg'),scene:overScene,words:firstWords});
+const over=chart({fig:$('#over-fig'),svg:$('#over-svg'),scene:overScene,words:firstWords,use:()=>{WIN=BASE}});
 const MARK={
   assume:(c,col)=>`<line x1="${c}" x2="${c}" y1="-7" y2="7" style="stroke:var(--ink)" stroke-width="2.2"/>`,
   rb:(c,col)=>`<circle cx="${c}" cy="0" r="5.5" style="fill:${col}"/>`,
@@ -275,7 +354,7 @@ const markFor=q=>q.kind==='count'?'count':q.id==='harbour'?'part':'est';
 function paintCounts(){
   const c=C();
   $('#counts-h').textContent=c.countsHead;
-  $('#counts-dek').textContent=`% of each group’s preferences to ${toWhom(c.a)} over ${toWhom(c.r)}: ${c.cohorts.some(k=>k.counts.length)?'what this site assumes, the newest answers and the counts':c.id==='ln'?'DemosAU’s newest answers':'the newest answers'}`;
+  $('#counts-dek').textContent=`% of each group’s preferences to ${toWhom(c.a)} over ${toWhom(c.r)}: ${c.id==='ln'?'DemosAU’s newest answers and the count':c.cohorts.some(k=>k.counts.length)?'what this site assumes, the newest answers and the counts':'the newest answers'}`;
   $('#counts-rows').innerHTML=`<div class="ct-scale" aria-hidden="true"><span>0% to ${esc(sideName(c.a))}</span><span>50%</span><span>100%</span></div>`+c.cohorts.map(k=>{
     const rb=k.rb[k.rb.length-1],dm=k.dm[k.dm.length-1];
     const marks=[...(k.assume!=null?[{kind:'assume',v:k.assume,name:'Site assumes'}]:[]),...(rb?[{kind:'rb',v:rb.v,name:RB}]:[]),...(dm?[{kind:'dm',v:dm.v,name:DM}]:[]),
@@ -292,8 +371,82 @@ function paintCounts(){
   $('#counts-key').innerHTML=[...keyed].map(([name,kind])=>`<span>${icon(kind,'var(--ink2)')}${esc(name)}</span>`).join('');
   $('#counts-src').textContent=(c.cohorts.some(k=>k.counts.length)?'The upper track is what voters said; the lower, what was counted. ':'')+(c.id==='co'?'The 2025 count is the AEC’s two-party flows in the 115 seats that finished Labor against the Coalition. The site’s implied figures use the flows from all 150 seats, which differ most for other voters.'
     :c.id==='on'?'Hunter is the AEC’s count, where the Coalition was the Nationals alone. South Australia 2026 and Secret Harbour are this site’s estimates from published counts. The assumption is built from 2025’s ballots.'
-    :'Only DemosAU asks voters to choose between the Coalition and One Nation, in its quarterly MRP.');
+    :'Maranoa is the AEC’s count, in the one 2025 seat that finished Coalition against One Nation. Only DemosAU asks voters to choose between the two, in its quarterly MRP.');
 }
+
+/* ---------- where One Nation's preferences stand: counts, surveys and the line through them ---------- */
+const ONF=DATA.onNow;
+const OMARK={
+  federal:(x,y)=>`<circle cx="${P1(x)}" cy="${P1(y)}" r="5.2" style="fill:var(--ink)" stroke="var(--bg)" stroke-width="1.4"/>`,
+  state:(x,y)=>`<path d="M${P1(x)} ${P1(y-5.6)}L${P1(x+5.6)} ${P1(y)}L${P1(x)} ${P1(y+5.6)}L${P1(x-5.6)} ${P1(y)}Z" style="fill:var(--ink2)" stroke="var(--bg)" stroke-width="1.3"/>`,
+  survey:(x,y)=>`<circle cx="${P1(x)}" cy="${P1(y)}" r="3.9" fill="var(--bg)" style="stroke:var(--on)" stroke-width="1.8"/>`,
+};
+function onflowChart(){
+  const fig=$('#onflow-fig'),svg=$('#onflow-svg'),tip=$('.tip',fig);let L=null,hover=null,since='2016',who='onp';
+  const words=q=>who==='coal'?`<b>${esc(q.label)}${q.who?', '+esc(q.who):''}</b> · ${f1(q.v)}% to Labor${q.kind==='est'?', this site’s estimate':''} · ${q.when||fdate(q.d)}`
+    :`<b>${esc(q.label)}${q.vic?', Victorian voters':''}</b> · ${f1(q.v)}% to Labor · ${q.when||fdate(q.d)}${q.n?` · ${q.n.toLocaleString('en-AU')} ${q.kind==='survey'?'One Nation voters':'ballots'}`:''}`;
+  function draw(){
+    const W=fig.clientWidth,H=fig.clientHeight;if(!W||!H)return;
+    const coal=who==='coal',all=!coal&&since==='2016',x0=coal?2025.25:all?2016.3:2026,x1=2027.05,top=coal||all?60:40,narrow=W<560;
+    const ML=Math.ceil(tw(top+'%','13px'))+8,MR=narrow?34:44,MT=narrow?46:34,MB=22,PW=W-ML-MR,PH=H-MT-MB,x=v=>ML+PW*(v-x0)/(x1-x0),y=v=>MT+PH*(1-v/top);
+    let s='';
+    for(let v=0;v<=top;v+=10){const gy=Math.round(y(v))+.5;s+=`<line x1="${ML}" x2="${W-MR}" y1="${gy}" y2="${gy}" stroke="var(--rule)"/><text x="${ML-8}" y="${gy}" dy=".35em" text-anchor="end">${v}${v===top?'%':''}</text>`}
+    if(coal)for(const [v,t] of [[2025.5,'Jul 2025'],[2026,'Jan 2026'],[2026.5,'Jul 2026']])s+=`<text x="${P1(x(v))}" y="${H-5}" text-anchor="middle">${t}</text>`;
+    else if(all)for(let v=2018;v<=2026;v+=2)s+=`<text x="${P1(x(v))}" y="${H-5}" text-anchor="middle">${v}</text>`;
+    else['Jan','Mar','May','Jul','Sep','Nov'].forEach((m,i)=>s+=`<text x="${P1(x(2026+i/6))}" y="${H-5}">${m}</text>`);
+    const used=coal?ONF.coal.used:ONF.used,l=ONF.line.filter(q=>q[0]>=x0-.05),path=(a,k)=>a.map(q=>P1(x(q[0]))+' '+P1(y(q[k]))).join('L'),end=l[l.length-1];
+    /* Coalition voters: no estimate; the monthly poll's answers joined, as on the contest's chart */
+    if(coal)s+=`<path d="M${ONF.coal.points.filter(q=>q.kind==='rb').map(q=>P1(x(q.x))+' '+P1(y(q.v))).join('L')}" fill="none" style="stroke:var(--lnp)" stroke-width="2" stroke-linejoin="round"/>`;
+    else s+=`<clipPath id="onflow-clip"><rect x="${ML}" y="0" width="${PW+4}" height="${H-MB}"/></clipPath><g clip-path="url(#onflow-clip)"><path d="M${path(l,3)}L${path([...l].reverse(),2)}Z" style="fill:var(--on)" fill-opacity="var(--band)"/><path d="M${path(l,1)}" fill="none" style="stroke:var(--on)" stroke-width="2.4" stroke-linejoin="round"/></g>`;
+    /* what the site's two-party figures apply */
+    const uy=Math.round(y(used))+.5;
+    s+=`<line x1="${ML}" x2="${W-MR}" y1="${uy}" y2="${uy}" stroke="var(--ink2)" stroke-dasharray="5 4"/><text x="${all?P1(x(2019.6)):ML+4}" y="${uy-6}" style="font-size:12px;fill:var(--ink2);paint-order:stroke;stroke:var(--bg);stroke-width:3px">Site uses ${f1(used)}</text>`;
+    const pts=(coal?ONF.coal:ONF).points.filter(q=>q.x>=x0).map(q=>({...q,px:x(q.x),py:y(q.v)})).sort((a,b)=>a.px-b.px);
+    for(const q of pts)s+=coal?`<g transform="translate(${P1(q.px)} ${P1(q.py)})">${MARK[q.kind](0,'var(--lnp)')}</g>`:OMARK[q.kind](q.px,q.py);
+    if(!coal)s+=`<text class="vl" x="${P1(x(end[0])+6)}" y="${P1(y(end[1]))}" dy=".35em" style="fill:var(--on)">${f1(end[1])}</text>`;
+    s+='<g class="scrub"></g>';
+    svg.innerHTML=s;
+    L={W,ML,pts,sg:$('.scrub',svg)};
+    if(hover!=null&&pts[hover])show(hover);else idle();
+  }
+  const setTip=(h,cls)=>{tip.className='tip'+(cls?' '+cls:'');tip.style.maxWidth=(L.W-L.ML)+'px';tip.style.whiteSpace='normal';tip.innerHTML=h;tip.style.left=P1(L.ML)+'px'};
+  function idle(){if(!L)return;hover=null;L.sg.innerHTML='';setTip(`${matchMedia('(pointer:coarse)').matches?'Tap':'Point at'} a count or survey to read it`,'idle')}
+  function show(i){if(!L)return;hover=i;const q=L.pts[i];L.sg.innerHTML=`<circle cx="${P1(q.px)}" cy="${P1(q.py)}" r="9" fill="none" stroke="var(--ink)" stroke-width="1.5"/>`;setTip(words(q))}
+  const at=e=>{const b=svg.getBoundingClientRect(),px=e.clientX-b.left,py=e.clientY-b.top;let best=null,d=34;L.pts.forEach((q,i)=>{const n=Math.hypot(q.px-px,q.py-py);if(n<d){d=n;best=i}});return best};
+  const on=e=>{if(!L)return;const i=at(e);if(i!=null)show(i);else idle()};
+  svg.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||e.buttons)on(e)});
+  svg.addEventListener('pointerdown',on);
+  svg.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')idle()});
+  svg.addEventListener('keydown',e=>{if(!L)return;const k=e.key;
+    if(k==='ArrowLeft'||k==='ArrowRight'){e.preventDefault();show(hover==null?L.pts.length-1:Math.max(0,Math.min(L.pts.length-1,hover+(k==='ArrowLeft'?-1:1))))}
+    else if(k==='Escape')idle()});
+  const seg=(group,set)=>{const buttons=$$('button',group);
+    const pick=b=>{buttons.forEach(q=>{const sel=q===b;q.setAttribute('aria-checked',String(sel));q.tabIndex=sel?0:-1});set(b.dataset.v);hover=null;draw()};
+    group.addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(b)});
+    group.addEventListener('keydown',e=>{if(!/^Arrow/.test(e.key))return;e.preventDefault();const b=buttons.find(q=>q.getAttribute('aria-checked')!=='true');pick(b);b.focus()})};
+  seg($('#onflow-since'),v=>{since=v});
+  seg($('#onflow-who'),v=>{who=v;$$('#onflow [data-who]').forEach(e=>e.classList.toggle('off',e.dataset.who!==v));
+    $('#onflow-since').classList.toggle('off',v==='coal');$('#onflow').setAttribute('aria-labelledby',v==='coal'?'onflow-h-coal':'onflow-h');onflowTable(v);
+    svg.setAttribute('aria-label',`Chart of the share of ${v==='coal'?'Coalition voters who put Labor ahead of One Nation, in counts and surveys':'One Nation voters who put Labor ahead of the Coalition, in counts and surveys, with an estimate'}. Left and right arrows move between readings.`)});
+  new ResizeObserver(draw).observe(fig);
+  draw();
+  return {draw};
+}
+/* the chart's readings as a table, for a reader that cannot see it */
+function onflowTable(who){
+  const coal=who==='coal';
+  $('#onflow-table').innerHTML=`<caption>${coal?'Coalition voters putting Labor ahead of One Nation':'One Nation voters putting Labor ahead of the Coalition'}, %</caption><tr><th>Reading</th><th>Date</th><th>To Labor</th></tr>`
+    +(coal?ONF.coal:ONF).points.map(q=>`<tr><td>${esc(q.label)}${q.who?', '+esc(q.who):q.vic?', Victorian voters':''}</td><td>${q.when||fdate(q.d)}</td><td>${f1(q.v)}</td></tr>`).join('');
+}
+onflowTable('onp');
+const onflow=onflowChart();
+const onMark=k=>`<svg class="mk-i" viewBox="-7 -7 14 14" aria-hidden="true">${OMARK[k](0,0)}</svg>`;
+$('#onflow-key').innerHTML=`<div data-who="onp"><span>${onMark('federal')}Federal count</span><span>${onMark('state')}State count</span><span>${onMark('survey')}Survey</span><span><svg class="mk-i" viewBox="-7 -7 14 14" aria-hidden="true"><line x1="-7" x2="7" y1="0" y2="0" style="stroke:var(--on)" stroke-width="2.6"/></svg>Estimate, with its 95% interval</span></div>`
+  +`<div data-who="coal" class="off"><span>${icon('count','var(--ink2)')}Federal count</span><span>${icon('est','var(--ink2)')}This site’s estimate from a count</span><span>${icon('rb','var(--lnp)')}RedBridge/Accent</span><span>${icon('dm','var(--lnp)')}DemosAU</span></div>`;
+/* "YouGov in 2017, and RedBridge and Resolve in 2025", from whatever older surveys are on the chart */
+const andList=a=>a.length<3?a.join(' and '):a.slice(0,-1).join(', ')+', and '+a[a.length-1];
+const onOld=ONF.points.filter(q=>q.old),onOldSaid=andList([...new Set(onOld.map(q=>q.d.slice(0,4)))].map(yr=>andList([...new Set(onOld.filter(q=>q.d.slice(0,4)===yr).map(q=>q.label))])+' in '+yr));
+$('#onflow-src').innerHTML=`<span data-who="onp"><span class="nt-ph">The estimate uses counts and 2026 surveys${onOld.length?'; older surveys are shown only':''}.</span><span class="nt-wide">The estimate weighs federal and state counts with RedBridge’s and DemosAU’s flows from 2026${onOld.length?`; it leaves out the earlier surveys, by ${onOldSaid}`:''}. From the counts alone it is ${ONF.counts}. This site’s two-party figures still use ${f1(ONF.used)}, the share at the 2025 count.</span></span><span data-who="coal" class="off"><span class="nt-ph">Hunter counted Nationals voters only. South Australia and Secret Harbour are this site’s estimates.</span><span class="nt-wide">Hunter is the AEC’s count, where the Coalition was the Nationals alone. South Australia 2026 and Secret Harbour are this site’s estimates from published counts. This site’s Labor v One Nation figures use ${f1(ONF.coal.used)}, built from 2025’s ballots.</span></span>`;
 
 /* ---------- the counts and estimates at past elections: Labor v Coalition ---------- */
 const RECORD_VIEWS=DATA.record.views;
@@ -348,7 +501,7 @@ function recordScene(){
   S.events=[];
   return S;
 }
-const record=chart({fig:$('#record-fig'),svg:$('#record-svg'),scene:recordScene,words:()=>({head:REC.short+', since '+REC.from,sub:REC.upper?'above-the-line ballots':REC.estimated?'estimated':'counted'})});
+const record=chart({fig:$('#record-fig'),svg:$('#record-svg'),scene:recordScene,use:()=>{WIN=BASE},words:()=>({head:REC.short+', since '+REC.from,sub:REC.upper?'above-the-line ballots':REC.estimated?'estimated':'counted'})});
 function paintRecordOptions(){
   const views=RECORD_VIEWS.filter(v=>v.house===REC.house),groups=[...new Set(views.map(v=>v.group))];
   $('#record-view').innerHTML=groups.map(g=>`<optgroup label="${esc(g)}">${views.filter(v=>v.group===g).map(v=>`<option value="${esc(v.id)}"${v.id===REC.id?' selected':''}>${esc(v.label)}</option>`).join('')}</optgroup>`).join('');
@@ -399,14 +552,153 @@ function driftScene(narrow){
   S.events=winEvents(x0,NOWX,true);
   return S;
 }
-const drift=chart({fig:$('#drift-fig'),svg:$('#drift-svg'),scene:driftScene,words:()=>({head:'Since '+xMonth(Math.min(...DR.map(d=>d.m[0][0])),true),sub:''})});
+const drift=chart({fig:$('#drift-fig'),svg:$('#drift-svg'),scene:driftScene,use:()=>{WIN=BASE},words:()=>({head:'Since '+xMonth(Math.min(...DR.map(d=>d.m[0][0])),true),sub:''})});
 $('#drift-reads').innerHTML=DR.map(d=>`<span style="--c:${d.color}"><i></i>${esc(d.name)} <b>${sgn(d.now.v)}</b><small style="color:var(--mute);font-size:12px">±${f1(d.now.ci)}</small></span>`).join('');
 $('#drift-table').innerHTML=`<caption>Pollsters’ two-party figures against fixed flows, points</caption><tr><th>Month</th>${DR.map(d=>`<th>${esc(d.name)}</th>`).join('')}</tr>`+DR[0].m.map(q=>`<tr><td>${MONF[+q[4].slice(5,7)-1]} ${q[4].slice(0,4)}</td>${DR.map(d=>{const m=d.m.find(r=>r[4]===q[4]);return `<td>${m?sgn(m[1]):''}</td>`}).join('')}</tr>`).join('');
+
+/* ---------- preferences as respondents allocated them, against last-election flows and the counts ---------- */
+function flowsChart(){
+  const F=DATA.flows,first=isoX(F.dots[0][0]);
+  /* a month's middle poll, a month cut in two where an election falls in it; the lines break across
+     a gap of more than about four months */
+  const elections=F.counted.map(c=>c.to),mid=a=>{const s=[...a].sort((p,q)=>p-q),h=s.length>>1;return s.length%2?s[h]:(s[h-1]+s[h])/2};
+  const months=[];
+  for(const [d,f,,lf] of F.dots){
+    const term=elections.filter(e=>e<d).length,key=d.slice(0,7)+'|'+term;
+    let m=months[months.length-1];if(!m||m.key!==key)months.push(m={key,term,ym:d.slice(0,7),xs:[],f:[],lf:[]});
+    m.xs.push(isoX(d));m.f.push(f);m.lf.push(lf);
+  }
+  for(const m of months){m.n=m.f.length;m.x=m.xs.reduce((t,v)=>t+v,0)/m.n;m.resp=Math.round(mid(m.f)*10)/10;m.lef=Math.round(mid(m.lf)*10)/10}
+  /* broken at each election and smoothed within a term only, each month weighted by its polls */
+  const line=(key,sm)=>months.reduce((out,m,i)=>{const was=months[i-1];
+      if(!was||m.x-was.x>.4||was.term!==m.term)out.push([]);
+      out[out.length-1].push({x:m.x,y:m[key],ci:1/Math.sqrt(m.n),i});return out},[])
+    .map(run=>smoothRun(run,sm));
+  const counted=x=>F.counted.find(c=>x>=isoX(c.from)&&x<isoX(c.to));
+  function scene(narrow,W){
+    const [a,b]=winRange(FWIN),span=b-a,curOnly=a>=CUR.a-1e-6,x0=curOnly&&FWIN.kind==='term'?ELX-.01:a,x1=b;
+    const sm=curOnly?0:smoothSpan(span,W),inside=x=>x>=x0-1e-6&&x<=x1+1e-6,close=span<=4.6;
+    const S={x0,x1,ys:10,lines:[],bands:[],dots:[],rings:[],stops:[],refs:[{y:50}],ends:[],direct:true,fmt:v=>f1(v)+'%'};
+    for(const [d,f,h] of F.dots){const x=isoX(d);if(inside(x))S.dots.push({x,y:f,r:close?2.4:narrow?1.1:1.5,color:'var(--kb)',poll:{who:h,when:fdate(d),n:''},txt:f1(f)})}
+    const lef=line('lef',sm),resp=line('resp',sm),at=new Map();
+    for(const pts of lef){S.lines.push({color:'var(--mute)',pts,w:narrow?1.1:1.6,dash:narrow?'3 3':'5 4'});for(const q of pts)at.set(q.i,{lef:q.y})}
+    for(const pts of resp){S.lines.push({color:'var(--kb)',pts,w:narrow?1.6:2.2});for(const q of pts)at.get(q.i).resp=q.y}
+    const shown=F.counted.filter(c=>isoX(c.to)>x0+.03&&isoX(c.from)<x1);
+    for(const c of shown){const from=Math.max(first,isoX(c.from)),to=isoX(c.to);
+      S.lines.push({color:'var(--ink)',pts:[{x:from,y:c.v},{x:to,y:c.v}],w:2.2});
+      if(inside(to))S.lines.push({color:'var(--ink)',pts:[{x:to,y:c.v},{x:to+1e-4,y:c.v}],w:7})}
+    $('#flows-key [data-count]').hidden=!shown.length;
+    const seen=months.map((m,i)=>({...m,...at.get(i)})).filter(m=>inside(m.x));
+    S.stops=seen.map(m=>{const c=counted(m.x);return {x:m.x,label:MONF[+m.ym.slice(5,7)-1]+' '+m.ym.slice(0,4),sub:m.n+(m.n===1?' poll':' polls'),
+      items:[{color:'var(--kb)',tc:'var(--kb)',y:m.resp,v:m.resp,txt:'Asked '+f1(m.resp)+'%'},{color:'var(--mute)',tc:'var(--mute)',y:m.lef,v:m.lef,txt:'Implied flow '+f1(m.lef)+'%'},
+        ...(c?[{color:'var(--ink)',tc:'var(--ink)',y:c.v,v:c.v,ring:true,txt:c.year+' count '+f1(c.v)+'%'}]:[])].sort((p,q)=>q.v-p.v)}});
+    const end=seen[seen.length-1];
+    if(end){S.ends=[{color:'var(--kb)',y:end.resp,v:end.resp,name:'Respondents',abbr:'Asked'},{color:'var(--mute)',y:end.lef,v:end.lef,name:'Implied flow',abbr:'Implied'}].sort((p,q)=>q.y-p.y);S.endX=end.x}
+    if(span>8){S.govs=govBlocks(x0,x1);S.govShade=1}
+    S.events=!curOnly&&S.govs?[]:winEvents(curOnly?x0:a,curOnly?x1:b,curOnly);
+    const ys=[50,...seen.flatMap(m=>[m.resp,m.lef]),...shown.map(c=>c.v),...(close?S.dots.map(d=>d.y):[])];
+    S.y0=Math.floor(Math.min(...ys)/10)*10;S.y1=Math.ceil(Math.max(...ys)/10)*10;
+    return S;
+  }
+  const C=chart({fig:$('#flows-fig'),svg:$('#flows-svg'),scene,words:()=>winWords(FWIN),use:()=>{WIN=FWIN;$('#flows-svg').style.setProperty('--dot',winRange(FWIN)[1]-winRange(FWIN)[0]<=4.6?'.45':'.2')}});
+  $('#flows-table').innerHTML='<caption>Minor-party preferences to Labor, %, a quarter at a time</caption><tr><th>Quarter</th><th>Polls</th><th>Respondents’ own</th><th>Last-election flows</th><th>Counted at the following election</th></tr>'+F.q.map(q=>{const c=counted(q.x);return `<tr><td>${q.label}</td><td>${q.n}</td><td>${f1(q.resp)}</td><td>${f1(q.lef)}</td><td>${c?f1(c.v):''}</td></tr>`}).join('');
+  return C;
+}
+/* the window bar, the Smoothed switch (shown once past terms are on the chart) and the note that goes with them */
+function paintFlows(){
+  WIN=FWIN;paintWinBars();
+  const past=!inCur(FWIN),b=$('#flows [data-smooth]');
+  b.hidden=!past;b.setAttribute('aria-checked',String(SMOOTH));
+  b.title=SMOOTH?'Show past terms month by month':'Smooth past terms across months (a sudden move then shows as a slope)';
+  /* said only while the window reaches back before the 1996 election */
+  const inferred=winRange(FWIN)[0]<isoX(DATA.flows.counted[0].to);
+  $('#flows-src').innerHTML=`<span class="nt-ph">Shares of preferences, not two-party figures. Each month’s middle poll${past&&SMOOTH?', smoothed':''}; mostly Roy Morgan’s.${inferred?' Morgan’s method before 1996 is inferred.':''}</span><span class="nt-wide"></span>`;
+  $('#flows-src .nt-wide').textContent='Shares of preferences, not two-party figures, worked back from each poll’s two-party figure and primary votes. Lines take each month’s middle poll'+(past&&SMOOTH?', smoothed across months':'')+'. Most polls are Roy Morgan’s, with ACNielsen’s from 2008–12 and five of Ipsos’s. The share also moves with the mix of minor parties, so last-election flows aren’t flat within a term.'
+    +(inferred?' Roy Morgan’s method before the 1996 election is inferred: no report found says respondents were asked, though its figures don’t follow the 1993 count’s flows.':'');
+}
+$('#flows [data-win]').addEventListener('click',()=>{WIN=FWIN},true);
+$('#flows [data-smooth]').addEventListener('click',()=>{SMOOTH=!SMOOTH;paintFlows();flows.clear();flows.draw()});
+{
+  const mark=(body)=>`<svg class="mk-i" viewBox="-7 -7 14 14" aria-hidden="true">${body}</svg>`;
+  const line=(col,w,dash)=>mark(`<line x1="-7" x2="7" y1="0" y2="0" style="stroke:${col}" stroke-width="${w}"${dash?` stroke-dasharray="${dash}"`:''}/>`);
+  $('#flows-key').innerHTML=`<span>${line('var(--kb)',2.6)}Respondents’ own preferences</span><span>${line('var(--mute)',2,'3 2')}Implied by last-election flows, same polls</span><span data-count>${line('var(--ink)',2.6)}Counted at the following election</span><span>${mark('<circle r="2.6" style="fill:var(--kb)" opacity=".45"/>')}One poll</span>`;
+}
+const flows=flowsChart();
+paintFlows();
+
+/* ---------- each election's final polls: the two-party miss from preferences alone ---------- */
+const FIN=DATA.finals;
+const FMARK={
+  resp:(x,y)=>`<circle cx="${P1(x)}" cy="${P1(y)}" r="4.8" style="fill:var(--kb)" stroke="var(--bg)" stroke-width="1.2"/>`,
+  lef:(x,y)=>`<line x1="${P1(x)}" x2="${P1(x)}" y1="${P1(y-8)}" y2="${P1(y+8)}" style="stroke:var(--ink)" stroke-width="2.4"/>`,
+  np:(x,y)=>`<path d="M${P1(x)} ${P1(y-6)}L${P1(x+6)} ${P1(y+4.6)}H${P1(x-6)}Z" fill="var(--bg)" style="stroke:var(--bt)" stroke-width="1.8"/>`,
+};
+function finalsChart(){
+  const fig=$('#finals-fig'),svg=$('#finals-svg'),tip=$('.tip',fig),R=FIN.rows;let L=null,hover=null;
+  const M=Math.ceil((Math.max(...R.flatMap(r=>[r.lef,r.np||0,...r.by.map(b=>b.err)]).map(Math.abs))+.1)*2)/2;
+  const said=r=>[`Last-election flows ${sgn(r.lef)}`,...r.by.map(b=>`${b.house} ${sgn(b.err)}`),...(r.np!=null?[`Newspoll’s own ${sgn(r.np)}`]:[])];
+  function draw(){
+    const W=fig.clientWidth,H=fig.clientHeight;if(!W||!H)return;
+    const narrow=W<560,ML=Math.ceil(tw('2025','13px'))+10,MR=10,MT=narrow?66:56,MB=20,PW=W-ML-MR,PH=H-MT-MB,row=PH/R.length,x=v=>ML+PW*(v+M)/(2*M),y=i=>MT+row*(i+.5);
+    /* a miss inside half a point can be rounding alone: figures are published rounded */
+    let s=`<rect class="fin-band" x="${P1(x(-.5))}" y="${MT}" width="${P1(x(.5)-x(-.5))}" height="${PH}" style="fill:var(--ink)" fill-opacity=".055"/>`;
+    for(let v=-Math.floor(M);v<=M;v++){const gx=Math.round(x(v))+.5;s+=`<line x1="${gx}" x2="${gx}" y1="${MT}" y2="${MT+PH}" stroke="${v?'var(--rule)':'var(--ink2)'}"/><text x="${gx}" y="${H-4}" text-anchor="middle">${v?sgn(v).replace('.0',''):'0'}</text>`}
+    s+=`<text x="${ML}" y="${MT-8}" style="fill:var(--lnp);font-size:12px;font-weight:600">◀ Labor understated</text><text x="${W-MR}" y="${MT-8}" text-anchor="end" style="fill:var(--alp);font-size:12px;font-weight:600">Labor overstated ▶</text>`;
+    s+='<g class="scrub"></g>';
+    R.forEach((r,i)=>{const cy=y(i);
+      s+=`<line x1="${ML}" x2="${W-MR}" y1="${P1(cy)}" y2="${P1(cy)}" stroke="var(--rule)" stroke-dasharray="1 4"/><text x="${ML-8}" y="${P1(cy)}" dy=".35em" text-anchor="end">${r.year}</text>`+FMARK.lef(x(r.lef),cy)+r.by.map(b=>FMARK.resp(x(b.err),cy)).join('')+(r.np!=null?FMARK.np(x(r.np),cy):'')});
+    svg.innerHTML=s;
+    L={W,ML,MR,MT,row,y,sg:$('.scrub',svg)};
+    if(hover!=null)show(hover);else idle();
+  }
+  const setTip=(h,cls)=>{tip.className='tip'+(cls?' '+cls:'');tip.style.maxWidth=(L.W-L.ML)+'px';tip.style.whiteSpace='normal';tip.innerHTML=h;tip.style.left=P1(L.ML)+'px'};
+  function idle(){if(!L)return;L.sg.innerHTML='';setTip(`${R.length} elections · ${matchMedia('(pointer:coarse)').matches?'Tap':'Point at'} one to read its misses`,'idle')}
+  function show(i){
+    if(!L)return;hover=i;const r=R[i];
+    L.sg.innerHTML=`<rect x="${L.ML}" y="${P1(L.y(i)-L.row/2)}" width="${P1(L.W-L.ML-L.MR)}" height="${P1(L.row)}" rx="4" style="fill:var(--ink)" fill-opacity=".07"/>`;
+    setTip(`<b>${r.year}</b> · ${said(r).map(t=>`<span style="white-space:nowrap">${esc(t)}</span>`).join(' · ')}`);
+  }
+  const clear=()=>{hover=null;idle()};
+  const at=cy=>{const py=cy-svg.getBoundingClientRect().top,i=Math.floor((py-L.MT)/L.row);return i<0||i>=R.length?null:i};
+  svg.addEventListener('pointermove',e=>{if(!L||(e.pointerType!=='mouse'&&!e.buttons))return;const i=at(e.clientY);if(i!=null)show(i)});
+  svg.addEventListener('pointerdown',e=>{if(!L)return;const i=at(e.clientY);if(i==null)clear();else show(i)});
+  svg.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')clear()});
+  document.addEventListener('click',e=>{if(hover!=null&&!fig.contains(e.target))clear()});
+  svg.addEventListener('keydown',e=>{if(!L)return;const k=e.key;
+    if(k==='ArrowUp'||k==='ArrowDown'){e.preventDefault();show(hover==null?0:Math.max(0,Math.min(R.length-1,hover+(k==='ArrowUp'?-1:1))))}
+    else if(k==='Escape')clear()});
+  new ResizeObserver(draw).observe(fig);
+  draw();
+  return {draw};
+}
+const finals=finalsChart();
+const keyMark=(kind)=>`<svg class="mk-i" viewBox="-8 -9 16 18" aria-hidden="true">${FMARK[kind](0,0)}</svg>`;
+$('#finals-key').innerHTML=`<span>${keyMark('resp')}Respondents’ own, a dot a pollster</span><span>${keyMark('lef')}Last-election flows</span><span>${keyMark('np')}Newspoll’s own flow</span>`;
+$('#finals-src').innerHTML=`<span class="nt-ph">Polls from the last two weeks. Rounding alone can move a miss half a point (shaded). ${esc(FIN.newspollShort)}</span><span class="nt-wide">A miss is what the preferences would give on the counted primary votes, less the result. Rounding alone can move one by half a point (shaded). Final polls are those of the last two weeks. ${esc(FIN.newspoll)}</span>`;
+$('#finals-table').innerHTML=`<caption>Final polls’ two-party miss from preferences alone, points; plus overstated Labor</caption><tr><th>Election</th><th>Last-election flows</th><th>Respondents’ own preferences</th><th>Newspoll’s own</th></tr>`+FIN.rows.map(r=>`<tr><td>${r.year}</td><td>${sgn(r.lef)}</td><td>${r.by.map(b=>`${esc(b.house)} ${sgn(b.err)}`).join(', ')}</td><td>${r.np!=null?sgn(r.np):''}</td></tr>`).join('');
 
 /* ---------- one contest for the opening screen and the two charts under it ---------- */
 const conSegs=$$('[data-contest]');
 conSegs.forEach(el=>{el.innerHTML=DATA.contests.map(c=>`<button type="button" role="radio" data-c="${c.id}">${esc(c.id==='co'?'v Coalition':c.id==='on'?'v One Nation':'L/NP v ON')}</button>`).join('')});
 conSegs.forEach(el=>el.setAttribute('aria-label','Two-party contest: Labor v Coalition, Labor v One Nation, or Coalition v One Nation'));
+/* the chart's answers as a table, newest first: shown in the chart's place on request, and there for a reader that
+   cannot see the chart. Only a table on screen links its polls, so the keyboard never lands on a link out of sight */
+function overTable(){
+  const c=C(),waves=new Map();
+  for(const k of c.cohorts)for(const [who,ws] of [[RB,k.rb],[DM+' (MRP)',k.dm]])for(const w of ws){
+    if(!waves.has(w.k))waves.set(w.k,{who,x:w.x,win:w.win,k:w.k,v:{}});
+    waves.get(w.k).v[k.id]=w.v}
+  const rows=[...waves.values()].sort((a,b)=>b.x-a.x),cell=v=>`<td>${v==null?'–':num(v)}</td>`;
+  $('#over-table').innerHTML=`<caption>${esc(c.tab)}: preferences to ${esc(toWhom(c.a))}, %</caption><thead><tr><th scope="col">Poll</th>${c.cohorts.map(k=>`<th scope="col">${esc(k.name.replace(/ voters$/,''))}</th>`).join('')}</tr></thead><tbody>`
+    +rows.map(r=>`<tr><th scope="row">${OVER_TABLE?`<a href="../polls/?facet=twopp#p-${r.k}">${esc(r.who)}</a>`:esc(r.who)}<small>${esc(r.win)}</small></th>${c.cohorts.map(k=>cell(r.v[k.id])).join('')}</tr>`).join('')
+    +(c.cohorts.some(k=>k.assume!=null)?`<tr class="used"><th scope="row">Site assumes</th>${c.cohorts.map(k=>cell(k.assume)).join('')}</tr>`:'')+'</tbody>';
+}
+$('#over-view').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||(b.dataset.v==='table')===OVER_TABLE)return;
+  OVER_TABLE=b.dataset.v==='table';
+  $$('#over-view button').forEach(x=>{const on=x===b;x.setAttribute('aria-checked',String(on));x.tabIndex=on?0:-1});
+  $('#over').classList.toggle('as-table',OVER_TABLE);$('#over-rows').classList.toggle('sr',!OVER_TABLE);
+  overTable();if(!OVER_TABLE){over.clear();over.draw()}});
+$('#over-view').addEventListener('keydown',e=>{if(!/^Arrow/.test(e.key))return;e.preventDefault();const b=$('#over-view [aria-checked=false]');b.click();b.focus()});
 function paintContest(){
   const c=C();
   conSegs.forEach(el=>$$('button',el).forEach(b=>{const t=DATA.contests.find(q=>q.id===b.dataset.c);b.setAttribute('aria-checked',String(b.dataset.c===CON));b.setAttribute('aria-label',t.tab)}));
@@ -417,18 +709,18 @@ function paintContest(){
   $('#over-key').innerHTML=[c.cohorts.some(k=>k.rb.length)?`<span>${icon('rb','var(--ink2)')}RedBridge, monthly (lines join them)</span>`:'',
     `<span>${icon('dm','var(--ink2)')}DemosAU MRP${c.cohorts.some(k=>k.rb.length)?'':', quarterly (lines join them)'}</span>`,
     c.cohorts.some(k=>k.assume!=null)?'<span><svg class="mk-i" viewBox="-7 -7 14 14" aria-hidden="true"><line x1="-7" x2="7" y1="0" y2="0" stroke="var(--ink2)" stroke-width="1.6" stroke-dasharray="3 3"/></svg>Site assumes</span>':''].join('');
-  $('#over-src').textContent='These are each pollster’s answers as published, with no model between them. '
+  $('#over-src').textContent='These are each pollster’s answers'+(c.id==='co'?' as published':'')+', with no model between them. '
     +(c.cohorts.some(k=>k.rb.length)?'RedBridge asks its monthly sample to choose between the pair; DemosAU’s figures come from its quarterly MRP.':'The figures come from DemosAU’s quarterly MRP.')
     +(c.cohorts.some(k=>k.rb.some(w=>w.est))?' RedBridge’s June figure for Coalition voters combines the two Coalition rows it printed.':'')
+    +(c.id!=='co'&&c.cohorts.some(k=>k.dm.length)?' DemosAU prints this contest by area only, so its figures here are this site’s weighting of the three areas.':'')
     +' Each group is a slice of the sample, so a single wave can swing several points by chance. The heading tests the trend across all of them.';
-  const rows=[...new Set(c.cohorts.flatMap(k=>[...k.rb.map(w=>RB+'|'+w.x+'|'+w.win),...k.dm.map(w=>DM+'|'+w.x+'|'+w.win)]))].sort((a,b)=>a.split('|')[1]-b.split('|')[1]);
-  $('#over-table').innerHTML=`<caption>${esc(c.tab)}: preferences to ${esc(toWhom(c.a))}, %</caption><tr><th>Pollster</th><th>Fieldwork</th>${c.cohorts.map(k=>`<th>${esc(k.name)}</th>`).join('')}</tr>`+rows.map(r=>{const [who,x,win]=r.split('|');return `<tr><td>${who}</td><td>${win}</td>${c.cohorts.map(k=>{const w=(who===RB?k.rb:k.dm).find(q=>String(q.x)===x);return `<td>${w?num(w.v):''}</td>`}).join('')}</tr>`}).join('');
+  overTable();
   paintCounts();
   over.clear();over.draw();
 }
 conSegs.forEach(el=>el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.c===CON)return;CON=b.dataset.c;paintContest();paintNow()}));
 paintContest();
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{over.draw();record.draw();drift.draw()});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{over.draw();record.draw();drift.draw();flows.draw();finals.draw();onflow.draw()});
 
 /*{{SHARED:nav}}*/
 }

@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1990-06-01_page-5.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCEC017726CA28",
+  "title": "POLL: GOVERMENT VOTE SLUMPS - THE SYDNEY MORNING HERALD SAULWICK POLL",
+  "published": "June 1, 1990",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "5",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCEC017726CA28",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "17370740079a46d5a590dc7e4a3f1ee2c8b6891f8f2d4e85d8bacc06c5ed6f55",
+  "pdfSha256": "17370740079a46d5a590dc7e4a3f1ee2c8b6891f8f2d4e85d8bacc06c5ed6f55",
+  "bodyTextFile": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1990-06-01_page-5.txt",
+  "bodyTextSha256": "e84e6fd60b8a91cc11e121ac6ee24ceae85b6c2270807bfa3249f42b52d212a2"
+}

@@ -432,7 +432,12 @@ try {
   assert.match(oldTpp, /1,979; effective sample 1,979/);
   assert.doesNotMatch(oldTpp, /One Nation|Published:/);
 
+  await page.setViewport({ width: 414, height: 896 });
   await dawnCycle("2013", "primary");
+  const electionBasis = await page.$$eval(".ref-ledger .basis > .readout > span", (spans) => spans.map((span) => ({ text: span.textContent, visible: getComputedStyle(span).display !== "none" })));
+  assert.equal(electionBasis.filter((span) => span.visible).length, 1, "one election basis label is visible at phone width");
+  assert.match(electionBasis.find((span) => span.visible).text, /% informal, from a turnout of /, "the phone-visible election basis names informal votes, not undecided voters");
+  await page.setViewport({ width: 800, height: 600 });
   assert.match(await page.$eval("tr.poll td.sample", (e) => e.textContent), /2,501eff\. 1,811/);
   await dawnCycle("2013", "twopp");
   const midTpp = await openAndRead("tr.poll");
@@ -445,6 +450,7 @@ try {
   await page.waitForFunction(() => document.querySelectorAll("tr.poll").length === 1 && document.querySelector("tr.poll").textContent.includes("2025 post-election study"));
   assert.equal(await page.$eval("#cycle", (s) => s.value), "2022", "selected cycle 2022 is labelled by its closing 2025 election");
   assert.match(await page.$eval("#cycle", (s) => s.selectedOptions[0].textContent), /^2025(?:\b| federal election)/);
+  assert.equal(await page.$eval("tr.poll .flag", (e) => e.textContent), "Recalled formal House first preferences, outside aggregate", "the recalled-vote descriptor sits with the aggregate flag");
   assert.doesNotMatch(await page.$eval("tr.poll", (r) => r.textContent), /Post-election study · recalled 2025 vote/);
   for (const facet of ["primary", "twopp", "issues", "demographics"]) {
     await page.$eval(`#tabs button[data-f=${facet}]`, (b) => b.click());

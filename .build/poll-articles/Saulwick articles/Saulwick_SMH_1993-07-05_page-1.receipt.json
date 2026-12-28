@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1993-07-05_page-1.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCB14F8C36F7E8",
+  "title": "POLLS STILL BACK A HEWSON - GOVERNMENT - THE SYDNEY MORNING HERALD SAULWICK - POLL",
+  "published": "July 5, 1993",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCB14F8C36F7E8",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "3feed09a23c5f1ec5e305e230eb72b3f48bbeab20df4f660fbf4214233f7b6e4",
+  "pdfSha256": "3feed09a23c5f1ec5e305e230eb72b3f48bbeab20df4f660fbf4214233f7b6e4",
+  "bodyTextFile": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1993-07-05_page-1.txt",
+  "bodyTextSha256": "637eb848adcec21589d549438c2e325b3181a145962cb652bc36909e6a8636e0"
+}

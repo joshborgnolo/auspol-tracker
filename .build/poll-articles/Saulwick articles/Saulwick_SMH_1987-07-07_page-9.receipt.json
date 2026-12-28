@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1987-07-07_page-9.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCF56D0EE67018",
+  "title": "DEMOCRATS SURGE IN OVERNIGHT POLL - THE WINTER CAMPAIGN",
+  "published": "July 7, 1987",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "9",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCF56D0EE67018",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "0c676ccc6f06a65afa48aaa81f1965571568140b7145343239881c3296d0d523",
+  "pdfSha256": "0c676ccc6f06a65afa48aaa81f1965571568140b7145343239881c3296d0d523",
+  "bodyTextFile": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1987-07-07_page-9.txt",
+  "bodyTextSha256": "63efa4374f78507af1d5d66a2b8ba85ed4cd3f84b725a3d8e5d9a9884ad2ad9a"
+}

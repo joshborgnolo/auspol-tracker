@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1992-11-02_page-1.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCB52F6E7E4860",
+  "title": "* * * Warning - COMPLAINT * * *< - THE SNEER FACTOR: HEWSON'S NEW POLL SETBACK",
+  "published": "November 2, 1992",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCB52F6E7E4860",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "998fb8613c833050e36a8b538c92e23a3668afb86dc5c3156a134e968a43c97d",
+  "pdfSha256": "998fb8613c833050e36a8b538c92e23a3668afb86dc5c3156a134e968a43c97d",
+  "bodyTextFile": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1992-11-02_page-1.txt",
+  "bodyTextSha256": "62efa18a603f94e76a06148120c75f82a3f834dcb9cdbe3dbf77cfa48f599d08"
+}

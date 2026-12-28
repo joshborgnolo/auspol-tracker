@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1989-10-11_page-7.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCEE1E14805E08",
+  "title": "ELECTION NECK AND NECK, POLL SHOWS - SYDNEY MORNING HERALD SAULWICK POLL",
+  "published": "October 11, 1989",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "7",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCEE1E14805E08",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "4c154a9a949b6b9719cdd16ff4d57886666eb1264f648eac22bcb1a6aec097ef",
+  "pdfSha256": "4c154a9a949b6b9719cdd16ff4d57886666eb1264f648eac22bcb1a6aec097ef",
+  "bodyTextFile": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1989-10-11_page-7.txt",
+  "bodyTextSha256": "7ba5ee26078a29ef808d9499a737563de5af78560af4be312d2bd1d4d1f15e59"
+}

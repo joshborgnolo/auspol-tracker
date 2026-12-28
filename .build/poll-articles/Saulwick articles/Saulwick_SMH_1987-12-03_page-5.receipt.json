@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1987-12-03_page-5.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCF45BA5B67310",
+  "title": "OPPOSITION, GOVT NECK AND NECK",
+  "published": "December 3, 1987",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "5",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCF45BA5B67310",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "4dfb1dab6cbfd79584b6df12a02e8c6e4ddf86d0efddd5a09d160c1f7200fe2a",
+  "pdfSha256": "4dfb1dab6cbfd79584b6df12a02e8c6e4ddf86d0efddd5a09d160c1f7200fe2a",
+  "bodyTextFile": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1987-12-03_page-5.txt",
+  "bodyTextSha256": "fa741f235a1770692c0d508dbdd9d7ecc5077649e79d4cb4a485ef3e03bcd9b5"
+}

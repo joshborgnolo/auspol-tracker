@@ -20,12 +20,12 @@
 <meta property="og:title" content="auspol tracker – next polls">
 <meta property="og:description" content="When each Australian pollster's next federal poll is expected, from its release pattern.">
 <meta property="og:url" content="https://auspoltracker.com/next/">
-<meta property="og:image" content="https://auspoltracker.com/assets/auspol-card.png?v=2026-12-28-c803db53">
+<meta property="og:image" content="https://auspoltracker.com/assets/auspol-card.png?v=2026-12-28-07cded5e">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="auspol tracker scoreboard for 28 December 2026. Two-party preferred on implied preference flows: Labor 48.2, Coalition 51.8, Coalition ahead by 3.6, outside the ±2.6 margin. First preferences: Coalition 26.7 and One Nation 26.1, level inside the margin; Labor 24.6; Greens 13.6; Others 9.1.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://auspoltracker.com/assets/auspol-card.png?v=2026-12-28-c803db53">
+<meta name="twitter:image" content="https://auspoltracker.com/assets/auspol-card.png?v=2026-12-28-07cded5e">
 <link rel="alternate" type="application/rss+xml" title="auspol tracker – new polls" href="https://auspoltracker.com/feed.xml">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
 <link rel="apple-touch-icon" href="/assets/favicon-192.png">
@@ -107,15 +107,20 @@ main>section.sec:last-child{--ext:0px}
    the page's own scroll into that space, at the screen's full rate like the scroll between panels. What is seen gives
    way as Safari's bounce does: .stretch follows the scroll from the panel's place (--at), holding back
    raw - h(1 - 1/(.55 raw/h + 1)). The tall .snap::after makes the space a place the scroll may be; without it Safari
-   drops the page back in one frame as the finger lifts. The nav script sets .pulls while the panel fits the screen, and
-   asks for the page back */
+   drops the page back in one frame as the finger lifts. The nav script sets .pulls and asks for the page back.
+   A panel with more in it than the screen holds grows by just that much (--long) and is pulled from its end. It doesn't turn
+   .pulls off: the two layouts give a panel different room, so one that fitted only the other flipped between them on
+   every frame, and shook (preference flows, Dec 2026). --spare keeps the page's length while --long is measured.
+   Only .snap may hold the page there, so a page that snaps a long panel by its whole box doesn't here */
 @keyframes stretch{0%{translate:0 0}2%{translate:0 1.38lvh}4%{translate:0 2.81lvh}7%{translate:0 5.04lvh}10%{translate:0 7.38lvh}14%{translate:0 10.65lvh}20%{translate:0 15.84lvh}28%{translate:0 23.23lvh}40%{translate:0 35.19lvh}56%{translate:0 52.4lvh}76%{translate:0 75.46lvh}to{translate:0 104.79lvh}}
 @media (pointer:coarse) and (min-height:601px){
   .pulls main>section.sec:last-child{--ext:120px;height:calc(100lvh + var(--ext));min-height:calc(100lvh + var(--ext));padding-bottom:calc(max(0px,12px + env(safe-area-inset-bottom) - var(--more,0px)) + var(--tbs) + var(--ext))}
   .pulls main>#tpp:last-child:has(#cmp-ext),.pulls main>#tpp:last-child:has(#cmp-pub[aria-checked="true"]):has(#cmp-ext[aria-checked="true"]){height:calc(100lvh + var(--ext))}
   .pulls main>section.sec:last-child>.wrap{will-change:translate;animation:stretch 1ms linear both;animation-duration:auto;animation-timeline:scroll(root block);animation-range:var(--at,0px) calc(var(--at,0px) + 150lvh)}
-  .pulls main>section.sec:last-child>.snap::after{content:"";position:absolute;top:1px;left:0;width:1px;height:calc(200lvh + var(--ext) - 2px);scroll-snap-align:start}
-  .pulls main::after{content:"";display:block;height:100lvh}
+  .pulls main>section.sec:last-child{height:calc(100lvh + var(--ext) + var(--long,0px))!important;overflow:clip!important;scroll-snap-align:none}
+  .pulls main>section.sec:last-child>.snap{display:block}
+  .pulls main>section.sec:last-child>.snap::after{content:"";position:absolute;top:1px;left:0;width:1px;height:calc(200lvh + var(--ext) + var(--long,0px) - 2px);scroll-snap-align:start}
+  .pulls main::after{content:"";display:block;height:calc(100lvh + var(--spare,0px))}
 }
 .sec{position:relative;height:calc(100vh + var(--ext));height:calc(100lvh + var(--ext));background:var(--bg);display:flex;overflow:clip;padding:calc(var(--navh) + env(safe-area-inset-top) + 4px) max(18px,env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom) + var(--tbs) + var(--ext)) var(--g)}
 
@@ -1531,7 +1536,7 @@ function record(){
   const rows=Object.entries(S.houses).filter(([,v])=>v.prim||v.rolled).sort((x,y)=>((y[1].prim||[0,0])[1]-(x[1].prim||[0,0])[1])||x[0].localeCompare(y[0]));
   const fr=v=>v?`${v[0]} of ${v[1]}`:'–';
   $('#rec-t').innerHTML=`<thead><tr><th>Pollster</th><th>Landed</th><th>Median miss</th><th>After a skip</th></tr></thead><tbody>${rows.map(([h,v])=>`<tr><td>${named(h)}</td><td>${fr(v.prim)}</td><td>${v.err==null?'–':v.err===1?'1 day':v.err+' days'}</td><td>${fr(v.rolled)}</td></tr>`).join('')}</tbody>`;
-  $('#rec-n').textContent='A weekly pollster’s window is its one day, a monthly one’s can run a fortnight, so how often each lands doesn’t compare across pollsters. The median miss does.';
+  $('#rec-n').textContent=matchMedia('(max-width:720px)').matches?'Windows differ in width, so compare pollsters by median miss, not hit rate.':'A weekly pollster’s window is its one day, a monthly one’s can run a fortnight, so how often each lands doesn’t compare across pollsters. The median miss does.';
 }
 
 /* ---- the panels. A list fills its panel's columns, and what doesn't fit goes on to another panel like it, headed the
@@ -1611,11 +1616,20 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!pd.open)
        and before it 1 time in 100 */
     const GLIDE=100,EASED=.4,SLOW=.3,now=()=>performance.now();
     let top=-1,was=scrollY,when=0,fingers=0,moves=[],here=false,out=0,peak=0,asked=-1e4,due=-1e4,wait=0;
-    /* a panel taller than the screen is read by scrolling, so it keeps Safari's bounce */
+    /* top: where the page rests before a pull, the panel's top or, on one longer than the screen, its end. How much longer
+       is always measured on the one-screen panel, so the answer can't change what it is an answer to */
+    let long=0,length=0;
     const fit=()=>{
-      root.classList.toggle('pulls',touch.matches&&body.scrollHeight-body.clientHeight<=2&&last.offsetHeight-parseFloat(getComputedStyle(last).minHeight)<=2);
-      const y=last.getBoundingClientRect().top+scrollY;
+      const on=touch.matches,set=v=>last.style.setProperty('--long',v+'px');
+      root.classList.toggle('pulls',on);
+      if(long){root.style.setProperty('--spare',long+'px');set(0)}
+      const over=on?body.scrollHeight-body.clientHeight:0,was=long;long=over>2?over:0;
+      if(was||long)set(long);
+      if(was)root.style.removeProperty('--spare');
+      const y=last.getBoundingClientRect().top+scrollY+long,l=root.scrollHeight;
       if(Math.abs(y-top)>.4){top=y;last.style.setProperty('--at',y.toFixed(2)+'px')}
+      /* a page that changes length can leave the stretch keyed to the old one, so it starts afresh */
+      if(on&&l!==length){length=l;body.style.animationName='none';void body.offsetHeight;body.style.animationName=''}
     };
     const watch=new ResizeObserver(fit);for(const el of [document.body,body,...body.children])watch.observe(el);
     touch.addEventListener('change',fit);last.addEventListener('toggle',fit,true);fit();
@@ -1644,7 +1658,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!pd.open)
       fingers=e.touches.length;if(fingers||!moves.length)return;
       /* a swipe back up the page from a panel still out of its place: Safari would stop it at the panel */
       const b=moves[moves.length-1],a=moves.find(m=>b.t-m.t<=60),went=b.y-moves[0].y,prev=last.previousElementSibling;
-      if((out>1||past()>1)&&went>20&&past()>-60&&(b.y-a.y)/Math.max(8,b.t-a.t)>.3&&prev&&$(':scope>.snap',prev)){ask(prev.offsetTop);return}
+      if(!long&&(out>1||past()>1)&&went>20&&past()>-60&&(b.y-a.y)/Math.max(8,b.t-a.t)>.3&&prev&&$(':scope>.snap',prev)){ask(prev.offsetTop);return}
       /* not the swipe that brings the panel in: a pull may follow close behind it */
       if(here){due=now()+GLIDE;later(GLIDE)}
     },{passive:true,capture:true});

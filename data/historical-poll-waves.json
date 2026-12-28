@@ -3352,7 +3352,7 @@
       "poll": {
         "date": "1989-10-09",
         "firm": "Saulwick",
-        "published": "1989-10-14",
+        "published": "1989-10-11",
         "alp": 38,
         "lnp": 41,
         "grn": null,
@@ -3364,7 +3364,8 @@
         "primaryOnly": true,
         "url": "https://auspoltracker.com/data/historical-polls/receipts/Native_1989-10-09_Saulwick.html",
         "sourceId": "historical:1990:1989-10-09:Saulwick",
-        "sourceNote": "Verified native-report excerpts — Saulwick, 1989-10-09, The Canberra Times, 1989-10-14; the displayed national voting intention and the figures quoted by that report. Stated federal phone interviews on 2,4,9 October 1989; not an inferred continuous window. No raw or undecided split and no published 2PP are printed. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Verified native-report excerpts — Saulwick, 1989-10-09, The Canberra Times, 1989-10-14; the displayed national voting intention and the figures quoted by that report. Stated federal phone interviews on 2,4,9 October 1989; not an inferred continuous window. No raw or undecided split and no published 2PP are printed. Saved evidence and hashes are recorded in data/historical-poll-waves.json.",
+        "dateStart": "1989-10-02"
       },
       "evidence": {
         "primary": "trove-The-Canberra-Times-1989-10-14-122092367|1989-10-09|Saulwick",
@@ -3914,7 +3915,8 @@
         "url": "https://trove.nla.gov.au/newspaper/article/127244923",
         "sourceId": "historical:1996:1993-09-01:Saulwick",
         "sum": 75,
-        "sourceNote": "ALP support dives by 10pc in latest poll, The Canberra Times, 1993-09-05; the displayed national voting intention and the figures quoted by that report. Only 75% of the vote is assigned to printed party shares; the unprinted remainder is not assigned to Other or undecided. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "ALP support dives by 10pc in latest poll, The Canberra Times, 1993-09-05; the displayed national voting intention and the figures quoted by that report. Only 75% of the vote is assigned to printed party shares; the unprinted remainder is not assigned to Other or undecided. Saved evidence and hashes are recorded in data/historical-poll-waves.json.",
+        "sample": 1000
       },
       "evidence": {
         "primary": "trove-The-Canberra-Times-1993-09-05-127244923",

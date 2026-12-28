@@ -15,6 +15,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
+import vm from "node:vm";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -79,6 +80,20 @@ for (const y of ["vic14", "vic18", "vic22", "vic26"]) {
 // ---- the app
 const js = R("map/map.js");
 const part = R(".build/map/app/app-3b-senate.js");
+// Victoria 2026 has three parties large enough to supply the Coalition's missing five votes alone;
+// the Greens count even though the model names them the opposition, and Labor's six seats count too.
+{
+  const raw = JSON.parse(R("map/data/senate-vic26.json")), base = R(".build/map/app/app-1-base.js"), chamber = R(".build/map/app/app-3-chamber.js");
+  const slice = (a, b) => part.slice(part.indexOf(a), part.indexOf(b));
+  const rules = slice("function senCounts", "// (a party by its name") + slice("const crossName", "const crossPoss") + slice("function senBalance", "function senHedDek");
+  const defs = base.match(/const FAM = .*;/)[0] + "\n" + base.match(/const holdFam = .*;/)[0] + "\n" + chamber.match(/const OPP = .*;\nconst oppOf = .*;/)[0];
+  const ctx = { raw, theParty: (k) => k === "ONP" ? "One Nation" : k };
+  vm.runInNewContext(`${defs}\n${rules}\nthis.model = { ...raw, divs: raw.senators.map((x, i) => ({ i, n: x.n, hold: { ab: x.ab, pn: x.pn, fam: FAM(x.ab) } })) };\nthis.balance = senBalance(model);\nthis.partners = balance.enough.map(crossName);`, ctx);
+  assert.equal(ctx.balance.G, 16, "the Coalition's 16 seats");
+  assert.equal(ctx.balance.need, 5, "five more votes reach 21");
+  assert.equal(ctx.balance.C, 15, "the crossbench stays the 15 outside the Coalition and Greens");
+  assert.deepEqual(Array.from(ctx.partners), ["the Greens", "One Nation", "Labor"], "every party with at least five seats can pass a bill with the Coalition");
+}
 assert.ok(js.includes(part.trim()), "map.js carries app-3b-senate.js as is (run node .build/map/assemble.mjs)");
 assert.ok(part.includes("const at = x.casual.as || d.hold.ab"), "a casual senator's defection does not rewrite the party whose vacancy she filled");
 assert.ok(js.includes('const chamberGeom = (m) => (dawnOn() ? dmRoomOf(m).geom : m && VIC_YEARS.has(m.year) ? (m.house === "senate" ? vicLCGeom() : vicGeom()) : m && NSW_YEARS.has(m.year) && m.house !== "senate" ? nswGeom() : m && QLD_YEARS.has(m.year) ? qldGeom() : m && STATE_YEARS.has(m.year) ? saGeom(saFloorOf(m)) : m && m.house === "senate" ? senateGeom() : houseGeom());'), "the Dawn page's chambers are rooms of their own (test-map-rooms-browser.mjs); on /map/, one renderer, the chamber's geometry chosen by the model (every Victorian frame's Legislative Council on its own floor, its Assembly on the House-style floor, every NSW Assembly on its Macquarie Street floor, Queensland's frames on their own Brisbane floor, the other state frames on their own floors)");

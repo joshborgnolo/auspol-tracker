@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1993-09-04_page-1.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCB0BB5934E568",
+  "title": "VOTERS DUMP KEATING GOVT",
+  "published": "September 4, 1993",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCB0BB5934E568",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "bba4327653eb44f50d929b49c8862c111ce9515a8866eccc931dba054e4327ca",
+  "pdfSha256": "bba4327653eb44f50d929b49c8862c111ce9515a8866eccc931dba054e4327ca",
+  "bodyTextFile": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1993-09-04_page-1.txt",
+  "bodyTextSha256": "c9d76bbecf91fb17d4e2185cade8d6a6ba92265dbf66cb0feccc687f4fcf48db"
+}

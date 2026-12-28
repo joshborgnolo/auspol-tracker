@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1989-07-07_page-4.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCEEF7B001C798",
+  "title": "MAJOR PARTIES LOSE SUPPORT, POLL SHOWS - SYDNEY MORNING HERALD SAULWICK POLL",
+  "published": "July 7, 1989",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "4",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCEEF7B001C798",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "9bf8c64d798d538b76a927d12a751cff284bde898b338a28c5a7b243c115e659",
+  "pdfSha256": "9bf8c64d798d538b76a927d12a751cff284bde898b338a28c5a7b243c115e659",
+  "bodyTextFile": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1989-07-07_page-4.txt",
+  "bodyTextSha256": "4c5f48404aac98cebcef510150bad316c9c16208434d7f4ee10299e883c0f50d"
+}

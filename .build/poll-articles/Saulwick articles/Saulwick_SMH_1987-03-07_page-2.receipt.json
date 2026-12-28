@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1987-03-07_page-2.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCF6684AF03778",
+  "title": "POLL GIVES JOH THUMBS UP AND LIBS A SHAKEDOWN",
+  "published": "March 7, 1987",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "2",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCF6684AF03778",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "f118d807a8762abe57d49d6540e0701a77886161e5a23d856da04f91d3ff0343",
+  "pdfSha256": "f118d807a8762abe57d49d6540e0701a77886161e5a23d856da04f91d3ff0343",
+  "bodyTextFile": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1987-03-07_page-2.txt",
+  "bodyTextSha256": "d3374aa6d6ef47678319f7914dc00c1f70dd8381cee81afb5c7bc4ea7998b96c"
+}

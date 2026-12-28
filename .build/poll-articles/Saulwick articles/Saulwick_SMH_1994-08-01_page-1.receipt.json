@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1994-08-01_page-1.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCAC0FD895ABB0",
+  "title": "DOWNER LOSES BIG LEAD OVER PM",
+  "published": "August 1, 1994",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCAC0FD895ABB0",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "c04f12e22d5e8e19df054ace8daca92b7a56b4586c458bff156a0602f09e80ce",
+  "pdfSha256": "c04f12e22d5e8e19df054ace8daca92b7a56b4586c458bff156a0602f09e80ce",
+  "bodyTextFile": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1994-08-01_page-1.txt",
+  "bodyTextSha256": "8b585c95edd6c1dc147d96215852540deac9be6c42f147d7e80b0f1531b572cf"
+}

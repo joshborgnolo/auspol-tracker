@@ -252,10 +252,10 @@ function senCounts(m, pred = () => true) {
 }
 const SEN_FAMS = ["alp", "lnp", "grn", "onp", "ind", "oth"];
 // the crossbench by party, the way a sentence names them: "the Greens’ 10", "One Nation’s four"
-function senCross(m) {
+function senCross(m, withOpposition = false) {
   const by = new Map();
   for (const d of m.divs) {
-    const f = holdFam(d.hold); if (f === m.gov || f === oppOf(m)) continue;
+    const f = holdFam(d.hold); if (f === m.gov || (!withOpposition && f === oppOf(m))) continue;
     const k = f === "ind" ? "IND" : d.hold.ab;
     if (!by.has(k)) by.set(k, { k, fam: f, n: 0, names: [], pn: d.hold.pn });
     const g = by.get(k); g.n++; g.names.push(d.n);
@@ -338,7 +338,8 @@ function senBalance(m) {
   const N = m.seatsN, maj = Math.floor(N / 2) + 1, cnt = senCounts(m);
   const gov = m.gov, opp = oppOf(m), G = cnt[gov] || 0, O = cnt[opp] || 0;
   const cross = senCross(m), C = m.divs.length - G - O, need = maj - G;
-  const enough = cross.filter((g) => g.n >= need);
+  // Victoria 2026's alternatives include the Greens, the opposition, as well as the crossbench.
+  const enough = (m.year === "vic26" ? senCross(m, true) : cross).filter((g) => g.n >= need);
   return { N, maj, G, O, C, need, cross, enough, gov, opp };
 }
 function senHedDek(m) {

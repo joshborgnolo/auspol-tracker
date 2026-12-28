@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Saulwick articles/Saulwick_Age_1993-11-01_page-1.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BC44EB102DC4F8",
+  "title": "Labor bouncing back - survey",
+  "published": "November 1, 1993",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC44EB102DC4F8",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "3dbbf6fddd6fa7a1ff29742af9ae0061513dfb0490594ab425e185116e0bc05c",
+  "pdfSha256": "3dbbf6fddd6fa7a1ff29742af9ae0061513dfb0490594ab425e185116e0bc05c",
+  "bodyTextFile": ".build/poll-articles/Saulwick articles/Saulwick_Age_1993-11-01_page-1.txt",
+  "bodyTextSha256": "5f1146e65b95559c64a2d59649a319280a32f0606c33efdb95951d7b2e85785a"
+}

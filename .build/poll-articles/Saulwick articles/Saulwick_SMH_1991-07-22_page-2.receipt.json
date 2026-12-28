@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1991-07-22_page-2.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCC7C28BDDE338",
+  "title": "COALITION'S BIG LEAD PARED BACK - THE SYDNEY MORNING HERALD SAULWICK POLL",
+  "published": "July 22, 1991",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "2",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCC7C28BDDE338",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "a88e6b709fd4f32304d4c3edaeec04f3a83a39c7419c3a84b6f1ad13f815ec91",
+  "pdfSha256": "a88e6b709fd4f32304d4c3edaeec04f3a83a39c7419c3a84b6f1ad13f815ec91",
+  "bodyTextFile": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1991-07-22_page-2.txt",
+  "bodyTextSha256": "5b652d3976a4c93d6c2de856999436efe32816a88b702d01614ea68c8603ef71"
+}

@@ -1557,6 +1557,18 @@ html:not(.mp-retro) .mp-view:not(.fs) .mp-zoom svg path[stroke="white"] { displa
   html:not(.mp-retro) .mp-notes > * { max-width: 1152px; }
 }
 
+/* ----- the Dawn page's bar over a phone's map (.at-sea: dmBarSea, app-9d-dawn-ui.js) -----
+   The bar is the sea itself, with a wash of it under the lettering for when a zoom brings land up there. The page's own
+   ground comes back as the card reaches it. (Here and not in the page's own styles, which have a size to keep to) */
+html.mp-dawn { --dm-sea: #ecebf6; }
+@media (prefers-color-scheme: dark) { html.mp-dawn:not([data-theme=light]) { --dm-sea: #0d1230; } }
+html.mp-dawn[data-theme=dark] { --dm-sea: #0d1230; }
+html.mp-dawn .twin { transition: background-color .16s; }
+html.mp-dawn .twin::before { content: ""; position: absolute; inset: 0; opacity: 0; background: linear-gradient(color-mix(in srgb, var(--dm-sea) 86%, transparent) 62%, transparent); transition: opacity .16s; }
+html.at-sea:not(.menu-on) .twin { background-color: transparent; }
+html.at-sea:not(.menu-on) .twin::before { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { html.mp-dawn .twin, html.mp-dawn .twin::before { transition: none; } }
+
 /* =============================== the retro pages' chrome ===============================
    What every retro page wears, in one place: the old system face's tokens,
    the navy navbar in the era's words (Home, Edit, View, Favorites, Help, the

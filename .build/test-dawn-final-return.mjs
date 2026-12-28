@@ -2,7 +2,7 @@
 /** A swipe down on a page's last panel brings it back. In Safari on a phone or tablet the page runs on past the panel
  * (.pulls): Safari's own bounce at the page's end stuttered the first time after each arrival. The pull is then Safari's
  * own scroll into that space, a scroll-linked animation gives it its stretch, and the script only asks for the page
- * back. Where that does not run (short screens, a panel with more in it than fits, no script) the panel is the end of
+ * back. Where that does not run (short screens, no script) the panel is the end of
  * the page, without the strip below (--ext) that the others scroll through, and Safari's bounce brings it back. Checks
  * the template, the script against a stand-in page, and every built page with snapping panels (no browser). */
 import assert from "node:assert/strict";
@@ -44,10 +44,10 @@ for (const dvh of [760, 802, 844]) {
 // brings its toolbar back at the end and drops its bounce). The content box stays the others'.
 const PULLS = tpl.match(/@media \(pointer:coarse\) and \(min-height:601px\)\{\n([\s\S]*?)\n\}/)?.[1] || "";
 ok(/\.pulls main>section\.sec:last-child\{--ext:120px;height:calc\(100lvh \+ var\(--ext\)\);min-height:calc\(100lvh \+ var\(--ext\)\)/.test(PULLS), "with the page running on, the last panel is as tall as the others");
-ok(/\.pulls main::after\{[^}]*height:100lvh\}/.test(PULLS), "and the page carries on a screen past it");
+ok(/\.pulls main::after\{[^}]*height:calc\(100lvh \+ var\(--spare,0px\)\)\}/.test(PULLS), "and the page carries on a screen past it");
 // Without a snap area over that space Safari drops the page back in one frame as the finger lifts. It has to cover the
 // screen at every place the page can stop there, and end inside the page or it would lengthen one that does not clip.
-ok(/\.pulls main>section\.sec:last-child>\.snap::after\{[^}]*top:1px;[^}]*height:calc\(200lvh \+ var\(--ext\) - 2px\);scroll-snap-align:start\}/.test(PULLS), "the space past the panel is a place the scroll may rest");
+ok(/\.pulls main>section\.sec:last-child>\.snap::after\{[^}]*top:1px;[^}]*height:calc\(200lvh \+ var\(--ext\) \+ var\(--long,0px\) - 2px\);scroll-snap-align:start\}/.test(PULLS), "the space past the panel is a place the scroll may rest");
 for (const [lvh, screen] of [[874, 754], [874, 714], [754, 754]]) {
   const end = 1 + 200 / 100 * lvh + 120 - 2, page = 2 * lvh + 120, most = page - screen;
   ok(end <= page && end >= most - 1 + screen, `it covers a ${screen}px screen all the way down, and ends inside the page`);
@@ -63,6 +63,7 @@ ok(/>\.wrap\{will-change:translate;animation:stretch 1ms linear both;animation-d
   ok(worst * 874 < 1, `what is seen keeps to Safari's stretch (${(worst * 874).toFixed(2)}px out at most)`);
   ok(still, "and never turns back as the page goes on");
 }
+ok(/height:calc\(100lvh \+ var\(--ext\) \+ var\(--long,0px\)\)!important/.test(PULLS), "a panel with more in it than fits is longer by just that much");
 ok(!/dvh/.test(PULLS), "nothing in that layout follows the toolbar");
 for (const [lvh, svh] of [[754, 714], [844, 760]]) for (const more of [0, 25.5, 57]) {
   const box = lvh + 120 - (Math.max(0, 12 - more) + (lvh - svh) + 120), shown = svh - Math.max(0, 12 - more);
@@ -79,10 +80,10 @@ ok([...PULL.matchAll(/addEventListener\('?(touch\w+|k)\b/g)].length === 3 && (PU
 {
   const TOP = 2622, ABOVE = 1748, page = {}, asked = [], waits = new Map(), cls = new Set(), set = {};
   let y = TOP, clock = 0, id = 0, snap = true, active = null;
-  const body = { scrollHeight: 646, clientHeight: 646, children: [] };
+  const body = { scrollHeight: 646, clientHeight: 646, children: [], style: {} };
   const above = { offsetTop: ABOVE };
   const last = { offsetHeight: 994, previousElementSibling: above, style: { setProperty: (k, v) => (set[k] = v) }, getBoundingClientRect: () => ({ top: TOP - y }), addEventListener() {} };
-  const root = { classList: { contains: (c) => cls.has(c), toggle: (c, v) => (v ? cls.add(c) : cls.delete(c)) } };
+  const root = { scrollHeight: 4490, style: { setProperty() {}, removeProperty() {} }, classList: { contains: (c) => cls.has(c), toggle: (c, v) => (v ? cls.add(c) : cls.delete(c)) } };
   const scope = { get scrollY() { return y; }, get visualViewport() { return win.visualViewport; }, performance: { now: () => clock }, setTimeout: (f, ms) => (waits.set(++id, { f, at: clock + ms }), id), clearTimeout: (n) => waits.delete(n),
     scrollTo: (o) => asked.push(o), addEventListener: (k, f) => (page[k] = page[k] || []).push(f), document: { body: {}, get activeElement() { return active; } } };
   const win = { CSS: { supports: () => true } };

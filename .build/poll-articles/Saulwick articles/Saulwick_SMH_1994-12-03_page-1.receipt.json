@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1994-12-03_page-1.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCAB274CF2BE38",
+  "title": "VOTERS CRUSH DOWNER IN LATEST POLLING",
+  "published": "December 3, 1994",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCAB274CF2BE38",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "d6fb76dbf6097a8b5aceb36bcd836f9d3a2fd48e60134d84393464375d029c8a",
+  "pdfSha256": "d6fb76dbf6097a8b5aceb36bcd836f9d3a2fd48e60134d84393464375d029c8a",
+  "bodyTextFile": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1994-12-03_page-1.txt",
+  "bodyTextSha256": "1be54a52e4e430710fc454b328563cfb8839522187a01ef92fe3be96029ccbb7"
+}

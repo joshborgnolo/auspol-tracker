@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Saulwick articles/Saulwick_Age_1991-06-24_page-6.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BC4BF215CA5E80",
+  "title": "Labor improves in the face of turmoil",
+  "published": "June 24, 1991",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "6",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC4BF215CA5E80",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "48921ede81ce14d216b359a07721fa050cf01f9cb3c8710ef523ec602bf21e72",
+  "pdfSha256": "48921ede81ce14d216b359a07721fa050cf01f9cb3c8710ef523ec602bf21e72",
+  "bodyTextFile": ".build/poll-articles/Saulwick articles/Saulwick_Age_1991-06-24_page-6.txt",
+  "bodyTextSha256": "e7f74d84b85e11d3eb52e7d3eec51f575b08d5ef4d29c534ce00365d10cca897"
+}

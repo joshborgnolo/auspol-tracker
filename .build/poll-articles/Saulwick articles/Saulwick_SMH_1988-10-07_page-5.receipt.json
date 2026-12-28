@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1988-10-07_page-5.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCF18BB03AEC80",
+  "title": "BIG DROP IN GOVT SUPPORT, POLL FINDS",
+  "published": "October 7, 1988",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "5",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCF18BB03AEC80",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "a2bb1677f4e236e660c1591c68ace822cf4e0d08580857614f0f3c5dface4134",
+  "pdfSha256": "a2bb1677f4e236e660c1591c68ace822cf4e0d08580857614f0f3c5dface4134",
+  "bodyTextFile": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1988-10-07_page-5.txt",
+  "bodyTextSha256": "9ed64cfa0716964e52726d695bd1a4d7359aa4f3b4b20092557096d58649546c"
+}

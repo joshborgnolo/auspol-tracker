@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1988-12-02_page-4.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCF107B8662BE0",
+  "title": "COALITION NOW AHEAD OF GOVT, LATEST SURVEY SAYS",
+  "published": "December 2, 1988",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "4",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCF107B8662BE0",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "ceb2aca6227045afc1f886d62437c1fcbdb354272cfb6627400afcf6535e03c0",
+  "pdfSha256": "ceb2aca6227045afc1f886d62437c1fcbdb354272cfb6627400afcf6535e03c0",
+  "bodyTextFile": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1988-12-02_page-4.txt",
+  "bodyTextSha256": "7fc91854851de8587a2e6f274380f072e0d73a44400952d7c239b4fd93e4b383"
+}

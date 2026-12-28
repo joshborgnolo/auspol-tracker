@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1988-04-05_page-3.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCF3478BE8FEF8",
+  "title": "LABOR SUPPORT SLIPS 7PC MORE",
+  "published": "April 5, 1988",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "3",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCF3478BE8FEF8",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "1ca462b141f15c8cec15a7066b2ab2ce6bfdd8781c5b1122123ec7036bfb590d",
+  "pdfSha256": "1ca462b141f15c8cec15a7066b2ab2ce6bfdd8781c5b1122123ec7036bfb590d",
+  "bodyTextFile": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1988-04-05_page-3.txt",
+  "bodyTextSha256": "2e7a181d714532508ad2085f4bf5a4a745ca614506dbe98f35f52be918e9e57e"
+}

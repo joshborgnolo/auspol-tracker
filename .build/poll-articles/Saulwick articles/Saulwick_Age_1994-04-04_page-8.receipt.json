@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Saulwick articles/Saulwick_Age_1994-04-04_page-8.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11C729DE19F33FE0",
+  "title": "Coalition increases lead over Labor",
+  "published": "April 4, 1994",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "8",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11C729DE19F33FE0",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "7942c70184e851a82cb667dbadb214b9c764d75d605a9154f81c498ae027e9c2",
+  "pdfSha256": "7942c70184e851a82cb667dbadb214b9c764d75d605a9154f81c498ae027e9c2",
+  "bodyTextFile": ".build/poll-articles/Saulwick articles/Saulwick_Age_1994-04-04_page-8.txt",
+  "bodyTextSha256": "e3dc3cd90802def6b2dddecf21a016b95dd07a72db3efccce745f4323fef5ea8"
+}

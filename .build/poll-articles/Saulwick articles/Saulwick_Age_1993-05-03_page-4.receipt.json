@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Saulwick articles/Saulwick_Age_1993-05-03_page-4.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BC46565F29B8E0",
+  "title": "Party support stable-poll",
+  "published": "May 3, 1993",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "4",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC46565F29B8E0",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "355b4b990aeac44d37222c2784e6db5ea55c57b527d72e4d75c4452682cf642d",
+  "pdfSha256": "355b4b990aeac44d37222c2784e6db5ea55c57b527d72e4d75c4452682cf642d",
+  "bodyTextFile": ".build/poll-articles/Saulwick articles/Saulwick_Age_1993-05-03_page-4.txt",
+  "bodyTextSha256": "d3f38c3b3ac457de82095da2d2cb24f1efbb5e43562cac2e3bed8eb8ab6cf25c"
+}

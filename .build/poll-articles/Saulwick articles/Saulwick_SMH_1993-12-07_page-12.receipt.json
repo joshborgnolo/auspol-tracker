@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1993-12-07_page-12.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCAFF209D739E0",
+  "title": "NO COMFORT FOR MR KEATING",
+  "published": "December 7, 1993",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "12",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCAFF209D739E0",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "e5f4a4127be302fbd06128593c3ad3a94694f468e9edd334cf0f7ae2366bbecc",
+  "pdfSha256": "e5f4a4127be302fbd06128593c3ad3a94694f468e9edd334cf0f7ae2366bbecc",
+  "bodyTextFile": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1993-12-07_page-12.txt",
+  "bodyTextSha256": "9eb88ed6fb1e8263a3fe409b740ab081443ae87d263213891cccba9d8fe1083a"
+}

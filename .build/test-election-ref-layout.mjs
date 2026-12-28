@@ -49,13 +49,13 @@ try {
     const want = { "L/NP": ref.p.lnp, ALP: ref.p.alp, GRN: ref.p.grn, ON: ref.p.onp, OTH: ref.p.oth };
     cols.party.forEach((p, i) => assert.equal(Number(cols.text[i]), want[p], `${width}px Primary: ${p} reads the record`));
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${width}px: no sideways overflow`);
-    /* the short note names undecided; the long note shows just the informal share */
+    /* both responsive notes name the informal share */
     const basis = await page.$eval(".ref-row > td.basis", (td) => {
       const shown = [...td.querySelectorAll(".basis-short,.basis-long")].find((e) => e.getClientRects().length), cast = shown.querySelector(".ref-cast");
       const r = td.getBoundingClientRect(), c = cast.getBoundingClientRect();
       return { text: shown.textContent, short: shown.classList.contains("basis-short"), lines: cast.getClientRects().length, inside: c.right <= r.right + 0.5 };
     });
-    assert.equal(basis.text, `${ref.informal.toFixed(1)}%${basis.short ? " undecided" : ""}, from a turnout of ${ref.turnout.toFixed(1)}%`, `${width}px: the responsive basis line reads informal and turnout (${basis.text})`);
+    assert.equal(basis.text, `${ref.informal.toFixed(1)}% informal, from a turnout of ${ref.turnout.toFixed(1)}%`, `${width}px: the responsive basis line reads informal and turnout (${basis.text})`);
     if (width < 1024) assert.ok(basis.lines === 1 && basis.inside, `${width}px: informal and turnout sit together inside the row`);
     /* opened: the House by state first in Primary, every line inside the screen; closed again on a second tap */
     await page.click(".ref-row > td.value");
@@ -83,6 +83,29 @@ try {
       await page.waitForFunction(() => document.body.dataset.f === "leaders");
       assert.equal(await page.$(".ref-ledger"), null, `${width}px: no election row on Leaders`);
     }
+    /* 2004 did not report One Nation separately. Its summary row and the state
+       tables carry only the parties the election record actually measured. */
+    await page.$eval("#tabs button[data-f=primary]", (b) => b.click());
+    await page.select("#cycle", "2001");
+    await page.waitForFunction(() => /^2004/.test(document.querySelector(".ref-ledger .month-title span")?.textContent || ""));
+    const ref2004 = await page.$eval(".ref-ledger", (table) => ({
+      heads: [...table.querySelectorAll(".headings .measure-head abbr")].map((el) => el.textContent),
+      parties: [...table.querySelectorAll(".ref-row > td.value[data-party]")].map((el) => el.dataset.party),
+      cells: table.querySelector(".ref-row").children.length,
+      span: table.querySelector("#d-ref > td").colSpan,
+    }));
+    for (const parties of [ref2004.heads, ref2004.parties]) assert.deepEqual(parties, ["L/NP", "ALP", "GRN", "OTH"], `${width}px: the 2004 summary omits unreported One Nation`);
+    assert.equal(ref2004.cells, ref2004.span, `${width}px: the 2004 summary and detail span the same reduced table`);
+    await page.click(".ref-row .expand");
+    const states2004 = await page.$eval("#d-ref", (detail) => {
+      const table = detail.querySelector("h3 + .scroll table.tb");
+      const heads = [...table.querySelectorAll("thead th")].map((el) => el.textContent);
+      return { heads, widths: [...table.tBodies[0].rows].map((row) => row.children.length),
+        national: [...table.tBodies[0].rows[0].cells].map((el) => el.textContent) };
+    });
+    assert.deepEqual(states2004.heads, ["", "L/NP", "ALP", "GRN", "OTH"], `${width}px: the 2004 state table also drops the One Nation column`);
+    assert.deepEqual(states2004.national, ["Australia", "46.7", "37.6", "7.2", "8.5"], `${width}px: the surviving figures retain their party columns`);
+    assert.ok(states2004.widths.every((n) => n === states2004.heads.length), `${width}px: every state row follows the reduced header`);
     /* an election before the AEC's downloads opens too, in both facets, with its notes and its source */
     await page.select("#cycle", "1958");
     await page.waitForFunction(() => /^1961/.test(document.querySelector(".ref-ledger .month-title span")?.textContent || ""));

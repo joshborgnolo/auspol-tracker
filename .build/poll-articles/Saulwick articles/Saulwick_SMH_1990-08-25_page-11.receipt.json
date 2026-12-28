@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1990-08-25_page-11.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCEB709E3C3430",
+  "title": "SUPPORT FOR COALITION KEEPS GROWING",
+  "published": "August 25, 1990",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "11",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCEB709E3C3430",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "c22e773567740a15e3bf13d4c97d92c0d5a760ef177794a2cae5cca6a5eb7c09",
+  "pdfSha256": "c22e773567740a15e3bf13d4c97d92c0d5a760ef177794a2cae5cca6a5eb7c09",
+  "bodyTextFile": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1990-08-25_page-11.txt",
+  "bodyTextSha256": "4a4da0113764f1b4ec4a989b1c5a0d988dadc77c4d20eab105947e8e7b94fd6c"
+}

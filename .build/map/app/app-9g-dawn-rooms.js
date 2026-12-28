@@ -126,7 +126,7 @@ const dmSidesUnder = () => dmNarrow() && !FS.on;
 const dmOverhead = (w) => dmNarrow() || (!dmShort() && w < 600);
 function dmRoomPads(w = Wpx) {
   const nar = dmNarrow(), q = FS.on ? FS.ins : { t: 0, r: 0, b: 0, l: 0 }, side = clamp(w * 0.14, 100, 124);
-  const p = nar ? (FS.on ? { t: 64, r: 5, b: 12, l: 5 } : { t: 96, r: 5, b: Math.max(60, dmKeyFoot() - 4), l: 5 }) : dmShort() && !FS.on ? { t: 26, r: 84, b: 8, l: 108 } : dmOverhead(w) ? { t: 68, r: 12, b: 12, l: 12 } : { t: 38, r: side, b: 14, l: side };
+  const p = nar ? (FS.on ? { t: 64, r: 5, b: 12, l: 5 } : { t: dmUp() + 96, r: 5, b: Math.max(60, dmKeyFoot() - 4), l: 5 }) : dmShort() && !FS.on ? { t: 26, r: 84, b: 8, l: 108 } : dmOverhead(w) ? { t: 68, r: 12, b: 12, l: 12 } : { t: 38, r: side, b: 14, l: side };
   return { t: p.t + q.t, r: p.r + q.r, b: p.b + q.b, l: p.l + q.l, year: FS.on && !FS.phone ? dmYearAt() : null };
 }
 // full screen's year, in the left-hand corner: where it ends, and its top. By its type size, so a room holds still while the year rolls over
@@ -259,7 +259,7 @@ function dmRoomWords(g, m, ch, geom, F, w, h, opts, drawn) {
   if (dmSidesUnder()) {
     // (level with the pill at the right: a name too long for the gap goes without its seat, and then moves over)
     if (pr.name) {
-      const x = F.X(geom.chairAt[0]), y = (dmRoomWords.y = Math.max(82, top - 12)); let half = Math.min(x, w - x) - 8;
+      const x = F.X(geom.chairAt[0]), y = (dmRoomWords.y = Math.max((FS.on ? 0 : dmUp()) + 82, top - 12)); let half = Math.min(x, w - x) - 8;
       for (const b of dmFurniture()) if (b[0] > x && b[1] < y + 3 && b[3] > y - 26) half = Math.min(half, b[0] - 4 - x);
       const full = pr.place ? `${pr.name}, ${pr.place}` : pr.name, wide = (t) => { g.font = `400 12px ${SANS}`; return g.measureText(t).width / 2; };
       const t = wide(full) <= half ? full : pr.name, at = x - Math.max(0, wide(t) - half);

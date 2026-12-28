@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1987-07-11_page-1.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCF56105943CE8",
+  "title": "NOW IT'S UP TO YOU - LAST-MINUTE POLLS NARROW THE GAP",
+  "published": "July 11, 1987",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCF56105943CE8",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "6eb305ea09da7c8a44b6734daf5bbfb40bb5f4beb67b04eaeaf9d238287af393",
+  "pdfSha256": "6eb305ea09da7c8a44b6734daf5bbfb40bb5f4beb67b04eaeaf9d238287af393",
+  "bodyTextFile": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1987-07-11_page-1.txt",
+  "bodyTextSha256": "9ca2a2f53a16b6a73d8a2a7f31ef4cc18eca16c041b2bf85a75077e642ad4226"
+}

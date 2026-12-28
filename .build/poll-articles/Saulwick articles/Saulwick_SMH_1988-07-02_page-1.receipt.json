@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1988-07-02_page-1.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCF279C37BF7C0",
+  "title": "HOWARD UNDER PRESSURE, AND HE WANTS IT THAT WAY - SYDNEY MORNING HERALD SAULWICK POLL",
+  "published": "July 2, 1988",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCF279C37BF7C0",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "131ff86c66a2f098864aba9625e3ad92323fdcf2d65af4e93085c6045f9dd283",
+  "pdfSha256": "131ff86c66a2f098864aba9625e3ad92323fdcf2d65af4e93085c6045f9dd283",
+  "bodyTextFile": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1988-07-02_page-1.txt",
+  "bodyTextSha256": "bbd29c319b85cfc525a80951360efdaf8abb0ca3dadd3f12cd4c82cc686cde5e"
+}

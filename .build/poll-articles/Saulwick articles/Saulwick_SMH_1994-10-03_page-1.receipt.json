@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1994-10-03_page-1.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCAB98DEFCA9B8",
+  "title": "DOWNER'S APPROVAL BELOW HEWSON: POLL",
+  "published": "October 3, 1994",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCAB98DEFCA9B8",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "32e654fd0422ec0f16e7f35d0f3bd85fe8cf0d50fefd3cb47f6b3227628c2c49",
+  "pdfSha256": "32e654fd0422ec0f16e7f35d0f3bd85fe8cf0d50fefd3cb47f6b3227628c2c49",
+  "bodyTextFile": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1994-10-03_page-1.txt",
+  "bodyTextSha256": "4f03a3b89875b696c33c28e187684495d11fe2be35f26205cfda26f5dbfb64c0"
+}

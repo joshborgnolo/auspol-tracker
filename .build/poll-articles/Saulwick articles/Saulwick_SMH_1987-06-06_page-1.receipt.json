@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1987-06-06_page-1.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCF5B0231E3C00",
+  "title": "SUPPORT FOR OPPOSITION HAS RISEN DRAMATICALLY - HERALD SURVEY",
+  "published": "June 6, 1987",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCF5B0231E3C00",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "c2cd4c5c6fd5b71ae4f447b9628c93f79dcdc29d06370a2748ae1b9208eb842c",
+  "pdfSha256": "c2cd4c5c6fd5b71ae4f447b9628c93f79dcdc29d06370a2748ae1b9208eb842c",
+  "bodyTextFile": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1987-06-06_page-1.txt",
+  "bodyTextSha256": "049b107911b7dc0f59705b3837e5afc74b40619b7fd5aa29de57f2df5dbf6e2b"
+}

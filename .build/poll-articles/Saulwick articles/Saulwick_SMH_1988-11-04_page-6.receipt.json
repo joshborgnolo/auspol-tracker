@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1988-11-04_page-6.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCF14A51646098",
+  "title": "LABOR LEADS COALITION BY 8 PER CENT, POLL SHOWS - SYDNEY MORNING HERALD",
+  "published": "November 4, 1988",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "6",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCF14A51646098",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "73a2a759e6517e65bb8ad2b963de2023b593b63d46f98e315c07d88938c5a075",
+  "pdfSha256": "73a2a759e6517e65bb8ad2b963de2023b593b63d46f98e315c07d88938c5a075",
+  "bodyTextFile": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1988-11-04_page-6.txt",
+  "bodyTextSha256": "73e58d26ad8e053e310b9d077be9c93dc40516744eca3ac1ba2fabbffffde759"
+}

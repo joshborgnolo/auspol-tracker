@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1987-06-18_page-8.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCF5970A804350",
+  "title": "BOTH HAWKE AND LABOR STAY AHEAD IN LATEST SURVEY",
+  "published": "June 18, 1987",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "8",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCF5970A804350",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "d8cb41bb3d855ee5aaabf7343714bde727efd476e1f3bd0e3ca7e5b5e08fb494",
+  "pdfSha256": "d8cb41bb3d855ee5aaabf7343714bde727efd476e1f3bd0e3ca7e5b5e08fb494",
+  "bodyTextFile": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1987-06-18_page-8.txt",
+  "bodyTextSha256": "46f80d681d8ed29e319273ccba00ea3340ae3bfd168e8bf3fcce2d1fcf56f7f6"
+}

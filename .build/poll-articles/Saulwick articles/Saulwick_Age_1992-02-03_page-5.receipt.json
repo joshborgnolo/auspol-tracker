@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Saulwick articles/Saulwick_Age_1992-02-03_page-5.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BC4A81694EC888",
+  "title": "Coalition parties are still well ahead of Labor - poll",
+  "published": "February 3, 1992",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "5",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC4A81694EC888",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "1c78ae66e421d1ff103870a7f1b0d63bcbe3910052448d9d4ae0886a2622f027",
+  "pdfSha256": "1c78ae66e421d1ff103870a7f1b0d63bcbe3910052448d9d4ae0886a2622f027",
+  "bodyTextFile": ".build/poll-articles/Saulwick articles/Saulwick_Age_1992-02-03_page-5.txt",
+  "bodyTextSha256": "4bdd535329805eb8ad644bb2f7ef6fd73f960a5a470fad1279caa378aef1b6df"
+}

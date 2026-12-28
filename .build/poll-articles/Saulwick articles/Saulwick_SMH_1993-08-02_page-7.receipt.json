@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1993-08-02_page-7.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCB112815C4C10",
+  "title": "FALL IN SUPPORT FOR BIG - PARTIES - SAULWICK - POLL",
+  "published": "August 2, 1993",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "7",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCB112815C4C10",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "c989dcd5f145ec6a299d0bd950f793d93db8752c1c4985f5cafd86546eecfcb9",
+  "pdfSha256": "c989dcd5f145ec6a299d0bd950f793d93db8752c1c4985f5cafd86546eecfcb9",
+  "bodyTextFile": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1993-08-02_page-7.txt",
+  "bodyTextSha256": "1a8321e59240e19ca1fcf1afce3ab6f618edb5ed686ee0d27310c7bf27fdee67"
+}

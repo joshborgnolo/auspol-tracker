@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1992-10-06_page-2.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCB55DE7161A80",
+  "title": "LABOR'S SURGE SEES IT CLOSE GAP ON COALITION - SAULWICK POLL",
+  "published": "October 6, 1992",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "2",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCB55DE7161A80",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "34c1bf0c2f90e70ecbf1cee2c22806b747bd5eb58841e608a0c176f0c7fd9b60",
+  "pdfSha256": "34c1bf0c2f90e70ecbf1cee2c22806b747bd5eb58841e608a0c176f0c7fd9b60",
+  "bodyTextFile": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1992-10-06_page-2.txt",
+  "bodyTextSha256": "61f72655a2d634206d1b0188369c05a748896d04be3c7f3d323d3114028d3fac"
+}

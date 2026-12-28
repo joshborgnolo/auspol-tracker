@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1992-09-07_page-2.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCB59044B3B470",
+  "title": "COALITION INCREASES GAP BETWEEN IT AND LABOR - SAULWICK POLL",
+  "published": "September 7, 1992",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "2",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCB59044B3B470",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "e6808f7ff4be53963321359d82f7fda11270fbbba85d0a67549aa37eeb8ed0ed",
+  "pdfSha256": "e6808f7ff4be53963321359d82f7fda11270fbbba85d0a67549aa37eeb8ed0ed",
+  "bodyTextFile": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1992-09-07_page-2.txt",
+  "bodyTextSha256": "48473ba5a89fb9c1dae31cf97fd987f29abb749db44d346cd6a2b25ff6c738ae"
+}

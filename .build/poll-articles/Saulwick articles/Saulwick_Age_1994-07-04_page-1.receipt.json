@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Saulwick articles/Saulwick_Age_1994-07-04_page-1.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11C728F666A9D7A8",
+  "title": "Downer surges ahead of Keating as preferred PM",
+  "published": "July 4, 1994",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11C728F666A9D7A8",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "8080ed9a53f7ac70c0e1c1daf4e7fdd7219e63e1e445f3cba9b327810d42b733",
+  "pdfSha256": "8080ed9a53f7ac70c0e1c1daf4e7fdd7219e63e1e445f3cba9b327810d42b733",
+  "bodyTextFile": ".build/poll-articles/Saulwick articles/Saulwick_Age_1994-07-04_page-1.txt",
+  "bodyTextSha256": "5a00ffaa5f0fdc6cdd77737c02912e3a63e94b8ab03b366d421f8148272a4502"
+}

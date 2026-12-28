@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1989-03-03_page-1.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCF02E6E6843A8",
+  "title": "SYDNEY VOTERS DUMP HAWKE - SYDNEY MORNING HERALD",
+  "published": "March 3, 1989",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCF02E6E6843A8",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "b3b25e2d535ce4b6138b0a0f319009c622e641c069357aa708fb801ed56803c2",
+  "pdfSha256": "b3b25e2d535ce4b6138b0a0f319009c622e641c069357aa708fb801ed56803c2",
+  "bodyTextFile": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1989-03-03_page-1.txt",
+  "bodyTextSha256": "0de4565d1fe500c3e90c7cc2ec0626ee98abf6382fa7762a0ee33006dfc3a5ea"
+}

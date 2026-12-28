@@ -175,6 +175,9 @@ h1{font:400 clamp(28px,7.3vw,46px)/1.06 var(--serif);letter-spacing:-.01em;margi
 .tb th:first-child,.tb td:first-child{text-align:left;font-weight:500;color:var(--ink2)}
 .tb thead th{font-weight:500;color:var(--mute);font-size:12.5px}
 .tb .g-up,.tb .g-dn{border-radius:3px;font-weight:600;color:var(--ink)}.tb .g-up{background:color-mix(in srgb,var(--c) 16%,transparent)}.tb .g-dn{background:color-mix(in srgb,var(--mute) 22%,transparent)}.tb .g-all td{color:var(--mute);font-style:normal}
+.fl-t tbody th{font-weight:500}
+.fl-t thead th{white-space:normal;vertical-align:bottom;line-height:1.25;max-width:9.5em}
+@media(max-width:24em){.fl-t :is(th,td){padding-right:7px}}
 .demo-cols .tb td:first-child{white-space:normal;min-width:7.5em}
 .demo-cols{display:grid;grid-template-columns:1fr;align-items:start;gap:20px}
 @media (min-width:700px){.demo-cols[data-cols="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}.demo-cols[data-cols="3"]{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -219,6 +222,10 @@ h1{font:400 clamp(28px,7.3vw,46px)/1.06 var(--serif);letter-spacing:-.01em;margi
 @media(max-width:700px){.tb.sg tbody td:first-child{max-width:138px;overflow:hidden;text-overflow:ellipsis}}
 .sgn{font-size:12.5px;color:var(--mute);margin-top:10px}
 .note{font-size:13.5px;color:var(--mute);margin:28px 0 0;line-height:1.5;max-width:72ch}
+/* on a phone the table's key stays; the rest opens on a tap */
+.note .nt-ph{display:none}
+@media(max-width:720px){.note .nt-ph{display:inline}.note:not(.open) .nt-wide{display:none}.note.open .nt-ph>span{display:none}.note .nt-wide{display:block;margin-top:6px}
+.note button{font:inherit;color:var(--ink);background:none;border:0;padding:6px 0;margin:-6px 0;text-decoration:underline;cursor:pointer}}
 .measure-line{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 15px;border-top:1px solid var(--rule2);padding:13px 0 9px;margin-top:22px}
 .measure-line h2{font:500 16px/1.3 var(--sans);margin:0}
 .measure-line .vote-flip{min-height:0;font:inherit}
@@ -1353,6 +1360,7 @@ function cycleForYearQuery(value){
 const termHit=(term,p,hay)=>yearRangeHit(term,p)??sampleHit(term,p)??hay().includes(term);
 const searched=(rows,terms)=>rows.filter(p=>terms.every(term=>termHit(term,p,()=>hayOf(p))));
 function undecided(p){
+  if(p.h==='AES')return 'Informal/non-voter share unreported, excluded';
   if(p.u?.label==='TBC')return 'TBC';
   if(p.u?.label==='not allowed'||p.b==='F')return /^Resolve(?: \(|$)/.test(p.h||'')?'0%, forced choice':'Forced choice';
   if(!p.u)return 'Unreported';
@@ -1361,6 +1369,7 @@ function undecided(p){
 }
 /* the same, read on its own (phones, where no column heading names it, and the opened poll) */
 function undecidedPhrase(p){
+  if(p.h==='AES')return 'Informal and non-voter share unreported, excluded';
   if(p.u?.label==='TBC')return 'Undecided TBC';
   if(p.u?.label==='not allowed'||p.b==='F')return 'No undecided (choice forced)';
   if(!p.u)return p.b==='D'?'Undecided excluded, share unreported':'Undecided share unreported';
@@ -1385,7 +1394,7 @@ function resultCells(p,parties=ORDER){
   }
   return FACETS[F].fig(p,parties).map(cell=>cell.startsWith('<td')?cell:'<td class="value other-cell">'+cell+'</td>').join('');
 }
-const facetTitle={consideration:'Voting consideration',primary:'Voting intention (%)',twopp:'Two-party preferred (%)',leaders:'Leadership ratings (%)',direction:'National direction (%)',issues:'Issue ownership (point lead)',demographics:'Demographics',seats:'Seats',confidence:'Confidence'};
+const facetTitle={consideration:'Voting consideration',primary:'Voting intention (%)',twopp:'Two-party preferred (%)',leaders:'Leadership ratings (%)',direction:'National direction (%)',issues:'Issue ownership (point lead)',demographics:'Demographics',seats:'Seats',confidence:'Confidence',prefs:'Preferences'};
 const compact=matchMedia('(max-width:64em)'),intervalSwitch=$('#intervals');
 let intervalPreference;
 function setIntervals(){
@@ -1525,7 +1534,7 @@ function seatChart(p){
 }
 function rowMarkup(p,colCount,family,parties){
   const id=esc((family?family.id+'-':'')+p.k),key=esc(p.k),house=esc(nameOf(p)),dates=dateCells(p),sample=sampleMarkup(p),sampleNow=facetSample(p);
-  const flag=/Tasmanian voters only/i.test(p.na||'')?'Tasmania only':p.na?'Outside aggregate':'';
+  const flag=/Tasmanian voters only/i.test(p.na||'')?'Tasmania only':p.h==='AES'&&p.na?'Recalled formal House first preferences, outside aggregate':p.na?'Outside aggregate':'';
   /* the client; for Newspoll the firm that ran the wave (owner's call, 20 Dec 2026: one brand, its firm by row); and how
      the poll was taken while Roy Morgan ran telephone and face-to-face polls side by side */
   const by=runBy(p),mode=/^Morgan( \(second series\))?$/.test(p.h)&&p.methodMode&&p.d>='1996-06-01'&&p.d<='1998-10-03'?p.methodMode.toLowerCase():'',
@@ -1549,15 +1558,20 @@ function refTable(e,labels,colCount,colgroup){
     src=open?`<button class="expand" type="button" aria-label="${esc(name+', '+date+(e.ledger.sen?', state and Senate results':', results by state'))}" aria-controls="d-ref" aria-expanded="false"><span class="chev" aria-hidden="true"></span>${name}</button>`
       :e.url?`<a class="ref-name" href="${esc(e.url)}" target="_blank" rel="noopener">AEC count ↗︎</a>`:'<span class="ref-name">Official count</span>';
   let cells;
+  const observed=e.ledger?.house,
+    parties=F==='primary'?ORDER.filter(k=>observed?observed.some(r=>(k==='oth'?r.rest:r.p[k])!=null):e.p[k]!=null):ORDER;
   if(F==='primary'){
+    labels=FACETS.primary.cols(parties);
+    colCount=3+labels.length;
+    colgroup=`<colgroup><col class="poll-col"><col class="date-col"><col class="sample-col">${labels.map(()=>'<col>').join('')}</colgroup>`;
     const folded=e.folded.filter(k=>ORDER.includes(k)).map(k=>FOLD_NAME[k]),
       /* the short election note names the figure because its column heading is hidden. Each figure is left off where
          the record has none; a further sentence follows a full stop and none ends the note, as the poll rows' notes end */
-      castText=[e.informal!=null?e.informal.toFixed(1)+'%':'',e.turnout!=null?'from a turnout of '+e.turnout.toFixed(1)+'%':''].filter(Boolean).join(', '),
-      castShort=[e.informal!=null?e.informal.toFixed(1)+'% undecided':'',e.turnout!=null?'from a turnout of '+e.turnout.toFixed(1)+'%':''].filter(Boolean).join(', '),
+      castText=[e.informal!=null?e.informal.toFixed(1)+'% informal':'',e.turnout!=null?'from a turnout of '+e.turnout.toFixed(1)+'%':''].filter(Boolean).join(', '),
+      castShort=[e.informal!=null?e.informal.toFixed(1)+'% informal':'',e.turnout!=null?'from a turnout of '+e.turnout.toFixed(1)+'%':''].filter(Boolean).join(', '),
       fold=(castText?' <span class="ref-cast">'+esc(castText)+'</span>':'')+(folded.length?esc('. Others include '+folded.join(' and ')):''),
       shortFold=(castShort?' <span class="ref-cast">'+esc(castShort)+'</span>':'')+(folded.length?esc('. Others include '+folded.join(' and ')):'');
-    cells=ORDER.map(k=>{
+    cells=parties.map(k=>{
       const v=e.p[k];
       if(v==null)return `<td class="value" data-party="${ABBR[k]}" style="--c:var(--${CV[k]})">${readout('<b class="number" style="--c:var(--mute)">–</b>')}</td>`;
       const [whole,fraction]=num(v).split('.');
@@ -1569,7 +1583,7 @@ function refTable(e,labels,colCount,colgroup){
       :`<span class="readout tp-pair"><b class="tp-left" style="--c:var(--alp)">${num(v)}</b><span class="tp-dash" aria-hidden="true">–</span><b class="tp-right" style="--c:var(--lnp)">${num(lnp)}</b></span>`;
     cells=[`<span class="f">${pair}</span>`,'<span class="f"></span>','<span class="f"></span>'].map(c=>'<td class="value other-cell">'+c+'</td>').join('');
   }
-  const heads=labels.map((label,i)=>`<th scope="col" class="measure-head"><span>${esc(F==='primary'&&i===labels.length-1?'Informal':label)}</span>${F==='primary'&&i<ORDER.length?`<abbr title="${esc(label)}">${ABBR[ORDER[i]]}</abbr>`:''}</th>`).join('');
+  const heads=labels.map((label,i)=>`<th scope="col" class="measure-head"><span>${esc(F==='primary'&&i===labels.length-1?'Informal':label)}</span>${F==='primary'&&i<parties.length?`<abbr title="${esc(label)}">${ABBR[parties[i]]}</abbr>`:''}</th>`).join('');
   return `<table class="ledger ref-ledger" aria-label="${esc('Election result, '+date)}">${colgroup}<thead><tr class="month-title"><th colspan="${colCount}"><h2>Election result</h2><span>${esc(e.year+' federal election, held '+(String(e.year)===e.date.slice(0,4)?fday(e.date):date))}</span></th></tr><tr class="headings"><th scope="col">Source</th><th scope="col">Election day</th><th scope="col"></th>${heads}</tr></thead><tbody><tr class="ref-row${open?' can-open':''}"><th scope="row">${src}<span class="short-date">${esc(date)}</span></th><td class="date">${esc(date)}<small>Election day</small></td><td class="sample"></td>${cells}</tr>${open?`<tr class="extra" id="d-ref" hidden><td colspan="${colCount}"></td></tr>`:''}</tbody></table>`;
 }
 /* the result row opened: the election's House primaries by state, the Senate's, and the two-party vote by state, in
@@ -1584,7 +1598,8 @@ function refOthers(rows,named){
   return inside.length?'Others include '+andList(inside.map(o=>o.party+' ('+(o.at.Aust!=null?f1(o.at.Aust)+'% nationally':andList(Object.entries(o.at).map(([s,v])=>f1(v)+'% in '+(REF_PLACE[s]||s))))+')')):'';
 }
 function refShares(rows,named,note){
-  const cols=ORDER.filter(k=>k!=='oth').concat(ORDER.includes('oth')?['oth']:[]);let gap=false;
+  const present=ORDER.filter(k=>k==='oth'?rows.some(r=>r.rest!=null):rows.some(r=>r.p[k]!=null)),
+    cols=present.filter(k=>k!=='oth').concat(present.includes('oth')?['oth']:[]);let gap=false;
   const body=rows.map(r=>`<tr><td>${esc(r.lab)}</td>${cols.map(k=>{
     let v=k==='oth'?r.rest+Object.entries(r.p).filter(([j])=>!ORDER.includes(j)).reduce((a,[,x])=>a+x,0):r.p[k];
     if(v==null){gap=true;return '<td>–</td>'}
@@ -1674,6 +1689,11 @@ function drawList(){
   const refHtml=ref?refTable(ref,labels,refColCount,`<colgroup><col class="poll-col"><col class="date-col"><col class="sample-col">${labels.map(()=>'<col>').join('')}</colgroup>`):'';
   const groups=byFamily?OFFCUTS.filter(f=>!offcutSel.value||f.id===offcutSel.value).map(f=>[f,rows.filter(p=>pairOf(p,'country',f.id))]):[[null,rows]];
   const long=started&&!byFamily&&rows.length>FIRST_ROWS;
+  /* This term's months keep a column for every party the term's polls measured, whatever the search or pollster
+     picked: a filter that leaves one figure must not turn five columns into one and move it off its party. A past
+     term's months have only the parties their listed polls measured. */
+  const partyColumnsOf=polls=>ORDER.filter(k=>polls.some(p=>measureSortValue(p,ORDER.indexOf(k))!=null));
+  const standing=['primary','demographics','seats'].includes(F)?partyColumnsOf(confAll.filter(p=>!p.cycle)):ORDER;
   for(const [family,list] of groups){
     if(family&&!list.length)continue;
     if(family)tables.push(`<section class="offcut-family" id="offcut-${family.id}" aria-labelledby="offcut-${family.id}-title"><header class="offcut-head"><h2 id="offcut-${family.id}-title">${esc(family.label)}</h2><p>${esc(family.sub)}</p></header>`);
@@ -1686,7 +1706,7 @@ function drawList(){
     }
     for(const [ym,list] of months){
       const month=monthLabel(ym),partyColumns=['primary','demographics','seats'].includes(F),
-        parties=partyColumns?ORDER.filter(k=>list.some(p=>measureSortValue(p,ORDER.indexOf(k))!=null)):ORDER,
+        parties=!partyColumns?ORDER:list.every(p=>!p.cycle)?standing:partyColumnsOf(list),
         labels=fa.cols(parties),colCount=3+labels.length;
       /* the table's name for a screen reader: its month or, once a column sorts it, that column */
       let name=columnSort?({pollster:'pollster name',date:published?'publication date':'fieldwork date',sample:'sample size'})[columnSort.key]:month;
@@ -1946,6 +1966,20 @@ function mergeSingleRows(batteries){
   }
   return out;
 }
+/* where this poll's own voters said their preferences would go, a column a contest */
+const FLOW_CONTESTS=[['co','Labor over the Coalition'],['on','Labor over One Nation'],['ln','the Coalition over One Nation']],
+  FLOW_GROUPS=[['alp','Labor'],['coal','Coalition'],['onp','One Nation'],['grn','Greens'],['oth','Others']];
+function flowsAsked(p){
+  const fl=p.fl,table=(cols,label)=>`<div class="scroll"><table class="tb fl-t" aria-label="${label}"><thead><tr><th scope="col">Voters</th>${cols.map(c=>`<th scope="col">${c[0]}</th>`).join('')}</tr></thead><tbody>${FLOW_GROUPS.filter(([g])=>cols.some(c=>c[1][g]!=null)).map(([g,name])=>`<tr><th scope="row">${name}</th>${cols.map(c=>`<td>${num(c[1][g])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  const main=FLOW_CONTESTS.filter(([id])=>fl[id]),notes=[];
+  if(fl.wt)notes.push('The poll gives its One Nation contests by area only; the figures here for all voters are this site’s weighting of the three.');
+  if(fl.est)notes.push('The figure for Coalition voters combines the two Coalition rows the poll printed.');
+  const areas=FLOW_CONTESTS.filter(([id])=>fl.by?.[id]);
+  return '<h3>Preferences (%)</h3><p>Where each party’s voters said their preferences would go.</p>'+table(main.map(([id,to])=>['To '+to,fl[id]]),'Preferences by voter group')
+    +notes.map(t=>`<p class="il-note">${t}</p>`).join('')
+    +areas.map(([id,to])=>`<h4>To ${to}, by area</h4>`+table(['Inner metro','Outer metro','Regional'].map((a,i)=>[a,fl.by[id][i]]),'Preferences to '+to+' by area')).join('')
+    +`<p class="fl-more"><a href="../preference-flows/?contest=${main.some(([id])=>id===(CONTEST==='on'?'on':'co'))?(CONTEST==='on'?'on':'co'):main[0][0]}#over" data-k="${esc(p.k)}">How these have moved ›</a></p>`;
+}
 function detail(p){
   const b=[],sec=[];
   b.push('<p>'+(p.iss?.batteries?.length||p.h==='AES'?historyIssueHeading(p):pollHeading(p))+'</p>');
@@ -1982,6 +2016,7 @@ function detail(p){
   if(tp.length||p.t!=null||p.to!=null){let s='<h3>Two-party preferred</h3><p>'+(tp.length?'Implied by the '+(p.flowYear||2025)+' election flows: '+tp.join(', ')+'.':'')+(p.t!=null?' Published: '+num(p.t)+'–'+num(Math.round((100-p.t)*10)/10)+' against the Coalition'+(p.b2?' ('+sampleBase(p.b2)+')':'')+(p.tr?' (from published '+(p.trn||'2PP+')+' of '+num(p.tr[0])+'–'+num(p.tr[1])+', assuming undecided voters split proportionally)':'')+'.':'')+(p.to!=null?' Published against One Nation: '+num(p.to)+'.':'')+'</p>';
     const y=p.yd&&(p.yd.imp||p.yd.lnp);if(y&&p.i!=null&&p.yd.imp)s+=`<p>Against the line at its fieldwork, estimated without it (${f1(p.yd.imp[0])}): ${sg(Math.round((p.i-p.yd.imp[0])*10)/10)}; the house’s lean then ${p.yd.imp[1]!=null?sg(Math.round(p.yd.imp[1]*10)/10):'–'}.</p>`;
     sec.push(['twopp',s])}
+  if(p.fl)sec.push(['prefs',flowsAsked(p)]);
   /* an opened poll's leaders: each rating under its own measure (approval or favourability, by the poll's record),
      and each preferred-PM contest by the leaders' names, never as an approval. Coupled facet records supply one wave. */
   const waveRows=p.wave?archiveRows().filter(r=>r.wave===p.wave):[p],hist=!!p.cycle,ratingDefs=hist?HIST_LEAD:LEAD,
@@ -2065,6 +2100,9 @@ function detail(p){
     sec.splice(F==='primary'&&consideration?0:sec.length,0,['consideration','<h3>Voting consideration</h3>'+readings+'<p>'+ (considerationInterval(p,Object.values(p.cons)[0],p.cons)?'Parentheses show approximate 95% credible intervals for each response, using the effective sample size and allowing for rounding.':'95% credible intervals are unavailable for this wave.')+'</p>']);
   }
   const first=sec.shift();
+  /* under two-party figures, the preferences behind them open too */
+  const flows=F==='twopp'?sec.findIndex(s=>s[0]==='prefs'):-1;
+  if(first&&flows>=0)first[1]+=sec.splice(flows,1)[0][1];
   /* what else the release asked, and the way to those questions (the site's "Public opinion" line) */
   const more=p.po?`<p class="po-line"><a href="../public-opinion/?pollster=${encodeURIComponent(p.po.h)}&amp;wave=${encodeURIComponent(p.po.w)}" data-k="${esc(p.k)}">What else this poll asked ›</a> <span>${p.po.n} question${p.po.n===1?'':'s'}: ${p.po.t.map(esc).join(', ')}</span></p>`:'';
   const historyNote=(p.historyNote?`<p>${esc(typographicText(p.historyNote))}</p>`:'')+(houseName(p.h,p.d)==='Gallup (McNair Anderson)'?`<p>${esc(GALLUP_NOTE)}</p>`:'');
@@ -2084,7 +2122,7 @@ $('#list').addEventListener('click',e=>{const row=e.target.closest('tr.ref-row.c
   if(on&&!x.firstElementChild.hasChildNodes())x.firstElementChild.innerHTML='<div class="det">'+refDetail(ref)+'</div>';
   row.classList.toggle('open',on);x.hidden=!on;btn.setAttribute('aria-expanded',String(on))});
 /* leaving for the questions: the address names this poll, so coming back opens it again */
-$('#list').addEventListener('click',e=>{const a=e.target.closest('.po-line a');if(a&&/^https?:$/.test(location.protocol))history.replaceState(null,'',location.pathname+location.search+'#p-'+encodeURIComponent(a.dataset.k))});
+$('#list').addEventListener('click',e=>{const a=e.target.closest('.po-line a,.fl-more a');if(a&&/^https?:$/.test(location.protocol))history.replaceState(null,'',location.pathname+location.search+'#p-'+encodeURIComponent(a.dataset.k))});
 tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.f===F)return;F=b.dataset.f;columnSort=null;respond();if(/^https?:$/.test(location.protocol))history.replaceState(null,'',F==='primary'?location.pathname:'?facet='+F)});
 sel.addEventListener('change',respond);
 $('#conf-pick').addEventListener('click',()=>{
@@ -2215,8 +2253,12 @@ document.addEventListener('pointerup',e=>{for(const m of menus)if(!m.popup.hidde
 fillHouses();render();arrive();started=true;addEventListener('hashchange',arrive);
 const CURRENT_NOTE='Primary vote shares are as published. Their 95% credible intervals account for effective sample size, pollster noise and rounding. A change from the same pollster’s last poll is significant when its 95% credible interval excludes zero, treating the two samples as independent. Where fieldwork overlaps, the comparison is left unclassified. Other measures marked ± show approximate 95% sampling uncertainty. n is the sample: D counts decided voters only, D+L decided voters and those leaning, A every respondent, F a forced choice with no undecided option; “eff.” is the house’s published effective sample, or “undisclosed” when it has not filed one. The 2PP is each poll’s primary votes run through the 2025 election’s preference flows (against One Nation, the site’s own) unless set to the pollster’s published figure; lean is the poll less the model’s line at its fieldwork, estimated without it.';
 function setCycleNote(){
-  $('#note').textContent=CYCLE==='current'?CURRENT_NOTE:'Historical rows keep the fieldwork, samples and source links their record carries. Historical implied two-party figures read each poll’s primary votes through the preference flows counted at the election that opened its term, not today’s flows. A poll’s lean is measured against the other houses polling around it within its term; a house’s lean is measured within that term too, never borrowed from today’s series. No consideration option is shown where the record has no consideration figures.';
+  const full=CYCLE==='current'?CURRENT_NOTE:'Historical rows keep the fieldwork, samples and source links their record carries. Historical implied two-party figures read each poll’s primary votes through the preference flows counted at the election that opened its term, not today’s flows. A poll’s lean is measured against the other houses polling around it within its term; a house’s lean is measured within that term too, never borrowed from today’s series. No consideration option is shown where the record has no consideration figures.';
+  const short=CYCLE==='current'?'n is the sample: D decided, D+L with leaners, A all, F forced choice. 2PP uses 2025 preference flows.':'2PP uses the preference flows of the election that opened each term.';
+  const note=$('#note');
+  note.innerHTML=`<span class="nt-ph"><span>${esc(short)} </span><button type="button" aria-expanded="${note.classList.contains('open')}">${note.classList.contains('open')?'Less':'More'}</button></span><span class="nt-wide">${esc(full)}</span>`;
 }
+$('#note').addEventListener('click',e=>{if(!e.target.closest('button'))return;$('#note').classList.toggle('open');setCycleNote();$('#note button').focus()});
 setCycleNote();
 /* the menu */
 const burger=$('#burger'),menu=$('#menu'),nav=$('#nav');

@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1989-12-08_page-4.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCEDA26F386100",
+  "title": "LIBERALS LOSING VOTER SUPPORT WHILE LABOR HOLDS GROUND - SYDNEY MORNING HERALD SAULWICK POLL",
+  "published": "December 8, 1989",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "4",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCEDA26F386100",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "79606afc2eebcd82d3249c13b25d4be3aa6e9801840235710042b5073fcb8420",
+  "pdfSha256": "79606afc2eebcd82d3249c13b25d4be3aa6e9801840235710042b5073fcb8420",
+  "bodyTextFile": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1989-12-08_page-4.txt",
+  "bodyTextSha256": "8347f0228104cafac8ee1cd63a7d9db0d33cb3a9c4bef347e6593f8a916aae55"
+}

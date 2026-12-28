@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1990-11-02_page-2.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCEAF6B7945908",
+  "title": "COLLAPSE IN VOTER SUPPORT FOR LABOR - THE SYDNEY MORNING HERALD SAULWICK POLL",
+  "published": "November 2, 1990",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "2",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCEAF6B7945908",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "6111bf9a9ad88466856f06fd290b11c9e3d84efc1177cbfc22b26ef38d666417",
+  "pdfSha256": "6111bf9a9ad88466856f06fd290b11c9e3d84efc1177cbfc22b26ef38d666417",
+  "bodyTextFile": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1990-11-02_page-2.txt",
+  "bodyTextSha256": "80ed49c1b9bd4397ebffec4ff2cc84f846d6aa70cd4ad6596cbe47444a2d32af"
+}

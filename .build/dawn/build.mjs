@@ -29,6 +29,8 @@ import { pollHorizon } from "./poll-horizon.mjs";
 import { electionRefs } from "./election-refs.mjs";
 import { economyData, economyMarkup } from "./economy-data.mjs";
 import { prefsData } from "./prefs-data.mjs";
+import { respondentSeries, overTime, finalErrors, onFlow } from "./respondent-data.mjs";
+import { FLOW } from "../newtracker/flows.mjs";
 import { changelogData } from "./changelog-data.mjs";
 import { disagreeData, engine as siteEngine } from "./disagree-data.mjs";
 import { decidedData } from "./decided-data.mjs";
@@ -592,11 +594,21 @@ menuThemeSwitch(document.getElementById("menu"));})();
       livingHead: (E) => E.living[0].head, livingDek: (E) => E.living[0].dek, bulkBillingHead: (E) => E.bulkBilling.head, jobsHead: (E) => E.jobs.head, businessHead: (E) => E.business.head,
       populationHead: (E) => E.population.head, pricesHead: (E) => E.prices.head[E.prices.first], pricesDek: (E) => (E.prices.first === "incomes" ? "House prices against incomes, where 100 is the long-run average" : "House prices after inflation, where 100 is 1970"), housingHead: (E) => E.housing.head.person,
       taxHead: (E) => E.tax.head.share, debtHead: (E) => E.debt.head.long, spendHead: (E) => E.spend.head.federal || E.spend.head.long, budgetHead: (E) => E.budget.head } });
+  /* preferences as respondents allocated them, against last-election flows and the counts
+     (respondent-data.mjs): for the preference flows page */
+  const csvFile = (name) => fs.readFileSync(path.resolve(HERE, "../../data", name), "utf8");
+  const RS = respondentSeries({ polls: dataFile("polls.json"), lef: dataFile("flow-lef.json"), morganPrimary: csvFile("roymorgan-primary-vote.csv"),
+    morganTpp: csvFile("roymorgan-two-party-preferred.csv"), acnielsen: csvFile("acnielsen-polls.csv"), history: dataFile("history-polls-2004-2025.json") });
   /* the preference flows page (template-prefs.html): what voters say they would do with their
      preferences, beside the site's assumptions and the counts (prefs-data.mjs) */
-  const PF = prefsData(assets, D);
+  const PF0 = prefsData(assets, D), PF = PF0 && { ...PF0, finals: finalErrors(RS), flows: overTime(RS),
+    onNow: onFlow(JSON.parse(fs.readFileSync(path.resolve(HERE, "../../model2/data/evidence.json"), "utf8")), FLOW.onp,
+      JSON.parse(fs.readFileSync(path.resolve(HERE, "../../data/onp-flow-past.json"), "utf8")).readings) };
+  if (PF) { PF.onNow.coal = PF.coal; delete PF.coal; }
   const prefsFile = !PF ? null : sunPage({ data: () => PF, dir: "preference-flows", template: "template-prefs.html",
-    fill: { newest: (P) => P.newest, driftHead: (P) => P.driftHead, recordHead: (P) => P.record.head, overHead: (P) => P.contests.find((c) => c.id === P.lead).head,
+    fill: { newest: (P) => P.newest, driftHead: (P) => P.driftHead, flowsHead: (P) => P.flows.head, flowsDek: (P) => P.flows.dek, onHead: (P) => P.onNow.head, finalsHead: (P) => P.finals.head, finalsDek: (P) => P.finals.dek,
+      recordHead: (P) => P.record.head, overHead: (P) => P.contests.find((c) => c.id === P.lead).head,
+      coalHead: (P) => P.onNow.coal.head,
       countsHead: (P) => P.contests.find((c) => c.id === P.lead).countsHead } });
   /* the change log (template-changelog.html): data/changelog.json drawn day by day (changelog-data.mjs),
      each entry's first line cut the way the main site's menu cuts it */

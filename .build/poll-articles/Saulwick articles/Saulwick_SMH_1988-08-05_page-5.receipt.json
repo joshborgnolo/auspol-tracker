@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1988-08-05_page-5.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCF22EBA599770",
+  "title": "COALITION VOTE EDGES UP",
+  "published": "August 5, 1988",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "5",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCF22EBA599770",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "73d5cbeef84594bc67ba3bd52ef005aa966209d155b99f56d215043dc41dc64e",
+  "pdfSha256": "73d5cbeef84594bc67ba3bd52ef005aa966209d155b99f56d215043dc41dc64e",
+  "bodyTextFile": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1988-08-05_page-5.txt",
+  "bodyTextSha256": "648bc434d14e6ca553a0abc1a1560959e239ed04da122fb2ca7dc9365300d295"
+}

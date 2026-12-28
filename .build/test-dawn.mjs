@@ -1064,6 +1064,13 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     for (const [, href] of menu.matchAll(/href="([^"#]+)/g))
       ok(fs.existsSync(path.join(path.dirname(r.file), dir, href, "index.html")), `the ${dir || "votes"} menu's link ${href} is a page`);
   }
+  /* respondents' own preferences: the run since 1993, the final polls and One Nation, on the flows page */
+  for (const [dir, id] of [["preference-flows", "finals"], ["preference-flows", "onflow"], ["preference-flows", "flows"]]) {
+    const page = fs.readFileSync(path.join(path.dirname(r.file), dir, "index.html"), "utf8");
+    ok(new RegExp(`<section class="sec" id="${id}"[\\s\\S]*?<h2 id="${id}-h">[^<{]+</h2>`).test(page) && page.includes(`id="${id}-svg"`), `${dir}: the respondent preferences panel, with its headline`);
+    for (const [, js] of page.matchAll(/<script>([\s\S]*?)<\/script>/g)) new vm.Script(js);
+    n++;
+  }
   /* the contact page sends to the same inbox as the site's own, as one sunrise panel with the form on its sky */
   {
     const page = fs.readFileSync(r.contact, "utf8");
@@ -1215,6 +1222,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   eq(undecidedFor({ h: "Resolve", b: "F", u: { v: 0, label: "not allowed" } }), "0%, forced choice", "Resolve shows its forced-choice zero");
   eq(undecidedFor({ h: "Resolve (pooled)", b: "F", u: { v: 0, label: "not allowed" } }), "0%, forced choice", "Resolve's quarterly subseries shows its forced-choice zero");
   eq(undecidedFor({ h: "Another house", b: "F", u: { v: 0, label: "not allowed" } }), "Forced choice", "the Resolve wording change does not leak to other houses");
+  eq(undecidedFor({ h: "AES" }), "Informal/non-voter share unreported, excluded", "AES reports its unreported informal and non-voter share instead of an undecided treatment");
   eq(undecidedFor({}), "Unreported", "an unreported undecided value is unchanged");
   eq(undecidedFor({ u: { v: null, label: "excluded" } }), "Share unreported, excluded", "a known basis whose share is unreported uses a comma");
   eq(undecidedFor({ u: { v: 5, label: "included" } }), "5%, included", "a known included share takes a comma before its basis");
@@ -1222,6 +1230,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   ok(ph.includes("esc(undecided(p)).replace('%','%'+_ci)"), "the undecided interval goes after the share and before its comma");
   eq(undecidedFor({ u: { label: "TBC" } }), "TBC", "a pending undecided value says TBC");
   const phraseFor = vm.runInNewContext(ph.slice(ph.indexOf("function undecidedPhrase(p){"), ph.indexOf("function resultCells(p")) + ";undecidedPhrase", { num: String });
+  eq(phraseFor({ h: "AES" }), "Informal and non-voter share unreported, excluded", "AES names the unreported shares excluded from its formal-vote base");
   eq(phraseFor({ u: { v: 6.5, label: "excluded" } }), "6.5% undecided excluded", "phones: an excluded share reads as one phrase");
   eq(phraseFor({ b: "D+L", u: { v: 5, label: "excluded" } }), "5% undecided excluded after leaner", "phones: a leaner question is named");
   eq(phraseFor({ b: "D+L", u: { v: null, label: "excluded" } }), "Undecided excluded after leaner, share unreported", "phones: leaner, size unreported");
@@ -1259,7 +1268,9 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
       ["1996", "Morgan", "1998-09-10", "6.5 excluded", "Morgan's telephone poll, as Finding 3125 prints it"],
       ["2007", "ACNielsen", "2008-06-14", "4 allocated", "uncommitted voters redistributed (base R)"],
       ["2010", "Newspoll", "2010-09-12", "4 excluded after leaner", "a reading taken after the leaner question"],
-      ["2022", "Resolve Strategic", "2022-12-04", "3 included", "a base that keeps the undecided in"]]) eq(said(y, firm, date), want, `past polls' undecided: ${firm} ${date}, ${why}`);
+      ["2022", "Resolve Strategic", "2022-12-04", "0 not allowed", "Resolve's forced choice, consistently with the current series"]]) eq(said(y, firm, date), want, `past polls' undecided: ${firm} ${date}, ${why}`);
+    const resolves = Object.values(cs).flatMap((c) => (c.polls || []).filter((q) => /^Resolve(?: Strategic)?(?: \(pooled\))?$/.test(q.firm)));
+    ok(resolves.length > 0 && resolves.every((q) => q.sampleBase === "F" && q.und == null && q.undShown?.v === 0 && q.undShown.label === "not allowed"), "every historical Resolve row uses the current series' forced-choice treatment");
     ok(Object.values(cs).every((c) => (c.polls || []).every((q) => q.und == null || (q.undShown && q.undShown.v === q.und))), "past polls' undecided: every printed or residual share is shown, at its own size");
     const H = JSON.parse(fs.readFileSync(path.join(A, "dawn-hist.json"), "utf8")).polls, dot = (y, date) => H[y].find((r) => r[0] === date).slice(3, 5);
     eq(dot("1946", "1947-11-15").join(), "46,50", "dots: shares that already total 100 are drawn as printed, not scaled up by the undecided");
@@ -1284,6 +1295,8 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   const pooled = PL.filter((q) => q.h === "Newspoll (pooled)");
   ok(pooled.length > 0 && pooled.every((q) => q.u?.v === null && q.u.label === "excluded"), "Newspoll pooled rows inherit the ordinary waves' undecided treatment even without a published pooled share");
   eq(undecidedFor(pooled[0]), "Share unreported, excluded", "Newspoll pooled undecided cell names its treatment beside the unreported share");
+  const resolveRows = PL.filter((q) => /^Resolve(?: \(pooled\))?$/.test(q.h));
+  ok(resolveRows.length > 0 && resolveRows.every((q) => q.b === "F" && q.u?.v === 0 && q.u.label === "not allowed" && undecidedFor(q) === "0%, forced choice"), "every current Resolve and Resolve pooled row uses forced choice");
   const keys = new Set(PL.map((q) => q.k));
   eq(keys.size, PL.length, "each poll's address is its own");
   ok(D0.polls.every((q) => keys.has(q.k)), "every chart poll's dot has a row to open");
@@ -3600,6 +3613,23 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   eq(P.movedHead({ a: "alp" }, [mv("coal", true), mv("oth", true)], true), "Coalition and other voters have all moved towards Labor since February".replace("other", "Other"), "prefs: two the same way");
   eq(P.movedHead({ a: "alp" }, [mv("coal", true), mv("oth", false)], true), "Voters’ answers have moved since February, in different directions", "prefs: two ways");
   eq(P.countsHead({ id: "on" }, [{ kind: "count" }, { kind: "est" }]), "Only one federal seat has counted Labor against One Nation", "prefs: one count");
+  eq(P.countsHead({ id: "ln" }, []), "At the 2025 federal election, only Maranoa counted the Coalition against One Nation", "prefs: the Coalition against One Nation has a count");
+  /* Maranoa's figures against the AEC's file: the one seat it has ending LNP v One Nation */
+  const tcp = fs.readFileSync(path.join(ROOT, "data", "aec-2025-tcp-flow-by-division.csv"), "utf8").split(/\r?\n/).slice(2)
+    .map((l) => l.split(",")).filter((c) => c[2] === "Maranoa" && c[4] && c[10] === "LNP");
+  const toLnp = (parties) => { const rows = tcp.filter((c) => parties.includes(c[4])); return r1(100 * rows.reduce((a, c) => a + +c[15], 0) / rows.reduce((a, c) => a + Math.round((+c[15] * 100) / +c[16]), 0)); };
+  eq(toLnp(["ALP"]), P.MARANOA.alp, "prefs: Maranoa's Labor voters");
+  eq(toLnp(["GRN"]), P.MARANOA.grn, "prefs: Maranoa's Greens voters");
+  eq(toLnp(["GRPF", "LTP", "FFP", "CYA"]), P.MARANOA.oth, "prefs: Maranoa's other voters");
+  /* Coalition voters, Labor v One Nation: the head's rules, and every count and answer on the line */
+  eq(P.coalHead(null, false, "2026-02"), "Too few polls to say whether Coalition voters have shifted", "prefs coalition: too few");
+  eq(P.coalHead(null, true, "2026-02"), "Coalition voters haven’t significantly shifted since February", "prefs coalition: no change");
+  eq(P.coalHead(mv("coal", true), true, "2026-02"), "More Coalition voters now put Labor ahead of One Nation than in February", "prefs coalition: up");
+  eq(P.coalHead(mv("coal", false), true, "2026-02"), "Fewer Coalition voters now put Labor ahead of One Nation than in February", "prefs coalition: down");
+  const coalK = on.cohorts.find((k) => k.id === "coal");
+  eq(PF.coal.points.length, coalK.counts.length + coalK.rb.length + coalK.dm.length, "prefs coalition: every reading");
+  ok(PF.coal.points.every((q, i, a) => Number.isFinite(q.x) && q.v > 0 && q.v < 100 && (!i || a[i - 1].x <= q.x)), "prefs coalition: dated and in order");
+  eq(PF.coal.used, coalK.assume, "prefs coalition: the site's figure");
   eq(P.driftHead({ v: -3, ci: 2 }, { v: 1, ci: 2.8 }), "Against the Coalition, pollsters’ own figures have moved towards the Coalition", "prefs: a clear move");
   eq(P.driftHead({ v: -1, ci: 2 }, { v: 1, ci: 2.8 }), "Pollsters’ own two-party figures haven’t clearly moved from fixed flows", "prefs: neither clear");
 

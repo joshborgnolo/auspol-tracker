@@ -12,10 +12,12 @@
      wave; none, "no group's answer has clearly changed". A contest the battery cannot test (too
      few waves) says so.
    - The counts: the 2025 count for Labor against the Coalition; against One Nation, how few federal
-     counts have tested the pairing; none for the Coalition against One Nation.
+     counts have tested the pairing; for the Coalition against One Nation, the one seat that
+     finished that way in 2025 (MARANOA).
    - The record: see histHead, below.
    - The drift: a contest's current move is said only when it clears its own 95% margin. */
 import { engine } from "./disagree-data.mjs";
+import { yearOf } from "../model2/levels.mjs";
 
 const MONF = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const r1 = (v) => Math.round(v * 10) / 10;
@@ -40,6 +42,12 @@ export const CONTESTS = [
 const COHORT = { coal: "lnp", grn: "grn", onp: "onp", oth: "oth", alp: "alp" };
 export const COHORT_NAME = { coal: "Coalition voters", grn: "Greens voters", onp: "One Nation voters", oth: "Other voters", alp: "Labor voters" };
 
+/* The one 2025 seat that finished the Coalition against One Nation: where each group's first
+   preferences ended up at the AEC's count (data/aec-2025-tcp-flow-by-division.csv), the share to
+   the LNP. Labor 9,072 of 15,675; Greens 3,258 of 5,032; the four minor parties, 4,199 of 13,015 */
+export const MARANOA = { id: "maranoa", name: "Maranoa 2025", kind: "count", d: "2025-05-03", alp: 57.9, grn: 64.7, oth: 32.3,
+  note: "The AEC’s count of the full distribution of preferences" };
+
 export function movedHead(c, moved, testable) {
   if (!testable) return "Too few polls yet to say whether these answers have moved";
   if (!moved.length) return "No group’s answer has clearly changed since the first polls";
@@ -53,7 +61,7 @@ export function movedHead(c, moved, testable) {
 }
 export function countsHead(c, bys) {
   if (c.id === "co") return "The 2025 count is the one full measure of Labor against the Coalition";
-  if (c.id === "ln") return "No count has tested the Coalition against One Nation";
+  if (c.id === "ln") return "At the 2025 federal election, only Maranoa counted the Coalition against One Nation";
   const federal = bys.filter((b) => b.kind === "count");
   return federal.length === 1 ? "Only one federal seat has counted Labor against One Nation"
     : federal.length + " federal counts have tested Labor against One Nation";
@@ -65,6 +73,27 @@ export function driftHead(co, on) {
   if (out(co)) return "Against the Coalition, pollsters’ own figures have moved " + way(co, "the Coalition");
   if (out(on)) return "Against One Nation, pollsters’ own figures have moved " + way(on, "One Nation");
   return "Pollsters’ own two-party figures haven’t clearly moved from fixed flows";
+}
+
+/* Coalition voters between Labor and One Nation, the second view of the One Nation chart: the
+   counts and the polls' answers on one time line, beside what the site assumes. No estimate is
+   drawn: nothing models this flow. The head says whether their answers have moved (the same
+   battery as the contest's chart) */
+export function coalHead(moved, testable, since) {
+  if (!testable) return "Too few polls to say whether Coalition voters have shifted";
+  if (!moved) return "Coalition voters haven’t significantly shifted since " + monthOf(since);
+  return (moved.up ? "More" : "Fewer") + " Coalition voters now put Labor ahead of One Nation than in " + monthOf(moved.ym);
+}
+export function coalView(k, testable) {
+  if (!k) return null;
+  const surveys = [...k.rb.map((w) => ({ kind: "rb", x: w.x, v: w.v, when: w.win, label: "RedBridge/Accent" })),
+    ...k.dm.map((w) => ({ kind: "dm", x: w.x, v: w.v, when: w.win, label: "DemosAU" }))];
+  if (!surveys.length) return null;
+  const first = Math.min(...surveys.map((q) => q.x));
+  const since = Math.floor(first) + "-" + String(Math.floor((first % 1) * 12) + 1).padStart(2, "0");
+  const counts = k.counts.map((q) => ({ kind: q.kind === "count" ? "count" : "est", d: q.d, x: r4(yearOf(q.d)), v: q.v,
+    label: q.name.replace(" by-election", ""), ...(q.group ? { who: q.group + " voters" } : {}) }));
+  return { head: coalHead(k.moved, testable, since), used: k.assume, points: [...counts, ...surveys].sort((a, b) => a.x - b.x) };
 }
 
 /* The counted flows at past federal elections (D.flowHistory.fed, the explainer chart's Labor v
@@ -178,28 +207,32 @@ export function prefsData(assets, base) {
   const FF = D.flowForced, T = D.flowTables, story = AP.flowStory();
   if (!FF || !story) return null;
   const x = (w) => r4(w.xm / 12);
-  const wave = (w, v) => ({ x: x(w), v, win: w.win, ...(w.n ? { n: w.n } : {}) });
+  /* k: the poll's row on the polls page (write-live.mjs dawnKey) */
+  const wave = (w, v, house) => ({ x: x(w), v, win: w.win, k: house + "-" + w.date, ...(w.n ? { n: w.n } : {}) });
   const flat = (ws) => (ws || []).map((w) => (w.all ? { ...w, ...w.all } : w));
   const E = FF.elec2025r && FF.elec2025r.all;
+  let coal = null;
   const contests = CONTESTS.map((c) => {
     const rbRows = c.id === "co" ? FF.vsCoal : c.id === "on" ? FF.vsOn : [];
     const dmRows = c.id === "co" ? FF.demos || [] : c.id === "on" ? flat(FF.demosOn) : flat(FF.lnpOn);
     const cohorts = c.cohorts.map((ck) => {
-      const rb = rbRows.filter((w) => w[ck] != null).map((w) => ({ ...wave(w, w[ck]), ...(w.estCohort === ck ? { est: 1 } : {}) }));
-      const dm = dmRows.filter((w) => w[ck] != null).map((w) => wave(w, w[ck]));
+      const rb = rbRows.filter((w) => w[ck] != null).map((w) => ({ ...wave(w, w[ck], "redbridge-accent"), ...(w.estCohort === ck ? { est: 1 } : {}) }));
+      const dm = dmRows.filter((w) => w[ck] != null).map((w) => wave(w, w[ck], "demosau-mrp"));
       /* what the site's implied figures assume for this group */
       const key = ck === "coal" ? "lnp" : ck;
       const assume = c.id === "co" ? r1(T.lnp[key] * 100) : c.id === "on" ? r1(T.onp[key] * 100) : null;
       const counts = [];
       if (c.id === "co" && E && E[ck] != null) counts.push({ id: "fed25", name: "2025 count", v: r1(E[ck]), kind: "count", note: "the 115 seats that finished Labor v Coalition" });
       if (c.id === "on") for (const b of FF.bys || []) if (b[ck] != null) counts.push({ id: b.key, name: b.label, v: b[ck], kind: b.kind, note: b.sub, group: b.lbl && b.lbl[ck] ? b.lbl[ck] : null,
-        ...(b.err ? { err: b.err[ck] } : {}) });
+        ...(b.err ? { err: b.err[ck] } : {}), d: b.date });
+      if (c.id === "ln" && MARANOA[ck] != null) counts.push({ id: MARANOA.id, name: MARANOA.name, v: MARANOA[ck], kind: MARANOA.kind, note: MARANOA.note, group: null, d: MARANOA.d });
       const moved = story.movedOf(c.id, ck);
       return { id: ck, name: COHORT_NAME[ck], party: COHORT[ck], color: PARTY[COHORT[ck]].color, hero: PARTY[COHORT[ck]].hero,
         assume, rb, dm, counts, moved: moved ? { ck, ...moved } : null };
     });
     const fits = story.ff.filter((r) => r.q === c.id);
     const moved = cohorts.map((k) => k.moved).filter(Boolean);
+    if (c.id === "on") coal = coalView(cohorts.find((k) => k.id === "coal"), fits.some((r) => r.fit));
     return { id: c.id, tab: c.tab, a: { id: c.a, name: PARTY[c.a].name, the: PARTY[c.a].the, hero: PARTY[c.a].hero, color: PARTY[c.a].color },
       r: { id: c.r, name: PARTY[c.r].name, the: PARTY[c.r].the, hero: PARTY[c.r].hero, color: PARTY[c.r].color },
       cohorts, head: movedHead(c, moved, fits.some((r) => r.fit)), countsHead: countsHead(c, FF.bys || []) };
@@ -224,6 +257,6 @@ export function prefsData(assets, base) {
   return {
     asOf: base.asOf, election: base.election, terms: base.terms, events: base.events,
     newest: newest ? "The newest are " + newest.who + "’s, polled " + newest.win + "." : "",
-    lead, contests, record: { ...initial, views }, drift, driftHead: driftHead(co && co.now, on && on.now),
+    lead, contests, coal, record: { ...initial, views }, drift, driftHead: driftHead(co && co.now, on && on.now),
   };
 }

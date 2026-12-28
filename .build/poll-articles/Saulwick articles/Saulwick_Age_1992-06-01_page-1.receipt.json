@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Saulwick articles/Saulwick_Age_1992-06-01_page-1.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BC4A1A36B829D8",
+  "title": "Support for Labor falls to 29%",
+  "published": "June 1, 1992",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC4A1A36B829D8",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "194ad0d3d4d1754f8cf288c85b78c69a838f7da3c28f63f9e7d65f4b83a9d0c5",
+  "pdfSha256": "194ad0d3d4d1754f8cf288c85b78c69a838f7da3c28f63f9e7d65f4b83a9d0c5",
+  "bodyTextFile": ".build/poll-articles/Saulwick articles/Saulwick_Age_1992-06-01_page-1.txt",
+  "bodyTextSha256": "beb7a38b739bb45e31b4b6880f84f867300d481bd65494aa933c2c3f268d4e39"
+}

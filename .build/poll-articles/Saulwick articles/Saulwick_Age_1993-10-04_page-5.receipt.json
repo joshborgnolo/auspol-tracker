@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Saulwick articles/Saulwick_Age_1993-10-04_page-5.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BC452268700530",
+  "title": "Keating and team claw their way back",
+  "published": "October 4, 1993",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "5",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC452268700530",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "00f869cafbfeadbda34d4358ff7a38bc9a56dc2e646fac0ec779efeac886cc6e",
+  "pdfSha256": "00f869cafbfeadbda34d4358ff7a38bc9a56dc2e646fac0ec779efeac886cc6e",
+  "bodyTextFile": ".build/poll-articles/Saulwick articles/Saulwick_Age_1993-10-04_page-5.txt",
+  "bodyTextSha256": "12fc123677e952483cc7e03298bf94db8c7d0078eb883e065004b87fd913f23f"
+}
