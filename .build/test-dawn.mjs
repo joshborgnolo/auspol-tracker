@@ -1259,7 +1259,9 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
       ["1996", "Morgan", "1998-09-10", "6.5 excluded", "Morgan's telephone poll, as Finding 3125 prints it"],
       ["2007", "ACNielsen", "2008-06-14", "4 allocated", "uncommitted voters redistributed (base R)"],
       ["2010", "Newspoll", "2010-09-12", "4 excluded after leaner", "a reading taken after the leaner question"],
-      ["2022", "Resolve Strategic", "2022-12-04", "3 included", "a base that keeps the undecided in"]]) eq(said(y, firm, date), want, `past polls' undecided: ${firm} ${date}, ${why}`);
+      ["2022", "Resolve Strategic", "2022-12-04", "0 not allowed", "Resolve's forced choice, consistently with the current series"]]) eq(said(y, firm, date), want, `past polls' undecided: ${firm} ${date}, ${why}`);
+    const resolves = Object.values(cs).flatMap((c) => (c.polls || []).filter((q) => /^Resolve(?: Strategic)?(?: \(pooled\))?$/.test(q.firm)));
+    ok(resolves.length > 0 && resolves.every((q) => q.sampleBase === "F" && q.und == null && q.undShown?.v === 0 && q.undShown.label === "not allowed"), "every historical Resolve row uses the current series' forced-choice treatment");
     ok(Object.values(cs).every((c) => (c.polls || []).every((q) => q.und == null || (q.undShown && q.undShown.v === q.und))), "past polls' undecided: every printed or residual share is shown, at its own size");
     const H = JSON.parse(fs.readFileSync(path.join(A, "dawn-hist.json"), "utf8")).polls, dot = (y, date) => H[y].find((r) => r[0] === date).slice(3, 5);
     eq(dot("1946", "1947-11-15").join(), "46,50", "dots: shares that already total 100 are drawn as printed, not scaled up by the undecided");
@@ -1284,6 +1286,8 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   const pooled = PL.filter((q) => q.h === "Newspoll (pooled)");
   ok(pooled.length > 0 && pooled.every((q) => q.u?.v === null && q.u.label === "excluded"), "Newspoll pooled rows inherit the ordinary waves' undecided treatment even without a published pooled share");
   eq(undecidedFor(pooled[0]), "Share unreported, excluded", "Newspoll pooled undecided cell names its treatment beside the unreported share");
+  const resolveRows = PL.filter((q) => /^Resolve(?: \(pooled\))?$/.test(q.h));
+  ok(resolveRows.length > 0 && resolveRows.every((q) => q.b === "F" && q.u?.v === 0 && q.u.label === "not allowed" && undecidedFor(q) === "0%, forced choice"), "every current Resolve and Resolve pooled row uses forced choice");
   const keys = new Set(PL.map((q) => q.k));
   eq(keys.size, PL.length, "each poll's address is its own");
   ok(D0.polls.every((q) => keys.has(q.k)), "every chart poll's dot has a row to open");

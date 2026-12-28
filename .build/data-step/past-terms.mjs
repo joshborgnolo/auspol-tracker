@@ -349,8 +349,9 @@ const withCycleYard = (polls) => {
 };
 const CYC_LANES = ["alp", "lnp", "grn", "onp", "oth", "dem", "dlp"];
 const UND_IN_FIRMS = new Set(["Essential", "Ipsos", "Dynata"]);
+const cycResolveForcedChoice = (firm) => /^Resolve(?: Strategic)?(?: \(pooled\))?$/.test(firm || "");
 const cycRowBase = (p, c) => {
-  if (p.firm === "Election" || p.alp == null || p.lnp == null) return {};
+  if (p.firm === "Election" || p.alp == null || p.lnp == null || cycResolveForcedChoice(p.firm)) return {};
   if (p.und != null) return { und: p.und };
   if (p.tppEra == null && p.oth == null && (p.grn == null || p.onp == null)) return {};
   const sum = CYC_LANES.reduce((s, k) => s + (p[k] ?? 0), 0);
@@ -447,6 +448,7 @@ for (const c of CYC_META) {
     const base = cycRowBase(p, c);
     const b = CYC_BASES[c.src + "|" + p.firm];
     const firm = cycFirmLabel(p.firm);
+    const forcedResolve = cycResolveForcedChoice(p.firm);
     if (b && p.tppEra == null && (base.und != null || base.sum != null)) notes[firm] = typeof b === "string" ? b : b.note;
     const clientFields = cycleClient(p, c), earlyGallup = earlyGallupTableSource(c.src, p.firm, p.date) || gapGallupSource(c.src, p.firm, p.date) || laterVotingSource(c.src, p.firm, p.date);
     // a saved article we publish is filed on the poll itself (imports/publish-nielsen-scans.mjs)
@@ -463,6 +465,7 @@ for (const c of CYC_META) {
       ...(p.sampleUnreported ? { sampleUnreported: true } : {}),
       ...(p.sampleBase ? { sampleBase: p.sampleBase } : {}), ...(p.published ? { published: p.published } : earlyGallup?.published ? { published: earlyGallup.published } : {}),
       ...cycHistoryMeta(p), ...cycWaveFacts(p, c), ...cycFinalMeta(p, c), ...cycSampleEvidence(p, c),
+      ...(forcedResolve ? { sampleBase: "F" } : {}),
       alp: p.alp ?? null, lnp: p.lnp ?? null, grn: p.grn ?? null,
       onp: p.onp ?? null, oth: p.oth ?? null,
       ...(p.cycleScope ? { cycleScope: p.cycleScope, seatCount: p.seatCount ?? null } : {}),
@@ -470,7 +473,11 @@ for (const c of CYC_META) {
       ...(p.dlp != null ? { dlp: p.dlp } : {}), ...(p.dem != null ? { dem: p.dem } : {}),
       ...(p.sum != null ? { sum: p.sum } : {}), ...base,
       ...(p.undBasis ? { undBasis: p.undBasis } : {}),
-      ...(() => { const place = cycUndPlace(p, base); return place ? { undShown: { v: base.und, label: place } } : {}; })(),
+      ...(() => {
+        if (forcedResolve) return { undShown: { v: 0, label: "not allowed" } };
+        const place = cycUndPlace(p, base);
+        return place ? { undShown: { v: base.und, label: place } } : {};
+      })(),
       ...(p.sourceNote || earlyGallup?.sourceNote ? { sourceNote: [p.sourceNote, earlyGallup?.sourceNote].filter(Boolean).join(" ") } : {}),
       ...(p.raw ? { raw: p.raw } : {}),
       ...(p.url ? { url: p.url } : {}), ...(p.releaseUrl ? { releaseUrl: p.releaseUrl } : {}),
