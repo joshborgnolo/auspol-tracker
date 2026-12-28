@@ -156,7 +156,7 @@ function sandbox({ q1Text = Q1_TXT, undatedQ1 = false, dropRows = ["2026-03-26",
   // the step-8/sandboxed validate on "missing or unparseable".
   for (const f of ["demographics.json", "changelog.json", "pew-econ-sentiment.json",
     "roymorgan-direction-groups.json", "sec-direction-states.json",
-    "essential-direction-groups.json", "redbridge-direction-groups.json",
+    "essential-direction-groups.json", "redbridge-direction-groups.json", "freshwater-direction-groups.json",
     "primary-history.json", "2pp-history.json", "informal-history.json",
     "booth-primary.json", "booth-tpp.json", "booth-flows.json", "macro.json"])
     fs.copyFileSync(path.join(ROOT, "data", f), path.join(sb, "data", f));
