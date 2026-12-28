@@ -836,7 +836,9 @@ let npPooledLinks = [];
 const npPooled = D.polls.filter((p) => p.pollster === "Newspoll (pooled)" && p.methodUrl == null && p.sample != null);
 if (!tailOff && !OFFLINE_ONLY && (!LEG_ONLY || LEG_ONLY === "newspoll") && npPooled.length) {
   try { npPooledLinks = await legNewspollPooled(npPooled); }
-  catch (e) { errors.push("leg newspoll-pooled: " + String(e.message).slice(0, 180)); }
+  /* a warning, not an error: Pyxis answers GitHub's runner with a web page on some days, and a look for a statement
+     that has never existed must not stop the other houses' being filed */
+  catch (e) { console.log("  warn: leg newspoll-pooled: " + String(e.message).slice(0, 180)); }
 }
 const accentLinks = !tailOff && D.polls.some((p) => p.pollster.startsWith("RedBridge/Accent") && p.methodUrl == null)
   ? legAccentLinks()

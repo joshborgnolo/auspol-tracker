@@ -66,20 +66,26 @@ try {
   fs.writeFileSync(at("site.mjs"), `globalThis.fetch = async (url) => {
     const u = String(url);
     if (u === "https://essentialreport.com.au/methodology") return new Response('<a href="${link}" target="_blank">found here</a>');
+    if (u.startsWith("https://pyxispolling.com/api.php/")) return new Response("<!DOCTYPE html><p>not today</p>");
     if (u === ${JSON.stringify(link)}) return new Response("%PDF-1.4 stand-in");
     throw new Error("not in this test: " + u);
   };\n`);
-  const run = () => {
-    const out = execFileSync(process.execPath, ["--import", at("site.mjs"), path.join(B, "extract-sampleeff.mjs"), "essential"],
+  const run = (leg) => {
+    const out = execFileSync(process.execPath, ["--import", at("site.mjs"), path.join(B, "extract-sampleeff.mjs"), leg],
       { cwd: tree, encoding: "utf8", env: { ...process.env, SAMPLEEFF_OUT: "", PATH: at("bin") + path.delimiter + process.env.PATH } });
     return { out, status: JSON.parse(out.trim().split("\n").at(-1).replace(/^SAMPLEEFF_STATUS /, "")) };
   };
-  const first = run();
+  const first = run("essential");
   assert.equal(first.status.redated, 1, first.out);
   assert.equal(first.status.methods, 1, "the statement is linked in the same run");
   for (const f of ["data/polls.json", ...DATED_STORES]) assert.equal(read(f), real(f), `${f}: exactly as it stands with the statement's dates`);
-  const second = run();
+  const second = run("essential");
   assert.equal(second.status.changed, false, "a second run changes nothing");
+  /* Pyxis lists no statement for a quarterly, so that look runs every time; the day Pyxis sends a web page instead
+     of its list, the run must still finish, or no house's statement is filed */
+  const third = run("newspoll");
+  assert.match(third.out, /warn: leg newspoll-pooled/, "the quarterly's look did run, and says it failed");
+  assert.deepEqual(third.status.errors, [], "and stops nothing else");
 } finally { fs.rmSync(tree, { recursive: true, force: true }); }
 
 /* what the updater changes, its wrapper commits */
