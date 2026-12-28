@@ -23,7 +23,7 @@ import { fileURLToPath } from "node:url";
 import { immigrationModel } from "./immigration-model.mjs";
 import { trumpModel } from "./trump-model.mjs";
 import { cohesionData, cohesionMonths } from "./cohesion-model.mjs";
-import { copyFor, switchGainStory, switchFlowDek, switchOnHead, switchOnDek, switchGainDek, switchOnNote, switchGoHead, switchGoDek, switchGoNote, switchKeptHead, switchKeptDek, switchKeptNote, switchTotalsNote, switchLatest, flowNote, leadersHead, leadersDek, leaderGroupHead, moodGroupHead, moodGroupDek, moodGroupAlone, ppmGroupHead, ppmGroupDek, leaderGroupDek, leaderGroupName, favHead, favDek, ppmHead, ppmDek, moodHead, moodDek, trustHead, trustDek, lifeHead, lifeDek, cycleChapeau, cycleStatsHtml, cycleHead, cycleDek, cycleLit, SHARE_KEYS, splitChapeau, splitHead, splitDek, spreadHead, spreadDek, cohesionHead, cohesionDek, cohesionIndexHead, cohesionIndexDek, shiftHead, shiftDek, emapChapeau, emapHead, emapSenateChapeau, opinionLede, fdate, MONF } from "./copy.mjs";
+import { copyFor, switchGainStory, switchFlowDek, switchOnHead, switchOnDek, switchGainDek, switchOnNote, switchGoHead, switchGoDek, switchGoNote, switchKeptHead, switchKeptDek, switchKeptNote, switchTotalsNote, switchLatest, flowNote, leadersHead, leadersDek, leaderGroupHead, moodGroupHead, moodGroupDek, moodGroupAlone, moodGroupWho, ppmGroupHead, ppmGroupDek, leaderGroupDek, leaderGroupName, favHead, favDek, ppmHead, ppmDek, moodHead, moodDek, trustHead, trustDek, lifeHead, lifeDek, cycleChapeau, cycleStatsHtml, cycleHead, cycleDek, cycleLit, SHARE_KEYS, splitChapeau, splitHead, splitDek, spreadHead, spreadDek, cohesionHead, cohesionDek, cohesionIndexHead, cohesionIndexDek, shiftHead, shiftDek, emapChapeau, emapHead, emapSenateChapeau, opinionLede, fdate, MONF } from "./copy.mjs";
 import { latestPollLine } from "./poll-meta.mjs";
 import { pollHorizon } from "./poll-horizon.mjs";
 import { electionRefs } from "./election-refs.mjs";
@@ -534,7 +534,7 @@ menuThemeSwitch(document.getElementById("menu"));})();
      and how far the groups' figures reach, which the columns' scale needs before they land */
   const leadL = JSON.parse(fs.readFileSync(path.join(assets, "dawn-leaders.json"), "utf8")), leadG = JSON.parse(fs.readFileSync(path.join(assets, "dawn-leader-groups.json"), "utf8")).groups;
   const leadGroups = "/" + side("dawn-leader-groups.json", "leadgroups", (g) => ({ ...g, groups: g.groups.map((x) => { const name = leaderGroupName(x.group, grpName(x.group)); return { ...x, head: leaderGroupHead(x, name), dek: leaderGroupDek(x, name, leadL.weeks), ...(x.ppm ? { ppm: { ...x.ppm, head: ppmGroupHead(x.ppm, name), dek: ppmGroupDek(x.ppm, leadL.weeks) } } : {}) }; }) }));
-  const GROUP_SETS = { age: "Age", generation: "Generation", gender: "Gender", education: "Education", state: "State/territory", location: "Rurality", housing: "Housing", language: "Language" };
+  const GROUP_SETS = { age: "Age", generation: "Generation", gender: "Gender", education: "Education", state: "State/territory", location: "Rurality", housing: "Housing", language: "Language", vote: "Party" };
   const leadMenu = (has) => Object.entries(GROUP_SETS).map(([set, label]) => ({ label, groups: leadG.filter((g) => g.set === set && has(g)).map((g) => g.group) })).filter((t) => t.groups.length);
   const leadFit = leadG.flatMap((g) => g.series.flatMap((x) => [...x.v, ...(x.to ? [] : [x.lo.at(-1), x.hi.at(-1)])]));
   const leadFile = sunPage({ asset: "dawn-leaders.json", template: "template-leaders.html", dir: "leadership-ratings",
@@ -564,7 +564,7 @@ menuThemeSwitch(document.getElementById("menu"));})();
         index: cohesion.domains.map((d, i) => cohesionIndexHead(d, col(i))),
         indexDek: cohesion.domains.map((d, i) => cohesionIndexDek(d, col(i))) };
       return { cohesion: { ...cohesion, months, heads }, head: moodHead(raw), dek: moodDek(),
-        groups: raw.groups.map((g) => { const name = grpName(g.group), alone = moodGroupAlone(g); return { ...g, head: moodGroupHead(g, name), dek: moodGroupDek(g, name, raw.weeks), ...(alone ? { alone } : {}) }; }),
+        groups: raw.groups.map((g) => { const name = grpName(g.group), alone = moodGroupAlone(g), who = moodGroupWho(g); return { ...g, head: moodGroupHead(g, name), dek: moodGroupDek(g, name, raw.weeks), ...(alone ? { alone } : {}), ...(who ? { who } : {}) }; }),
         groupMenu: Object.entries(GROUP_SETS).map(([set, label]) => ({ label, groups: raw.groups.filter((g) => g.set === set).map((g) => g.group) })).filter((t) => t.groups.length) };
     },
     markup: { questionPanels: moodQuestionPanels },

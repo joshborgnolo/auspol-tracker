@@ -7,16 +7,16 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { MAX_HALF, MIN_HOUSES, SCALES, SETS, cellsOf, coverage, fitAll, halfPoints, pollsOf, readings } from "./newtracker/direction-groups.mjs";
+import { MAX_HALF, MIN_HOUSES, PARTY_VOTERS, SCALES, SETS, cellsOf, coverage, fitAll, fitsOf, halfPoints, pollsOf, readings, sharesOf, strangeVotes, votersOf } from "./newtracker/direction-groups.mjs";
 import { gaps } from "./newtracker/leader-groups.mjs";
 import { DEMO_SHARE } from "./newtracker/demo-groups.mjs";
 import { directionTable, run as freshwater } from "./freshwater-direction-groups.mjs";
-import { EVERY_POLL, NONE_PRINTED, overdue, run as update } from "./direction-groups-update.mjs";
-import { moodGroupAlone, moodGroupHead } from "./dawn/copy.mjs";
+import { EVERY_POLL, NONE_PRINTED, WAITING, overdue, run as update } from "./direction-groups-update.mjs";
+import { moodGroupAlone, moodGroupHead, moodGroupWho } from "./dawn/copy.mjs";
 
 const ROOT = path.resolve(import.meta.dirname, ".."), read = (f) => JSON.parse(fs.readFileSync(path.join(ROOT, f), "utf8"));
 const near = (a, b, tol, msg) => assert.ok(Math.abs(a - b) <= tol, `${msg}: ${a} v ${b}`), DAY = (iso) => Math.floor(Date.parse(iso + "T00:00:00Z") / 864e5);
-const stores = Object.fromEntries(["essential", "roymorgan", "redbridge", "freshwater"].map((k) => [k, read(`data/${k}-direction-groups.json`)])), direction = read("data/polls.json").direction;
+const stores = Object.fromEntries(["essential", "roymorgan", "redbridge", "freshwater"].map((k) => [k, read(`data/${k}-direction-groups.json`)])), { direction, polls: voting } = read("data/polls.json");
 
 /* ---- Freshwater's workbooks ---- */
 const table = (over = {}) => [{}, { A: "Generally speaking, do you think that Australia is currently heading in the right direction, or the wrong direction? by CROSSBREAKS" },
@@ -61,7 +61,8 @@ const table = (over = {}) => [{}, { A: "Generally speaking, do you think that Au
 const M = read(".build/newtracker/assets/dawn-mood.json"), LAST = M.weeks.length - 1, from = M.election.date;
 const onRow = new Map(direction.map((d) => [d.pollster + "|" + d.date, d]));
 const reads = direction.filter((d) => d.date >= from).map((d) => ({ house: d.pollster, end: d.date, mid: Math.round((DAY(d.dateStart || d.date) + DAY(d.date)) / 2), n: d.sample || 1200, R: d.right, W: d.wrong, U: d.unsure }));
-const polls = pollsOf(stores), rows = readings({ polls, read: reads, from });
+const firsts = new Map(voting.map((p) => [p.pollster + "|" + p.date, p])), primary = (house, date) => firsts.get(house + "|" + date);
+const polls = pollsOf(stores), every = readings({ polls, read: reads, from, primary }), fits = fitAll(every), rows = every.filter((r) => r.balance);
 {
   for (const p of polls) if (p.date >= from) assert.ok(onRow.has(p.house + "|" + p.date), `${p.house} ${p.date} stands on a poll the site shows`);
   const r = rows.find((x) => x.house === "Freshwater" && x.date === "2026-05-15" && x.group === "55+");
@@ -71,9 +72,9 @@ const polls = pollsOf(stores), rows = readings({ polls, read: reads, from });
 }
 
 /* ---- which groups are offered ---- */
-const fits = fitAll(rows), today = DAY(M.asOf), all = { R: M.right.v[LAST], W: M.wrong.v[LAST], U: M.unsure[LAST] }, shown = new Set(M.groups.map((g) => g.group));
-for (const s of SCALES) assert.deepEqual(fits[s].settings.edges, [], s + ": the settings sit inside the grid");
-for (const g of ["Men", "Women", "18–34", "35–54", "55+"]) if (!shown.has(g)) console.warn(`  ${g} is off the mood page's menu, though Josh asked for groups there (28 Dec 2026): ${coverage(fits, SETS.find((s) => s.groups.includes(g)).id + "|" + g, today, all).why}`);
+const today = DAY(M.asOf), all = { R: M.right.v[LAST], W: M.wrong.v[LAST], U: M.unsure[LAST] }, shown = new Set(M.groups.map((g) => g.group));
+for (const s of SCALES) for (const f of [fits, fits.vote]) assert.deepEqual(f[s].settings.edges, [], s + ": the settings sit inside the grid");
+for (const g of ["Men", "Women", "18–34", "35–54", "55+", "Labor voters", "Coalition voters", "One Nation voters"]) if (!shown.has(g)) console.warn(`  ${g} is off the mood page's menu, though Josh asked for groups there (28 Dec 2026): ${coverage(fits, SETS.find((s) => s.groups.includes(g)).id + "|" + g, today, all).why}`);
 assert.ok(shown.size >= 5, "a menu worth opening: " + [...shown].join(", "));
 for (const set of SETS) for (const group of set.groups) {
   const c = coverage(fits, set.id + "|" + group, today, all), houses = Object.keys(c.houses).length;
@@ -81,6 +82,27 @@ for (const set of SETS) for (const group of set.groups) {
   else assert.ok(!c.ok || c.half > 0.85 * MAX_HALF, `${group} could be shown`);
 }
 near(halfPoints({ R: 25, W: 60, U: 15 }, 0.1, 0).right, halfPoints({ R: 25, W: 60, U: 15 }, 0.1, 0).wrong, 1e-9, "a change in the balance moves both answers alike");
+
+near(sharesOf({ R: 25, W: 60, U: 15 }, 0, 0).R, 25, 1e-9, "no gap leaves all voters' shares"); near(sharesOf({ R: 25, W: 60, U: 15 }, 1, 0).U, 15, 1e-9, "and the balance leaves unsure alone");
+
+/* ---- voters by party ---- */
+{
+  for (const p of polls) assert.deepEqual(strangeVotes(p.vote), [], `${p.house} ${p.date}: every row of its table by vote is placed`);
+  assert.deepEqual(strangeVotes({ "Trumpet of Patriots": {}, "Voted Labor 2025": {} }), ["Trumpet of Patriots"]);
+  assert.deepEqual(votersOf({ "Voted Labor 2025": { r: 60, w: 30, u: 10 }, "Other parties and candidates": { r: 1, w: 2, u: 97 } }), {}, "how people voted last time is not how they'd vote now, and the rest are no one party's");
+  const two = { Liberal: { r: 21, w: 61, u: 18 }, "CLP/LNP/Nat": { r: 11, w: 79, u: 10 } };
+  near(votersOf(two, { Lib: 13, LNP: 4, Nat: 2 })["Coalition voters"].W, (13 * 61 + 6 * 79) / 19, 1e-9, "RedBridge's two Coalition rows are one group");
+  near(votersOf(two)["Coalition voters"].W, (13 * 61 + 6 * 79) / 19, 1e-9, "with the split of the polls before where a poll prints none");
+  const party = rows.filter((r) => r.set === "vote"), at = (house, date, group) => every.find((r) => r.house === house && r.date === date && r.group === group);
+  assert.ok(!party.some((r) => r.house === "Freshwater" && r.date < "2026-03-01"), "Freshwater's tables by 2025 vote stay out");
+  for (const g of Object.keys(PARTY_VOTERS)) assert.ok(new Set(party.filter((r) => r.group === g).map((r) => r.house)).size >= 2, g + ": two pollsters or more");
+  /* wrong alone: put back through the group's own unsure share it gives the printed wrong */
+  const lib = at("Roy Morgan", "2026-09-06", "Coalition voters"), us = gaps(fits.vote.undecided.series.get("vote|Coalition voters"), fits.vote.undecided.settings, [lib.day])[0];
+  assert.equal(lib.R, null); near(sharesOf(lib.total, lib.balance.y, us.m).W, lib.W, 1e-6, "Roy Morgan's Coalition voters, from wrong alone");
+  assert.ok(lib.balance.v > lib.k * (100 / lib.W), "and it is trusted less than a poll that prints both");
+  assert.equal(at("Roy Morgan", "2026-09-06", "One Nation voters").balance, null, "where wrong takes nearly everyone it can't say how the few others split");
+  assert.ok(at("Roy Morgan", "2026-09-06", "Labor voters").R > 0, "Labor's voters have both");
+}
 
 /* ---- the written lines ---- */
 for (const g of M.groups) {
@@ -95,9 +117,10 @@ for (const g of M.groups) {
   for (const [k, K] of [["right", "R"], ["wrong", "W"]]) {
     const at = `${g.group}, ${k}`, gap = g[k].v.map((v, j) => v - M[k].v[g.i0 + j]), mean = gap.reduce((a, b) => a + b, 0) / n;
     near(gap.at(-1), g.gap[k].v, 0.11, at + ": the gap said is the gap drawn");
-    assert.ok(g.gap[k].lo < g.gap[k].v && g.gap[k].v < g.gap[k].hi && g.gap[k].hi - g.gap[k].lo < g[k].hi.at(-1) - g[k].lo.at(-1), at + ": the gap is known better than the share");
+    assert.ok(g.gap[k].lo < g.gap[k].v && g.gap[k].v < g.gap[k].hi && (g.set === "vote" || g.gap[k].hi - g.gap[k].lo < g[k].hi.at(-1) - g[k].lo.at(-1)), at + ": the gap is known better than the share");
     near(g.since[k].chg ?? g.since[k].v, g[k].v.at(-1) - g[k].v[0], 0.11, at + ": the change since the first week");
-    near(mean, mine.reduce((a, r) => a + r[K] - r.total[K], 0) / mine.length, 1.5, at + ": all voters' line plus the gap its polls print");
+    /* a party's few polls sit at their own dates and houses' levels, so its line is held to them more loosely */
+    const told = mine.filter((r) => r[K] != null); near(mean, told.reduce((a, r) => a + r[K] - r.total[K], 0) / told.length, g.set === "vote" ? 4 : 1.5, at + ": all voters' line plus the gap its polls print");
   }
 }
 /* a set that takes in everyone has to come back to everyone */
@@ -105,21 +128,21 @@ for (const id of ["gender", "age"]) { const mine = M.groups.filter((g) => g.set 
   for (const k of ["right", "wrong"]) near(mine.reduce((a, g) => a + DEMO_SHARE[g.group] * g[k].v.at(-1), 0), M[k].v[LAST], 1, `${id}, ${k}: the parts make the whole`); }
 /* one pollster left out at a time: the others say where its groups fall, inside the margin, and better than no gap would */
 const left = {};
-for (const s of SCALES) {
-  let n = 0, inside = 0, miss = 0, none = 0; const { series, settings } = fits[s], { s: spread, tau } = settings.best;
+for (const s of SCALES) for (const [who, f, least] of [["groups", fits, 100], ["parties", fits.vote, 30]]) {
+  let n = 0, inside = 0, miss = 0, none = 0; const { series, settings } = f[s], { s: spread, tau } = settings.best;
   for (const rs of series.values()) for (const h of new Set(rs.map((r) => r.house))) {
     const rest = rs.filter((r) => r.house !== h), held = rs.filter((r) => r.house === h); if (!rest.length) continue;
     gaps(rest, settings, held.map((r) => r.day)).forEach((q, i) => { const d = held[i].y - q.m; n++; miss += Math.abs(d); none += Math.abs(held[i].y); inside += Math.abs(d) <= 1.96 * Math.sqrt(q.sd ** 2 + held[i].v + spread ** 2 + tau ** 2); });
   }
-  assert.ok(n >= 100 && inside / n >= 0.88 && miss < 0.7 * none, `${s}, a pollster left out: ${n} readings, ${Math.round(100 * inside / n)}% inside, ${(miss / n).toFixed(3)} against ${(none / n).toFixed(3)}`);
-  left[s] = `${(miss / n).toFixed(3)} v ${(none / n).toFixed(3)}`;
+  assert.ok(n >= least && inside / n >= 0.88 && miss < 0.7 * none, `${who}, ${s}, a pollster left out: ${n} readings, ${Math.round(100 * inside / n)}% inside, ${(miss / n).toFixed(3)} against ${(none / n).toFixed(3)}`);
+  (left[who] ||= []).push(`${s} ${(miss / n).toFixed(3)} v ${(none / n).toFixed(3)} (${Math.round(100 * inside / n)}% of ${n} inside)`);
 }
 
 /* ---- the alarm ---- */
 {
   const st = Object.fromEntries(Object.values(EVERY_POLL).map(({ store }) => [store, stores[store]]));
-  /* the August 2026 workbook could only be fetched by the daily job, which files it */
-  assert.deepEqual(overdue({ direction, stores: st, now: Date.parse("2026-12-28") }).filter((x) => !x.startsWith("Freshwater 2026-08-26")), [], "every poll this term has its tables, or is listed as printing none");
+  assert.deepEqual(overdue({ direction, stores: st, now: Date.parse("2026-12-28") }), [], "every poll this term has its tables, or is listed as printing none or waiting on a person");
+  for (const k of WAITING) { const [house, date] = k.split("|"); assert.ok(onRow.has(k), k + ": a poll that exists"); if (stores[EVERY_POLL[house].store].waves[date]) console.warn(`  ${k} is on file now: take it off WAITING in direction-groups-update.mjs`); }
   for (const [house, { store }] of Object.entries(EVERY_POLL)) {
     const newest = Object.keys(stores[store].waves).at(-1), waves = Object.fromEntries(Object.entries(stores[store].waves).filter(([d]) => d !== newest));
     assert.ok(overdue({ direction, stores: { ...st, [store]: { waves } }, now: Date.parse("2027-01-31") }).some((x) => x.startsWith(house + " ")), house + ": a missing poll is noticed");
@@ -142,4 +165,5 @@ assert.equal(say([1, -1, 3], [0, -2, 2]), "Over-55s see the country’s directio
 const P = (...ps) => ({ polls: ps.map(([h, m]) => ({ h, m })) });
 assert.equal(moodGroupAlone(P(["A", "2026-01-01"], ["B", "2026-02-01"], ["A", "2026-03-10"], ["A", "2026-05-10"])).alone, "Only A’s polls have shown this group since February 2026.");
 assert.equal(moodGroupAlone(P(["A", "2026-01-01"], ["B", "2026-04-20"], ["A", "2026-05-01"], ["A", "2026-05-10"])), null, "not for a few weeks");
-console.log(`PASS: national direction by group – ${M.groups.length} groups shown from ${rows.length} readings; a pollster left out, balance ${left.balance}, undecided ${left.undecided}`);
+for (const g of D.groups) { const w = moodGroupWho(g); assert.deepEqual(g.who || null, w, g.group + ": the note says who a party's voters are"); assert.equal(!!w, g.set === "vote"); if (w) assert.ok(w.short.length <= 80 && w.tiny.length <= 42, w.short); }
+console.log(`PASS: national direction by group – ${M.groups.length} groups shown from ${rows.length} readings; a pollster left out: ${Object.entries(left).map(([k, v]) => k + " " + v.join(", ")).join("; ")}`);

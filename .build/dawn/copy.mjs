@@ -257,6 +257,16 @@ export function moodGroupAlone(g) {
   const when = monthYear(other.m.slice(0, 7));
   return { alone: "Only " + last.h + "’s polls have shown this group since " + when + ".", since: "Since " + when + ", only " + last.h + "’s polls." };
 }
+/* a party's voters are a different crowd at each poll, unlike an age group's: said first in the chart's note, `short` and
+   `tiny` for what a phone's three lines and a small phone's one have room for */
+export function moodGroupWho(g) {
+  if (g.set !== "vote") return null;
+  const party = g.group.replace(/ voters$/, ""), the = (party === "Labor" || party === "One Nation" ? "" : "the ") + party;
+  return { long: Cap(party) + " voters are the people who said they’d vote for " + the + " when each poll was taken. That crowd changes over a term, so a line can move because people switched parties, as well as because minds changed."
+      + (g.polls.some((p) => p.r == null) ? " Roy Morgan prints only the wrong-track share for them." : ""),
+    short: "Who backs each party changes, so lines also move as people switch parties.",
+    tiny: "Lines also move as people switch parties." };
+}
 /* trust reads in tenths, from the nearer side (the owner's wording for 27.4: "Fewer than three in
    ten"): "Fewer than" the ten above from the half-way point up, else "More than" the ten below, and
    "About" within half a point of either */

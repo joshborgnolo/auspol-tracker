@@ -2,7 +2,7 @@ export const dawnOptionLabel=s=>/^(?:NSW|Vic|Qld|SA|WA|ACT\/NT\/Tas|TAFE|English
 
 /* the menus' words (the owner's list, Dec 2026): each group as it reads after "Among", then the short form a closed
    menu shows when its line can't hold that on a phone; the options' values stay the data's own labels */
-export const GRP_WORDS = {"Gen Z":["Gen Zers"],"Gen X":["Gen Xers"],"18–34":["18–34s"],"35–54":["35–54s"],"55+":["over-55s"],
+export const GRP_WORDS = {"Labor voters":["Labor voters"],"Coalition voters":["Coalition voters"],"One Nation voters":["One Nation voters"],"Greens voters":["Greens voters"],"Gen Z":["Gen Zers"],"Gen X":["Gen Xers"],"18–34":["18–34s"],"35–54":["35–54s"],"55+":["over-55s"],
   "Own outright":["outright homeowners","outright owners"],"Mortgage":["mortgage holders"],"Renting":["renters"],
   "Inner metro":["inner-metro voters","inner metro"],"Outer metro":["outer-metro voters","outer metro"],"Provincial":["provincial voters","provincial"],"Rural":["rural voters"],
   "Full time":["full-time workers","full-timers"],"Part time":["part-time workers","part-timers"],"Retired":["retirees"],
