@@ -219,6 +219,8 @@ const byHouse = {};
    overdue. The newest one per house is kept aside for that. */
 const provLast = {};
 for (const p of POLLS) {
+  // figures printed within another analysis are no release of this series
+  if (p.reprint) continue;
   if (p.provisional) {
     if (!provLast[p.pollster] || p.date > provLast[p.pollster].date) provLast[p.pollster] = p;
     continue;

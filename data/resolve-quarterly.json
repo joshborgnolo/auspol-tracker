@@ -1,5 +1,5 @@
 {
-  "_about": "Resolve Political Monitor pooled quarters and their source-native subgroup tables. waves holds the current (2026) releases ingested by the site's NO_AGG poll rows. historicalWaves, noStandaloneArticle and rollingAnalysis preserve source evidence without entering the ordinary vote, group or leadership aggregates. Independents, United Australia and Others are distinct. No residual-derived figures.",
+  "_about": "Built by .build/extract-resolve-quarterly.mjs. Resolve Political Monitor quarterly pooled aggregates and complete published Datawrapper demographic tables; unpublished national primary cells are null rather than reconstructed from rounded monthly rows. Read by demographics.mjs; NO_AGG poll rows.",
   "waves": [
     {
       "id": "2026-q1",
@@ -268,13 +268,13 @@
       "sample": 5228,
       "moe": 1.4,
       "total": {
-        "alp": null,
-        "lnp": null,
-        "grn": null,
-        "onp": null,
+        "alp": 35,
+        "lnp": 39,
+        "grn": 11,
+        "onp": 4,
         "uap": null,
-        "ind": null,
-        "oth": null
+        "ind": 8,
+        "oth": 4
       },
       "preferredPm": {
         "alb": null,
@@ -5512,6 +5512,7 @@
         "notes": [
           "Apr–May prose block; not Apr–Jun."
         ],
+        "block": "2026-apr-may",
         "native": {
           "layout": "proofs",
           "phrases": [
@@ -5539,6 +5540,7 @@
         "notes": [
           "Apr–May prose block; not Apr–Jun."
         ],
+        "block": "2026-apr-may",
         "native": {
           "layout": "proofs",
           "phrases": [
@@ -5566,6 +5568,7 @@
         "notes": [
           "Apr–May prose block; not Apr–Jun."
         ],
+        "block": "2026-apr-may",
         "native": {
           "layout": "proofs",
           "phrases": [
@@ -5593,6 +5596,7 @@
         "notes": [
           "Apr–May prose block; not Apr–Jun."
         ],
+        "block": "2026-apr-may",
         "native": {
           "layout": "proofs",
           "phrases": [
@@ -5620,6 +5624,7 @@
         "notes": [
           "Apr–May prose block; not Apr–Jun."
         ],
+        "block": "2026-apr-may",
         "native": {
           "layout": "proofs",
           "phrases": [
@@ -5647,6 +5652,7 @@
         "notes": [
           "Apr–May prose block; not Apr–Jun."
         ],
+        "block": "2026-apr-may",
         "native": {
           "layout": "proofs",
           "phrases": [
@@ -5674,6 +5680,7 @@
         "notes": [
           "Apr–May prose block; not Apr–Jun."
         ],
+        "block": "2026-apr-may",
         "native": {
           "layout": "proofs",
           "phrases": [

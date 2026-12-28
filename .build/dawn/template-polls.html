@@ -691,6 +691,11 @@ function mapHistory(source,cycle){
         start:p.dateStart||null,historyNote:[p.sampleEffNote,p.sourceNote||((src.notes||{})[p.firm]||null)].filter(Boolean).join(' '),cycle:cycleYear,
         ...(p.noAggWhy?{na:p.noAggWhy}:{})});
     }
+    /* a house's quarterly releases, each already one whole row */
+    for(const q of src.quarterlies||[]){
+      const {url,published,c,historyNote,na,...row}=q;
+      rows.push({...sourceMeta({url,published,client:c,dateStart:row.start}),...row,...(na?{na}:{}),historyNote,cycle:cycleYear});
+    }
     (src.approval||[]).forEach((p,i)=>{
       const meta=metaFor(p.firm,p.date),
         rating=(net,split)=>typeof net==='number'||split?{...(typeof net==='number'?{net}:{}),...(split||{})}:null,
@@ -1073,7 +1078,7 @@ function issuePriorityHeading(p,mode=ISSUE_MODE){
 }
 
 const FACETS={
-  primary:{label:'Primary',rows:()=>archiveRows().filter(p=>consideration?p.cons:p.p&&Object.keys(p.p).length),cols:(parties=ORDER)=>[...parties.map(k=>NAME[k]),consideration?'Response':'Undecided'],
+  primary:{label:'Primary',rows:()=>archiveRows().filter(p=>consideration?p.cons:p.p&&Object.values(p.p).some(v=>v!=null)),cols:(parties=ORDER)=>[...parties.map(k=>NAME[k]),consideration?'Response':'Undecided'],
     hay:p=>consideration&&p.cons?ranges(p).map(([shares,label])=>label+' '+Object.values(shares).join(' ')).join(' '):ORDER.map(k=>num(p.p[k])).join(' ')},
   twopp:{label:'2PP',rows:()=>archiveRows().filter(p=>LANES()?p[tpKeyOf('lnp')]!=null||p[tpKeyOf('on')]!=null:p[tpKey()]!=null),
     cols:()=>LANES()?['2PP','Lean','House lean','2PP','Lean','House lean']:['Labor v '+(CONTEST==='lnp'?'Coalition':'One Nation'),'Lean','House lean'],

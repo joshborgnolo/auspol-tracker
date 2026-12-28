@@ -21,10 +21,14 @@ export function buildPpm(date, firm) {
     if (opp != null) s[oppKey(p.oppName)] = opp;
     if (han != null) s.hanson = han;
     if (kind === "2pmp") s.label = "Two-PM preferred";
-    s.unc = Math.max(0, Math.round(100 - (alb + (opp || 0) + (han || 0))));
+    /* what is left over is "unsure" only where every name asked about has its share */
+    if (alb != null && opp != null) s.unc = Math.max(0, Math.round(100 - (alb + opp + (han || 0))));
     return s;
   };
   const sets = [contest(p.alb, p.opp, p.han)];
+  // a row that says a name's share was not printed: the printed unsure figure or none, and three names are three
+  if (p.partial) { if (p.und != null) sets[0].unc = p.und; else delete sets[0].unc; }
+  if (p.threeWay) sets[0].label = "three-way PPM";
   if (Array.isArray(p.extra)) {
     for (const c of p.extra) sets.push(contest(c.alb, c.opp ?? null, c.hanson ?? c.han ?? null, c.kind ?? null));
   }

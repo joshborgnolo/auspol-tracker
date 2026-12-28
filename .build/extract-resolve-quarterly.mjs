@@ -142,13 +142,15 @@ export async function run(overrides = {}) {
     throw new Error(`${storeWave.date}: live quarterly figures differ from the existing store`);
   const waves = [...reconciledPrevious.filter((w) => w.date !== storeWave.date), storeWave]
     .sort((a, b) => a.date.localeCompare(b.date));
+  // the historical catalogue shares this file: keep every key this run does not write
   const store = {
+    ...previous,
     _about: "Built by .build/extract-resolve-quarterly.mjs. Resolve Political Monitor quarterly pooled aggregates and complete published Datawrapper demographic tables; unpublished national primary cells are null rather than reconstructed from rounded monthly rows. Read by demographics.mjs; NO_AGG poll rows.",
     waves,
   };
   const out = JSON.stringify(store, null, 2) + "\n";
   const existed = doc.polls.some((p) => p.pollster === POLLSTER && p.date === wave.date);
-  const ppmRecord = { date: wave.date, firm: POLLSTER, ...storeWave.preferredPm, extra: null };
+  const ppmRecord = { date: wave.date, firm: POLLSTER, ...storeWave.preferredPm, extra: null, partial: true, threeWay: true };
   const existingPpm = (doc.ppm || []).find((p) => p.firm === POLLSTER && p.date === wave.date);
   let ppmCorrected = false;
   if (existingPpm && JSON.stringify(existingPpm) !== JSON.stringify(ppmRecord)) {

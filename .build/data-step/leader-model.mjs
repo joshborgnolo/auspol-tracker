@@ -8,7 +8,7 @@ import {
 import { houseKey as splitHouse } from "../extract-leader-splits.mjs";
 import { fitPrimary, stepOf as pmStep } from "../newtracker/primary-model.mjs";
 import { HOUSE_RENAMES } from "../newtracker/house-renames.mjs";
-import { ROOT, D, JUR, ELECTIONS, ppm, apprAgg, cycleAppr, metricOf, mx, dx, r1, r2, ELECTION, LATEST_ISO, MONTHS } from "./polls.mjs";
+import { ROOT, D, JUR, ELECTIONS, ppmAgg as ppm, apprAgg, cycleAppr, metricOf, mx, dx, r1, r2, ELECTION, LATEST_ISO, MONTHS } from "./polls.mjs";
 import { rowN, eraOf, POLL_BY_KEY } from "./averages.mjs";
 import { apprHE, ppmN, leaderMonths, leaderNow, leaderLead } from "./leaders.mjs";
 import { MS_MONTH, CYC_META } from "./cycles.mjs";

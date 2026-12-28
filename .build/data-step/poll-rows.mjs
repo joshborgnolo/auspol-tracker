@@ -10,6 +10,7 @@ import {
 import { midMs, impFields, whoAt } from "./averages.mjs";
 import { effByKey, ydOf, pydOf } from "./poll-footprints.mjs";
 import { ldYard, buildAppr } from "./leaders.mjs";
+import { QUARTERLY_NOW } from "./quarterly-rows.mjs";
 import { DIR_BY, directionOnlyPolls } from "./direction.mjs";
 import { ISS_BY, issuesOnlyPolls } from "./issue-waves.mjs";
 import { buildPpm, buildAlt, build3cp, primaryOf, alpNOf, RELEASE_HUB, REPORT_OVERVIEW, undecidedOf, chgByKey } from "./poll-parts.mjs";
@@ -341,6 +342,9 @@ export const individualPolls = POLLS.map((p) => {
     ...(p.seats ? { seats: seatsOut(p.seats) } : {}),
     // the vote by group and the vote-switching rates, for the CSV export
     ...(DEMO_BY_POLL.has(p.date + "|" + p.pollster) ? { grp: DEMO_BY_POLL.get(p.date + "|" + p.pollster) } : {}),
+    ...(p.reprint ? { reprint: true } : {}),
+    // a quarterly release's group tables, listed on its own row and read by nothing else
+    ...(QUARTERLY_NOW.has(p.date + "|" + p.pollster) ? { dem: QUARTERLY_NOW.get(p.date + "|" + p.pollster) } : {}),
     // single-territory readings for the ACT/NT/Tas view (§5c; display-only)
     ...(SOLO_BY_POLL.has(p.date + "|" + p.pollster) ? { solo: SOLO_BY_POLL.get(p.date + "|" + p.pollster) } : {}),
     ...(VS_BY_POLL.has(p.date + "|" + p.pollster) ? { sw: VS_BY_POLL.get(p.date + "|" + p.pollster) } : {}),

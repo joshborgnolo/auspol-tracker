@@ -357,6 +357,7 @@ if (!JUR && PRIMM && TPM) {
         if (q[key]) o[key] = q[key];
       }
       if (q.grp) o.grp = { d: q.grp.d || {}, v: (q.grp.v || []).map((v) => (v ? v.map((x) => (x == null ? null : r1(x))) : null)), ...(q.grp.n ? { n: q.grp.n } : {}), ...(q.grp.t ? { t: q.grp.t } : {}), ...(q.grp.gn ? { gn: q.grp.gn } : {}), ...(q.grp.ge ? { ge: q.grp.ge } : {}), ...(q.grp.sample != null ? { sample: q.grp.sample } : {}), ...(q.grp.sampleEff != null ? { sampleEff: q.grp.sampleEff } : {}), ...(q.grp.r ? { r: q.grp.r } : {}), ...(q.grp.note ? { note: q.grp.note } : {}), ...(q.grp.src ? { src: q.grp.src } : {}), ...(q.grp.ar ? { ar: q.grp.ar } : {}), ...(q.grp.sg ? { sg: q.grp.sg } : {}) };
+      if (q.dem) o.dem = q.dem;
       if (q.links && q.links.length) o.links = q.links.map((l) => ({ k: l.k, t: l.t, href: l.href, ...(l.pending ? { pending: 1 } : {}), ...(l.title ? { title: l.title } : {}) }));
       else if (q.url) o.links = [{ k: "release", t: "The release", href: q.url }];
       if (q.iss?.links?.length) {
@@ -846,7 +847,7 @@ if (!JUR && LDM && PRIMM && TPM) {
 if (!JUR) {
   try {
     const rel = {};
-    for (const q of individualPolls.concat(directionOnlyPolls || [], (issuesOnlyPolls || []).filter((p) => !p.noAgg))) {
+    for (const q of individualPolls.filter((p) => !p.reprint).concat(directionOnlyPolls || [], (issuesOnlyPolls || []).filter((p) => !p.noAgg))) {
       const d = String(q.published || q.released || "").slice(0, 10);
       if (/^\d{4}-\d{2}-\d{2}$/.test(d)) (rel[q.pollster] ||= new Set()).add(d);
     }

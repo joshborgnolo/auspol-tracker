@@ -229,6 +229,8 @@ export const noAggNoteFor = (p) => NO_AGG_NOTE[p.pollster] || (p.noAgg != null ?
     ? "DemosAU has confirmed that its regular polls\u2019 respondents are included in its MRPs, so its MRPs stay out of all aggregates to avoid double-counting the same people."
     : "This model\u2019s fieldwork dates span those of " + p.pollster.replace(/ \(MRP\)$/, "") + "\u2019s regular polls, which already count. " + p.pollster.replace(/ \(MRP\)$/, "") + " does not say whether its regular polls\u2019 respondents are included in this MRP sample, so it stays out of all aggregates on the assumption of double-counting.") : undefined);
 export const ppm = D.ppm;
+/* what every preferred-PM average and model reads: a no-aggregate house's rows stay on their polls only */
+export const ppmAgg = D.ppm.filter((p) => !NO_AGG_HOUSES.has(p.firm));
 /* Leader satisfaction the fallback filed (D.fallbackApproval) joins the
    approval rows on the same terms as fallbackPolls above, but on its own:
    a house's canonical VI row can land without its leadership (the cloud

@@ -2,7 +2,7 @@
    votes. */
 import { outOfNationalScope } from "../cycle-scope.mjs";
 import { FLOW_LEF, impliedLefAlp2pp } from "../newtracker/flows.mjs";
-import { D, ELECTIONS, ppm, apprAgg, cyclePolls, cycleAppr, metricOf, r1, r2, LATEST_ISO, fillSeries } from "./polls.mjs";
+import { D, ELECTIONS, ppmAgg as ppm, apprAgg, cyclePolls, cycleAppr, metricOf, r1, r2, LATEST_ISO, fillSeries } from "./polls.mjs";
 import { share2pp, ddays, houseEffectsFor, heV, eraOf, agg2ppSynth, agg2ppSynthOn, aggPrimary } from "./averages.mjs";
 import { ppmN, leaderNow, ppmMarginNow, ppmHMarginNow } from "./leaders.mjs";
 import { synthNow } from "./latest.mjs";
