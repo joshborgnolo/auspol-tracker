@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1991-09-16_page-4.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCC76356DACCB0",
+  "title": "COALITION INCREASES LEAD, DEMOCRATS HOLDING FIRM - THE SYDNEY MORNING HERALD SAULWICK POLL",
+  "published": "September 16, 1991",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "4",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCC76356DACCB0",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "912a6e3be96e4c189262f7ad44cb8d243a2b933aed1e30806612acf0b3933cfa",
+  "pdfSha256": "912a6e3be96e4c189262f7ad44cb8d243a2b933aed1e30806612acf0b3933cfa",
+  "bodyTextFile": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1991-09-16_page-4.txt",
+  "bodyTextSha256": "e253fab133dafca87b2e6b5b48aa6144bd5b51230c9cad5934a921104f644955"
+}

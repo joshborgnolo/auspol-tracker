@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1991-02-08_page-6.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCC8D1467ACC58",
+  "title": "SURVEY SHOWS LABOR VOTE STILL LOW - SAULWICK POLL",
+  "published": "February 8, 1991",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "6",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCC8D1467ACC58",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "f952b3037cbb3e714e684d62ceba8e93b915c7eaa1b97135789aac38d6b1eb94",
+  "pdfSha256": "f952b3037cbb3e714e684d62ceba8e93b915c7eaa1b97135789aac38d6b1eb94",
+  "bodyTextFile": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1991-02-08_page-6.txt",
+  "bodyTextSha256": "90771402f50a4fe0d06a2f13df3ff230c4bffc27b7ebc2e139372f58d09729c1"
+}

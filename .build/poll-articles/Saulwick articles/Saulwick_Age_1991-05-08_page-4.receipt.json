@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Saulwick articles/Saulwick_Age_1991-05-08_page-4.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BC4C0A2E9794F0",
+  "title": "Democrats gain on main parties",
+  "published": "May 8, 1991",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "4",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC4C0A2E9794F0",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "16c0edb327817f822d58d2f89155fcc8f082f8c4492d4865c952cd4cceee313d",
+  "pdfSha256": "16c0edb327817f822d58d2f89155fcc8f082f8c4492d4865c952cd4cceee313d",
+  "bodyTextFile": ".build/poll-articles/Saulwick articles/Saulwick_Age_1991-05-08_page-4.txt",
+  "bodyTextSha256": "b955d5b2f6eabee090bfe5fd5accf4d0137a09f0219578faf77546e8c636a3b9"
+}

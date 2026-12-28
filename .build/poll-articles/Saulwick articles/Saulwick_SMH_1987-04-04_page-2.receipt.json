@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1987-04-04_page-2.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCF62F2C290DC0",
+  "title": "LABOR BOUNCES BACK, LIBS SLIDE",
+  "published": "April 4, 1987",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "2",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCF62F2C290DC0",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "8a29b20bde2b42b7681d1c2d67e47cedeb55bc5de7aa28f7464be409a733b888",
+  "pdfSha256": "8a29b20bde2b42b7681d1c2d67e47cedeb55bc5de7aa28f7464be409a733b888",
+  "bodyTextFile": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1987-04-04_page-2.txt",
+  "bodyTextSha256": "22a59619a7baaf7fd92e03562ca1bf66637c3ea3b0b58d1560f8dfa0e389fbe9"
+}

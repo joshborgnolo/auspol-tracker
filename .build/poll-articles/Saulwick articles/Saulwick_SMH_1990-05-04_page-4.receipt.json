@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1990-05-04_page-4.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCEC326CB22768",
+  "title": "FEW REGRET LABOR WIN - SYDNEY MORNING HERALD SAULWICK POLL",
+  "published": "May 4, 1990",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "4",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCEC326CB22768",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "ca3105e006c52e47b46ee6c68e660b4bc797f46953e1d9a8989116381e65f73e",
+  "pdfSha256": "ca3105e006c52e47b46ee6c68e660b4bc797f46953e1d9a8989116381e65f73e",
+  "bodyTextFile": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1990-05-04_page-4.txt",
+  "bodyTextSha256": "661433c36af7289e635ecd766016ec47b1f995f93349673be7b00ef92c7f0150"
+}

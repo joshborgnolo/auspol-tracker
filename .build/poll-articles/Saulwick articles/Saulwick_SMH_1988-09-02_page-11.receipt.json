@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1988-09-02_page-11.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCF1E0F9F07178",
+  "title": "LABOR WIDENS LEAD OVER LIBS",
+  "published": "September 2, 1988",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "11",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCF1E0F9F07178",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "441db77a6854a5508a7358dc81f08723acce3355813dea0fe37234fcc32f7c98",
+  "pdfSha256": "441db77a6854a5508a7358dc81f08723acce3355813dea0fe37234fcc32f7c98",
+  "bodyTextFile": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1988-09-02_page-11.txt",
+  "bodyTextSha256": "9ca73137d80bf06d2829f7451193d14d94f7eaba45fa8b7ace0137126521951d"
+}

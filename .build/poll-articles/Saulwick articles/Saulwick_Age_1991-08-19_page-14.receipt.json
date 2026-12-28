@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Saulwick articles/Saulwick_Age_1991-08-19_page-14.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BC4BDFAE366220",
+  "title": "Coalition keeps ahead of Labor with steady loyalties",
+  "published": "August 19, 1991",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "14",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC4BDFAE366220",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "0323b7102f1f6698b284e5932059677e15954bd7f5d48bd469cc6d06d701c14a",
+  "pdfSha256": "0323b7102f1f6698b284e5932059677e15954bd7f5d48bd469cc6d06d701c14a",
+  "bodyTextFile": ".build/poll-articles/Saulwick articles/Saulwick_Age_1991-08-19_page-14.txt",
+  "bodyTextSha256": "e19437ac5caca46dfb4965374e5d9243b78f5def4a4b08b540d79afd00c22cc7"
+}

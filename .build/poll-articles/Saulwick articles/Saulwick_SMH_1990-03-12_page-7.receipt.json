@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1990-03-12_page-7.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCECA531427170",
+  "title": "COALITION NIBBLES AT LABOR'S - LEAD - THE SYDNEY MORNING HERALD SAULWICK - POLL",
+  "published": "March 12, 1990",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "7",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCECA531427170",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "def69a8347e957a2fa6378bcc79ba2b93ebaef0040d4da1e004cea2144e69d8c",
+  "pdfSha256": "def69a8347e957a2fa6378bcc79ba2b93ebaef0040d4da1e004cea2144e69d8c",
+  "bodyTextFile": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1990-03-12_page-7.txt",
+  "bodyTextSha256": "dedb85c0f1c02da615565a8556d49069b8fb51a2841222a55935c9be87f61b7d"
+}

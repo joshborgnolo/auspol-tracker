@@ -35847,9 +35847,75 @@
     },
     {
       "house": "Saulwick",
+      "end": "1987-03-29",
+      "field": "published",
+      "value": "1987-04-04"
+    },
+    {
+      "house": "Saulwick",
+      "end": "1987-05-31",
+      "field": "published",
+      "value": "1987-06-06"
+    },
+    {
+      "house": "Saulwick",
+      "end": "1987-05-31",
+      "field": "start",
+      "value": "1987-05-23"
+    },
+    {
+      "house": "Saulwick",
+      "end": "1987-07-01",
+      "field": "published",
+      "value": "1987-07-02"
+    },
+    {
+      "house": "Saulwick",
+      "end": "1987-07-06",
+      "field": "published",
+      "value": "1987-07-07"
+    },
+    {
+      "house": "Saulwick",
+      "end": "1987-07-06",
+      "field": "sample",
+      "value": 1000
+    },
+    {
+      "house": "Saulwick",
       "end": "1987-07-10",
       "field": "sample",
       "value": 1586
+    },
+    {
+      "house": "Saulwick",
+      "end": "1987-09-02",
+      "field": "published",
+      "value": "1987-09-05"
+    },
+    {
+      "house": "Saulwick",
+      "end": "1987-09-02",
+      "field": "start",
+      "value": "1987-09-01"
+    },
+    {
+      "house": "Saulwick",
+      "end": "1987-12-01",
+      "field": "published",
+      "value": "1987-12-03"
+    },
+    {
+      "house": "Saulwick",
+      "end": "1987-12-01",
+      "field": "start",
+      "value": "1987-11-30"
+    },
+    {
+      "house": "Saulwick",
+      "end": "1988-02-02",
+      "field": "published",
+      "value": "1988-02-05"
     },
     {
       "house": "Saulwick",
@@ -35874,6 +35940,126 @@
       "end": "1988-03-09",
       "field": "start",
       "value": "1988-03-07"
+    },
+    {
+      "house": "Saulwick",
+      "end": "1988-03-30",
+      "field": "published",
+      "value": "1988-04-05"
+    },
+    {
+      "house": "Saulwick",
+      "end": "1988-03-30",
+      "field": "start",
+      "value": "1988-03-29"
+    },
+    {
+      "house": "Saulwick",
+      "end": "1988-06-28",
+      "field": "published",
+      "value": "1988-07-01"
+    },
+    {
+      "house": "Saulwick",
+      "end": "1988-06-28",
+      "field": "sample",
+      "value": 1000
+    },
+    {
+      "house": "Saulwick",
+      "end": "1988-06-28",
+      "field": "start",
+      "value": "1988-06-27"
+    },
+    {
+      "house": "Saulwick",
+      "end": "1988-08-31",
+      "field": "published",
+      "value": "1988-09-02"
+    },
+    {
+      "house": "Saulwick",
+      "end": "1988-08-31",
+      "field": "start",
+      "value": "1988-08-30"
+    },
+    {
+      "house": "Saulwick",
+      "end": "1988-11-02",
+      "field": "published",
+      "value": "1988-11-04"
+    },
+    {
+      "house": "Saulwick",
+      "end": "1988-11-02",
+      "field": "sample",
+      "value": 1000
+    },
+    {
+      "house": "Saulwick",
+      "end": "1988-11-02",
+      "field": "start",
+      "value": "1988-10-31"
+    },
+    {
+      "house": "Saulwick",
+      "end": "1988-11-30",
+      "field": "published",
+      "value": "1988-12-02"
+    },
+    {
+      "house": "Saulwick",
+      "end": "1989-03-01",
+      "field": "published",
+      "value": "1989-03-03"
+    },
+    {
+      "house": "Saulwick",
+      "end": "1989-03-01",
+      "field": "start",
+      "value": "1989-02-27"
+    },
+    {
+      "house": "Saulwick",
+      "end": "1989-04-05",
+      "field": "published",
+      "value": "1989-04-07"
+    },
+    {
+      "house": "Saulwick",
+      "end": "1989-05-03",
+      "field": "published",
+      "value": "1989-05-05"
+    },
+    {
+      "house": "Saulwick",
+      "end": "1989-05-03",
+      "field": "start",
+      "value": "1989-05-01"
+    },
+    {
+      "house": "Saulwick",
+      "end": "1989-08-02",
+      "field": "published",
+      "value": "1989-08-04"
+    },
+    {
+      "house": "Saulwick",
+      "end": "1989-10-09",
+      "field": "published",
+      "value": "1989-10-11"
+    },
+    {
+      "house": "Saulwick",
+      "end": "1989-10-09",
+      "field": "start",
+      "value": "1989-10-02"
+    },
+    {
+      "house": "Saulwick",
+      "end": "1989-11-01",
+      "field": "published",
+      "value": "1989-11-03"
     },
     {
       "house": "Saulwick",
@@ -35931,9 +36117,171 @@
     },
     {
       "house": "Saulwick",
+      "end": "1990-03-09",
+      "field": "published",
+      "value": "1990-03-12"
+    },
+    {
+      "house": "Saulwick",
+      "end": "1990-03-09",
+      "field": "sample",
+      "value": 1000
+    },
+    {
+      "house": "Saulwick",
+      "end": "1990-03-23",
+      "field": "published",
+      "value": "1990-03-24"
+    },
+    {
+      "house": "Saulwick",
       "end": "1990-03-23",
       "field": "sample",
       "value": 2000
+    },
+    {
+      "house": "Saulwick",
+      "end": "1990-05-02",
+      "field": "published",
+      "value": "1990-05-04"
+    },
+    {
+      "house": "Saulwick",
+      "end": "1990-08-02",
+      "field": "published",
+      "value": "1990-08-03"
+    },
+    {
+      "house": "Saulwick",
+      "end": "1990-08-02",
+      "field": "start",
+      "value": "1990-07-30"
+    },
+    {
+      "house": "Saulwick",
+      "end": "1990-08-22",
+      "field": "published",
+      "value": "1990-08-25"
+    },
+    {
+      "house": "Saulwick",
+      "end": "1990-09-06",
+      "field": "published",
+      "value": "1990-09-07"
+    },
+    {
+      "house": "Saulwick",
+      "end": "1991-02-06",
+      "field": "published",
+      "value": "1991-02-08"
+    },
+    {
+      "house": "Saulwick",
+      "end": "1991-02-06",
+      "field": "start",
+      "value": "1991-02-04"
+    },
+    {
+      "house": "Saulwick",
+      "end": "1991-04-02",
+      "field": "published",
+      "value": "1991-04-05"
+    },
+    {
+      "house": "Saulwick",
+      "end": "1991-07-17",
+      "field": "published",
+      "value": "1991-07-22"
+    },
+    {
+      "house": "Saulwick",
+      "end": "1991-08-15",
+      "field": "published",
+      "value": "1991-08-19"
+    },
+    {
+      "house": "Saulwick",
+      "end": "1991-09-12",
+      "field": "published",
+      "value": "1991-09-16"
+    },
+    {
+      "house": "Saulwick",
+      "end": "1991-10-24",
+      "field": "published",
+      "value": "1991-10-28"
+    },
+    {
+      "house": "Saulwick",
+      "end": "1991-10-24",
+      "field": "start",
+      "value": "1991-10-23"
+    },
+    {
+      "house": "Saulwick",
+      "end": "1992-01-30",
+      "field": "published",
+      "value": "1992-02-03"
+    },
+    {
+      "house": "Saulwick",
+      "end": "1992-04-03",
+      "field": "published",
+      "value": "1992-04-06"
+    },
+    {
+      "house": "Saulwick",
+      "end": "1992-05-28",
+      "field": "published",
+      "value": "1992-06-01"
+    },
+    {
+      "house": "Saulwick",
+      "end": "1992-05-28",
+      "field": "start",
+      "value": "1992-05-27"
+    },
+    {
+      "house": "Saulwick",
+      "end": "1992-07-02",
+      "field": "published",
+      "value": "1992-07-06"
+    },
+    {
+      "house": "Saulwick",
+      "end": "1992-07-30",
+      "field": "published",
+      "value": "1992-08-03"
+    },
+    {
+      "house": "Saulwick",
+      "end": "1992-07-30",
+      "field": "start",
+      "value": "1992-07-29"
+    },
+    {
+      "house": "Saulwick",
+      "end": "1992-09-03",
+      "field": "published",
+      "value": "1992-09-07"
+    },
+    {
+      "house": "Saulwick",
+      "end": "1992-10-02",
+      "field": "published",
+      "value": "1992-10-06"
+    },
+    {
+      "house": "Saulwick",
+      "end": "1992-10-29",
+      "field": "published",
+      "value": "1992-11-02"
+    },
+    {
+      "house": "Saulwick",
+      "end": "1992-12-02",
+      "field": "published",
+      "value": "1992-12-07"
     },
     {
       "house": "Saulwick",
@@ -35961,6 +36309,24 @@
     },
     {
       "house": "Saulwick",
+      "end": "1993-01-28",
+      "field": "published",
+      "value": "1993-02-01"
+    },
+    {
+      "house": "Saulwick",
+      "end": "1993-01-28",
+      "field": "sample",
+      "value": 1000
+    },
+    {
+      "house": "Saulwick",
+      "end": "1993-01-28",
+      "field": "start",
+      "value": "1993-01-27"
+    },
+    {
+      "house": "Saulwick",
       "end": "1993-02-10",
       "field": "published",
       "value": "1993-02-12"
@@ -35968,8 +36334,146 @@
     {
       "house": "Saulwick",
       "end": "1993-03-12",
+      "field": "published",
+      "value": "1993-03-13"
+    },
+    {
+      "house": "Saulwick",
+      "end": "1993-03-12",
       "field": "sample",
       "value": 1000
+    },
+    {
+      "house": "Saulwick",
+      "end": "1993-03-31",
+      "field": "published",
+      "value": "1993-04-02"
+    },
+    {
+      "house": "Saulwick",
+      "end": "1993-04-28",
+      "field": "published",
+      "value": "1993-05-03"
+    },
+    {
+      "house": "Saulwick",
+      "end": "1993-06-02",
+      "field": "published",
+      "value": "1993-06-07"
+    },
+    {
+      "house": "Saulwick",
+      "end": "1993-06-30",
+      "field": "published",
+      "value": "1993-07-05"
+    },
+    {
+      "house": "Saulwick",
+      "end": "1993-07-28",
+      "field": "published",
+      "value": "1993-08-02"
+    },
+    {
+      "house": "Saulwick",
+      "end": "1993-09-01",
+      "field": "sample",
+      "value": 1000
+    },
+    {
+      "house": "Saulwick",
+      "end": "1993-09-28",
+      "field": "published",
+      "value": "1993-10-04"
+    },
+    {
+      "house": "Saulwick",
+      "end": "1993-10-27",
+      "field": "published",
+      "value": "1993-11-01"
+    },
+    {
+      "house": "Saulwick",
+      "end": "1993-12-01",
+      "field": "published",
+      "value": "1993-12-06"
+    },
+    {
+      "house": "Saulwick",
+      "end": "1994-02-02",
+      "field": "published",
+      "value": "1994-02-07"
+    },
+    {
+      "house": "Saulwick",
+      "end": "1994-02-02",
+      "field": "start",
+      "value": "1994-02-01"
+    },
+    {
+      "house": "Saulwick",
+      "end": "1994-03-02",
+      "field": "published",
+      "value": "1994-03-07"
+    },
+    {
+      "house": "Saulwick",
+      "end": "1994-03-02",
+      "field": "start",
+      "value": "1994-03-01"
+    },
+    {
+      "house": "Saulwick",
+      "end": "1994-03-30",
+      "field": "published",
+      "value": "1994-04-04"
+    },
+    {
+      "house": "Saulwick",
+      "end": "1994-06-01",
+      "field": "published",
+      "value": "1994-06-06"
+    },
+    {
+      "house": "Saulwick",
+      "end": "1994-06-01",
+      "field": "start",
+      "value": "1994-05-31"
+    },
+    {
+      "house": "Saulwick",
+      "end": "1994-07-27",
+      "field": "published",
+      "value": "1994-08-01"
+    },
+    {
+      "house": "Saulwick",
+      "end": "1994-07-27",
+      "field": "start",
+      "value": "1994-07-26"
+    },
+    {
+      "house": "Saulwick",
+      "end": "1994-08-31",
+      "field": "published",
+      "value": "1994-09-02"
+    },
+    {
+      "house": "Saulwick",
+      "end": "1994-08-31",
+      "field": "start",
+      "value": "1994-08-30"
+    },
+    {
+      "house": "Saulwick",
+      "end": "1994-09-28",
+      "field": "published",
+      "value": "1994-10-03"
+    },
+    {
+      "house": "Saulwick",
+      "end": "1994-09-28",
+      "field": "start",
+      "value": "1994-09-27"
     },
     {
       "house": "Spectre Strategy",

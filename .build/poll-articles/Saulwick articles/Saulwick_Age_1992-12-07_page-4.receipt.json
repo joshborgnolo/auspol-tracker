@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Saulwick articles/Saulwick_Age_1992-12-07_page-4.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BC492F49B64460",
+  "title": "Victoria, and women, push federal ALP ahead in poll",
+  "published": "December 7, 1992",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "4",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC492F49B64460",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "5fd8c64a5782f41113e5b3db8a955765545b16f8450aa5c2a50c9dad00511677",
+  "pdfSha256": "5fd8c64a5782f41113e5b3db8a955765545b16f8450aa5c2a50c9dad00511677",
+  "bodyTextFile": ".build/poll-articles/Saulwick articles/Saulwick_Age_1992-12-07_page-4.txt",
+  "bodyTextSha256": "49d42f65623e520edc2c5067465f384c7b71135655db666e5bb9086fa35050b8"
+}

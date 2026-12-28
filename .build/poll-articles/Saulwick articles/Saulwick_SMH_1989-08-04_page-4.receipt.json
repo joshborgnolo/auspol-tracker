@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1989-08-04_page-4.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCEEBB4D1A3F80",
+  "title": "ALP WINS BACK VOTER SUPPORT, POLL SHOWS - SYDNEY MORNING HERALD SAULWICK POLL",
+  "published": "August 4, 1989",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "4",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCEEBB4D1A3F80",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "64ca00ad7b9336d3cadb79f4039d17037b433ffdab53de40d0b5743155261075",
+  "pdfSha256": "64ca00ad7b9336d3cadb79f4039d17037b433ffdab53de40d0b5743155261075",
+  "bodyTextFile": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1989-08-04_page-4.txt",
+  "bodyTextSha256": "16bd576eb6fbff7b76c7af3d17501db9fd208540241a53fe50dfee2fec06277e"
+}

@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1989-11-03_page-1.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCEDECA3F55A50",
+  "title": "LABOR DIVIDED AS LIBS SURGE",
+  "published": "November 3, 1989",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCEDECA3F55A50",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "4b1672f1554566bf12c7a633cc8751320b7f66de62de6772d3c346a8c36d2b0d",
+  "pdfSha256": "4b1672f1554566bf12c7a633cc8751320b7f66de62de6772d3c346a8c36d2b0d",
+  "bodyTextFile": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1989-11-03_page-1.txt",
+  "bodyTextSha256": "c36a056014dcb7ec87a0371e68e0448f03dfe3884700d8f48a25a6c3a7426f76"
+}

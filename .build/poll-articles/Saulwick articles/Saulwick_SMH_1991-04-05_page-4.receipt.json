@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1991-04-05_page-4.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCC878DFBE3880",
+  "title": "COALITION SURGES AHEAD OF LABOR - SAULWICK POLL",
+  "published": "April 5, 1991",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "4",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCC878DFBE3880",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "39b7805686ce3d2fe77aadb6054a2d6433c831b47d2652b1cc05357ac29403c5",
+  "pdfSha256": "39b7805686ce3d2fe77aadb6054a2d6433c831b47d2652b1cc05357ac29403c5",
+  "bodyTextFile": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1991-04-05_page-4.txt",
+  "bodyTextSha256": "f14821096174f6e4bd0ad80578a470a64923da233662a75ad060a1e6bf2854c2"
+}

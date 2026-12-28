@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1989-04-08_page-35.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCEFD7D2B75608",
+  "title": "LITTLE JOY FOR HOWARD IN POLL FIGURES",
+  "published": "April 8, 1989",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "35",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCEFD7D2B75608",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "2f37a7dffa1915ce5598efb103055e4e77449a5b01643f15e370c4356d0a461f",
+  "pdfSha256": "2f37a7dffa1915ce5598efb103055e4e77449a5b01643f15e370c4356d0a461f",
+  "bodyTextFile": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1989-04-08_page-35.txt",
+  "bodyTextSha256": "decde71ffecc9188da455db73caa6059806230aeb09ad7de00c05d3783798329"
+}

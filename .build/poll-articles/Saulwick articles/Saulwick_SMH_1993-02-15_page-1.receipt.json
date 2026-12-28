@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1993-02-15_page-1.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCB25A6885EAA8",
+  "title": "ALP STRUGGLING IN LATEST POLLS",
+  "published": "February 15, 1993",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCB25A6885EAA8",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "f46651ad201ea86fc04fcfc1fcc01eed374179f1bba72b7bc7e0e36a6c7c2f9d",
+  "pdfSha256": "f46651ad201ea86fc04fcfc1fcc01eed374179f1bba72b7bc7e0e36a6c7c2f9d",
+  "bodyTextFile": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1993-02-15_page-1.txt",
+  "bodyTextSha256": "b4f04e10261b18b483c1b76444c2455f9f067c85b19456b57e4a3ae6c61ae65f"
+}

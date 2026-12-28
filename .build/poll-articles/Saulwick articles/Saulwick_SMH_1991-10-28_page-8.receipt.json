@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1991-10-28_page-8.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCC71AAAD23050",
+  "title": "ALP STILL TRAILS AS COALITION DROPS POINT",
+  "published": "October 28, 1991",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "8",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCC71AAAD23050",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "ccaa13ea80cb4baf7f15a7b7bf27b111c73d0281cc8b2aca0a7c0aee49cd1054",
+  "pdfSha256": "ccaa13ea80cb4baf7f15a7b7bf27b111c73d0281cc8b2aca0a7c0aee49cd1054",
+  "bodyTextFile": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1991-10-28_page-8.txt",
+  "bodyTextSha256": "c007c09fe2b03978f4e59a3389c0fd216f7bc611cc5dfe9aecd7803335a28a90"
+}

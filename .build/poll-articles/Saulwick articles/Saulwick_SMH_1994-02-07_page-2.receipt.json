@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1994-02-07_page-2.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCAD4A9A25B5D8",
+  "title": "OPPOSITION SLIDES IN THE POPULARITY STAKES - THE SYDNEY MORNING HERALD SAULWICK POLL",
+  "published": "February 7, 1994",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "2",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCAD4A9A25B5D8",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "5e57efa033e67fe503fc6bd47998c27ce5c5ea37f976552394f879c78569bb8c",
+  "pdfSha256": "5e57efa033e67fe503fc6bd47998c27ce5c5ea37f976552394f879c78569bb8c",
+  "bodyTextFile": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1994-02-07_page-2.txt",
+  "bodyTextSha256": "f941eb1f2a848045608c37ec7fa3ff0d8fae7a4b086bb1e8353b2917378be699"
+}

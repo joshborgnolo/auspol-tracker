@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Saulwick articles/Saulwick_Age_1992-04-06_page-1.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BC4A4662560A00",
+  "title": "Labor under Keating slashes coalition lead",
+  "published": "April 6, 1992",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC4A4662560A00",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "886e4033c271bb44657ffb5308f1f5122359fc89183c8c417b72d70b64e7d78f",
+  "pdfSha256": "886e4033c271bb44657ffb5308f1f5122359fc89183c8c417b72d70b64e7d78f",
+  "bodyTextFile": ".build/poll-articles/Saulwick articles/Saulwick_Age_1992-04-06_page-1.txt",
+  "bodyTextSha256": "c5822e5c854fdd91f101716f9cc35582803be83fa894d8239fee1ba836344948"
+}

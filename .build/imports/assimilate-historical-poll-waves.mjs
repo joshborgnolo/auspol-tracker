@@ -62,7 +62,20 @@ const REDATED_PUBLICATION = new Map([
   ["historical:1974:1973-10-15:McNair Anderson", { was: "1973-10-22", now: "1973-10-21" }],
   // a July poll, quoted in October
   ["historical:1974:1973-07-15:McNair Anderson", { was: "1973-10-22", now: null }],
+  // the Herald's own release came three days before the Canberra Times quoted it
+  ["historical:1990:1989-10-09:Saulwick", { was: "1989-10-14", now: "1989-10-11" }],
 ]);
+// details a later-read report states that the wave's first evidence did not
+const ADDED_DETAIL = new Map([
+  ["historical:1990:1989-10-09:Saulwick", { dateStart: "1989-10-02" }],
+  ["historical:1996:1993-09-01:Saulwick", { sample: 1000 }],
+]);
+const detailed = (wave) => {
+  const add = ADDED_DETAIL.get(wave.poll.sourceId);
+  if (!add) return wave;
+  for (const [key, value] of Object.entries(add)) assert.ok(wave.poll[key] == null || wave.poll[key] === value, `${wave.poll.sourceId}: ${key}`);
+  return { ...wave, poll: { ...wave.poll, ...add } };
+};
 const redated = (wave) => {
   const r = REDATED_PUBLICATION.get(wave.poll.sourceId);
   if (!r) return wave;
@@ -113,7 +126,7 @@ function withoutOurRows(D) {
 
 export function generateHistoricalManifest(D, { writeNativeProofs = false } = {}) {
   const result = replayHistoricalEvidence(withoutOurRows(D), { writeNativeProofs });
-  const waves = result.assembly.waves.map(completed).map(redated).sort((a, b) => a.poll.date.localeCompare(b.poll.date) || a.poll.firm.localeCompare(b.poll.firm));
+  const waves = result.assembly.waves.map(completed).map(redated).map(detailed).sort((a, b) => a.poll.date.localeCompare(b.poll.date) || a.poll.firm.localeCompare(b.poll.firm));
   const keys = new Set();
   for (const wave of waves) {
     const key = `${Number(wave.poll.sourceId.split(":")[1])}|${rowKey(wave.poll)}`;

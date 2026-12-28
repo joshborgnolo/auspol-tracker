@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Saulwick articles/Saulwick_Age_1993-04-02_page-10.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BC46917B106C20",
+  "title": "Labor support firm but coalition slips",
+  "published": "April 2, 1993",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "10",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC46917B106C20",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "4f555f065e3784d48424f3535e9a9fca65c31e12695572c0ba598e9e0e724a62",
+  "pdfSha256": "4f555f065e3784d48424f3535e9a9fca65c31e12695572c0ba598e9e0e724a62",
+  "bodyTextFile": ".build/poll-articles/Saulwick articles/Saulwick_Age_1993-04-02_page-10.txt",
+  "bodyTextSha256": "38160c94912f22139259d3b890924924deddb0e58f36729a2a5922f3d7115460"
+}

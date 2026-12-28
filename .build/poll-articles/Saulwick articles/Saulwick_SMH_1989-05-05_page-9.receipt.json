@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1989-05-05_page-9.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCEF99E01689E0",
+  "title": "POLL PUTS GOVT AHEAD OF OPPOSITION - SAULWICK POLL",
+  "published": "May 5, 1989",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "9",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCEF99E01689E0",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "5ccb6701cf5896c5b04d64563ba5d81785a920ea9dee2d32b38ebe0e7aeee408",
+  "pdfSha256": "5ccb6701cf5896c5b04d64563ba5d81785a920ea9dee2d32b38ebe0e7aeee408",
+  "bodyTextFile": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1989-05-05_page-9.txt",
+  "bodyTextSha256": "4deed03299abf723b2a144f5f1f418d93476c70fcb1ccbdf8d4f4f7fd6077087"
+}

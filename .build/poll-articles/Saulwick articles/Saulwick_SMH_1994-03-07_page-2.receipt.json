@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1994-03-07_page-2.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCAD1969B356B8",
+  "title": "COALITION AHEAD BUT SUPPORT SLIPS - THE SYDNEY MORNING HERALD SAULWICK POLL",
+  "published": "March 7, 1994",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "2",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCAD1969B356B8",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "e3e1a2a0da9585e6671a00a654259e20b682a6ec72539704a4ef849c2443e4ad",
+  "pdfSha256": "e3e1a2a0da9585e6671a00a654259e20b682a6ec72539704a4ef849c2443e4ad",
+  "bodyTextFile": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1994-03-07_page-2.txt",
+  "bodyTextSha256": "d1d52eff7db57ab30f0ef639302cd376e3827c8fef061d32832609ea33eca537"
+}

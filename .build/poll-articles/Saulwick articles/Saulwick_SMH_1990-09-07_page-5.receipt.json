@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1990-09-07_page-5.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCEB5A2B0C0500",
+  "title": "SUPPORT FOR GOVT PLUNGES TO 30% - THE SYDNEY MORNING HERALD SAULWICK POLL",
+  "published": "September 7, 1990",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "5",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCEB5A2B0C0500",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "d7424f44192d3eabedb9656da624a0fb1562925852cc36edb6601af74a88ec83",
+  "pdfSha256": "d7424f44192d3eabedb9656da624a0fb1562925852cc36edb6601af74a88ec83",
+  "bodyTextFile": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1990-09-07_page-5.txt",
+  "bodyTextSha256": "a516845ec585a1450409b931268e3d283d139116369f439c67b952a63eb8dac2"
+}

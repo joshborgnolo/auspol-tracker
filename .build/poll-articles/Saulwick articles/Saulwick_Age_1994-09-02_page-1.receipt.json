@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Saulwick articles/Saulwick_Age_1994-09-02_page-1.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11C7286E107783E0",
+  "title": "Downer's support plummets",
+  "published": "September 2, 1994",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11C7286E107783E0",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "e5fa6554ed7a459aff13767a7c371d03d647f690f2a781ae6ea1e02fe38ba847",
+  "pdfSha256": "e5fa6554ed7a459aff13767a7c371d03d647f690f2a781ae6ea1e02fe38ba847",
+  "bodyTextFile": ".build/poll-articles/Saulwick articles/Saulwick_Age_1994-09-02_page-1.txt",
+  "bodyTextSha256": "a863973e231744b8eea9115453c1736a7ea0c0fca0f5065bb4053f7a3b2d22f8"
+}

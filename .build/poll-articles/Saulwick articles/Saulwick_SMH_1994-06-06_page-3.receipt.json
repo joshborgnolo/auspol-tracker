@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1994-06-06_page-3.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCAC73C488BC70",
+  "title": "DOWNER OUTSTRIPS KEATING IN PM POLL - SAULWICK POLL",
+  "published": "June 6, 1994",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "3",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCAC73C488BC70",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "c15efe0dba98da570c7494724a6bac2b79227e181fff52219b432574bdb3a930",
+  "pdfSha256": "c15efe0dba98da570c7494724a6bac2b79227e181fff52219b432574bdb3a930",
+  "bodyTextFile": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1994-06-06_page-3.txt",
+  "bodyTextSha256": "db3c7f6901ebee8b69a9d70fbaf414b9b5117893c44522009a8b849385cee2ab"
+}

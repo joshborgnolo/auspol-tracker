@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1990-08-03_page-4.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCEB972127D2D0",
+  "title": "COALITION TAKES 12% LEAD OVER ALP - THE SYDNEY MORNING HERALD SAULWICK POLL",
+  "published": "August 3, 1990",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "4",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCEB972127D2D0",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "564f6876021be7e304cbd6b8b8862aa4943ed13cb9f2bfba6d53cd364a62b7dc",
+  "pdfSha256": "564f6876021be7e304cbd6b8b8862aa4943ed13cb9f2bfba6d53cd364a62b7dc",
+  "bodyTextFile": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1990-08-03_page-4.txt",
+  "bodyTextSha256": "23dc4ffcaca4577601f02e947902c74b65266133da81c0d94f1eebd8ec6c35b5"
+}

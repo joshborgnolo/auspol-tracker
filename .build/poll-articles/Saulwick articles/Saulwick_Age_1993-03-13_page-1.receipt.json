@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Saulwick articles/Saulwick_Age_1993-03-13_page-1.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BC46B9637AB7C8",
+  "title": "Last poll puts Labor in lead",
+  "published": "March 13, 1993",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC46B9637AB7C8",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "1530e7507473daa9a79acd5b4583d32d3065c259661da6d615d3c1d0d512f9e2",
+  "pdfSha256": "1530e7507473daa9a79acd5b4583d32d3065c259661da6d615d3c1d0d512f9e2",
+  "bodyTextFile": ".build/poll-articles/Saulwick articles/Saulwick_Age_1993-03-13_page-1.txt",
+  "bodyTextSha256": "9c7111c904c2a6f6969f027ac1c2281fcf7ea10d20213fd2071e6323d9aa833a"
+}

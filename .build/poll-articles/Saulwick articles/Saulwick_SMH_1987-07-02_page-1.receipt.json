@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1987-07-02_page-1.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCF577DC7BAFE0",
+  "title": "LABOR MAINTAINS ITS LEAD - THE WINTER CAMPAIGN",
+  "published": "July 2, 1987",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCF577DC7BAFE0",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "d50327738050c7446eaa17c4d6b96ef997cfbc7fc512d264dc81251ed9d2bf1d",
+  "pdfSha256": "d50327738050c7446eaa17c4d6b96ef997cfbc7fc512d264dc81251ed9d2bf1d",
+  "bodyTextFile": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1987-07-02_page-1.txt",
+  "bodyTextSha256": "608923a20233b25adc9b25f716a2bed765d9dae3f196aa5cb8808e185e740782"
+}

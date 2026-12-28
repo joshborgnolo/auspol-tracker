@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Saulwick articles/Saulwick_Age_1992-08-03_page-16.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BC49D56C2AE280",
+  "title": "Federal coalition outpolls Labor with a steady lead",
+  "published": "August 3, 1992",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "16",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC49D56C2AE280",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "a87251cdd749f766564d91d83a178215b89017942d4b642206bdf46062ba2a47",
+  "pdfSha256": "a87251cdd749f766564d91d83a178215b89017942d4b642206bdf46062ba2a47",
+  "bodyTextFile": ".build/poll-articles/Saulwick articles/Saulwick_Age_1992-08-03_page-16.txt",
+  "bodyTextSha256": "244001f8ee8da19c35ba826dad18c7a2f5e2a2df5ece53f8d9aed6aae12783fa"
+}

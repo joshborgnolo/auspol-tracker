@@ -22468,7 +22468,15 @@
         "sample": 2000,
         "tpp_alp": 52.7,
         "tpp_lnp": 47.3,
-        "tppEra": "1984"
+        "tppEra": "1984",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_SMH_1987-04-04_page-2.pdf",
+            "publisher": "The Sydney Morning Herald"
+          }
+        ],
+        "published": "1987-04-04"
       },
       {
         "date": "1987-04-04",
@@ -22623,7 +22631,16 @@
         "oth": 1,
         "tpp_alp": 51.2,
         "tpp_lnp": 48.8,
-        "tppEra": "1984"
+        "tppEra": "1984",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_SMH_1987-06-06_page-1.pdf",
+            "publisher": "The Sydney Morning Herald"
+          }
+        ],
+        "published": "1987-06-06",
+        "dateStart": "1987-05-23"
       },
       {
         "date": "1987-06-07",
@@ -22736,7 +22753,14 @@
         "sample": 1000,
         "tpp_alp": 54.8,
         "tpp_lnp": 45.2,
-        "tppEra": "1984"
+        "tppEra": "1984",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_SMH_1987-07-02_page-1.pdf",
+            "publisher": "The Sydney Morning Herald"
+          }
+        ]
       },
       {
         "date": "1987-06-28",
@@ -22779,7 +22803,15 @@
         "sample": 1000,
         "tpp_alp": 54.8,
         "tpp_lnp": 45.2,
-        "tppEra": "1984"
+        "tppEra": "1984",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_SMH_1987-07-02_page-1.pdf",
+            "publisher": "The Sydney Morning Herald"
+          }
+        ],
+        "published": "1987-07-02"
       },
       {
         "date": "1987-07-01",
@@ -22850,7 +22882,16 @@
         "oth": 3,
         "tpp_alp": 54.9,
         "tpp_lnp": 45.1,
-        "tppEra": "1984"
+        "tppEra": "1984",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_SMH_1987-07-07_page-9.pdf",
+            "publisher": "The Sydney Morning Herald"
+          }
+        ],
+        "published": "1987-07-07",
+        "sample": 1000
       },
       {
         "date": "1987-07-08",
@@ -23024,7 +23065,16 @@
         "sample": 1000,
         "tpp_lnp": null,
         "tpp_alp": null,
-        "primaryOnly": true
+        "primaryOnly": true,
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_SMH_1987-09-05_page-4.pdf",
+            "publisher": "The Sydney Morning Herald"
+          }
+        ],
+        "published": "1987-09-05",
+        "dateStart": "1987-09-01"
       },
       {
         "date": "1987-09-05",
@@ -23189,7 +23239,16 @@
         "sample": 1000,
         "tpp_lnp": null,
         "tpp_alp": null,
-        "primaryOnly": true
+        "primaryOnly": true,
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_SMH_1987-12-03_page-5.pdf",
+            "publisher": "The Sydney Morning Herald"
+          }
+        ],
+        "published": "1987-12-03",
+        "dateStart": "1987-11-30"
       },
       {
         "date": "1987-12-12",
@@ -23248,7 +23307,15 @@
         "sample": 1000,
         "tpp_lnp": null,
         "tpp_alp": null,
-        "primaryOnly": true
+        "primaryOnly": true,
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_SMH_1988-02-05_page-3.pdf",
+            "publisher": "The Sydney Morning Herald"
+          }
+        ],
+        "published": "1988-02-05"
       },
       {
         "date": "1988-02-13",
@@ -23347,7 +23414,16 @@
         "sample": 1000,
         "tpp_lnp": null,
         "tpp_alp": null,
-        "primaryOnly": true
+        "primaryOnly": true,
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_SMH_1988-04-05_page-3.pdf",
+            "publisher": "The Sydney Morning Herald"
+          }
+        ],
+        "published": "1988-04-05",
+        "dateStart": "1988-03-29"
       },
       {
         "date": "1988-04-09",
@@ -23494,7 +23570,17 @@
         "onp": null,
         "oth": 17,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_SMH_1988-07-02_page-1.pdf",
+            "publisher": "The Sydney Morning Herald"
+          }
+        ],
+        "published": "1988-07-01",
+        "dateStart": "1988-06-27",
+        "sample": 1000
       },
       {
         "date": "1988-07-02",
@@ -23594,7 +23680,16 @@
         "oth": 12,
         "tpp_lnp": null,
         "tpp_alp": null,
-        "sample": 1000
+        "sample": 1000,
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_SMH_1988-09-02_page-11.pdf",
+            "publisher": "The Sydney Morning Herald"
+          }
+        ],
+        "published": "1988-09-02",
+        "dateStart": "1988-08-30"
       },
       {
         "date": "1988-09-10",
@@ -23686,7 +23781,17 @@
         "oth": 14,
         "tpp_lnp": null,
         "tpp_alp": null,
-        "primaryOnly": true
+        "primaryOnly": true,
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_SMH_1988-11-04_page-6.pdf",
+            "publisher": "The Sydney Morning Herald"
+          }
+        ],
+        "published": "1988-11-04",
+        "dateStart": "1988-10-31",
+        "sample": 1000
       },
       {
         "date": "1988-11-05",
@@ -23745,7 +23850,15 @@
         "sample": 1000,
         "tpp_lnp": null,
         "tpp_alp": null,
-        "primaryOnly": true
+        "primaryOnly": true,
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_SMH_1988-12-02_page-4.pdf",
+            "publisher": "The Sydney Morning Herald"
+          }
+        ],
+        "published": "1988-12-02"
       },
       {
         "date": "1988-12-03",
@@ -23877,7 +23990,16 @@
         "sample": 1000,
         "tpp_lnp": null,
         "tpp_alp": null,
-        "primaryOnly": true
+        "primaryOnly": true,
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_SMH_1989-03-03_page-1.pdf",
+            "publisher": "The Sydney Morning Herald"
+          }
+        ],
+        "published": "1989-03-03",
+        "dateStart": "1989-02-27"
       },
       {
         "date": "1989-03-11",
@@ -23925,7 +24047,15 @@
         "sample": 1000,
         "tpp_lnp": null,
         "tpp_alp": null,
-        "primaryOnly": true
+        "primaryOnly": true,
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_SMH_1989-04-08_page-35.pdf",
+            "publisher": "The Sydney Morning Herald"
+          }
+        ],
+        "published": "1989-04-07"
       },
       {
         "date": "1989-04-08",
@@ -23973,7 +24103,16 @@
         "sample": 1000,
         "tpp_lnp": null,
         "tpp_alp": null,
-        "primaryOnly": true
+        "primaryOnly": true,
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_SMH_1989-05-05_page-9.pdf",
+            "publisher": "The Sydney Morning Herald"
+          }
+        ],
+        "published": "1989-05-05",
+        "dateStart": "1989-05-01"
       },
       {
         "date": "1989-05-06",
@@ -24180,7 +24319,15 @@
         "sample": 900,
         "tpp_lnp": null,
         "tpp_alp": null,
-        "primaryOnly": true
+        "primaryOnly": true,
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_SMH_1989-08-04_page-4.pdf",
+            "publisher": "The Sydney Morning Herald"
+          }
+        ],
+        "published": "1989-08-04"
       },
       {
         "date": "1989-08-06",
@@ -24325,7 +24472,7 @@
       {
         "date": "1989-10-09",
         "firm": "Saulwick",
-        "published": "1989-10-14",
+        "published": "1989-10-11",
         "alp": 38,
         "lnp": 41,
         "grn": null,
@@ -24343,8 +24490,14 @@
             "label": "Self-hosted article PDF",
             "url": "https://auspoltracker.com/poll-articles/trove-The-Canberra-Times-1989-10-14-122092367.pdf",
             "publisher": "The Canberra Times"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_SMH_1989-10-11_page-7.pdf",
+            "publisher": "The Sydney Morning Herald"
           }
-        ]
+        ],
+        "dateStart": "1989-10-02"
       },
       {
         "date": "1989-10-22",
@@ -24405,7 +24558,15 @@
         "sample": 1000,
         "tpp_lnp": null,
         "tpp_alp": null,
-        "primaryOnly": true
+        "primaryOnly": true,
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_SMH_1989-11-03_page-1.pdf",
+            "publisher": "The Sydney Morning Herald"
+          }
+        ],
+        "published": "1989-11-03"
       },
       {
         "date": "1989-11-04",
@@ -24653,6 +24814,11 @@
             "label": "Self-hosted article PDF",
             "url": "https://auspoltracker.com/poll-articles/trove-The-Canberra-Times-1990-02-28-131182400.pdf",
             "publisher": "The Canberra Times"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_SMH_1990-02-27_page-8.pdf",
+            "publisher": "The Sydney Morning Herald"
           }
         ]
       },
@@ -24691,7 +24857,16 @@
         "tpp_lnp": null,
         "tpp_alp": null,
         "primaryOnly": true,
-        "url": "https://auspoltracker.com/poll-articles/Polls_SMH_1990-03-16_page-6.pdf"
+        "url": "https://auspoltracker.com/poll-articles/Polls_SMH_1990-03-16_page-6.pdf",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_SMH_1990-03-12_page-7.pdf",
+            "publisher": "The Sydney Morning Herald"
+          }
+        ],
+        "published": "1990-03-12",
+        "sample": 1000
       },
       {
         "date": "1990-03-09",
@@ -24830,7 +25005,15 @@
         "oth": 5,
         "tpp_lnp": 46.4,
         "tpp_alp": 53.6,
-        "sample": 2000
+        "sample": 2000,
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_SMH_1990-03-24_page-1_11BCEC8690AEC080.pdf",
+            "publisher": "The Sydney Morning Herald"
+          }
+        ],
+        "published": "1990-03-24"
       },
       {
         "date": "1990-03-24",
@@ -24892,7 +25075,15 @@
         "sample": 1000,
         "tpp_lnp": null,
         "tpp_alp": null,
-        "primaryOnly": true
+        "primaryOnly": true,
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_SMH_1990-05-04_page-4.pdf",
+            "publisher": "The Sydney Morning Herald"
+          }
+        ],
+        "published": "1990-05-04"
       },
       {
         "date": "1990-05-05",
@@ -24954,6 +25145,11 @@
             "label": "Self-hosted article PDF",
             "url": "https://auspoltracker.com/poll-articles/trove-The-Canberra-Times-1990-06-02-120889894.pdf",
             "publisher": "The Canberra Times"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_SMH_1990-06-01_page-5.pdf",
+            "publisher": "The Sydney Morning Herald"
           }
         ]
       },
@@ -25078,7 +25274,16 @@
         "tpp_lnp": null,
         "tpp_alp": null,
         "primaryOnly": true,
-        "sourceNote": "The Sydney Morning Herald 25 Aug 1990 p11 (Saulwick Herald Poll): Democrat 12, Other 6 as printed; previously filed with Democrat + Other lumped as 18."
+        "sourceNote": "The Sydney Morning Herald 25 Aug 1990 p11 (Saulwick Herald Poll): Democrat 12, Other 6 as printed; previously filed with Democrat + Other lumped as 18.",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_SMH_1990-08-03_page-4.pdf",
+            "publisher": "The Sydney Morning Herald"
+          }
+        ],
+        "published": "1990-08-03",
+        "dateStart": "1990-07-30"
       },
       {
         "date": "1990-08-11",
@@ -25105,7 +25310,15 @@
         "tpp_lnp": null,
         "tpp_alp": null,
         "primaryOnly": true,
-        "sourceNote": "The Sydney Morning Herald 25 Aug 1990 p11 (Saulwick Herald Poll): Democrat 8, Other 8 as printed; previously filed with Democrat + Other lumped as 16."
+        "sourceNote": "The Sydney Morning Herald 25 Aug 1990 p11 (Saulwick Herald Poll): Democrat 8, Other 8 as printed; previously filed with Democrat + Other lumped as 16.",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_SMH_1990-08-25_page-11.pdf",
+            "publisher": "The Sydney Morning Herald"
+          }
+        ],
+        "published": "1990-08-25"
       },
       {
         "date": "1990-08-25",
@@ -25143,7 +25356,15 @@
         "tpp_lnp": null,
         "tpp_alp": null,
         "primaryOnly": true,
-        "sourceNote": "Saulwick Age/Herald Poll, 3-5 Sept 1990, 1,000 voters by telephone. SMH 7 Sep 1990 p5 (id 121387748) 'Support for Govt plunges to 30%' and Age 7 Sep 1990 p10 (id 120559010) 'Support for Labor drops to 30 per cent': Labor 30, Liberal/National 52, Democrats 11, other 7 (pie chart), 9 per cent no preference distributed. The Age pie prints Labor 29 but its headline and text and the SMH say 30, 'dropped five' from 35 in August, and 30+52+11+7 = 100; previously filed 29 with Democrat + other lumped as 19."
+        "sourceNote": "Saulwick Age/Herald Poll, 3-5 Sept 1990, 1,000 voters by telephone. SMH 7 Sep 1990 p5 (id 121387748) 'Support for Govt plunges to 30%' and Age 7 Sep 1990 p10 (id 120559010) 'Support for Labor drops to 30 per cent': Labor 30, Liberal/National 52, Democrats 11, other 7 (pie chart), 9 per cent no preference distributed. The Age pie prints Labor 29 but its headline and text and the SMH say 30, 'dropped five' from 35 in August, and 30+52+11+7 = 100; previously filed 29 with Democrat + other lumped as 19.",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_SMH_1990-09-07_page-5.pdf",
+            "publisher": "The Sydney Morning Herald"
+          }
+        ],
+        "published": "1990-09-07"
       },
       {
         "date": "1990-09-08",
@@ -25370,7 +25591,16 @@
         "sample": 1000,
         "tpp_lnp": null,
         "tpp_alp": null,
-        "primaryOnly": true
+        "primaryOnly": true,
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_SMH_1991-02-08_page-6.pdf",
+            "publisher": "The Sydney Morning Herald"
+          }
+        ],
+        "published": "1991-02-08",
+        "dateStart": "1991-02-04"
       },
       {
         "date": "1991-02-09",
@@ -25468,7 +25698,15 @@
         "tpp_lnp": null,
         "tpp_alp": null,
         "primaryOnly": true,
-        "sourceNote": "Saulwick Herald Poll, 2 April 1991, 1,000 voters by telephone. SMH 5 Apr 1991 p4 (id 120222459) prints Labor 30, Coalition 54 (Liberal 49, National 5), Democrat 7, other 9; previously filed with Democrat + other lumped as 16."
+        "sourceNote": "Saulwick Herald Poll, 2 April 1991, 1,000 voters by telephone. SMH 5 Apr 1991 p4 (id 120222459) prints Labor 30, Coalition 54 (Liberal 49, National 5), Democrat 7, other 9; previously filed with Democrat + other lumped as 16.",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_SMH_1991-04-05_page-4.pdf",
+            "publisher": "The Sydney Morning Herald"
+          }
+        ],
+        "published": "1991-04-05"
       },
       {
         "date": "1991-04-06",
@@ -25516,7 +25754,14 @@
         "sample": 1000,
         "tpp_lnp": null,
         "tpp_alp": null,
-        "primaryOnly": true
+        "primaryOnly": true,
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_Age_1991-05-08_page-4.pdf",
+            "publisher": "The Age"
+          }
+        ]
       },
       {
         "date": "1991-05-04",
@@ -25646,7 +25891,15 @@
         "sample": 1000,
         "tpp_lnp": null,
         "tpp_alp": null,
-        "primaryOnly": true
+        "primaryOnly": true,
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_SMH_1991-07-22_page-2.pdf",
+            "publisher": "The Sydney Morning Herald"
+          }
+        ],
+        "published": "1991-07-22"
       },
       {
         "date": "1991-07-27",
@@ -25695,7 +25948,15 @@
         "tpp_lnp": null,
         "tpp_alp": null,
         "primaryOnly": true,
-        "sourceNote": "Saulwick Herald Poll, 14 and 15 August 1991, 1,000 voters by telephone. SMH 19 Aug 1991 p6 (id 120294944) prints Labor 34, Coalition 45 (Liberal 40, National 5), Democrat 11, other 9; previously filed with Democrat + other lumped as 20."
+        "sourceNote": "Saulwick Herald Poll, 14 and 15 August 1991, 1,000 voters by telephone. SMH 19 Aug 1991 p6 (id 120294944) prints Labor 34, Coalition 45 (Liberal 40, National 5), Democrat 11, other 9; previously filed with Democrat + other lumped as 20.",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_Age_1991-08-19_page-14.pdf",
+            "publisher": "The Age"
+          }
+        ],
+        "published": "1991-08-19"
       },
       {
         "date": "1991-08-24",
@@ -25744,7 +26005,15 @@
         "tpp_lnp": null,
         "tpp_alp": null,
         "primaryOnly": true,
-        "sourceNote": "Saulwick Herald Poll, week before 16 Sept 1991, 1,000 voters by telephone. SMH 16 Sep 1991 p4 (id 120293796) prints Labor 33.2, Coalition 46.8 (Liberal 41.7, National 5.1), Democrat 11.4, other 8.6; previously filed with Democrat + other lumped as 20."
+        "sourceNote": "Saulwick Herald Poll, week before 16 Sept 1991, 1,000 voters by telephone. SMH 16 Sep 1991 p4 (id 120293796) prints Labor 33.2, Coalition 46.8 (Liberal 41.7, National 5.1), Democrat 11.4, other 8.6; previously filed with Democrat + other lumped as 20.",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_SMH_1991-09-16_page-4.pdf",
+            "publisher": "The Sydney Morning Herald"
+          }
+        ],
+        "published": "1991-09-16"
       },
       {
         "date": "1991-09-21",
@@ -25815,7 +26084,16 @@
         "tpp_lnp": null,
         "tpp_alp": null,
         "primaryOnly": true,
-        "sourceNote": "Saulwick Herald Poll, 23 and 24 October 1991, 1,000 voters by telephone. SMH 28 Oct 1991 p8 (id 120287267) prints Labor 33, Coalition 46 (Liberal 39, National 7), Democrat 9, other 12; previously filed with Democrat + other lumped as 21."
+        "sourceNote": "Saulwick Herald Poll, 23 and 24 October 1991, 1,000 voters by telephone. SMH 28 Oct 1991 p8 (id 120287267) prints Labor 33, Coalition 46 (Liberal 39, National 7), Democrat 9, other 12; previously filed with Democrat + other lumped as 21.",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_SMH_1991-10-28_page-8.pdf",
+            "publisher": "The Sydney Morning Herald"
+          }
+        ],
+        "published": "1991-10-28",
+        "dateStart": "1991-10-23"
       },
       {
         "date": "1991-11-02",
@@ -26027,7 +26305,15 @@
         "sample": 1000,
         "tpp_lnp": null,
         "tpp_alp": null,
-        "primaryOnly": true
+        "primaryOnly": true,
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_Age_1992-02-03_page-5.pdf",
+            "publisher": "The Age"
+          }
+        ],
+        "published": "1992-02-03"
       },
       {
         "date": "1992-02-01",
@@ -26234,7 +26520,15 @@
         "tpp_lnp": null,
         "tpp_alp": null,
         "primaryOnly": true,
-        "sourceNote": "Saulwick Herald Poll, 1, 2 and 3 April 1992, 1,000 voters by telephone. SMH 6 Apr 1992 p2 (id 120270983) prints Labor 36, Coalition 45 (Liberal 41, National 5), Democrat 8, Independent 8, other 4; previously filed with Democrat + independents + other lumped as 19."
+        "sourceNote": "Saulwick Herald Poll, 1, 2 and 3 April 1992, 1,000 voters by telephone. SMH 6 Apr 1992 p2 (id 120270983) prints Labor 36, Coalition 45 (Liberal 41, National 5), Democrat 8, Independent 8, other 4; previously filed with Democrat + independents + other lumped as 19.",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_Age_1992-04-06_page-1.pdf",
+            "publisher": "The Age"
+          }
+        ],
+        "published": "1992-04-06"
       },
       {
         "date": "1992-04-08",
@@ -26402,7 +26696,16 @@
         "tpp_lnp": null,
         "tpp_alp": null,
         "primaryOnly": true,
-        "sourceNote": "Saulwick Herald Poll, 27 and 28 May 1992, 1,000 voters by telephone. SMH 1 Jun 1992 p7 (id 120267463) prints Labor 29, Coalition 46 (Liberal 41, National 4), Democrat 7, Independent 13, other 5."
+        "sourceNote": "Saulwick Herald Poll, 27 and 28 May 1992, 1,000 voters by telephone. SMH 1 Jun 1992 p7 (id 120267463) prints Labor 29, Coalition 46 (Liberal 41, National 4), Democrat 7, Independent 13, other 5.",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_Age_1992-06-01_page-1.pdf",
+            "publisher": "The Age"
+          }
+        ],
+        "published": "1992-06-01",
+        "dateStart": "1992-05-27"
       },
       {
         "date": "1992-05-31",
@@ -26519,7 +26822,15 @@
         "tpp_lnp": null,
         "tpp_alp": null,
         "primaryOnly": true,
-        "sourceNote": "Saulwick Age Poll, 1 and 2 July 1992, 1,000 voters by telephone. The Age 6 Jul 1992 p9 (id 120440484) prints Labor 33, Liberal/National 43, Independent 14, other 3 (pie chart); Democrat 7 is the remainder, not printed legibly."
+        "sourceNote": "Saulwick Age Poll, 1 and 2 July 1992, 1,000 voters by telephone. The Age 6 Jul 1992 p9 (id 120440484) prints Labor 33, Liberal/National 43, Independent 14, other 3 (pie chart); Democrat 7 is the remainder, not printed legibly.",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_Age_1992-07-06_page-9.pdf",
+            "publisher": "The Age"
+          }
+        ],
+        "published": "1992-07-06"
       },
       {
         "date": "1992-07-04",
@@ -26601,7 +26912,16 @@
         "tpp_lnp": null,
         "tpp_alp": null,
         "primaryOnly": true,
-        "sourceNote": "Saulwick Herald Poll, 29 and 30 July 1992, 1,000 voters by telephone. SMH 3 Aug 1992 p2 (id 120314617) prints Labor 32, Coalition 45 (Liberal 41, National 4), Democrat 8, Independent 10, other 5."
+        "sourceNote": "Saulwick Herald Poll, 29 and 30 July 1992, 1,000 voters by telephone. SMH 3 Aug 1992 p2 (id 120314617) prints Labor 32, Coalition 45 (Liberal 41, National 4), Democrat 8, Independent 10, other 5.",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_Age_1992-08-03_page-16.pdf",
+            "publisher": "The Age"
+          }
+        ],
+        "published": "1992-08-03",
+        "dateStart": "1992-07-29"
       },
       {
         "date": "1992-08-02",
@@ -26715,7 +27035,15 @@
         "tpp_lnp": null,
         "tpp_alp": null,
         "primaryOnly": true,
-        "sourceNote": "Saulwick Herald Poll, 2 and 3 September 1992, 1,000 voters by telephone. SMH 7 Sep 1992 p2 (id 120311632) prints Labor 30, Coalition 47 (Liberal 41, National 6), Democrat 6, Independent 12, other 5."
+        "sourceNote": "Saulwick Herald Poll, 2 and 3 September 1992, 1,000 voters by telephone. SMH 7 Sep 1992 p2 (id 120311632) prints Labor 30, Coalition 47 (Liberal 41, National 6), Democrat 6, Independent 12, other 5.",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_SMH_1992-09-07_page-2.pdf",
+            "publisher": "The Sydney Morning Herald"
+          }
+        ],
+        "published": "1992-09-07"
       },
       {
         "date": "1992-09-06",
@@ -26796,7 +27124,15 @@
         "sample": 1000,
         "tpp_lnp": null,
         "tpp_alp": null,
-        "primaryOnly": true
+        "primaryOnly": true,
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_SMH_1992-10-06_page-2.pdf",
+            "publisher": "The Sydney Morning Herald"
+          }
+        ],
+        "published": "1992-10-06"
       },
       {
         "date": "1992-10-07",
@@ -26878,7 +27214,15 @@
         "tpp_lnp": null,
         "tpp_alp": null,
         "primaryOnly": true,
-        "sourceNote": "Saulwick Age Poll, 28 and 29 October 1992, 1,000 voters by telephone. The Age 2 Nov 1992 p17 (id 123279788) prints Labor 40, Liberal/National 43, Democrat 5, Independent 10, other 2 (pie chart); previously filed with Democrat + independents + other lumped as 17."
+        "sourceNote": "Saulwick Age Poll, 28 and 29 October 1992, 1,000 voters by telephone. The Age 2 Nov 1992 p17 (id 123279788) prints Labor 40, Liberal/National 43, Democrat 5, Independent 10, other 2 (pie chart); previously filed with Democrat + independents + other lumped as 17.",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_SMH_1992-11-02_page-1.pdf",
+            "publisher": "The Sydney Morning Herald"
+          }
+        ],
+        "published": "1992-11-02"
       },
       {
         "date": "1992-11-04",
@@ -26970,7 +27314,15 @@
         "tpp_lnp": null,
         "tpp_alp": null,
         "primaryOnly": true,
-        "sourceNote": "Saulwick Age Poll, 1 and 2 December 1992, 1,000 voters by telephone. The Age 7 Dec 1992 p4 (id 120485691) prints Labor 44, Liberal/National 39, Independent 8, other 5 (pie chart); Democrat 4 is the remainder."
+        "sourceNote": "Saulwick Age Poll, 1 and 2 December 1992, 1,000 voters by telephone. The Age 7 Dec 1992 p4 (id 120485691) prints Labor 44, Liberal/National 39, Independent 8, other 5 (pie chart); Democrat 4 is the remainder.",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_Age_1992-12-07_page-4.pdf",
+            "publisher": "The Age"
+          }
+        ],
+        "published": "1992-12-07"
       },
       {
         "date": "1992-12-05",
@@ -27051,7 +27403,14 @@
         "tpp_lnp": null,
         "tpp_alp": null,
         "primaryOnly": true,
-        "sourceNote": "The Sydney Morning Herald 23 Dec 1992 p1 (Herald Saulwick Poll trend table): Democrat 4, Independent plus Other 7 as printed; previously filed with Democrat, Independent and Other lumped as 11."
+        "sourceNote": "The Sydney Morning Herald 23 Dec 1992 p1 (Herald Saulwick Poll trend table): Democrat 4, Independent plus Other 7 as printed; previously filed with Democrat, Independent and Other lumped as 11.",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_SMH_1993-01-04_page-1.pdf",
+            "publisher": "The Sydney Morning Herald"
+          }
+        ]
       },
       {
         "date": "1992-12-23",
@@ -27180,7 +27539,17 @@
         "tpp_lnp": null,
         "tpp_alp": null,
         "primaryOnly": true,
-        "sourceNote": "Saulwick Age Poll, 27 and 28 January 1993, 1,000 voters by telephone, Age 1 Feb 1993 p4 (id 120455440): Labor 39, Liberal/National 45, Independent 8; Democrat and other not legible in the pie."
+        "sourceNote": "Saulwick Age Poll, 27 and 28 January 1993, 1,000 voters by telephone, Age 1 Feb 1993 p4 (id 120455440): Labor 39, Liberal/National 45, Independent 8; Democrat and other not legible in the pie.",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/AGB-McNair_Age_1993-02-01_page-4.pdf",
+            "publisher": "The Age"
+          }
+        ],
+        "published": "1993-02-01",
+        "dateStart": "1993-01-27",
+        "sample": 1000
       },
       {
         "date": "1993-01-30",
@@ -27267,7 +27636,15 @@
         "oth": 14,
         "tpp_lnp": null,
         "tpp_alp": null,
-        "sourceNote": "Herald Saulwick Poll, Wednesday 10 February 1993, SMH 12 Feb 1993 p1 (id 829130993): Labor 37, Liberal 44, National 5, Democrats 5, Independents 7, Other 2; group table hosted."
+        "sourceNote": "Herald Saulwick Poll, Wednesday 10 February 1993, SMH 12 Feb 1993 p1 (id 829130993): Labor 37, Liberal 44, National 5, Democrats 5, Independents 7, Other 2; group table hosted.",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_SMH_1993-02-15_page-1.pdf",
+            "publisher": "The Sydney Morning Herald"
+          }
+        ],
+        "published": "1993-02-12"
       },
       {
         "date": "1993-02-13",
@@ -27530,7 +27907,15 @@
         "onp": null,
         "oth": 10,
         "tpp_lnp": 49,
-        "tpp_alp": 51
+        "tpp_alp": 51,
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_Age_1993-03-13_page-1.pdf",
+            "publisher": "The Age"
+          }
+        ],
+        "published": "1993-03-13"
       },
       {
         "date": "1993-03-13",
@@ -27593,7 +27978,15 @@
         "tpp_alp": null,
         "primaryOnly": true,
         "dateStart": "1993-03-30",
-        "sourceNote": "The Sydney Morning Herald 2 Apr 1993 p4 (Herald Saulwick Poll, telephone, Tuesday and Wednesday nights): Labor 45, Coalition 42, Democrat 5, Independent 4, Other 4 as printed; Independent plus Other filed as 8. Hosted page: Polls_SMH_1993-04-02_page-4.pdf."
+        "sourceNote": "The Sydney Morning Herald 2 Apr 1993 p4 (Herald Saulwick Poll, telephone, Tuesday and Wednesday nights): Labor 45, Coalition 42, Democrat 5, Independent 4, Other 4 as printed; Independent plus Other filed as 8. Hosted page: Polls_SMH_1993-04-02_page-4.pdf.",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_Age_1993-04-02_page-10.pdf",
+            "publisher": "The Age"
+          }
+        ],
+        "published": "1993-04-02"
       },
       {
         "date": "1993-04-04",
@@ -27703,7 +28096,15 @@
         "tpp_lnp": null,
         "tpp_alp": null,
         "primaryOnly": true,
-        "sourceNote": "Herald Saulwick Poll, 28 April 1993, 1,000 voters, SMH 3 May 1993 p4 (id 120051866): Labor 45, Coalition 43, Democrats 3, Independents 5, Other 4; hosted table by sex and state."
+        "sourceNote": "Herald Saulwick Poll, 28 April 1993, 1,000 voters, SMH 3 May 1993 p4 (id 120051866): Labor 45, Coalition 43, Democrats 3, Independents 5, Other 4; hosted table by sex and state.",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_Age_1993-05-03_page-4.pdf",
+            "publisher": "The Age"
+          }
+        ],
+        "published": "1993-05-03"
       },
       {
         "date": "1993-05-02",
@@ -27821,7 +28222,15 @@
         "sample": 1000,
         "tpp_lnp": null,
         "tpp_alp": null,
-        "primaryOnly": true
+        "primaryOnly": true,
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_SMH_1993-06-07_page-7.pdf",
+            "publisher": "The Sydney Morning Herald"
+          }
+        ],
+        "published": "1993-06-07"
       },
       {
         "date": "1993-06-05",
@@ -27903,7 +28312,15 @@
         "tpp_alp": null,
         "primaryOnly": true,
         "sample": 1000,
-        "sourceNote": "Saulwick Age Poll, 30 June 1993, 1,000 voters, Age 5 Jul 1993 p6 (id 121092455): Labor 39, Liberal/National 47, Democrats 3, Independents 7, Other 4. Previously dated 1 July (approximate); fieldwork date is printed."
+        "sourceNote": "Saulwick Age Poll, 30 June 1993, 1,000 voters, Age 5 Jul 1993 p6 (id 121092455): Labor 39, Liberal/National 47, Democrats 3, Independents 7, Other 4. Previously dated 1 July (approximate); fieldwork date is printed.",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_SMH_1993-07-05_page-1.pdf",
+            "publisher": "The Sydney Morning Herald"
+          }
+        ],
+        "published": "1993-07-05"
       },
       {
         "date": "1993-07-03",
@@ -27985,7 +28402,15 @@
         "tpp_lnp": null,
         "tpp_alp": null,
         "primaryOnly": true,
-        "sourceNote": "Saulwick Age Poll, 28 July 1993, 1,000 voters, Age 2 Aug 1993 p6 (id 120730303): Labor 36, Liberal/National 45, Democrats 5, Other 5 (independent slice about 9 by remainder)."
+        "sourceNote": "Saulwick Age Poll, 28 July 1993, 1,000 voters, Age 2 Aug 1993 p6 (id 120730303): Labor 36, Liberal/National 45, Democrats 5, Other 5 (independent slice about 9 by remainder).",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_SMH_1993-08-02_page-7.pdf",
+            "publisher": "The Sydney Morning Herald"
+          }
+        ],
+        "published": "1993-08-02"
       },
       {
         "date": "1993-07-31",
@@ -28116,8 +28541,14 @@
             "label": "Self-hosted article PDF",
             "url": "https://auspoltracker.com/poll-articles/trove-The-Canberra-Times-1993-09-05-127244923.pdf",
             "publisher": "The Canberra Times"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_SMH_1993-09-04_page-1.pdf",
+            "publisher": "The Sydney Morning Herald"
           }
-        ]
+        ],
+        "sample": 1000
       },
       {
         "date": "1993-09-04",
@@ -28199,7 +28630,15 @@
         "tpp_lnp": null,
         "tpp_alp": null,
         "primaryOnly": true,
-        "sourceNote": "Saulwick poll, 28 Sep 1993, 1,000 voters, SMH 4 Oct 1993 p4 (id 120099990) and Age 4 Oct 1993 p5: Labor 31, Coalition 48, Democrats 6, Independents 8, Other 6."
+        "sourceNote": "Saulwick poll, 28 Sep 1993, 1,000 voters, SMH 4 Oct 1993 p4 (id 120099990) and Age 4 Oct 1993 p5: Labor 31, Coalition 48, Democrats 6, Independents 8, Other 6.",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_Age_1993-10-04_page-5.pdf",
+            "publisher": "The Age"
+          }
+        ],
+        "published": "1993-10-04"
       },
       {
         "date": "1993-09-29",
@@ -28305,7 +28744,15 @@
         "sample": 1000,
         "tpp_lnp": null,
         "tpp_alp": null,
-        "primaryOnly": true
+        "primaryOnly": true,
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_Age_1993-11-01_page-1.pdf",
+            "publisher": "The Age"
+          }
+        ],
+        "published": "1993-11-01"
       },
       {
         "date": "1993-10-30",
@@ -28398,7 +28845,15 @@
         "tpp_lnp": null,
         "tpp_alp": null,
         "primaryOnly": true,
-        "sourceNote": "Herald Saulwick Poll, 30 Nov-1 Dec 1993, 1,000 voters, SMH 6 Dec 1993 p6 (id 120095997): Labor 28, Coalition 49, Democrats 7, Independents 11, Other 4."
+        "sourceNote": "Herald Saulwick Poll, 30 Nov-1 Dec 1993, 1,000 voters, SMH 6 Dec 1993 p6 (id 120095997): Labor 28, Coalition 49, Democrats 7, Independents 11, Other 4.",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_SMH_1993-12-07_page-12.pdf",
+            "publisher": "The Sydney Morning Herald"
+          }
+        ],
+        "published": "1993-12-06"
       },
       {
         "date": "1993-12-05",
@@ -28562,7 +29017,16 @@
         "sample": 1000,
         "tpp_lnp": null,
         "tpp_alp": null,
-        "primaryOnly": true
+        "primaryOnly": true,
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_SMH_1994-02-07_page-2.pdf",
+            "publisher": "The Sydney Morning Herald"
+          }
+        ],
+        "published": "1994-02-07",
+        "dateStart": "1994-02-01"
       },
       {
         "date": "1994-02-12",
@@ -28672,7 +29136,16 @@
         "tpp_lnp": null,
         "tpp_alp": null,
         "primaryOnly": true,
-        "sourceNote": "Herald Saulwick Poll, 1-2 Mar 1994, 1,000 voters, SMH 7 Mar 1994 p2 (id 120904460): Labor 35, Coalition 45, Democrats 9, Independents/Greens 7, Other 4."
+        "sourceNote": "Herald Saulwick Poll, 1-2 Mar 1994, 1,000 voters, SMH 7 Mar 1994 p2 (id 120904460): Labor 35, Coalition 45, Democrats 9, Independents/Greens 7, Other 4.",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_SMH_1994-03-07_page-2.pdf",
+            "publisher": "The Sydney Morning Herald"
+          }
+        ],
+        "published": "1994-03-07",
+        "dateStart": "1994-03-01"
       },
       {
         "date": "1994-03-12",
@@ -28768,7 +29241,15 @@
         "tpp_lnp": null,
         "tpp_alp": null,
         "primaryOnly": true,
-        "sourceNote": "Herald Saulwick Poll, 29-30 Mar 1994, 1,000 voters, SMH 4 Apr 1994 p4 (id 120119046): Labor 34, Coalition 47, Democrats 8, Independents 9, Other 3."
+        "sourceNote": "Herald Saulwick Poll, 29-30 Mar 1994, 1,000 voters, SMH 4 Apr 1994 p4 (id 120119046): Labor 34, Coalition 47, Democrats 8, Independents 9, Other 3.",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_Age_1994-04-04_page-8.pdf",
+            "publisher": "The Age"
+          }
+        ],
+        "published": "1994-04-04"
       },
       {
         "date": "1994-04-09",
@@ -28940,7 +29421,16 @@
         "oth": 13,
         "sample": 1000,
         "tpp_lnp": 55,
-        "tpp_alp": 45
+        "tpp_alp": 45,
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_SMH_1994-06-06_page-3.pdf",
+            "publisher": "The Sydney Morning Herald"
+          }
+        ],
+        "published": "1994-06-06",
+        "dateStart": "1994-05-31"
       },
       {
         "date": "1994-06-08",
@@ -29115,7 +29605,16 @@
         "oth": 15,
         "sample": 1000,
         "tpp_lnp": 57,
-        "tpp_alp": 43
+        "tpp_alp": 43,
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_SMH_1994-08-01_page-1.pdf",
+            "publisher": "The Sydney Morning Herald"
+          }
+        ],
+        "published": "1994-08-01",
+        "dateStart": "1994-07-26"
       },
       {
         "date": "1994-07-31",
@@ -29271,7 +29770,16 @@
         "oth": 17,
         "sample": 1000,
         "tpp_lnp": 49.6,
-        "tpp_alp": 50.4
+        "tpp_alp": 50.4,
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_Age_1994-09-02_page-1.pdf",
+            "publisher": "The Age"
+          }
+        ],
+        "published": "1994-09-02",
+        "dateStart": "1994-08-30"
       },
       {
         "date": "1994-09-04",
@@ -29352,7 +29860,16 @@
         "sample": 907,
         "tpp_lnp": 51.2,
         "tpp_alp": 48.8,
-        "sourceNote": "Herald Saulwick Poll, 27-28 Sep 1994, 907 voters, SMH 3 Oct 1994 p2 (id 121442388): Labor 39, Coalition 42, Democrats 6, Independents 10, Other 3."
+        "sourceNote": "Herald Saulwick Poll, 27-28 Sep 1994, 907 voters, SMH 3 Oct 1994 p2 (id 121442388): Labor 39, Coalition 42, Democrats 6, Independents 10, Other 3.",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_SMH_1994-10-03_page-1.pdf",
+            "publisher": "The Sydney Morning Herald"
+          }
+        ],
+        "published": "1994-10-03",
+        "dateStart": "1994-09-27"
       },
       {
         "date": "1994-10-05",

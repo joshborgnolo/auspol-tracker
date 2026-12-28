@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1987-09-05_page-4.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCF4EB074A2660",
+  "title": "PARTIES NECK AND NECK, POLL SHOWS",
+  "published": "September 5, 1987",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "4",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCF4EB074A2660",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "ed889544ce9a4b7706aa8ede407b87a1fbe6c6190c89750b371c11f079dcdfb5",
+  "pdfSha256": "ed889544ce9a4b7706aa8ede407b87a1fbe6c6190c89750b371c11f079dcdfb5",
+  "bodyTextFile": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1987-09-05_page-4.txt",
+  "bodyTextSha256": "d38f1fe9337be9ec11a08a593ad715170ed946577fb5d6126d6202ef41707b94"
+}

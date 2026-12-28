@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Saulwick articles/Saulwick_Age_1992-07-06_page-9.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BC49F7DA640AE0",
+  "title": "Labor gains, coalition still leads",
+  "published": "July 6, 1992",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "9",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC49F7DA640AE0",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "ddcfbb5e983793355f0f043dbadd60b3efd5c8f84efcd5d3c15a6cdad1310232",
+  "pdfSha256": "ddcfbb5e983793355f0f043dbadd60b3efd5c8f84efcd5d3c15a6cdad1310232",
+  "bodyTextFile": ".build/poll-articles/Saulwick articles/Saulwick_Age_1992-07-06_page-9.txt",
+  "bodyTextSha256": "d662a0ae219112fdf6b64dc18ce6aa4734f51c8ef56ad39f8e5f160ffab260d4"
+}

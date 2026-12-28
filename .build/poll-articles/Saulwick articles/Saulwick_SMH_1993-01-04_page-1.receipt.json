@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1993-01-04_page-1.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCB2A45D936D28",
+  "title": "HEWSON IN BIG POLLS FIGHTBACK",
+  "published": "January 4, 1993",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCB2A45D936D28",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "1191be89b4727f0de1816e55104d8c2ad89569a62d26fd7f745e4fef6b890ac2",
+  "pdfSha256": "1191be89b4727f0de1816e55104d8c2ad89569a62d26fd7f745e4fef6b890ac2",
+  "bodyTextFile": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1993-01-04_page-1.txt",
+  "bodyTextSha256": "1a4d3099dc5f21e81a716405138e4ad5f4dbe85e1a54a48618669a1c45541127"
+}
