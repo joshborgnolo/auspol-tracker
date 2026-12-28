@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1987-07-09_page-8.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCF5657B4E30A0",
+  "title": "LABOR'S LEAD OVER COALITION NARROWS - THE WINTER CAMPAIGN",
+  "published": "July 9, 1987",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "8",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCF5657B4E30A0",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "0026b976a9b0eb726905ab3cb2e053929c1e43f0165fe045bf9055a63a3a17a7",
+  "pdfSha256": "0026b976a9b0eb726905ab3cb2e053929c1e43f0165fe045bf9055a63a3a17a7",
+  "bodyTextFile": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1987-07-09_page-8.txt",
+  "bodyTextSha256": "4ba1adbef712928762492a8cc8631078d4ca3220dd6862f217a38ecfcdbf7bc5"
+}

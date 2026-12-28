@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1989-02-03_page-4.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCF06E1D0707C0",
+  "title": "PARTIES ON PAR AS ELECTION YEAR LOOMS",
+  "published": "February 3, 1989",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "4",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCF06E1D0707C0",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "6811faf09b93061a059273804559aebcb5b7a4365e222df3094e45dfc31ec43e",
+  "pdfSha256": "6811faf09b93061a059273804559aebcb5b7a4365e222df3094e45dfc31ec43e",
+  "bodyTextFile": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1989-02-03_page-4.txt",
+  "bodyTextSha256": "ba3da495777adb12afaf249f569085d909a7b64078832aec9c0a1a36afd1bb19"
+}

@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1987-05-02_page-2.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCF5F74E677C18",
+  "title": "APRIL POLL WOULD HAVE GIVEN LABOR BIG WIN",
+  "published": "May 2, 1987",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "2",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCF5F74E677C18",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "2a2722f17be9e7f097011270ec2feb01643cce5d119f0be1eb0f032072a7ed12",
+  "pdfSha256": "2a2722f17be9e7f097011270ec2feb01643cce5d119f0be1eb0f032072a7ed12",
+  "bodyTextFile": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1987-05-02_page-2.txt",
+  "bodyTextSha256": "0f719f02cfbde35c2535a0cc0feb86d256fff0a81c519a381e575ddb9cbe598d"
+}

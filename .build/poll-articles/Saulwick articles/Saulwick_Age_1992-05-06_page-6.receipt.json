@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Saulwick articles/Saulwick_Age_1992-05-06_page-6.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BC4A2F8CF30870",
+  "title": "Independent support jumps to 15 per cent",
+  "published": "May 6, 1992",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "6",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC4A2F8CF30870",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "941c62ecea25e2afc6ee69a1ec9f63354d25888b0b67c74df0e9b42a01ba599f",
+  "pdfSha256": "941c62ecea25e2afc6ee69a1ec9f63354d25888b0b67c74df0e9b42a01ba599f",
+  "bodyTextFile": ".build/poll-articles/Saulwick articles/Saulwick_Age_1992-05-06_page-6.txt",
+  "bodyTextSha256": "7011a843e137eaab62e02001784c3726256c4eaa56f40967c9a9eef2d052da2e"
+}

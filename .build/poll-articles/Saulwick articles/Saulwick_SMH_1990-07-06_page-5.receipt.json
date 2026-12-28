@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1990-07-06_page-5.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCEBC5B4F622D0",
+  "title": "STATE ISSUES TURN VOTERS OFF FEDERAL PARTIES",
+  "published": "July 6, 1990",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "5",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCEBC5B4F622D0",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "2d19aa8576bee2ebd9aeab525b9121e773f06fc9bda75a47466d4dcbd21741f0",
+  "pdfSha256": "2d19aa8576bee2ebd9aeab525b9121e773f06fc9bda75a47466d4dcbd21741f0",
+  "bodyTextFile": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1990-07-06_page-5.txt",
+  "bodyTextSha256": "a661c8fda4b66a1790b39e715c5d623dadc331c7e3d3ca1e0cd84c8fee0b3211"
+}

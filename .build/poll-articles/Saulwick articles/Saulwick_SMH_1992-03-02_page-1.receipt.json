@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1992-03-02_page-1.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCB6DE5F3EDB08",
+  "title": "HAWKE ADVISERS MAY BE DUMPED",
+  "published": "March 2, 1992",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCB6DE5F3EDB08",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "288fd35f3897b6eeec7b4af3dde1056ba7b6ffb0b57a969d4f87ca4e5a555510",
+  "pdfSha256": "288fd35f3897b6eeec7b4af3dde1056ba7b6ffb0b57a969d4f87ca4e5a555510",
+  "bodyTextFile": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1992-03-02_page-1.txt",
+  "bodyTextSha256": "b4b24ed6a041a1e09b6846482c6c0c6949a6e30a1a573d3c0fb6c126f58af838"
+}

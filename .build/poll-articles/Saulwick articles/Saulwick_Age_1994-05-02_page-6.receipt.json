@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Saulwick articles/Saulwick_Age_1994-05-02_page-6.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11C7299857E91FD0",
+  "title": "Hewson fails to lift his popularity",
+  "published": "May 2, 1994",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "6",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11C7299857E91FD0",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "ed8240728adb8dc4d9ae77f27f03287cf43937674154e7444bfe31c393abb1f1",
+  "pdfSha256": "ed8240728adb8dc4d9ae77f27f03287cf43937674154e7444bfe31c393abb1f1",
+  "bodyTextFile": ".build/poll-articles/Saulwick articles/Saulwick_Age_1994-05-02_page-6.txt",
+  "bodyTextSha256": "2db5f030ba50b7fa69b4b5e1419dc75685fa41d200ae2cde9c7a75dd96f508db"
+}

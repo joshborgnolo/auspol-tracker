@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1989-06-02_page-2.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCEF529CD98750",
+  "title": "COALITION WIN INDICATED - SAULWICK POLL",
+  "published": "June 2, 1989",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "2",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCEF529CD98750",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "7346901594cc246221337bf170eeea09f92cc626095ca4ecdcf2f57c1106f2e6",
+  "pdfSha256": "7346901594cc246221337bf170eeea09f92cc626095ca4ecdcf2f57c1106f2e6",
+  "bodyTextFile": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1989-06-02_page-2.txt",
+  "bodyTextSha256": "c480b1347380060d1b5467eb58befbe1817b28a33d477341a08fe1f9bf9b205d"
+}

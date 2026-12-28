@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1988-06-03_page-3.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCF2BC8C5F3C80",
+  "title": "LABOR BOUNCES BACK TO TAKE A NARROW LEAD - SYDNEY MORNING HERALD SAULWICK POLL",
+  "published": "June 3, 1988",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "3",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCF2BC8C5F3C80",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "297577da8045eeb73e4f52159cd4722ae1e203fe170f61207b3724cbe0e53361",
+  "pdfSha256": "297577da8045eeb73e4f52159cd4722ae1e203fe170f61207b3724cbe0e53361",
+  "bodyTextFile": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1988-06-03_page-3.txt",
+  "bodyTextSha256": "0ccf8e76dc3ab45ebd0e5530a601cc19855f95f9ba62b1e00479beaabdeadb8c"
+}

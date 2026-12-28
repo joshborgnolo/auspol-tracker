@@ -81,9 +81,37 @@ const WAVES = {
   "1994-07-27": F("1994-08-01", "1994-07-26", 1000),
   "1994-08-31": F("1994-09-02", "1994-08-30", 1000),
   "1994-09-28": F("1994-10-03", "1994-09-27", 907),
+  // second search, 28 December
+  "1987-02-28": F("1987-03-07", null, 2000),   // "the last two weekends in February": no start taken
+  "1987-04-26": F("1987-05-02", "1987-04-18", 2000),
+  "1987-06-17": F("1987-06-18"),
+  "1987-07-08": F("1987-07-09"),
+  "1987-07-10": F("1987-07-11", null, 1586),
+  "1987-09-30": F("1987-10-02", "1987-09-29", 876),
+  "1988-06-01": F("1988-06-03", "1988-05-31", 1000),
+  "1988-08-02": F("1988-08-05", "1988-08-01", 1000),
+  "1988-10-04": F("1988-10-07", null, 1000),
+  "1989-02-01": F("1989-02-03", "1989-01-31", 1000),
+  "1989-05-31": F("1989-06-02", "1989-05-29", 1000),
+  "1989-07-05": F("1989-07-07", "1989-07-03", 1000),
+  "1989-12-06": F("1989-12-08", "1989-12-04", 1000),
+  "1990-07-04": F("1990-07-06", "1990-07-02", 1000),
+  "1990-10-03": F("1990-10-05", "1990-10-01", 1000),
+  "1990-10-31": F("1990-11-02"),
+  "1990-12-06": F("1990-12-11", "1990-12-05", 1000),
+  "1991-06-19": F("1991-06-24", null, 1000),
+  "1992-02-28": F("1992-03-02", "1992-02-27", 1000),
+  "1992-04-30": F("1992-05-06", "1992-04-29", 1000),
+  "1994-04-27": F("1994-05-02", "1994-04-26", 1000),
+  "1994-06-29": F("1994-07-04", "1994-06-28", 1000),
+  "1994-11-30": F("1994-12-03", null, 1000),
 };
-/* saved, but the article does not print that wave's voting figures */
-const NOT_PRINTED = ["1987-06-17", "1988-10-04", "1989-12-06"];
+/* saved, but not that wave's own report of its voting figures: a later article repeating them
+   (1988-05-04, 1991-03-06), a survey of migrants (1989-08-30), a Victorian poll on the GST
+   (1991-11-23) and a report of the republic question only (1994-10-26) */
+const NOT_PRINTED = ["1988-05-04", "1989-08-30", "1991-03-06", "1991-11-23", "1994-10-26"];
+/* printed before the undecided were shared out, where the table has them shared out */
+const AS_PRINTED = { "1994-11-30": [34.5, 37.5] };
 /* a later or second-hand date the Herald's own release replaces */
 const REDATED = ["1989-10-09"];
 
@@ -101,7 +129,7 @@ for (const [end, w] of Object.entries(WAVES)) {
   const m = rows.filter(r => r.date === end);
   assert.equal(m.length, 1, `${end}: one wave`);
   const row = m[0], { id, pdf } = state.done[end], doc = read(`${FROM}/doc-${id}.json`);
-  for (const v of [row.alp, row.lnp]) assert(new RegExp(`(?<![\\d.])${v}(?![\\d]|\\.\\d)`).test(doc.text), `${end}: ${v} is not printed`);
+  for (const v of AS_PRINTED[end] ?? [row.alp, row.lnp]) assert(new RegExp(`(?<![\\d.])${v}(?![\\d]|\\.\\d)`).test(doc.text), `${end}: ${v} is not printed`);
   let name = byDoc.get(id);
   const held = !name && newsBankReceipt(`news/${id}`);
   if (held) {   // already saved, under whatever name: link that copy

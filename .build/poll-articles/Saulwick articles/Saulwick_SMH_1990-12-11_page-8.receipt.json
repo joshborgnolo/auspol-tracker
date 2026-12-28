@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1990-12-11_page-8.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCEA9E658A2350",
+  "title": "LABOR SUPPORT GROWS BUT STILL WELL BEHIND - THE SYDNEY MORNING HERALD SAULWICK POLL",
+  "published": "December 11, 1990",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "8",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCEA9E658A2350",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "a1faa8f2d1b27497b9f44e0a48ac3462100375551851d1e4e828c4399ce68f06",
+  "pdfSha256": "a1faa8f2d1b27497b9f44e0a48ac3462100375551851d1e4e828c4399ce68f06",
+  "bodyTextFile": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1990-12-11_page-8.txt",
+  "bodyTextSha256": "6712b6f40240e79a6fc1e641115afdbca5de79ad34e196f29226e3868618ea56"
+}

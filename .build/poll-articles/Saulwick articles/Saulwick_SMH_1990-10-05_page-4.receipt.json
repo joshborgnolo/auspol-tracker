@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1990-10-05_page-4.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCEB2A1938DD08",
+  "title": "LOWEST-EVER SUPPORT FOR GOVT",
+  "published": "October 5, 1990",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "4",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCEB2A1938DD08",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "87fb361e2241b5609caa7c67ab805698b5feacc7cd4906089e11748974dcd667",
+  "pdfSha256": "87fb361e2241b5609caa7c67ab805698b5feacc7cd4906089e11748974dcd667",
+  "bodyTextFile": ".build/poll-articles/Saulwick articles/Saulwick_SMH_1990-10-05_page-4.txt",
+  "bodyTextSha256": "2c10ded31b7c12f684543492dff07314267c44e6bd5c6f1b7a12d8316099d63e"
+}
