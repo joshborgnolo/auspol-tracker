@@ -696,7 +696,7 @@ if (!JUR && DIRM && trustGov && trustGov.model && lifeSat && lifeSat.model) {
     const groups = directionGroupLines(weeks, wf.shares, wk, { r1, r2 }).map(({ rows, ...g }) => {
       const on = rows.map((r) => onPage.get(dawnKey({ pollster: r.house, released: r.date }))), P = lastOut(on.filter(Boolean).map((x) => ({ ...x, date: x.released })));
       return { ...g, latestPoll: P ? latestPollOf(P) : { h: rows.at(-1).house },
-        polls: rows.map((r, i) => ({ ...(on[i] ? { k: dawnKey(on[i]) } : {}), h: r.house, m: DIR_ISO(r.day), f: on[i] && on[i].field ? on[i].field : null, r: r.R, w: r.W })) };
+        polls: rows.map((r, i) => ({ ...(on[i] ? { k: dawnKey(on[i]) } : {}), h: r.house, m: DIR_ISO(r.day), f: on[i] && on[i].field ? on[i].field : null, r: r.R == null ? null : r1(r.R), w: r1(r.W) })) };
     });
     writeAtomic(DAWN_MOOD_ASSET, steady({
       v: 1, asOf: DIR_ISO(t1), latestPoll: latestPollOf(newest),

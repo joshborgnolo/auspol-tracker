@@ -16,6 +16,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { run as freshwater } from "./freshwater-direction-groups.mjs";
+import { pollsOf, strangeVotes } from "./newtracker/direction-groups.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const LIB_MODE = !process.argv[1] || path.resolve(process.argv[1]) !== fileURLToPath(import.meta.url);
@@ -40,7 +41,10 @@ export async function run({ now = Date.now(), root = ROOT, job = freshwater } = 
   try { const { store, ...r } = await job(); out.changed = r.changed; out.added = r.added.map((d) => `Freshwater ${d}`); for (const k of ["problems", "unknown", "warnings"]) out[k].push(...r[k]); }
   catch (e) { out.problems.push(`Freshwater: ${String(e?.message || e).slice(0, 240)}`); }
   const read = (file) => JSON.parse(fs.readFileSync(path.join(root, "data", file), "utf8"));
-  out.stale = overdue({ direction: read("polls.json").direction, stores: Object.fromEntries(Object.values(EVERY_POLL).map(({ store }) => [store, read(`${store}-direction-groups.json`)])), now });
+  const stores = Object.fromEntries(Object.values(EVERY_POLL).map(({ store }) => [store, read(`${store}-direction-groups.json`)]));
+  out.stale = overdue({ direction: read("polls.json").direction, stores, now });
+  /* a party row under a name nobody has placed would leave that party's voters out without a word */
+  for (const p of pollsOf({ ...stores, roymorgan: read("roymorgan-direction-groups.json") })) out.unknown.push(...strangeVotes(p.vote).map((l) => `${p.house} ${p.date}, by vote: ${l}`));
   return out;
 }
 

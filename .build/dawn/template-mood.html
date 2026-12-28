@@ -51,6 +51,8 @@
 .q-survey h3{margin:0 0 6px;font:600 15px/1.3 var(--sans)}.q-survey p{margin:0 0 6px;font:400 15px/1.45 var(--sans)}
 .q-survey .q-answers,.q-survey a{color:var(--ink2);font:400 13px/1.45 var(--sans)}
 #cohesion .pick[hidden]{display:none}
+/* the narrowest phones: room for the longest latest-poll line, so a switch of group moves nothing below it */
+@media(max-width:350px){#top .now-d{min-height:5lh}}
 </style>
 </head>
 <body>
@@ -232,7 +234,7 @@ function dirScene(narrow,W=600){
   const dots=span<=4.6,inWin=i=>GX[i]>=x0-1e-6&&GX[i]<=x1+1e-6,sm=curOnly?0:smoothSpan(span,W),rawYs=[];
   const memo=new Map();
   const poll=(key,who,when,n,k)=>{if(!memo.has(key))memo.set(key,{who,when,n,k,q:'?facet=direction'});return memo.get(key)};
-  const dot=(x,r,w,sat,p)=>{S.dots.push({x,y:r,color:'var(--yes)',poll:p,txt:(sat?'Satisfied ':'Right ')+r},{x,y:w,color:'var(--no)',poll:p,txt:(sat?'Dissatisfied ':'Wrong ')+w})};
+  const dot=(x,r,w,sat,p)=>{if(r!=null)S.dots.push({x,y:r,color:'var(--yes)',poll:p,txt:(sat?'Satisfied ':'Right ')+r});S.dots.push({x,y:w,color:'var(--no)',poll:p,txt:(sat?'Dissatisfied ':'Wrong ')+w})};
   if(cur){
     for(const s of SIDES){
       const pts=[],bd=[];
@@ -475,8 +477,9 @@ function dirSrc(){
   const [a,b]=winRange(WIN),curOnly=a>=CUR.a-1e-6,cur=b>CUR.a+1e-3,dots=b-a<=4.6,bands=b-a<=LONG?', with 95% bands':'',M=chartSet();
   $('#direction-h').textContent=M.head;$('#direction-dek').textContent=M.dek;
   if(CG){
-    /* what a phone keeps when it cuts the note to three lines comes first: how few pollsters the group rests on */
-    $('#direction-src').textContent=(M.alone?M.alone.alone+' ':'')+'Lines are the model’s weekly estimates: all voters’ shares plus the group’s gap from them at the average pollster'+bands+'. Dots are polls as printed. Tap a dot for its poll, a number for its event.';
+    /* what a phone keeps when it cuts the note to three lines comes first: how few pollsters the group rests on, and that a
+       party’s voters are not the same people all term */
+    $('#direction-src').textContent=(M.alone?M.alone.alone+' ':'')+(M.who?M.who.long+' ':'')+'Lines are the model’s weekly estimates: all voters’ shares plus the group’s gap from them at the average pollster'+bands+'. Dots are polls as printed. Tap a dot for its poll, a number for its event.';
     return;
   }
   const lines=curOnly?'Lines are the model’s weekly estimates':'Before this term the lines are the model’s monthly estimates'+(cur?' (this term is weekly)':'');
@@ -503,7 +506,8 @@ function lifeSrc(){
 /* a shorter wording for a phone, before the note loses its later sentences (caption-fit.js) */
 function chartNoteCandidates(el){
   if(!CG||!el.contains($('#direction-src')))return [];
-  const {alone,since}=chartSet().alone||{},lines='Lines are all voters’ shares plus this group’s gap, with 95% bands.';
+  const {alone,since}=chartSet().alone||{},who=chartSet().who,lines='Lines are all voters’ shares plus this group’s gap, with 95% bands.';
+  if(who)return alone?[alone+' '+who.short,since+' '+who.tiny,since]:[who.short+' '+lines,who.short,who.tiny];
   return alone?[alone+' '+lines,alone,since]:[lines+' Dots are polls.',lines,'All voters’ shares plus this group’s gap.'];
 }
 const dirFirst=DATA.past.length?DATA.past[0][0]:ELX,trustFirst=Math.min(T.months[0][0],T.dots[0].x);
