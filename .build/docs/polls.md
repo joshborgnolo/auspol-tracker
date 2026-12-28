@@ -138,10 +138,12 @@ new and worth looking at.
   quarterly by 28 December 2026; the weekly sweep links one if it ever does.
   A statement linked by hand needs its text kept, or its dates and sample
   added to `statements-read.json`. The statement also settles the fieldwork
-  dates: Josh had eight 2026 polls moved to theirs on 28 December 2026
-  (`.build/imports/redate-polls-to-statements.mjs` lists every file a poll's
-  date sits in). An assimilated Essential row's dates are a guess, the day
-  before the chart's label and five days back, until its statement is out.
+  dates. An assimilated Essential row's dates are a guess, the day before the
+  chart's label and five days back; the run that links its statement moves it
+  to the statement's dates in every file that carries them
+  (`.build/redate-poll.mjs`, which lists those files; Josh, 28 December 2026).
+  For another pollster use the same functions by hand, as
+  `.build/imports/redate-polls-to-statements.mjs` does.
   Absent, not
   zero: only YouGov, Newspoll, RedBridge/Accent, DemosAU and Essential
   have a statement source to link, commissioned YouGov waves

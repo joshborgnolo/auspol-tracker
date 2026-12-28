@@ -51,7 +51,7 @@ esac
 # Relay the extractor's per-item lines into the job log: stdout is captured
 # in EXTRACT_OUT, so in CI these are otherwise invisible and a samples-pass
 # write that fails to land leaves no trace.
-echo "$EXTRACT_OUT" | grep -E '^  (stamp|method|sample|leaner|undecided|ERROR|AMBIGUOUS)' | while IFS= read -r l; do
+echo "$EXTRACT_OUT" | grep -E '^  (redate|stamp|method|sample|leaner|undecided|ERROR|AMBIGUOUS)' | while IFS= read -r l; do
   log "extract:$l"
 done
 
@@ -73,7 +73,10 @@ if ! refresh_site; then
   exit 1
 fi
 
-FILES=(data/polls.json .build/sampleeff-src/ "${SITE_FILES[@]}")
+# The other stores carry a poll's dates: an Essential poll's guess gives way to
+# its statement's (DATED_STORES in redate-poll.mjs; changelog.json is a site file).
+FILES=(data/polls.json .build/sampleeff-src/ data/demographics.json data/vote-switching.json data/issues.json
+  data/essential-one-offs.json data/newspoll-one-offs.json data/essential-direction-groups.json "${SITE_FILES[@]}")
 git add "${FILES[@]}" || { log "FAIL git add"; exit 1; }
 # gen-data reweights from sampleEff where present, so the derived dataset and
 # every inlined script can move too (the built assets/ and the compiled
