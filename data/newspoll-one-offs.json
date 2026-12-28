@@ -40,10 +40,10 @@
   },
   {
    "id": "leader-traits-matchup",
-   "waveDate": "2026-01-16",
+   "waveDate": "2026-01-15",
    "fieldwork": {
     "start": "2026-01-12",
-    "end": "2026-01-16"
+    "end": "2026-01-15"
    },
    "sample": 1224,
    "published": "2026-01-19T07:11",
@@ -201,10 +201,10 @@
   },
   {
    "id": "leader-traits-history",
-   "waveDate": "2026-01-16",
+   "waveDate": "2026-01-15",
    "fieldwork": {
     "start": "2026-01-12",
-    "end": "2026-01-16"
+    "end": "2026-01-15"
    },
    "sample": 1224,
    "published": "2026-01-19T07:11",

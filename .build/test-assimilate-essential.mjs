@@ -102,6 +102,16 @@ function run(cwd) {
   assert.equal(poll.alp, 29);
   assert.equal(poll.tpp_alp, 46);
   assert.equal(poll.tpp_lnp, 50);
+
+  /* the disclosure statement can end fieldwork a day before the row's guess: re-dated, the wave is still the same one */
+  const file = path.join(cwd, "data", "polls.json"), moved = structuredClone(result.data);
+  for (const r of [moved.polls.at(-1), moved.approval.at(-1), moved.direction.at(-1)]) { r.date = "2026-11-23"; if (r.dateStart) r.dateStart = "2026-11-18"; }
+  moved.polls.at(-1).tpp_alp = null;
+  fs.writeFileSync(file, JSON.stringify(moved));
+  const again = run(cwd);
+  assert.equal(again.status.added + again.status.approval + again.status.direction, 0, "a re-dated wave is not filed twice");
+  assert.equal(again.data.polls.at(-1).date, "2026-11-23", "and keeps the statement's dates");
+  assert.equal(again.data.polls.at(-1).tpp_alp, 46, "while its missing figures are still filled");
   fs.rmSync(cwd, { recursive: true, force: true });
 }
 

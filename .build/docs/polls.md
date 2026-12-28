@@ -137,7 +137,12 @@ new and worth looking at.
   entry was read from, or `general`). Pyxis had never listed a statement for a
   quarterly by 28 December 2026; the weekly sweep links one if it ever does.
   A statement linked by hand needs its text kept, or its dates and sample
-  added to `statements-read.json`. Absent, not
+  added to `statements-read.json`. The statement also settles the fieldwork
+  dates: Josh had eight 2026 polls moved to theirs on 28 December 2026
+  (`.build/imports/redate-polls-to-statements.mjs` lists every file a poll's
+  date sits in). An assimilated Essential row's dates are a guess, the day
+  before the chart's label and five days back, until its statement is out.
+  Absent, not
   zero: only YouGov, Newspoll, RedBridge/Accent, DemosAU and Essential
   have a statement source to link, commissioned YouGov waves
   file none, Accent waves with no Accent project page (the 2025 AFR-only

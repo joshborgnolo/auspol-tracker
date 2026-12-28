@@ -367,7 +367,7 @@ export function newRatingWaves(rows, context, notice = () => {}) {
 
 function canonicalSample(date, article, polls) {
   const candidates = polls.filter((row) => row.pollster === "Essential" && row.releaseUrl === article
-    && [date, new Date(Date.parse(date) - 86400000).toISOString().slice(0, 10)].includes(row.date));
+    && row.date <= date && Date.parse(date) - Date.parse(row.date) <= 5 * 864e5);   // the row ends with fieldwork, before the report
   if (candidates.length > 1) throw new Error(`${date}: ${candidates.length} canonical Essential sample joins`);
   if (!candidates.length) return null;
   const sample = candidates[0].sample;

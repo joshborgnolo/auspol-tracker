@@ -390,15 +390,17 @@ assert.equal(daOwnership(daRep("DemosAU_National_Poll_November_2026_Methodology_
   // which the assimilated VI series hasn't a row)
   const iss = JSON.parse(fs.readFileSync("data/issues.json", "utf8"));
   const rows = iss.ownership.filter((r) => r.pollster === "Essential");
-  assert.deepEqual(rows.map((r) => r.date).sort(), es.waves.map((w) => w.date).sort(), "one ownership row per wave");
+  assert.equal(rows.length, es.waves.length, "one ownership row per wave");
+  /* a chart carries its report's day and a row the last day of fieldwork, up to four days before */
+  const near = (r, w) => Math.abs(Date.parse(r.date) - Date.parse(w.date)) <= 4 * 864e5;
   const dirs = JSON.parse(fs.readFileSync("data/polls.json", "utf8")).direction.filter((d) => d.pollster === "Essential");
   for (const w of es.waves) {
-    const row = rows.find((r) => r.date === w.date);
+    const row = rows.find((r) => near(r, w));
     assert.ok(row, `${w.date}: its ownership row exists`);
     for (const [q, v] of Object.entries(w.issues.economy)) assert.equal(row.issues.economy[q], v, `${w.date} ${q} as printed`);
     assert.equal(row.question, "most trusted to manage the economy");
-    const p = JSON.parse(fs.readFileSync("data/polls.json", "utf8")).polls.find((x) => x.pollster === "Essential" && x.date === w.date);
-    const d = dirs.find((x) => x.date === w.date);
+    const p = JSON.parse(fs.readFileSync("data/polls.json", "utf8")).polls.find((x) => x.pollster === "Essential" && x.date === row.date);
+    const d = dirs.find((x) => x.date === row.date);
     assert.ok(p || d, `${w.date}: a poll or direction row carries the wave's dates`);
     const anchor = p || d;
     assert.deepEqual([row.dateStart, row.sample, row.source],
