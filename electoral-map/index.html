@@ -37,7 +37,7 @@
 <!-- the page opens on the last election; a link's own hash is kept (the map reads it) -->
 <script>document.documentElement.classList.add('mp-dawn');if(!/=/.test(location.hash))history.replaceState(null,'','#y=2025')</script>
 <!-- the full map's stylesheet, then Dawn's own, which wins where they meet -->
-<link rel="stylesheet" href="/map/map.css?v=4a96a55f">
+<link rel="stylesheet" href="/map/map.css?v=ca80198c">
 <style>
 
 html.wait{background:#0a1230}html.wait body{visibility:hidden}
@@ -523,7 +523,7 @@ section.hero{margin-top:0}
 .mp svg text,.mp-tip svg text{paint-order:normal;stroke:none}
 
 
-.dm{--dm-top:calc(var(--navh) + env(safe-area-inset-top));--dm-barh:52px;--dm-peek:clamp(176px,calc(100vh - 492px),300px);--dm-lap:20px;--dm-tab:var(--dm-top)}
+.dm{--dm-top:calc(var(--navh) + env(safe-area-inset-top));--dm-barh:52px;--dm-peek:clamp(176px,calc(100vh - 492px),300px);--dm-lap:20px;--dm-tab:var(--dm-top);--dm-up:var(--dm-top);--dm-pin:calc(var(--dm-up) + var(--dm-barh))}
 @supports (height:100svh){.dm{--dm-peek:clamp(176px,calc(100svh - 492px),300px)}}
 
 main>section.sec.mp.dm:last-child{overflow-anchor:none;display:block;height:auto;min-height:100vh;min-height:100lvh;overflow:visible;padding:var(--dm-top) 0 0;scroll-snap-align:start;scroll-snap-stop:always}
@@ -582,10 +582,9 @@ main>section.sec.mp.dm:last-child{overflow-anchor:none;display:block;height:auto
 
 
 main .dm .dm-view.mp-view{position:sticky;top:calc(var(--dm-top) - var(--dm-lift,0px));z-index:1;grid-column:auto;grid-row:auto;display:block;height:calc(100vh - var(--dm-top) - var(--dm-peek) + var(--dm-lap));height:calc(100svh - var(--dm-top) - var(--dm-peek) + var(--dm-lap));min-height:0;max-height:none;margin:0;container-type:normal}
-main .dm .dm-view .mp-stage{position:absolute;inset:0;height:auto;min-height:0;border:0;border-radius:0;overflow:hidden;background:var(--dm-sea)}
-.dm{--dm-sea:#ecebf6}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .dm{--dm-sea:#0d1230}}
-:root[data-theme=dark] .dm{--dm-sea:#0d1230}
+
+main .dm .dm-view .mp-stage{position:absolute;inset:calc(-1*var(--dm-up)) 0 0;height:auto;min-height:0;border:0;border-radius:0;overflow:hidden;background:var(--dm-sea)}
+
 .dm-view.v-chamber .mp-stage,.dm-view.v-list .mp-stage{background:var(--bg)!important}
 .dm-view.v-chamber .dm-key{background:none}
 .dm-key .k-side{display:none}
@@ -610,17 +609,17 @@ main .dm .dm-view .mp-stage{position:absolute;inset:0;height:auto;min-height:0;b
 .dm-view.v-chamber .dm-key .k-e{margin-top:2px;font-size:11px;line-height:13px}
 .dm-view.v-chamber .dm-key .k-h{justify-content:center;margin-top:1px;font-size:11px;line-height:13px}
 }
-html.mp-dawn:not(.mp-retro) .dm .mp-view:not(.fs) .mp-zoom{gap:7px;top:calc(var(--dm-barh) + 44px);right:max(10px,env(safe-area-inset-right));border:0;background:none;box-shadow:none;border-radius:0;overflow:visible}
+html.mp-dawn:not(.mp-retro) .dm .mp-view:not(.fs) .mp-zoom{gap:7px;top:calc(var(--dm-pin) + 44px);right:max(10px,env(safe-area-inset-right));border:0;background:none;box-shadow:none;border-radius:0;overflow:visible}
 .dm .mp-view:not(.fs) .mp-zoom button{border:0!important;width:38px;height:38px;border-radius:999px;color:var(--ink);background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 10%,transparent),0 2px 10px rgb(20 10 40/.10)}
 .dm .mp-view:not(.fs) .mp-zoom #zfs{display:none}
 
 .dm .mp-view[data-sen="1"]:not(.fs) :is(#zin,#zout){display:none}
 
 @media(pointer:coarse){.dm .mp-view:not(.fs) :is(#zin,#zout){display:none}
-html.mp-dawn:not(.mp-retro) .dm .mp-view:not(.fs) .mp-zoom{top:calc(var(--dm-barh) + 2px);right:auto;left:max(10px,env(safe-area-inset-left))}
+html.mp-dawn:not(.mp-retro) .dm .mp-view:not(.fs) .mp-zoom{top:calc(var(--dm-pin) + 2px);right:auto;left:max(10px,env(safe-area-inset-left))}
 .dm .mp-view:not(.fs) :is(.mp-near,.mp-filter){margin-left:46px}}
-.dm .mp-view:not(.fs) :is(.mp-back,.mp-near){top:calc(var(--dm-barh) + 4px);left:max(10px,env(safe-area-inset-left))}
-.dm .mp-view:not(.fs) .mp-filter{top:calc(var(--dm-barh) + 4px);left:max(10px,env(safe-area-inset-left));transform:none;max-width:calc(100% - 140px)}
+.dm .mp-view:not(.fs) :is(.mp-back,.mp-near){top:calc(var(--dm-pin) + 4px);left:max(10px,env(safe-area-inset-left))}
+.dm .mp-view:not(.fs) .mp-filter{top:calc(var(--dm-pin) + 4px);left:max(10px,env(safe-area-inset-left));transform:none;max-width:calc(100% - 140px)}
 .dm .mp-view:not(.fs) .mp-credit{bottom:calc(var(--dm-lap) + 3px)}
 
 .dm-view #legend,.dm-view #frames-jump,.dm-view #time,.dm-view #mapfoot,.mp-off{display:none!important}
@@ -930,11 +929,11 @@ html.mp-dawn .fs.bare .fs-toast{left:calc(var(--fs-g) + var(--fs-bar) + 20px)}
 main .dm .dm-view.mp-view:is(.v-list,.v-chamber,.ch-on *){height:calc(100vh - var(--dm-top) - 38px);height:calc(100svh - var(--dm-top) - 38px)}
 
 main .dm .dm-view.mp-view.v-chamber{height:min(100vh - var(--dm-top) - 38px,115vw + 188px);height:min(100svh - var(--dm-top) - 38px,115vw + 188px)}
-.dm .mp-view.v-list:not(.fs) .mp-list{top:calc(var(--dm-barh) + 40px);bottom:var(--dm-lap);padding:0 max(18px,env(safe-area-inset-right)) 0 var(--g)}
+.dm .mp-view.v-list:not(.fs) .mp-list{top:calc(var(--dm-pin) + 40px);bottom:var(--dm-lap);padding:0 max(18px,env(safe-area-inset-right)) 0 var(--g)}
 .dm .mp-view:not(.fs) .ls-bar{margin:0 calc(-1*max(18px,env(safe-area-inset-right))) 0 calc(-1*var(--g));padding-inline:var(--g) max(18px,env(safe-area-inset-right))}
 .dm .mp-view:not(.fs) .ls-head{padding-inline:0}
 .dm .mp-view:not(.fs) .ls-row{left:0;right:0}
-.dm .mp-view:not(.fs) .mp-chart{padding:calc(var(--dm-barh) + 8px) max(16px,env(safe-area-inset-right)) calc(var(--dm-lap) + 8px) max(16px,env(safe-area-inset-left))}
+.dm .mp-view:not(.fs) .mp-chart{padding:calc(var(--dm-pin) + 8px) max(16px,env(safe-area-inset-right)) calc(var(--dm-lap) + 8px) max(16px,env(safe-area-inset-left))}
 
 .dm .mp-view:not(.fs) .ch-hed{text-wrap:wrap}
 .dm .mp-view:not(.fs) .ch-hed::before{content:"";float:right;width:104px;height:30px}
@@ -983,7 +982,7 @@ main .dm .dm-view.mp-view.v-chamber{height:min(100vh - var(--dm-top) - 38px,115v
 @media (min-width:900px),(min-width:600px) and (max-height:560px){
 :root{--em-foot:56px;--em-bar:56px;--em-sq:min(calc(100vh - var(--navh) - env(safe-area-inset-top) - var(--em-bar) - var(--em-foot) - 16px),calc(100vw - 2*var(--g) - 440px));--em-w:max(1180px,calc(var(--em-sq) + 40px + min(600px,calc(100vw - 2*var(--g) - 40px - var(--em-sq)))));--col:max(var(--g),calc((100vw - var(--em-w))/2))}
 .nav{padding-right:max(6px,env(safe-area-inset-right),calc(var(--col) - 12px))}
-.dm{--dm-barh:var(--em-bar);--dm-lap:0px;--dm-tab:calc(var(--dm-top) + var(--dm-barh))}
+.dm{--dm-barh:var(--em-bar);--dm-lap:0px;--dm-up:0px;--dm-tab:calc(var(--dm-top) + var(--dm-barh))}
 main>section.sec.mp.dm:last-child{display:grid;grid-template-columns:minmax(0,1fr) var(--em-sq);column-gap:40px;align-items:start;align-content:start;padding:var(--dm-top) max(var(--col),env(safe-area-inset-right)) 0 var(--col)}
 .dm-bar{grid-column:1/-1;grid-row:1;z-index:5;gap:12px;margin:0;padding:0;background:var(--bg)}
 .dm-bar .seg,.dm-yr,.dm-as .t{-webkit-backdrop-filter:none;backdrop-filter:none;background:color-mix(in srgb,var(--ink) 6%,transparent);box-shadow:none}
@@ -1960,7 +1959,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(paintNow);
 </script>
 <script src="/map/vendor/d3-7.9.0.min.js"></script>
 <script src="/map/vendor/topojson-client-3.1.0.min.js"></script>
-<script src="/map/map.js?v=1764eeb9"></script>
+<script src="/map/map.js?v=00ad89d5"></script>
 <script defer src="../ticker.8e45ffb4.js"></script>
 <script>
 const clearPageNumber=(()=>{/* Shared page-number shortcuts for the Dawn menu. The build turns this into a

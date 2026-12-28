@@ -1841,6 +1841,7 @@ document.addEventListener("click", (e) => {
   if (wt) {
     S.waterOff = !S.waterOff;
     wt.setAttribute("aria-checked", String(!S.waterOff));
+    if (dawnOn()) $("#view").dataset.dry = S.waterOff ? "1" : "";
     schedule(); return;
   }
   const t = e.target.closest("[data-go],[data-lens],[data-view],[data-sort],[data-unit],[data-unseat],[data-unrange],[data-distclose],[data-dist],[data-listbooths],[data-showmap],[data-more],[data-clear],[data-n],[data-flip],[data-seat],[data-house],[data-slens],[data-sgo],[data-draw]");

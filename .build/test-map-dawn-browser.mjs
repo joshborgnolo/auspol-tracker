@@ -374,6 +374,22 @@ const CHECKS = {
   },
 };
 
+/* ---------- a phone's sea behind the page's bar ---------- */
+CHECKS.sea = async () => {
+  const p = await open("y=2025");
+  const see = () => p.page.evaluate(() => { const q = (s) => document.querySelector(s), r = (s) => q(s).getBoundingClientRect(); return { on: document.documentElement.classList.contains("at-sea"), top: Math.round(r("#cv").top), nav: Math.round(r("#nav").bottom), view: Math.round(r("#view").top), ground: getComputedStyle(q(".twin")).backgroundColor, tint: q("meta[name=theme-color]").content, land: Math.min(...__map.M().geo.bb.map((b) => b[0][1])) * __map.T.k + __map.T.y }; });
+  const clear = "rgba(0, 0, 0, 0)";
+  await p.toMap(); await p.rest(); await nap(400);
+  let v = await see();
+  assert.ok(v.on && v.top <= 0 && v.view === v.nav, `the canvas starts behind the bar and its frame under it (${JSON.stringify(v)})`);
+  assert.ok(v.ground === clear && v.tint === "#ecebf6", "the bar lets the sea through, and the status bar's strip is the sea's");
+  assert.ok(v.top + v.land > v.nav + 40, "the country is still fitted clear of both bars");
+  await p.page.evaluate(() => scrollBy({ top: document.querySelector("#dm-card").getBoundingClientRect().top, behavior: "instant" })); await nap(500);
+  v = await see(); assert.ok(!v.on && v.ground !== clear && v.tint === "#fbf6f1", "the card's words never run behind the bar's");
+  await p.page.setViewport(WIDE); await nap(700); await p.toMap(); await nap(400);
+  v = await see(); assert.ok(!v.on && v.top > v.nav && v.ground !== clear, "a wide screen's bar keeps its own ground");
+};
+
 /* a few at a time: a browser full of maps draws each one late */
 const want = process.argv.slice(2), queue = Object.entries(CHECKS).filter(([k]) => !want.length || want.includes(k)), failed = [];
 const t0 = Date.now(), took = [];

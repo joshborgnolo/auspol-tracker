@@ -14546,6 +14546,7 @@ document.addEventListener("click", (e) => {
   if (wt) {
     S.waterOff = !S.waterOff;
     wt.setAttribute("aria-checked", String(!S.waterOff));
+    if (dawnOn()) $("#view").dataset.dry = S.waterOff ? "1" : "";
     schedule(); return;
   }
   const t = e.target.closest("[data-go],[data-lens],[data-view],[data-sort],[data-unit],[data-unseat],[data-unrange],[data-distclose],[data-dist],[data-listbooths],[data-showmap],[data-more],[data-clear],[data-n],[data-flip],[data-seat],[data-house],[data-slens],[data-sgo],[data-draw]");
@@ -17031,8 +17032,15 @@ function dmNarrow() { const q = (dmNarrow.q ||= typeof matchMedia === "function"
 function dmShort() { const q = (dmShort.q ||= typeof matchMedia === "function" ? matchMedia("(min-width:600px) and (max-height:560px)") : { matches: false }); return q.matches; }
 /* what stands on the map. A phone's bar runs along its top and the card laps its foot; the names on the
    sea keep off them, and the country is fitted between */
-const dmInset = () => (dmNarrow() ? { t: 52, r: 0, b: 20, l: 0 } : { t: 0, r: 0, b: 0, l: 0 });
-const dmPads = () => (dmNarrow() ? { t: 60, r: 10, b: 32, l: 10 } : dmShort() ? { t: 12, r: 46, b: 12, l: 10 } : { t: 34, r: 56, b: 18, l: 14 }); // (the right side keeps the islands' boxes at sea)
+// (its canvas starts behind the page's bar, with sea alone up there: how far down the bar over the map stands)
+function dmUp() {
+  if (!dmNarrow()) return 0;
+  const at = innerWidth + "x" + innerHeight; if (dmUp.at === at) return dmUp.v;
+  const b = $("#dm-bar"); if (!b) return 0;
+  dmUp.at = at; return (dmUp.v = parseFloat(getComputedStyle(b).top) || 0);
+}
+const dmInset = () => (dmNarrow() ? { t: dmUp() + 52, r: 0, b: 20, l: 0 } : { t: 0, r: 0, b: 0, l: 0 });
+const dmPads = () => (dmNarrow() ? { t: dmUp() + 60, r: 10, b: 32, l: 10 } : dmShort() ? { t: 12, r: 46, b: 12, l: 10 } : { t: 34, r: 56, b: 18, l: 14 }); // (the right side keeps the islands' boxes at sea)
 // the key's height with the card's lap under it, measured when it changes
 function dmKeyFoot() { if (dmKeyFoot.h == null) { const k = $("#dm-key"); dmKeyFoot.h = k && k.offsetHeight ? k.offsetHeight + 40 : 0; } return dmKeyFoot.h; }
 // whether any polling place at an election can be put on the map: Tasmania, the ACT, and two others have none on record
@@ -17061,7 +17069,8 @@ function dmCover(g, ids, r, t) {
 function dmBlocks() {
   if (dmShort()) return [[[0, Hpx - 66, 204, Hpx], 1]];
   if (!dmNarrow()) return [];
-  return [[[0, Hpx - 112, 124, Hpx], 1], [[Wpx - 106, 50, Wpx, 92], 0.6], dmTouchMQ.matches ? [[4, 50, 54, 94], 0.5] : [[Wpx - 54, 92, Wpx, 230], 0.5]];
+  const u = dmUp();
+  return [[[0, Hpx - 112, 124, Hpx], 1], [[Wpx - 106, u + 50, Wpx, u + 92], 0.6], dmTouchMQ.matches ? [[4, u + 50, 54, u + 94], 0.5] : [[Wpx - 54, u + 92, Wpx, u + 230], 0.5]];
 }
 const DM_SIDES = [[0.5, 0.5], [0.75, 0.5], [1, 0.5], [0.25, 0.5], [0, 0.5], [0.5, 1], [0.5, 0], [1, 1], [1, 0], [0, 0], [0, 1]];
 function dmBest(g, box, ids, n, west) {
@@ -17133,7 +17142,7 @@ let dmFurn = null; // the bar's pills, the key and the buttons, as boxes on the 
 function dmFurniture() {
   if (dmFurn) return dmFurn;
   const c = canvas.getBoundingClientRect(); if (!c.width) return [];
-  return (dmFurn = ["#dm-key", ".dm-yr", "#dm-house", "#dm-find", "[data-dmas]", "#zoomer"].flatMap((q) => { const e = $(q); if (!e || !e.offsetParent || !e.offsetHeight) return []; const r = e.getBoundingClientRect(); return r.right < c.left || r.left > c.right || r.bottom < c.top || r.top > c.bottom ? [] : [[r.left - c.left - 4, r.top - c.top - 3, r.right - c.left + 4, r.bottom - c.top + 3]]; }));
+  return (dmFurn = ["#dm-key", ".dm-yr", "#dm-house", "#dm-find", "[data-dmas]", "#zoomer"].flatMap((q) => { const e = $(q); if (!e || !e.offsetParent || !e.offsetHeight) return []; const r = e.getBoundingClientRect(); return r.right < c.left || r.left > c.right || r.bottom < c.top || r.top > c.bottom ? [] : [[r.left - c.left - 4, r.top - c.top - 3, r.right - c.left + 4, r.bottom - c.top + 3]]; }).concat(dmUp() && !FS.on ? [[0, 0, c.width, dmUp()]] : []));
 }
 
 /* an election on its way: the bar names it at the press, with a rule running under it, and the last one's figures
@@ -17147,6 +17156,26 @@ function dmSoon(y, back) {
 function dmStay() {
   const y = dmSoon.y; yearTok++; ywait = null;
   dmSoon(null, true); showStamp(S.year, yearDir(y, S.year)); stampDone(); showLoading(false); schedule();
+}
+/* a phone's map runs up behind the page's bar, which lets it through (.at-sea) while the sea is what's there: not once
+   the card has come up to it, nor in the list, the chamber, the chart, or with the water off, which have the page's own
+   ground. The status bar's strip goes with it, by the page's own tintTo; over the sunrise the strip is the page's */
+function dmBarSea() {
+  const root = document.documentElement, view = $("#view"), card = $("#dm-card"), nav = $("#nav");
+  let was = "", due = 0;
+  const look = () => {
+    due = 0;
+    const sea = dmNarrow() && !view.matches('.v-list,.v-chamber,.ch-on *,[data-dry="1"]') && card.getBoundingClientRect().top > nav.offsetHeight;
+    root.classList.toggle("at-sea", sea);
+    const tint = nav.classList.contains("over") ? "sky" : sea ? getComputedStyle(view).getPropertyValue("--dm-sea").trim() : "";
+    if (tint === was) return;
+    was = tint; if (tint !== "sky" && typeof tintTo === "function") tintTo(tint);
+  }, soon = () => { due = due || requestAnimationFrame(look); };
+  addEventListener("scroll", soon, { passive: true });
+  matchMedia("(prefers-color-scheme:dark)").addEventListener("change", soon);
+  const seen = new MutationObserver(soon);
+  for (const e of [view, root, nav]) seen.observe(e, { attributes: true, attributeFilter: ["class", "data-dry", "data-theme"] });
+  new ResizeObserver(soon).observe(view); look();
 }
 let dmReady = false;
 function dmChrome() {
@@ -17176,7 +17205,7 @@ function dmChrome() {
   dmKeyShape();
   { const j = stOfYear(S.year), sen = S.house === "senate" && S.lens === "winner"; dmPut($("#dm-places"), sen || S.view !== "map" ? "" : CITIES.map(([n, s2], k) => (!j || s2 === j ? `<button type="button" data-city="${k}">${n}</button>` : "")).join("")); }
   dmPut($("#dm-as"), dmShowAs(m));
-  const view = $("#view"); view.dataset.sen = dmDotMap() ? "1" : "";
+  const view = $("#view"); view.dataset.sen = dmDotMap() ? "1" : ""; view.dataset.dry = S.waterOff ? "1" : "";
   $("#dm-bar").classList.toggle("tight", up && st); // (a state's name and a longer pair of chambers share a phone's bar)
   dmFurn = dmKeyFoot.h = null;
   canvas.setAttribute("aria-label", dmHcMap() ? "Map of the electorates with each one’s members as dots" : dmSenMap() ? (SENM && SENM.lc ? "The council’s members as dots" : "Map of Australia with each state’s senators as dots") : "Map of the electorates. Choose one to read its figures.");
@@ -17380,7 +17409,7 @@ function dmSight(line) {
   if (ys.length) {
     const need = (y) => pin + y + 30 - line, most = Math.min(...ys) - $("#dm-bar").offsetHeight - 46;
     lift = Math.round(Math.max(0, Math.min(Math.max(now, need(Math.max(...ys))), Math.max(most, must == null ? 0 : need(must)))));
-    if (lift && S.view === "chamber") lift = Math.max(lift, Math.ceil(dmRoomWords.y || 82) - 42); // (the name over the chair is out of sight, or in it, and never half)
+    if (lift && S.view === "chamber") lift = Math.max(lift, Math.ceil(dmRoomWords.y ? dmRoomWords.y - dmUp() : 82) - 42); // (the name over the chair is out of sight, or in it, and never half)
   }
   if (lift === (dmSight.by || 0)) return;
   if (dmSight.run) dmSight.run.cancel();
@@ -17404,7 +17433,7 @@ function dmPicked(top) {
   const m = dmSitting(), room = m && dmRoomOf(m); if (!room) return [[]];
   const geom = room.geom, F = dmRoomFrame(geom, Wpx, Hpx, chamberPads()), at = dmSitAt(m, geom), o = dmChosen(m);
   const xs = o.sel != null ? [m.divs[o.sel]] : o.only != null || o.state ? m.divs.filter((d) => dmStrength(m, d.i, o, false) === 1) : [];
-  return [xs.map((d) => (d.i === m.speaker ? geom.chairAt : at.get(d.n))).filter(Boolean).map((q) => F.Yp(q[1])), performance.now() - dmPress.t < 1500 ? dmPress.y : null];
+  return [xs.map((d) => (d.i === m.speaker ? geom.chairAt : at.get(d.n))).filter(Boolean).map((q) => F.Yp(q[1]) - dmUp()), performance.now() - dmPress.t < 1500 ? dmPress.y - dmUp() : null];
 }
 // the card read past its head: a new tab starts at its top, the tabs still where they stick
 function dmToHead() {
@@ -17545,6 +17574,7 @@ function dmInit() {
   addEventListener("scroll", () => { if (!on) on = requestAnimationFrame(look); clearTimeout(dmSpotT); dmSpotT = setTimeout(dmMark, 150); }, { passive: true });
   addEventListener("resize", () => { dmFurn = dmKeyFoot.h = null; dmTabFit($("#dm-tabs")); dmFades($("#dm-tabs")); look(); requestAnimationFrame(() => dmHold()); });
   look(); dmMark();
+  dmBarSea();
   // (a menu that has shut lets the card back under the bar)
   new MutationObserver(() => { if (!$$("#dm-trail .fd-pop").some((p) => !p.hidden)) card.classList.remove("lifted"); }).observe(tr, { subtree: true, attributes: true, attributeFilter: ["hidden"] });
   dmWideMQ.addEventListener("change", () => { dmFinder(false); renderLegend(); renderStory(true); });
@@ -18143,7 +18173,7 @@ const dmSidesUnder = () => dmNarrow() && !FS.on;
 const dmOverhead = (w) => dmNarrow() || (!dmShort() && w < 600);
 function dmRoomPads(w = Wpx) {
   const nar = dmNarrow(), q = FS.on ? FS.ins : { t: 0, r: 0, b: 0, l: 0 }, side = clamp(w * 0.14, 100, 124);
-  const p = nar ? (FS.on ? { t: 64, r: 5, b: 12, l: 5 } : { t: 96, r: 5, b: Math.max(60, dmKeyFoot() - 4), l: 5 }) : dmShort() && !FS.on ? { t: 26, r: 84, b: 8, l: 108 } : dmOverhead(w) ? { t: 68, r: 12, b: 12, l: 12 } : { t: 38, r: side, b: 14, l: side };
+  const p = nar ? (FS.on ? { t: 64, r: 5, b: 12, l: 5 } : { t: dmUp() + 96, r: 5, b: Math.max(60, dmKeyFoot() - 4), l: 5 }) : dmShort() && !FS.on ? { t: 26, r: 84, b: 8, l: 108 } : dmOverhead(w) ? { t: 68, r: 12, b: 12, l: 12 } : { t: 38, r: side, b: 14, l: side };
   return { t: p.t + q.t, r: p.r + q.r, b: p.b + q.b, l: p.l + q.l, year: FS.on && !FS.phone ? dmYearAt() : null };
 }
 // full screen's year, in the left-hand corner: where it ends, and its top. By its type size, so a room holds still while the year rolls over
@@ -18276,7 +18306,7 @@ function dmRoomWords(g, m, ch, geom, F, w, h, opts, drawn) {
   if (dmSidesUnder()) {
     // (level with the pill at the right: a name too long for the gap goes without its seat, and then moves over)
     if (pr.name) {
-      const x = F.X(geom.chairAt[0]), y = (dmRoomWords.y = Math.max(82, top - 12)); let half = Math.min(x, w - x) - 8;
+      const x = F.X(geom.chairAt[0]), y = (dmRoomWords.y = Math.max((FS.on ? 0 : dmUp()) + 82, top - 12)); let half = Math.min(x, w - x) - 8;
       for (const b of dmFurniture()) if (b[0] > x && b[1] < y + 3 && b[3] > y - 26) half = Math.min(half, b[0] - 4 - x);
       const full = pr.place ? `${pr.name}, ${pr.place}` : pr.name, wide = (t) => { g.font = `400 12px ${SANS}`; return g.measureText(t).width / 2; };
       const t = wide(full) <= half ? full : pr.name, at = x - Math.max(0, wide(t) - half);
