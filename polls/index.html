@@ -2017,7 +2017,12 @@ function refTable(e,labels,colCount,colgroup){
     src=open?`<button class="expand" type="button" aria-label="${esc(name+', '+date+(e.ledger.sen?', state and Senate results':', results by state'))}" aria-controls="d-ref" aria-expanded="false"><span class="chev" aria-hidden="true"></span>${name}</button>`
       :e.url?`<a class="ref-name" href="${esc(e.url)}" target="_blank" rel="noopener">AEC count ↗︎</a>`:'<span class="ref-name">Official count</span>';
   let cells;
+  const observed=e.ledger?.house,
+    parties=F==='primary'?ORDER.filter(k=>observed?observed.some(r=>(k==='oth'?r.rest:r.p[k])!=null):e.p[k]!=null):ORDER;
   if(F==='primary'){
+    labels=FACETS.primary.cols(parties);
+    colCount=3+labels.length;
+    colgroup=`<colgroup><col class="poll-col"><col class="date-col"><col class="sample-col">${labels.map(()=>'<col>').join('')}</colgroup>`;
     const folded=e.folded.filter(k=>ORDER.includes(k)).map(k=>FOLD_NAME[k]),
       /* the short election note names the figure because its column heading is hidden. Each figure is left off where
          the record has none; a further sentence follows a full stop and none ends the note, as the poll rows' notes end */
@@ -2025,7 +2030,7 @@ function refTable(e,labels,colCount,colgroup){
       castShort=[e.informal!=null?e.informal.toFixed(1)+'% informal':'',e.turnout!=null?'from a turnout of '+e.turnout.toFixed(1)+'%':''].filter(Boolean).join(', '),
       fold=(castText?' <span class="ref-cast">'+esc(castText)+'</span>':'')+(folded.length?esc('. Others include '+folded.join(' and ')):''),
       shortFold=(castShort?' <span class="ref-cast">'+esc(castShort)+'</span>':'')+(folded.length?esc('. Others include '+folded.join(' and ')):'');
-    cells=ORDER.map(k=>{
+    cells=parties.map(k=>{
       const v=e.p[k];
       if(v==null)return `<td class="value" data-party="${ABBR[k]}" style="--c:var(--${CV[k]})">${readout('<b class="number" style="--c:var(--mute)">–</b>')}</td>`;
       const [whole,fraction]=num(v).split('.');
@@ -2037,7 +2042,7 @@ function refTable(e,labels,colCount,colgroup){
       :`<span class="readout tp-pair"><b class="tp-left" style="--c:var(--alp)">${num(v)}</b><span class="tp-dash" aria-hidden="true">–</span><b class="tp-right" style="--c:var(--lnp)">${num(lnp)}</b></span>`;
     cells=[`<span class="f">${pair}</span>`,'<span class="f"></span>','<span class="f"></span>'].map(c=>'<td class="value other-cell">'+c+'</td>').join('');
   }
-  const heads=labels.map((label,i)=>`<th scope="col" class="measure-head"><span>${esc(F==='primary'&&i===labels.length-1?'Informal':label)}</span>${F==='primary'&&i<ORDER.length?`<abbr title="${esc(label)}">${ABBR[ORDER[i]]}</abbr>`:''}</th>`).join('');
+  const heads=labels.map((label,i)=>`<th scope="col" class="measure-head"><span>${esc(F==='primary'&&i===labels.length-1?'Informal':label)}</span>${F==='primary'&&i<parties.length?`<abbr title="${esc(label)}">${ABBR[parties[i]]}</abbr>`:''}</th>`).join('');
   return `<table class="ledger ref-ledger" aria-label="${esc('Election result, '+date)}">${colgroup}<thead><tr class="month-title"><th colspan="${colCount}"><h2>Election result</h2><span>${esc(e.year+' federal election, held '+(String(e.year)===e.date.slice(0,4)?fday(e.date):date))}</span></th></tr><tr class="headings"><th scope="col">Source</th><th scope="col">Election day</th><th scope="col"></th>${heads}</tr></thead><tbody><tr class="ref-row${open?' can-open':''}"><th scope="row">${src}<span class="short-date">${esc(date)}</span></th><td class="date">${esc(date)}<small>Election day</small></td><td class="sample"></td>${cells}</tr>${open?`<tr class="extra" id="d-ref" hidden><td colspan="${colCount}"></td></tr>`:''}</tbody></table>`;
 }
 /* the result row opened: the election's House primaries by state, the Senate's, and the two-party vote by state, in
@@ -2052,7 +2057,8 @@ function refOthers(rows,named){
   return inside.length?'Others include '+andList(inside.map(o=>o.party+' ('+(o.at.Aust!=null?f1(o.at.Aust)+'% nationally':andList(Object.entries(o.at).map(([s,v])=>f1(v)+'% in '+(REF_PLACE[s]||s))))+')')):'';
 }
 function refShares(rows,named,note){
-  const cols=ORDER.filter(k=>k!=='oth').concat(ORDER.includes('oth')?['oth']:[]);let gap=false;
+  const present=ORDER.filter(k=>k==='oth'?rows.some(r=>r.rest!=null):rows.some(r=>r.p[k]!=null)),
+    cols=present.filter(k=>k!=='oth').concat(present.includes('oth')?['oth']:[]);let gap=false;
   const body=rows.map(r=>`<tr><td>${esc(r.lab)}</td>${cols.map(k=>{
     let v=k==='oth'?r.rest+Object.entries(r.p).filter(([j])=>!ORDER.includes(j)).reduce((a,[,x])=>a+x,0):r.p[k];
     if(v==null){gap=true;return '<td>–</td>'}
