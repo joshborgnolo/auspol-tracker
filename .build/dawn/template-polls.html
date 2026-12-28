@@ -175,6 +175,9 @@ h1{font:400 clamp(28px,7.3vw,46px)/1.06 var(--serif);letter-spacing:-.01em;margi
 .tb th:first-child,.tb td:first-child{text-align:left;font-weight:500;color:var(--ink2)}
 .tb thead th{font-weight:500;color:var(--mute);font-size:12.5px}
 .tb .g-up,.tb .g-dn{border-radius:3px;font-weight:600;color:var(--ink)}.tb .g-up{background:color-mix(in srgb,var(--c) 16%,transparent)}.tb .g-dn{background:color-mix(in srgb,var(--mute) 22%,transparent)}.tb .g-all td{color:var(--mute);font-style:normal}
+.fl-t tbody th{font-weight:500}
+.fl-t thead th{white-space:normal;vertical-align:bottom;line-height:1.25;max-width:9.5em}
+@media(max-width:24em){.fl-t :is(th,td){padding-right:7px}}
 .demo-cols .tb td:first-child{white-space:normal;min-width:7.5em}
 .demo-cols{display:grid;grid-template-columns:1fr;align-items:start;gap:20px}
 @media (min-width:700px){.demo-cols[data-cols="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}.demo-cols[data-cols="3"]{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -1391,7 +1394,7 @@ function resultCells(p,parties=ORDER){
   }
   return FACETS[F].fig(p,parties).map(cell=>cell.startsWith('<td')?cell:'<td class="value other-cell">'+cell+'</td>').join('');
 }
-const facetTitle={consideration:'Voting consideration',primary:'Voting intention (%)',twopp:'Two-party preferred (%)',leaders:'Leadership ratings (%)',direction:'National direction (%)',issues:'Issue ownership (point lead)',demographics:'Demographics',seats:'Seats',confidence:'Confidence'};
+const facetTitle={consideration:'Voting consideration',primary:'Voting intention (%)',twopp:'Two-party preferred (%)',leaders:'Leadership ratings (%)',direction:'National direction (%)',issues:'Issue ownership (point lead)',demographics:'Demographics',seats:'Seats',confidence:'Confidence',prefs:'Preferences'};
 const compact=matchMedia('(max-width:64em)'),intervalSwitch=$('#intervals');
 let intervalPreference;
 function setIntervals(){
@@ -1963,6 +1966,20 @@ function mergeSingleRows(batteries){
   }
   return out;
 }
+/* where this poll's own voters said their preferences would go, a column a contest */
+const FLOW_CONTESTS=[['co','Labor over the Coalition'],['on','Labor over One Nation'],['ln','the Coalition over One Nation']],
+  FLOW_GROUPS=[['alp','Labor'],['coal','Coalition'],['onp','One Nation'],['grn','Greens'],['oth','Others']];
+function flowsAsked(p){
+  const fl=p.fl,table=(cols,label)=>`<div class="scroll"><table class="tb fl-t" aria-label="${label}"><thead><tr><th scope="col">Voters</th>${cols.map(c=>`<th scope="col">${c[0]}</th>`).join('')}</tr></thead><tbody>${FLOW_GROUPS.filter(([g])=>cols.some(c=>c[1][g]!=null)).map(([g,name])=>`<tr><th scope="row">${name}</th>${cols.map(c=>`<td>${num(c[1][g])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  const main=FLOW_CONTESTS.filter(([id])=>fl[id]),notes=[];
+  if(fl.wt)notes.push('The poll gives its One Nation contests by area only; the figures here for all voters are this site’s weighting of the three.');
+  if(fl.est)notes.push('The figure for Coalition voters combines the two Coalition rows the poll printed.');
+  const areas=FLOW_CONTESTS.filter(([id])=>fl.by?.[id]);
+  return '<h3>Preferences (%)</h3><p>Where each party’s voters said their preferences would go.</p>'+table(main.map(([id,to])=>['To '+to,fl[id]]),'Preferences by voter group')
+    +notes.map(t=>`<p class="il-note">${t}</p>`).join('')
+    +areas.map(([id,to])=>`<h4>To ${to}, by area</h4>`+table(['Inner metro','Outer metro','Regional'].map((a,i)=>[a,fl.by[id][i]]),'Preferences to '+to+' by area')).join('')
+    +`<p class="fl-more"><a href="../preference-flows/?contest=${main.some(([id])=>id===(CONTEST==='on'?'on':'co'))?(CONTEST==='on'?'on':'co'):main[0][0]}#over" data-k="${esc(p.k)}">How these have moved ›</a></p>`;
+}
 function detail(p){
   const b=[],sec=[];
   b.push('<p>'+(p.iss?.batteries?.length||p.h==='AES'?historyIssueHeading(p):pollHeading(p))+'</p>');
@@ -1999,6 +2016,7 @@ function detail(p){
   if(tp.length||p.t!=null||p.to!=null){let s='<h3>Two-party preferred</h3><p>'+(tp.length?'Implied by the '+(p.flowYear||2025)+' election flows: '+tp.join(', ')+'.':'')+(p.t!=null?' Published: '+num(p.t)+'–'+num(Math.round((100-p.t)*10)/10)+' against the Coalition'+(p.b2?' ('+sampleBase(p.b2)+')':'')+(p.tr?' (from published '+(p.trn||'2PP+')+' of '+num(p.tr[0])+'–'+num(p.tr[1])+', assuming undecided voters split proportionally)':'')+'.':'')+(p.to!=null?' Published against One Nation: '+num(p.to)+'.':'')+'</p>';
     const y=p.yd&&(p.yd.imp||p.yd.lnp);if(y&&p.i!=null&&p.yd.imp)s+=`<p>Against the line at its fieldwork, estimated without it (${f1(p.yd.imp[0])}): ${sg(Math.round((p.i-p.yd.imp[0])*10)/10)}; the house’s lean then ${p.yd.imp[1]!=null?sg(Math.round(p.yd.imp[1]*10)/10):'–'}.</p>`;
     sec.push(['twopp',s])}
+  if(p.fl)sec.push(['prefs',flowsAsked(p)]);
   /* an opened poll's leaders: each rating under its own measure (approval or favourability, by the poll's record),
      and each preferred-PM contest by the leaders' names, never as an approval. Coupled facet records supply one wave. */
   const waveRows=p.wave?archiveRows().filter(r=>r.wave===p.wave):[p],hist=!!p.cycle,ratingDefs=hist?HIST_LEAD:LEAD,
@@ -2082,6 +2100,9 @@ function detail(p){
     sec.splice(F==='primary'&&consideration?0:sec.length,0,['consideration','<h3>Voting consideration</h3>'+readings+'<p>'+ (considerationInterval(p,Object.values(p.cons)[0],p.cons)?'Parentheses show approximate 95% credible intervals for each response, using the effective sample size and allowing for rounding.':'95% credible intervals are unavailable for this wave.')+'</p>']);
   }
   const first=sec.shift();
+  /* under two-party figures, the preferences behind them open too */
+  const flows=F==='twopp'?sec.findIndex(s=>s[0]==='prefs'):-1;
+  if(first&&flows>=0)first[1]+=sec.splice(flows,1)[0][1];
   /* what else the release asked, and the way to those questions (the site's "Public opinion" line) */
   const more=p.po?`<p class="po-line"><a href="../public-opinion/?pollster=${encodeURIComponent(p.po.h)}&amp;wave=${encodeURIComponent(p.po.w)}" data-k="${esc(p.k)}">What else this poll asked ›</a> <span>${p.po.n} question${p.po.n===1?'':'s'}: ${p.po.t.map(esc).join(', ')}</span></p>`:'';
   const historyNote=(p.historyNote?`<p>${esc(typographicText(p.historyNote))}</p>`:'')+(houseName(p.h,p.d)==='Gallup (McNair Anderson)'?`<p>${esc(GALLUP_NOTE)}</p>`:'');
@@ -2101,7 +2122,7 @@ $('#list').addEventListener('click',e=>{const row=e.target.closest('tr.ref-row.c
   if(on&&!x.firstElementChild.hasChildNodes())x.firstElementChild.innerHTML='<div class="det">'+refDetail(ref)+'</div>';
   row.classList.toggle('open',on);x.hidden=!on;btn.setAttribute('aria-expanded',String(on))});
 /* leaving for the questions: the address names this poll, so coming back opens it again */
-$('#list').addEventListener('click',e=>{const a=e.target.closest('.po-line a');if(a&&/^https?:$/.test(location.protocol))history.replaceState(null,'',location.pathname+location.search+'#p-'+encodeURIComponent(a.dataset.k))});
+$('#list').addEventListener('click',e=>{const a=e.target.closest('.po-line a,.fl-more a');if(a&&/^https?:$/.test(location.protocol))history.replaceState(null,'',location.pathname+location.search+'#p-'+encodeURIComponent(a.dataset.k))});
 tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.f===F)return;F=b.dataset.f;columnSort=null;respond();if(/^https?:$/.test(location.protocol))history.replaceState(null,'',F==='primary'?location.pathname:'?facet='+F)});
 sel.addEventListener('change',respond);
 $('#conf-pick').addEventListener('click',()=>{

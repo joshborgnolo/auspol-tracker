@@ -207,7 +207,8 @@ export function prefsData(assets, base) {
   const FF = D.flowForced, T = D.flowTables, story = AP.flowStory();
   if (!FF || !story) return null;
   const x = (w) => r4(w.xm / 12);
-  const wave = (w, v) => ({ x: x(w), v, win: w.win, ...(w.n ? { n: w.n } : {}) });
+  /* k: the poll's row on the polls page (write-live.mjs dawnKey) */
+  const wave = (w, v, house) => ({ x: x(w), v, win: w.win, k: house + "-" + w.date, ...(w.n ? { n: w.n } : {}) });
   const flat = (ws) => (ws || []).map((w) => (w.all ? { ...w, ...w.all } : w));
   const E = FF.elec2025r && FF.elec2025r.all;
   let coal = null;
@@ -215,8 +216,8 @@ export function prefsData(assets, base) {
     const rbRows = c.id === "co" ? FF.vsCoal : c.id === "on" ? FF.vsOn : [];
     const dmRows = c.id === "co" ? FF.demos || [] : c.id === "on" ? flat(FF.demosOn) : flat(FF.lnpOn);
     const cohorts = c.cohorts.map((ck) => {
-      const rb = rbRows.filter((w) => w[ck] != null).map((w) => ({ ...wave(w, w[ck]), ...(w.estCohort === ck ? { est: 1 } : {}) }));
-      const dm = dmRows.filter((w) => w[ck] != null).map((w) => wave(w, w[ck]));
+      const rb = rbRows.filter((w) => w[ck] != null).map((w) => ({ ...wave(w, w[ck], "redbridge-accent"), ...(w.estCohort === ck ? { est: 1 } : {}) }));
+      const dm = dmRows.filter((w) => w[ck] != null).map((w) => wave(w, w[ck], "demosau-mrp"));
       /* what the site's implied figures assume for this group */
       const key = ck === "coal" ? "lnp" : ck;
       const assume = c.id === "co" ? r1(T.lnp[key] * 100) : c.id === "on" ? r1(T.onp[key] * 100) : null;

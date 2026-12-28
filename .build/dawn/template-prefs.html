@@ -40,6 +40,19 @@
 .pf-marks{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px;font-size:12.5px;color:var(--mute)}
 .pf-marks span{display:inline-flex;align-items:center;gap:6px}
 #over-svg{--dot:.95}
+/* the same answers as a table, in the chart's place: every poll listed, so the panel grows rather than clipping them */
+#over.as-table.sec{height:auto;min-height:calc(100vh + var(--ext));min-height:calc(100lvh + var(--ext))}
+#over.as-table :is(#over-fig,#over-key,#over-reads){display:none}
+#over-rows:not(.sr){flex:1 0 auto;margin-top:14px}
+#over-table{border-collapse:collapse;width:100%;max-width:760px;font-size:14.5px;font-variant-numeric:tabular-nums}
+#over-table caption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#over-table :is(th,td){padding:7px 0 7px 14px;text-align:right;border-bottom:1px solid var(--rule);font-weight:400}
+#over-table :is(th,td):first-child{padding-left:0;text-align:left}
+#over-table thead th{color:var(--mute);font-size:13px;font-weight:500;vertical-align:bottom;line-height:1.25}
+#over-table tbody th small{display:block;font-size:12.5px;color:var(--mute)}
+#over-table a{color:var(--ink);text-underline-offset:2px}
+#over-table .used :is(th,td){color:var(--mute);border-bottom:0}
+@media(max-width:720px){#over-table :is(th,td){padding:6px 0 6px 8px}}
 /* respondents' own preferences since 1993: a short screen lengthens the panel rather than squashing the plot */
 #flows.sec{height:auto;min-height:calc(100vh + var(--ext));min-height:calc(100lvh + var(--ext))}
 #flows .fig{min-height:260px}
@@ -150,12 +163,13 @@
   <i class="snap" aria-hidden="true"></i>
   <div class="wrap votes pfp">
     <header class="hd"><h2 id="over-h">{{overHead}}</h2><p class="dek" id="over-dek"></p></header>
-    <div class="ctl"><div class="seg" role="radiogroup" aria-label="Two-party contest" data-contest></div></div>
+    <div class="ctl"><div class="seg" role="radiogroup" aria-label="Two-party contest" data-contest></div>
+      <div class="seg" id="over-view" role="radiogroup" aria-label="Show as"><button type="button" role="radio" aria-checked="true" data-v="chart">Chart</button><button type="button" role="radio" aria-checked="false" tabindex="-1" data-v="table">Table</button></div></div>
     <div class="pf-reads" id="over-reads"></div>
     <div class="fig" id="over-fig"><div class="tip" aria-live="polite"></div><svg id="over-svg" tabindex="0" aria-label="Line chart of each voter group’s preferences as asked. Use the left and right arrow keys to read values."></svg></div>
+    <div class="sr" id="over-rows"><table id="over-table"></table></div>
     <div class="pf-marks" id="over-key"></div>
     <p class="src" id="over-src"></p>
-    <div class="sr"><table id="over-table"></table></div>
   </div>
 </section>
 
@@ -275,7 +289,8 @@ const POLLS_HREF='../polls/';
 const sideName=s=>s.id==='lnp'?'Coalition':s.name;
 const toWhom=s=>s.id==='lnp'?'the Coalition':s.name;
 const C=()=>DATA.contests.find(c=>c.id===CON);
-let CON=DATA.lead;
+const askedFor=new URLSearchParams(location.search).get('contest');   // from an opened poll on the polls page
+let CON=DATA.contests.some(c=>c.id===askedFor)?askedFor:DATA.lead,OVER_TABLE=false;
 const num=v=>Math.round(v*10)%10===0?String(Math.round(v)):v.toFixed(1);
 const RB='RedBridge',DM='DemosAU';
 /* a group's newest answer: whichever pollster's fieldwork ends latest */
@@ -666,6 +681,24 @@ $('#finals-table').innerHTML=`<caption>Final polls’ two-party miss from prefer
 const conSegs=$$('[data-contest]');
 conSegs.forEach(el=>{el.innerHTML=DATA.contests.map(c=>`<button type="button" role="radio" data-c="${c.id}">${esc(c.id==='co'?'v Coalition':c.id==='on'?'v One Nation':'L/NP v ON')}</button>`).join('')});
 conSegs.forEach(el=>el.setAttribute('aria-label','Two-party contest: Labor v Coalition, Labor v One Nation, or Coalition v One Nation'));
+/* the chart's answers as a table, newest first: shown in the chart's place on request, and there for a reader that
+   cannot see the chart. Only a table on screen links its polls, so the keyboard never lands on a link out of sight */
+function overTable(){
+  const c=C(),waves=new Map();
+  for(const k of c.cohorts)for(const [who,ws] of [[RB,k.rb],[DM+' (MRP)',k.dm]])for(const w of ws){
+    if(!waves.has(w.k))waves.set(w.k,{who,x:w.x,win:w.win,k:w.k,v:{}});
+    waves.get(w.k).v[k.id]=w.v}
+  const rows=[...waves.values()].sort((a,b)=>b.x-a.x),cell=v=>`<td>${v==null?'–':num(v)}</td>`;
+  $('#over-table').innerHTML=`<caption>${esc(c.tab)}: preferences to ${esc(toWhom(c.a))}, %</caption><thead><tr><th scope="col">Poll</th>${c.cohorts.map(k=>`<th scope="col">${esc(k.name.replace(/ voters$/,''))}</th>`).join('')}</tr></thead><tbody>`
+    +rows.map(r=>`<tr><th scope="row">${OVER_TABLE?`<a href="../polls/?facet=twopp#p-${r.k}">${esc(r.who)}</a>`:esc(r.who)}<small>${esc(r.win)}</small></th>${c.cohorts.map(k=>cell(r.v[k.id])).join('')}</tr>`).join('')
+    +(c.cohorts.some(k=>k.assume!=null)?`<tr class="used"><th scope="row">Site assumes</th>${c.cohorts.map(k=>cell(k.assume)).join('')}</tr>`:'')+'</tbody>';
+}
+$('#over-view').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||(b.dataset.v==='table')===OVER_TABLE)return;
+  OVER_TABLE=b.dataset.v==='table';
+  $$('#over-view button').forEach(x=>{const on=x===b;x.setAttribute('aria-checked',String(on));x.tabIndex=on?0:-1});
+  $('#over').classList.toggle('as-table',OVER_TABLE);$('#over-rows').classList.toggle('sr',!OVER_TABLE);
+  overTable();if(!OVER_TABLE){over.clear();over.draw()}});
+$('#over-view').addEventListener('keydown',e=>{if(!/^Arrow/.test(e.key))return;e.preventDefault();const b=$('#over-view [aria-checked=false]');b.click();b.focus()});
 function paintContest(){
   const c=C();
   conSegs.forEach(el=>$$('button',el).forEach(b=>{const t=DATA.contests.find(q=>q.id===b.dataset.c);b.setAttribute('aria-checked',String(b.dataset.c===CON));b.setAttribute('aria-label',t.tab)}));
@@ -676,12 +709,12 @@ function paintContest(){
   $('#over-key').innerHTML=[c.cohorts.some(k=>k.rb.length)?`<span>${icon('rb','var(--ink2)')}RedBridge, monthly (lines join them)</span>`:'',
     `<span>${icon('dm','var(--ink2)')}DemosAU MRP${c.cohorts.some(k=>k.rb.length)?'':', quarterly (lines join them)'}</span>`,
     c.cohorts.some(k=>k.assume!=null)?'<span><svg class="mk-i" viewBox="-7 -7 14 14" aria-hidden="true"><line x1="-7" x2="7" y1="0" y2="0" stroke="var(--ink2)" stroke-width="1.6" stroke-dasharray="3 3"/></svg>Site assumes</span>':''].join('');
-  $('#over-src').textContent='These are each pollster’s answers as published, with no model between them. '
+  $('#over-src').textContent='These are each pollster’s answers'+(c.id==='co'?' as published':'')+', with no model between them. '
     +(c.cohorts.some(k=>k.rb.length)?'RedBridge asks its monthly sample to choose between the pair; DemosAU’s figures come from its quarterly MRP.':'The figures come from DemosAU’s quarterly MRP.')
     +(c.cohorts.some(k=>k.rb.some(w=>w.est))?' RedBridge’s June figure for Coalition voters combines the two Coalition rows it printed.':'')
+    +(c.id!=='co'&&c.cohorts.some(k=>k.dm.length)?' DemosAU prints this contest by area only, so its figures here are this site’s weighting of the three areas.':'')
     +' Each group is a slice of the sample, so a single wave can swing several points by chance. The heading tests the trend across all of them.';
-  const rows=[...new Set(c.cohorts.flatMap(k=>[...k.rb.map(w=>RB+'|'+w.x+'|'+w.win),...k.dm.map(w=>DM+'|'+w.x+'|'+w.win)]))].sort((a,b)=>a.split('|')[1]-b.split('|')[1]);
-  $('#over-table').innerHTML=`<caption>${esc(c.tab)}: preferences to ${esc(toWhom(c.a))}, %</caption><tr><th>Pollster</th><th>Fieldwork</th>${c.cohorts.map(k=>`<th>${esc(k.name)}</th>`).join('')}</tr>`+rows.map(r=>{const [who,x,win]=r.split('|');return `<tr><td>${who}</td><td>${win}</td>${c.cohorts.map(k=>{const w=(who===RB?k.rb:k.dm).find(q=>String(q.x)===x);return `<td>${w?num(w.v):''}</td>`}).join('')}</tr>`}).join('');
+  overTable();
   paintCounts();
   over.clear();over.draw();
 }

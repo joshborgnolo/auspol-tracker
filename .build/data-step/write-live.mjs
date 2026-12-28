@@ -43,6 +43,24 @@ import { cycleSource, voteHistory } from "./past-terms.mjs";
    the previous primary site's data as if the refresh had succeeded. */
 const DAWN_ASSET = path.join(OUT_DIR, "dawn-data.json"), DAWN_HIST_ASSET = path.join(OUT_DIR, "dawn-hist.json"), DAWN_GROUPS_ASSET = path.join(OUT_DIR, "dawn-groups.json"), DAWN_POLLS_ASSET = path.join(OUT_DIR, "dawn-polls.json"); const DAWN_NEXT_ASSET = path.join(OUT_DIR, "dawn-next.json");
 /* a poll's address on the site's polls page: its house and its fieldwork's last day (unique, as validate.mjs keeps them) */
+/* The preferences a poll's own voters gave when asked to choose, for the opened poll: each voter
+   group's share to the contest's first side (co Labor v Coalition, on Labor v One Nation, ln Coalition
+   v One Nation). RedBridge/Accent's are national; DemosAU's One Nation contests are printed by area
+   (`by`), so their national figure is this site's weighting (`wt`). `est`: the Coalition figure is
+   worked out from the two Coalition rows printed (HAND_SPLIT_ON). */
+export const askedFlows = (q) => {
+  const row = (o) => { const r = Object.fromEntries(Object.entries(o).filter(([, v]) => v != null)); return Object.keys(r).length ? r : null; };
+  const pf = q.pf || {}, named = (t) => (t ? row({ coal: t.lnp, alp: t.alp, grn: t.grn, oth: t.oth }) : null);
+  const co = row({ onp: q.splitOnp ?? pf.onp_alp_lnp, grn: q.splitGrn ?? pf.grn_alp_lnp, oth: q.splitOth ?? pf.oth_alp_lnp });
+  const on = row({ coal: q.splitCoal, grn: q.splitGrnOn, oth: q.splitOthOn }) || named(pf.all && pf.all.alp_onp);
+  const ln = named(pf.all && pf.all.lnp_onp);
+  const by = {};
+  for (const [id, t] of [["on", pf.alp_onp], ["ln", pf.lnp_onp]])
+    if (t && ["inner", "outer", "regional"].every((r) => t[r])) by[id] = ["inner", "outer", "regional"].map((r) => named(t[r]));
+  if (!co && !on && !ln && !Object.keys(by).length) return null;
+  return { ...(co ? { co } : {}), ...(on ? { on } : {}), ...(ln ? { ln } : {}),
+    ...(Object.keys(by).length ? { by } : {}), ...(pf.all ? { wt: 1 } : {}), ...(q.splitCoalEst ? { est: 1 } : {}) };
+};
 export const dawnKey = (q) => q.pollster.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + "-" + q.released;
 /* the poll a page's "Latest poll is …" names (dawn/poll-meta.mjs), by the name a reader sees. Takes a row of
    polls.json or of individualPolls */
@@ -337,6 +355,7 @@ if (!JUR && PRIMM && TPM) {
       if (q.alp != null && q.lnp != null && q.alp + q.lnp < 99.5) o.tr = [q.alp, q.lnp];
       if (q.tppAlt && q.tppAlt.alp != null) o.to = q.tppAlt.alp;
       const yd = ydOf(q); if (yd) o.yd = yd;
+      const fl = askedFlows(q); if (fl) o.fl = fl;
       if (q.seats) o.seats = q.seats;
       if (q.appr && (q.appr.alb || q.appr.taylor || q.appr.hanson || q.appr.albNet != null || q.appr.taylorNet != null || q.appr.hansonNet != null || q.appr.alt)) o.ap = {
         alb: q.appr.alb || null, taylor: q.appr.taylor || null, hanson: q.appr.hanson || null,
