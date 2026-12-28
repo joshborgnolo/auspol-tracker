@@ -29,8 +29,12 @@ const table = (over = {}) => [{}, { A: "Generally speaking, do you think that Au
   assert.ok(Object.keys(store.waves).length >= 5);
   assert.deepEqual(stores.freshwater.waves["2026-05-15"].dims.age["55+ years"], { r: 23.4, w: 66.2, u: 10.4 }, "May 2026, over-55s, as printed");
   const t = directionTable(table(), "x"); assert.deepEqual(t.dims.gender.Female, { r: 27, w: 55, u: 18 });
+  const besideState = directionTable([...table(), ...table({ 1: { A: "Do you think that [STATE] is heading in the right direction, or wrong direction at this time?" } })], "x");
+  assert.equal(besideState.total.r, 31, "the state-direction table beside it is not another national table");
+  const august = directionTable(table({ 2: { H: "$49,999 or less", I: "New South Wales", J: "Else" }, 3: { H: 0.3, I: 0.4, J: 0.5 }, 4: { H: 0.6, I: 0.5, J: 0.4 }, 5: { H: 0.1, I: 0.1, J: 0.1 } }), "x");
+  assert.deepEqual([august.dims.income["$49,999 or less"], august.dims.state["New South Wales"], august.dims.state.Else], [{ r: 30, w: 60, u: 10 }, { r: 40, w: 50, u: 10 }, { r: 50, w: 40, u: 10 }]);
   assert.throws(() => directionTable(table({ 3: { D: 0.4 } }), "x"), /not shares of one/);
-  assert.throws(() => directionTable(table({ 1: { A: "Is New Zealand heading in the right direction?" } }), "x"), /isn't about Australia/);
+  assert.throws(() => directionTable(table({ 1: { A: "Is New Zealand heading in the right direction?" } }), "x"), /no tables/);
   assert.throws(() => directionTable([], "x"), /no tables/);
   const said = []; directionTable(table({ 2: { H: "Left-handed" }, 3: { H: 0.3 }, 4: { H: 0.6 }, 5: { H: 0.1 } }), "x", (m) => said.push(m)); assert.match(said[0], /Left-handed/);
   /* a poll whose row links a workbook is fetched once, kept, and held to the row's figures */

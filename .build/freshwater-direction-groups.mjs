@@ -35,7 +35,7 @@ const tenth = (share) => Math.round(share * 1000) / 10;
 
 /* one workbook's table: { total, dims }, each cell { r, w, u } */
 export function directionTable(tables, where, notice = () => {}) {
-  const starts = tables.flatMap((row, i) => (/heading in the right direction/i.test(String(row?.A || "")) && tables[i + 1]?.B === "Total" ? [i] : []));
+  const starts = tables.flatMap((row, i) => (/\bAustralia\b.*heading in the right direction/i.test(String(row?.A || "")) && tables[i + 1]?.B === "Total" ? [i] : []));
   if (starts.length !== 1) throw new Error(`${where}: ${starts.length || "no"} tables of the national direction by group`);
   const [at] = starts, header = tables[at + 1], rows = {};
   if (!/\bAustralia\b/.test(tables[at].A)) throw new Error(`${where}: the direction question isn't about Australia`);

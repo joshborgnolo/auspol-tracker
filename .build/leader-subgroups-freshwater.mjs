@@ -277,7 +277,8 @@ const sourceOf = (meta) => ({ kind: "workbook", path: `${SOURCE_DIRECTORY}/${met
    leaders. A heading or a politician nobody has mapped is left out and named to
    `notice`; a table that has moved or doesn't add up stops the reader. */
 const HEADINGS = [
-  [/^(Male|Female)$/, "gender"], [/^\d\d(-\d\d|\+) years$/, "age"], [/HHI/, "income"], [/^(NSW|VIC|QLD|WA|SA|TAS|ACT|NT)$/, "state"],
+  [/^(Male|Female)$/, "gender"], [/^\d\d(-\d\d|\+) years$/, "age"], [/HHI|^\$[\d,]+(?: or less| or more| - \$[\d,]+)$/, "income"],
+  [/^(NSW|VIC|QLD|WA|SA|TAS|ACT|NT|New South Wales|Victoria|Queensland|Western Australia|South Australia|Tasmania|Australian Capital Territory|Northern Territory)$/, "state"],
   [/investment property$/, "investmentProperty"], [/^(Labor Party|Liberals & Nationals|One Nation|The Greens|Voted .+ 20\d\d)$/, "vote"],
 ];
 export function columnsOf(header, where, notice = () => {}, needs = ["gender", "age", "state"]) {
@@ -286,7 +287,7 @@ export function columnsOf(header, where, notice = () => {}, needs = ["gender", "
   for (const [column, label] of Object.entries(header).filter(([c]) => c !== "A" && c !== "B")) {
     if (typeof label !== "string") throw new Error(`${where}: column ${column} has no heading`);
     // "Other" ends the states and ends the parties
-    const dimension = label === "Other" ? last : HEADINGS.find(([re]) => re.test(label))?.[1] ?? null;
+    const dimension = label === "Other" || label === "Else" ? last : HEADINGS.find(([re]) => re.test(label))?.[1] ?? null;
     if (!dimension) { notice(`${where}: "${label}" isn't a group this reader knows, and is left out`); last = null; continue; }
     if (out.some((g) => g.dimension === dimension && g.label === label)) throw new Error(`${where}: ${label} is a heading twice`);
     out.push({ column, dimension, label });

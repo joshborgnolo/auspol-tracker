@@ -595,6 +595,104 @@
      }
     }
    }
+  },
+  "2026-08-26": {
+   "dateStart": "2026-08-18",
+   "src": {
+    "url": "https://freshwaterstrategy.com/wp-content/uploads/Data-Tables-GIIA-Freshwater-Strategy-260826.xlsx",
+    "workbook": ".build/freshwater-direction-src/2026-08-26-workbook.xlsx",
+    "sha256": "59690f706a8efea1affa17eab351870bfe8caccca820e8c2cfd4d66256bb37ef"
+   },
+   "total": {
+    "r": 31.4,
+    "w": 55.2,
+    "u": 13.4
+   },
+   "dims": {
+    "gender": {
+     "Male": {
+      "r": 37.8,
+      "w": 54.1,
+      "u": 8.1
+     },
+     "Female": {
+      "r": 25.6,
+      "w": 56,
+      "u": 18.5
+     }
+    },
+    "age": {
+     "18-34 years": {
+      "r": 39.4,
+      "w": 40.1,
+      "u": 20.4
+     },
+     "35-54 years": {
+      "r": 31.5,
+      "w": 56.1,
+      "u": 12.4
+     },
+     "55+ years": {
+      "r": 26,
+      "w": 64.6,
+      "u": 9.5
+     }
+    },
+    "income": {
+     "$49,999 or less": {
+      "r": 26.5,
+      "w": 57.8,
+      "u": 15.6
+     },
+     "$50,000 - $99,999": {
+      "r": 30.5,
+      "w": 56,
+      "u": 13.5
+     },
+     "$100,000 - $149,999": {
+      "r": 37.7,
+      "w": 52.9,
+      "u": 9.4
+     },
+     "$150,000 or more": {
+      "r": 36.4,
+      "w": 55.7,
+      "u": 7.9
+     }
+    },
+    "state": {
+     "New South Wales": {
+      "r": 34.2,
+      "w": 53.9,
+      "u": 11.9
+     },
+     "Victoria": {
+      "r": 28.1,
+      "w": 58.8,
+      "u": 13
+     },
+     "Queensland": {
+      "r": 31.6,
+      "w": 57,
+      "u": 11.4
+     },
+     "Western Australia": {
+      "r": 36.5,
+      "w": 44.6,
+      "u": 18.8
+     },
+     "South Australia": {
+      "r": 26.7,
+      "w": 51.5,
+      "u": 21.8
+     },
+     "Else": {
+      "r": 26.1,
+      "w": 65.1,
+      "u": 8.8
+     }
+    }
+   }
   }
  }
 }
