@@ -1222,7 +1222,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   eq(undecidedFor({ h: "Resolve", b: "F", u: { v: 0, label: "not allowed" } }), "0%, forced choice", "Resolve shows its forced-choice zero");
   eq(undecidedFor({ h: "Resolve (pooled)", b: "F", u: { v: 0, label: "not allowed" } }), "0%, forced choice", "Resolve's quarterly subseries shows its forced-choice zero");
   eq(undecidedFor({ h: "Another house", b: "F", u: { v: 0, label: "not allowed" } }), "Forced choice", "the Resolve wording change does not leak to other houses");
-  eq(undecidedFor({ h: "AES" }), "Recalled formal votes, informal/non-voters excluded", "AES names its recalled formal-vote base instead of an undecided treatment");
+  eq(undecidedFor({ h: "AES" }), "Informal/non-voter share unreported, excluded", "AES reports its unreported informal and non-voter share instead of an undecided treatment");
   eq(undecidedFor({}), "Unreported", "an unreported undecided value is unchanged");
   eq(undecidedFor({ u: { v: null, label: "excluded" } }), "Share unreported, excluded", "a known basis whose share is unreported uses a comma");
   eq(undecidedFor({ u: { v: 5, label: "included" } }), "5%, included", "a known included share takes a comma before its basis");
@@ -1230,7 +1230,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   ok(ph.includes("esc(undecided(p)).replace('%','%'+_ci)"), "the undecided interval goes after the share and before its comma");
   eq(undecidedFor({ u: { label: "TBC" } }), "TBC", "a pending undecided value says TBC");
   const phraseFor = vm.runInNewContext(ph.slice(ph.indexOf("function undecidedPhrase(p){"), ph.indexOf("function resultCells(p")) + ";undecidedPhrase", { num: String });
-  eq(phraseFor({ h: "AES" }), "Recalled formal House first preferences; informal votes, non-voters and missing responses excluded", "AES details name the recalled-election base and everything outside it");
+  eq(phraseFor({ h: "AES" }), "Informal and non-voter share unreported, excluded", "AES names the unreported shares excluded from its formal-vote base");
   eq(phraseFor({ u: { v: 6.5, label: "excluded" } }), "6.5% undecided excluded", "phones: an excluded share reads as one phrase");
   eq(phraseFor({ b: "D+L", u: { v: 5, label: "excluded" } }), "5% undecided excluded after leaner", "phones: a leaner question is named");
   eq(phraseFor({ b: "D+L", u: { v: null, label: "excluded" } }), "Undecided excluded after leaner, share unreported", "phones: leaner, size unreported");

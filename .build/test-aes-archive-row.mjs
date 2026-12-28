@@ -450,6 +450,7 @@ try {
   await page.waitForFunction(() => document.querySelectorAll("tr.poll").length === 1 && document.querySelector("tr.poll").textContent.includes("2025 post-election study"));
   assert.equal(await page.$eval("#cycle", (s) => s.value), "2022", "selected cycle 2022 is labelled by its closing 2025 election");
   assert.match(await page.$eval("#cycle", (s) => s.selectedOptions[0].textContent), /^2025(?:\b| federal election)/);
+  assert.equal(await page.$eval("tr.poll .flag", (e) => e.textContent), "Recalled formal House first preferences, outside aggregate", "the recalled-vote descriptor sits with the aggregate flag");
   assert.doesNotMatch(await page.$eval("tr.poll", (r) => r.textContent), /Post-election study · recalled 2025 vote/);
   for (const facet of ["primary", "twopp", "issues", "demographics"]) {
     await page.$eval(`#tabs button[data-f=${facet}]`, (b) => b.click());

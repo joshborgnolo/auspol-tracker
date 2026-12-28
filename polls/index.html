@@ -1815,7 +1815,7 @@ function cycleForYearQuery(value){
 const termHit=(term,p,hay)=>yearRangeHit(term,p)??sampleHit(term,p)??hay().includes(term);
 const searched=(rows,terms)=>rows.filter(p=>terms.every(term=>termHit(term,p,()=>hayOf(p))));
 function undecided(p){
-  if(p.h==='AES')return 'Recalled formal votes, informal/non-voters excluded';
+  if(p.h==='AES')return 'Informal/non-voter share unreported, excluded';
   if(p.u?.label==='TBC')return 'TBC';
   if(p.u?.label==='not allowed'||p.b==='F')return /^Resolve(?: \(|$)/.test(p.h||'')?'0%, forced choice':'Forced choice';
   if(!p.u)return 'Unreported';
@@ -1824,7 +1824,7 @@ function undecided(p){
 }
 /* the same, read on its own (phones, where no column heading names it, and the opened poll) */
 function undecidedPhrase(p){
-  if(p.h==='AES')return 'Recalled formal House first preferences; informal votes, non-voters and missing responses excluded';
+  if(p.h==='AES')return 'Informal and non-voter share unreported, excluded';
   if(p.u?.label==='TBC')return 'Undecided TBC';
   if(p.u?.label==='not allowed'||p.b==='F')return 'No undecided (choice forced)';
   if(!p.u)return p.b==='D'?'Undecided excluded, share unreported':'Undecided share unreported';
@@ -1989,7 +1989,7 @@ function seatChart(p){
 }
 function rowMarkup(p,colCount,family,parties){
   const id=esc((family?family.id+'-':'')+p.k),key=esc(p.k),house=esc(nameOf(p)),dates=dateCells(p),sample=sampleMarkup(p),sampleNow=facetSample(p);
-  const flag=/Tasmanian voters only/i.test(p.na||'')?'Tasmania only':p.na?'Outside aggregate':'';
+  const flag=/Tasmanian voters only/i.test(p.na||'')?'Tasmania only':p.h==='AES'&&p.na?'Recalled formal House first preferences, outside aggregate':p.na?'Outside aggregate':'';
   /* the client; for Newspoll the firm that ran the wave (owner's call, 20 Dec 2026: one brand, its firm by row); and how
      the poll was taken while Roy Morgan ran telephone and face-to-face polls side by side */
   const by=runBy(p),mode=/^Morgan( \(second series\))?$/.test(p.h)&&p.methodMode&&p.d>='1996-06-01'&&p.d<='1998-10-03'?p.methodMode.toLowerCase():'',
