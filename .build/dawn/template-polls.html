@@ -1676,6 +1676,12 @@ function drawList(){
   const refHtml=ref?refTable(ref,labels,refColCount,`<colgroup><col class="poll-col"><col class="date-col"><col class="sample-col">${labels.map(()=>'<col>').join('')}</colgroup>`):'';
   const groups=byFamily?OFFCUTS.filter(f=>!offcutSel.value||f.id===offcutSel.value).map(f=>[f,rows.filter(p=>pairOf(p,'country',f.id))]):[[null,rows]];
   const long=started&&!byFamily&&rows.length>FIRST_ROWS;
+  /* Which party columns a month's table has: those any poll of its term has a figure for, whatever the search or
+     pollster picked. A filter that leaves one figure must not turn five columns into one and move it off its party. */
+  const termColumns=new Map(),columnsFor=term=>{
+    if(!termColumns.has(term)){const all=confAll.filter(p=>(p.cycle||'')===term);termColumns.set(term,ORDER.filter(k=>all.some(p=>measureSortValue(p,ORDER.indexOf(k))!=null)))}
+    return termColumns.get(term);
+  };
   for(const [family,list] of groups){
     if(family&&!list.length)continue;
     if(family)tables.push(`<section class="offcut-family" id="offcut-${family.id}" aria-labelledby="offcut-${family.id}-title"><header class="offcut-head"><h2 id="offcut-${family.id}-title">${esc(family.label)}</h2><p>${esc(family.sub)}</p></header>`);
@@ -1688,7 +1694,8 @@ function drawList(){
     }
     for(const [ym,list] of months){
       const month=monthLabel(ym),partyColumns=['primary','demographics','seats'].includes(F),
-        parties=partyColumns?ORDER.filter(k=>list.some(p=>measureSortValue(p,ORDER.indexOf(k))!=null)):ORDER,
+        terms_=new Set(list.map(p=>p.cycle||'')),
+        parties=partyColumns?ORDER.filter(k=>[...terms_].some(t=>columnsFor(t).includes(k))):ORDER,
         labels=fa.cols(parties),colCount=3+labels.length;
       /* the table's name for a screen reader: its month or, once a column sorts it, that column */
       let name=columnSort?({pollster:'pollster name',date:published?'publication date':'fieldwork date',sample:'sample size'})[columnSort.key]:month;
