@@ -157,8 +157,8 @@ export function overTime(S) {
     head: overTimeHead(widest),
     dek: `% of minor-party and independent preferences going to Labor, ${S.waves[0].d.slice(0, 4)} to now`,
     q: Q.map(({ clear, gap, ...q }) => q),
-    /* every poll, drawn faint: [date, flow, house] */
-    dots: S.waves.map((w) => [w.d, w.f, w.h]),
+    /* every poll: [date, flow, house, last-election flow]; drawn faint, and the chart's months are worked from them */
+    dots: S.waves.map((w) => [w.d, w.f, w.h, w.lf]),
     /* each count, drawn across the term it closed (the 1996 election's term began before the polls do) */
     counted: S.elections.slice(1).map((e, i) => ({ year: e.year, from: S.elections[i].date, to: e.date, v: e.flow })),
   };
