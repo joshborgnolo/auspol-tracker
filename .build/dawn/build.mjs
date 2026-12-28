@@ -593,16 +593,16 @@ menuThemeSwitch(document.getElementById("menu"));})();
       populationHead: (E) => E.population.head, pricesHead: (E) => E.prices.head[E.prices.first], pricesDek: (E) => (E.prices.first === "incomes" ? "House prices against incomes, where 100 is the long-run average" : "House prices after inflation, where 100 is 1970"), housingHead: (E) => E.housing.head.person,
       taxHead: (E) => E.tax.head.share, debtHead: (E) => E.debt.head.long, spendHead: (E) => E.spend.head.federal || E.spend.head.long, budgetHead: (E) => E.budget.head } });
   /* preferences as respondents allocated them, against last-election flows and the counts
-     (respondent-data.mjs): the preference flows page takes the final polls, polls vs results the run */
+     (respondent-data.mjs): for the preference flows page */
   const csvFile = (name) => fs.readFileSync(path.resolve(HERE, "../../data", name), "utf8");
   const RS = respondentSeries({ polls: dataFile("polls.json"), lef: dataFile("flow-lef.json"), morganPrimary: csvFile("roymorgan-primary-vote.csv"),
     morganTpp: csvFile("roymorgan-two-party-preferred.csv"), acnielsen: csvFile("acnielsen-polls.csv"), history: dataFile("history-polls-2004-2025.json") });
   /* the preference flows page (template-prefs.html): what voters say they would do with their
      preferences, beside the site's assumptions and the counts (prefs-data.mjs) */
-  const PF0 = prefsData(assets, D), PF = PF0 && { ...PF0, finals: finalErrors(RS),
+  const PF0 = prefsData(assets, D), PF = PF0 && { ...PF0, finals: finalErrors(RS), flows: overTime(RS),
     onNow: onFlow(JSON.parse(fs.readFileSync(path.resolve(HERE, "../../model2/data/evidence.json"), "utf8")), FLOW.onp) };
   const prefsFile = !PF ? null : sunPage({ data: () => PF, dir: "preference-flows", template: "template-prefs.html",
-    fill: { newest: (P) => P.newest, driftHead: (P) => P.driftHead, onHead: (P) => P.onNow.head, finalsHead: (P) => P.finals.head, finalsDek: (P) => P.finals.dek,
+    fill: { newest: (P) => P.newest, driftHead: (P) => P.driftHead, flowsHead: (P) => P.flows.head, flowsDek: (P) => P.flows.dek, onHead: (P) => P.onNow.head, finalsHead: (P) => P.finals.head, finalsDek: (P) => P.finals.dek,
       recordHead: (P) => P.record.head, overHead: (P) => P.contests.find((c) => c.id === P.lead).head,
       countsHead: (P) => P.contests.find((c) => c.id === P.lead).countsHead } });
   /* the change log (template-changelog.html): data/changelog.json drawn day by day (changelog-data.mjs),
@@ -701,11 +701,9 @@ menuThemeSwitch(document.getElementById("menu"));})();
     write(disagreeFile, h);
   }
   /* the polls vs results page (results-data.mjs): the main site's How the final polls have done */
-  const PV0 = mainData.accuracy ? resultsData(mainData,JSON.parse(fs.readFileSync(path.resolve(HERE, "../../data/polls.json"), "utf8")), JSON.parse(fs.readFileSync(path.resolve(HERE, "../../data/final-poll-sizes.json"), "utf8")), JSON.parse(fs.readFileSync(path.resolve(HERE, "../../data/final-poll-bases.json"), "utf8")), JSON.parse(fs.readFileSync(path.resolve(HERE, "../../data/final-poll-links.json"), "utf8")), JSON.parse(fs.readFileSync(path.resolve(HERE, "../../data/final-poll-methods.json"), "utf8")), JSON.parse(fs.readFileSync(path.resolve(HERE, "../../data/state-final-elections.json"), "utf8")), JSON.parse(fs.readFileSync(path.resolve(HERE, "../../data/vic-polls.json"), "utf8"))) : null;
-  /* the terms shade its flows chart by government, as prefs' record chart does */
-  const PV = PV0 && { ...PV0, flows: overTime(RS), election: D.election, terms: D.terms };
+  const PV = mainData.accuracy ? resultsData(mainData, JSON.parse(fs.readFileSync(path.resolve(HERE, "../../data/polls.json"), "utf8")), JSON.parse(fs.readFileSync(path.resolve(HERE, "../../data/final-poll-sizes.json"), "utf8")), JSON.parse(fs.readFileSync(path.resolve(HERE, "../../data/final-poll-bases.json"), "utf8")), JSON.parse(fs.readFileSync(path.resolve(HERE, "../../data/final-poll-links.json"), "utf8")), JSON.parse(fs.readFileSync(path.resolve(HERE, "../../data/final-poll-methods.json"), "utf8")), JSON.parse(fs.readFileSync(path.resolve(HERE, "../../data/state-final-elections.json"), "utf8")), JSON.parse(fs.readFileSync(path.resolve(HERE, "../../data/vic-polls.json"), "utf8"))) : null;
   const resultsFile = !PV ? null : sunPage({ data: () => PV, dir: "polls-vs-results", template: "template-results.html",
-    fill: { flowsHead: (P) => P.flows.head, flowsDek: (P) => P.flows.dek, lede: (P) => resultsMarkup(P).lede, chapeau: (P) => resultsMarkup(P).chapeau, tally: (P) => resultsMarkup(P).tally,
+    fill: { lede: (P) => resultsMarkup(P).lede, chapeau: (P) => resultsMarkup(P).chapeau, tally: (P) => resultsMarkup(P).tally,
       recordHead: (P) => P.heads.pub.elections.head, recordDek: (P) => P.heads.pub.elections.dek,
       pollsterHead: (P) => P.heads.pub.pollsters.current.head, pollsterDek: (P) => P.heads.pub.pollsters.current.dek,
       primaryDek: (P) => P.primaries[0].dek, errorDek: (P) => P.primaries[0].errDek,

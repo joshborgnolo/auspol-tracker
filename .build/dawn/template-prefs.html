@@ -40,6 +40,11 @@
 .pf-marks{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px;font-size:12.5px;color:var(--mute)}
 .pf-marks span{display:inline-flex;align-items:center;gap:6px}
 #over-svg{--dot:.95}
+/* respondents' own preferences since 1996: a short screen lengthens the panel rather than squashing the plot */
+#flows.sec{height:auto;min-height:calc(100vh + var(--ext));min-height:calc(100lvh + var(--ext))}
+#flows .fig{min-height:260px}
+#flows-svg{--dot:.2}
+@media(max-width:720px) and (max-height:700px){#flows .fig{min-height:230px}#flows .src{font-size:11.5px}}
 #record .src a{color:inherit}
 #onflow .fig{min-height:260px}
 @media(max-width:720px) and (max-height:700px){#onflow .fig{min-height:230px}#onflow .src{font-size:11.5px}}
@@ -197,6 +202,17 @@
     <div class="fig" id="drift-fig"><div class="tip" aria-live="polite"></div><svg id="drift-svg" tabindex="0" aria-label="Line chart of how far pollsters’ own two-party figures have moved from fixed flows. Use the left and right arrow keys to read values."></svg></div>
     <p class="src" id="drift-src">Each pollster’s published figure less what its primary votes give on fixed flows (the 2025 count against the Coalition, the site’s table against One Nation), set against that pollster’s own gap just after the election, or in its first polls if it started later. A pollster that shares preferences by fixed flows stays near zero; one that asks its respondents can move. Lines are monthly with 95% bands, ending on today’s estimate; dots are polls.</p>
     <div class="sr"><table id="drift-table"></table></div>
+  </div>
+</section>
+
+<section class="sec" id="flows" data-sec="prefs" aria-labelledby="flows-h">
+  <i class="snap" aria-hidden="true"></i>
+  <div class="wrap votes pfp">
+    <header class="hd"><h2 id="flows-h">{{flowsHead}}</h2><p class="dek">{{flowsDek}}</p></header>
+    <div class="fig" id="flows-fig"><div class="tip" aria-live="polite"></div><svg id="flows-svg" tabindex="0" aria-label="Line chart of the share of minor-party preferences going to Labor: as respondents allocated them, on last-election flows, and as counted. Use the left and right arrow keys to read values."></svg></div>
+    <div class="pf-marks" id="flows-key"></div>
+    <p class="src" id="flows-src"></p>
+    <div class="sr"><table id="flows-table"></table></div>
   </div>
 </section>
 
@@ -489,6 +505,42 @@ const drift=chart({fig:$('#drift-fig'),svg:$('#drift-svg'),scene:driftScene,word
 $('#drift-reads').innerHTML=DR.map(d=>`<span style="--c:${d.color}"><i></i>${esc(d.name)} <b>${sgn(d.now.v)}</b><small style="color:var(--mute);font-size:12px">±${f1(d.now.ci)}</small></span>`).join('');
 $('#drift-table').innerHTML=`<caption>Pollsters’ two-party figures against fixed flows, points</caption><tr><th>Month</th>${DR.map(d=>`<th>${esc(d.name)}</th>`).join('')}</tr>`+DR[0].m.map(q=>`<tr><td>${MONF[+q[4].slice(5,7)-1]} ${q[4].slice(0,4)}</td>${DR.map(d=>{const m=d.m.find(r=>r[4]===q[4]);return `<td>${m?sgn(m[1]):''}</td>`}).join('')}</tr>`).join('');
 
+/* ---------- preferences as respondents allocated them, against last-election flows and the counts ---------- */
+function flowsChart(){
+  /* from the 1996 election, which opened the first term the polls cover */
+  const F=DATA.flows,Q=F.q,first=isoX(F.dots[0][0]),x0=isoX(F.counted[0].from),x1=NOWX+.2;
+  /* a line breaks across a gap of more than two quarters */
+  const runs=key=>Q.reduce((out,q,i)=>{if(!i||q.x-Q[i-1].x>.55)out.push([]);out[out.length-1].push({x:q.x,y:q[key]});return out},[]);
+  const counted=x=>F.counted.find(c=>x>=isoX(c.from)&&x<isoX(c.to));
+  const ys=[...Q.flatMap(q=>[q.resp,q.lef]),...F.counted.map(c=>c.v)],y0=Math.floor(Math.min(...ys)/10)*10,y1=Math.ceil(Math.max(...ys)/10)*10;
+  function scene(narrow){
+    const S={x0,x1,ys:10,y0,y1,lines:[],bands:[],dots:[],rings:[],stops:[],refs:[{y:50}],ends:[],direct:true,fmt:f1};
+    for(const [d,f,h] of F.dots)S.dots.push({x:isoX(d),y:f,r:narrow?1.1:1.5,color:'var(--kb)',poll:{who:h,when:fdate(d),n:''},txt:f1(f)});
+    for(const pts of runs('lef'))S.lines.push({color:'var(--mute)',pts,w:narrow?1.1:1.6,dash:narrow?'3 3':'5 4'});
+    for(const pts of runs('resp'))S.lines.push({color:'var(--kb)',pts,w:narrow?1.6:2.2});
+    for(const c of F.counted){const a=Math.max(x0,isoX(c.from)),b=isoX(c.to);
+      S.lines.push({color:'var(--ink)',pts:[{x:a,y:c.v},{x:b,y:c.v}],w:2.2});
+      S.lines.push({color:'var(--ink)',pts:[{x:b,y:c.v},{x:b+1e-4,y:c.v}],w:7})}
+    S.stops=Q.map(q=>{const c=counted(q.x);return {x:q.x,label:q.label,sub:q.n+(q.n===1?' poll':' polls'),
+      items:[{color:'var(--kb)',tc:'var(--kb)',y:q.resp,v:q.resp,txt:'Asked '+f1(q.resp)},{color:'var(--mute)',tc:'var(--mute)',y:q.lef,v:q.lef,txt:'Flows '+f1(q.lef)},
+        ...(c?[{color:'var(--ink)',tc:'var(--ink)',y:c.v,v:c.v,ring:true,txt:c.year+' count '+f1(c.v)}]:[])].sort((a,b)=>b.v-a.v)}});
+    const at=Q[Q.length-1];
+    S.ends=[{color:'var(--kb)',y:at.resp,v:at.resp,name:'Respondents',abbr:'Asked'},{color:'var(--mute)',y:at.lef,v:at.lef,name:'Last election',abbr:'Flows'}].sort((a,b)=>b.y-a.y);S.endX=at.x;
+    S.govs=govBlocks(x0,x1);S.govShade=1;S.events=[];
+    return S;
+  }
+  const C=chart({fig:$('#flows-fig'),svg:$('#flows-svg'),scene,words:()=>({head:'Since '+Math.floor(first),sub:'a quarter at a time'})});
+  $('#flows-src').textContent='Each poll’s share is worked back from its published two-party figure and primary votes. Lines take each quarter’s middle poll. Most polls are Roy Morgan’s, with ACNielsen’s from 2008–12 and five of Ipsos’s. The share also moves with the mix of minor parties, so last-election flows aren’t flat within a term.';
+  $('#flows-table').innerHTML='<caption>Minor-party preferences to Labor, %, a quarter at a time</caption><tr><th>Quarter</th><th>Polls</th><th>Respondents’ own</th><th>Last-election flows</th><th>Counted at the following election</th></tr>'+Q.map(q=>{const c=counted(q.x);return `<tr><td>${q.label}</td><td>${q.n}</td><td>${f1(q.resp)}</td><td>${f1(q.lef)}</td><td>${c?f1(c.v):''}</td></tr>`}).join('');
+  return C;
+}
+const flows=flowsChart();
+{
+  const mark=(body)=>`<svg class="mk-i" viewBox="-7 -7 14 14" aria-hidden="true">${body}</svg>`;
+  const line=(col,w,dash)=>mark(`<line x1="-7" x2="7" y1="0" y2="0" style="stroke:${col}" stroke-width="${w}"${dash?` stroke-dasharray="${dash}"`:''}/>`);
+  $('#flows-key').innerHTML=`<span>${line('var(--kb)',2.6)}Respondents’ own preferences</span><span>${line('var(--mute)',2,'3 2')}Last-election flows, same polls</span><span>${line('var(--ink)',2.6)}Counted at the following election</span><span>${mark('<circle r="2.6" style="fill:var(--kb)" opacity=".45"/>')}One poll</span>`;
+}
+
 /* ---------- each election's final polls: the two-party miss from preferences alone ---------- */
 const FIN=DATA.finals;
 const FMARK={
@@ -565,7 +617,7 @@ function paintContest(){
 }
 conSegs.forEach(el=>el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.c===CON)return;CON=b.dataset.c;paintContest();paintNow()}));
 paintContest();
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{over.draw();record.draw();drift.draw();finals.draw();onflow.draw()});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{over.draw();record.draw();drift.draw();flows.draw();finals.draw();onflow.draw()});
 
 /*{{SHARED:nav}}*/
 }

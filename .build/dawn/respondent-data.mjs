@@ -1,6 +1,6 @@
-/* Preferences as respondents allocated them, against last-election flows and the count. Two pages
-   draw it: polls vs results (every poll since 1996, a quarter at a time) and preference flows (each
-   election's final polls, as two-party error).
+/* Preferences as respondents allocated them, against last-election flows and the count. The preference
+   flows page draws it: every poll since 1996, a quarter at a time, and each election's final polls,
+   as two-party error.
 
    A poll's implied flow is (its Labor two-party figure less Labor's primary) over everyone who voted
    for neither Labor nor the Coalition: the share of all those preferences it sent to Labor. Both
@@ -133,7 +133,7 @@ export function respondentSeries({ polls: P, lef: FL, morganPrimary, morganTpp, 
   return { waves, elections };
 }
 
-/* ---------- over time (the polls vs results page) ---------- */
+/* ---------- over time ---------- */
 export function overTimeHead(widest) {
   return widest
     ? `Respondents’ preferences have strayed up to ${Math.round(Math.abs(widest.gap))} points from last-election flows`
