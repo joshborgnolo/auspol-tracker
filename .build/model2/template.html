@@ -128,7 +128,7 @@ select.pk{font:500 15px/1.2 var(--sans);color:var(--ink);background:var(--bg);bo
 @media(min-width:960px){.om-w{grid-template-columns:repeat(2,minmax(0,1fr))}#outside .fig{flex:1 1 0;max-width:900px}.om-a .tot{display:none}.tbl.om :is(th,td){padding-top:clamp(1px,.42svh,7px);padding-bottom:clamp(1px,.42svh,7px)}}
 @media(max-width:959px){#outside[data-om=m] .om-w,#outside:not([data-om=m]) .fig,#outside[data-om=a] .om-b,#outside[data-om=b] .om-a,#outside:not([data-om=m]) .for-m,#outside[data-om=m] .for-t{display:none}}
 /* the tables end with the median, so on a phone they take the place of the sentence that gives it */
-@media(max-width:599px){#outside:not([data-om=m]) .dek{display:none}}
+@media(max-width:599px){#outside:not([data-om=m]) .dek{display:none}.tbl.om thead th{white-space:nowrap}.tbl.om :is(th,td):not(:first-child){padding-left:10px}}
 
 .prose{display:grid;gap:clamp(10px,2.4svh,24px) 48px;margin-top:clamp(10px,2.4svh,28px)}
 @media(min-width:960px){.prose{grid-template-columns:repeat(2,minmax(0,1fr))}.prose.n3{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -539,7 +539,7 @@ fetch('data/outside.json').then(r=>r.ok?r.json():null).then(O=>{
   const row=m=>{const q=m.days[m.days.length-1],twin=O.models.filter(o=>o.name===m.name).length>1;return `<tr><th scope="row"><a href="${esc(m.url)}" target="_blank" rel="noopener noreferrer">${esc(m.name)}</a>${twin?(/regular/.test(m.id)?' (2028)':' (now)'):''}</th>${k3.map(k=>`<td>${q[k]==null?'–':w(q[k])}</td>`).join('')}</tr>`},cut=Math.ceil(O.models.length/2),head='<thead><tr><th>Model</th>'+k3.map(k=>`<th scope="col">${NM[k]}</th>`).join('')+'</tr></thead>',med=`<tr class="tot"><th scope="row">Median</th>${k3.map(k=>`<td>${w(L[k])}</td>`).join('')}</tr>`;
   list.innerHTML=[['a',O.models.slice(0,cut)],['b',O.models.slice(cut)]].map(([c,l])=>`<table class="tbl om om-${c}">${head}<tbody>${l.map(row).join('')}${med}</tbody></table>`).join('');
   seg($('#om-sw'),v=>{box.dataset.om=v});
-  $('#out-src').innerHTML=`Read daily since ${fdate(O.from)}. <span class="for-m">Thick lines are the median and thin ones each model. </span>Some models forecast 2028 and others an election held now; Australian Election Forecasts’ 2028 forecast is shown but not counted in the median.<span class="for-t"> A dash means no figure for that party.</span>`;
+  $('#out-src').innerHTML=`Read daily since ${fdate(O.from)}. <span class="for-m">Thick lines are the median and thin ones each model. </span>Some models forecast 2028 and others an election held now; the median leaves out Australian Election Forecasts’ 2028 one.<span class="for-t"> A dash means no figure for that party.</span>`;
   new ResizeObserver(draw).observe(svg);draw();
 }).catch(gone)}
 
