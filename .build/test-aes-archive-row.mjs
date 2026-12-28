@@ -432,7 +432,12 @@ try {
   assert.match(oldTpp, /1,979; effective sample 1,979/);
   assert.doesNotMatch(oldTpp, /One Nation|Published:/);
 
+  await page.setViewport({ width: 414, height: 896 });
   await dawnCycle("2013", "primary");
+  const electionBasis = await page.$$eval(".ref-ledger .basis > .readout > span", (spans) => spans.map((span) => ({ text: span.textContent, visible: getComputedStyle(span).display !== "none" })));
+  assert.equal(electionBasis.filter((span) => span.visible).length, 1, "one election basis label is visible at phone width");
+  assert.match(electionBasis.find((span) => span.visible).text, /% undecided, from a turnout of /, "the phone-visible election basis names undecided");
+  await page.setViewport({ width: 800, height: 600 });
   assert.match(await page.$eval("tr.poll td.sample", (e) => e.textContent), /2,501eff\. 1,811/);
   await dawnCycle("2013", "twopp");
   const midTpp = await openAndRead("tr.poll");

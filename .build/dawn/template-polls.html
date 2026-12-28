@@ -1555,7 +1555,7 @@ function refTable(e,labels,colCount,colgroup){
     const folded=e.folded.filter(k=>ORDER.includes(k)).map(k=>FOLD_NAME[k]),
       /* the short election note names the figure because its column heading is hidden. Each figure is left off where
          the record has none; a further sentence follows a full stop and none ends the note, as the poll rows' notes end */
-      castText=[e.informal!=null?e.informal.toFixed(1)+'%':'',e.turnout!=null?'from a turnout of '+e.turnout.toFixed(1)+'%':''].filter(Boolean).join(', '),
+      castText=[e.informal!=null?e.informal.toFixed(1)+'% undecided':'',e.turnout!=null?'from a turnout of '+e.turnout.toFixed(1)+'%':''].filter(Boolean).join(', '),
       castShort=[e.informal!=null?e.informal.toFixed(1)+'% undecided':'',e.turnout!=null?'from a turnout of '+e.turnout.toFixed(1)+'%':''].filter(Boolean).join(', '),
       fold=(castText?' <span class="ref-cast">'+esc(castText)+'</span>':'')+(folded.length?esc('. Others include '+folded.join(' and ')):''),
       shortFold=(castShort?' <span class="ref-cast">'+esc(castShort)+'</span>':'')+(folded.length?esc('. Others include '+folded.join(' and ')):'');
