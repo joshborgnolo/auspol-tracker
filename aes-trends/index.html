@@ -1014,8 +1014,6 @@ const isoX=iso=>{const [y,m,d]=iso.split('-').map(Number);return y+(Date.UTC(y,m
 const fdate=iso=>{const [y,m,d]=iso.split('-').map(Number);return d+' '+MON[m-1]+' '+y};
 const xMonth=(x,full)=>{const y=Math.floor(x+1e-9);return (full?MONF:MON)[Math.max(0,Math.min(11,Math.floor((x-y)*12+1e-6)))]+' '+y};
 const monthSpan=(a,b)=>a+'–'+(a.slice(0,3)===b.slice(0,3)?b.slice(4):b);
-/* Keep the rendered note to three lines. The original node and its interactive
-   controls survive; the separate short wording carries the full text on hover. */
 const CHART_NOTE_SELECTORS = {
   "/": "#votes-src,#tpp-src,#flow-src,#flow-note",
   "/decidedness/": "#undecided-src,#soft-src,#party-src,#age-src,#party .sp-key,#age .sp-key",
@@ -1039,10 +1037,8 @@ const captionStates = new WeakMap();
 const captionQueue = new Set();
 let captionSerial = 0, captionFrame = 0;
 
-/* innerText is empty under the boot veil, but the caption's layout must be final before it lifts. */
 const captionPlain = (el) => (el.innerText || (document.documentElement.classList.contains("wait") ? el.textContent : "")).replace(/\s+/g, " ").trim();
 function captionSentences(text) {
-  /* a stop ends a sentence only before a space, so 2.5% stays whole */
   const bits = text.match(/\S.*?[.!?]+["”’')]?(?=\s|$)|\S.*$/gu) || [];
   return bits.map(s => s.trim()).filter(Boolean);
 }
@@ -1096,12 +1092,8 @@ function fitChartNote(el) {
     return;
   }
   if (rich) {
-    /* A page that rewrites its words while they are cut short writes them into the kept nodes, out of
-       sight in .caption-retained: those are still the whole note. Anything else is a new one. */
-    const cut = !!el.querySelector(":scope > .caption-retained");
-    if (!state.fullChildren || el.innerHTML !== state.applied && !(cut && state.fullChildren.every(child => el.contains(child)))) state.fullChildren = [...el.childNodes];
-    /* Keep the author's actual link and button nodes and their listeners.
-       Non-interactive source text alone is hidden when it is too long. */
+    const kept = el.querySelector(".caption-retained") && state.fullChildren?.every(child => el.contains(child));
+    if (!state.fullChildren || !kept && el.innerHTML !== state.applied) state.fullChildren = [...el.childNodes];
     el.replaceChildren(...state.fullChildren);
   }
   el.hidden = false;

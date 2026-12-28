@@ -352,7 +352,8 @@ menuThemeSwitch(document.getElementById("menu"));})();
   /* the one-panel pages' colour in iPhone Safari's bounce (404, contact) */
   const withBounce = (h) => h.replace("/*{{BOUNCECSS}}*/", () => fs.readFileSync(path.join(HERE, "bounce.css"), "utf8").trim())
     .replace("/*{{BOUNCEJS}}*/", () => fs.readFileSync(path.join(HERE, "bounce.js"), "utf8").trim());
-  const captionFit = fs.readFileSync(path.join(HERE, "caption-fit.js"), "utf8").replace(/<\/script/gi, "<\\/script");
+  /* it goes into every page, so its comments stay here */
+  const captionFit = fs.readFileSync(path.join(HERE, "caption-fit.js"), "utf8").replace(/^ *\/\*[\s\S]*?\*\/\n/gm, "").replace(/<\/script/gi, "<\\/script");
   html = html.replace("/*{{CAPTIONFIT}}*/", () => captionFit);
   html = html.replace("/*{{PMENGINE}}*/", () => engine);
   html = html.replace("/*{{FLOWCUSTOM}}*/", () => fs.readFileSync(path.join(HERE, "flow-custom.js"), "utf8").replace(/<\/script/gi, "<\\/script"));
