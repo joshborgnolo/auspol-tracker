@@ -36,6 +36,13 @@
 .pv-key .k-gap{width:0;height:12px;border-radius:0;border-left:1px dashed var(--mute)}
 .pv-key .k-one{width:10px;height:12px;border-radius:2px;background:color-mix(in srgb,var(--ink) 9%,transparent)}
 #elections .fig{min-height:200px}
+#flows .fig{min-height:260px}
+#flows-svg{--dot:.2}
+@media(max-width:720px) and (max-height:700px){#flows .fig{min-height:230px}#flows .src{font-size:11.5px}}
+.pv-key .k-own,.pv-key .k-lef,.pv-key .k-count{width:14px;height:0;border-radius:0;border-top:2.5px solid var(--kb)}
+.pv-key .k-lef{border-top:2px dashed var(--mute)}
+.pv-key .k-count{border-top-color:var(--ink)}
+.pv-key .k-each{width:6px;height:6px;background:var(--kb);opacity:.45}
 #elections-svg .one{fill:var(--ink);fill-opacity:.065}
 @media(max-width:599px){#elections .dek{font-size:13.5px}#elections .src,#pollsters .src{font-size:11.5px}.pv-key{font-size:11px;gap:3px 10px}.pv-more{display:none}}
 
@@ -300,6 +307,17 @@ main>section.sec.grow:last-child{height:auto}
     <p class="src" id="pollsters-src"></p>
   </div>
 </section>
+
+<section class="sec" id="flows" data-sec="results" aria-labelledby="flows-h">
+  <i class="snap" aria-hidden="true"></i>
+  <div class="wrap votes">
+    <header class="hd"><h2 id="flows-h">{{flowsHead}}</h2><p class="dek">{{flowsDek}}</p></header>
+    <div class="fig" id="flows-fig"><div class="tip" aria-live="polite"></div><svg id="flows-svg" tabindex="0" aria-label="Line chart of the share of minor-party preferences going to Labor: as respondents allocated them, on last-election flows, and as counted. Use the left and right arrow keys to read values."></svg></div>
+    <div class="pv-key"><span><i class="k-own"></i>Respondents’ own preferences</span><span><i class="k-lef"></i>Last-election flows, same polls</span><span><i class="k-count"></i>Counted at the following election</span><span><i class="k-each"></i>One poll</span></div>
+    <p class="src" id="flows-src"></p>
+    <div class="sr"><table id="flows-table"></table></div>
+  </div>
+</section>
 </main>
 
 <script id="dawn-data" type="application/json">{{DATA}}</script>
@@ -314,7 +332,16 @@ const DATA=JSON.parse($('#dawn-data').textContent);
 /*{{SHARED:sky}}*/
 
 /*{{SHARED:dates}}*/
-/*{{SHARED:format}}*/
+/* what the shared window and chart read: the terms, for the flows chart's governments */
+const ELX=isoX(DATA.election.date),NOWX=isoX(DATA.asOf),YR=+DATA.asOf.slice(0,4);
+const TERMS=DATA.terms.map((t,i,a)=>({...t,a:isoX(t.e),b:a[i+1]?isoX(a[i+1].e):null}));
+const CUR=TERMS.find(t=>t.current)||TERMS[TERMS.length-1];
+const EVENTS=[],HIST={terms:[{a:0}]},PVSEL=new Set();
+/*{{SHARED:window}}*/
+function setWin(){}
+const POLLS_HREF='../polls/';
+/*{{SHARED:chart}}*/
+/*{{SHARED:events}}*/
 /*{{FILTERSJS}}*/
 /* A missing figure prints as a dash; half-ties round away from zero, as the generated figures already do. */
 const RT=(v,d=1)=>Math.sign(v)*Math.round(+(Math.abs(v)*10**d).toFixed(6))/10**d+0;
@@ -535,6 +562,37 @@ function pollsterList(){
   return {paint};
 }
 
+/* ---------- preferences as respondents allocated them, against last-election flows and the counts ---------- */
+function flowsChart(){
+  /* from the 1996 election, which opened the first term the polls cover */
+  const F=DATA.flows,Q=F.q,first=isoX(F.dots[0][0]),x0=isoX(F.counted[0].from),x1=NOWX+.2;
+  /* a line breaks across a gap of more than two quarters */
+  const runs=key=>Q.reduce((out,q,i)=>{if(!i||q.x-Q[i-1].x>.55)out.push([]);out[out.length-1].push({x:q.x,y:q[key]});return out},[]);
+  const counted=x=>F.counted.find(c=>x>=isoX(c.from)&&x<isoX(c.to));
+  const ys=[...Q.flatMap(q=>[q.resp,q.lef]),...F.counted.map(c=>c.v)],y0=Math.floor(Math.min(...ys)/10)*10,y1=Math.ceil(Math.max(...ys)/10)*10;
+  function scene(narrow){
+    const S={x0,x1,ys:10,y0,y1,lines:[],bands:[],dots:[],rings:[],stops:[],refs:[{y:50}],ends:[],direct:true,fmt:f1};
+    for(const [d,f,h] of F.dots)S.dots.push({x:isoX(d),y:f,r:narrow?1.1:1.5,color:'var(--kb)',poll:{who:h,when:fdate(d),n:''},txt:f1(f)});
+    for(const pts of runs('lef'))S.lines.push({color:'var(--mute)',pts,w:narrow?1.1:1.6,dash:narrow?'3 3':'5 4'});
+    for(const pts of runs('resp'))S.lines.push({color:'var(--kb)',pts,w:narrow?1.6:2.2});
+    for(const c of F.counted){const a=Math.max(x0,isoX(c.from)),b=isoX(c.to);
+      S.lines.push({color:'var(--ink)',pts:[{x:a,y:c.v},{x:b,y:c.v}],w:2.2});
+      S.lines.push({color:'var(--ink)',pts:[{x:b,y:c.v},{x:b+1e-4,y:c.v}],w:7})}
+    S.stops=Q.map(q=>{const c=counted(q.x);return {x:q.x,label:q.label,sub:q.n+(q.n===1?' poll':' polls'),
+      items:[{color:'var(--kb)',tc:'var(--kb)',y:q.resp,v:q.resp,txt:'Asked '+f1(q.resp)},{color:'var(--mute)',tc:'var(--mute)',y:q.lef,v:q.lef,txt:'Flows '+f1(q.lef)},
+        ...(c?[{color:'var(--ink)',tc:'var(--ink)',y:c.v,v:c.v,ring:true,txt:c.year+' count '+f1(c.v)}]:[])].sort((a,b)=>b.v-a.v)}});
+    const at=Q[Q.length-1];
+    S.ends=[{color:'var(--kb)',y:at.resp,v:at.resp,name:'Respondents',abbr:'Asked'},{color:'var(--mute)',y:at.lef,v:at.lef,name:'Last election',abbr:'Flows'}].sort((a,b)=>b.y-a.y);S.endX=at.x;
+    S.govs=govBlocks(x0,x1);S.govShade=1;S.events=[];
+    return S;
+  }
+  const C=chart({fig:$('#flows-fig'),svg:$('#flows-svg'),scene,words:()=>({head:'Since '+Math.floor(first),sub:'a quarter at a time'})});
+  $('#flows-src').textContent='Each poll’s share is worked back from its published two-party figure and primary votes. Lines take each quarter’s middle poll. Most polls are Roy Morgan’s, with ACNielsen’s from 2008–12 and five of Ipsos’s. The share also moves with the mix of minor parties, so last-election flows aren’t flat within a term.';
+  $('#flows-table').innerHTML='<caption>Minor-party preferences to Labor, %, a quarter at a time</caption><tr><th>Quarter</th><th>Polls</th><th>Respondents’ own</th><th>Last-election flows</th><th>Counted at the following election</th></tr>'+Q.map(q=>{const c=counted(q.x);return `<tr><td>${q.label}</td><td>${q.n}</td><td>${f1(q.resp)}</td><td>${f1(q.lef)}</td><td>${c?f1(c.v):''}</td></tr>`}).join('');
+  return C;
+}
+const flows=flowsChart();
+
 const prims=primaryTable(),errors=errorTable(),go=$('#pv-go');
 function goLabel(){const c=primariesOn().find(q=>String(q.year)===$('#pv-year').value)||primariesOn()[0];go.textContent=(c.state?c.label:c.year)+' primary votes ↓'}
 function setJur(v){
@@ -574,7 +632,7 @@ radios('pv-view','v',v=>{if(v===pview)return;pview=v;prims.paint()});
   });
   document.addEventListener('keydown',e=>{if(e.key==='Escape')$$('.sec').forEach(shut)});
 }
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>elections.draw());
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{elections.draw();flows.draw()});
 /* the Details panel: one on-screen card, a tap anywhere (or Escape) closes it */
 {
   const pop=document.createElement('div');pop.className='pm-pop';pop.hidden=true;pop.setAttribute('role','dialog');pop.setAttribute('aria-modal','true');pop.setAttribute('aria-label','Poll details');document.body.appendChild(pop);
@@ -591,7 +649,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>elections.
 }
 /* a panel is one screen tall and clips; one whose content runs past that (a long note, a crowded table) grows to fit it instead of cutting it off, at any screen height. The .wrap is measured too: a phone's panel runs on under the toolbar (--ext), and content that ends down there is off the screen. Only the .wrap is measured: on an iPhone the last panel's .snap runs on past it (the shared .pulls), which would count as content of the section's */
 {
-  const panels=$$('#elections,#primaries,#errors,#pollsters');
+  const panels=$$('#elections,#primaries,#errors,#pollsters,#flows');
   const fit=s=>{s.classList.toggle('grow',false);const w=s.querySelector('.wrap');s.classList.toggle('grow',!!w&&w.scrollHeight>w.clientHeight+1)};
   const run=()=>panels.forEach(fit);
   if('ResizeObserver' in window){const ro=new ResizeObserver(run);panels.forEach(s=>{s.querySelectorAll('.wrap,.pv-tbl table,.pv-rows,.src').forEach(e=>ro.observe(e))})}

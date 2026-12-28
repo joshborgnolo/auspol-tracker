@@ -195,6 +195,7 @@ test-flow-splits.mjs
 test-state-flows.mjs
 test-nsw-allseats.mjs
 test-flow-lef.mjs
+test-respondent-flows.mjs
 test-fed-state-flows.mjs
 test-fed-class-flows.mjs
 analysis/seat-model/test-division-seifa.mjs
