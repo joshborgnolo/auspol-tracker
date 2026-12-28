@@ -18,6 +18,7 @@ import "../data-step/averages.mjs";              // House effects, and the month
 import "../data-step/poll-footprints.mjs";       // Each poll against the averages: what it moves, and how far it sits from the polls around it
 import "../data-step/leaders.mjs";               // Leader ratings and preferred prime minister: the months, the current readings, each wave's gaps
 import "../data-step/direction.mjs";             // National direction this term, on the model, and Ipsos's comparison with the world
+import "../data-step/direction-groups.mjs";      // National direction by group on the model
 import "../data-step/issue-waves.mjs";           // Each poll's own issues questions, keyed to its row
 import "../data-step/direction-history.mjs";     // National direction before this term, pollster by pollster, and by group; trust in government and life satisfaction
 import "../data-step/poll-parts.mjs";            // What one poll's row carries beyond its vote: its leader questions, and its change since the pollster's last

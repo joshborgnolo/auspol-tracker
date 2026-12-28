@@ -280,7 +280,7 @@ const HEADINGS = [
   [/^(Male|Female)$/, "gender"], [/^\d\d(-\d\d|\+) years$/, "age"], [/HHI/, "income"], [/^(NSW|VIC|QLD|WA|SA|TAS|ACT|NT)$/, "state"],
   [/investment property$/, "investmentProperty"], [/^(Labor Party|Liberals & Nationals|One Nation|The Greens|Voted .+ 20\d\d)$/, "vote"],
 ];
-export function columnsOf(header, where, notice = () => {}) {
+export function columnsOf(header, where, notice = () => {}, needs = ["gender", "age", "state"]) {
   const out = [];
   let last = null;
   for (const [column, label] of Object.entries(header).filter(([c]) => c !== "A" && c !== "B")) {
@@ -292,7 +292,7 @@ export function columnsOf(header, where, notice = () => {}) {
     out.push({ column, dimension, label });
     last = dimension;
   }
-  for (const need of ["gender", "age", "state"]) if (!out.some((g) => g.dimension === need)) throw new Error(`${where}: no columns by ${need}`);
+  for (const need of needs) if (!out.some((g) => g.dimension === need)) throw new Error(`${where}: no columns by ${need}`);
   return out;
 }
 const LEADERS = { "Anthony Albanese": PM, "Sussan Ley": LEY_MP, "Angus Taylor": TAYLOR_MP, "Pauline Hanson": HANSON };

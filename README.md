@@ -50,6 +50,7 @@ Never edit a page the build writes: the next build replaces it.
 | Who published each pollster, and where to read it | `data/pollster-sources.csv` | by hand |
 | Vote by group | `demographics.json` | `.build/demographics.mjs` |
 | Leader ratings by group | `leader-rating-subgroups.json`, `newspoll-quarterly-leadership.json`; preferred prime minister and other questions: `preferred-pm-subgroups.json`, `leader-question-subgroups.json` | `.build/leader-rating-subgroups.mjs`, `.build/newspoll-quarterly-leadership.mjs`, `.build/leader-questions-by-group.mjs`, all run daily by `.build/leader-groups-update.mjs`, which is also the alarm for a poll whose tables never came: `.build/docs/leader-groups.md` |
+| National direction by group | `essential-direction-groups.json`, `freshwater-…`, `redbridge-…`, `roymorgan-…` | each pollster's updater; Freshwater's by `.build/direction-groups-update.mjs`, daily, also the alarm: `.build/docs/direction-groups.md` |
 | Issues | `issues.json`, `<pollster>-issues.json` | `.build/issues.mjs`; each pollster's extractor |
 | Confidence, vote switching, economy | `confidence.json`, `vote-switching.json`, `macro.json` | `.build/confidence.mjs`, `vote-switching.mjs`, `macro.mjs` |
 | Past terms | `historical-poll-waves.json`, `history-polls-2004-2025.json`, `trove-*`, `newspapers-*`, `newspoll-*` | the one-off imports |
@@ -63,6 +64,7 @@ Never edit a page the build writes: the next build replaces it.
 
 - [polls.md](.build/docs/polls.md): adding a poll, and each pollster's conventions
 - [state-and-seat-leader-polls.md](.build/docs/state-and-seat-leader-polls.md): polls of one state or a few seats, kept out of the national votes and leader ratings
+- [leader-groups.md](.build/docs/leader-groups.md), [direction-groups.md](.build/docs/direction-groups.md): leader ratings and national direction by group of voters
 - [archives.md](.build/docs/archives.md): the archive pages and old polls
 - [build-notes.md](.build/docs/build-notes.md): page weight, share card, fonts and method
 - [frozen-pages.md](.build/docs/frozen-pages.md): `/old/` and `/vic/`

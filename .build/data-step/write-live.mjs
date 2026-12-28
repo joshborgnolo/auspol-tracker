@@ -13,6 +13,7 @@ import { ROOT, D, SAMPLE_NOT_STATED, JUR, FLOW, NEXT_ELECTION, OUT_DIR, dx, r1, 
 import { HL_DEFF, agg2ppSynth, agg2ppSynthOn, PRIMM, POLL_BY_KEY, alt2pp, TPM } from "./averages.mjs";
 import { leaderNow } from "./leaders.mjs";
 import { DIR_DAY, DIR_ISO, DIR_JUMPS, DIRM, directionOnlyPolls } from "./direction.mjs";
+import { directionGroupLines } from "./direction-groups.mjs";
 import { CONF_FILE, issuesOnlyPolls } from "./issue-waves.mjs";
 import { trustGov, lifeSat } from "./direction-history.mjs";
 import { pollBases } from "./poll-parts.mjs";
@@ -671,9 +672,15 @@ if (!JUR && DIRM && trustGov && trustGov.model && lifeSat && lifeSat.model) {
     const asPrinted = (id) => (LS[id] ? LS[id].readings.map((r) => ({ x: r2(r.x), v: r.v, date: r.date })) : []);
     const rated = individualPolls.concat(directionOnlyPolls || []).filter((x) => x.dir);
     const newest = rated.slice().sort((a, b) => ((a.published || a.released) < (b.published || b.released) ? 1 : -1))[0];
+    /* the same lines among one group of voters (data-step/direction-groups.mjs), with that group's own dots and latest poll */
+    const groups = directionGroupLines(weeks, wf.shares, wk, { r1, r2 }).map(({ rows, ...g }) => {
+      const on = rows.map((r) => onPage.get(dawnKey({ pollster: r.house, released: r.date }))), P = lastOut(on.filter(Boolean).map((x) => ({ ...x, date: x.released })));
+      return { ...g, latestPoll: P ? latestPollOf(P) : { h: rows.at(-1).house },
+        polls: rows.map((r, i) => ({ ...(on[i] ? { k: dawnKey(on[i]) } : {}), h: r.house, m: DIR_ISO(r.day), f: on[i] && on[i].field ? on[i].field : null, r: r.R, w: r.W })) };
+    });
     writeAtomic(DAWN_MOOD_ASSET, steady({
       v: 1, asOf: DIR_ISO(t1), latestPoll: latestPollOf(newest),
-      election: { date: ELECTION.date }, weeks: weeks.map(DIR_ISO), ...wk, since, polls, past, pastPolls,
+      election: { date: ELECTION.date }, weeks: weeks.map(DIR_ISO), ...wk, since, polls, past, pastPolls, groups,
       trust: {
         ref: TM.ref, now: TM.now, firstOn: TM.firstOn, firstFaint: TM.firstFaint,
         months: TM.months.filter((m) => m.ym >= TM.firstFaint).map((m) => [r2(m.x), m.v, m.lo, m.hi, m.ym]),
@@ -688,7 +695,7 @@ if (!JUR && DIRM && trustGov && trustGov.model && lifeSat && lifeSat.model) {
         .sort((a, b) => (a.e < b.e ? -1 : 1)),
       events: events.filter((e) => e.major || ["2026-02-12", "2025-12-08"].includes(e.date)).map((e) => ({ d: e.date, s: e.short, l: e.label, t: e.desc })),
     }));
-    console.log(`dawn mood: ${weeks.length} weeks, ${polls.length} + ${pastPolls.length} direction readings, ${tDots.length} trust readings`);
+    console.log(`dawn mood: ${weeks.length} weeks, ${polls.length} + ${pastPolls.length} direction readings, ${groups.length} groups, ${tDots.length} trust readings`);
   } catch (e) {
     throw new Error("Dawn mood data failed: " + (e && e.message ? e.message : e));
   }

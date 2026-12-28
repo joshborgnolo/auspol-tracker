@@ -118,6 +118,19 @@ fails keeps what it has on file and the rest are committed.
 `node .build/test-leader-groups-replay.mjs` plays a past poll of each house
 again; add the new layout there when you fix a reader.
 
+## National direction by group (`direction-groups-update`)
+
+`.build/direction-groups-update.mjs` reads Freshwater's workbooks and checks that every pollster's poll has its
+tables; `.build/docs/direction-groups.md` says who files what.
+
+- `did not finish: direction-groups-update` – the `warning` line says why. "figures on file have changed": open the
+  workbook, and only for the pollster's own correction run `node .build/freshwater-direction-groups.mjs --accept`.
+  "has no row in polls.json's direction list": the poll itself is missing from the site; that is a person's to enter.
+- `stale` – "<house> <date> national direction by group": for Essential and RedBridge/Accent run the house's own
+  `.build/extract-<house>-direction.mjs`, whose output says why; for Freshwater check the row's `url` is the workbook.
+  If the release verifiably printed none, add it to `NONE_PRINTED` with the evidence. Never type a figure into a store.
+- `unknown` – a heading left out: add it to `HEADINGS` in `.build/leader-subgroups-freshwater.mjs`, spelled as printed.
+
 ## Reading a reminder
 
 Roy Morgan, Newspoll, Fox & Hedgehog and Freshwater breakdowns are

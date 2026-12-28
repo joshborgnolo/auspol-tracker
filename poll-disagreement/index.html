@@ -907,7 +907,10 @@ function fitChartNote(el) {
     return;
   }
   if (rich) {
-    if (el.innerHTML !== state.applied || !state.fullChildren) state.fullChildren = [...el.childNodes];
+    /* A page that rewrites its words while they are cut short writes them into the kept nodes, out of
+       sight in .caption-retained: those are still the whole note. Anything else is a new one. */
+    const cut = !!el.querySelector(":scope > .caption-retained");
+    if (!state.fullChildren || el.innerHTML !== state.applied && !(cut && state.fullChildren.every(child => el.contains(child)))) state.fullChildren = [...el.childNodes];
     /* Keep the author's actual link and button nodes and their listeners.
        Non-interactive source text alone is hidden when it is too long. */
     el.replaceChildren(...state.fullChildren);

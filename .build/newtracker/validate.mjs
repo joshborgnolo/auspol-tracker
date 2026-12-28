@@ -1287,6 +1287,27 @@ export function validateRbDirectionGroups() {
   return errors;
 }
 
+/* data/freshwater-direction-groups.json – Freshwater Strategy's national direction by group, written by
+   .build/freshwater-direction-groups.mjs from its workbooks. Every wave stands on a Freshwater direction[] row, its total
+   rounds to that row's figures, men, women and three ages are there, and every cell's three answers make 100. A row with no
+   wave is direction-groups-update.mjs's to chase, not a reason to stop a build. */
+export function validateFwDirectionGroups() {
+  const errors = [], file = "freshwater-direction-groups.json", fail = (where, t, d) => errors.push({ type: t, poll: where, detail: d });
+  let S = null;
+  try { S = JSON.parse(fs.readFileSync(path.join(ROOT, "data", file), "utf8")); } catch { /* said below */ }
+  if (!S || !S.waves || typeof S.waves !== "object") { fail(file, "fw-direction-groups-shape", "missing or no waves object"); return errors; }
+  const P = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "polls.json"), "utf8")), rows = new Map((P.direction || []).filter((d) => d.pollster === "Freshwater").map((d) => [d.date, d]));
+  for (const [date, w] of Object.entries(S.waves)) {
+    const where = `freshwater-direction-groups ${date}`, row = rows.get(date);
+    if (!row) { fail(where, "provenance", `no Freshwater direction[] row on ${date}`); continue; }
+    for (const [k, name] of [["r", "right"], ["w", "wrong"], ["u", "unsure"]]) if (!(Math.abs(w.total?.[k] - row[name]) <= 0.55)) fail(where, "reconcile", `total ${k} ${w.total?.[k]} is not the row's ${name} ${row[name]}`);
+    if (Object.keys(w.dims?.gender || {}).length !== 2 || Object.keys(w.dims?.age || {}).length !== 3) fail(where, "fw-direction-groups-shape", "not two sexes and three ages");
+    for (const [g, c] of [["total", w.total], ...Object.values(w.dims || {}).flatMap((t) => Object.entries(t))])
+      if (!["r", "w", "u"].every((k) => typeof c?.[k] === "number" && c[k] >= 0 && c[k] <= 100) || Math.abs(c.r + c.w + c.u - 100) > 0.21) fail(`${where} ${g}`, "total", `r, w, u = ${c?.r}, ${c?.w}, ${c?.u}`);
+  }
+  return errors;
+}
+
 /* primary-history.json — the shares behind the flows-explained chart's
    "View: Primary votes" flip. Shape + fold contract only (the figures'
    AEC-derivation is pinned by test-primary-history.mjs): every view's
@@ -1686,6 +1707,7 @@ if (process.argv[1] != null && fileURLToPath(import.meta.url) === path.resolve(p
   errors.push(...validateSecDirectionStates());
   errors.push(...validateEssDirectionGroups());
   errors.push(...validateRbDirectionGroups());
+  errors.push(...validateFwDirectionGroups());
   errors.push(...validateMacro());
   console.log(`polls ${D.polls.length} · errors ${errors.length} · documented exceptions ${exempted.length} · leadership-only rows ${orphans.length}`);
   if (errors.length) { console.error("\nERRORS:"); errors.forEach((e) => console.error(`  ${e.type.padEnd(13)} ${e.poll} – ${e.detail}`)); }

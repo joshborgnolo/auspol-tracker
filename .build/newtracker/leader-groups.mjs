@@ -137,12 +137,13 @@ function chol(A, n) {
   return L;
 }
 const fwd = (L, n, b) => { const x = new Float64Array(n); for (let i = 0; i < n; i++) { let s = b[i]; for (let k = 0; k < i; k++) s -= L[i * n + k] * x[k]; x[i] = s / L[i * n + i]; } return x; };
-/* covariance of the walk between two days; it starts at the first reading and runs back from there as it runs on */
-const walk = (a, b, t0, w) => P0 * P0 + w * w * ((a - t0) * (b - t0) > 0 ? Math.min(Math.abs(a - t0), Math.abs(b - t0)) : 0);
+/* covariance of the walk between two days; it starts at the first reading and runs back from there as it runs on. A grid on
+   another scale brings its own opening spread, p0 (direction-groups.mjs) */
+const walk = (a, b, t0, { w, p0 = P0 }) => p0 * p0 + w * w * ((a - t0) * (b - t0) > 0 ? Math.min(Math.abs(a - t0), Math.abs(b - t0)) : 0);
 function solve(rs, th) {
   const n = rs.length, t0 = rs[0].day, A = new Float64Array(n * n);
   for (let i = 0; i < n; i++) for (let j = 0; j <= i; j++) {
-    const v = rs[i].c * rs[j].c * (walk(rs[i].day, rs[j].day, t0, th.w) + (rs[i].house === rs[j].house ? th.s * th.s : 0)) + (i === j ? rs[i].v + th.tau * th.tau : 0);
+    const v = rs[i].c * rs[j].c * (walk(rs[i].day, rs[j].day, t0, th) + (rs[i].house === rs[j].house ? th.s * th.s : 0)) + (i === j ? rs[i].v + th.tau * th.tau : 0);
     A[i * n + j] = v; A[j * n + i] = v;
   }
   const L = chol(A, n), z = fwd(L, n, rs.map((r) => r.y));
@@ -154,17 +155,17 @@ function read(rs, th, f, days) {
   const dot = (a, b) => { let q = 0; for (let i = 0; i < f.n; i++) q += a[i] * b[i]; return q; };
   let k0 = null;
   return days.map((d) => {
-    const k = fwd(f.L, f.n, rs.map((r) => r.c * walk(r.day, d, f.t0, th.w))); k0 ||= k;
-    return { m: dot(k, f.z), v: walk(d, d, f.t0, th.w) - dot(k, k), c0: walk(d, days[0], f.t0, th.w) - dot(k, k0) };
+    const k = fwd(f.L, f.n, rs.map((r) => r.c * walk(r.day, d, f.t0, th))); k0 ||= k;
+    return { m: dot(k, f.z), v: walk(d, d, f.t0, th) - dot(k, k), c0: walk(d, days[0], f.t0, th) - dot(k, k0) };
   });
 }
-export function* grid(g = GRID) { for (const w of g.w) for (const s of g.s) for (const tau of g.tau) yield { w, s, tau }; }
+export function* grid(g = GRID) { for (const w of g.w) for (const s of g.s) for (const tau of g.tau) yield { w, s, tau, ...(g.p0 ? { p0: g.p0 } : {}) }; }
 /* the settings, over every gap at once: each point of the grid with its weight */
 export function fit(series, g = GRID) {
   const rows = [...grid(g)].map((th) => { let ll = 0; for (const rs of series.values()) ll += solve(rs, th).ll; return { th, ll }; });
   const top = Math.max(...rows.map((r) => r.ll)); let z = 0; for (const r of rows) z += r.w = Math.exp(r.ll - top); for (const r of rows) r.w /= z;
   rows.sort((a, b) => b.w - a.w);
-  const edges = []; for (const k of Object.keys(g)) for (const [end, v] of [["low", g[k][0]], ["high", g[k].at(-1)]]) if (v !== 0 && rows.filter((r) => r.th[k] === v).reduce((a, r) => a + r.w, 0) > 0.5) edges.push(k + " " + end);
+  const edges = []; for (const k of ["w", "s", "tau"]) for (const [end, v] of [["low", g[k][0]], ["high", g[k].at(-1)]]) if (v !== 0 && rows.filter((r) => r.th[k] === v).reduce((a, r) => a + r.w, 0) > 0.5) edges.push(k + " " + end);
   return { rows, ll: top + Math.log(z), best: rows[0].th, edges };
 }
 /* a gap's mean and sd on each day, over the settings; dsd, the sd of its change since the first of them */

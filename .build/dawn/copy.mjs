@@ -240,6 +240,22 @@ export function moodHead(M) {
 export function moodDek() {
   return "% saying the country is heading in the right direction and % saying it is on the wrong track";
 }
+/* the same chart among one group: how it differs from all voters today, on whichever answer the difference is clearest,
+   and only where the band on it leaves out nothing at all */
+const DIR_SAY = { right: "Australia is heading in the right direction", wrong: "Australia is on the wrong track" };
+export function moodGroupHead(g, name) {
+  const top = ["right", "wrong"].filter((k) => g.gap[k].lo > 0 || g.gap[k].hi < 0).sort((a, b) => Math.abs(g.gap[b].v) - Math.abs(g.gap[a].v))[0];
+  return Cap(name) + (top ? " are " + f1(Math.abs(g.gap[top].v)) + " points " + (g.gap[top].v > 0 ? "likelier" : "less likely") + " than all voters to say " + DIR_SAY[top] : " see the country’s direction much as all voters do");
+}
+export const moodGroupDek = (g, name, weeks) => moodDek() + ", among " + name + ", since " + monthYear(weeks[g.i0].slice(0, 7));
+/* said when one pollster alone has asked the group for two months or more, over two polls or more; `since` is the same in
+   the one line a small phone has for it */
+export function moodGroupAlone(g) {
+  const last = g.polls.at(-1), other = g.polls.filter((p) => p.h !== last.h).at(-1);
+  if (!other || g.polls.filter((p) => p.m > other.m).length < 2 || (Date.parse(last.m) - Date.parse(other.m)) / 864e5 < 60) return null;
+  const when = monthYear(other.m.slice(0, 7));
+  return { alone: "Only " + last.h + "’s polls have shown this group since " + when + ".", since: "Since " + when + ", only " + last.h + "’s polls." };
+}
 /* trust reads in tenths, from the nearer side (the owner's wording for 27.4: "Fewer than three in
    ten"): "Fewer than" the ten above from the half-way point up, else "More than" the ten below, and
    "About" within half a point of either */
