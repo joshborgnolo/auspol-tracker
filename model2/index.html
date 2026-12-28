@@ -1387,7 +1387,7 @@ fetch('data/outside.json').then(r=>r.ok?r.json():null).then(O=>{
   const row=m=>{const q=m.days[m.days.length-1],twin=O.models.filter(o=>o.name===m.name).length>1;return `<tr><th scope="row"><a href="${esc(m.url)}" target="_blank" rel="noopener noreferrer">${esc(m.name)}</a>${twin?(/regular/.test(m.id)?' (2028)':' (now)'):''}</th>${k3.map(k=>`<td>${q[k]==null?'–':w(q[k])}</td>`).join('')}</tr>`},cut=Math.ceil(O.models.length/2),head='<thead><tr><th>Model</th>'+k3.map(k=>`<th scope="col">${NM[k]}</th>`).join('')+'</tr></thead>',med=`<tr class="tot"><th scope="row">Median</th>${k3.map(k=>`<td>${w(L[k])}</td>`).join('')}</tr>`;
   list.innerHTML=[['a',O.models.slice(0,cut)],['b',O.models.slice(cut)]].map(([c,l])=>`<table class="tbl om om-${c}">${head}<tbody>${l.map(row).join('')}${med}</tbody></table>`).join('');
   seg($('#om-sw'),v=>{box.dataset.om=v});
-  $('#out-src').innerHTML=`Read daily since ${fdate(O.from)}. <span class="for-m">Thick lines are the median and thin ones each model. </span>Some models forecast 2028 and others an election held now.<span class="for-t"> A dash means no figure for that party.</span>`;
+  $('#out-src').innerHTML=`Read daily since ${fdate(O.from)}. <span class="for-m">Thick lines are the median and thin ones each model. </span>Some models forecast 2028 and others an election held now; Australian Election Forecasts’ 2028 forecast is shown but not counted in the median.<span class="for-t"> A dash means no figure for that party.</span>`;
   new ResizeObserver(draw).observe(svg);draw();
 }).catch(gone)}
 

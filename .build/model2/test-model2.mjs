@@ -31,6 +31,13 @@ assert.ok(R.sensitivity.some((s) => Math.abs(s.on - 100 * R.targets["ON|AC"]) < 
 assert.ok(E.onPoints.some((p) => p.label === "Victoria 2026") && ["SA 2026", "Victoria 2026"].every((n) => E.finals.some((f) => f.label === n)), "readings the copy names are there");
 assert.deepEqual(B.federal.map((f) => f.E), [2019, 2022, 2025]);
 assert.ok(O.median.length && O.models.every((m) => m.days.length && /^https?:/.test(m.url)), "outside models have figures and links");
+assert.ok(O.models.some((m) => m.id === "aef-regular|regular"), "aeforecasts' 2028 forecast remains visible outside the median");
+const countedOutside = O.models.filter((m) => m.id !== "aef-regular|regular"), lastOutside = O.median.at(-1), outsideMedian = (k) => {
+  const values = countedOutside.map((m) => m.days.at(-1)[k]).filter((v) => v != null).sort((a, b) => a - b), middle = values.length >> 1, value = values.length % 2 ? values[middle] : (values[middle - 1] + values[middle]) / 2;
+  return Math.round(value * 10) / 10;
+};
+assert.equal(lastOutside.n, countedOutside.length, "aeforecasts' 2028 forecast does not count towards the model total");
+for (const k of ["alp", "lnp", "on"]) assert.equal(lastOutside[k], outsideMedian(k), `aeforecasts' 2028 forecast is outside the ${k} median`);
 const on = R.targets["ON|AC"], [lo, hi] = [E.onNow.all.lo, E.onNow.all.hi];
 if (!(on >= lo && on <= hi)) console.log(`NOTE One Nation's level ${on} is now outside its line's 68% range, ${lo} to ${hi}: revisit ON_LEVEL in run.mjs`);
 const page = T("model2/index.html");
