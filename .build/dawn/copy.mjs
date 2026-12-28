@@ -247,7 +247,8 @@ export function moodGroupHead(g, name) {
   const top = ["right", "wrong"].filter((k) => g.gap[k].lo > 0 || g.gap[k].hi < 0).sort((a, b) => Math.abs(g.gap[b].v) - Math.abs(g.gap[a].v))[0];
   return Cap(name) + (top ? " are " + f1(Math.abs(g.gap[top].v)) + " points " + (g.gap[top].v > 0 ? "likelier" : "less likely") + " than all voters to say " + DIR_SAY[top] : " see the country’s direction much as all voters do");
 }
-export const moodGroupDek = (g, name, weeks) => moodDek() + ", among " + name + ", since " + monthYear(weeks[g.i0].slice(0, 7));
+/* the owner's sentence, no start date, unless the group was first asked well after the election */
+export const moodGroupDek = (g, name, weeks) => moodDek() + ", among " + name + (g.i0 ? ", since " + monthYear(weeks[g.i0].slice(0, 7)) : "");
 /* said when one pollster alone has asked the group for two months or more, over two polls or more; `since` is the same in
    the one line a small phone has for it */
 export function moodGroupAlone(g) {

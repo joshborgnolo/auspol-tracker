@@ -130,7 +130,7 @@ for (const s of SCALES) {
 /* ---- the page ---- */
 const D = JSON.parse(fs.readFileSync(path.join(ROOT, "mood", "index.html"), "utf8").match(/<script id="dawn-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
 assert.deepEqual(D.groupMenu.flatMap((t) => t.groups).sort(), [...shown].sort(), "the menu offers the groups that pass");
-D.groups.forEach((g, i) => { assert.deepEqual([g.right, g.wrong, g.unsure], [M.groups[i].right, M.groups[i].wrong, M.groups[i].unsure], g.group + ": the figures as written"); assert.match(g.dek, /, among .+, since [A-Z][a-z]+ \d{4}$/); assert.ok(g.head.length <= 100, g.head); });
+D.groups.forEach((g, i) => { assert.deepEqual([g.right, g.wrong, g.unsure], [M.groups[i].right, M.groups[i].wrong, M.groups[i].unsure], g.group + ": the figures as written"); assert.match(g.dek, g.i0 ? /, among .+, since [A-Z][a-z]+ \d{4}$/ : /, among [^,]+$/); assert.ok(g.head.length <= 100, g.head); });
 const say = (r, w) => moodGroupHead({ gap: { right: { v: r[0], lo: r[1], hi: r[2] }, wrong: { v: w[0], lo: w[1], hi: w[2] } } }, "over-55s");
 assert.equal(say([-3, -5, -0.9], [5.9, 3.5, 8.2]), "Over-55s are 5.9 points likelier than all voters to say Australia is on the wrong track", "the biggest clear difference");
 assert.equal(say([-2.9, -4.4, -1.4], [-4, -9, 1]), "Over-55s are 2.9 points less likely than all voters to say Australia is heading in the right direction", "a bigger gap inside its margin is no claim");
