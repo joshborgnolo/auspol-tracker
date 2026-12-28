@@ -94,7 +94,7 @@ const STALE_DAYS = 16;
    the next report has taken up to 68 days (December 2025 to mid-February):
    ninety days without a newer one means it stopped, or its page moved. */
 const IP_QUIET_DAYS = 90;
-const MATCH_DAYS = 4;                   // Resolve's series date sits a day or so off its poll row
+const MATCH_DAYS = 4;                   // Resolve's series date sits a day or so off its poll row, Essential's a day or two
 /* YouGov issue charts found by hand in waves whose chart list the News24
    extractor no longer holds (its cache keeps only the newest wave). May's
    two singles carry "(May 2026)" on their face, so they key on that wave,
@@ -498,7 +498,8 @@ try {
   const es = essentialOwnership(csv);
   for (const u of es.unknown) unknown.add(`Essential: ${u}`);
   for (const w of es.waves) {
-    const p = rowOf(ES, w.date);
+    /* the chart is dated by its report; the row by the last day of fieldwork, up to a few days before */
+    const p = rowOf(ES, w.date, MATCH_DAYS);
     const d = !p && esDir.find((x) => x.date === w.date);
     if (!p && !d) { pending.push(`${ES}|${w.date}: no poll or direction row for the wave`); continue; }
     const col = w.issues.economy;

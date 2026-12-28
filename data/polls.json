@@ -1046,7 +1046,7 @@
     },
     {
       "date": "2026-01-23",
-      "dateStart": "2026-01-20",
+      "dateStart": "2026-01-19",
       "pollster": "Essential",
       "right": 29,
       "wrong": 54,
@@ -1297,18 +1297,18 @@
     },
     {
       "date": "2026-05-24",
-      "dateStart": "2026-05-20",
-      "pollster": "Essential",
-      "right": 28,
-      "wrong": 58,
-      "unsure": 14
-    },
-    {
-      "date": "2026-05-24",
       "dateStart": "2026-05-18",
       "pollster": "Roy Morgan",
       "right": 25.5,
       "wrong": 60.5,
+      "unsure": 14
+    },
+    {
+      "date": "2026-05-25",
+      "dateStart": "2026-05-20",
+      "pollster": "Essential",
+      "right": 28,
+      "wrong": 58,
       "unsure": 14
     },
     {
@@ -1539,8 +1539,8 @@
       "unsure": 15
     },
     {
-      "date": "2026-09-29",
-      "dateStart": "2026-09-24",
+      "date": "2026-09-28",
+      "dateStart": "2026-09-23",
       "pollster": "Essential",
       "right": 25,
       "wrong": 60,
@@ -1565,8 +1565,8 @@
       "unsure": 15
     },
     {
-      "date": "2026-10-27",
-      "dateStart": "2026-10-22",
+      "date": "2026-10-26",
+      "dateStart": "2026-10-21",
       "pollster": "Essential",
       "right": 25,
       "wrong": 61,
@@ -1620,8 +1620,8 @@
       "methodUrl": "https://www.secnewgate.com.au/wp-content/uploads/2026/12/NGR-2203003-MOTN-Methodology-Disclosure-Statement-November-2026.pdf"
     },
     {
-      "date": "2026-11-24",
-      "dateStart": "2026-11-19",
+      "date": "2026-11-23",
+      "dateStart": "2026-11-18",
       "pollster": "Essential",
       "right": 24,
       "wrong": 60,
@@ -1646,8 +1646,8 @@
       "unsure": 15.5
     },
     {
-      "date": "2026-12-15",
-      "dateStart": "2026-12-10",
+      "date": "2026-12-14",
+      "dateStart": "2026-12-09",
       "pollster": "Essential",
       "right": 22,
       "wrong": 63,
@@ -2909,7 +2909,7 @@
       "undecided": 4.5
     },
     {
-      "date": "2026-01-16",
+      "date": "2026-01-15",
       "published": "2026-01-19T07:11",
       "dateStart": "2026-01-12",
       "pollster": "Newspoll",
@@ -3014,7 +3014,7 @@
     {
       "date": "2026-01-23",
       "published": "2026-01-28T01:00",
-      "dateStart": "2026-01-20",
+      "dateStart": "2026-01-19",
       "pollster": "Essential",
       "client": "The Guardian",
       "sample": 1022,
@@ -4700,7 +4700,7 @@
       "url": "https://www.roymorgan.com/findings/10231-federal-voting-intention-may-25-2026"
     },
     {
-      "date": "2026-05-24",
+      "date": "2026-05-25",
       "published": "2026-05-27T01:00",
       "dateStart": "2026-05-20",
       "pollster": "Essential",
@@ -5746,7 +5746,7 @@
       "url": "https://www.roymorgan.com/findings/10307-federal-voting-intention-august-10-2026"
     },
     {
-      "date": "2026-08-10",
+      "date": "2026-08-11",
       "published": "2026-08-12T05:00",
       "dateStart": "2026-08-04",
       "pollster": "YouGov",
@@ -6377,9 +6377,9 @@
       "url": "https://www.roymorgan.com/findings/10363-federal-voting-intention-september-29-2026"
     },
     {
-      "date": "2026-09-29",
+      "date": "2026-09-28",
       "published": "2026-09-30T01:00",
-      "dateStart": "2026-09-24",
+      "dateStart": "2026-09-23",
       "pollster": "Essential",
       "client": "The Guardian",
       "sample": 1008,
@@ -6639,9 +6639,9 @@
       "releaseUrl": "https://demosau.com/wp-content/uploads/DemosAU/capital-brief-poll-trends-2026.html"
     },
     {
-      "date": "2026-10-27",
+      "date": "2026-10-26",
       "published": "2026-10-28T01:00",
-      "dateStart": "2026-10-22",
+      "dateStart": "2026-10-21",
       "pollster": "Essential",
       "client": "The Guardian",
       "sample": 1003,
@@ -6959,9 +6959,9 @@
       "undecidedLeaner": 6
     },
     {
-      "date": "2026-11-24",
+      "date": "2026-11-23",
       "published": "2026-11-25T01:00",
-      "dateStart": "2026-11-19",
+      "dateStart": "2026-11-18",
       "pollster": "Essential",
       "client": "The Guardian",
       "sample": 1017,
@@ -7296,6 +7296,28 @@
       "undecided": 6.5
     },
     {
+      "date": "2026-12-14",
+      "published": "2026-12-16T01:00",
+      "dateStart": "2026-12-09",
+      "pollster": "Essential",
+      "client": "The Guardian",
+      "sample": 1010,
+      "sampleEff": 799,
+      "alp": 27,
+      "lnp": 26,
+      "grn": 12,
+      "onp": 27,
+      "ind": 4,
+      "undecidedIn": 5,
+      "oth": null,
+      "tpp_alp": 42,
+      "tpp_lnp": 53,
+      "url": "https://www.theguardian.com/australia-news/2026/dec/16/guardian-essential-poll-australians-end-2026-pessimistic",
+      "releaseUrl": "https://essentialreport.com.au/reports/december-2026",
+      "methodUrl": "https://essentialreport.com.au/wp-content/uploads/2026/12/Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf",
+      "assimilated": true
+    },
+    {
       "date": "2026-12-15",
       "dateStart": "2026-12-07",
       "pollster": "YouGov",
@@ -7315,28 +7337,6 @@
       "methodUrl": "https://d3nnbamw3dez3b.cloudfront.net/documents/News24_Poll_27_APC_Methodology_Statement_15_12_26.pdf",
       "undecided": 9,
       "undecidedQuote": "Voters were given an option to select “Don’t know”, the 9% who selected this option were excluded from final figures"
-    },
-    {
-      "date": "2026-12-15",
-      "published": "2026-12-16T01:00",
-      "dateStart": "2026-12-10",
-      "pollster": "Essential",
-      "client": "The Guardian",
-      "sample": 1010,
-      "sampleEff": 799,
-      "alp": 27,
-      "lnp": 26,
-      "grn": 12,
-      "onp": 27,
-      "ind": 4,
-      "undecidedIn": 5,
-      "oth": null,
-      "tpp_alp": 42,
-      "tpp_lnp": 53,
-      "url": "https://www.theguardian.com/australia-news/2026/dec/16/guardian-essential-poll-australians-end-2026-pessimistic",
-      "releaseUrl": "https://essentialreport.com.au/reports/december-2026",
-      "methodUrl": "https://essentialreport.com.au/wp-content/uploads/2026/12/Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf",
-      "assimilated": true
     }
   ],
   "ppm": [
@@ -7530,7 +7530,7 @@
       "extra": null
     },
     {
-      "date": "2026-01-16",
+      "date": "2026-01-15",
       "firm": "Newspoll",
       "alb": 51,
       "opp": 31,
@@ -8024,7 +8024,7 @@
       ]
     },
     {
-      "date": "2026-08-10",
+      "date": "2026-08-11",
       "firm": "YouGov",
       "alb": 42,
       "opp": 38,
@@ -8977,7 +8977,7 @@
       }
     },
     {
-      "date": "2026-01-16",
+      "date": "2026-01-15",
       "firm": "Newspoll",
       "alb": -11,
       "opp": -28,
@@ -9685,7 +9685,7 @@
       }
     },
     {
-      "date": "2026-05-24",
+      "date": "2026-05-25",
       "firm": "Essential",
       "alb": -17,
       "opp": -4,
@@ -10106,7 +10106,7 @@
       }
     },
     {
-      "date": "2026-08-10",
+      "date": "2026-08-11",
       "firm": "YouGov",
       "alb": -21,
       "opp": -11,
@@ -10361,7 +10361,7 @@
       }
     },
     {
-      "date": "2026-09-29",
+      "date": "2026-09-28",
       "firm": "Essential",
       "alb": -17,
       "opp": -12,
@@ -10509,7 +10509,7 @@
       }
     },
     {
-      "date": "2026-10-27",
+      "date": "2026-10-26",
       "firm": "Essential",
       "alb": -18,
       "opp": -5,
@@ -10696,7 +10696,7 @@
       }
     },
     {
-      "date": "2026-11-24",
+      "date": "2026-11-23",
       "firm": "Essential",
       "alb": -28,
       "opp": -7,
@@ -10793,6 +10793,24 @@
       }
     },
     {
+      "date": "2026-12-14",
+      "firm": "Essential",
+      "alb": -27,
+      "opp": -4,
+      "oppName": "Taylor",
+      "han": null,
+      "detail": {
+        "alb": {
+          "app": 33,
+          "dis": 60
+        },
+        "opp": {
+          "app": 37,
+          "dis": 41
+        }
+      }
+    },
+    {
       "date": "2026-12-15",
       "firm": "YouGov",
       "alb": -31,
@@ -10807,24 +10825,6 @@
         "opp": {
           "app": 40,
           "dis": 43
-        }
-      }
-    },
-    {
-      "date": "2026-12-15",
-      "firm": "Essential",
-      "alb": -27,
-      "opp": -4,
-      "oppName": "Taylor",
-      "han": null,
-      "detail": {
-        "alb": {
-          "app": 33,
-          "dis": 60
-        },
-        "opp": {
-          "app": 37,
-          "dis": 41
         }
       }
     }
@@ -10897,7 +10897,7 @@
       "han": 44
     },
     {
-      "date": "2026-08-10",
+      "date": "2026-08-11",
       "firm": "YouGov",
       "alb": 51,
       "han": 38
@@ -11265,7 +11265,7 @@
       "lnpVsOnp_lnp": null
     },
     {
-      "date": "2026-08-10",
+      "date": "2026-08-11",
       "firm": "YouGov",
       "alpVsOnp_alp": 56,
       "lnpVsOnp_lnp": null

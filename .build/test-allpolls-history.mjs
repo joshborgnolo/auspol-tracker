@@ -636,7 +636,13 @@ try {
   assert.equal(abbreviation.gap, 0, "the abbreviated number stays flush with the en dash");
   const overlapAbbreviation = await page.evaluate(() => {
     const el = document.querySelector("#list td.value .lab.tp-left");
-    el.querySelector(".pub-prefix").style.transform = "translateX(10px)";
+    /* far enough to reach the figure, however wide this row's figure leaves the space before it */
+    const prefix = el.querySelector(".pub-prefix"), words = document.createRange(), figure = document.createRange();
+    words.selectNodeContents(prefix.querySelector(".pub-long"));
+    figure.selectNodeContents(el);
+    figure.setStartAfter(prefix);
+    const room = figure.getBoundingClientRect().left - words.getBoundingClientRect().right;
+    prefix.style.transform = `translateX(${Math.max(0, room) + 10}px)`;
     fitPublishedLabels();
     const shortVisible = !el.querySelector(".pub-short").hidden;
     el.querySelector(".pub-prefix").style.transform = "";

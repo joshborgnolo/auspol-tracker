@@ -28,7 +28,7 @@ export const NEWSPOLL_METHOD_LINKS = {
     url: "https://pyxispolling.com/api.php/images/document/21147953/NewspollMethodologyStatement24November2025byPyxis-Zyh2Ba8QeSnIzyojqPi5rA.pdf",
     start: "2025-11-17", sample: 1245, sampleEff: 1000,
   },
-  "2026-01-16": {
+  "2026-01-15": {
     url: "https://pyxispolling.com/api.php/images/document/22677095/NewspollMethodologyStatement19January2026byPyxis-Ql0O1AuArCba2lD9SEC6-A.pdf",
     start: "2026-01-12", sample: 1224, sampleEff: 1051,
   },
