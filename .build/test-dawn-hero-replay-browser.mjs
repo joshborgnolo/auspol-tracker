@@ -110,7 +110,8 @@ async function everyWeek() {
   for (const [label, width, height, theme] of [["", 390, 844, "light"], ["Men", 375, 667, "dark"], ["ACT/NT/Tas", 390, 844, "dark"], ["Lower earners (bottom 50%)", 320, 568, "light"], ["Other language", 1280, 800, "light"]]) {
     const at = `${label || "all voters"} ${width}×${height}`;
     const page = await open({ width, height, clock: true, media: [{ name: "prefers-color-scheme", value: theme }] });
-    if (label) { await pick(page, label); await page.waitForFunction((g) => !document.querySelector("#pv").classList.contains("wait") && document.querySelector("#hero-grp-sel").value === g, {}, label); await sleep(150); await step(page, 20); }
+    // looks by the clock: this page's frames only come when the test steps them, so waiting on a frame would never look twice
+    if (label) { await pick(page, label); await page.waitForFunction((g) => !document.querySelector("#pv").classList.contains("wait") && document.querySelector("#hero-grp-sel").value === g, { polling: 50 }, label); await sleep(150); await step(page, 20); }
     const before = await look(page), from = firstWeek(label);
     ok(shows(before, label, LAST), `${at}: today's figures before the run`);
     await tap(page); await step(page, 1);           // the first frame only starts the clock
