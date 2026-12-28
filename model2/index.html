@@ -548,6 +548,7 @@ select.pk{font:500 15px/1.2 var(--sans);color:var(--ink);background:var(--bg);bo
 .two>*>.tbl{margin-top:0}
 .two{position:relative;display:grid;gap:18px 44px;margin-top:12px}
 @media(min-width:960px){.two{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start}}
+@media(min-width:600px) and (max-width:959px){#each-ctl,#each .two{margin-top:4px}}
 .tg{display:grid;gap:clamp(4px,1svh,14px)}
 .tg h3{margin:0 0 4px;font:600 14px/1.2 var(--sans);color:var(--ink)}
 .tg h3 small{font-weight:400;color:var(--mute);margin-left:4px;font-size:13px}
@@ -1042,9 +1043,10 @@ function fitChartNote(el) {
     return;
   }
   if (rich) {
-    if (el.innerHTML !== state.applied || !state.fullChildren) state.fullChildren = [...el.childNodes];
-    /* Keep the author's actual link and button nodes and their listeners.
-       Non-interactive source text alone is hidden when it is too long. */
+    /* words a page rewrites while cut short land in the kept nodes: still the whole note */
+    const kept = el.querySelector(".caption-retained") && state.fullChildren?.every(child => el.contains(child));
+    if (!state.fullChildren || !kept && el.innerHTML !== state.applied) state.fullChildren = [...el.childNodes];
+    /* the author's own links and buttons stay, with their listeners; only text is hidden */
     el.replaceChildren(...state.fullChildren);
   }
   el.hidden = false;
