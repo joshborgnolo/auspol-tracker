@@ -719,7 +719,7 @@ svg .gv{font-size:11.5px;font-weight:500;stroke-width:3px}
 <section class="sec" id="onflow" data-sec="prefs" aria-labelledby="onflow-h">
   <i class="snap" aria-hidden="true"></i>
   <div class="wrap votes pfp">
-    <header class="hd"><h2 id="onflow-h" class="of-stack"><span data-who="onp">About 14 in 100 One Nation voters now put Labor ahead of the Coalition</span><span data-who="coal" class="off">Coalition voters haven’t significantly shifted since February</span></h2><p class="dek of-stack"><span data-who="onp">% of One Nation voters putting Labor ahead of the Coalition: counts, surveys and an estimate from both</span><span data-who="coal" class="off">% of Coalition voters putting Labor ahead of One Nation: counts and surveys</span></p></header>
+    <header class="hd of-stack"><div data-who="onp"><h2 id="onflow-h">About 14 in 100 One Nation voters now put Labor ahead of the Coalition</h2><p class="dek">% of One Nation voters putting Labor ahead of the Coalition: counts, surveys and an estimate from both</p></div><div data-who="coal" class="off"><h2 id="onflow-h-coal">Coalition voters haven’t significantly shifted since February</h2><p class="dek">% of Coalition voters putting Labor ahead of One Nation: counts and surveys</p></div></header>
     <div class="ctl"><div class="seg" id="onflow-who" role="radiogroup" aria-label="Whose preferences"><button type="button" role="radio" aria-checked="true" data-v="onp">One Nation<span class="of-more"> voters</span></button><button type="button" role="radio" aria-checked="false" tabindex="-1" data-v="coal">Coalition<span class="of-more"> voters</span></button></div><div class="seg" id="onflow-since" role="radiogroup" aria-label="Period"><button type="button" role="radio" aria-checked="true" data-v="2016">Since 2016</button><button type="button" role="radio" aria-checked="false" tabindex="-1" data-v="2026">2026</button></div></div>
     <div class="fig" id="onflow-fig"><div class="tip" aria-live="polite"></div><svg id="onflow-svg" tabindex="0" aria-label="Chart of the share of One Nation voters who put Labor ahead of the Coalition, in counts and surveys, with an estimate. Left and right arrows move between readings."></svg></div>
     <div class="pf-marks" id="onflow-key"></div>
@@ -1934,7 +1934,7 @@ function onflowChart(){
     group.addEventListener('keydown',e=>{if(!/^Arrow/.test(e.key))return;e.preventDefault();const b=buttons.find(q=>q.getAttribute('aria-checked')!=='true');pick(b);b.focus()})};
   seg($('#onflow-since'),v=>{since=v});
   seg($('#onflow-who'),v=>{who=v;$$('#onflow [data-who]').forEach(e=>e.classList.toggle('off',e.dataset.who!==v));
-    $('#onflow-since').classList.toggle('off',v==='coal');onflowTable(v);
+    $('#onflow-since').classList.toggle('off',v==='coal');$('#onflow').setAttribute('aria-labelledby',v==='coal'?'onflow-h-coal':'onflow-h');onflowTable(v);
     svg.setAttribute('aria-label',`Chart of the share of ${v==='coal'?'Coalition voters who put Labor ahead of One Nation, in counts and surveys':'One Nation voters who put Labor ahead of the Coalition, in counts and surveys, with an estimate'}. Left and right arrows move between readings.`)});
   new ResizeObserver(draw).observe(fig);
   draw();
