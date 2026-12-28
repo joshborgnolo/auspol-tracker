@@ -87,7 +87,7 @@
       "2026-01-06|DemosAU",
       "2026-01-06|Fox & Hedgehog",
       "2026-01-11|Roy Morgan",
-      "2026-01-16|Newspoll",
+      "2026-01-15|Newspoll",
       "2026-01-16|Resolve",
       "2026-01-18|Freshwater",
       "2026-01-18|Roy Morgan",
@@ -155,8 +155,8 @@
       "2026-05-17|Roy Morgan",
       "2026-05-19|YouGov",
       "2026-05-20|DemosAU",
-      "2026-05-24|Essential",
       "2026-05-24|Roy Morgan",
+      "2026-05-25|Essential",
       "2026-05-26|Agenda C Synesis",
       "2026-05-26|Fox & Hedgehog",
       "2026-05-28|RedBridge/Accent",
@@ -193,7 +193,7 @@
       "2026-08-02|Roy Morgan",
       "2026-08-07|Newspoll",
       "2026-08-09|Roy Morgan",
-      "2026-08-10|YouGov",
+      "2026-08-11|YouGov",
       "2026-08-15|Resolve",
       "2026-08-16|Roy Morgan",
       "2026-08-18|EMRS (Tas)",
@@ -216,7 +216,7 @@
       "2026-09-20|Roy Morgan",
       "2026-09-22|YouGov",
       "2026-09-27|Roy Morgan",
-      "2026-09-29|Essential",
+      "2026-09-28|Essential",
       "2026-10-02|RedBridge/Accent",
       "2026-10-06|YouGov",
       "2026-10-08|Newspoll",
@@ -225,7 +225,7 @@
       "2026-10-20|YouGov",
       "2026-10-25|Roy Morgan",
       "2026-10-26|DemosAU",
-      "2026-10-27|Essential",
+      "2026-10-26|Essential",
       "2026-10-29|Newspoll",
       "2026-11-03|Spectre Strategy",
       "2026-11-03|YouGov",
@@ -237,7 +237,7 @@
       "2026-11-17|YouGov",
       "2026-11-19|Newspoll",
       "2026-11-22|DemosAU",
-      "2026-11-24|Essential",
+      "2026-11-23|Essential",
       "2026-11-29|Roy Morgan",
       "2026-12-01|YouGov",
       "2026-12-02|DemosAU (MRP)",
@@ -248,7 +248,7 @@
       "2026-12-10|Newspoll",
       "2026-12-10|Newspoll (pooled)",
       "2026-12-13|Roy Morgan",
-      "2026-12-15|Essential",
+      "2026-12-14|Essential",
       "2026-12-15|YouGov"
     ],
     "moves": {
@@ -558,7 +558,7 @@
       "date": "2026-10-27",
       "label": "27 Oct 2026",
       "kind": "poll",
-      "text": "Essential (fieldwork 22–27 Oct) added — the two-party preferred estimate moved 51.3 → 51.5 (Labor v the Coalition, implied flows). Primary votes: Labor 26.4 → 26.6, the Coalition 23.1 → 22.7, One Nation 25.2 → 26.2, the Greens 13.8 → 13.7. Leader ratings: Albanese's net approval −23.8 → −22.6, Albanese's net favourability −21.5 → −21.4, Taylor's net approval −6.5 → −5.7, Taylor's net favourability −5.0 → −4.9, Hanson's net approval −2.1 → −1.8. National direction: right track 25.6 → 24.8, wrong track 62.1 → 63.3 (net −36.5 → −38.5). House effect (Labor v the Coalition, implied flows; positive leans Labor): Essential held at −1.0.",
+      "text": "Essential (fieldwork 21–26 Oct) added — the two-party preferred estimate moved 51.3 → 51.5 (Labor v the Coalition, implied flows). Primary votes: Labor 26.4 → 26.6, the Coalition 23.1 → 22.7, One Nation 25.2 → 26.2, the Greens 13.8 → 13.7. Leader ratings: Albanese's net approval −23.8 → −22.6, Albanese's net favourability −21.5 → −21.4, Taylor's net approval −6.5 → −5.7, Taylor's net favourability −5.0 → −4.9, Hanson's net approval −2.1 → −1.8. National direction: right track 25.6 → 24.8, wrong track 62.1 → 63.3 (net −36.5 → −38.5). House effect (Labor v the Coalition, implied flows; positive leans Labor): Essential held at −1.0.",
       "url": "https://essentialreport.com.au/reports/28-october-2026"
     },
     {
@@ -1248,7 +1248,7 @@
       "date": "2026-11-25",
       "label": "25 Nov 2026",
       "kind": "poll",
-      "text": "Essential (fieldwork 19–24 Nov) added — the two-party preferred estimate moved 50.6 → 50.3 (Labor v the Coalition, implied flows). Primary votes: Labor 26.9 → 26.5, the Coalition 24.7 → 24.5, One Nation 25.0 → 25.6, the Greens 13.3 → 13.4, others 10.1 → 10.0. Leader ratings: Albanese’s net approval −27.0 → −26.9, Albanese’s net favourability −27.4 → −27.3, Taylor’s net approval −3.6 → −3.4, Taylor’s net favourability +2.7 → +2.8. House effect (Labor v the Coalition, implied flows; positive leans Labor): Essential −0.2 → −0.5.",
+      "text": "Essential (fieldwork 18–23 Nov) added — the two-party preferred estimate moved 50.6 → 50.3 (Labor v the Coalition, implied flows). Primary votes: Labor 26.9 → 26.5, the Coalition 24.7 → 24.5, One Nation 25.0 → 25.6, the Greens 13.3 → 13.4, others 10.1 → 10.0. Leader ratings: Albanese’s net approval −27.0 → −26.9, Albanese’s net favourability −27.4 → −27.3, Taylor’s net approval −3.6 → −3.4, Taylor’s net favourability +2.7 → +2.8. House effect (Labor v the Coalition, implied flows; positive leans Labor): Essential −0.2 → −0.5.",
       "url": "https://essentialreport.com.au/reports/25th-november-2026"
     },
     {
@@ -1560,7 +1560,7 @@
       "date": "2026-12-16",
       "label": "16 Dec 2026",
       "kind": "poll",
-      "text": "Essential (fieldwork 10–15 Dec) added — the two-party preferred estimate moved 48.2 → 48.3 (Labor v the Coalition, implied flows). Primary votes: Labor 24.5 → 24.6, the Coalition 26.8 → 26.6, One Nation 25.7 → 26.2, the Greens 13.6 → 13.5, others 9.3 → 9.2. Leader ratings: Albanese’s net approval −25.0 → −25.8, Albanese’s net favourability −25.1 → −25.9, Taylor’s net approval +1.3 → +0.2, Taylor’s net favourability +6.8 → +6.0, Hanson’s net approval +3.0 → +2.9. National direction: right track 22.7 → 22.3, wrong track 62.3 → 62.9 (net −39.6 → −40.5). House effect (Labor v the Coalition, implied flows; positive leans Labor): Essential −0.4 → −0.2.",
+      "text": "Essential (fieldwork 9–14 Dec) added — the two-party preferred estimate moved 48.2 → 48.3 (Labor v the Coalition, implied flows). Primary votes: Labor 24.5 → 24.6, the Coalition 26.8 → 26.6, One Nation 25.7 → 26.2, the Greens 13.6 → 13.5, others 9.3 → 9.2. Leader ratings: Albanese’s net approval −25.0 → −25.8, Albanese’s net favourability −25.1 → −25.9, Taylor’s net approval +1.3 → +0.2, Taylor’s net favourability +6.8 → +6.0, Hanson’s net approval +3.0 → +2.9. National direction: right track 22.7 → 22.3, wrong track 62.3 → 62.9 (net −39.6 → −40.5). House effect (Labor v the Coalition, implied flows; positive leans Labor): Essential −0.4 → −0.2.",
       "url": "https://essentialreport.com.au/reports/december-2026"
     },
     {

@@ -635,7 +635,7 @@ for (const p of polls.filter((x) => x.pollster === "Essential" && x.date >= "202
   assert.equal(dimsProblem(w.dims), null, `Essential ${p.date}: every group sums to about 100`);
   assert.equal(totalProblem(w.total, p), null, `Essential ${p.date}: Overall matches the published primaries`);
 }
-const essSep = ew.get(essentialMatch(ew, poll("Essential", "2026-09-29")));
+const essSep = ew.get(essentialMatch(ew, poll("Essential", "2026-09-28")));
 assert.deepEqual(essSep.dims.age["55+"], { alp: 25, lnp: 28, onp: 28, grn: 4, oth: 10, und: 5 });
 assert.deepEqual(essSep.dims.gender.Men, { alp: 29, lnp: 25, onp: 28, grn: 9, oth: 6, und: 3 });
 
