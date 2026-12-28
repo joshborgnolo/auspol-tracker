@@ -18,7 +18,8 @@ const S = respondentSeries({ polls: P, lef: L, morganPrimary: text("roymorgan-pr
 const houses = new Set(S.waves.map((w) => w.h));
 assert.deepEqual([...houses].sort(), ["ACNielsen", "Ipsos", "Roy Morgan"]);
 assert.ok(S.waves.length >= 900, "the Roy Morgan run since 1996: " + S.waves.length);
-assert.ok(S.waves.every((w) => w.f > 20 && w.f < 100 && w.lf > 20 && w.lf < 100 && w.d > P.elections.e1996.date), "every flow is a share, from 1996 on");
+assert.ok(S.waves.every((w) => w.f > 20 && w.f < 100 && w.lf > 20 && w.lf < 100 && w.d > P.elections.e1993.date), "every flow is a share, from 1993 on");
+assert.ok(S.waves.filter((w) => w.d < P.elections.e1996.date).length >= 70, "Roy Morgan’s 1993–96 polls");
 /* Morgan's respondents are not its last-election figures: mid-2012 they sent Labor far fewer */
 const mid2012 = S.waves.filter((w) => w.h === "Roy Morgan" && w.d >= "2012-04-01" && w.d < "2012-07-01");
 const gaps = mid2012.map((w) => w.f - w.lf).sort((a, b) => a - b);
@@ -40,7 +41,8 @@ const O = overTime(S);
 assert.ok(O.q.every((q, i) => !i || q.x > O.q[i - 1].x), "quarters in order");
 assert.equal(O.q.reduce((t, q) => t + q.n, 0), S.waves.length, "every wave in one quarter");
 assert.equal(O.dots.length, S.waves.length);
-assert.equal(O.counted.length, S.elections.length - 1);
+assert.equal(O.counted.length, S.elections.length);
+assert.equal(O.counted[0].from, P.elections.e1993.date, "the first count covers the 1993 term");
 assert.ok(O.counted.every((c) => c.from < c.to), "a count covers its term");
 assert.match(O.head, /^Respondents’ preferences have strayed up to \d+ points from last-election flows$/);
 assert.equal(overTimeHead(null), "Respondents’ preferences have stayed close to last-election flows");

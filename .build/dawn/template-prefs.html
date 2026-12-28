@@ -40,7 +40,7 @@
 .pf-marks{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px;font-size:12.5px;color:var(--mute)}
 .pf-marks span{display:inline-flex;align-items:center;gap:6px}
 #over-svg{--dot:.95}
-/* respondents' own preferences since 1996: a short screen lengthens the panel rather than squashing the plot */
+/* respondents' own preferences since 1993: a short screen lengthens the panel rather than squashing the plot */
 #flows.sec{height:auto;min-height:calc(100vh + var(--ext));min-height:calc(100lvh + var(--ext))}
 #flows .fig{min-height:260px}
 #flows-svg{--dot:.2}
@@ -569,7 +569,9 @@ function paintFlows(){
   const past=!inCur(FWIN),b=$('#flows [data-smooth]');
   b.hidden=!past;b.setAttribute('aria-checked',String(SMOOTH));
   b.title=SMOOTH?'Show past terms month by month':'Smooth past terms across months (a sudden move then shows as a slope)';
-  $('#flows-src').textContent='Each poll’s share is worked back from its published two-party figure and primary votes. Lines take each month’s middle poll'+(past&&SMOOTH?', smoothed across months':'')+'. Most polls are Roy Morgan’s, with ACNielsen’s from 2008–12 and five of Ipsos’s. The share also moves with the mix of minor parties, so last-election flows aren’t flat within a term.';
+  $('#flows-src').textContent='Each poll’s share is worked back from its published two-party figure and primary votes. Lines take each month’s middle poll'+(past&&SMOOTH?', smoothed across months':'')+'. Most polls are Roy Morgan’s, with ACNielsen’s from 2008–12 and five of Ipsos’s. The share also moves with the mix of minor parties, so last-election flows aren’t flat within a term.'
+    /* said only while the window reaches back before the 1996 election */
+    +(winRange(FWIN)[0]<isoX(DATA.flows.counted[0].to)?' Roy Morgan’s method before the 1996 election is inferred: no report found says respondents were asked, though its figures don’t follow the 1993 count’s flows.':'');
 }
 $('#flows [data-win]').addEventListener('click',()=>{WIN=FWIN},true);
 $('#flows [data-smooth]').addEventListener('click',()=>{SMOOTH=!SMOOTH;paintFlows();flows.clear();flows.draw()});

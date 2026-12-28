@@ -1,5 +1,5 @@
 /* Preferences as respondents allocated them, against last-election flows and the count. The preference
-   flows page draws it: every poll since 1996, a quarter at a time, and each election's final polls,
+   flows page draws it: every poll since 1993, a month or a quarter at a time, and each election's final polls,
    as two-party error.
 
    A poll's implied flow is (its Labor two-party figure less Labor's primary) over everyone who voted
@@ -9,6 +9,9 @@
    Which figures are respondent-allocated:
    - Roy Morgan: the alp column of data/roymorgan-two-party-preferred.csv (flow_alp is last-election);
      the current term's from data/polls.json (tpp_alp, against tpp_flows).
+     Before the 1996 election, data/polls.json's cyclePolls. No report found states the method for
+     1993-95; the figures don't follow the 1993 count's flows, so they are read as respondents' own, and
+     the page says so. Morgan was asking second preferences by March 1996.
    - ACNielsen 2007-12: tpp_alp ("by how respondents said"), against tpp_flow_alp.
    - Ipsos: the five waves in data/history-polls-2004-2025.json that print a respondent pair.
    - At the 2004 finals Newspoll's and ACNielsen's published figures were respondent-allocated (Bonham,
@@ -70,6 +73,10 @@ export function respondentSeries({ polls: P, lef: FL, morganPrimary, morganTpp, 
   const waves = [];
   const add = (...args) => { const w = make(...args); if (w) waves.push(w); };
 
+  for (const r of P.cyclePolls["1996"] || [])
+    if ((r.firm === "Morgan" || r.firm === "Morgan (second series)") && r.date > elDate("1993") && r.date < elDate("1996"))
+      add("Roy Morgan", r.date, r.tpp_alp ?? null, r.alp, r.lnp, r.grn, r.onp, r.tpp_alp_flow ?? null);
+
   const prim = new Map();
   for (const r of table(morganPrimary)) {
     if (r.election === "1" || num(r.alp) == null || num(r.coalition) == null) continue;
@@ -101,7 +108,7 @@ export function respondentSeries({ polls: P, lef: FL, morganPrimary, morganTpp, 
   const elections = ELECTIONS.slice(1).map((year, i) => {
     const e = P.elections["e" + year], minor = 100 - e.alp - e.lnp;
     /* 2PP points, plus too kind to Labor: the previous election's flows on this one's primaries */
-    return { year: +year, date: e.date, flow: r1(flow(e.tpp_alp, e.alp, e.lnp)), minor: r2(minor), lefErr: FL[ELECTIONS[i]].backtest.err };
+    return { year: +year, from: elDate(ELECTIONS[i]), date: e.date, flow: r1(flow(e.tpp_alp, e.alp, e.lnp)), minor: r2(minor), lefErr: FL[ELECTIONS[i]].backtest.err };
   });
 
   /* each election's final polls: a pollster's mean shift from last-election flows moves its miss */
@@ -159,8 +166,8 @@ export function overTime(S) {
     q: Q.map(({ clear, gap, ...q }) => q),
     /* every poll: [date, flow, house, last-election flow]; drawn faint, and the chart's months are worked from them */
     dots: S.waves.map((w) => [w.d, w.f, w.h, w.lf]),
-    /* each count, drawn across the term it closed (the 1996 election's term began before the polls do) */
-    counted: S.elections.slice(1).map((e, i) => ({ year: e.year, from: S.elections[i].date, to: e.date, v: e.flow })),
+    /* each count, drawn across the term it closed */
+    counted: S.elections.map((e) => ({ year: e.year, from: e.from, to: e.date, v: e.flow })),
   };
 }
 

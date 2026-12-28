@@ -1064,7 +1064,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     for (const [, href] of menu.matchAll(/href="([^"#]+)/g))
       ok(fs.existsSync(path.join(path.dirname(r.file), dir, href, "index.html")), `the ${dir || "votes"} menu's link ${href} is a page`);
   }
-  /* respondents' own preferences: the run since 1996, the final polls and One Nation, on the flows page */
+  /* respondents' own preferences: the run since 1993, the final polls and One Nation, on the flows page */
   for (const [dir, id] of [["preference-flows", "finals"], ["preference-flows", "onflow"], ["preference-flows", "flows"]]) {
     const page = fs.readFileSync(path.join(path.dirname(r.file), dir, "index.html"), "utf8");
     ok(new RegExp(`<section class="sec" id="${id}"[\\s\\S]*?<h2 id="${id}-h">[^<{]+</h2>`).test(page) && page.includes(`id="${id}-svg"`), `${dir}: the respondent preferences panel, with its headline`);
