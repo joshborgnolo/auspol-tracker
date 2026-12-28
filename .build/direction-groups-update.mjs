@@ -11,7 +11,7 @@
      problems   what threw; what was on file stays. The run fails.
      unknown    a heading the reader doesn't know and left out: someone maps it
      stale      a poll on the site whose tables by group are still not on file `lag` days after fieldwork
-   NONE_PRINTED holds the polls checked by hand that printed no tables by group. */
+   NONE_PRINTED holds the polls checked by hand that printed no tables by group, and WAITING those a person has to fetch. */
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -27,11 +27,15 @@ export const EVERY_POLL = { Essential: { store: "essential", lag: 10 }, Freshwat
 export const NONE_PRINTED = new Set([
   "RedBridge/Accent|2025-06-30",   // read off the trend line of the November 2025 report, which gives all voters alone
 ]);
+/* polls known to be waiting on a person: the daily run still tries for them and says so, without failing every day.
+   Freshwater's site answers the updater's machine with a web page in place of this workbook (28 Dec 2026), though the link
+   opens. Saved from a browser as .build/freshwater-direction-src/2026-08-26-workbook.xlsx, it is read and filed the next day */
+export const WAITING = new Set(["Freshwater|2026-08-26"]);
 export function overdue({ direction, stores, now, from = "2025-05-04" }) {
   const today = Date.parse(new Date(now).toISOString().slice(0, 10));
   return direction.filter((r) => {
     const spec = EVERY_POLL[r.pollster];
-    if (!spec || r.date < from || (today - Date.parse(r.date)) / DAY < spec.lag || NONE_PRINTED.has(`${r.pollster}|${r.date}`)) return false;
+    if (!spec || r.date < from || (today - Date.parse(r.date)) / DAY < spec.lag || NONE_PRINTED.has(`${r.pollster}|${r.date}`) || WAITING.has(`${r.pollster}|${r.date}`)) return false;
     return !Object.entries(stores[spec.store].waves).some(([date, w]) => (w.dirRow || date) === r.date);
   }).map((r) => `${r.pollster} ${r.date} national direction by group`);
 }

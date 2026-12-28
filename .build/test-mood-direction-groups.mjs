@@ -11,7 +11,7 @@ import { MAX_HALF, MIN_HOUSES, PARTY_VOTERS, SCALES, SETS, cellsOf, coverage, fi
 import { gaps } from "./newtracker/leader-groups.mjs";
 import { DEMO_SHARE } from "./newtracker/demo-groups.mjs";
 import { directionTable, run as freshwater } from "./freshwater-direction-groups.mjs";
-import { EVERY_POLL, NONE_PRINTED, overdue, run as update } from "./direction-groups-update.mjs";
+import { EVERY_POLL, NONE_PRINTED, WAITING, overdue, run as update } from "./direction-groups-update.mjs";
 import { moodGroupAlone, moodGroupHead, moodGroupWho } from "./dawn/copy.mjs";
 
 const ROOT = path.resolve(import.meta.dirname, ".."), read = (f) => JSON.parse(fs.readFileSync(path.join(ROOT, f), "utf8"));
@@ -137,8 +137,8 @@ for (const s of SCALES) for (const [who, f, least] of [["groups", fits, 100], ["
 /* ---- the alarm ---- */
 {
   const st = Object.fromEntries(Object.values(EVERY_POLL).map(({ store }) => [store, stores[store]]));
-  /* the August 2026 workbook could only be fetched by the daily job, which files it */
-  assert.deepEqual(overdue({ direction, stores: st, now: Date.parse("2026-12-28") }).filter((x) => !x.startsWith("Freshwater 2026-08-26")), [], "every poll this term has its tables, or is listed as printing none");
+  assert.deepEqual(overdue({ direction, stores: st, now: Date.parse("2026-12-28") }), [], "every poll this term has its tables, or is listed as printing none or waiting on a person");
+  for (const k of WAITING) { const [house, date] = k.split("|"); assert.ok(onRow.has(k), k + ": a poll that exists"); if (stores[EVERY_POLL[house].store].waves[date]) console.warn(`  ${k} is on file now: take it off WAITING in direction-groups-update.mjs`); }
   for (const [house, { store }] of Object.entries(EVERY_POLL)) {
     const newest = Object.keys(stores[store].waves).at(-1), waves = Object.fromEntries(Object.entries(stores[store].waves).filter(([d]) => d !== newest));
     assert.ok(overdue({ direction, stores: { ...st, [store]: { waves } }, now: Date.parse("2027-01-31") }).some((x) => x.startsWith(house + " ")), house + ": a missing poll is noticed");

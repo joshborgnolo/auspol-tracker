@@ -36,7 +36,8 @@ by vote that nobody has placed is named by the daily update: add it to `VOTE` in
 ## A new poll
 
 `direction-groups-update.mjs` fails the daily crosstabs job when a poll on the site still has no tables by group 10 to 14
-days after fieldwork. A Freshwater poll's row in `polls.json` is entered by hand: link its workbook in `url` and the
+days after fieldwork. A poll whose tables a person has to fetch goes in its `WAITING` list, so the job keeps trying without failing:
+Freshwater's of 26 August 2026 is there, because its site gives the job a web page in place of the workbook. A Freshwater poll's row in `polls.json` is entered by hand: link its workbook in `url` and the
 tables are fetched and read from there. A figure on file never changes by itself; `node .build/freshwater-direction-groups.mjs --accept`
 takes a pollster's correction. A new pollster needs a store and a line in `pollsOf` (`.build/newtracker/direction-groups.mjs`),
 in `EVERY_POLL` if it prints groups every time, and in `.build/test-mood-direction-groups.mjs`.
