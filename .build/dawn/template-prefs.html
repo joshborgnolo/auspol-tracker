@@ -561,7 +561,7 @@ function flowsChart(){
   function scene(narrow,W){
     const [a,b]=winRange(FWIN),span=b-a,curOnly=a>=CUR.a-1e-6,x0=curOnly&&FWIN.kind==='term'?ELX-.01:a,x1=b;
     const sm=curOnly?0:smoothSpan(span,W),inside=x=>x>=x0-1e-6&&x<=x1+1e-6,close=span<=4.6;
-    const S={x0,x1,ys:10,lines:[],bands:[],dots:[],rings:[],stops:[],refs:[{y:50}],ends:[],direct:true,fmt:f1};
+    const S={x0,x1,ys:10,lines:[],bands:[],dots:[],rings:[],stops:[],refs:[{y:50}],ends:[],direct:true,fmt:v=>f1(v)+'%'};
     for(const [d,f,h] of F.dots){const x=isoX(d);if(inside(x))S.dots.push({x,y:f,r:close?2.4:narrow?1.1:1.5,color:'var(--kb)',poll:{who:h,when:fdate(d),n:''},txt:f1(f)})}
     const lef=line('lef',sm),resp=line('resp',sm),at=new Map();
     for(const pts of lef){S.lines.push({color:'var(--mute)',pts,w:narrow?1.1:1.6,dash:narrow?'3 3':'5 4'});for(const q of pts)at.set(q.i,{lef:q.y})}
@@ -573,10 +573,10 @@ function flowsChart(){
     $('#flows-key [data-count]').hidden=!shown.length;
     const seen=months.map((m,i)=>({...m,...at.get(i)})).filter(m=>inside(m.x));
     S.stops=seen.map(m=>{const c=counted(m.x);return {x:m.x,label:MONF[+m.ym.slice(5,7)-1]+' '+m.ym.slice(0,4),sub:m.n+(m.n===1?' poll':' polls'),
-      items:[{color:'var(--kb)',tc:'var(--kb)',y:m.resp,v:m.resp,txt:'Asked '+f1(m.resp)},{color:'var(--mute)',tc:'var(--mute)',y:m.lef,v:m.lef,txt:'Implied '+f1(m.lef)},
-        ...(c?[{color:'var(--ink)',tc:'var(--ink)',y:c.v,v:c.v,ring:true,txt:c.year+' count '+f1(c.v)}]:[])].sort((p,q)=>q.v-p.v)}});
+      items:[{color:'var(--kb)',tc:'var(--kb)',y:m.resp,v:m.resp,txt:'Asked '+f1(m.resp)+'%'},{color:'var(--mute)',tc:'var(--mute)',y:m.lef,v:m.lef,txt:'Implied flow '+f1(m.lef)+'%'},
+        ...(c?[{color:'var(--ink)',tc:'var(--ink)',y:c.v,v:c.v,ring:true,txt:c.year+' count '+f1(c.v)+'%'}]:[])].sort((p,q)=>q.v-p.v)}});
     const end=seen[seen.length-1];
-    if(end){S.ends=[{color:'var(--kb)',y:end.resp,v:end.resp,name:'Respondents',abbr:'Asked'},{color:'var(--mute)',y:end.lef,v:end.lef,name:'Implied',abbr:'Implied'}].sort((p,q)=>q.y-p.y);S.endX=end.x}
+    if(end){S.ends=[{color:'var(--kb)',y:end.resp,v:end.resp,name:'Respondents',abbr:'Asked'},{color:'var(--mute)',y:end.lef,v:end.lef,name:'Implied flow',abbr:'Implied'}].sort((p,q)=>q.y-p.y);S.endX=end.x}
     if(span>8){S.govs=govBlocks(x0,x1);S.govShade=1}
     S.events=!curOnly&&S.govs?[]:winEvents(curOnly?x0:a,curOnly?x1:b,curOnly);
     const ys=[50,...seen.flatMap(m=>[m.resp,m.lef]),...shown.map(c=>c.v),...(close?S.dots.map(d=>d.y):[])];
@@ -593,7 +593,7 @@ function paintFlows(){
   const past=!inCur(FWIN),b=$('#flows [data-smooth]');
   b.hidden=!past;b.setAttribute('aria-checked',String(SMOOTH));
   b.title=SMOOTH?'Show past terms month by month':'Smooth past terms across months (a sudden move then shows as a slope)';
-  $('#flows-src').textContent='Each poll’s share is worked back from its published two-party figure and primary votes. Lines take each month’s middle poll'+(past&&SMOOTH?', smoothed across months':'')+'. Most polls are Roy Morgan’s, with ACNielsen’s from 2008–12 and five of Ipsos’s. The share also moves with the mix of minor parties, so last-election flows aren’t flat within a term.'
+  $('#flows-src').textContent='Shares of preferences, not two-party figures, worked back from each poll’s two-party figure and primary votes. Lines take each month’s middle poll'+(past&&SMOOTH?', smoothed across months':'')+'. Most polls are Roy Morgan’s, with ACNielsen’s from 2008–12 and five of Ipsos’s. The share also moves with the mix of minor parties, so last-election flows aren’t flat within a term.'
     /* said only while the window reaches back before the 1996 election */
     +(winRange(FWIN)[0]<isoX(DATA.flows.counted[0].to)?' Roy Morgan’s method before the 1996 election is inferred: no report found says respondents were asked, though its figures don’t follow the 1993 count’s flows.':'');
 }
