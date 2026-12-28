@@ -26,6 +26,7 @@
      errors over three polls or more; with none, say the two have stayed close.
    - Final polls: a paired t-test, election by election, of the pollsters' pooled respondent miss
      against last-election flows' miss; only a significant difference names a winner. */
+import { yearOf } from "../model2/levels.mjs";
 import { parseCsv } from "../build-trove-leadership.mjs";
 
 const ELECTIONS = ["1993", "1996", "1998", "2001", "2004", "2007", "2010", "2013", "2016", "2019", "2022", "2025"];
@@ -175,7 +176,7 @@ export function overTime(S) {
    The counts, the surveys and the line through them are model2/data/evidence.json's (model2/levels.mjs
    fits it). `used` is the flow the site's two-party figures apply: the head says where the line is only
    when its 95% interval leaves that figure out, and otherwise that nothing has clearly moved. */
-export function onFlow(E, used) {
+export function onFlow(E, used, past = []) {
   const logit = (p) => Math.log(p / (1 - p)), inv = (x) => 1 / (1 + Math.exp(-x));
   /* the file holds the 68% edges; widened on the log-odds scale they are the 95% ones */
   const edge = (q, k) => inv(logit(q.v) + 1.96 * (logit(q[k]) - logit(q.v)));
@@ -187,7 +188,10 @@ export function onFlow(E, used) {
       ? `About ${Math.round(v)} in 100 One Nation voters now put Labor ahead of the Coalition`
       : "No significant change since 2025 in how One Nation voters split their preferences",
     line,
-    points: E.onPoints.map((q) => ({ kind: q.kind, d: q.d, x: q.x, v: pc(q.v), label: q.label, ...(q.st && q.kind === "survey" ? { vic: 1 } : {}), ...(q.n ? { n: q.n } : {}) })),
+    points: E.onPoints.map((q) => ({ kind: q.kind, d: q.d, x: q.x, v: pc(q.v), label: q.label, ...(q.st && q.kind === "survey" ? { vic: 1 } : {}), ...(q.n ? { n: q.n } : {}) }))
+      /* surveys from before the model's (data/onp-flow-past.json): drawn, not weighed */
+      .concat(past.map((q) => ({ kind: "survey", d: q.d, x: yearOf(q.d), v: q.toLabor, label: q.pollster, old: 1, ...(q.n ? { n: q.n } : {}), ...(q.when ? { when: q.when } : {}) })))
+      .sort((a, b) => a.d.localeCompare(b.d)),
     used: was, counts: Math.round(E.onNow.counts.v * 100),
   };
 }

@@ -1,0 +1,16 @@
+{
+  "_about": "Federal polls before 2026 that published how their One Nation voters split between Labor and the Coalition, as respondents allocated them. Hand-entered from the sources linked. Drawn on the preference flows page's One Nation chart; not used by the estimate. toLabor: per cent. d: last day of fieldwork. n: One Nation respondents (YouGov: unweighted, from each report's tables; RedBridge: 7% of its effective sample of 801). when: shown in place of a date where the source gives no fieldwork days.",
+  "_leftOut": "YouGov/Fifty Acres waves of June to August 2017: no report found with the figure. YouGov's 2025 MRP flow (33%): blended with past election flows. Pollsters' assumed flows, such as Newspoll's: not respondents' answers.",
+  "readings": [
+    { "pollster": "YouGov", "d": "2017-09-04", "toLabor": 40, "n": 114, "url": "https://d25d2506sfb94s.cloudfront.net/cumulus_uploads/document/56hgnj9t7x/50AcresResults_170904_Wave10_W.pdf" },
+    { "pollster": "YouGov", "d": "2017-09-18", "toLabor": 22, "n": 114, "url": "https://d25d2506sfb94s.cloudfront.net/cumulus_uploads/document/8xlijxxbji/50AcresResults_170918_Wave11_W.pdf" },
+    { "pollster": "YouGov", "d": "2017-10-01", "toLabor": 29, "n": 121, "url": "https://d25d2506sfb94s.cloudfront.net/cumulus_uploads/document/1tkkrhnxph/50AcresResults_171002_Wave12_W.pdf" },
+    { "pollster": "YouGov", "d": "2017-10-16", "toLabor": 34, "n": 130, "url": "https://d25d2506sfb94s.cloudfront.net/cumulus_uploads/document/6dku1w0cx2/50AcresResults_171016_Wave13_W.pdf" },
+    { "pollster": "YouGov", "d": "2017-10-30", "toLabor": 26, "n": 108, "url": "https://d3nkl3psvxxpe9.cloudfront.net/documents/50AcresResults_171030_Wave14.pdf" },
+    { "pollster": "YouGov", "d": "2017-11-12", "toLabor": 36, "n": 121, "url": "https://d25d2506sfb94s.cloudfront.net/cumulus_uploads/document/1u2lux7k1h/Copy%20of%2050AcresResults_171113_Wave15.pdf" },
+    { "pollster": "YouGov", "d": "2017-11-27", "toLabor": 39, "n": 133, "url": "https://d25d2506sfb94s.cloudfront.net/cumulus_uploads/document/pfzr5cxrg2/50AcresResults_171127_Wave16.pdf" },
+    { "pollster": "YouGov", "d": "2017-12-10", "toLabor": 28, "n": 102, "url": "https://d25d2506sfb94s.cloudfront.net/cumulus_uploads/document/7f35zond0m/50AcresResults_171211_Wave17_w.pdf" },
+    { "pollster": "RedBridge", "d": "2025-04-29", "toLabor": 27, "n": 56, "url": "https://drive.google.com/file/d/1o6zSGzNFg2-pBkIKfhj2i_MAMVqJAs-p/view" },
+    { "pollster": "Resolve", "d": "2025-04-30", "when": "2025 campaign", "toLabor": 22, "url": "https://www.pollbludger.net/2025/05/01/going-with-the-flow/" }
+  ]
+}

@@ -362,7 +362,7 @@ const OMARK={
 };
 function onflowChart(){
   const fig=$('#onflow-fig'),svg=$('#onflow-svg'),tip=$('.tip',fig);let L=null,hover=null,since='2016';
-  const words=q=>`<b>${esc(q.label)}${q.vic?', Victorian voters':''}</b> · ${f1(q.v)}% to Labor · ${fdate(q.d)}${q.n?` · ${q.n.toLocaleString('en-AU')} ${q.kind==='survey'?'One Nation voters':'ballots'}`:''}`;
+  const words=q=>`<b>${esc(q.label)}${q.vic?', Victorian voters':''}</b> · ${f1(q.v)}% to Labor · ${q.when||fdate(q.d)}${q.n?` · ${q.n.toLocaleString('en-AU')} ${q.kind==='survey'?'One Nation voters':'ballots'}`:''}`;
   function draw(){
     const W=fig.clientWidth,H=fig.clientHeight;if(!W||!H)return;
     const all=since==='2016',x0=all?2016.3:2026,x1=2027.05,top=all?60:40,narrow=W<560;
@@ -375,7 +375,7 @@ function onflowChart(){
     s+=`<clipPath id="onflow-clip"><rect x="${ML}" y="0" width="${PW+4}" height="${H-MB}"/></clipPath><g clip-path="url(#onflow-clip)"><path d="M${path(l,3)}L${path([...l].reverse(),2)}Z" style="fill:var(--on)" fill-opacity="var(--band)"/><path d="M${path(l,1)}" fill="none" style="stroke:var(--on)" stroke-width="2.4" stroke-linejoin="round"/></g>`;
     /* what the site's two-party figures apply */
     const uy=Math.round(y(ONF.used))+.5;
-    s+=`<line x1="${ML}" x2="${W-MR}" y1="${uy}" y2="${uy}" stroke="var(--ink2)" stroke-dasharray="5 4"/><text x="${ML+4}" y="${uy-6}" style="font-size:12px;fill:var(--ink2);paint-order:stroke;stroke:var(--bg);stroke-width:3px">Site uses ${f1(ONF.used)}</text>`;
+    s+=`<line x1="${ML}" x2="${W-MR}" y1="${uy}" y2="${uy}" stroke="var(--ink2)" stroke-dasharray="5 4"/><text x="${all?P1(x(2019.6)):ML+4}" y="${uy-6}" style="font-size:12px;fill:var(--ink2);paint-order:stroke;stroke:var(--bg);stroke-width:3px">Site uses ${f1(ONF.used)}</text>`;
     const pts=ONF.points.filter(q=>q.x>=x0).map(q=>({...q,px:x(q.x),py:y(q.v)})).sort((a,b)=>a.px-b.px);
     for(const q of pts)s+=OMARK[q.kind](q.px,q.py);
     s+=`<text class="vl" x="${P1(x(end[0])+6)}" y="${P1(y(end[1]))}" dy=".35em" style="fill:var(--on)">${f1(end[1])}</text><g class="scrub"></g>`;
@@ -405,8 +405,11 @@ function onflowChart(){
 const onflow=onflowChart();
 const onMark=k=>`<svg class="mk-i" viewBox="-7 -7 14 14" aria-hidden="true">${OMARK[k](0,0)}</svg>`;
 $('#onflow-key').innerHTML=`<span>${onMark('federal')}Federal count</span><span>${onMark('state')}State count</span><span>${onMark('survey')}Survey</span><span><svg class="mk-i" viewBox="-7 -7 14 14" aria-hidden="true"><line x1="-7" x2="7" y1="0" y2="0" style="stroke:var(--on)" stroke-width="2.6"/></svg>Estimate, with its 95% interval</span>`;
-$('#onflow-src').textContent=`The estimate weighs federal and state counts with RedBridge’s and DemosAU’s published flows; from the counts alone it is ${ONF.counts}. This site’s two-party figures still use ${f1(ONF.used)}, the share at the 2025 count.`;
-$('#onflow-table').innerHTML='<caption>One Nation voters putting Labor ahead of the Coalition, %</caption><tr><th>Reading</th><th>Date</th><th>To Labor</th></tr>'+ONF.points.map(q=>`<tr><td>${esc(q.label)}${q.vic?', Victorian voters':''}</td><td>${fdate(q.d)}</td><td>${f1(q.v)}</td></tr>`).join('');
+/* "YouGov in 2017, and RedBridge and Resolve in 2025", from whatever older surveys are on the chart */
+const andList=a=>a.length<3?a.join(' and '):a.slice(0,-1).join(', ')+', and '+a[a.length-1];
+const onOld=ONF.points.filter(q=>q.old),onOldSaid=andList([...new Set(onOld.map(q=>q.d.slice(0,4)))].map(yr=>andList([...new Set(onOld.filter(q=>q.d.slice(0,4)===yr).map(q=>q.label))])+' in '+yr));
+$('#onflow-src').textContent=`The estimate weighs federal and state counts with RedBridge’s and DemosAU’s flows from 2026${onOld.length?`; it leaves out the earlier surveys, by ${onOldSaid}`:''}. From the counts alone it is ${ONF.counts}. This site’s two-party figures still use ${f1(ONF.used)}, the share at the 2025 count.`;
+$('#onflow-table').innerHTML='<caption>One Nation voters putting Labor ahead of the Coalition, %</caption><tr><th>Reading</th><th>Date</th><th>To Labor</th></tr>'+ONF.points.map(q=>`<tr><td>${esc(q.label)}${q.vic?', Victorian voters':''}</td><td>${q.when||fdate(q.d)}</td><td>${f1(q.v)}</td></tr>`).join('');
 
 /* ---------- the counts and estimates at past elections: Labor v Coalition ---------- */
 const RECORD_VIEWS=DATA.record.views;

@@ -600,7 +600,8 @@ menuThemeSwitch(document.getElementById("menu"));})();
   /* the preference flows page (template-prefs.html): what voters say they would do with their
      preferences, beside the site's assumptions and the counts (prefs-data.mjs) */
   const PF0 = prefsData(assets, D), PF = PF0 && { ...PF0, finals: finalErrors(RS), flows: overTime(RS),
-    onNow: onFlow(JSON.parse(fs.readFileSync(path.resolve(HERE, "../../model2/data/evidence.json"), "utf8")), FLOW.onp) };
+    onNow: onFlow(JSON.parse(fs.readFileSync(path.resolve(HERE, "../../model2/data/evidence.json"), "utf8")), FLOW.onp,
+      JSON.parse(fs.readFileSync(path.resolve(HERE, "../../data/onp-flow-past.json"), "utf8")).readings) };
   const prefsFile = !PF ? null : sunPage({ data: () => PF, dir: "preference-flows", template: "template-prefs.html",
     fill: { newest: (P) => P.newest, driftHead: (P) => P.driftHead, flowsHead: (P) => P.flows.head, flowsDek: (P) => P.flows.dek, onHead: (P) => P.onNow.head, finalsHead: (P) => P.finals.head, finalsDek: (P) => P.finals.dek,
       recordHead: (P) => P.record.head, overHead: (P) => P.contests.find((c) => c.id === P.lead).head,

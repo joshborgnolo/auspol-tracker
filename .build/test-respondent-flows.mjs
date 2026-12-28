@@ -82,4 +82,14 @@ const flat = (v, lo, hi) => ({ onLine: [{ x: 2026, v, lo, hi }], onPoints: [], o
 assert.equal(onFlow(flat(.14, .12, .16), .255).head, "About 14 in 100 One Nation voters now put Labor ahead of the Coalition");
 assert.equal(onFlow(flat(.24, .2, .29), .255).head, "No significant change since 2025 in how One Nation voters split their preferences");
 
+/* the surveys from before the model's are drawn among its readings and move nothing else */
+const PAST = JSON.parse(fs.readFileSync(new URL("../data/onp-flow-past.json", import.meta.url), "utf8")).readings;
+assert(PAST.every((q) => /^20(1\d|2[0-5])-\d\d-\d\d$/.test(q.d) && q.toLabor > 0 && q.toLabor < 100 && /^https:\/\//.test(q.url) && q.pollster));
+const W = onFlow(EV, .255, PAST);
+assert.equal(W.points.length, EV.onPoints.length + PAST.length);
+assert.equal(W.points.filter((q) => q.old).length, PAST.length);
+assert.deepEqual(W.points.map((q) => q.d), [...W.points.map((q) => q.d)].sort());
+assert.deepEqual(W.line, N.line);
+assert.equal(W.head, N.head);
+
 console.log(`respondent flows OK: ${S.waves.length} waves, ${S.elections.length} elections`);
