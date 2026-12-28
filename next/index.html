@@ -1536,7 +1536,7 @@ function record(){
   const rows=Object.entries(S.houses).filter(([,v])=>v.prim||v.rolled).sort((x,y)=>((y[1].prim||[0,0])[1]-(x[1].prim||[0,0])[1])||x[0].localeCompare(y[0]));
   const fr=v=>v?`${v[0]} of ${v[1]}`:'–';
   $('#rec-t').innerHTML=`<thead><tr><th>Pollster</th><th>Landed</th><th>Median miss</th><th>After a skip</th></tr></thead><tbody>${rows.map(([h,v])=>`<tr><td>${named(h)}</td><td>${fr(v.prim)}</td><td>${v.err==null?'–':v.err===1?'1 day':v.err+' days'}</td><td>${fr(v.rolled)}</td></tr>`).join('')}</tbody>`;
-  $('#rec-n').textContent='A weekly pollster’s window is its one day, a monthly one’s can run a fortnight, so how often each lands doesn’t compare across pollsters. The median miss does.';
+  $('#rec-n').textContent=matchMedia('(max-width:720px)').matches?'Windows differ in width, so compare pollsters by median miss, not hit rate.':'A weekly pollster’s window is its one day, a monthly one’s can run a fortnight, so how often each lands doesn’t compare across pollsters. The median miss does.';
 }
 
 /* ---- the panels. A list fills its panel's columns, and what doesn't fit goes on to another panel like it, headed the
