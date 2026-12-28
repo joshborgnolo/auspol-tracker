@@ -549,10 +549,10 @@ function flowsChart(){
     $('#flows-key [data-count]').hidden=!shown.length;
     const seen=months.map((m,i)=>({...m,...at.get(i)})).filter(m=>inside(m.x));
     S.stops=seen.map(m=>{const c=counted(m.x);return {x:m.x,label:MONF[+m.ym.slice(5,7)-1]+' '+m.ym.slice(0,4),sub:m.n+(m.n===1?' poll':' polls'),
-      items:[{color:'var(--kb)',tc:'var(--kb)',y:m.resp,v:m.resp,txt:'Asked '+f1(m.resp)},{color:'var(--mute)',tc:'var(--mute)',y:m.lef,v:m.lef,txt:'Flows '+f1(m.lef)},
+      items:[{color:'var(--kb)',tc:'var(--kb)',y:m.resp,v:m.resp,txt:'Asked '+f1(m.resp)},{color:'var(--mute)',tc:'var(--mute)',y:m.lef,v:m.lef,txt:'Implied '+f1(m.lef)},
         ...(c?[{color:'var(--ink)',tc:'var(--ink)',y:c.v,v:c.v,ring:true,txt:c.year+' count '+f1(c.v)}]:[])].sort((p,q)=>q.v-p.v)}});
     const end=seen[seen.length-1];
-    if(end){S.ends=[{color:'var(--kb)',y:end.resp,v:end.resp,name:'Respondents',abbr:'Asked'},{color:'var(--mute)',y:end.lef,v:end.lef,name:'Last election',abbr:'Flows'}].sort((p,q)=>q.y-p.y);S.endX=end.x}
+    if(end){S.ends=[{color:'var(--kb)',y:end.resp,v:end.resp,name:'Respondents',abbr:'Asked'},{color:'var(--mute)',y:end.lef,v:end.lef,name:'Implied',abbr:'Implied'}].sort((p,q)=>q.y-p.y);S.endX=end.x}
     if(span>8){S.govs=govBlocks(x0,x1);S.govShade=1}
     S.events=!curOnly&&S.govs?[]:winEvents(curOnly?x0:a,curOnly?x1:b,curOnly);
     const ys=[50,...seen.flatMap(m=>[m.resp,m.lef]),...shown.map(c=>c.v),...(close?S.dots.map(d=>d.y):[])];
@@ -578,7 +578,7 @@ $('#flows [data-smooth]').addEventListener('click',()=>{SMOOTH=!SMOOTH;paintFlow
 {
   const mark=(body)=>`<svg class="mk-i" viewBox="-7 -7 14 14" aria-hidden="true">${body}</svg>`;
   const line=(col,w,dash)=>mark(`<line x1="-7" x2="7" y1="0" y2="0" style="stroke:${col}" stroke-width="${w}"${dash?` stroke-dasharray="${dash}"`:''}/>`);
-  $('#flows-key').innerHTML=`<span>${line('var(--kb)',2.6)}Respondents’ own preferences</span><span>${line('var(--mute)',2,'3 2')}Last-election flows, same polls</span><span data-count>${line('var(--ink)',2.6)}Counted at the following election</span><span>${mark('<circle r="2.6" style="fill:var(--kb)" opacity=".45"/>')}One poll</span>`;
+  $('#flows-key').innerHTML=`<span>${line('var(--kb)',2.6)}Respondents’ own preferences</span><span>${line('var(--mute)',2,'3 2')}Implied by last-election flows, same polls</span><span data-count>${line('var(--ink)',2.6)}Counted at the following election</span><span>${mark('<circle r="2.6" style="fill:var(--kb)" opacity=".45"/>')}One poll</span>`;
 }
 const flows=flowsChart();
 paintFlows();
