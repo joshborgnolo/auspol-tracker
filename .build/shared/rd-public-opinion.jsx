@@ -418,7 +418,7 @@ function PubOpLeaderMatchup({ q }) {
       if (table) {
         const rows = table.rows.map((r) => ({ ...r, waves: r.waves.filter((w) => w.when === when) }));
         table = { ...table, cols: [when], rows: rows.filter((r) => r.waves.length) };
-      } else if (src.wave === "2026-01-16" && january.length === leaders.length) {
+      } else if (src.wave === "2026-01-15" && january.length === leaders.length) {
         const agreement = january.map((f) => new Map(f.rows.map((r) => [r.label, r.waves[0].cells[f.heads.indexOf("Agree")]])));
         const traits = [...new Set(agreement.flatMap((values) => [...values.keys()]))];
         table = { heads: leaders, extraHeads: [], cols: [when], rows: traits.map((label) => ({
@@ -428,7 +428,7 @@ function PubOpLeaderMatchup({ q }) {
       return table ? <section className="pubop-fig" key={src.wave}>
         <h5 className="pubop-ght">{month("long")}</h5>
         <PubOpFigTable f={table} />
-        {src.wave === "2026-01-16" ? <details className="pubop-cuts">
+        {src.wave === "2026-01-15" ? <details className="pubop-cuts">
           <summary>Full January responses</summary>
           {january.map((f, i) => <PubOpFig key={leaders[i]} f={{ ...f, title: leaders[i] }} />)}
         </details> : null}

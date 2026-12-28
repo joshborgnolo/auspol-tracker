@@ -138,9 +138,11 @@ export const MAX_WIKI_ADDS = 4; // fortnightly series: >4 new fallback waves in 
    wave's fieldwork ended 21 Sep; News24_Pulse_22_09_26_APC_Methodology_
    Statement.pdf states "Fieldwork dates 15th September – 22nd September
    2026" — user call 2026-11-12 trusts the statement for fieldwork dates.
+   2026-08-10 -> 2026-08-11: the 12 Aug statement ends fieldwork on 11 Aug,
+   while the witnesses say 10 Aug.
    2026-12-08 -> 2026-12-07: the 15 Dec statement opens fieldwork on 7 Dec,
    while News24's article and embeds say 8 Dec. */
-export const WITNESS_DATE_FIX = { "2026-09-21": "2026-09-22" };
+export const WITNESS_DATE_FIX = { "2026-08-10": "2026-08-11", "2026-09-21": "2026-09-22" };
 export const WITNESS_START_FIX = { "2026-12-08": "2026-12-07" };
 const canonWaveDate = (d) => WITNESS_DATE_FIX[d] ?? d;
 export const canonWaveStart = (d) => WITNESS_START_FIX[d] ?? d;

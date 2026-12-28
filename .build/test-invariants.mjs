@@ -306,7 +306,7 @@ for (const [label, rows] of [["All polls", A.individualPolls], ["Latest polls", 
 
 // ---- Auxiliary-measure waves feed their own facets, never VI ------------
 {
-  const ess = A.individualPolls.find((p) => p.pollster === "Essential" && p.released === "2026-11-24");
+  const ess = A.individualPolls.find((p) => p.pollster === "Essential" && p.released === "2026-11-23");
   assert.deepEqual([ess.appr.albNet, ess.appr.taylorNet], [-28, -7]);
   assert.deepEqual([ess.appr.alb.app, ess.appr.alb.dis, ess.appr.taylor.app, ess.appr.taylor.dis], [32, 60, 35, 42]);
   assert.equal(ess.dir.right, 24);
@@ -314,8 +314,8 @@ for (const [label, rows] of [["All polls", A.individualPolls], ["Latest polls", 
   assert.ok(ess.releaseUrl && ess.published, "the running-series wave keeps its provenance");
   assert.ok(!A.directionOnlyPolls.some((p) => p.pollster === "Essential" && p.released === ess.released), "a real VI wave suppresses auxiliary duplication");
   const latest = A.pollsterTable.find((p) => p.pollster === "Essential");
-  assert.equal(latest.released, "2026-12-15");
-  assert.equal((latest.leadershipLatest || latest).released, "2026-12-15", "Latest follows the measure instead of replacing VI");
+  assert.equal(latest.released, "2026-12-14");
+  assert.equal((latest.leadershipLatest || latest).released, "2026-12-14", "Latest follows the measure instead of replacing VI");
   /* the model ends at the newest reading or poll on file, so later releases move it past this wave */
   assert.ok(A.leaderModel.t1 >= ess.released, "the leadership model reaches newer measure-only waves");
   // Each wave's source cohorts form all seven dimensions and 19 groups.

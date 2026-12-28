@@ -47,7 +47,7 @@ export const KNOWN_IG = {
   "2026-05-05": "_/xlAzTHMulISJRy1rkc2C", "2026-05-19": "_/rpPgjmCBFb9tgpiTDMJW",
   "2026-06-02": "_/zSPbFJ7s5bfliWLjxj21", "2026-06-30": "_/adAygP6VBs84ueM4jN4C",
   "2026-07-14": "_/pL018pKKkRErkzkegdv6", "2026-07-28": "_/cEkYPVrn9ybfCGXAflmL",
-  "2026-08-10": "_/bfCWmJWwJrLP0zgZOSEt", "2026-08-24": "_/YM46DvOTftyx9pNzV67y",
+  "2026-08-11": "_/bfCWmJWwJrLP0zgZOSEt", "2026-08-24": "_/YM46DvOTftyx9pNzV67y",
   "2026-09-08": "_/tffIGyctHfK10P86g4Pb", "2026-09-21": "_/XdWD62anjLF6u5scKfkU",
 };
 /* Where a YouGov wave's crosstab lives, or why it can't be read (yet). */

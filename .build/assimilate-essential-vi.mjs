@@ -194,6 +194,14 @@ const releaseFor = (waveDate) => {
 const close = (a, b) => (a == null && b == null) || (a != null && b != null && Math.abs(a - b) <= 0.5);
 const sameFigures = (p, r) =>
   ["alp", "lnp", "grn", "onp", "ind", "undecidedIn", "tpp_alp", "tpp_lnp"].every((k) => close(p[k], r[k]));
+/* The CSV wave a row came from. A new row is filed a day before its label, but the disclosure statement can
+   then put the end of fieldwork earlier (2026-12-16's wave ended on 14 Dec), so past the exact day the wave is
+   the first one labelled within the next five days: waves are weeks apart. */
+const csvWaveOf = (rowDate, labels) => {
+  const usual = iso(Date.parse(rowDate) + DAY);
+  if (labels.has(usual)) return usual;
+  return [...labels.keys()].sort().find((d) => d >= rowDate && Date.parse(d) - Date.parse(rowDate) <= 5 * DAY) ?? usual;
+};
 const daysApart = (a, b) => Math.abs(Date.parse(a) - Date.parse(b)) / DAY;
 const publishedFor = (csvWave) => iso(Date.parse(csvWave) + DAY) + "T01:00";
 // the validator refuses `published` stamps in the future (its TOMORROW is
@@ -289,7 +297,7 @@ const truthByWave = new Map();
 for (let i = 0; i < D.polls.length; i++) {
   const p = D.polls[i];
   if (p.pollster !== "Essential" || p.assimilated !== true) continue;
-  const csvWave = iso(Date.parse(p.date) + DAY);
+  const csvWave = csvWaveOf(p.date, vi);
   const fixes = [];
   const notes = [];
   if (!vi.has(csvWave)) {
@@ -482,7 +490,7 @@ for (const r of D.direction.filter((r) => r.pollster === "Essential" && (r.url =
    truth across wherever the poll row established it this run or a past one */
 const correctedDir = [];
 for (const r of D.direction.filter((r) => r.pollster === "Essential")) {
-  const truth = truthByWave.get(iso(Date.parse(r.date) + DAY))?.published;
+  const truth = truthByWave.get(csvWaveOf(r.date, vi))?.published;
   if (truth && truth !== r.published) { r.published = truth; correctedDir.push(r.date); }
 }
 // Standalone ratings need their own provenance too; they cannot borrow a

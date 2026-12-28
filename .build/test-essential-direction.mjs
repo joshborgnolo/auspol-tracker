@@ -117,7 +117,7 @@ const writeCsv = (tmp, lines) => {
     "35–54": { r: 23, w: 64, u: 13 },
     "55+": { r: 20, w: 68, u: 12 },
     total: { r: 24, w: 60, u: 16 },
-    dirRow: "2026-11-24",
+    dirRow: "2026-11-23",
   }, "the November wave coalesces its identical 55+ reprint");
 
   assert.deepEqual(STORE.waves["2026-12-15"], {
@@ -128,7 +128,7 @@ const writeCsv = (tmp, lines) => {
     "35–54": { r: 20, w: 66, u: 14 },
     "55+": { r: 22, w: 66, u: 12 },
     total: { r: 22, w: 63, u: 15 },
-    dirRow: "2026-12-15",
+    dirRow: "2026-12-14",
   }, "latest wave figures");
 
   // every wave carries a cell for every band with shares that sum to print
