@@ -142,6 +142,7 @@ import { fileURLToPath } from "node:url";
 import { fetchBuffer as fetchDauBuffer, passSgCaptcha } from "./demosau-fetch.mjs";
 import { parseUndecidedHandling } from "./apc-undecided.mjs";
 import { READ_FILE, fieldworkDates, stateOnly, statementFits } from "./method-statements.mjs";
+import { essentialRow, redateRows, redateStores } from "./redate-poll.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, "..");
@@ -711,6 +712,15 @@ for (const [name, fn] of OFFLINE_ONLY ? [] : LEG_ONLY ? legs.filter(([n]) => n =
   catch (e) { errors.push(`leg ${name}: ${String(e.message).slice(0, 180)}`); }
 }
 
+/* ---- Essential's dates ------------------------------------------------------
+   Its updater files a new poll on a guess, the day before the chart's label and five days back. The statement
+   says when fieldwork ran, so the row takes its dates before anything below matches on them, here and in every
+   other file that carries them (redate-poll.mjs; those are written with polls.json, at the end). */
+const essNewest = records.filter((r) => r.pollster === "Essential" && r.end).sort((x, y) => (x.end < y.end ? 1 : -1))[0];
+const essFound = essNewest && !D.polls.some((q) => q.methodUrl === essNewest.href) ? essentialRow(D.polls, essNewest) : { row: null, move: null };
+const redates = essFound.move ? [essFound.move] : [];
+redateRows(D, redates);
+
 /* Dedupe identical statement reads, then stamp. A statement that matches no
    row is expected (out-of-cycle waves, dropped series) and merely skipped. */
 const seen = new Map();
@@ -842,14 +852,10 @@ const fileStatement = (url, s, what) => {
    wave since 2021. So it goes only to the row that newest wave is, never over a link already there: a row
    filled later would take a later poll's copy. What it says is filed in statements-read.json, since the
    text kept here is overwritten by the next one. A wave not yet in the table keeps no link. */
-const essUrl = (records.find((r) => r.pollster === "Essential") || {}).href;
-if (essUrl) {
-  const newest = records.filter((r) => r.pollster === "Essential" && r.end).sort((x, y) => (x.end < y.end ? 1 : -1))[0];
-  for (const p of D.polls) {
-    if (p.pollster !== "Essential") continue;
-    if (p.methodUrl != null) continue;
-    if (!statementFits(newest, p) || D.polls.some((q) => q.methodUrl === essUrl)) continue;
-    fileStatement(essUrl, newest, "the newest wave in its table");
+if (essFound.row) {
+  const essUrl = essNewest.href, p = essFound.row;
+  if (statementFits(essNewest, p)) {
+    fileStatement(essUrl, essNewest, "the newest wave in its table");
     const after = "releaseUrl" in p ? "releaseUrl" : "url";
     const rebuilt = {};
     for (const [k, v] of Object.entries(p)) {
@@ -1059,7 +1065,8 @@ for (const p of tailOff ? [] : D.polls) {
   delete p.sampleNotStated;
 }
 
-const out = { changed: stamped.length > 0 || pooled.length > 0 || methods.length > 0 || samples.length > 0 || leanerFilled.length > 0 || undecidedFilled.length > 0, stamped: stamped.length, pooled: pooled.length, methods: methods.length, samples: samples.length, leaner: leanerFilled.length, undecided: undecidedFilled.length, failed, skipped: unstamped.length - stamped.length - failed, candidates: records.length, errors: errors.concat(ambiguous.map((a) => "ambiguity: " + a)) };
+const out = { changed: redates.length > 0 || stamped.length > 0 || pooled.length > 0 || methods.length > 0 || samples.length > 0 || leanerFilled.length > 0 || undecidedFilled.length > 0, stamped: stamped.length, pooled: pooled.length, methods: methods.length, samples: samples.length, leaner: leanerFilled.length, undecided: undecidedFilled.length, redated: redates.length, failed, skipped: unstamped.length - stamped.length - failed, candidates: records.length, errors: errors.concat(ambiguous.map((a) => "ambiguity: " + a)) };
+for (const m of redates) console.log(`  redate ${m.house} ${m.from.join(" to ")} := ${m.to.join(" to ")} (its statement)`);
 for (const s of stamped) console.log("  stamp " + s);
 for (const s of pooled) console.log("  pooled " + s);
 for (const s of methods) console.log("  method " + s);
@@ -1071,7 +1078,7 @@ if (errors.length) {
   for (const e of errors) console.log("  ERROR " + e);
   statusAndExit(out, 2);
 }
-if (stamped.length || pooled.length || methods.length || samples.length || leanerFilled.length || undecidedFilled.length) {
+if (redates.length || stamped.length || pooled.length || methods.length || samples.length || leanerFilled.length || undecidedFilled.length) {
   const txt = readFileSync(OUT, "utf8");
   const trailingNl = txt.endsWith("\n") ? "\n" : "";
   const next = JSON.stringify(D, null, 2) + trailingNl;
@@ -1081,5 +1088,6 @@ if (stamped.length || pooled.length || methods.length || samples.length || leane
   if (next === txt) statusAndExit({ ...out, guard: "no-op write" }, 2);
   writeFileSync(OUT + ".tmp", next);
   renameSync(OUT + ".tmp", OUT);
+  if (redates.length) for (const f of redateStores(dirname(dirname(OUT)), redates)) console.log("  redate " + f);
 }
 statusAndExit(out, 0);
