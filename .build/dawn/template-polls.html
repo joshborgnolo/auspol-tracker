@@ -1680,7 +1680,7 @@ function drawList(){
      picked: a filter that leaves one figure must not turn five columns into one and move it off its party. A past
      term's months have only the parties their listed polls measured. */
   const partyColumnsOf=polls=>ORDER.filter(k=>polls.some(p=>measureSortValue(p,ORDER.indexOf(k))!=null));
-  const standing=partyColumnsOf(confAll.filter(p=>!p.cycle));
+  const standing=['primary','demographics','seats'].includes(F)?partyColumnsOf(confAll.filter(p=>!p.cycle)):ORDER;
   for(const [family,list] of groups){
     if(family&&!list.length)continue;
     if(family)tables.push(`<section class="offcut-family" id="offcut-${family.id}" aria-labelledby="offcut-${family.id}-title"><header class="offcut-head"><h2 id="offcut-${family.id}-title">${esc(family.label)}</h2><p>${esc(family.sub)}</p></header>`);
