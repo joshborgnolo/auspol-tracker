@@ -350,10 +350,21 @@ async function legYouGov(needDates) {
    by the anchor). The slug date is the publication date; fieldwork end still
    comes from the PDF text like every other leg. */
 const PYXIS_API = "https://pyxispolling.com/api.php/collection/6909661a09b83573fd004fe4/items?limit=200&order=columns.date_DESC";
+async function pyxisItems() {
+  const text = await fetchText(PYXIS_API);
+  // Imunify360 can answer automation with a 200 interstitial instead of JSON.
+  // That makes the source temporarily unreachable, not the collection empty.
+  if (/<title>One moment, please\.\.\.<\/title>/i.test(text)) {
+    console.log("  warn: pyxispolling.com bot-protection interstitial; Newspoll source skipped");
+    return null;
+  }
+  return JSON.parse(text).collection || [];
+}
 async function pyxisStatements() {
-  const j = JSON.parse(await fetchText(PYXIS_API));
+  const items = await pyxisItems();
+  if (items == null) return [];
   const out = [];
-  for (const it of j.collection || []) {
+  for (const it of items) {
     const c = it.columns || {};
     const m = /^newspoll-(\d{1,2})-(\d{1,2})-(\d{4})$/.exec(c.slug || "");
     // the PDF is served through the api.php proxy path; the bare
@@ -412,7 +423,8 @@ async function legNewspollLinks(needDates) {
 const PYXIS_STATE = /^(victoria|queensland|qld|south-australia|sa|western-australia|wa|new-south-wales|nsw|tasmania|tas|act|nt|northern-territory)-/;
 async function legNewspollPooled(rows) {
   const used = new Set(D.polls.map((p) => p.methodUrl).filter(Boolean)), out = [];
-  const items = JSON.parse(await fetchText(PYXIS_API)).collection || [];
+  const items = await pyxisItems();
+  if (items == null) return out;
   for (const it of items) {
     const c = it.columns || {}, slug = String(c.slug || ""), when = String(c.date || "").slice(0, 10);
     const href = c.file && c.file.url && new URL(c.file.url, "https://pyxispolling.com").toString();
