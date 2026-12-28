@@ -602,9 +602,11 @@ menuThemeSwitch(document.getElementById("menu"));})();
   const PF0 = prefsData(assets, D), PF = PF0 && { ...PF0, finals: finalErrors(RS), flows: overTime(RS),
     onNow: onFlow(JSON.parse(fs.readFileSync(path.resolve(HERE, "../../model2/data/evidence.json"), "utf8")), FLOW.onp,
       JSON.parse(fs.readFileSync(path.resolve(HERE, "../../data/onp-flow-past.json"), "utf8")).readings) };
+  if (PF) { PF.onNow.coal = PF.coal; delete PF.coal; }
   const prefsFile = !PF ? null : sunPage({ data: () => PF, dir: "preference-flows", template: "template-prefs.html",
     fill: { newest: (P) => P.newest, driftHead: (P) => P.driftHead, flowsHead: (P) => P.flows.head, flowsDek: (P) => P.flows.dek, onHead: (P) => P.onNow.head, finalsHead: (P) => P.finals.head, finalsDek: (P) => P.finals.dek,
       recordHead: (P) => P.record.head, overHead: (P) => P.contests.find((c) => c.id === P.lead).head,
+      coalHead: (P) => P.onNow.coal.head,
       countsHead: (P) => P.contests.find((c) => c.id === P.lead).countsHead } });
   /* the change log (template-changelog.html): data/changelog.json drawn day by day (changelog-data.mjs),
      each entry's first line cut the way the main site's menu cuts it */

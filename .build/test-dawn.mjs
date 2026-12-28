@@ -1067,7 +1067,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   /* respondents' own preferences: the run since 1993, the final polls and One Nation, on the flows page */
   for (const [dir, id] of [["preference-flows", "finals"], ["preference-flows", "onflow"], ["preference-flows", "flows"]]) {
     const page = fs.readFileSync(path.join(path.dirname(r.file), dir, "index.html"), "utf8");
-    ok(new RegExp(`<section class="sec" id="${id}"[\\s\\S]*?<h2 id="${id}-h">[^<{]+</h2>`).test(page) && page.includes(`id="${id}-svg"`), `${dir}: the respondent preferences panel, with its headline`);
+    ok(new RegExp(`<section class="sec" id="${id}"[\\s\\S]*?<h2 id="${id}-h"[^>]*>(?:<span[^>]*>[^<{]+</span>)*[^<{]*</h2>`).test(page) && page.includes(`id="${id}-svg"`), `${dir}: the respondent preferences panel, with its headline`);
     for (const [, js] of page.matchAll(/<script>([\s\S]*?)<\/script>/g)) new vm.Script(js);
     n++;
   }
@@ -3613,6 +3613,23 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   eq(P.movedHead({ a: "alp" }, [mv("coal", true), mv("oth", true)], true), "Coalition and other voters have all moved towards Labor since February".replace("other", "Other"), "prefs: two the same way");
   eq(P.movedHead({ a: "alp" }, [mv("coal", true), mv("oth", false)], true), "Voters’ answers have moved since February, in different directions", "prefs: two ways");
   eq(P.countsHead({ id: "on" }, [{ kind: "count" }, { kind: "est" }]), "Only one federal seat has counted Labor against One Nation", "prefs: one count");
+  eq(P.countsHead({ id: "ln" }, []), "At the 2025 federal election, only Maranoa counted the Coalition against One Nation", "prefs: the Coalition against One Nation has a count");
+  /* Maranoa's figures against the AEC's file: the one seat it has ending LNP v One Nation */
+  const tcp = fs.readFileSync(path.join(ROOT, "data", "aec-2025-tcp-flow-by-division.csv"), "utf8").split(/\r?\n/).slice(2)
+    .map((l) => l.split(",")).filter((c) => c[2] === "Maranoa" && c[4] && c[10] === "LNP");
+  const toLnp = (parties) => { const rows = tcp.filter((c) => parties.includes(c[4])); return r1(100 * rows.reduce((a, c) => a + +c[15], 0) / rows.reduce((a, c) => a + Math.round((+c[15] * 100) / +c[16]), 0)); };
+  eq(toLnp(["ALP"]), P.MARANOA.alp, "prefs: Maranoa's Labor voters");
+  eq(toLnp(["GRN"]), P.MARANOA.grn, "prefs: Maranoa's Greens voters");
+  eq(toLnp(["GRPF", "LTP", "FFP", "CYA"]), P.MARANOA.oth, "prefs: Maranoa's other voters");
+  /* Coalition voters, Labor v One Nation: the head's rules, and every count and answer on the line */
+  eq(P.coalHead(null, false, "2026-02"), "Too few polls to say whether Coalition voters have shifted", "prefs coalition: too few");
+  eq(P.coalHead(null, true, "2026-02"), "Coalition voters haven’t significantly shifted since February", "prefs coalition: no change");
+  eq(P.coalHead(mv("coal", true), true, "2026-02"), "More Coalition voters now put Labor ahead of One Nation than in February", "prefs coalition: up");
+  eq(P.coalHead(mv("coal", false), true, "2026-02"), "Fewer Coalition voters now put Labor ahead of One Nation than in February", "prefs coalition: down");
+  const coalK = on.cohorts.find((k) => k.id === "coal");
+  eq(PF.coal.points.length, coalK.counts.length + coalK.rb.length + coalK.dm.length, "prefs coalition: every reading");
+  ok(PF.coal.points.every((q, i, a) => Number.isFinite(q.x) && q.v > 0 && q.v < 100 && (!i || a[i - 1].x <= q.x)), "prefs coalition: dated and in order");
+  eq(PF.coal.used, coalK.assume, "prefs coalition: the site's figure");
   eq(P.driftHead({ v: -3, ci: 2 }, { v: 1, ci: 2.8 }), "Against the Coalition, pollsters’ own figures have moved towards the Coalition", "prefs: a clear move");
   eq(P.driftHead({ v: -1, ci: 2 }, { v: 1, ci: 2.8 }), "Pollsters’ own two-party figures haven’t clearly moved from fixed flows", "prefs: neither clear");
 
