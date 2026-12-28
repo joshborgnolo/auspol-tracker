@@ -219,6 +219,14 @@ export function newspollLine(elections) {
     ? `, when the Greens’ and others’ preferences moved ${m.rest > 0 ? "towards" : "away from"} Labor by more than One Nation’s moved ${m.onp < 0 ? "away" : "towards it"}` : "";
   return `Newspoll’s own One Nation flow ${said}${offset}.`;
 }
+/* the same verdict in a phone's room */
+export function newspollShort(elections) {
+  const gap = (e) => Math.abs(e.lefErr) - Math.abs(e.newspoll);
+  const years = (f) => list(elections.filter((e) => e.newspoll != null && f(gap(e))).map((e) => String(e.year)));
+  const better = years((g) => g > .05), worse = years((g) => g < -.05);
+  const said = [better && "better in " + better, worse && "worse in " + worse].filter(Boolean).join(", ");
+  return said ? `Newspoll’s own One Nation flow did ${said}.` : "";
+}
 export function finalErrors(S) {
   const E = S.elections;
   const resp = mean(E.filter((e) => e.resp != null).map((e) => Math.abs(e.resp))).toFixed(1), lef = mean(E.map((e) => Math.abs(e.lefErr))).toFixed(1);
@@ -227,6 +235,7 @@ export function finalErrors(S) {
     dek: `Two-party points of each election’s final-poll miss from preferences alone, ${E[0].year}–${E[E.length - 1].year}; `
       + (resp === lef ? `both average ${lef}` : `respondents average ${resp}, last-election flows ${lef}`),
     newspoll: newspollLine(E),
+    newspollShort: newspollShort(E),
     rows: [...E].reverse().map((e) => ({ year: e.year, lef: e.lefErr, resp: e.resp, by: e.by, ...(e.newspoll != null ? { np: e.newspoll } : {}) })),
   };
 }

@@ -48,6 +48,8 @@
 @media(max-width:720px) and (max-height:700px){#flows .fig{min-height:230px}#flows .src{font-size:11.5px}}
 #record .src a{color:inherit}
 #onflow .fig{min-height:260px}
+/* a chart's note in full, or cut to what a phone needs */
+.nt-ph{display:none}@media(max-width:720px){.nt-wide{display:none}.nt-ph{display:inline}}
 /* the two views' heads, keys and notes share one cell each, so switching moves nothing */
 .of-stack{display:grid}.of-stack>*{grid-area:1/1;min-width:0}.of-stack>.off,#onflow-since.off{visibility:hidden}
 #onflow-key{display:grid;gap:0}#onflow-key>div{grid-area:1/1;display:flex;flex-wrap:wrap;align-content:start;gap:4px 14px}#onflow-key>.off{visibility:hidden}
@@ -429,7 +431,7 @@ $('#onflow-key').innerHTML=`<div data-who="onp"><span>${onMark('federal')}Federa
 /* "YouGov in 2017, and RedBridge and Resolve in 2025", from whatever older surveys are on the chart */
 const andList=a=>a.length<3?a.join(' and '):a.slice(0,-1).join(', ')+', and '+a[a.length-1];
 const onOld=ONF.points.filter(q=>q.old),onOldSaid=andList([...new Set(onOld.map(q=>q.d.slice(0,4)))].map(yr=>andList([...new Set(onOld.filter(q=>q.d.slice(0,4)===yr).map(q=>q.label))])+' in '+yr));
-$('#onflow-src').innerHTML=`<span data-who="onp">The estimate weighs federal and state counts with RedBridge’s and DemosAU’s flows from 2026${onOld.length?`; it leaves out the earlier surveys, by ${onOldSaid}`:''}. From the counts alone it is ${ONF.counts}. This site’s two-party figures still use ${f1(ONF.used)}, the share at the 2025 count.</span><span data-who="coal" class="off">Hunter is the AEC’s count, where the Coalition was the Nationals alone. South Australia 2026 and Secret Harbour are this site’s estimates from published counts. This site’s Labor v One Nation figures use ${f1(ONF.coal.used)}, built from 2025’s ballots.</span>`;
+$('#onflow-src').innerHTML=`<span data-who="onp"><span class="nt-ph">The estimate uses counts and 2026 surveys${onOld.length?'; older surveys are shown only':''}.</span><span class="nt-wide">The estimate weighs federal and state counts with RedBridge’s and DemosAU’s flows from 2026${onOld.length?`; it leaves out the earlier surveys, by ${onOldSaid}`:''}. From the counts alone it is ${ONF.counts}. This site’s two-party figures still use ${f1(ONF.used)}, the share at the 2025 count.</span></span><span data-who="coal" class="off"><span class="nt-ph">Hunter counted Nationals voters only. South Australia and Secret Harbour are this site’s estimates.</span><span class="nt-wide">Hunter is the AEC’s count, where the Coalition was the Nationals alone. South Australia 2026 and Secret Harbour are this site’s estimates from published counts. This site’s Labor v One Nation figures use ${f1(ONF.coal.used)}, built from 2025’s ballots.</span></span>`;
 
 /* ---------- the counts and estimates at past elections: Labor v Coalition ---------- */
 const RECORD_VIEWS=DATA.record.views;
@@ -593,9 +595,11 @@ function paintFlows(){
   const past=!inCur(FWIN),b=$('#flows [data-smooth]');
   b.hidden=!past;b.setAttribute('aria-checked',String(SMOOTH));
   b.title=SMOOTH?'Show past terms month by month':'Smooth past terms across months (a sudden move then shows as a slope)';
-  $('#flows-src').textContent='Shares of preferences, not two-party figures, worked back from each poll’s two-party figure and primary votes. Lines take each month’s middle poll'+(past&&SMOOTH?', smoothed across months':'')+'. Most polls are Roy Morgan’s, with ACNielsen’s from 2008–12 and five of Ipsos’s. The share also moves with the mix of minor parties, so last-election flows aren’t flat within a term.'
-    /* said only while the window reaches back before the 1996 election */
-    +(winRange(FWIN)[0]<isoX(DATA.flows.counted[0].to)?' Roy Morgan’s method before the 1996 election is inferred: no report found says respondents were asked, though its figures don’t follow the 1993 count’s flows.':'');
+  /* said only while the window reaches back before the 1996 election */
+  const inferred=winRange(FWIN)[0]<isoX(DATA.flows.counted[0].to);
+  $('#flows-src').innerHTML=`<span class="nt-ph">Shares of preferences, not two-party figures. Each month’s middle poll${past&&SMOOTH?', smoothed':''}; mostly Roy Morgan’s.${inferred?' Morgan’s method before 1996 is inferred.':''}</span><span class="nt-wide"></span>`;
+  $('#flows-src .nt-wide').textContent='Shares of preferences, not two-party figures, worked back from each poll’s two-party figure and primary votes. Lines take each month’s middle poll'+(past&&SMOOTH?', smoothed across months':'')+'. Most polls are Roy Morgan’s, with ACNielsen’s from 2008–12 and five of Ipsos’s. The share also moves with the mix of minor parties, so last-election flows aren’t flat within a term.'
+    +(inferred?' Roy Morgan’s method before the 1996 election is inferred: no report found says respondents were asked, though its figures don’t follow the 1993 count’s flows.':'');
 }
 $('#flows [data-win]').addEventListener('click',()=>{WIN=FWIN},true);
 $('#flows [data-smooth]').addEventListener('click',()=>{SMOOTH=!SMOOTH;paintFlows();flows.clear();flows.draw()});
@@ -655,7 +659,7 @@ function finalsChart(){
 const finals=finalsChart();
 const keyMark=(kind)=>`<svg class="mk-i" viewBox="-8 -9 16 18" aria-hidden="true">${FMARK[kind](0,0)}</svg>`;
 $('#finals-key').innerHTML=`<span>${keyMark('resp')}Respondents’ own, a dot a pollster</span><span>${keyMark('lef')}Last-election flows</span><span>${keyMark('np')}Newspoll’s own flow</span>`;
-$('#finals-src').textContent='A miss is what the preferences would give on the counted primary votes, less the result. Rounding alone can move one by half a point (shaded). Final polls are those of the last two weeks. '+FIN.newspoll;
+$('#finals-src').innerHTML=`<span class="nt-ph">Polls from the last two weeks. Rounding alone can move a miss half a point (shaded). ${esc(FIN.newspollShort)}</span><span class="nt-wide">A miss is what the preferences would give on the counted primary votes, less the result. Rounding alone can move one by half a point (shaded). Final polls are those of the last two weeks. ${esc(FIN.newspoll)}</span>`;
 $('#finals-table').innerHTML=`<caption>Final polls’ two-party miss from preferences alone, points; plus overstated Labor</caption><tr><th>Election</th><th>Last-election flows</th><th>Respondents’ own preferences</th><th>Newspoll’s own</th></tr>`+FIN.rows.map(r=>`<tr><td>${r.year}</td><td>${sgn(r.lef)}</td><td>${r.by.map(b=>`${esc(b.house)} ${sgn(b.err)}`).join(', ')}</td><td>${r.np!=null?sgn(r.np):''}</td></tr>`).join('');
 
 /* ---------- one contest for the opening screen and the two charts under it ---------- */
