@@ -14607,6 +14607,12 @@
     },
     {
       "house": "Morgan",
+      "end": "1980-10-12",
+      "field": "client",
+      "value": "The Australian"
+    },
+    {
+      "house": "Morgan",
       "end": "1980-11-29",
       "field": "start",
       "value": "1980-11-22"
