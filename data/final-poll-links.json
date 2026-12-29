@@ -982,6 +982,18 @@
       "evidence": "Morgan's final 6 December House row is L-NCP 55, DLP 2, ALP 41, Australia Party 1 and Others 1. The Bulletin's independent reprint gives n=2,729 and the same figures; both contradict the mirror's Coalition 57 and DLP 1."
     },
     {
+      "year": 1975,
+      "firm": "McNair Anderson",
+      "url": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14050807/19751201-1.pdf",
+      "title": "The Polls on the Federal Election, December 1975 — Roy Morgan Research Centre",
+      "publisher": "Roy Morgan",
+      "published": "1975-12-12",
+      "fieldStart": "1975-12-06",
+      "fieldEnd": "1975-12-10",
+      "n": 2168,
+      "evidence": "Roy Morgan's December 1975 paper on the polls prints McNair-Anderson's 6 December survey as L-NCP 53, DLP 2, ALP 40, AP 1, Others 4, and its adjusted figures as 52, 1, 42, 1 and 4, changed on Friday 12 December after telephone re-interviews on 9 and 10 December with 156 people classified as swinging voters; 2,168 were interviewed on 6 December. Australia at the Polls (1977), Table 8-2, scores the adjusted figures."
+    },
+    {
       "year": 1974,
       "firm": "Roy Morgan",
       "url": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14050755/19751202-1.pdf",
@@ -993,13 +1005,18 @@
     {
       "year": 1974,
       "firm": "ANOP",
-      "url": "https://trove.nla.gov.au/newspaper/article/250551352",
-      "title": "Close battle — Papua New Guinea Post-Courier, 10 May 1974",
-      "publisher": "Papua New Guinea Post-Courier",
-      "published": "1974-05-10",
-      "fieldStart": "1974-05-04",
-      "fieldEnd": "1974-05-05",
-      "evidence": "ANOP's latest survey gives the Government 48 and the Liberal-Country Parties 45 for 4–5 May, the preceding weekend, distinct from the ASRB's previous-weekend poll. No exact sample size or undecided treatment is stated in the retained report."
+      "url": "https://www.aei.org/wp-content/uploads/2017/03/Australia-at-the-Polls-1975_text.pdf#page=236",
+      "title": "Australia at the Polls: The National Elections of 1975 (American Enterprise Institute, 1977), page 221",
+      "publisher": "American Enterprise Institute",
+      "evidence": "Table 8-2 of Australia at the Polls: The National Elections of 1975 (American Enterprise Institute, 1977), page 221. The book gives each poll's error in whole points against a rounded result, from the pollsters' press releases; the poll is the result plus the error. This one is L-NCP 44, ALP 51, DLP 1, Other 4. No fieldwork date, sample, or undecided share is given."
+    },
+    {
+      "year": 1974,
+      "firm": "McNair Anderson",
+      "url": "https://www.aei.org/wp-content/uploads/2017/03/Australia-at-the-Polls-1975_text.pdf#page=236",
+      "title": "Australia at the Polls: The National Elections of 1975 (American Enterprise Institute, 1977), page 221",
+      "publisher": "American Enterprise Institute",
+      "evidence": "Table 8-2 of Australia at the Polls: The National Elections of 1975 (American Enterprise Institute, 1977), page 221. The book gives each poll's error in whole points against a rounded result, from the pollsters' press releases; the poll is the result plus the error. This one is L-NCP 43, ALP 52, DLP 1, Other 4. No fieldwork date, sample, or undecided share is given. The Papua New Guinea Post-Courier of 17 May 1974 (Trove 250552639) prints an unnamed final poll of Labor 52, Liberal-Country 46, DLP 1 and Australia Party 3. That adds to 102, so its 46 is probably a misprint of this poll's 43; it is not used."
     },
     {
       "year": 1972,
@@ -1011,6 +1028,14 @@
       "n": 2836,
       "und": 6,
       "evidence": "Last weekend, 2,836 electors were interviewed across the 125 federal electorates except the Northern Territory; all except 6% marked a ballot, so the party percentages are of marked ballots. No redistribution is stated."
+    },
+    {
+      "year": 1972,
+      "firm": "ANOP",
+      "url": "https://www.aei.org/wp-content/uploads/2017/03/Australia-at-the-Polls-1975_text.pdf#page=236",
+      "title": "Australia at the Polls: The National Elections of 1975 (American Enterprise Institute, 1977), page 221",
+      "publisher": "American Enterprise Institute",
+      "evidence": "Table 8-2 of Australia at the Polls: The National Elections of 1975 (American Enterprise Institute, 1977), page 221. The book gives each poll's error in whole points against a rounded result, from the pollsters' press releases; the poll is the result plus the error. This one is L-NCP 43, ALP 49, DLP 5, Other 3. No fieldwork date, sample, or undecided share is given."
     },
     {
       "year": 1969,
@@ -1043,6 +1068,16 @@
       "evidence": "The 26 November report describes the latest poll of 2,100 people, published the previous day, and prints Liberal–Country 52, Labor 37, DLP 9 and Others 2. The ADA archive independently records 18–20 November fieldwork. Morgan's 1985 table confirms those primary shares and its 61-point Coalition+DLP total is not a 2PP. Undecided treatment is not stated."
     },
     {
+      "year": 1963,
+      "firm": "Roy Morgan",
+      "url": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14050755/19751202-1.pdf",
+      "title": "Election Predictions by the Australian Gallup Poll — Roy Morgan Research Centre, December 1975, page 2",
+      "publisher": "Roy Morgan",
+      "fieldStart": "1963-11-23",
+      "fieldEnd": "1963-11-23",
+      "evidence": "Roy Morgan's December 1975 record prints 1963's final Gallup Poll as L-CP 44, DLP 6, A.L.P. 49, Others 1, beside a semi-final of 45/7/47/1 (the 9-10 November poll). Its September 1985 review says the poll was conducted on Saturday 23 November. Australia at the Polls (1977), Table 8-2, gives the same shares. No undecided share is printed."
+    },
+    {
       "year": 1961,
       "firm": "Roy Morgan",
       "url": "https://www.newspapers.com/image/121478257/",
@@ -1055,6 +1090,16 @@
       "und": 6,
       "undText": "6% undecided in the raw count, then allocated by the poll",
       "evidence": "The Herald's front page, the day before polling, reports an Australia-wide Gallup Poll 'taken last weekend' with 1,700 people interviewed in all States, statement issued by Roy Morgan. Allocated first preferences: L-CP 47, DLP 6, ALP 47. The raw count in its trend table, headed 2 December, is L-CP 45, DLP 5, ALP 44, undecided 6 (others under 1). The paper says the undecided are allocated as people said they voted at the last federal election, the normal Gallup practice, and that the results average men's and women's answers."
+    },
+    {
+      "year": 1958,
+      "firm": "Roy Morgan",
+      "url": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14050755/19751202-1.pdf",
+      "title": "Election Predictions by the Australian Gallup Poll — Roy Morgan Research Centre, December 1975, page 2",
+      "publisher": "Roy Morgan",
+      "fieldStart": "1958-11-15",
+      "fieldEnd": "1958-11-16",
+      "evidence": "Roy Morgan's December 1975 record prints 1958's final Gallup Poll as L-CP 46, DLP 7, A.L.P. 46, Others 1, beside a semi-final of 46/9/44/1 (the 1-2 November poll). It says each final survey was a week before the election; the Canberra Times of 2 December 1972 (Trove 110623427) says six days. Australia at the Polls (1977), Table 8-2, gives the same shares. No undecided share is printed."
     },
     {
       "year": 1955,

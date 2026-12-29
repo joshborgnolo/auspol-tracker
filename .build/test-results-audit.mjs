@@ -74,12 +74,18 @@ for (const [term, polls] of Object.entries(cyclePolls)) for (const p of polls) {
 ok(row(1954, "Roy Morgan").tpp.pub[0] > 50, "1954: the last Gallup had Labor ahead, as the count did");
 
 /* ---- 4. a poll that printed two parties claims nothing about the rest ---- */
-eq(DATA.primaries.flatMap((c) => c.rows.filter((r) => r.partial).map((r) => `${c.year} ${r.firm}`)), ["1984 Spectrum", "1974 ANOP"], "the two such polls");
-for (const [y, f] of [[1984, "Spectrum"], [1974, "ANOP"]]) {
+eq(DATA.primaries.flatMap((c) => c.rows.filter((r) => r.partial).map((r) => `${c.year} ${r.firm}`)), ["1984 Spectrum"], "the one such poll");
+for (const [y, f] of [[1984, "Spectrum"]]) {
   const c = DATA.primaries.find((q) => q.year === y), r = row(y, f);
   ok(r.v.oth === null && r.miss.oth === null && r.und === null && !r.sharedOut && r.err.mis === null, `${y} ${f}: no Other, no undecided, no error over parties it left out`);
   eq([r.v.alp - c.result.alp, r.v.lnp - c.result.lnp].map(f1), [r.miss.alp, r.miss.lnp].map(f1), `${y} ${f}: scored on the shares it printed`);
   eq(c.rows.at(-1), r, `${y} ${f}: last, since it can't be ranked`);
+}
+
+/* ---- 4b. finals first filed in December 2026 from the pollsters' own record: the last poll before each election is the one scored ---- */
+for (const [y, f, lnp, alp, field] of [[1958, "Roy Morgan", 46, 46, "15–16 Nov"], [1963, "Roy Morgan", 44, 49, "23 Nov"], [1972, "ANOP", 43, 49, null], [1974, "ANOP", 44, 51, null], [1974, "McNair Anderson", 43, 52, null], [1975, "McNair Anderson", 52, 42, "6–10 Dec"]]) {
+  const r = row(y, f);
+  eq([r.v.lnp, r.v.alp, r.field], [lnp, alp, field], `${y} ${f}: its final, with no fieldwork day claimed where no source gives one`);
 }
 
 /* ---- 5. the average row, the headline and the chart agree ---- */

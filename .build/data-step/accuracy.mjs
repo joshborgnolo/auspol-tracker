@@ -92,7 +92,8 @@ const accuracyCycles = CYC_META.filter((c) => !c.current && c.src).map((c) => {
     if (p.tpp_alp == null && p.primaryOnly !== true) return false;
     // a mirror date that only names the month (dateApprox) can't be placed
     // inside a 14-day window: "May 1954" may have been fielded on the 2nd
-    if (p.dateApprox) return false;
+    // ("final" is different: the last poll before this election, its day unknown)
+    if (p.dateApprox && p.dateApprox !== "final") return false;
     const d = ddays(eMs, new Date(p.date).getTime());
     return d >= 0 && d <= winDays;
   });

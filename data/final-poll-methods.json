@@ -1437,12 +1437,16 @@
       "sampling": null,
       "weighting": null,
       "weightingTier": null,
-      "methodUrl": "https://www.newspapers.com/image/123964839/",
-      "evidence": "The Sydney Morning Herald of 6 December 1975 (page 5) reports the Gallup poll published in the Sun the day before, fieldwork the last two weeks of November; it does not state the interview mode, selection design or weighting.",
+      "methodUrl": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14050807/19751201-1.pdf",
+      "evidence": "Roy Morgan's December 1975 paper says 2,168 people were interviewed on 6 December and 156 re-interviewed by telephone on 9 and 10 December. It doesn't say how the first interviews were done. Table 8-5 of Australia at the Polls (1977) describes McNair Gallup's usual method: about 2,200 people, in clusters of 10 dwellings in census districts in every electorate, voting in a simulated ballot box.",
       "sources": [
         {
-          "url": "https://www.newspapers.com/image/123964839/",
-          "label": "Herald, 6 Dec 1975"
+          "url": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14050807/19751201-1.pdf",
+          "label": "Roy Morgan, Dec 1975"
+        },
+        {
+          "url": "https://www.aei.org/wp-content/uploads/2017/03/Australia-at-the-Polls-1975_text.pdf#page=238",
+          "label": "Australia at the Polls, 1977, p. 223"
         }
       ]
     },
@@ -1473,17 +1477,34 @@
     {
       "year": 1974,
       "firm": "ANOP",
-      "mode": null,
-      "modeTier": null,
+      "mode": "Face-to-face",
+      "modeTier": "era",
       "sampling": null,
       "weighting": null,
       "weightingTier": null,
-      "methodUrl": "https://trove.nla.gov.au/newspaper/article/250551352",
-      "evidence": "The Papua New Guinea Post-Courier's 10 May 1974 ANOP report gives the Government 48 and the Liberal-Country Parties 45 for last weekend's survey (4–5 May). It states no interview mode, selection design, weighting or exact sample size.",
+      "methodUrl": "https://www.aei.org/wp-content/uploads/2017/03/Australia-at-the-Polls-1975_text.pdf#page=236",
+      "evidence": "Table 8-5 of Australia at the Polls (1977) describes ANOP's usual method about 1975: face-to-face questions to about 2,000 electors drawn from the roll. It describes the series, not this poll.",
       "sources": [
         {
-          "url": "https://trove.nla.gov.au/newspaper/article/250551352",
-          "label": "Papua New Guinea Post-Courier, 10 May 1974 (Trove scan)"
+          "url": "https://www.aei.org/wp-content/uploads/2017/03/Australia-at-the-Polls-1975_text.pdf#page=238",
+          "label": "Australia at the Polls, 1977, p. 223"
+        }
+      ]
+    },
+    {
+      "year": 1974,
+      "firm": "McNair Anderson",
+      "mode": "Face-to-face",
+      "modeTier": "era",
+      "sampling": null,
+      "weighting": null,
+      "weightingTier": null,
+      "methodUrl": "https://www.aei.org/wp-content/uploads/2017/03/Australia-at-the-Polls-1975_text.pdf#page=236",
+      "evidence": "McNair Anderson's polls of 1973 to 1983 were face-to-face (data/poll-eras.json). Table 8-5 of Australia at the Polls (1977) describes its usual method: about 2,200 people, in clusters of 10 dwellings in census districts in every electorate, voting in a simulated ballot box. Neither describes this poll alone.",
+      "sources": [
+        {
+          "url": "https://www.aei.org/wp-content/uploads/2017/03/Australia-at-the-Polls-1975_text.pdf#page=238",
+          "label": "Australia at the Polls, 1977, p. 223"
         }
       ]
     },
@@ -1498,6 +1519,23 @@
       "evidence": "Morgan's named-period method is personal in-home interviews using probability clusters of 10: randomly selected first addresses and adjoining dwellings. The exact 25–26 November wave gives national electorate coverage and ballot-paper procedure separately.",
       "weighting": null,
       "weightingTier": null
+    },
+    {
+      "year": 1972,
+      "firm": "ANOP",
+      "mode": "Face-to-face",
+      "modeTier": "era",
+      "sampling": null,
+      "weighting": null,
+      "weightingTier": null,
+      "methodUrl": "https://www.aei.org/wp-content/uploads/2017/03/Australia-at-the-Polls-1975_text.pdf#page=236",
+      "evidence": "Table 8-5 of Australia at the Polls (1977) describes ANOP's usual method about 1975: face-to-face questions to about 2,000 electors drawn from the roll. It describes the series, not this poll.",
+      "sources": [
+        {
+          "url": "https://www.aei.org/wp-content/uploads/2017/03/Australia-at-the-Polls-1975_text.pdf#page=238",
+          "label": "Australia at the Polls, 1977, p. 223"
+        }
+      ]
     },
     {
       "year": 1969,
@@ -1524,6 +1562,28 @@
       "weightingTier": null
     },
     {
+      "year": 1963,
+      "firm": "Roy Morgan",
+      "mode": "Face-to-face",
+      "modeTier": "era",
+      "sampling": "Quota sample",
+      "samplingTier": "era",
+      "weighting": null,
+      "weightingTier": null,
+      "methodUrl": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14050755/19751202-1.pdf",
+      "evidence": "Roy Morgan's December 1975 record says each election survey was about 2,000 personal in-home interviews, and that all Gallup Polls until 1964 were quota samples. It describes the series, not this poll alone.",
+      "sources": [
+        {
+          "url": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14050755/19751202-1.pdf",
+          "label": "Roy Morgan, Dec 1975"
+        },
+        {
+          "url": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14045241/19850901-1.pdf",
+          "label": "Roy Morgan, Sept 1985"
+        }
+      ]
+    },
+    {
       "year": 1961,
       "firm": "Roy Morgan",
       "mode": "Face-to-face",
@@ -1538,6 +1598,28 @@
         {
           "url": "https://www.newspapers.com/image/121478257/",
           "label": "Herald, 8 Dec 1961"
+        }
+      ]
+    },
+    {
+      "year": 1958,
+      "firm": "Roy Morgan",
+      "mode": "Face-to-face",
+      "modeTier": "era",
+      "sampling": "Quota sample",
+      "samplingTier": "era",
+      "weighting": null,
+      "weightingTier": null,
+      "methodUrl": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14050755/19751202-1.pdf",
+      "evidence": "Roy Morgan's December 1975 record says each election survey was about 2,000 personal in-home interviews, and that all Gallup Polls until 1964 were quota samples. It describes the series, not this poll alone.",
+      "sources": [
+        {
+          "url": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14050755/19751202-1.pdf",
+          "label": "Roy Morgan, Dec 1975"
+        },
+        {
+          "url": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14045241/19850901-1.pdf",
+          "label": "Roy Morgan, Sept 1985"
         }
       ]
     },

@@ -152,7 +152,7 @@ Object.assign(beforeAnopCorrection.cyclePolls["1972"][anopIndex], {
 const numericChangeFixture = structuredClone(beforeAnopCorrection);
 const identityReport = insertHistoricalManifest(beforeAnopCorrection, actualManifest);
 assert.deepEqual(identityReport.reidentified, [{ from: "historical:1972:1971-08-08:ANOP", to: anopWave.poll.sourceId }]);
-assert.equal(beforeAnopCorrection.cyclePolls["1972"].filter(p => p.firm === "ANOP").length, 1);
+assert.equal(beforeAnopCorrection.cyclePolls["1972"].filter(p => p.firm === "ANOP" && p.date < "1972-01-01").length, 1);
 assert.deepStrictEqual(beforeAnopCorrection.cyclePolls["1972"].find(p => p.firm === "ANOP"), anopWave.poll);
 const alteredAnop = structuredClone(actualManifest);
 alteredAnop.waves.find(w => w.poll.sourceId === anopWave.poll.sourceId).poll.alp += 1;

@@ -1268,7 +1268,7 @@ for(const open of $$('[aria-haspopup="dialog"]')){
       if (!election || !election.date) return;
       var latest = {}, pollingDay = new Date(election.date).getTime();
       (P.cyclePolls[year] || []).filter(function (p) {
-        if (p.firm === "Election" || /exit/i.test(p.firm) || p.dateApprox) return false;
+        if (p.firm === "Election" || /exit/i.test(p.firm) || (p.dateApprox && p.dateApprox !== "final")) return false;
         if (p.tpp_alp == null && p.primaryOnly !== true) return false;
         var days = (pollingDay - new Date(p.date).getTime()) / 86400000;
         return days >= 0 && days <= 14;

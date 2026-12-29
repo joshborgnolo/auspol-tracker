@@ -82,7 +82,7 @@ const replayCycle = (src) => {
   const inWindow = (cyclePolls[src] || []).filter((p) => {
     if (p.firm === "Election" || /exit/i.test(p.firm)) return false;
     if (p.tpp_alp == null && p.primaryOnly !== true) return false;
-    if (p.dateApprox) return false;
+    if (p.dateApprox && p.dateApprox !== "final") return false;
     const d = ddays(eMs, new Date(p.date).getTime());
     return d >= 0 && d <= winDays;
   });
