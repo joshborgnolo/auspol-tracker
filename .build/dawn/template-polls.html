@@ -675,7 +675,7 @@ function mapHistory(source,cycle){
       if(p.releaseUrl&&p.releaseUrl!==url)links.push({k:'release',href:p.releaseUrl});
       for(const s of p.sources||[])if(s.url&&s.url!==url)links.push({k:s.role||'archive',href:s.url});
       if(p.methodUrl&&p.methodUrl!==url)links.push({k:'method',href:p.methodUrl});
-      return {c:p.client||null,pub:p.published||null,fieldStart:p.dateStart||null,releaseUrl:url||null,
+      return {c:p.client||null,...(/^self.published$/i.test(p.client||'')?{nc:1}:{}),pub:p.published||null,fieldStart:p.dateStart||null,releaseUrl:url||null,
         ...(p.sources?.length?{sources:p.sources}:{}),...(links.length?{links}:{}),methodUrl:p.methodUrl||null,
         methodMode:p.methodMode||null,methodSampling:p.methodSampling||null,methodWeighting:p.methodWeighting||null,
         methodTier:p.methodTier||null,methodModeTier:p.methodModeTier||p.modeTier||null,
@@ -1560,7 +1560,8 @@ function rowMarkup(p,colCount,family,parties){
     client=[p.c&&!/^self.published$/i.test(p.c)?esc(p.c):'',by?'run by '+esc(by):'',esc(mode)].filter(Boolean).join(' · '),
     /* a poll with no client says so where the client's name would be, and one of this term's whose client nobody has
        recorded says that (Josh, 29 Dec 2026). A row that already has a flag there takes it on the flag's line, so no row
-       grows. Past terms stay blank: nobody has checked them. */
+       grows. A past term's poll says "No client" where a source shows there was none (30 Dec 2026), and stays blank where
+       no source settles it. */
     lack=p.c&&!/^self.published$/i.test(p.c)?'':p.nc===1?'No client':p.nc===0?'Client not stated':'',
     clientTag=client||(lack&&!flag)?'<small>'+[lack,client].filter(Boolean).join(' · ')+'</small>':'';
   const effText=effTxt(p),eff=(F==='confidence'&&sampleNow.sampleEff==null)||!effText?'':`<small>${sampleNow.sampleEff==null&&!p.ns&&(p.eb==='TBC'||p.eb==='missing')?'eff. '+effWord(p):esc(effText)}</small>`;

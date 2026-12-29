@@ -21,8 +21,6 @@ def url_of(source):
 
 def weak_rule(r):
     h, f = r["houses"], r["field"]
-    if "Roy Morgan" in h and f == "client" and r["value"] == "\u2014" and r["from"] >= "2019":
-        return "no client: bracketed between two end points only"
     if "Essential" in h and f == "client" and r["from"] == "2013-09-01":
         return "client rests on a passing retrospective remark"
     if "Resolve" in h and f == "sampling" and "kevinbonham" in str(r["source"]):

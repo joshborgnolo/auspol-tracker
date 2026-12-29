@@ -13917,9 +13917,21 @@
     },
     {
       "house": "Morgan",
+      "end": "1974-04-25",
+      "field": "client",
+      "value": "The Bulletin"
+    },
+    {
+      "house": "Morgan",
       "end": "1975-02-22",
       "field": "start",
       "value": "1975-02-15"
+    },
+    {
+      "house": "Morgan",
+      "end": "1975-03-22",
+      "field": "client",
+      "value": "Nine Network"
     },
     {
       "house": "Morgan",
@@ -14010,6 +14022,12 @@
       "end": "1975-10-26",
       "field": "start",
       "value": "1975-10-25"
+    },
+    {
+      "house": "Morgan",
+      "end": "1975-11-01",
+      "field": "client",
+      "value": "The Bulletin"
     },
     {
       "house": "Morgan",
@@ -14241,6 +14259,12 @@
     },
     {
       "house": "Morgan",
+      "end": "1977-10-22",
+      "field": "client",
+      "value": "The Bulletin"
+    },
+    {
+      "house": "Morgan",
       "end": "1977-10-30",
       "field": "start",
       "value": "1977-10-29"
@@ -14250,6 +14274,12 @@
       "end": "1977-11-06",
       "field": "start",
       "value": "1977-11-05"
+    },
+    {
+      "house": "Morgan",
+      "end": "1977-11-13",
+      "field": "client",
+      "value": "The Bulletin"
     },
     {
       "house": "Morgan",
@@ -14811,6 +14841,12 @@
     },
     {
       "house": "Morgan",
+      "end": "1983-01-29",
+      "field": "client",
+      "value": "The Bulletin"
+    },
+    {
+      "house": "Morgan",
       "end": "1983-02-06",
       "field": "sample",
       "value": 1009
@@ -14820,6 +14856,12 @@
       "end": "1983-02-06",
       "field": "start",
       "value": "1983-02-05"
+    },
+    {
+      "house": "Morgan",
+      "end": "1983-02-20",
+      "field": "client",
+      "value": "The Bulletin"
     },
     {
       "house": "Morgan",
@@ -15039,6 +15081,18 @@
     },
     {
       "house": "Morgan",
+      "end": "1984-10-07",
+      "field": "client",
+      "value": "The Bulletin"
+    },
+    {
+      "house": "Morgan",
+      "end": "1984-10-14",
+      "field": "client",
+      "value": "The Bulletin"
+    },
+    {
+      "house": "Morgan",
       "end": "1984-10-14",
       "field": "sample",
       "value": 958
@@ -15048,6 +15102,18 @@
       "end": "1984-10-14",
       "field": "start",
       "value": "1984-10-13"
+    },
+    {
+      "house": "Morgan",
+      "end": "1984-10-21",
+      "field": "client",
+      "value": "The Bulletin"
+    },
+    {
+      "house": "Morgan",
+      "end": "1984-10-28",
+      "field": "client",
+      "value": "The Bulletin"
     },
     {
       "house": "Morgan",
@@ -15063,6 +15129,24 @@
     },
     {
       "house": "Morgan",
+      "end": "1984-11-04",
+      "field": "client",
+      "value": "The Bulletin"
+    },
+    {
+      "house": "Morgan",
+      "end": "1984-11-11",
+      "field": "client",
+      "value": "The Bulletin"
+    },
+    {
+      "house": "Morgan",
+      "end": "1984-11-18",
+      "field": "client",
+      "value": "The Bulletin"
+    },
+    {
+      "house": "Morgan",
       "end": "1984-11-18",
       "field": "sample",
       "value": 1211
@@ -15072,6 +15156,12 @@
       "end": "1984-11-18",
       "field": "start",
       "value": "1984-11-17"
+    },
+    {
+      "house": "Morgan",
+      "end": "1984-11-25",
+      "field": "client",
+      "value": "The Bulletin"
     },
     {
       "house": "Morgan",
@@ -15382,6 +15472,12 @@
     {
       "house": "Morgan",
       "end": "1987-05-24",
+      "field": "client",
+      "value": "The Bulletin"
+    },
+    {
+      "house": "Morgan",
+      "end": "1987-05-24",
       "field": "start",
       "value": "1987-05-23"
     },
@@ -15414,6 +15510,12 @@
       "end": "1987-06-28",
       "field": "start",
       "value": "1987-06-27"
+    },
+    {
+      "house": "Morgan",
+      "end": "1987-07-05",
+      "field": "client",
+      "value": "The Bulletin"
     },
     {
       "house": "Morgan",
@@ -15819,6 +15921,12 @@
     },
     {
       "house": "Morgan",
+      "end": "1990-01-28",
+      "field": "client",
+      "value": "The Bulletin"
+    },
+    {
+      "house": "Morgan",
       "end": "1990-02-10",
       "field": "start",
       "value": "1990-02-03"
@@ -15874,6 +15982,12 @@
     {
       "house": "Morgan",
       "end": "1990-03-04",
+      "field": "client",
+      "value": "The Bulletin"
+    },
+    {
+      "house": "Morgan",
+      "end": "1990-03-04",
       "field": "start",
       "value": "1990-03-03"
     },
@@ -15900,6 +16014,12 @@
       "end": "1990-03-22",
       "field": "start",
       "value": "1990-03-21"
+    },
+    {
+      "house": "Morgan",
+      "end": "1990-03-23",
+      "field": "client",
+      "value": "Nine Network"
     },
     {
       "house": "Morgan",
@@ -16425,6 +16545,18 @@
     },
     {
       "house": "Morgan",
+      "end": "1993-03-09",
+      "field": "client",
+      "value": "Seven Network"
+    },
+    {
+      "house": "Morgan",
+      "end": "1993-03-11",
+      "field": "client",
+      "value": "Seven Network"
+    },
+    {
+      "house": "Morgan",
       "end": "1993-03-27",
       "field": "start",
       "value": "1993-03-20"
@@ -16936,6 +17068,12 @@
     {
       "house": "Morgan",
       "end": "1996-01-20",
+      "field": "client",
+      "value": "The Bulletin"
+    },
+    {
+      "house": "Morgan",
+      "end": "1996-01-20",
       "field": "start",
       "value": "1996-01-13"
     },
@@ -16962,6 +17100,12 @@
       "end": "1996-02-10",
       "field": "start",
       "value": "1996-02-09"
+    },
+    {
+      "house": "Morgan",
+      "end": "1996-02-25",
+      "field": "client",
+      "value": "The Bulletin"
     },
     {
       "house": "Morgan",

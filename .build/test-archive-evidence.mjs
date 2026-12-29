@@ -140,7 +140,20 @@ const meta = vm.runInNewContext(`const ROOT=${JSON.stringify(ROOT)},
   ${finalFn}
   ${clientDef}
   ({cycWaveFacts, cycFinalMeta, cycleClient, CYC_FINAL_META})
-`, { require });
+`, { require, ELECTIONS: { e1993: { date: "1993-03-13" }, e1975: { date: "1975-12-13" }, e1998: { date: "1998-10-03" }, e2001: { date: "2001-11-10" } } });
+/* A period rule that skips campaigns skips the 60 days before the election that closed the poll's term. Until 30 December
+   2026 it counted to the one that opened it, so it skipped every poll and no Roy Morgan poll said The Bulletin or Time. */
+{
+  const client = (date, src) => meta.cycleClient({ firm: "Morgan", date }, { src }).client;
+  assert.equal(client("1975-06-07", "1975"), "The Bulletin", "well clear of the campaign");
+  assert.equal(client("1975-11-08", "1975"), undefined, "inside the 60 days, with no fact of its own");
+  assert.equal(client("1992-06-06", "1993"), "Time");
+  assert.equal(client("1998-06-20", "1998"), "The Bulletin");
+  assert.equal(client("1998-07-12", "1998"), undefined, "The Courier-Mail, 29 September 1998: no longer in The Bulletin");
+  assert.equal(client("1998-11-14", "2001"), "The Bulletin", "back in it after the election");
+  assert.equal(client("1975-03-22", "1975"), "Nine Network", "a poll's own report beats its period");
+  assert.ok(!JSON.stringify(Object.values(readJson(".build/newtracker/assets/cycle-source.json"))).match(/"url":"[^"]*\s/), "two pages in one rule make two links");
+}
 const facts = readJson("data/poll-wave-facts.json");
 const finalMethods = readJson("data/final-poll-methods.json").polls || [];
 const aliases = vm.runInNewContext(aliasesCode + "; CYC_HOUSE_ALIASES");

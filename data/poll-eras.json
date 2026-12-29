@@ -1132,7 +1132,31 @@
     "Morgan",
     "Roy Morgan"
    ],
+   "from": "1995-07-08",
+   "to": "1995-12-31",
+   "value": "The Bulletin",
+   "source": "https://insidestory.org.au/who-controls-opinion-polling-in-australia/ ; https://trove.nla.gov.au/newspaper/article/128289260",
+   "outsideCampaigns": true
+  },
+  {
+   "field": "client",
+   "houses": [
+    "Morgan",
+    "Roy Morgan"
+   ],
    "from": "1996-01-01",
+   "to": "1998-07-03",
+   "value": "The Bulletin",
+   "source": "https://insidestory.org.au/who-controls-opinion-polling-in-australia/",
+   "outsideCampaigns": true
+  },
+  {
+   "field": "client",
+   "houses": [
+    "Morgan",
+    "Roy Morgan"
+   ],
+   "from": "1998-10-04",
    "to": "2001-09-30",
    "value": "The Bulletin",
    "source": "https://insidestory.org.au/who-controls-opinion-polling-in-australia/",
@@ -1148,6 +1172,17 @@
    "to": "2019-04-30",
    "value": "—",
    "source": "https://insidestory.org.au/who-controls-opinion-polling-in-australia/"
+  },
+  {
+   "field": "client",
+   "houses": [
+    "Morgan",
+    "Roy Morgan"
+   ],
+   "from": "2019-05-01",
+   "to": "2025-05-31",
+   "value": "—",
+   "source": "https://insidestory.org.au/who-controls-opinion-polling-in-australia/ ; https://press-files.anu.edu.au/downloads/press/n14784/pdf/ch20.pdf"
   },
   {
    "field": "mode",

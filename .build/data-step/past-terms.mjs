@@ -277,13 +277,17 @@ const CYC_CLIENT_FACTS = (() => {
   }
   return { exact: out, periods: periods.filter((r) => r.field === "client"), fields, ambiguous, allPeriods: periods };
 })();
+/* In the 60 days before the election that CLOSED the poll's term (c.src). c.eDate is the one that opened it: measured
+   to that, no poll was ever clear of a campaign, and Roy Morgan's went without The Bulletin or Time until
+   30 December 2026. */
+const inCampaign = (p, c) => ddays(Date.parse(ELECTIONS["e" + c.src]?.date), Date.parse(p.date)) <= 60;
 const cycWaveFacts = (p, c) => {
   const key = `${CYC_HOUSE_ALIASES[p.firm] || p.firm}|${p.date}`,
     values = CYC_CLIENT_FACTS.fields?.get?.(key) || {}, ambiguous = CYC_CLIENT_FACTS.ambiguous?.get?.(key) || new Set();
   const field = (name) => {
     if (!ambiguous.has(name) && Object.hasOwn(values, name)) return { value: values[name], tier: "stated" };
     const rule = (CYC_CLIENT_FACTS.allPeriods || []).find((r) => r.field === name && r.houses?.includes(p.firm)
-      && p.date >= r.from && p.date <= r.to && (!r.outsideCampaigns || !c.eDate || ddays(Date.parse(c.eDate), Date.parse(p.date)) > 60));
+      && p.date >= r.from && p.date <= r.to && (!r.outsideCampaigns || !inCampaign(p, c)));
     return rule ? { value: rule.value, tier: "era" } : null;
   };
   const out = {};
@@ -299,8 +303,8 @@ const cycWaveFacts = (p, c) => {
 };
 /* the page that says who a poll was for. It is evidence on the client, not a report of the poll, so it carries a role:
    until 25 December 2026 it was labelled with the client's name, and "The Guardian" opened Mediaweek. One rule may
-   cite two pages, "https://… ; https://…". A fact filed for one wave cites that wave's own report, so it drops the role. */
-const clientEvidence = (urls, client) => urls.split(/\s*;\s*/).map((url) => ({ url, role: "client",
+   cite two pages, "https://… ; https://…" or "https://… and https://…". A fact filed for one wave cites that wave's own report, so it drops the role. */
+const clientEvidence = (urls, client) => urls.split(/\s*;\s*|\s+and\s+(?=https?:)/).map((url) => ({ url, role: "client",
   label: client === "—" ? "Commission/publication statement" : client, publisher: client === "—" ? null : client }));
 const cycleClient = (p, c) => {
   if (p.client) return { client: p.client === "—" ? "Self-published" : p.client };
@@ -313,8 +317,7 @@ const cycleClient = (p, c) => {
   }
   if (fact === undefined) {
     const r = (CYC_CLIENT_FACTS.periods || []).find((r) => r.houses?.includes(p.firm)
-      && p.date >= r.from && p.date <= r.to
-      && (!r.outsideCampaigns || !c.eDate || ddays(Date.parse(c.eDate), Date.parse(p.date)) > 60));
+      && p.date >= r.from && p.date <= r.to && (!r.outsideCampaigns || !inCampaign(p, c)));
     if (r) {
       return {
         client: r.value === "—" ? "Self-published" : r.value,

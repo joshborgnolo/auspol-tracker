@@ -81,14 +81,44 @@
     "Morgan",
     "Roy Morgan"
    ],
+   "from": "1995-07-08",
+   "to": "1995-12-31",
+   "outsideCampaigns": true,
+   "value": "The Bulletin",
+   "source": "https://insidestory.org.au/who-controls-opinion-polling-in-australia/ ; https://trove.nla.gov.au/newspaper/article/128289260",
+   "methodSource": false,
+   "quote": "this week's The Bulletin-Morgan poll which shows the ALP down two points to 41 per cent support",
+   "note": "The Canberra Times, 24 July 1995, is the first report found that puts the poll back in The Bulletin; also 11 September and 24 November 1995, and AAP on 17 and 24 September. Goot gives only the year, so January to June 1995 stays blank."
+  },
+  {
+   "field": "client",
+   "houses": [
+    "Morgan",
+    "Roy Morgan"
+   ],
    "from": "1996-01-01",
+   "to": "1998-07-03",
+   "outsideCampaigns": true,
+   "value": "The Bulletin",
+   "source": "https://insidestory.org.au/who-controls-opinion-polling-in-australia/",
+   "methodSource": false,
+   "quote": "before switching back to the Bulletin in 1995. But after the Morgan Poll badly misread opinion ahead of the 2001 election, its contract came to an end.",
+   "note": "Finding pages read \"Bulletin-Morgan\" and were released on the magazine's Tuesday cover dates up to Finding 3102 (fieldwork to 2 July 1998, published 14 July). From Finding 3108 (12 July) to the October 1998 election they came out on Fridays: The Courier-Mail, 29 September 1998, page 7: \"The Morgan Poll, which used to be published in The Bulletin magazine but is now carried by the Bloomberg financial news service and posted on the Internet\"; The Age, 1 October 1998, page 12: \"formerly run in The Bulletin\". No client is filed for that stretch."
+  },
+  {
+   "field": "client",
+   "houses": [
+    "Morgan",
+    "Roy Morgan"
+   ],
+   "from": "1998-10-04",
    "to": "2001-09-30",
    "outsideCampaigns": true,
    "value": "The Bulletin",
    "source": "https://insidestory.org.au/who-controls-opinion-polling-in-australia/",
    "methodSource": false,
    "quote": "before switching back to the Bulletin in 1995. But after the Morgan Poll badly misread opinion ahead of the 2001 election, its contract came to an end.",
-   "note": "Finding pages of 1996-2001 read \"published in the Bulletin\" (also released on the Nine Network)."
+   "note": "Finding pages are back on Tuesdays, the magazine's cover date, from Finding 3140 (fieldwork to 18 October 1998, published 3 November). Finding 3446 (September 2001): \"Published in The Bulletin, cover date September 25, 2001\"; Finding 3394 (2001) is titled \"latest Bulletin-Morgan Poll\"."
   },
   {
    "field": "client",
@@ -115,10 +145,10 @@
    "to": "2025-05-31",
    "outsideCampaigns": false,
    "value": "—",
-   "source": "https://insidestory.org.au/who-controls-opinion-polling-in-australia/",
+   "source": "https://insidestory.org.au/who-controls-opinion-polling-in-australia/ ; https://press-files.anu.edu.au/downloads/press/n14784/pdf/ch20.pdf",
    "methodSource": false,
-   "quote": "The Morgan Poll has not been signed up by any media company since.",
-   "note": "WEAKER: bracketed between Goot 2019 and the repo's own \"—\" for this term; no dated statement covering 2020-25."
+   "quote": "The Morgan Poll has not been signed up by any media company since. [Goot, 2019] / Some were published by pollsters with no assured media outlet: DemosAU, Roy Morgan, Spectre and YouGov. [Goot on the 2025 election, 2026]",
+   "note": "Between the two, Morgan's own releases: 13 opened on 29 December 2026, from April 2020 to 2 May 2025 (Findings 8389, 8498, 8662, 8782, 8914, 8957, 8978, 9476, 9614, 9741, 9841, the one of 22 October 2023 and the final 2025 poll). Each says Roy Morgan ran the poll and none names a client, sponsor or media partner."
   },
   {
    "field": "mode",
@@ -16650,6 +16680,198 @@
    "value": "2013-04-22",
    "source": "https://web.archive.org/web/20130426151613id_/http://www.roymorgan.com/news/polls/2013/4887/",
    "quote": "Finding 4887, dated 2013-04-22; conducted over the last few days, April 18-21, 2013 with an Australia-wide cross-section of 3,270 Australian electors"
+  },
+  {
+   "house": "Morgan",
+   "end": "1974-04-25",
+   "field": "client",
+   "value": "The Bulletin",
+   "source": "https://nla.gov.au/nla.obj-1617370667",
+   "quote": "Another Morgan Gallup Poll which will record the effect of policy speeches on voting intentions will be published in The Bulletin next week."
+  },
+  {
+   "house": "Morgan",
+   "end": "1975-03-22",
+   "field": "client",
+   "value": "Nine Network",
+   "source": "https://trove.nla.gov.au/newspaper/article/116340727",
+   "quote": "The poll, commissioned by the Channel 9 network, showed that the ALP's approval rating has risen by 6 per cent to 49 per cent."
+  },
+  {
+   "house": "Morgan",
+   "end": "1975-11-01",
+   "field": "client",
+   "value": "The Bulletin",
+   "source": "https://nla.gov.au/nla.obj-1745528338",
+   "quote": "The Bulletin, 15 November 1975, prints it as its own report: \"electors' support for the Liberal-NCP fell by another 2 percent to 47 percent in the week to November 1\"."
+  },
+  {
+   "house": "Morgan",
+   "end": "1977-10-22",
+   "field": "client",
+   "value": "The Bulletin",
+   "source": "https://nla.gov.au/nla.obj-1731489719",
+   "quote": "The Bulletin, 5 November 1977, \"It's still neck-and-neck\": October 15, 22: 44, 2, 44, 1, 6, 3."
+  },
+  {
+   "house": "Morgan",
+   "end": "1977-11-13",
+   "field": "client",
+   "value": "The Bulletin",
+   "source": "https://trove.nla.gov.au/newspaper/article/110879239",
+   "quote": "In fact, the Morgan Gallup Poll, published today in the Bulletin, is understood to give a two-party preferred vote of 51 per cent to Labor and 49 per cent to the coalition."
+  },
+  {
+   "house": "Morgan",
+   "end": "1983-01-29",
+   "field": "client",
+   "value": "The Bulletin",
+   "source": "https://nla.gov.au/nla.obj-1314273548",
+   "quote": "The Morgan Gallup Poll ... is copyright, it must not be reproduced in whole or part without the express permission of The Bulletin."
+  },
+  {
+   "house": "Morgan",
+   "end": "1983-02-20",
+   "field": "client",
+   "value": "The Bulletin",
+   "source": "https://trove.nla.gov.au/newspaper/article/116371302",
+   "quote": "The Morgan Gallup poll to be published in today's Bulletin magazine is expected to show Labor has increased its lead over the Government to 11 per cent"
+  },
+  {
+   "house": "Morgan",
+   "end": "1984-10-07",
+   "field": "client",
+   "value": "The Bulletin",
+   "source": "https://nla.gov.au/nla.obj-1505163419",
+   "quote": "a survey covering only one weekend and therefore represents half the normal Morgan Gallup sample published by The Bulletin"
+  },
+  {
+   "house": "Morgan",
+   "end": "1984-10-14",
+   "field": "client",
+   "value": "The Bulletin",
+   "source": "https://nla.gov.au/nla.obj-1505417297",
+   "quote": "The Bulletin also has, of course, exclusive rights to the Morgan Gallup Poll."
+  },
+  {
+   "house": "Morgan",
+   "end": "1984-10-21",
+   "field": "client",
+   "value": "The Bulletin",
+   "source": "https://trove.nla.gov.au/newspaper/article/122525999",
+   "quote": "The latest Morgan Gallup Poll, published in yesterday's Bulletin magazine"
+  },
+  {
+   "house": "Morgan",
+   "end": "1984-10-28",
+   "field": "client",
+   "value": "The Bulletin",
+   "source": "https://nla.gov.au/nla.obj-1505665263",
+   "quote": "The Bulletin prints it as its own report, a fortnight after stating its exclusive rights to the Morgan Gallup Poll."
+  },
+  {
+   "house": "Morgan",
+   "end": "1984-11-04",
+   "field": "client",
+   "value": "The Bulletin",
+   "source": "https://trove.nla.gov.au/newspaper/article/122528594",
+   "quote": "Results of the survey published in The Bulletin magazine yesterday said Labor would win 52 per cent of the vote in the House"
+  },
+  {
+   "house": "Morgan",
+   "end": "1984-11-11",
+   "field": "client",
+   "value": "The Bulletin",
+   "source": "https://nla.gov.au/nla.obj-1505859240",
+   "quote": "According to the poll, published exclusively in The Bulletin"
+  },
+  {
+   "house": "Morgan",
+   "end": "1984-11-18",
+   "field": "client",
+   "value": "The Bulletin",
+   "source": "https://nla.gov.au/nla.obj-1505859240",
+   "quote": "According to the poll, published exclusively in The Bulletin"
+  },
+  {
+   "house": "Morgan",
+   "end": "1984-11-25",
+   "field": "client",
+   "value": "The Bulletin",
+   "source": "https://nla.gov.au/nla.obj-1506350534",
+   "quote": "The Bulletin prints it as \"The final Morgan Gallup Poll\", in the run it calls exclusive."
+  },
+  {
+   "house": "Morgan",
+   "end": "1987-05-24",
+   "field": "client",
+   "value": "The Bulletin",
+   "source": "https://trove.nla.gov.au/newspaper/article/118295925",
+   "quote": "The poll, published in The Bulletin magazine, said that if an election had been held on May 23 the Hawke Government would have won"
+  },
+  {
+   "house": "Morgan",
+   "end": "1990-01-28",
+   "field": "client",
+   "value": "The Bulletin",
+   "source": "https://trove.nla.gov.au/newspaper/article/131177045",
+   "quote": "according to the Morgan Gallup Poll published in today's Bulletin magazine"
+  },
+  {
+   "house": "Morgan",
+   "end": "1990-03-04",
+   "field": "client",
+   "value": "The Bulletin",
+   "source": "https://trove.nla.gov.au/newspaper/article/120883079",
+   "quote": "according to the Morgan Gallup poll in today's Bulletin"
+  },
+  {
+   "house": "Morgan",
+   "end": "1993-03-09",
+   "field": "client",
+   "value": "Seven Network",
+   "source": "https://auspoltracker.com/poll-articles/Morgan_Finding_2396_1993-03-10.pdf",
+   "quote": "Finding No. 2396. Released exclusively on television on the Seven Network on March 10, 1993. ... according to a special Morgan Poll conducted for the Seven Network."
+  },
+  {
+   "house": "Morgan",
+   "end": "1993-03-11",
+   "field": "client",
+   "value": "Seven Network",
+   "source": "https://auspoltracker.com/poll-articles/Morgan_Finding_2396_1993-03-10.pdf",
+   "quote": "(Gary Morgan, 12 March 1993, same PDF, page 1) Tonight on the Seven Network we will release our final poll"
+  },
+  {
+   "house": "Morgan",
+   "end": "1987-07-05",
+   "field": "client",
+   "value": "The Bulletin",
+   "source": "https://auspoltracker.com/poll-articles/Morgan_Finding_2396_1993-03-10.pdf",
+   "quote": "(Appendix 2 of the same PDF) Finding No. 1604 Published The Bulletin, July 15th, 1987. ... This latest Morgan Gallup Poll was conducted July 4/5"
+  },
+  {
+   "house": "Morgan",
+   "end": "1990-03-23",
+   "field": "client",
+   "value": "Nine Network",
+   "source": "https://auspoltracker.com/poll-articles/Morgan_Finding_2396_1993-03-10.pdf",
+   "quote": "(Appendix 4 of the same PDF) The final Morgan Gallup Poll conducted on Friday night, and released by Network Nine, showed an L-NP lead over the ALP of 2%."
+  },
+  {
+   "house": "Morgan",
+   "end": "1996-01-20",
+   "field": "client",
+   "value": "The Bulletin",
+   "source": ".build/poll-articles/Several pollsters/Polls_SMH_1996-02-03_page-13.html",
+   "quote": "The other major poll, published on Wednesday, was Morgan Gallup in The Bulletin. This had the Coalition 8.5 points ahead in primary votes (46.5 per cent to 38 per cent)"
+  },
+  {
+   "house": "Morgan",
+   "end": "1996-02-25",
+   "field": "client",
+   "value": "The Bulletin",
+   "source": ".build/poll-articles/Morgan Gallup articles/Morgan_AAP_1996-02-26_page-none.html",
+   "quote": "The survey of 1,530 voters nationwide to be published in this week's Bulletin magazine"
   }
  ],
  "conflicts": [

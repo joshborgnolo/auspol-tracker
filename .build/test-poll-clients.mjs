@@ -60,6 +60,14 @@ for (const p of POLLS) {
   assert.ok(!/^self|associat/i.test(p.client || ""), `${slug(p)}: a statement's wording is not a client's name`);
 }
 assert.ok(![...shown.values()].some((q) => q.nc != null), "direction-only and issues-only polls claim nothing about a client");
+/* past terms: "No client" where a source shows there was none, nothing where none settles it */
+{
+  const past = Object.values(json(".build/newtracker/assets/cycle-source.json")).flatMap((c) => c.polls).filter((p) => p.firm !== "Election");
+  const morgan = past.filter((p) => p.firm === "Roy Morgan" && p.date > "2013-09-07");
+  assert.ok(morgan.length > 190 && morgan.every((p) => p.client === "Self-published"), "Roy Morgan has polled for itself since it left The Bulletin");
+  assert.ok(!past.some((p) => p.client === "—" || /^no client$/i.test(p.client || "")), "one spelling of no client in the past terms");
+  assert.ok(read(".build/dawn/template-polls.html").includes("...(/^self.published$/i.test(p.client||'')?{nc:1}:{})"), "and the page turns it into No client");
+}
 /* no row on file has a null client today, so hold the build to the function that keeps one from reading as self-published */
 for (const [f, call] of [["poll-rows.mjs", "client: publisherLabel(p),"], ["latest.mjs", "client: publisherLabel(p),"], ["direction.mjs", "client: clientLabel(d.client) || "]])
   assert.ok(read(`.build/data-step/${f}`).includes(call), `${f} words every poll's client through poll-client.mjs`);
