@@ -1657,7 +1657,7 @@ function refShares(rows,named,note){
     if(v==null){gap=true;return '<td>–</td>'}
     return `<td>${f1(v)}</td>`}).join('')}</tr>`).join('');
   return `<div class="scroll"><table class="tb"><thead><tr><th></th>${cols.map(k=>`<th>${ABBR[k]}</th>`).join('')}</tr></thead><tbody>${body}</tbody></table></div>`
-    +[gap?'– a party that did not stand':'',refOthers(rows,named),note].filter(Boolean).map(t=>`<p>${esc(t)}</p>`).join('');
+    +[gap?'– means the party did not stand':'',refOthers(rows,named),note].filter(Boolean).map(t=>`<p>${esc(t)}</p>`).join('');
 }
 function refDetail(e){
   const L=e.ledger,note=L.note||{},named=L.named||{},sec=[];
