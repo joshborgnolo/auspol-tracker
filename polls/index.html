@@ -656,7 +656,8 @@ function filterSelect(cfg) {
     const cut = () => { if (!document.createRange) return false; const q = document.createRange(); q.selectNodeContents(text); const box = text.getBoundingClientRect().width; return box > 0 && q.getBoundingClientRect().width > box + 0.1; };
     const over = () => {
       const bound = (cfg.bound || root.parentElement || root).getBoundingClientRect(), r = root.getBoundingClientRect();
-      return cut() || text.scrollWidth > text.clientWidth + 1 || trigger.scrollWidth > trigger.clientWidth + 1 || (r.width && r.right > bound.right + 0.5);
+      // A flex item's edges fit again after it wraps, so its caller may also need to detect the row break.
+      return (cfg.wrapped && cfg.wrapped()) || cut() || text.scrollWidth > text.clientWidth + 1 || trigger.scrollWidth > trigger.clientWidth + 1 || (r.width && r.right > bound.right + 0.5);
     };
     for (const form of short.split("|")) { if (!over()) return; text.textContent = form; }
   }
@@ -3069,11 +3070,14 @@ cycleSelect.addEventListener('change',()=>chooseCycle(cycleSelect.value));
 function pollsterGroups(picked){
   const firms=new Map();
   for(const o of picked){
-    const firm=o.value.replace(/ \((?:pooled|MRP|SMS|exit)\)$/,'');
+    const firm=o.value.replace(/ \((?:pooled|MRP|SMS|exit|quarterly)\)$/,'');
     if(!firms.has(firm))firms.set(firm,[]);
     firms.get(firm).push(o);
   }
-  return [...firms].map(([firm,series])=>({option:series[0],count:series.length,label:series.length>1?firm+'+':(series[0].label||'').replace(/; [^)]*(?=\))/g,'')}));
+  return [...firms].map(([firm,series])=>{
+    const singleSeatModel=series.length===1&&series[0].value===firm+' (MRP)';
+    return {firm,option:series[0],count:series.length,label:singleSeatModel?firm:(series.length>1||series[0].value!==firm?firm+'+':(series[0].label||'').replace(/; [^)]*(?=\))/g,''))};
+  });
 }
 function pollsterPhrase(shown){
   const picked=shown.filter(o=>HOUSE_SEL.has(o.value));
@@ -3084,10 +3088,15 @@ function pollsterPhraseShort(shown){
   const picked=shown.filter(o=>HOUSE_SEL.has(o.value)),groups=pollsterGroups(picked);
   if(groups.length>1)return groups.length+' pollsters';
   const group=groups[0];
-  return group?(group.count>1?group.label:(group.option.short||'')):'';
+  return group?(group.count>1||group.option.value!==group.firm?group.label:(group.option.short||'')):'';
+}
+function pollsterWrapped(){
+  const root=sel.closest('.pick'),siblings=[...root.parentElement.children],at=siblings.indexOf(root),r=root.getBoundingClientRect(),
+    previous=siblings.slice(0,at).reverse().find(e=>e.getClientRects().length),next=siblings.slice(at+1).find(e=>e.getClientRects().length&&!e.classList.contains('count'));
+  return !!(previous&&r.top>=previous.getBoundingClientRect().bottom-1||next&&next.getBoundingClientRect().top>=r.bottom-1);
 }
 const pollsterOptions=()=>[...sel.options].map(o=>({value:o.value,label:o.textContent,short:o.dataset.short,data:o.dataset.nest?{nest:o.dataset.nest}:null}));
-const houseFilter=filterSelect({select:sel,label:"Pollster",multiple:true,selected:()=>HOUSE_SEL,summary:pollsterPhrase,summaryShort:pollsterPhraseShort,options:pollsterOptions,
+const houseFilter=filterSelect({select:sel,label:"Pollster",multiple:true,selected:()=>HOUSE_SEL,summary:pollsterPhrase,summaryShort:pollsterPhraseShort,options:pollsterOptions,wrapped:pollsterWrapped,
   onPick:h=>{
     if(!h)HOUSE_SEL.clear();else if(HOUSE_SEL.has(h))HOUSE_SEL.delete(h);else HOUSE_SEL.add(h);
     sel.value=[...HOUSE_SEL].at(-1)||'';

@@ -439,6 +439,15 @@ try {
   await page.setViewport({ width: 390, height: 850 });
   assert.equal(await page.evaluate(() => pollsterPhraseShort([...document.querySelector("#house").options].map((o) => ({ value: o.value, label: o.textContent, short: o.dataset.short })))), "2 pollsters", "the compact summary counts firms rather than four selected series");
   await page.setViewport({ width: 1280, height: 850 });
+  await page.click('#house-pop [data-value="Roy Morgan (SMS)"]');
+  for (const house of ["YouGov (pooled)", "Resolve (pooled)", "RedBridge/Accent", "RedBridge/Accent (MRP)", "DemosAU (MRP)", "Freshwater"])
+    await page.click(`#house-pop [data-value="${house}"]`);
+  assert.equal(await page.evaluate(() => pollsterPhrase([...document.querySelector("#house").options].map((o) => ({ value: o.value, label: o.textContent, short: o.dataset.short })))), "Roy Morgan+, YouGov+, Resolve+, RedBridge/Accent+, DemosAU, Freshwater", "the full summary abbreviates every selected firm");
+  assert.equal(await page.evaluate(() => pollsterPhraseShort([...document.querySelector("#house").options].map((o) => ({ value: o.value, label: o.textContent, short: o.dataset.short })))), "6 pollsters", "the compact summary counts six firms across nine series");
+  await page.setViewport({ width: 1024, height: 850 });
+  await page.waitForFunction(() => document.querySelector("#house").closest(".pick").querySelector(".fd-text").textContent === "6 pollsters");
+  assert.equal(await page.evaluate(() => pollsterWrapped()), false, "the compact label keeps the search, pollster and sort controls on one row");
+  await page.setViewport({ width: 1280, height: 850 });
   await page.click('#house-pop [data-value=""]');
   await openHouses();
   await page.select("#cycle", "1940");
