@@ -506,7 +506,10 @@ try {
   assert.match(await page.$eval("#house", (s) => s.closest(".pick").querySelector(".fd-text").textContent), /^Gallup \(1943–8\d\)$/, "Gallup's closed filter keeps its years and leaves both firms' names to the opened menu");
   await page.select("#house", "Roy Morgan");
   await settles(["Roy Morgan"], "no row reads Morgan (second series)");
-  assert(await page.$$eval("tr.poll th small", (els) => ["telephone", "face-to-face"].every((mode) => els.filter((e) => e.textContent.endsWith(mode)).length > 20)), "Roy Morgan's side-by-side polls of 1996-98 say how each was taken");
+  assert(await page.$$eval("tr.poll", (rows) => ["telephone", "face-to-face"].every((mode) => rows.filter((r) => r.querySelector("td.sample small")?.textContent.endsWith(mode)
+    && r.querySelector(".expand").getAttribute("aria-label").endsWith(`, ${mode}, details`)).length > 20)), "Roy Morgan's side-by-side polls of 1996-98 say how each was taken, beside the sample and to a screen reader");
+  assert.deepEqual(await page.$$eval("tr.poll th small", (els) => [...new Set(els.map((e) => e.textContent))].filter((t) => /phone|face|online|sms|mail/i.test(t))), [], "and never where the client goes (Josh, 29 Dec 2026)");
+  assert(await page.$$eval("tr.poll td.sample small", (els) => els.filter((e) => /telephone|face-to-face/.test(e.textContent)).every((e) => e.getClientRects().length === 1 && e.getBoundingClientRect().height < 20 && e.scrollWidth <= e.clientWidth)), "on one line, so no row grows");
   await page.select("#house", "");
   await search("gallup");
   await settles(["Gallup (McNair Anderson)", "Gallup (Roy Morgan)", "Roy Morgan"], "searching Gallup also finds the Morgan Gallup Poll");

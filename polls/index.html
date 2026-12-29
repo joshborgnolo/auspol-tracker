@@ -2016,20 +2016,22 @@ function seatChart(p){
 function rowMarkup(p,colCount,family,parties){
   const id=esc((family?family.id+'-':'')+p.k),key=esc(p.k),house=esc(nameOf(p)),dates=dateCells(p),sample=sampleMarkup(p),sampleNow=facetSample(p);
   const flag=/Tasmanian voters only/i.test(p.na||'')?'Tasmania only':p.h==='AES'&&p.na?'Recalled formal House first preferences, outside aggregate':p.na?'Outside aggregate':'';
-  /* the client; for Newspoll the firm that ran the wave (owner's call, 20 Dec 2026: one brand, its firm by row); and how
-     the poll was taken while Roy Morgan ran telephone and face-to-face polls side by side */
+  /* the client; for Newspoll the firm that ran the wave (owner's call, 20 Dec 2026: one brand, its firm by row). How a
+     poll was taken, while Roy Morgan ran telephone and face-to-face polls side by side, goes with the sample: under the
+     pollster's name it read as the client (Josh, 29 Dec 2026) */
   const by=runBy(p),mode=/^Morgan( \(second series\))?$/.test(p.h)&&p.methodMode&&p.d>='1996-06-01'&&p.d<='1998-10-03'?p.methodMode.toLowerCase():'',
-    client=[p.c&&!/^self.published$/i.test(p.c)?esc(p.c):'',by?'run by '+esc(by):'',esc(mode)].filter(Boolean).join(' · '),
+    client=[p.c&&!/^self.published$/i.test(p.c)?esc(p.c):'',by?'run by '+esc(by):''].filter(Boolean).join(' · '),
     /* a poll with no client says so where the client's name would be, and one of this term's whose client nobody has
        recorded says that (Josh, 29 Dec 2026). A row that already has a flag there takes it on the flag's line, so no row
        grows. A past term's poll says "No client" where a source shows there was none (30 Dec 2026), and stays blank where
        no source settles it. */
     lack=p.c&&!/^self.published$/i.test(p.c)?'':p.nc===1?'No client':p.nc===0?'Client not stated':'',
     clientTag=client||(lack&&!flag)?'<small>'+[lack,client].filter(Boolean).join(' · ')+'</small>':'';
-  const effText=effTxt(p),eff=(F==='confidence'&&sampleNow.sampleEff==null)||!effText?'':`<small>${sampleNow.sampleEff==null&&!p.ns&&(p.eb==='TBC'||p.eb==='missing')?'eff. '+effWord(p):esc(effText)}</small>`;
+  const effText=effTxt(p),effLine=(F==='confidence'&&sampleNow.sampleEff==null)||!effText?'':sampleNow.sampleEff==null&&!p.ns&&(p.eb==='TBC'||p.eb==='missing')?'eff. '+effWord(p):esc(effText),
+    eff=effLine||mode?`<small>${[effLine,esc(mode)].filter(Boolean).join(' · ')}</small>`:'';
   const shortEff=hidePreApcEffective(p)?'':sampleNow.sampleEff != null?' (eff. '+Number(sampleNow.sampleEff).toLocaleString('en-AU')+')':p.eb==='TBC'||p.eb==='missing'?' (eff. '+p.eb+')':'';
   const shortSample=[(sampleNow.sample?'n '+sample+(p.ns?' (sample unreported)':''):p.sampleUnreported?'Unreported':'')+shortEff,esc(mode)].map(t=>t.trimStart()).filter(Boolean).join(',&ensp;');
-  return `<tr class="poll" id="p-${id}" data-poll="${key}"><th scope="row"><button class="expand" type="button" aria-label="${house}, ${esc(dates.mobile)}, details" aria-controls="d-${id}" aria-expanded="false"><span class="chev" aria-hidden="true"></span>${house.replace(/\([^)]*\)$/,'<span class="firm">$&</span>')}</button><span class="short-date">${esc(dates.mobile)}</span><span class="short-sample">${shortSample?',&ensp;'+shortSample:''}</span>${flag?'<span class="flag">'+flag+(lack&&!client?'<span class="flag-client"> · '+lack+'</span>':'')+'</span>':''}${clientTag}</th><td class="date">${esc(dates.main)}<small>${esc(dates.sub)}</small></td><td class="sample">${sample}${eff}</td>${resultCells(p,parties)}</tr>
+  return `<tr class="poll" id="p-${id}" data-poll="${key}"><th scope="row"><button class="expand" type="button" aria-label="${house}, ${esc(dates.mobile)}${mode?', '+esc(mode):''}, details" aria-controls="d-${id}" aria-expanded="false"><span class="chev" aria-hidden="true"></span>${house.replace(/\([^)]*\)$/,'<span class="firm">$&</span>')}</button><span class="short-date">${esc(dates.mobile)}</span><span class="short-sample">${shortSample?',&ensp;'+shortSample:''}</span>${flag?'<span class="flag">'+flag+(lack&&!client?'<span class="flag-client"> · '+lack+'</span>':'')+'</span>':''}${clientTag}</th><td class="date">${esc(dates.main)}<small>${esc(dates.sub)}</small></td><td class="sample">${sample}${eff}</td>${resultCells(p,parties)}</tr>
     <tr class="extra" id="d-${id}" hidden><td colspan="${colCount}"><div class="det"></div></td></tr>`;
 }
 function apcEraDivider(){
