@@ -64,7 +64,7 @@ const HL_WINDOW = 21, HL_HALF = 7, HL_TAPER = 14;
    selection bias, the pooled releases, Tasmanian-only EMRS, the figure-less
    shifts super-poll) are out of every estimator series, the consensus pools
    included, so the replica must drop them too. */
-const NO_AGG_HOUSES = new Set(["Roy Morgan (SMS)", "Roy Morgan (pooled)", "Newspoll (pooled)", "Resolve (pooled)", "EMRS (Tas)"]);
+const NO_AGG_HOUSES = new Set(["Roy Morgan (SMS)", "Roy Morgan (pooled)", "Newspoll (pooled)", "Resolve (pooled)", "YouGov (pooled)", "EMRS (Tas)"]);
 const noAggPoll = (p) => NO_AGG_HOUSES.has(p.pollster || p.firm) || p.noAgg != null;
 /* Production tapers the recency weight from HL_TAPER days down to zero at
    HL_WINDOW (half-cosine), so a poll sliding off the 21st day fades out of

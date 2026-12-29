@@ -80,7 +80,11 @@ by their statements; and YouGov's of 30 September 2025, whose statement is filed
 - **YouGov / News24** rows work the same way: `url` cites the media write-up;
   a wave YouGov self-released on yougov.com carries that release in
   `releaseUrl` (the extractor fills it when one surfaces). Absent, not zero:
-  YouGov releases only a few waves per series.
+  YouGov releases only a few waves per series. "YouGov (pooled)" is one
+  release, the post of 4 November 2025 combining its polls of 25 September
+  to 29 October (n = 4,578); it counts nowhere (`NO_AGG_HOUSES`). Wikipedia
+  lists it as an Australia Institute poll of 23–30 October, so
+  `isPooledRelease` in `extract-news24.mjs` keeps the updaters from filing it.
 - **Essential** rows cite the Guardian write-up (or the reports landing page)
   in `url`; the wave's own dated release page on essentialreport.com.au goes
   in `releaseUrl` (the extractor persists a publish-date → link index to

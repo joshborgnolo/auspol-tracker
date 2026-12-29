@@ -2334,13 +2334,14 @@
       "methodUrl": "https://essentialreport.com.au/wp-content/uploads/2025/10/Essential-Report-Disclosure-Statement-29_10_25-Full-Questionnaire.pdf"
     },
     {
-      "date": "2025-10-30",
-      "published": "2025-10-30T17:34",
-      "dateStart": "2025-10-23",
-      "pollster": "YouGov",
-      "noAgg": "combined",
-      "client": "Australia Inst.",
+      "date": "2025-10-29",
+      "published": "2025-11-04T09:38",
+      "dateStart": "2025-09-25",
+      "pollster": "YouGov (pooled)",
+      "client": "—",
       "sample": 4578,
+      "sampleEff": 3113,
+      "undecided": 8,
       "alp": 33,
       "lnp": 27,
       "grn": 12,
@@ -2349,8 +2350,7 @@
       "oth": 8,
       "tpp_alp": 56,
       "tpp_lnp": 44,
-      "url": "https://x.com/AnalyseDis/status/1985476608057356648",
-      "releaseUrl": "https://cdn.australiainstitute.org.au/2025/11/18020544/Aus-Institute-Poll-on-US-Oct25-summary-30102025.pdf"
+      "url": "https://x.com/AnalyseDis/status/1985476608057356648"
     },
     {
       "date": "2025-10-30",
@@ -7486,8 +7486,8 @@
       "extra": null
     },
     {
-      "date": "2025-10-30",
-      "firm": "YouGov",
+      "date": "2025-10-29",
+      "firm": "YouGov (pooled)",
       "alb": 51,
       "opp": 26,
       "oppName": "Ley",
@@ -8763,8 +8763,8 @@
       }
     },
     {
-      "date": "2025-10-30",
-      "firm": "YouGov",
+      "date": "2025-10-29",
+      "firm": "YouGov (pooled)",
       "alb": -3,
       "opp": -22,
       "oppName": "Ley",

@@ -88,6 +88,7 @@ export function validate(D) {
     "Roy Morgan (pooled)", // finding 10341's 7-month Single Source cross-section
     "Newspoll (pooled)", // quarterly aggregate releases, no aggregate weight
     "Resolve (pooled)", // quarterly aggregates of the monthly Political Monitor
+    "YouGov (pooled)",   // its combined polls of 25 Sep – 29 Oct 2025, one release
     "Agenda C Synesis",  // one-off news.com.au poll
     "EMRS (Tas)",        // Tasmanian-only federal waves, machine-read since
                          // 2026-10-10 (extract-emrs.mjs), canon-verified per run
@@ -384,7 +385,7 @@ export function validate(D) {
     //     release and must be one gen-data has a note for. A whole no-
     //     aggregate HOUSE files under a suffix label instead (NO_AGG in
     //     pollsterRules / gen-data's NO_AGG_HOUSES).
-    if (p.noAgg != null && !["shifts", "combined"].includes(p.noAgg))
+    if (p.noAgg != null && !["shifts"].includes(p.noAgg))
       fail("no-agg", `noAgg token "${p.noAgg}": gen-data has no NO_AGG_ROW_NOTE for it`);
     // 3. dates are real ISO YYYY-MM-DD days, not in the future, run
     //    oldest→newest, and fieldwork starts before it ends

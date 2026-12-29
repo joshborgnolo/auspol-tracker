@@ -230,7 +230,7 @@ export const individualPolls = POLLS.map((p) => {
     ...(noAggPoll(p) ? { noAgg: true, noAggWhy: noAggNoteFor(p) } : {}),
     /* the house-level exclusion apart from noAgg's row-level one: apprAgg
        and the 3PP aggregates skip NO_AGG_HOUSES only, so row-level out rows
-       (a combined wave, an MRP) DO count there - the leadership charts draw
+       (an MRP) DO count there - the leadership charts draw
        their dots at that altitude */
     ...(NO_AGG_HOUSES.has(p.pollster) ? { noAggHouse: true } : {}),
     /* When the wave was PUBLISHED, where the cited release says so. The
