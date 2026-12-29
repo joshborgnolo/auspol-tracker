@@ -95,8 +95,8 @@ assert.ok(![...shown.values()].some((q) => q.nc != null), "direction-only and is
   const redbridge = past.filter((p) => /^RedBridge/.test(p.firm));
   assert.equal(redbridge.length, 15);
   for (const p of redbridge) assert.deepEqual([p.client, p.outlet], [p.date < "2025-04-01" ? "Self-published" : "News Corp", undefined], `${p.firm}, ${p.date}`);
-  /* Galaxy's polls ran in the papers of a company called News Limited until mid-2013 */
-  for (const p of past.filter((p) => /Galaxy/.test(p.firm) && /^News/.test(p.client || ""))) assert.equal(p.client, p.date < "2013-07-01" ? "News Limited papers" : "News Corp papers", `Galaxy, ${p.date}`);
+  /* "commissioned by News Ltd to service its metropolitan mastheads" (Goot); the company became News Corp in mid-2013 */
+  for (const p of past.filter((p) => /Galaxy/.test(p.firm) && /^News/.test(p.client || ""))) assert.equal(p.client, p.date < "2013-07-01" ? "News Limited" : "News Corp", `Galaxy, ${p.date}`);
   assert.ok(!past.some((p) => /tabloid/i.test(p.client || "")), "a client goes by its name, not a nickname");
   const ordinaryYouGov = past.find((p) => p.firm === "YouGov" && p.date === "2025-05-01" && p.sample === 3003);
   assert.equal(ordinaryYouGov?.client, "Self-published", "the ordinary final YouGov poll records no client");
@@ -105,7 +105,7 @@ assert.ok(![...shown.values()].some((q) => q.nc != null), "direction-only and is
   assert.ok(!past.some((p) => p.client === "—" || /^no client$/i.test(p.client || "")), "one spelling of no client in the past terms");
   assert.ok(read(".build/dawn/template-polls.html").includes("...(p.noClient||/^self.published$/i.test(p.client||'')?{nc:1}:{})"), "and the page turns it into No client");
 }
-for (const [c, words] of [["Time", "Time"], ["Seven News", "Seven News"], ["Fairfax", "Fairfax"], ["The Bulletin", "The Bulletin"], ["Seven Network", "the Seven Network"], ["SMH/Age", "the SMH/Age"]])
+for (const [c, words] of [["Time", "Time"], ["Seven News", "Seven News"], ["Fairfax", "Fairfax"], ["News Limited", "News Limited"], ["News Corp", "News Corp"], ["The Bulletin", "The Bulletin"], ["Seven Network", "the Seven Network"], ["SMH/Age", "the SMH/Age"]])
   assert.match(pollHeading({ h: "Morgan", d: "1993-05-08", n: 1000, c }), new RegExp(`, commissioned and published by ${words}\\.$`), `${c} reads as people say it`);
 /* one row on file has a null client (Spectre, November 2025), and the build words them all through one function */
 for (const [f, call] of [["poll-rows.mjs", "client: clientLabel(p.client),"], ["latest.mjs", "client: clientLabel(p.client),"], ["direction.mjs", "client: clientLabel(d.client) || "]])

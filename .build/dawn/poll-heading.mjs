@@ -1,5 +1,5 @@
 const BARE = { "News24": 1, "Capital Brief": 1, "News.com.au": 1, "News Australia": 1, "Fair Go Australia": 1, Amplify: 1, Crikey: 1,
-  Time: 1, "Time magazine/Channel 7": 1, "Seven News": 1, "Nine News": 1, "Sky News": 1, "Gazette News": 1, "News Corp": 1, Fairfax: 1, "Fairfax Media": 1,
+  Time: 1, "Time magazine/Channel 7": 1, "Seven News": 1, "Nine News": 1, "Sky News": 1, "Gazette News": 1, "News Corp": 1, "News Limited": 1, Fairfax: 1, "Fairfax Media": 1,
   "Fifty Acres": 1, "GetUp!": 1, Bloomberg: 1 };
 /* clients that are not outlets, so they paid for a poll but someone else published it */
 const NOT_OUTLETS = { "Blueprint Institute": 1, "Climate Council": 1, "Australia Inst.": 1, "The Australia Institute": 1, Amplify: 1, "Fair Go Australia": 1, "Fifty Acres": 1, "GetUp!": 1, GIIA: 1 };
