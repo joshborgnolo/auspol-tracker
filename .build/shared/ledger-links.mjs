@@ -61,6 +61,7 @@ const LINK_PAGES = [
   [/^https:\/\/auspoltracker\.com\/data\/historical-polls\/receipts\//, "Quotes from the report (our copy)"],
   [/^https:\/\/auspoltracker\.com\/poll-articles\/[^/]*-graph\.png$/, "The report’s graph (our copy)"],
   [/books\.google\.com\/books\?id=HRl9GyjSOB8C/, "Murray Goot’s chapter in 2001: The Centenary Election, page 67 (Google Books)"],
+  [/aei\.org\/.*\/Australia-at-the-Polls-1975_text\.pdf/, "Australia at the Polls: The National Elections of 1975 (American Enterprise Institute)"],
   [/Report-of-the-Inquiry-into-the-Performance-of-the-Opinion-Polls-at-the-2019/, "2019 polling inquiry’s report (markpack.org.uk)"],
   [/^https:\/\/silo\.tips\/download\/theessentialreport/, "Essential’s release (silo.tips)", true],
   [/poll-articles\/Morgan_Finding_2396_1993-03-10\.pdf$/, "Roy Morgan’s release, 10 March 1993 (our copy)", true],
