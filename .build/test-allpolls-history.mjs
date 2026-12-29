@@ -430,6 +430,9 @@ try {
   await page.click('#house-pop [data-value="Roy Morgan"]');
   await page.click('#house-pop [data-value="Roy Morgan (SMS)"]');
   assert.equal(await page.$eval("#house", (s) => s.closest(".pick").querySelector(".fd-text").textContent), "Roy Morgan+", "selected series of the one firm collapse to firm-plus in the trigger");
+  await page.setViewport({ width: 390, height: 850 });
+  assert.equal(await page.$eval("#house", (s) => s.closest(".pick").querySelector(".fd-text").textContent), "Roy Morgan+", "the compact phone trigger uses firm-plus rather than a pollster count");
+  await page.setViewport({ width: 1280, height: 850 });
   await page.click('#house-pop [data-value=""]');
   await openHouses();
   await page.select("#cycle", "1940");

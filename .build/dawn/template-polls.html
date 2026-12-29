@@ -2296,17 +2296,18 @@ fillCycles();
 const cycleFilter=filterSelect({select:cycleSelect,label:"Election cycle",root:$('#cycle-pick'),summary:cyclePhrase});
 cycleSelect.addEventListener('change',()=>chooseCycle(cycleSelect.value));
 
+function pollsterFirmPlus(picked){
+  if(picked.length<2)return '';
+  const firms=[...new Set(picked.map(o=>o.value.replace(/ \((?:pooled|MRP|SMS|exit)\)$/,'')))];
+  return firms.length===1?firms[0]+'+':'';
+}
 function pollsterPhrase(shown){
   const picked=shown.filter(o=>HOUSE_SEL.has(o.value)),labels=picked.length?picked:[shown[0]];
-  if(picked.length>1){
-    const firms=[...new Set(picked.map(o=>o.value.replace(/ \((?:pooled|MRP|SMS|exit)\)$/,'')))];
-    if(firms.length===1)return firms[0]+'+';
-  }
-  return labels.filter(Boolean).map(o=>(o.label||'').replace(/; [^)]*(?=\))/g,'')).join(', ');
+  return pollsterFirmPlus(picked)||labels.filter(Boolean).map(o=>(o.label||'').replace(/; [^)]*(?=\))/g,'')).join(', ');
 }
 const pollsterOptions=()=>[...sel.options].map(o=>({value:o.value,label:o.textContent,short:o.dataset.short,data:o.dataset.nest?{nest:o.dataset.nest}:null}));
 const houseFilter=filterSelect({select:sel,label:"Pollster",multiple:true,selected:()=>HOUSE_SEL,summary:pollsterPhrase,options:pollsterOptions,
-  summaryShort:shown=>HOUSE_SEL.size>1?HOUSE_SEL.size+' pollsters':(shown.find(o=>HOUSE_SEL.has(o.value))?.short||''),
+  summaryShort:shown=>pollsterFirmPlus(shown.filter(o=>HOUSE_SEL.has(o.value)))||(HOUSE_SEL.size>1?HOUSE_SEL.size+' pollsters':(shown.find(o=>HOUSE_SEL.has(o.value))?.short||'')),
   onPick:h=>{
     if(!h)HOUSE_SEL.clear();else if(HOUSE_SEL.has(h))HOUSE_SEL.delete(h);else HOUSE_SEL.add(h);
     sel.value=[...HOUSE_SEL].at(-1)||'';
