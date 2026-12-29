@@ -141,17 +141,26 @@ const meta = vm.runInNewContext(`const ROOT=${JSON.stringify(ROOT)},
   ${finalFn}
   ${clientDef}
   ({cycWaveFacts, cycFinalMeta, cycleClient, CYC_FINAL_META})
-`, { require, publisherLabel, NO_CLIENT, ELECTIONS: { e1993: { date: "1993-03-13" }, e1975: { date: "1975-12-13" }, e1998: { date: "1998-10-03" }, e2001: { date: "2001-11-10" } } });
+`, { require, publisherLabel, NO_CLIENT, ELECTIONS: { e1975: { date: "1975-12-13" }, e1977: { date: "1977-12-10" }, e1980: { date: "1980-10-18" }, e1993: { date: "1993-03-13" }, e1998: { date: "1998-10-03" }, e2001: { date: "2001-11-10" } } });
 /* A period rule that skips campaigns skips the 60 days before the election that closed the poll's term. Until 30 December
    2026 it counted to the one that opened it, so it skipped every poll and no Roy Morgan poll said The Bulletin or Time. */
 {
-  const client = (date, src) => meta.cycleClient({ firm: "Morgan", date }, { src }).client;
+  const client = (date, src, firm = "Morgan") => meta.cycleClient({ firm, date }, { src }).client;
   assert.equal(client("1975-06-07", "1975"), "The Bulletin", "well clear of the campaign");
-  assert.equal(client("1975-11-08", "1975"), undefined, "inside the 60 days, with no fact of its own");
+  assert.equal(client("1975-11-08", "1975"), "The Bulletin", "The Bulletin's documented campaign contract fills the 60-day window");
+  assert.equal(client("1977-12-04", "1977"), undefined, "publication in The Australian is not proof that it commissioned the final poll");
+  assert.equal(client("1980-10-11", "1980"), "The Bulletin");
+  assert.equal(client("1980-10-12", "1980"), "The Australian", "the contemporaneous report explicitly says The Australian commissioned this final wave");
+  assert.equal(client("1990-03-23", "1990"), "Nine Network", "the exact final-wave outlet beats the Bulletin era");
   assert.equal(client("1992-06-06", "1993"), "Time");
+  assert.equal(client("1993-03-06", "1993"), "Time", "Time covers the 1993 campaign as well as the ordinary series");
+  assert.equal(client("1995-01-14", "1996"), "The Bulletin", "the 4 January report dates the return to The Bulletin to January 1995");
+  assert.equal(client("1996-02-17", "1996", "Morgan (second series)"), "The Bulletin", "the parallel face-to-face series shares the documented Bulletin period");
   assert.equal(client("1998-06-20", "1998"), "The Bulletin");
   assert.equal(client("1998-07-12", "1998"), undefined, "The Courier-Mail, 29 September 1998: no longer in The Bulletin");
+  assert.equal(client("1998-09-27", "1998", "Morgan (second series)"), undefined, "the second series also stops before the unexplained 1998 hiatus");
   assert.equal(client("1998-11-14", "2001"), "The Bulletin", "back in it after the election");
+  assert.equal(client("2001-10-21", "2001"), "The Bulletin", "the 2001 campaign is covered by the direct Bulletin-Morgan report");
   assert.equal(client("1975-03-22", "1975"), "Nine Network", "a poll's own report beats its period");
   assert.ok(!JSON.stringify(Object.values(readJson(".build/newtracker/assets/cycle-source.json"))).match(/"url":"[^"]*\s/), "two pages in one rule make two links");
 }

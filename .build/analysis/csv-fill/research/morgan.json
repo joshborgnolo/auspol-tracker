@@ -66,14 +66,111 @@
     "Morgan",
     "Roy Morgan"
    ],
+   "from": "1974-04-01",
+   "to": "1974-05-31",
+   "value": "The Bulletin",
+   "source": "https://nla.gov.au/nla.obj-1617370667 ; https://www.aei.org/wp-content/uploads/2017/03/Australia-at-the-Polls-1975_text.pdf",
+   "methodSource": false,
+   "quote": "Another Morgan Gallup Poll which will record the effect of policy speeches on voting intentions will be published in The Bulletin next week.",
+   "note": "Contemporaneous campaign issue, consistent with Morgan's own 1985 account of continuous Bulletin publication since July 1973. The 4 May issue (nla.obj-1337003893) also carries the first poll of the campaign."
+  },
+  {
+   "field": "client",
+   "houses": [
+    "Morgan",
+    "Roy Morgan"
+   ],
+   "from": "1975-10-01",
+   "to": "1975-12-31",
+   "value": "The Bulletin",
+   "source": "https://www.aei.org/wp-content/uploads/2017/03/Australia-at-the-Polls-1975_text.pdf",
+   "methodSource": false,
+   "quote": "The Morgan Gallup Poll is purchased by the Bulletin under a contract arrangement with the Roy Morgan Research Centre.",
+   "note": "Consolidated Press owned The Bulletin. Late in the campaign the same polls also ran in the Daily Mirror and on Nine's A Current Affair; those additional outlets do not replace the standing Bulletin client."
+  },
+  {
+   "field": "client",
+   "houses": [
+    "Morgan",
+    "Roy Morgan"
+   ],
+   "from": "1977-10-01",
+   "to": "1977-12-03",
+   "value": "The Bulletin",
+   "source": "https://trove.nla.gov.au/newspaper/article/110879239",
+   "methodSource": false,
+   "quote": "In fact, the Morgan Gallup Poll, published today in the Bulletin, is understood to give a two-party preferred vote of 51 per cent to Labor and 49 per cent to the coalition.",
+   "note": "Ends before the 4 December final poll: The Age's 12 December report puts that final in The Australian on 8–9 December but does not say The Australian commissioned it, so its client remains unresolved rather than inherited from this rule."
+  },
+  {
+   "field": "client",
+   "houses": [
+    "Morgan",
+    "Roy Morgan"
+   ],
+   "from": "1980-09-01",
+   "to": "1980-10-11",
+   "value": "The Bulletin",
+   "source": "https://trove.nla.gov.au/newspaper/article/125623702",
+   "methodSource": false,
+   "quote": "The Bulletin also exclusively reveals the latest Morgan Gallup Poll which surprisingly has good news for both parties.",
+   "note": "The 11–12 October final poll has its own exact-wave fact: The Australian commissioned it."
+  },
+  {
+   "field": "client",
+   "houses": [
+    "Morgan",
+    "Roy Morgan"
+   ],
+   "from": "1983-01-01",
+   "to": "1983-03-31",
+   "value": "The Bulletin",
+   "source": "https://trove.nla.gov.au/newspaper/article/116371302 ; https://trove.nla.gov.au/newspaper/article/116450549",
+   "methodSource": false,
+   "quote": "The Morgan Gallup poll to be published in today's Bulletin magazine is expected to show Labor has increased its lead over the Government to 11 per cent.",
+   "note": "Also The Bulletin's own 29 January issue (nla.obj-1314273548) and the Canberra Times on 3 and 17 February 1983."
+  },
+  {
+   "field": "client",
+   "houses": [
+    "Morgan",
+    "Roy Morgan"
+   ],
+   "from": "1987-05-01",
+   "to": "1987-07-31",
+   "value": "The Bulletin",
+   "source": "https://trove.nla.gov.au/newspaper/article/118295925",
+   "methodSource": false,
+   "quote": "The poll, published in The Bulletin magazine, said that if an election had been held on May 23 the Hawke Government would have won",
+   "note": "Finding 1604 independently places the 4–5 July wave in The Bulletin on 15 July."
+  },
+  {
+   "field": "client",
+   "houses": [
+    "Morgan",
+    "Roy Morgan"
+   ],
+   "from": "1990-02-01",
+   "to": "1990-03-31",
+   "value": "The Bulletin",
+   "source": "https://trove.nla.gov.au/newspaper/article/120883076",
+   "methodSource": false,
+   "quote": "The Morgan Gallup poll in today's Bulletin shows support for the Opposition falling and Mr Peacock's personal approval rating unchanged.",
+   "note": "The separate 23 March final wave has an exact-wave Nine Network fact, which wins over this rule."
+  },
+  {
+   "field": "client",
+   "houses": [
+    "Morgan",
+    "Roy Morgan"
+   ],
    "from": "1992-01-01",
    "to": "1994-12-31",
-   "outsideCampaigns": true,
    "value": "Time",
    "source": "https://insidestory.org.au/who-controls-opinion-polling-in-australia/ ; https://trove.nla.gov.au/newspaper/article/118161725",
    "methodSource": false,
    "quote": "In 1992, Morgan switched to Time magazine — he was replaced at the Bulletin by AGB McNair — before switching back to the Bulletin in 1995.",
-   "note": "Goot dates the switch to 1992; the Canberra Times has the poll in Time by 2 Jan 1992 (Trove 118161725) and in The Bulletin still on 18 Dec 1991 (122398293). 1995 is left blank: the month of the switch back is not given. 1993 campaign polls were released on the Seven Network."
+   "note": "Goot dates the switch to 1992; the Canberra Times has the poll in Time by 2 Jan 1992 (Trove 118161725), in The Bulletin still on 18 Dec 1991 (122398293), and says 'Morgan is Time' on 18 Feb 1993 (126976907). Exact-wave Seven Network campaign facts remain ahead of this rule."
   },
   {
    "field": "client",
@@ -81,29 +178,28 @@
     "Morgan",
     "Roy Morgan"
    ],
-   "from": "1995-07-08",
+   "from": "1995-01-01",
    "to": "1995-12-31",
-   "outsideCampaigns": true,
    "value": "The Bulletin",
-   "source": "https://insidestory.org.au/who-controls-opinion-polling-in-australia/ ; https://trove.nla.gov.au/newspaper/article/128289260",
+   "source": "https://insidestory.org.au/who-controls-opinion-polling-in-australia/ ; https://trove.nla.gov.au/newspaper/article/132456545",
    "methodSource": false,
-   "quote": "this week's The Bulletin-Morgan poll which shows the ALP down two points to 41 per cent support",
-   "note": "The Canberra Times, 24 July 1995, is the first report found that puts the poll back in The Bulletin; also 11 September and 24 November 1995, and AAP on 17 and 24 September. Goot gives only the year, so January to June 1995 stays blank."
+   "quote": "The first Bulletin Morgan Poll for the year, published in this week's edition",
+   "note": "The Canberra Times, 4 January 1995, dates the return to The Bulletin to the year's first issue. Also 24 July, 11 September and 24 November 1995, and AAP on 17 and 24 September."
   },
   {
    "field": "client",
    "houses": [
     "Morgan",
-    "Roy Morgan"
+    "Roy Morgan",
+    "Morgan (second series)"
    ],
    "from": "1996-01-01",
    "to": "1998-07-03",
-   "outsideCampaigns": true,
    "value": "The Bulletin",
    "source": "https://insidestory.org.au/who-controls-opinion-polling-in-australia/",
    "methodSource": false,
    "quote": "before switching back to the Bulletin in 1995. But after the Morgan Poll badly misread opinion ahead of the 2001 election, its contract came to an end.",
-   "note": "Finding pages read \"Bulletin-Morgan\" and were released on the magazine's Tuesday cover dates up to Finding 3102 (fieldwork to 2 July 1998, published 14 July). From Finding 3108 (12 July) to the October 1998 election they came out on Fridays: The Courier-Mail, 29 September 1998, page 7: \"The Morgan Poll, which used to be published in The Bulletin magazine but is now carried by the Bloomberg financial news service and posted on the Internet\"; The Age, 1 October 1998, page 12: \"formerly run in The Bulletin\". No client is filed for that stretch."
+   "note": "Finding pages read \"Bulletin-Morgan\" and were released on the magazine's Tuesday cover dates up to Finding 3102 (fieldwork to 2 July 1998, published 14 July); the January and February 1996 campaign reports also name The Bulletin. The parallel face-to-face second series shares this period only. From Finding 3108 (12 July) to the October 1998 election the releases came out on Fridays: The Courier-Mail, 29 September 1998, page 7: \"The Morgan Poll, which used to be published in The Bulletin magazine but is now carried by the Bloomberg financial news service and posted on the Internet\"; The Age, 1 October 1998, page 12: \"formerly run in The Bulletin\". No client is filed for that stretch, including the second-series 27 September wave."
   },
   {
    "field": "client",
@@ -112,13 +208,12 @@
     "Roy Morgan"
    ],
    "from": "1998-10-04",
-   "to": "2001-09-30",
-   "outsideCampaigns": true,
+   "to": "2001-11-30",
    "value": "The Bulletin",
-   "source": "https://insidestory.org.au/who-controls-opinion-polling-in-australia/",
+   "source": "https://insidestory.org.au/who-controls-opinion-polling-in-australia/ ; https://www.abc.net.au/pm/archive/articles/2001/10/23/s398373.htm",
    "methodSource": false,
-   "quote": "before switching back to the Bulletin in 1995. But after the Morgan Poll badly misread opinion ahead of the 2001 election, its contract came to an end.",
-   "note": "Finding pages are back on Tuesdays, the magazine's cover date, from Finding 3140 (fieldwork to 18 October 1998, published 3 November). Finding 3446 (September 2001): \"Published in The Bulletin, cover date September 25, 2001\"; Finding 3394 (2001) is titled \"latest Bulletin-Morgan Poll\"."
+   "quote": "the way the latest Bulletin Morgan Poll paints it",
+   "note": "Finding pages are back on Tuesdays, the magazine's cover date, from Finding 3140 (fieldwork to 18 October 1998, published 3 November). Finding 3446 (September 2001): \"Published in The Bulletin, cover date September 25, 2001\"; Finding 3394 (2001) is titled \"latest Bulletin-Morgan Poll\". ABC PM directly places the 23 October 2001 wave in The Bulletin; the contract ended only after the 2001 campaign."
   },
   {
    "field": "client",
@@ -16872,6 +16967,14 @@
    "value": "The Bulletin",
    "source": ".build/poll-articles/Morgan Gallup articles/Morgan_AAP_1996-02-26_page-none.html",
    "quote": "The survey of 1,530 voters nationwide to be published in this week's Bulletin magazine"
+  },
+  {
+   "house": "Morgan",
+   "end": "1980-10-12",
+   "field": "client",
+   "value": "The Australian",
+   "source": "https://trove.nla.gov.au/newspaper/article/125628197",
+   "quote": "A Morgan Gallup poll commissioned by The Australian showed a 6 per cent swing back to the coalition compared with earlier polls. The paper said the poll, conducted last weekend"
   }
  ],
  "conflicts": [
@@ -16903,13 +17006,14 @@
  "unfilled": [
   "sampling 1964 to October 1966 (cities then country moved from quota to cluster sampling; no dates within the period), and after September 1985 for every mode: no statement found for telephone selection or for the 1986-2019 face-to-face selection beyond the 2019 final-poll entry already in the repo.",
   "weighting 1946-2025: no dated Roy Morgan statement read. Goot (Inside Story, 2019) says Morgan 'doesn't say whether it weights its data'. A 2013 Roy Morgan reply on weighting by age and sex surfaced only in a search summary (roymorgan.com/findings/finding-881-201302260115 returned 404; one Wayback request was refused) and is not used.",
-  "client for 1992 and 1995 (switch months unknown), campaign periods 1974-2001 (waves released on television or elsewhere; not collected per wave), and Oct-Dec 2001. 'published in the Bulletin, cover date' is a cover date, so it was not used as published.",
   "mode in campaign periods 1973-1990 except table-marked or already filed waves; 1983 and 1987 campaigns mixed telephone and face-to-face.",
   "sample for 1946-1995 waves: Roy Morgan's trend tables carry no sample sizes. Many 2001-2004 samples remain blank: only findings listed in the year indexes and the sampled list pages were fetched.",
+  "published dates remain unresolved where a source gives only The Bulletin's cover date rather than the wave's actual publication date.",
   "sample for weekly Roy Morgan rows of mid-2022 to October 2023: the site's findings feed holds no federal voting release for them (weekly video updates only).",
   "published for most 2005-2013 waves without their own finding page, and 2014-2016 (about 270 archived roymorgan.com/findings URLs identified but not fetched).",
   "base for 1946-1996 beyond the asterisked 1964-70 waves (Gallup's allocation practice varied between waves, so no rule).",
   "apo.org.au refused (403) the Parliamentary Library notes and library.bsl.org.au did not respond; neither was retried.",
-  "start for the 1946-1972 month-dated waves (table gives months only)."
+  "start for the 1946-1972 month-dated waves (table gives months only).",
+  "client for the 4 December 1977 final (The Australian published it, but no commissioning statement was found) and from 12 July to 3 October 1998, including the second-series 27 September wave (Morgan had left The Bulletin; the named client is unresolved)."
  ]
 }
