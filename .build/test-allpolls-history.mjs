@@ -407,6 +407,27 @@ try {
   assert(await page.$$eval("#cycle option", (os) => os.some((o) => o.textContent === "2025")), "2025 is a visible election-cycle option");
   assert(await page.$$eval("#tabs button", (bs) => bs.length > 2), "Dawn’s current term keeps every facet");
   assert.equal(await page.$eval("#house option[value=YouGov]", (o) => o.textContent), "YouGov", "YouGov's own polls are labelled simply YouGov");
+  assert.equal(await page.$eval("#house-pop", (p) => p.getAttribute("aria-multiselectable")), "true", "the pollster listbox declares multiple selection");
+  const openHouses = () => page.$eval("#house", (s) => s.closest(".pick").querySelector(".fd-trigger").click());
+  const tickedHouses = () => page.$$eval('#house-pop [role="option"][aria-selected="true"]', (os) => os.map((o) => o.dataset.value).sort());
+  await openHouses();
+  await page.click('#house-pop [data-value="YouGov"]');
+  await page.click('#house-pop [data-value="Essential"]');
+  await page.waitForFunction(() => {
+    const names = new Set([...document.querySelectorAll("tr.poll .expand")].map((e) => e.textContent));
+    return names.size === 2 && names.has("YouGov") && names.has("Essential");
+  });
+  assert.deepEqual(await tickedHouses(), ["Essential", "YouGov"], "two pollsters stay ticked together");
+  assert.equal(await page.$eval("#house-pop", (p) => p.hidden), false, "the menu stays open between pollster choices");
+  await page.click('#house-pop [data-value="Essential"]');
+  await page.waitForFunction(() => {
+    const names = [...document.querySelectorAll("tr.poll .expand")];
+    return names.length > 0 && names.every((e) => e.textContent === "YouGov");
+  });
+  assert.deepEqual(await tickedHouses(), ["YouGov"], "ticking a selected pollster removes only that pollster");
+  await page.click('#house-pop [data-value=""]');
+  assert.deepEqual(await tickedHouses(), [""], "all pollsters clears the set and becomes the selected option");
+  await openHouses();
   await page.select("#cycle", "1940");
   await page.$eval("#tabs button[data-f=leaders]", (b) => b.click());
   await page.waitForFunction(() => document.body.dataset.f === "leaders" && document.querySelectorAll('tr.poll[data-poll^="1940|leader|APOP Gallup"]').length === 3);
@@ -478,7 +499,7 @@ try {
   assert.match(allHouses["YouGov Galaxy"], /^YouGov Galaxy \(2004–19; Galaxy to December 2017, then owned by YouGov\)$/, "Galaxy's own polls name the firm's later owner");
   assert.match(allHouses["RedBridge/Accent"], /; RedBridge Group to February–March 2025\)$/, "a former name says when it was last used");
   assert.match(allHouses["YouGov"], /^YouGov \(2017, 2023–\d*\)$/, "YouGov's All-elections entry keeps only its active years");
-  assert.match(allHouses["Newspoll"], /^Newspoll \(1985–\d*; run by Newspoll Market Research to June 2015, Galaxy and YouGov to July 2023, then Pyxis\)$/, "the Newspoll entry names the firms that ran it without implying a rename");
+  assert.match(allHouses["Newspoll"], /^Newspoll \(1985–\d*; run by Newspoll Market Research to June 2015, by Galaxy and YouGov to July 2023, then by Pyxis\)$/, "the Newspoll entry names the firms that ran it without implying a rename");
   assert(allHouses["YouGov"] && allHouses["uComms"] && allHouses["ReachTEL"], "YouGov's own polls, uComms and ReachTEL stay their own entries");
   assert(allHouses["Ipsos (Fairfax)"] && allHouses["Ipsos (online and phone)"], "Fairfax's telephone Ipsos and the later mixed-mode polls are separate entries");
   for (const [house, closed] of [["Newspoll", /^Newspoll \(1985–\d*\)$/], ["Nielsen", /^Nielsen \(1975, 1987–2014\)$/]]) {

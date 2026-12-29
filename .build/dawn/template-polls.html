@@ -1171,7 +1171,7 @@ function sampleMarkup(p){
   return s.sample?(p.ns||p.sampleApprox?'~':'')+Number(s.sample).toLocaleString('en-AU')+(basis?' '+sampleBase(basis):''):p.sampleUnreported?'Unreported':'–';
 }
 const effTxt=p=>{const s=facetSample(p);return hidePreApcEffective(p)?'':p.ns?'sample unreported':s.sampleEff != null?'eff. '+Number(s.sampleEff).toLocaleString('en-AU'):p.eb==='TBC'?'eff. TBC':p.eb==='missing'?'eff. missing':'eff. unreported'};
-const tabs=$('#tabs'),sel=$('#house'),q=$('#q'),splitSel=$('#split'),offcutSel=$('#offcut');
+const tabs=$('#tabs'),sel=$('#house'),q=$('#q'),splitSel=$('#split'),offcutSel=$('#offcut'),HOUSE_SEL=new Set();
 offcutSel.innerHTML='<option value="">all offcuts</option>'+OFFCUTS.map(({id,label})=>`<option value="${id}">${esc(label)}</option>`).join('');
 function drawTabs(){
   /* while a past term loads the tabs stay as they were: nothing moves under a finger, and a tab tapped then is kept */
@@ -1309,12 +1309,15 @@ function nestHouses(list){
   return [...families].flatMap(([head,all])=>{const under=all.filter(([h])=>h!==head);
     return [...all.filter(([h])=>h===head),...under.map((e,i)=>[...e,i===under.length-1?'last':'mid'])]});
 }
-function fillHouses(){const rows=FACETS[F].rows(),cur=sel.value,list=houses(rows);
+function fillHouses(){const rows=FACETS[F].rows(),list=houses(rows),pending=CYCLE!=='current'&&!HISTORY.length&&!historyError;
   // A pending history fetch must not clear a still-valid choice; once loaded, no zero-row choices.
-  if(cur&&!list.some(([h])=>h===cur)&&CYCLE!=='current'&&!HISTORY.length&&!historyError){const name=cur===GALLUP.name?GALLUP_BOTH:houseName(cur);list.push([cur,0,name,name])}
+  for(const h of [...HOUSE_SEL])if(!list.some(([name])=>name===h)){
+    if(pending){const name=h===GALLUP.name?GALLUP_BOTH:houseName(h);list.push([h,0,name,name])}
+    else HOUSE_SEL.delete(h);
+  }
   const html=`<option value="">all pollsters</option>`+nestHouses(list).map(([h,,label,short,nest])=>`<option value="${esc(h)}"${label!==short?` data-short="${esc(short)}"`:''}${nest?` data-nest="${nest}"`:''}>${esc(label)}</option>`).join('');
   if(html!==housesHtml)sel.innerHTML=housesHtml=html;
-  sel.value=cur}
+  sel.value=[...HOUSE_SEL].at(-1)||''}
 let housesHtml='';
 /* a Gallup or Roy Morgan row is also found by the name its poll was printed under */
 function printedAs(p){
@@ -1722,13 +1725,13 @@ function drawControls(){
   if(CYCLE!=='current'&&!HISTORY.length&&!historyError)$('#count').textContent='Loading…';
 }
 function drawList(){
-  const fa=FACETS[F],all=fa.rows(),house=sel.value,terms=searchTerms(q.value),lane=LANES(),measure=$('#measure-plain').textContent;
+  const fa=FACETS[F],all=fa.rows(),terms=searchTerms(q.value),lane=LANES(),measure=$('#measure-plain').textContent;
   const measure0=F==='leaders'?MEASURE:'all',confAll=F==='confidence'?all.filter(p=>confKind(p)===CONF_MEASURE):all;
   const waiting=CYCLE!=='current'&&!HISTORY.length&&!historyError,forward=!newest&&!columnSort;
   /* oldest first, the polls still on their way go above this term's, so this term's wait for them */
-  const rows=waiting&&forward?[]:searched(confAll.filter(p=>(!house||seriesOf(p).name===house)&&measureAsked(p,measure0)),terms);
+  const rows=waiting&&forward?[]:searched(confAll.filter(p=>(!HOUSE_SEL.size||HOUSE_SEL.has(seriesOf(p).name))&&measureAsked(p,measure0)),terms);
   rows.sort(comparePollRows);
-  const noun=fa.noun||'poll',count=house||terms.length||measure0!=='all'?rows.length.toLocaleString('en-AU')+' of '+confAll.length.toLocaleString('en-AU'):rows.length.toLocaleString('en-AU');
+  const noun=fa.noun||'poll',count=HOUSE_SEL.size||terms.length||measure0!=='all'?rows.length.toLocaleString('en-AU')+' of '+confAll.length.toLocaleString('en-AU'):rows.length.toLocaleString('en-AU');
   if(!waiting)$('#count').textContent=count+' '+noun+(all.length===1?'':'s');
   const labels=fa.cols(),refColCount=3+labels.length,dateLabel=published?'Published':'Fieldwork';
   const tables=[],byFamily=F==='demographics'&&SPLIT==='country',ref=electionRef();
@@ -2170,7 +2173,11 @@ $('#list').addEventListener('click',e=>{const row=e.target.closest('tr.ref-row.c
 /* leaving for the questions: the address names this poll, so coming back opens it again */
 $('#list').addEventListener('click',e=>{const a=e.target.closest('.po-line a,.fl-more a');if(a&&/^https?:$/.test(location.protocol))history.replaceState(null,'',location.pathname+location.search+'#p-'+encodeURIComponent(a.dataset.k))});
 tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.f===F)return;F=b.dataset.f;columnSort=null;respond();if(/^https?:$/.test(location.protocol))history.replaceState(null,'',F==='primary'?location.pathname:'?facet='+F)});
-sel.addEventListener('change',respond);
+sel.addEventListener('change',()=>{
+  if(!houseFilter.popup.hidden)return;
+  HOUSE_SEL.clear();if(sel.value)HOUSE_SEL.add(sel.value);
+  respond();
+});
 $('#conf-pick').addEventListener('click',()=>{
   CONF_MEASURE=CONF_MEASURE==='consumer'?'business':'consumer';
   respond();
@@ -2274,7 +2281,7 @@ function arrive(){
   const id=decodeURIComponent(location.hash.slice(1));if(!id.startsWith('p-'))return;
   finishTables();
   let li=document.getElementById(id);
-  if(!li&&(sel.value||q.value||F!=='primary')){sel.value='';q.value='';if(F!=='primary'){F='primary';$$('button',tabs).forEach(x=>x.setAttribute('aria-selected',String(x.dataset.f==='primary')));fillHouses()}render();li=document.getElementById(id)}
+  if(!li&&(HOUSE_SEL.size||q.value||F!=='primary')){HOUSE_SEL.clear();sel.value='';q.value='';if(F!=='primary'){F='primary';$$('button',tabs).forEach(x=>x.setAttribute('aria-selected',String(x.dataset.f==='primary')));fillHouses()}render();li=document.getElementById(id)}
   if(!li){F='twopp';$$('button',tabs).forEach(x=>x.setAttribute('aria-selected',String(x.dataset.f==='twopp')));fillHouses();render();li=document.getElementById(id)}
   if(!li)return;
   openMonth(li);toggle(li,true);
@@ -2288,11 +2295,17 @@ const cycleFilter=filterSelect({select:cycleSelect,label:"Election cycle",root:$
 cycleSelect.addEventListener('change',()=>chooseCycle(cycleSelect.value));
 
 function pollsterPhrase(shown){
-  const o=shown.find(o=>o.value===sel.value)||shown[0]||{};
-  return (o.label||'').replace(/; [^)]*(?=\))/g,'');
+  const picked=shown.filter(o=>HOUSE_SEL.has(o.value)),labels=picked.length?picked:[shown[0]];
+  return labels.filter(Boolean).map(o=>(o.label||'').replace(/; [^)]*(?=\))/g,'')).join(', ');
 }
 const pollsterOptions=()=>[...sel.options].map(o=>({value:o.value,label:o.textContent,short:o.dataset.short,data:o.dataset.nest?{nest:o.dataset.nest}:null}));
-const houseFilter=filterSelect({select:sel,label:"Pollster",summary:pollsterPhrase,options:pollsterOptions});
+const houseFilter=filterSelect({select:sel,label:"Pollster",multiple:true,selected:()=>HOUSE_SEL,summary:pollsterPhrase,options:pollsterOptions,
+  summaryShort:shown=>HOUSE_SEL.size>1?HOUSE_SEL.size+' pollsters':(shown.find(o=>HOUSE_SEL.has(o.value))?.short||''),
+  onPick:h=>{
+    if(!h)HOUSE_SEL.clear();else if(HOUSE_SEL.has(h))HOUSE_SEL.delete(h);else HOUSE_SEL.add(h);
+    sel.value=[...HOUSE_SEL].at(-1)||'';
+    respond();
+  }});
 const menus=[cycleFilter,houseFilter,filterSelect({select:offcutSel,label:"Split by other"}),filterSelect({select:splitSel,label:"Demographic split"})];
 /* an iPhone sends no click for a tap on plain page, so an open menu would stay over the controls below it: close it as
    the finger lifts (a scroll cancels the pointer, and leaves the menu open) */
