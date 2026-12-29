@@ -443,6 +443,9 @@ export function validate(D) {
         fail("same-release", `shares published=${p.published} with the ${seenRelease.get(rk)} row – one release, two waves`);
       seenRelease.set(rk, p.date);
     }
+    // 4b. publisherPerson names a person at the pollster, so it only goes with a poll the pollster published itself
+    if (p.publisherPerson !== undefined && (typeof p.publisherPerson !== "string" || !p.publisherPerson.trim() || p.client !== "—"))
+      fail("publisher-person", `publisherPerson = ${JSON.stringify(p.publisherPerson)} with client ${JSON.stringify(p.client)}: a person's name, and only beside client "—"`);
     // 5. real polls carry a sample size. Rows the updaters assimilate from a
     //    house's published dataset legitimately have none (the feed doesn't
     //    carry one) and declare themselves via `assimilated` instead.

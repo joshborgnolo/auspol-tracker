@@ -36,6 +36,14 @@ new and worth looking at.
 | `"—"` | a source shows the pollster ran and published it itself | "published by" and the pollster's name |
 | `null` | not recorded | "publisher not stated" |
 
+Where the only source for a pollster's own poll is one of its people's accounts, name them: `"publisherPerson": "Amir Daftari"`
+beside `"client": "—"`, a name with no title. The poll then says "published by YouGov’s Amir Daftari". Leave the field off
+where the firm released the poll or filed a statement for it, as YouGov did for the poll of 30 September 2025 that he also
+posted. The build stops if the field sits beside a named client.
+
+An opened poll prints the time in `published` to the minute ("9:38 am"; "5 pm" on the hour), so file the release's own
+time. If you only know the day, store the day: never a report's time, a later edit's, or the updater's.
+
 Never file `"—"` for a client you couldn't find. An outlet reporting a poll isn't proof that it was the client: look for
 the methodology statement's "Client commissioning the research", or whose name is on the report. DemosAU's MRP of
 January to March 2026 ran first in Capital Brief, but its statement says "Self-initiated", so it stays `"—"`.

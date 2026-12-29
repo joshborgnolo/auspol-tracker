@@ -333,6 +333,7 @@ if (!JUR && PRIMM && TPM) {
       if (q.mid != null) o.fieldStart = new Date(2 * q.mid - Date.parse(q.released)).toISOString().slice(0, 10);
       if (q.client) o.c = q.client;
       if (q.published) o.pub = q.published;
+      if (q.publisherPerson) o.pubBy = q.publisherPerson;
       if (q.sample != null) o.n = q.sample;
       if (q.sample != null && SAMPLE_NOT_STATED.has(q.released + "|" + q.pollster)) o.ns = 1;
       if (q.sampleEff != null) o.se = q.sampleEff;

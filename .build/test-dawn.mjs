@@ -492,7 +492,8 @@ const PRIM_ = ["alp", "lnp", "grn", "onp", "oth"];
   ok(pollHeading({ ...E, tbc: true }).startsWith("Conducted on dates TBC from a sample"), "pending fieldwork uses the main header's exact form");
   ok(pollHeading({ ...E, n: null }).includes("an unpublished sample") && !pollHeading({ ...E, n: null }).includes("null"), "a withheld sample stays unpublished, not zero or null");
   ok(!pollHeading({ ...E, n: null, eb: "TBC" }).includes("(eff."), "no effective tag hangs off an unpublished sample");
-  ok(pollHeading({ ...E, pub: "2026-11-25T13:00" }).endsWith("Wed 25 Nov, 1 pm."), "an hourly publication stamp where one is known");
+  for (const [clock, says] of [["13:00", "1 pm"], ["09:38", "9:38 am"], ["12:05", "12:05 pm"], ["00:00", "12 am"], ["00:07", "12:07 am"], ["23:45", "11:45 pm"]])
+    ok(pollHeading({ ...E, pub: "2026-11-25T" + clock }).endsWith("Wed 25 Nov, " + says + "."), `a release at ${clock} reads ${says}: the minutes on file, none on the hour`);
   ok(!pollHeading({ ...E, pub: null }).includes("published by The Guardian on "), "no invented publication date");
   ok(pollHeading({ ...E, c: "Consumer Confidence", h: "Roy Morgan", conf: { v: 90 } }).includes("published by Roy Morgan"), "a confidence lane does not present its product line as a publisher");
   /* past pollsters' names (owner's call, 20 Dec 2026): Gallup always with the firm that ran it, and only the papers' own poll */
