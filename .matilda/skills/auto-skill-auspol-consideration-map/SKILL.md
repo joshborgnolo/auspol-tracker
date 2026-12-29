@@ -83,8 +83,9 @@ poll row of its own") until the user asked for it.
   variant only), so the Wikipedia Blueprint row immediately gaps green
   with no watchdog edits.
 - `date`/`dateStart` are FIELDWORK (10–29 Jul 2025), `published` the
-  release stamp ("2025-09-02T03:13", Poll Bludger thread timestamp) — a
-  two-month fieldwork→publication lag is fine.
+  release day ("2025-09-01": the report's file is of 7:49 am that day and InDaily
+  ran it at 9:13 am; it was wrongly "2025-09-02T03:13", Poll Bludger's thread
+  time, to 29 Dec 2026) — a two-month fieldwork→publication lag is fine.
 
 ## The five homes (all moved together for a new key)
 
