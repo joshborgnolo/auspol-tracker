@@ -174,7 +174,7 @@ export const POLLS = mergedPolls.filter((p) => !p.isElection).map(poolPrim);
    reason rides the row via NO_AGG_NOTE. Checks here key the full suffix
    string; the houses inventory (:3322) already folds "(SMS)" back into
    "Roy Morgan" for counting, as does "(pooled)". */
-export const NO_AGG_HOUSES = new Set(["Roy Morgan (SMS)", "Roy Morgan (pooled)", "Newspoll (pooled)", "Resolve (pooled)", "EMRS (Tas)"]);
+export const NO_AGG_HOUSES = new Set(["Roy Morgan (SMS)", "Roy Morgan (pooled)", "Newspoll (pooled)", "Resolve (pooled)", "YouGov (pooled)", "EMRS (Tas)"]);
 /* a second, row-level carrier: ONE release that must not aggregate while
    its house's regular tracker does. The March 2026 "shifts" super-poll
    (n=5,563) files under plain "RedBridge/Accent" - it is the same
@@ -188,7 +188,6 @@ export const NO_AGG_HOUSES = new Set(["Roy Morgan (SMS)", "Roy Morgan (pooled)",
    publishes no figures those series could read. */
 const NO_AGG_ROW_NOTE = {
   shifts: "Because this super-poll release (n=5,563) published state and demographic breakdowns only - no national headline figures - it does not count towards any aggregates.",
-  combined: "Because this release combines YouGov's federal polls over the last 30 days (n=4,578) into a single reading rather than a single fieldwork wave, it does not count towards any aggregates.",
 };
 /* DemosAU confirmed on 21 Dec 2026 that all its regular national-poll
    responses are included in its MRPs. Respondents are de-duplicated within
@@ -222,6 +221,10 @@ const NO_AGG_NOTE = {
      (pooledParts) */
   "Newspoll (pooled)": "This release combines the Newspoll polls from these dates, which already count in the aggregates, so its vote figures don’t count a second time. Its tables of each group’s vote do count in Who votes for whom, read as those polls.",
   "Resolve (pooled)": "This release combines the three Resolve monthly polls from these dates, which already count in the aggregates, so its figures don’t count a second time. Nor do its tables of each group’s vote, which come from the same interviews.",
+  /* one release: Amir Daftari's post of 4 November 2025, "Our combined federal polls in the last 30 days". Until
+     29 December 2026 it was filed under the dates and client of an Australia Institute survey YouGov ran on
+     23–30 October, and its leader ratings counted. The post doesn't list the polls it combines */
+  "YouGov (pooled)": "This release combines YouGov’s federal polls from 25 September to 29 October 2025. It very likely includes the people in YouGov’s poll of 25–30 September, which already counts in the aggregates, so none of its figures count, to avoid counting them twice.",
   "EMRS (Tas)": "Because this poll surveyed Tasmanian voters only, its state-level figures sit outside the national aggregates.",
 };
 export const noAggNoteFor = (p) => NO_AGG_NOTE[p.pollster] || (p.noAgg != null ? NO_AGG_ROW_NOTE[p.noAgg] : undefined)

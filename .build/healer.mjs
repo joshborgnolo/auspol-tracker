@@ -384,6 +384,7 @@ async function acceptN24({ llm, evidenceDir, D }) {
     if (w.url != null && (typeof w.url !== "string" || !/^https:\/\//.test(w.url) || /wikipedia\.org/.test(w.url)))
       errors.push("url must be a real https citation, never a wikipedia.org mirror");
     if (errors.length) { reject(errors); continue; }
+    if (n24.isPooledRelease(D.polls, w)) { reject(`${w.date} is YouGov's pooled release, already on file`); continue; }
     if (existing.has(w.date) || seen.has(w.date)) { reject(`${w.date} already has a YouGov row`); continue; }
     const rec = {
       date: w.date, dateStart: w.dateStart, sample: w.sample, published: null,

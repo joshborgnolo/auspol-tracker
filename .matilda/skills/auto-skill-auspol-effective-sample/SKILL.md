@@ -71,8 +71,10 @@ Documented gaps, all deliberate:
 - **DemosAU MRP statements print "n/a for MRP"** for effective sample —
   extractor parses it as `{na:true}` (a note, not a hole); MRPs are
   NEVER stamped.
-- **YouGov Australia-Institute commissioned waves** (2025-10-30,
-  2026-03-19) are not YouGov GUS releases — no statement exists.
+- **YouGov's Australia-Institute commissioned wave** (2026-03-19) is not
+  a YouGov GUS release — no statement exists. The row once dated
+  2025-10-30 was a pool, now "YouGov (pooled)" 2025-10-29, whose 3,113 is
+  68% of 4,578, from the post that announced it.
 - Rows newer than the statement archive (e.g. the latest Essential wave)
   stamp on a later run; the wrapper extracts only CHANGED rows and
   no-ops otherwise.
@@ -338,8 +340,8 @@ Sources and link forms:
   statement-PDF hrefs on `d3nnbamw3dez3b.cloudfront.net/documents/…`;
   the PDF href IS the methodUrl. The listing is a ROLLING window, so
   pre-window waves (Nov 2025 and earlier) stay unlinked and unstamped
-  rows never overwrite. Commissioned waves (Australia Institute
-  2025-10-30, 2026-03-19) file no statement.
+  rows never overwrite. The commissioned wave (Australia Institute
+  2026-03-19) files no statement.
 - **Newspoll** — Pyxis MIGRATED CMS around the 2026-01 wave:
   pyxispolling.com/apc/ is now JS-rendered from a PUBLIC collection
   JSON API — `https://pyxispolling.com/api.php/collection/6909661a09b83573fd004fe4/items?limit=200&order=columns.date_DESC`

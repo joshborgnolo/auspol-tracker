@@ -2334,13 +2334,14 @@
       "methodUrl": "https://essentialreport.com.au/wp-content/uploads/2025/10/Essential-Report-Disclosure-Statement-29_10_25-Full-Questionnaire.pdf"
     },
     {
-      "date": "2025-10-30",
-      "published": "2025-10-30T17:34",
-      "dateStart": "2025-10-23",
-      "pollster": "YouGov",
-      "noAgg": "combined",
-      "client": "Australia Inst.",
+      "date": "2025-10-29",
+      "published": "2025-11-04T09:38",
+      "dateStart": "2025-09-25",
+      "pollster": "YouGov (pooled)",
+      "client": "—",
       "sample": 4578,
+      "sampleEff": 3113,
+      "undecided": 8,
       "alp": 33,
       "lnp": 27,
       "grn": 12,
@@ -2349,8 +2350,7 @@
       "oth": 8,
       "tpp_alp": 56,
       "tpp_lnp": 44,
-      "url": "https://x.com/AnalyseDis/status/1985476608057356648",
-      "releaseUrl": "https://cdn.australiainstitute.org.au/2025/11/18020544/Aus-Institute-Poll-on-US-Oct25-summary-30102025.pdf"
+      "url": "https://x.com/AnalyseDis/status/1985476608057356648"
     },
     {
       "date": "2025-10-30",
@@ -3824,7 +3824,7 @@
       "dateStart": "2026-03-06",
       "pollster": "RedBridge/Accent",
       "noAgg": "shifts",
-      "client": "—",
+      "client": "AFR",
       "sample": 5563,
       "sampleEff": 4614,
       "alp": null,
@@ -5356,7 +5356,7 @@
       "published": "2026-07-27T07:10",
       "dateStart": "2026-05-27",
       "pollster": "DemosAU (MRP)",
-      "client": "—",
+      "client": "Capital Brief",
       "sample": 9343,
       "alp": 26,
       "lnp": 21,
@@ -6260,7 +6260,7 @@
       "dateStart": "2026-08-04",
       "published": "2026-10-12T08:57",
       "pollster": "DemosAU (MRP)",
-      "client": "—",
+      "client": "Capital Brief",
       "sample": 9740,
       "alp": 27,
       "lnp": 22,
@@ -7064,7 +7064,7 @@
       "published": "2026-12-17T05:00",
       "dateStart": "2026-10-13",
       "pollster": "DemosAU (MRP)",
-      "client": "—",
+      "client": "Capital Brief",
       "sample": 7874,
       "alp": 25,
       "lnp": 24,
@@ -7486,8 +7486,8 @@
       "extra": null
     },
     {
-      "date": "2025-10-30",
-      "firm": "YouGov",
+      "date": "2025-10-29",
+      "firm": "YouGov (pooled)",
       "alb": 51,
       "opp": 26,
       "oppName": "Ley",
@@ -8763,8 +8763,8 @@
       }
     },
     {
-      "date": "2025-10-30",
-      "firm": "YouGov",
+      "date": "2025-10-29",
+      "firm": "YouGov (pooled)",
       "alb": -3,
       "opp": -22,
       "oppName": "Ley",

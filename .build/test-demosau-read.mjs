@@ -101,7 +101,7 @@ const octReading = { scope: "demosau", fields: {
 } };
 eq("the MRP article says it is one", MRP_TEXT.test(octArt.freeText), true);
 const OCT_ROW = { date: "2026-09-30", dateStart: "2026-08-01", published: "2026-10-12T08:57", pollster: "DemosAU (MRP)",
-  client: "—", sample: 9740, alp: 27, lnp: 22, grn: 13, onp: 26, ind: 12, oth: null, tpp_alp: null, tpp_lnp: null,
+  client: "Capital Brief", sample: 9740, alp: 27, lnp: 22, grn: 13, onp: 26, ind: 12, oth: null, tpp_alp: null, tpp_lnp: null,
   url: OCT_URL, fieldworkPending: true };
 const plan = (reading, paras, art, rows, lastDay) => planCapitalBrief({ reading, paras, art, rows, lastDay });
 eq("12 Oct MRP files as DemosAU (MRP), reconciled with the July MRP, window = the stated months",

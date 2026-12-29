@@ -144,6 +144,11 @@ export const MAX_WIKI_ADDS = 4; // fortnightly series: >4 new fallback waves in 
    while News24's article and embeds say 8 Dec. */
 export const WITNESS_DATE_FIX = { "2026-08-10": "2026-08-11", "2026-09-21": "2026-09-22" };
 export const WITNESS_START_FIX = { "2026-12-08": "2026-12-07" };
+/* Wikipedia lists YouGov's pool of 25 September to 29 October 2025 (n = 4,578) as an Australia Institute poll of
+   23–30 October. It is on file as "YouGov (pooled)", so a wave with a pool's sample and primaries is that pool under
+   whatever dates and client a witness gives it, and is never filed as a poll. healer.mjs asks too. */
+export const isPooledRelease = (polls, w) => polls.some((p) => p.pollster === "YouGov (pooled)" && p.sample === w.sample
+  && ["alp", "lnp", "grn", "onp"].every((k) => p[k] === (w.vi ?? w)[k]));
 const canonWaveDate = (d) => WITNESS_DATE_FIX[d] ?? d;
 export const canonWaveStart = (d) => WITNESS_START_FIX[d] ?? d;
 const NEWS24_FILE = process.env.N24_NEWS24_FILE ?? null;
@@ -1433,7 +1438,7 @@ try {
     const pulse = await pulseWaves(D, waves, pulseNotes, status.warnings);
     for (const n of pulseNotes) console.error(`N24_NOTE ${n}`);
     status.fallback.pulse = pulse.map((w) => w.date);
-    waves = [...waves, ...pulse];
+    waves = [...waves, ...pulse].filter((w) => !isPooledRelease(D.polls, w));
     // same witness-date canonicalisation as the RSS lane — Wikipedia and the
     // Pulse page both still carry the wave's unrevised window
     for (const w of waves) {

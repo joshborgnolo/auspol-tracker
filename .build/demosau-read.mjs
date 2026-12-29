@@ -213,9 +213,10 @@ export function planCapitalBrief({ reading, paras, art, rows, lastDay }) {
     if (span < 1 || span > 120) return { prompt: `MRP fieldwork ${win.dateStart}..${win.date} is outside 1–120 days` };
     if (rows.some((r) => r.pollster === "DemosAU (MRP)" && Math.abs(daysBetween(r.date, win.date)) <= 10))
       return { prompt: `a DemosAU (MRP) row already sits within 10 days of ${win.date}` };
-    // client as the MRP reports print it ("Self-initiated"), like the other MRP rows
+    // Capital Brief until the report lands: its statements for the July, September and December 2026 MRPs say "in
+    // association with Capital Brief". extract-demosau.mjs then files what the new statement says.
     return { row: { date: win.date, dateStart: win.dateStart, published: art.published, pollster: "DemosAU (MRP)",
-      client: "—", sample, ...vi, url: art.url, ...(win.exact ? {} : { fieldworkPending: true }), ...pending } };
+      client: "Capital Brief", sample, ...vi, url: art.url, ...(win.exact ? {} : { fieldworkPending: true }), ...pending } };
   }
   const first = checks[0];
   const after = lastDay ? daysBetween(lastDay, day) : Infinity;

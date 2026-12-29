@@ -73,7 +73,7 @@ const CYCLE_START = "2025-05-03";
 // tracker does not follow is not a gap, so anything unmapped is ignored rather
 // than reported: the point is to find polls we MEANT to have.
 const HOUSE = {
-  "yougov": ["YouGov", "YouGov (MRP)"],
+  "yougov": ["YouGov", "YouGov (MRP)", "YouGov (pooled)"],   // Wikipedia lists the pool of Sep–Oct 2025 as a poll of 23–30 October
   "roy morgan": ["Roy Morgan", "Roy Morgan (SMS)"],
   "newspoll": ["Newspoll"],
   "resolve": ["Resolve"],

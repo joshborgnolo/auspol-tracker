@@ -3,6 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fieldTbcUrl } from "../newtracker/field-tbc.mjs";
 import { linkName } from "../shared/ledger-links.mjs";
+import { clientLabel } from "../poll-client.mjs";
 import { sourcesFor } from "../poll-source-links.mjs";
 import {
   ROOT, JUR, POLLS, NO_AGG_HOUSES, noAggPoll, noAggNoteFor, PROVISIONAL_APPR, mx, ymOf, dayOf, LATEST_ISO, fwLabel, fmidIso,
@@ -215,8 +216,9 @@ export const individualPolls = POLLS.map((p) => {
        its mid IS its released day */
     ...(p.dateStart ? { fmid: fmidIso(p.dateStart, p.date), mid: midMs(p) } : {}),
     // the commissioning publisher, exactly as the Latest-polls table shows
-    // it – "Self-published" where the wave reported under no client
-    client: p.client && p.client !== "—" ? p.client : "Self-published",
+    // it: "Self-published" where a source shows there was no client, and null
+    // ("publisher not stated") where the row records none (poll-client.mjs)
+    client: clientLabel(p.client),
     /* the house's own published effective n, where one was published in the
        house's APC methodology statement. Houses that publish none get no field at all
        and a "—" in the views; the estimator's derived weighting n is
@@ -228,7 +230,7 @@ export const individualPolls = POLLS.map((p) => {
     ...(noAggPoll(p) ? { noAgg: true, noAggWhy: noAggNoteFor(p) } : {}),
     /* the house-level exclusion apart from noAgg's row-level one: apprAgg
        and the 3PP aggregates skip NO_AGG_HOUSES only, so row-level out rows
-       (a combined wave, an MRP) DO count there - the leadership charts draw
+       (an MRP) DO count there - the leadership charts draw
        their dots at that altitude */
     ...(NO_AGG_HOUSES.has(p.pollster) ? { noAggHouse: true } : {}),
     /* When the wave was PUBLISHED, where the cited release says so. The

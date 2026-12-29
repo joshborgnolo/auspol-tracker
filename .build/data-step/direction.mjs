@@ -3,6 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fitDirection, FORMAT as DIR_FORMAT, leanHouse as dirLeanHouse, mean as dmean, quant as dquant } from "../newtracker/direction-model.mjs";
 import { HOUSE_RENAMES } from "../newtracker/house-renames.mjs";
+import { clientLabel, NO_CLIENT, SELF_PUBLISHED } from "../poll-client.mjs";
 import {
   ROOT, D, JUR, POLLS, appr, FAV_FIRMS, canonFirm, metricOf, APPR_BY, MNF, mx, dx, ymOf, dayOf, r1, r2, ELECTION, LATEST_ISO, refNow,
   MONTHS, fwLabel, fmidIso,
@@ -451,12 +452,14 @@ export const DIR_BY = new Map();
 }
 
 /* Each house's client as the archive table prints it, off its polls[] rows
-   (latest wave's figure wins); self-published houses fall to the views'
-   "Self-published" wording below. Needed here because a direction-only wave
+   (latest wave's figure wins). OWN_RELEASES are the houses that publish these
+   questions in their own reports; any other house with no client recorded
+   carries none, and the page says the publisher isn't stated. Needed here because a direction-only wave
    has no poll row to copy the label from. */
+const OWN_RELEASES = new Set(["SEC Newgate", "Ipsos", "Morning Consult"]);
 const CLIENT_BY_HOUSE = new Map();
 for (const p of POLLS)
-  if (p.client && p.client !== "—") CLIENT_BY_HOUSE.set(p.pollster, p.client);
+  if (p.client && p.client !== NO_CLIENT) CLIENT_BY_HOUSE.set(p.pollster, p.client);
 
 /* The readings above from waves with no voting-intention poll to join onto,
    as rows of their own for the archive table's direction facet – SEC Newgate,
@@ -498,7 +501,7 @@ export const directionOnlyPolls = [...auxiliaryWaves.values()].map((w) => {
     ...(d.sampleEff != null ? { sampleEff: d.sampleEff } : {}),
     // a one-off commissioned by someone other than the house's usual outlet
     // names its own client on the direction row (Freshwater for GIIA, Aug 2026)
-    client: d.client || CLIENT_BY_HOUSE.get(w.pollster) || "Self-published",
+    client: clientLabel(d.client) || CLIENT_BY_HOUSE.get(w.pollster) || (OWN_RELEASES.has(w.pollster) ? SELF_PUBLISHED : null),
     p: {}, appr: buildAppr(w.date, w.pollster), chg: null,
     ...(d.right != null ? { dir: DIR_BY.get(w.date + "|" + w.pollster) } : {}),
   };
