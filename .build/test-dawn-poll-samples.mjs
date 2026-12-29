@@ -19,7 +19,7 @@ const renderRow = template.slice(start, end).replace(/^function rowMarkup/, "row
   const ctx = vm.createContext({
     F: "primary", esc: String, nameOf: (p) => p.h, runBy: () => null, sampleMarkup: (p) => Number(p.n).toLocaleString("en-AU") + " D",
     facetSample: (p) => ({ sample: p.n, sampleEff: p.se }),
-    dateCells: () => ({ mobile: "8–15 Dec", main: "", sub: "" }), resultCells: () => "", effTxt: (p) => hidePreApcEffective(p) ? "" : p.se != null ? "eff. " + p.se.toLocaleString("en-AU") : "eff. undisclosed", effWord: () => "TBC", hidePreApcEffective,
+    dateCells: () => ({ mobile: "8–15 Dec", main: "", sub: "" }), resultCells: () => "", effTxt: (p) => hidePreApcEffective(p) ? "" : p.se != null ? "eff. " + p.se.toLocaleString("en-AU") : "eff. unreported", effWord: () => "TBC", hidePreApcEffective,
   });
   vm.runInContext(renderRow, ctx);
   // who ran a Newspoll rides the row (owner's call, 20 Dec 2026): the real helper, not a stub
@@ -42,8 +42,8 @@ const renderRow = template.slice(start, end).replace(/^function rowMarkup/, "row
   assert.equal(short({ k: "n", h: "YouGov", n: 1504, se: 1051 }), ",&ensp;n 1,504 D (eff. 1,051)", "an effective figure follows the raw sample and basis");
   assert.equal(short({ k: "tbc", h: "YouGov", n: 1504, eb: "TBC" }), ",&ensp;n 1,504 D (eff. TBC)", "TBC rides the phone row");
   assert.equal(short({ k: "missing", h: "Essential", eb: "missing" }), ",&ensp;(eff. missing)", "missing appears even when no raw n is stated");
-  assert.equal(short({ k: "undisclosed", h: "Roy Morgan", n: 1504 }), ",&ensp;n 1,504 D", "a plain undisclosed effective sample stays out");
-  assert.equal(short({ k: "unknown", h: "Essential", n: 1000, ns: 1 }), ",&ensp;n 1,000 D (sample undisclosed)", "raw-sample disclosure does not turn into eff. undisclosed");
+  assert.equal(short({ k: "unreported", h: "Roy Morgan", n: 1504 }), ",&ensp;n 1,504 D", "a plain unreported effective sample stays out");
+  assert.equal(short({ k: "unknown", h: "Essential", n: 1000, ns: 1 }), ",&ensp;n 1,000 D (sample unreported)", "raw-sample disclosure does not turn into eff. unreported");
   assert.equal(short({ k: "unreported", h: "Newspoll", n: null, sampleUnreported: true }), ",&ensp;Unreported", "the compact row distinguishes an affirmatively unreported sample from an em dash");
   const preCode = { k: "pre-code", h: "Essential", d: "2021-05-10", n: 1100, se: 1000 };
   assert.ok(hidePreApcEffective(preCode), "the pre-code cutoff suppresses even a stored effective n unless explicitly excepted");
@@ -112,8 +112,8 @@ try {
         assert.ok(row.text.endsWith(want), `${width}px ${row.k}: ${row.text} ends with ${want}`);
         effNumbers++;
       } else if (p.eb === "TBC" || p.eb === "missing") assert.ok(row.text.endsWith(` (eff. ${p.eb})`), `${width}px ${row.k}: ${p.eb} is shown`);
-      else assert.doesNotMatch(row.text, /eff\./, `${width}px ${row.k}: undisclosed effective sample is not shown`);
-      assert.doesNotMatch(row.text, /eff\. undisclosed/, `${width}px ${row.k}: eff. undisclosed never appears`);
+      else assert.doesNotMatch(row.text, /eff\./, `${width}px ${row.k}: unreported effective sample is not shown`);
+      assert.doesNotMatch(row.text, /eff\. unreported/, `${width}px ${row.k}: eff. unreported never appears`);
     }
     assert.ok(known > 5 && effNumbers > 0, "live polls exercise the phone formatter, including effective figures");
     const undecidedCaptions = await page.$$eval("#list .basis .readout", (els) => els.filter((el) => el.querySelector(".basis-long")?.textContent.startsWith("4% undecided")).map((el) => {
@@ -126,7 +126,7 @@ try {
     assert.ok(undecidedCaptions.every((row) => row.display === "inline" && !row.detached),
       `${width}px: inline undecided ranges leave no separate line`);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${width}px: added effective samples cause no document overflow`);
-    console.log(`PASS: Dawn phone poll rows — ${width}px, effective figures, TBC/missing and undisclosed states`);
+    console.log(`PASS: Dawn phone poll rows — ${width}px, effective figures, TBC/missing and unreported states`);
   }
   await page.setViewport({ width: 1280, height: 900 });
   await page.select("#cycle", "2001");

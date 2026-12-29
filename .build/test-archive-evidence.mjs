@@ -46,7 +46,7 @@ const subgroupSizes = (input) => vm.runInNewContext(`const p=input,DEMO_GROUPS=[
 ${subgroupSizeSource}
 n;`, { input });
 assert.equal(JSON.stringify(subgroupSizes({ sample: null, sampleEff: null, samplePending: true })), JSON.stringify([null, null]), "pending samples cannot manufacture numerical subgroup sizes");
-assert.equal(JSON.stringify(subgroupSizes({ sample: null, sampleEff: null })), JSON.stringify([null, null]), "an undisclosed sample does not fall back to 1,200");
+assert.equal(JSON.stringify(subgroupSizes({ sample: null, sampleEff: null })), JSON.stringify([null, null]), "an unreported sample does not fall back to 1,200");
 const rawYouGov = readJson("data/polls.json").polls.find((p) => p.pollster === "YouGov" && p.date === "2026-12-15");
 assert(rawYouGov.sample > 0, "the latest YouGov sample is explicitly disclosed upstream");
 assert.equal(latestYouGov.n, rawYouGov.sample, "the rendered sample matches the canonical wave record");

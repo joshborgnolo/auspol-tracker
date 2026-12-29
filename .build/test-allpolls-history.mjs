@@ -886,7 +886,7 @@ try {
     const text = await page.$eval("tr.poll", (e) => e.textContent);
     assert(!text.includes("undefined") && !text.includes("NaN"), `${f} renders coherent historical values`);
     if (f === "demographics") assert(/[+−−-]/.test(text), "historical subgroup gaps draw their stored values");
-    if (f === "confidence") assert(!/eff\. undisclosed/.test(await page.$eval("tr.poll td.sample", (e) => e.textContent)), "confidence does not invent an effective-sample label");
+    if (f === "confidence") assert(!/eff\. unreported/.test(await page.$eval("tr.poll td.sample", (e) => e.textContent)), "confidence does not invent an effective-sample label");
     if (f === "leaders") {
       const pair = await ppmPartyPair("2022|leader|Newspoll|2025-05-01|");
       assert.deepEqual(pair.values, ["51", "35"], "the May 2025 preferred-PM shares remain verbatim");
@@ -1070,7 +1070,7 @@ try {
   assert(latestConfidence.includes("December 2026"), "the confidence all-view starts with the latest December 2026 reading: " + latestConfidence.slice(0, 240));
   assert(latestConfidence.includes("ANZ–Roy Morgan"), "the latest live confidence release remains first");
   assert(!(await page.$eval("#count", (e) => e.textContent)).includes("–") && /releases$/.test(await page.$eval("#count", (e) => e.textContent.trim())), "the confidence ledger has a populated release count");
-  assert(!(await page.$eval("#list", (e) => e.textContent)).includes("eff. undisclosed"), "confidence sample cells never use the effective-sample abbreviation");
+  assert(!(await page.$eval("#list", (e) => e.textContent)).includes("eff. unreported"), "confidence sample cells never use the effective-sample abbreviation");
   assert(!(await page.$eval("#list", (e) => e.textContent)).includes("ACCI"), "roy Morgan business confidence is not relabelled ACCI");
   await page.$eval("#tabs button[data-f=twopp]", (b) => b.click());
   await page.waitForFunction(() => document.querySelector("#list .headings").textContent.includes("Lean") && !document.querySelector("#list").textContent.includes("Loading historical"));
@@ -1083,7 +1083,7 @@ try {
   assert.equal(await page.$eval("#method-key", (e) => e.textContent), "Share ranking each party as best on key issues, expressed in terms of the winning party’s lead on its runner-up");
   await page.$eval("#tabs button[data-f=confidence]", (b) => b.click());
   await page.waitForFunction(() => document.body.dataset.f === "confidence");
-  assert(await page.$$eval("tr.poll td.sample", (cells) => cells.every((c) => !c.textContent.includes("eff. undisclosed"))), "current confidence omits empty effective-sample labels");
+  assert(await page.$$eval("tr.poll td.sample", (cells) => cells.every((c) => !c.textContent.includes("eff. unreported"))), "current confidence omits empty effective-sample labels");
   await page.$eval("#tabs button[data-f=primary]", (b) => b.click());
   await page.waitForFunction(() => !document.querySelector("#vote-mode").hidden, "current term keeps its intention/consideration toggle");
   await page.$eval("#tabs button[data-f=demographics]", (b) => b.click());

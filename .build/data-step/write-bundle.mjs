@@ -404,7 +404,8 @@ window.AUSPOL = (function () {
   const pollBases = ${steady(pollBases)};
   /* samples the release didn't state, filed at the house's usual count
      (polls.json sampleNotStated): "date|pollster" keys; the tables print
-     "~" before them and "sample undisclosed" beside them (user call 2026-12-07) */
+     "~" before them and "sample unreported" beside them (user calls 2026-12-07, and
+     2026-12-29 for the word) */
   const sampleNotStated = new Set(${steady([...SAMPLE_NOT_STATED])});
   const notStated = (p) => !!p && (p.sampleNotStated || sampleNotStated.has((p.released ?? p.date) + "|" + p.pollster));
   /* a sample as the tables print it: "1,500 D" - the count, then what the
@@ -422,7 +423,7 @@ window.AUSPOL = (function () {
     if (v == null) return null;
     const b = pollBaseOf(p.pollster, facet, p);
     const ns = notStated(p);
-    return (ns ? "~" : "") + (+v).toLocaleString() + (b ? "\u00a0" + b : "") + (ns ? " (sample undisclosed)" : "");
+    return (ns ? "~" : "") + (+v).toLocaleString() + (b ? "\u00a0" + b : "") + (ns ? " (sample unreported)" : "");
   };
   /* the rendered form: the letters set in small caps (.rd-smc, user call
      2026-11-20). facet "twopp" picks a house's two-party base where it has
@@ -432,7 +433,7 @@ window.AUSPOL = (function () {
     if (v == null) return null;
     const b = pollBaseOf(p.pollster, facet, p), R = window.React;
     const n = (notStated(p) ? "~" : "") + (+v).toLocaleString();
-    const ns = !noMark && notStated(p) ? R.createElement("span", { className: "rd-ns", title: "The release discloses no sample: " + p.pollster + "’s usual count" }, " sample undisclosed") : null;
+    const ns = !noMark && notStated(p) ? R.createElement("span", { className: "rd-ns", title: "The release reports no sample: " + p.pollster + "’s usual count" }, " sample unreported") : null;
     return b || ns ? R.createElement(R.Fragment, null, n, b ? "\u00a0" : null, b ? R.createElement("span", { className: "rd-smc" }, b) : null, ns) : n;
   };
   const pollsterTable = ${steady(pollsterTable)};
