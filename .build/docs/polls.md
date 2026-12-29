@@ -40,9 +40,17 @@ On big screens the table says "No client" or "Client not stated" under the polls
 be; a row with a flag ("Tasmania only") takes it on the flag's line, so that no row grows.
 A past term's poll takes its client from `data/poll-eras.json` (periods) and `data/poll-wave-facts.json` (single polls); it
 says "No client" where a source there shows there was none and stays blank where nothing settles it.
-A poll with no client that an outlet ran first also carries `publisher`, and reads "published by Capital Brief … with no
-client". Direction-only, issues-only, and past-term polls published by the pollster say only that: nobody has checked
-each for a client (`nc` in the page's data is set for this term's voting polls alone).
+A poll with no client that an outlet ran first also carries `publisher`, and reads "published by Capital Brief, with no
+client". Direction-only and issues-only polls published by the pollster say only that: nobody has checked
+each for a client (they carry no `nc` in the page's data).
+
+Where the only source for a pollster's own poll is one of its people's accounts, name them: `"publisherPerson": "Amir Daftari"`
+beside `"client": "—"`, a name with no title. The poll then says "published by YouGov’s Amir Daftari". Leave the field off
+where the firm released the poll or filed a statement for it, as YouGov did for the poll of 30 September 2025 that he also
+posted. The build stops if the field sits beside a named client.
+
+An opened poll prints the time in `published` to the minute ("9:38 am"; "5 pm" on the hour), so file the release's own
+time. If you only know the day, store the day: never a report's time, a later edit's, or the updater's.
 
 Never file `"—"` for a client you couldn't find. An outlet reporting a poll isn't proof that it was the client: look for
 the methodology statement's "Client commissioning the research", or whose name is on the report. DemosAU's MRP of

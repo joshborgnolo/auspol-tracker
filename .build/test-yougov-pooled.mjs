@@ -16,7 +16,7 @@ const D = json("data/polls.json");
 /* the store: one release, as posted */
 const rows = D.polls.filter((p) => p.pollster === HOUSE);
 assert.equal(rows.length, 1, "one pooled YouGov release; a second needs its own note in NO_AGG_NOTE, which names this one's dates");
-assert.deepEqual(rows[0], { date: DAY, published: "2025-11-04T09:38", dateStart: "2025-09-25", pollster: HOUSE, client: rows[0].client,
+assert.deepEqual(rows[0], { date: DAY, published: "2025-11-04T09:38", dateStart: "2025-09-25", pollster: HOUSE, client: "—", publisherPerson: "Amir Daftari",
   sample: 4578, sampleEff: 3113, undecided: 8, alp: 33, lnp: 27, grn: 12, onp: 13, ind: 7, oth: 8, tpp_alp: 56, tpp_lnp: 44,
   url: "https://x.com/AnalyseDis/status/1985476608057356648" });
 for (const k of ["approval", "ppm"]) assert.equal(D[k].filter((r) => r.firm === HOUSE && r.date === DAY).length, 1, `${k}: keyed to the pool`);
@@ -41,7 +41,10 @@ assert.ok(!fs.readFileSync(path.join(ROOT, A, "dawn-leaders.json"), "utf8").incl
 assert.ok(!json(A + "dawn-next.json").pollCadence.some((c) => c.pollster === HOUSE), "no next release is expected of it");
 
 const { pollHeading } = await import("./dawn/poll-heading.mjs");
-assert.match(pollHeading(live[0]), /^Conducted on 25 Sep–29 Oct .*published by YouGov on Tue 4 Nov, 9 am, with no client\.$/, "the firm published it, not its series");
+assert.match(pollHeading(live[0]), /^Conducted on 25 Sep–29 Oct .*published by YouGov’s Amir Daftari, with no client, on Tue 4 Nov, 9:38 am\.$/, "only his own post put it out, at 9:38 am");
+const own = json(A + "dawn-polls.json").polls.find((q) => q.h === "YouGov" && q.d === "2025-09-30");
+assert.match(pollHeading(own), /published by YouGov, with no client, on Tue 30 Sep, 9:39 am\.$/, "September's has a statement YouGov filed, so the firm is named alone");
+assert.equal(json("data/polls.json").polls.filter((p) => p.publisherPerson).length, 1, "nobody else is credited by name");
 
 /* the Australia Institute's own survey keeps its dates, sample and report on the public opinion page */
 const inst = json("data/ausinst-one-offs.json").entries.filter((e) => e.waveDate === "2025-10-30");

@@ -335,6 +335,7 @@ if (!JUR && PRIMM && TPM) {
       if (q.client) o.c = q.client;
       if (q.noClient != null) o.nc = q.noClient ? 1 : 0;   // no client, or none recorded: this term's voting polls alone say
       if (q.published) o.pub = q.published;
+      if (q.publisherPerson) o.pubBy = q.publisherPerson;
       if (q.sample != null) o.n = q.sample;
       if (q.sample != null && SAMPLE_NOT_STATED.has(q.released + "|" + q.pollster)) o.ns = 1;
       if (q.sampleEff != null) o.se = q.sampleEff;

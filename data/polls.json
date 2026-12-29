@@ -2339,6 +2339,7 @@
       "dateStart": "2025-09-25",
       "pollster": "YouGov (pooled)",
       "client": "—",
+      "publisherPerson": "Amir Daftari",
       "sample": 4578,
       "sampleEff": 3113,
       "undecided": 8,

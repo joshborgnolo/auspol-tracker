@@ -4,13 +4,14 @@ const MONTH = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "O
 const DAY = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], N = v => Number(v).toLocaleString("en-AU");
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const client = name => /^the /i.test(name) || BARE[name] ? name : "the " + name;
+/* when it was published, to the minute on file; a stamp on the hour reads "5 pm" (owner's call, 29 Dec 2026) */
 const out = stamp => {
   if (!stamp) return null;
   const d = new Date(String(stamp).slice(0, 10) + "T00:00:00Z");
   if (Number.isNaN(d.getTime())) return null;
   let s = DAY[d.getUTCDay()] + " " + d.getUTCDate() + " " + MONTH[d.getUTCMonth()];
-  const m = /T(\d{2}):/.exec(stamp);
-  if (m) s += ", " + (Number(m[1]) % 12 || 12) + (Number(m[1]) < 12 ? " am" : " pm");
+  const m = /T(\d{2}):(\d{2})/.exec(stamp);
+  if (m) s += ", " + (Number(m[1]) % 12 || 12) + (m[2] === "00" ? "" : ":" + m[2]) + (Number(m[1]) < 12 ? " am" : " pm");
   return s;
 };
 
@@ -94,7 +95,8 @@ export function effWord(p) {
 
 /* The main ledger's rdPollHead, over Dawn's schema. An effective sample is
    shown only when the house publishes it. A firm publishes its own poll, not
-   one of its series: "by YouGov", not "by YouGov (pooled)". */
+   one of its series: "by YouGov", not "by YouGov (pooled)". Where only one of its people put the poll out,
+   that person is named with it: "by YouGov’s Amir Daftari". */
 export function pollHeading(p) {
   let sample = "an unpublished sample";
   if (p.n != null) {
@@ -105,9 +107,10 @@ export function pollHeading(p) {
   const self = p.conf || (p.c && /^self/i.test(p.c));
   const when = out(p.pub), on = when ? " on " + when : "";
   /* who it was for, in Josh's three wordings (29 Dec 2026): the client or publisher by name; "with no client" where a
-     source shows there was none (nc 1); "client not stated" where nobody has recorded one. The date sits by "published". */
+     source shows there was none (nc 1); "client not stated" where nobody has recorded one. The date comes last, as in
+     the sentence he approved: "published by YouGov's Amir Daftari, with no client, on Tue 4 Nov, 9:38 am." */
   const by = !p.c && !p.conf ? (when ? "published" + on + ", " : "") + "client not stated"
-    : (!self && COMMISSIONED[p.c] ? "commissioned by " : "published by ") + (self ? houseName(p.h, p.d).replace(/ \((pooled|MRP|SMS)\)$/, "") : client(p.c)) + on + (p.nc ? ", with no client" : "");
+    : (!self && COMMISSIONED[p.c] ? "commissioned by " : "published by ") + (self ? houseName(p.h, p.d).replace(/ \((pooled|MRP|SMS)\)$/, "") + (p.pubBy ? "’s " + p.pubBy : "") : client(p.c)) + (p.nc ? ", with no client" + (on && ",") : "") + on;
   const field = p.tbc ? "dates TBC" : esc(p.f || (Number(p.d.slice(8, 10)) + " " + MONTH[Number(p.d.slice(5, 7)) - 1]));
   return `Conducted on ${field} from ${sample}, ${esc(by)}.`;
 }

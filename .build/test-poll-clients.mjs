@@ -20,10 +20,10 @@ const PUB = { pub: "2026-11-09T09:13" };
 for (const missing of [null, undefined, ""]) {
   assert.equal(clientLabel(missing), null, "a client nobody recorded stays unrecorded");
   assert.match(says(missing), /, client not stated\.$/, "and reads so");
-  assert.match(says(missing, undefined, PUB), /, published on Mon 9 Nov, 9 am, client not stated\.$/);
+  assert.match(says(missing, undefined, PUB), /, published on Mon 9 Nov, 9:13 am, client not stated\.$/);
 }
 assert.match(says(NO_CLIENT), /, published by Spectre Strategy, with no client\.$/, "a pollster's own poll names the pollster");
-assert.match(says(NO_CLIENT, undefined, PUB), /, published by Spectre Strategy on Mon 9 Nov, 9 am, with no client\.$/, "the date stays beside the publisher");
+assert.match(says(NO_CLIENT, undefined, PUB), /, published by Spectre Strategy, with no client, on Mon 9 Nov, 9:13 am\.$/, "the date comes last");
 assert.match(says(NO_CLIENT, "DemosAU (MRP)", { publisher: "Capital Brief" }), /, published by Capital Brief, with no client\.$/, "publisher and client are held apart");
 assert.match(pollHeading({ h: "Ipsos", d: "2026-11-17", n: 1000, c: SELF_PUBLISHED }), /, published by Ipsos\.$/, "a row nobody checked doesn't claim there was no client");
 assert.match(says("Capital Brief", "DemosAU (MRP)"), /, published by Capital Brief\.$/);

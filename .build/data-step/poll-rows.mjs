@@ -240,6 +240,8 @@ export const individualPolls = POLLS.map((p) => {
        whole, clock and all, so the view can print the hour beside the date and
        fall back honestly where no release recorded one. */
     ...(p.published ? { published: p.published } : {}),
+    // the person who put it out, where the pollster itself didn't
+    ...(p.publisherPerson ? { publisherPerson: p.publisherPerson } : {}),
     ...(undecidedOf(p) ? { undecided: undecidedOf(p).v, undecidedBasis: undecidedOf(p).basis } : {}),
     /* A separate per-poll display basis from undecidedOf: RedBridge's
        all-voters [solid, soft, verySoft] triple, or Spectre's two-way
