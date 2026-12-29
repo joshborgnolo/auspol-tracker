@@ -226,7 +226,9 @@ const leakedModes = rows.filter((r) => /^(phone-|mixed:|online$|face-to-face$)/.
 assert.equal(leakedModes.length, 0, `survey_mode holds words, never archive codes: ${leakedModes.map((r) => `${r.series} ${r.house} ${r.end}: ${r.survey_mode}`).join("; ")}`);
 assert.ok(!rows.some((r) => /^(Morgan|Roy Morgan)$/.test(r.house) && r.series === "past cycle" && r.end < "1996" && r.weighting), "no source states Morgan's early weighting");
 const early1995 = rows.filter((r) => /Morgan/.test(r.house) && r.end > "1995-01-01" && r.end < "1995-06-30");
-assert.ok(early1995.length && early1995.every((r) => r.client === ""), "a client no source establishes stays blank");
+assert.ok(early1995.length && early1995.every((r) => r.client === "The Bulletin"), "The Bulletin took Morgan's polls back in January 1995 (b58bd7baf has the report)");
+const late1998 = rows.filter((r) => /Morgan/.test(r.house) && r.end > "1998-07-03" && r.end < "1998-10-03");
+assert.ok(late1998.length > 9 && late1998.every((r) => r.client === ""), "a client no source establishes stays blank: July 1998 to that year's election");
 const earlyEssential = rows.find((r) => r.house === "Essential" && r.end < "2009-01-01");
 assert.ok(earlyEssential && earlyEssential.client === "—", "Essential's director: polling that no one has paid for");
 const dated = rows.filter((r) => !r.date_approx);
