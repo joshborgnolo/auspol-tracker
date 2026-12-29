@@ -1363,7 +1363,7 @@ function undecided(p){
   if(p.h==='AES')return 'Informal/non-voter share unreported, excluded';
   if(p.u?.label==='TBC')return 'TBC';
   if(p.u?.label==='not allowed'||p.b==='F')return /^Resolve(?: \(|$)/.test(p.h||'')?'0%, forced choice':'Forced choice';
-  if(!p.u)return 'Unreported';
+  if(!p.u)return p.b==='D'?'Share unreported, excluded':'Unreported';
   const share=p.u.v==null?'Share unreported':num(p.u.v)+'%';
   return share+', '+p.u.label;
 }

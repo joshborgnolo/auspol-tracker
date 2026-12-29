@@ -1224,6 +1224,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   eq(undecidedFor({ h: "Another house", b: "F", u: { v: 0, label: "not allowed" } }), "Forced choice", "the Resolve wording change does not leak to other houses");
   eq(undecidedFor({ h: "AES" }), "Informal/non-voter share unreported, excluded", "AES reports its unreported informal and non-voter share instead of an undecided treatment");
   eq(undecidedFor({}), "Unreported", "an unreported undecided value is unchanged");
+  eq(undecidedFor({ b: "D" }), "Share unreported, excluded", "a decided-only base names the exclusion in the compact cell");
   eq(undecidedFor({ u: { v: null, label: "excluded" } }), "Share unreported, excluded", "a known basis whose share is unreported uses a comma");
   eq(undecidedFor({ u: { v: 5, label: "included" } }), "5%, included", "a known included share takes a comma before its basis");
   eq(undecidedFor({ u: { v: 6.5, label: "excluded" } }), "6.5%, excluded", "a known excluded share takes a comma before its basis");
@@ -1290,6 +1291,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   eq(phraseFor({ u: { label: "TBC" } }), "Undecided TBC", "phones: pending");
   ok(!ph.includes("Undecided · "), "no 'Undecided ·' label is left on the polls page");
   const PL = JSON.parse(ph.match(/<script id="polls-data" type="application\/json">([\s\S]*?)<\/script>/)[1]).polls;
+  eq(undecidedFor(PL.find((q) => q.k === "yougov-2026-10-20")), "Share unreported, excluded", "the YouGov row's compact cell names its decided-only basis");
   eq(phraseFor(PL.find((q) => q.k === "yougov-2026-10-20")), "Undecided excluded, share unreported", "a YouGov row whose statement prints no share names its decided-only basis");
   eq(phraseFor(PL.find((q) => q.k === "yougov-2026-12-15")), "9% undecided excluded", "a YouGov row whose statement prints the share shows it, excluded");
   const pooled = PL.filter((q) => q.h === "Newspoll (pooled)");
