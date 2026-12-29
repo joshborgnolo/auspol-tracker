@@ -21,8 +21,6 @@ def url_of(source):
 
 def weak_rule(r):
     h, f = r["houses"], r["field"]
-    if "Essential" in h and f == "client" and r["from"] == "2013-09-01":
-        return "client rests on a passing retrospective remark"
     if "Resolve" in h and f == "sampling" and "kevinbonham" in str(r["source"]):
         return "undated field guide, and Resolve also telephoned"
 

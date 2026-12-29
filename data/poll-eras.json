@@ -380,6 +380,26 @@
    "source": "https://www.pollbludger.net/2010/03/22/essential-research-56-44-3/"
   },
   {
+   "field": "client",
+   "houses": [
+    "Essential"
+   ],
+   "from": "2007-12-01",
+   "to": "2010-03-21",
+   "value": "—",
+   "source": "https://essentialvision.com.au/polling-to-the-people"
+  },
+  {
+   "field": "client",
+   "houses": [
+    "Essential"
+   ],
+   "from": "2013-09-01",
+   "to": "2017-02-14",
+   "value": "—",
+   "source": "https://press-files.anu.edu.au/downloads/press/p309171/pdf/ch081.pdf ; https://www.essentialvision.com.au/wp-content/uploads/2016/12/Essential-Report_161220.pdf"
+  },
+  {
    "field": "sampling",
    "houses": [
     "Resolve",

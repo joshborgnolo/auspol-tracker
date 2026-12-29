@@ -65,6 +65,12 @@ assert.ok(![...shown.values()].some((q) => q.nc != null), "direction-only and is
   const past = Object.values(json(".build/newtracker/assets/cycle-source.json")).flatMap((c) => c.polls).filter((p) => p.firm !== "Election");
   const morgan = past.filter((p) => p.firm === "Roy Morgan" && p.date > "2013-09-07");
   assert.ok(morgan.length > 190 && morgan.every((p) => p.client === "Self-published"), "Roy Morgan has polled for itself since it left The Bulletin");
+  /* Essential's director, 18 May 2010: "polling that noone has paid for"; Crikey (2010-13) and The Guardian (2017 on) stay named */
+  const essential = (from, to) => [...new Set(past.filter((p) => p.firm === "Essential" && p.date >= from && p.date <= to).map((p) => p.client))];
+  assert.deepEqual(essential("2007-12-01", "2010-03-21"), ["Self-published"]);
+  assert.deepEqual(essential("2010-03-22", "2013-08-31"), ["Crikey"]);
+  assert.deepEqual(essential("2013-09-01", "2017-02-14"), ["Self-published"]);
+  assert.deepEqual(essential("2017-02-15", "2025-05-03"), ["The Guardian"]);
   assert.ok(!past.some((p) => p.client === "—" || /^no client$/i.test(p.client || "")), "one spelling of no client in the past terms");
   assert.ok(read(".build/dawn/template-polls.html").includes("...(/^self.published$/i.test(p.client||'')?{nc:1}:{})"), "and the page turns it into No client");
 }
