@@ -170,6 +170,16 @@ try {
   await page.waitForSelector(october2004);
   assert.equal(await page.$eval(october2004, (row) => row.querySelector(".short-sample").textContent), ",\u2002Unreported", "the real phone row also names the unreported sample");
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "the unreported sample label causes no phone overflow");
+  await page.setViewport({ width: 1280, height: 900 });
+  await page.select("#cycle", "1963");
+  await page.waitForFunction(() => /1966 federal election/.test(document.querySelector(".ref-ledger .month-title")?.textContent || ""));
+  assert.equal(await page.$$eval(".ref-ledger .ref-row td[data-party='DLP']", (els) => els.length), 0, "the main 1966 row has no DLP column when DLP is folded");
+  await page.$eval(".ref-ledger .ref-row", (row) => row.querySelector(".expand").click());
+  await page.waitForSelector("#d-ref:not([hidden])");
+  const detail1966 = await page.$eval("#d-ref", (el) => el.textContent);
+  assert.match(detail1966, /House primary vote by state/);
+  assert.match(detail1966, /DLP/);
+  assert.match(detail1966, /7\.3/, "the expanded 1966 row keeps DLP's national figure");
   assert.deepEqual(errors, [], "no page errors");
 } finally {
   await browser.close();
