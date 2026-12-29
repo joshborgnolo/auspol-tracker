@@ -1800,7 +1800,7 @@ function hayOf(p){
   const dates=[fieldDate(p),p.pub].filter(Boolean).map(date=>[date,monthLabel(date.slice(0,7)),date.length>=10?fdate(date):''].join(' '));
   const series=seriesOf(p);
   /* a renamed house's other names find it; a brand's (Newspoll's) firm names find only the waves that firm ran */
-  return [nameOf(p),printedAs(p),...[p.h,series.name,...(series.brand?[]:series.of)].filter(h=>!/Gallup|second series/.test(h)),runBy(p)||'',p.c||'',p.o||'',p.nc===1?'no client':p.c==null?'client not stated null client':'',p.f||'',...dates,effTxt(p),p.seats&&p.seats.p?'seats seat projection mrp':'',FACETS[F].hay(p)].join(' ').toLowerCase().replace(/[–—]/g,'-');
+  return [nameOf(p),printedAs(p),...[p.h,series.name,...(series.brand?[]:series.of)].filter(h=>!/Gallup|second series/.test(h)),runBy(p)||'',p.c||'',p.o||'',p.nc===1?'no client':p.c==null?'client not stated':'',p.f||'',...dates,effTxt(p),p.seats&&p.seats.p?'seats seat projection mrp':'',FACETS[F].hay(p)].join(' ').toLowerCase().replace(/[–—]/g,'-');
 }
 /* the query, split into terms. The table prints a fieldwork range with an en dash ("21–25 Jun") and readers type
    a hyphen: every dash in the haystack and the query reads as a hyphen, and a dash with spaces on both sides closes
@@ -1851,39 +1851,52 @@ function cycleForYearQuery(value){
   return shared&&(CYCLE==='current'||HISTORY.length)&&!searched(FACETS[F].rows(),searchTerms(value)).length?'all':null;
 }
 const termHit=(term,p,hay)=>yearRangeHit(term,p)??sampleHit(term,p)??hay().includes(term);
-function missingForQuery(phrase,p){
-  const match=/^(null|unknown|unreported|unrecorded) (.+)$/.exec(phrase);
-  if(!match)return;
-  const [,prefix,field]=match,ordinary=prefix!=='unrecorded';
-  switch(field){
-    case 'client':return ordinary?p.c==null:undefined;
-    /* a null outlet can mean no separate outlet was recorded, not that the
-       publisher is unknown; only the technical null and unrecorded names fit */
-    case 'publisher':
-    case 'publication':
-    case 'publication outlet':
-    case 'publishing outlet':
-    case 'outlet':return prefix==='null'||prefix==='unrecorded'?p.o==null:undefined;
-    case 'sample':
-    case 'n':return ordinary?facetSample(p).sample==null:undefined;
-    case 'effective sample':
-    case 'eff n':
-    case 'eff. n':return ordinary?facetSample(p).sampleEff==null:undefined;
-    case 'fieldwork dates':
-    case 'fieldwork date':
-      if(!ordinary)return;
-      if(p.period&&!p.iss?.date&&p.iss?.family!=='aes')return !p.period.label||/^Published /.test(p.period.label);
-      return !fieldDate(p);
-    case 'publication date':return ordinary?!p.pub&&!/^Published /.test(p.period?.label||''):undefined;
-    case 'source':return ordinary?!(p.links||[]).some(l=>l?.href):undefined;
-    case 'primary source':return ordinary?!(p.links||[]).some(l=>l?.href&&['release','cite','archive'].includes(l.k)):undefined;
+/* Searching for what isn't recorded: "unknown sample", alone or with other words ("newspoll unknown sample 2019").
+   Each field has the names it goes by and its test, which agrees with what the page prints for that poll.
+   "unknown", "unreported" and "null" mean the same, and "no" is kept for a known absence: a poll with no client, or one
+   that allowed no undecided answer. The outlet is stored only where it isn't the client, so "null outlet" is every poll
+   with none stored, while "unknown outlet" leaves out those the client or the pollster is known to have published. */
+const selfPublished=p=>p.conf||p.nc===1||/^self/i.test(p.c||'');
+const askedVote=p=>p.t!=null||Object.values(p.p||{}).some(v=>v!=null);
+const noUndecided=p=>p.u?.label==='not allowed'||p.b==='F';
+const methodLacks=key=>p=>!methodFor(p).m?.[key];
+const MISSING=[
+  {names:['client'],test:p=>p.c==null,none:p=>p.nc===1},
+  {names:['outlet','publisher','publication','publication outlet','publishing outlet'],stored:p=>p.o==null,
+    test:p=>p.o==null&&!selfPublished(p)&&(p.c==null||!!NOT_OUTLETS[p.c])},
+  {names:['sample','sample size','n'],test:p=>!!p.ns||facetSample(p).sample==null},
+  {names:['effective sample','effective sample size','eff n','eff. n'],test:p=>!!p.ns||facetSample(p).sampleEff==null},
+  {names:['undecided','undecideds','undecided share'],none:p=>askedVote(p)&&noUndecided(p),
+    test:p=>askedVote(p)&&!noUndecided(p)&&p.u?.v==null},
+  {names:['fieldwork date','fieldwork dates','fieldwork'],test:p=>p.period&&!p.iss?.date&&p.iss?.family!=='aes'
+    ?!p.period.label||/^Published /.test(p.period.label):!fieldDate(p)},
+  {names:['publication date'],test:p=>!p.pub&&!/^Published /.test(p.period?.label||'')},
+  {names:['mode','interview mode'],test:methodLacks('mode')},
+  {names:['sampling','sampling method'],test:methodLacks('sampling')},
+  {names:['weighting'],test:methodLacks('weighting')},
+  {names:['source','sources'],test:p=>!(p.links||[]).some(l=>l?.href)},
+  {names:['primary source'],test:p=>!(p.links||[]).some(l=>l?.href&&['release','cite','archive'].includes(l.k))},
+];
+const MISSING_BY_NAME=new Map(MISSING.flatMap(field=>field.names.map(name=>[name,field])));
+/* the query's missing-field phrases, the longest name first ("unknown sample size"), and the words left over. `denied`
+   is a "no ..." phrase that no record can answer, and the query to offer instead. */
+function readQuery(terms){
+  const tests=[],rest=[];let denied=null;
+  for(let i=0;i<terms.length;i++){
+    let size=0,field;
+    if(/^(null|unknown|unreported|no)$/.test(terms[i]))
+      for(size=3;size&&!(field=i+size<terms.length&&MISSING_BY_NAME.get(terms.slice(i+1,i+1+size).join(' ')));)size--;
+    if(!field){rest.push(terms[i]);continue}
+    if(terms[i]!=='no')tests.push(terms[i]==='null'&&field.stored||field.test);
+    else if(field.none)tests.push(field.none);
+    else{tests.push(()=>false);denied??={name:field.names[0],query:terms.map((term,at)=>at===i?'unknown':term).join(' ')}}
+    i+=size;
   }
+  return {tests,rest,denied};
 }
 const searched=(rows,terms)=>{
-  const phrase=terms.join(' ');
-  if(phrase==='no client')return rows.filter(p=>p.nc===1);
-  if(/^(?:null|unknown|unreported|unrecorded|no) /.test(phrase))return rows.filter(p=>missingForQuery(phrase,p));
-  return rows.filter(p=>terms.every(term=>termHit(term,p,()=>hayOf(p))));
+  const {tests,rest}=readQuery(terms);
+  return rows.filter(p=>tests.every(test=>test(p))&&rest.every(term=>termHit(term,p,()=>hayOf(p))));
 };
 function undecided(p){
   if(p.h==='AES')return 'Informal- and non-voting share unreported, excluded';
@@ -2285,7 +2298,7 @@ let drawing=null;   // the tables still to go in, while there are some
 let farAll=[];const shut=new Set();   // the months past the first screens, and those of them still shut
 function stopDrawing(){clearTimeout(drawing?.timer);clearTimeout(opening);drawing=null}
 function drawTables(head,tables,long,waiting,forward){
-  const list=$('#list'),html=t=>typeof t==='function'?t():t;
+  const list=$('#list'),html=t=>typeof t==='function'?t():t,{denied}=readQuery(searchTerms(q.value));
   /* what the reader has scrolled to goes in with the first turn, so a list that grows holds its place */
   let seen=0;
   if(long&&list.getBoundingClientRect().top<0)for(const part of parts()){if(part.getBoundingClientRect().top>=innerHeight)break;seen+=$$('tr.poll',part).length}
@@ -2296,8 +2309,9 @@ function drawTables(head,tables,long,waiting,forward){
   list.textContent='';if(long)list.setAttribute('aria-busy','true');else list.removeAttribute('aria-busy');
   document.body.dataset.f=F;document.body.style.setProperty('--partyN',ORDER.length);
   if(!long){
-    list.innerHTML=head+(tables.map(html).join('')||(missing?'':cycleForYearQuery(q.value)?ELSEWHERE:'<p class="empty">No matches. Try another pollster or search term.</p>'))+tail;
+    list.innerHTML=head+(tables.map(html).join('')||(missing?'':denied?`<p class="empty">No poll is recorded as having no ${denied.name}. <button type="button" class="vote-flip" id="search-unknown">Search “unknown ${denied.name}”</button></p>`:cycleForYearQuery(q.value)?ELSEWHERE:'<p class="empty">No matches. Try another pollster or search term.</p>'))+tail;
     $('#search-all')?.addEventListener('click',followSearch);
+    $('#search-unknown')?.addEventListener('click',()=>{q.value=denied.query;q.dispatchEvent(new Event('input',{bubbles:true}));q.focus()});
   }else{
     let first='',n=0,i=0;
     while(i<tables.length&&!tables[i].body&&n<seen+FIRST_ROWS){const t=tables[i++];first+=t.rows?'<div class="mo">'+t()+'</div>':t;n+=t.rows||0}
@@ -2586,7 +2600,7 @@ function ledgerLinks(links, { articles = {}, methodUrl = null, house = null } = 
 return ledgerLinks;})();
 /* a poll opened: what it is and where it was published, every link it has, then what it says, facet by facet,
    the open facet first, and its primaries against the model's that week */
-const {pollHeading,houseName,sampleBase,effWord,GALLUP_NOTE,outletIn,hidePreApcEffective}=(()=>{const BARE = { "News24": 1, "Capital Brief": 1, "News.com.au": 1, "News Australia": 1, "Fair Go Australia": 1, Amplify: 1, Crikey: 1,
+const {pollHeading,houseName,sampleBase,effWord,GALLUP_NOTE,outletIn,NOT_OUTLETS,hidePreApcEffective}=(()=>{const BARE = { "News24": 1, "Capital Brief": 1, "News.com.au": 1, "News Australia": 1, "Fair Go Australia": 1, Amplify: 1, Crikey: 1,
   Time: 1, "Time magazine/Channel 7": 1, "Seven News": 1, "Nine News": 1, "Sky News": 1, "Gazette News": 1, "News Corp": 1, "News Limited": 1, Fairfax: 1, "Fairfax Media": 1,
   "Fifty Acres": 1, "GetUp!": 1, Bloomberg: 1 };
 /* clients that are not outlets, so they paid for a poll but someone else published it */
@@ -2714,7 +2728,7 @@ function pollHeading(p) {
   const field = p.tbc ? "dates TBC" : esc(p.f || (Number(p.d.slice(8, 10)) + " " + MONTH[Number(p.d.slice(5, 7)) - 1]));
   return `Conducted on ${field} from ${sample}, ${esc(by)}.`;
 }
-return {pollHeading,houseName,sampleBase,effWord,GALLUP_NOTE,outletIn,hidePreApcEffective};})();
+return {pollHeading,houseName,sampleBase,effWord,GALLUP_NOTE,outletIn,NOT_OUTLETS,hidePreApcEffective};})();
 /* the question a direction reading answered: the reading's own wording where its record has one, else its
    house's published question (the National mood guide), except across a span the guide calls unverified */
 function dirQuestion(p){
@@ -2733,17 +2747,22 @@ function dirQuestionMarkup(p){
    its own shows its house's usual method (data/poll-methods.json, whose `of` says which poll each entry was read from), says
    so, and links nothing until its statement is out. Checked by .build/test-method-statements.mjs. */
 function methodLine(p){
-  const linked=(p.links||[]).find(l=>l.k==='method'||(l.k==='release'&&/with methodology/i.test(l.t))),
-    waveUrl=p.methodUrl||linked?.href,wave=(DATA.methodWaves||{})[waveUrl],
-    specific=p.methodUrl||p.methodMode||p.methodSampling||p.methodWeighting,
-    methods=DATA.methods||{},inherited=!specific&&p.cycle==null?methods[p.h]||methods[p.h.replace(/ \(pooled\)$/,'')]:null;
-  const m=wave?{...wave,url:waveUrl}:specific?{mode:p.methodMode,sampling:p.methodSampling,weighting:p.methodWeighting,url:p.methodUrl,tier:'stated'}:linked?{...(inherited||{}),url:linked.href,tier:'stated'}:inherited;
+  const {m,waveUrl,inherited}=methodFor(p);
   if(!m)return '<p>Interview mode, sampling and weighting: not stated.</p>';
   const tier=[m.tier,p.methodTier,p.methodModeTier,p.modeTier,p.methodSamplingTier,p.samplingTier,p.methodWeightingTier,p.weightingTier].includes('era')?'era':'stated';
   const own=!!(waveUrl||(m===inherited&&m.of&&m.of===p.d)),url=own||m.of==='general'?m.url:null,
     usual=!own&&(m===inherited||tier==='era')&&p.h?esc(p.h.replace(/ \([^)]*\)$/,''))+'’s usual method, not a statement about this poll. ':'';
   const src=url?` <a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${tier==='era'?'last disclosed':'methodology'} ↗︎</a>`:'';
   return '<p>'+usual+'Interview mode: '+(m.mode?esc(m.mode):'not stated')+'. Sampling: '+(m.sampling?esc(m.sampling):'not stated')+'. Weighting: '+(m.weighting?esc(m.weighting):'not stated')+'.'+src+'</p>';
+}
+/* the method an opened poll shows, which a search for an unstated mode, sampling or weighting reads too */
+function methodFor(p){
+  const linked=(p.links||[]).find(l=>l.k==='method'||(l.k==='release'&&/with methodology/i.test(l.t))),
+    waveUrl=p.methodUrl||linked?.href,wave=(DATA.methodWaves||{})[waveUrl],
+    specific=p.methodUrl||p.methodMode||p.methodSampling||p.methodWeighting,
+    methods=DATA.methods||{},inherited=!specific&&p.cycle==null?methods[p.h]||methods[p.h.replace(/ \(pooled\)$/,'')]:null;
+  const m=wave?{...wave,url:waveUrl}:specific?{mode:p.methodMode,sampling:p.methodSampling,weighting:p.methodWeighting,url:p.methodUrl,tier:'stated'}:linked?{...(inherited||{}),url:linked.href,tier:'stated'}:inherited;
+  return {m,waveUrl,inherited};
 }
 function historyIssueHeading(p){
   const timing=p.iss?.date?(p.f?'Fieldwork '+p.f:'Fieldwork ending '+fday(p.date)):esc(periodText(p.period?.label||p.period?.sort||'Source period'))+'; exact fieldwork dates not stated';

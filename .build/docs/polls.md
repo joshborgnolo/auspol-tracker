@@ -46,6 +46,11 @@ out, filed only where that isn't the client. A paper can publish a poll it never
 
 A missing outlet is never mentioned. The table's words show on big screens only, under the pollster's name; a row with a flag
 ("Tasmania only") takes "No client" on the flag's line, so that no row grows.
+
+On `/polls/`, "unknown client" finds the `null` rows and "no client" the `"—"` ones. "Unknown outlet" finds a poll with no
+`publisher` whose client isn't an outlet or isn't recorded; "null outlet" finds every poll with no `publisher`. The other
+fields, and their names, are the `MISSING` list in `.build/dawn/template-polls.html`: add a field there.
+
 A past term's poll takes both from `data/poll-eras.json` (periods) and `data/poll-wave-facts.json` (single polls). A single
 poll whose source names an outlet and no client doesn't take its period's usual client: Roy Morgan's last poll of 1990 went
 out on Nine, in The Bulletin's years. Direction-only and issues-only polls published by the pollster say only that: nobody has

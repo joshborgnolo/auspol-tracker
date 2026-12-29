@@ -18,7 +18,7 @@ const ROOT = path.resolve(fileURLToPath(new URL("..", import.meta.url)));
 const template = fs.readFileSync(path.join(ROOT, ".build/dawn/template-polls.html"), "utf8");
 const start = template.indexOf("function sampleHit("), end = template.indexOf("\n", template.indexOf("const termHit=", start));
 assert.ok(start >= 0 && end > start, "the sample search helpers are findable");
-assert.ok(template.includes("terms.every(term=>termHit(term,p,()=>hayOf(p)))"), "the poll filter asks termHit of every term");
+assert.ok(template.includes("rest.every(term=>termHit(term,p,()=>hayOf(p)))"), "the poll filter asks termHit of every ordinary term");
 const ctx = vm.createContext({ DATA: { nextElectionYear: 2028 }, fieldDate: (p) => p.d });
 vm.runInContext(template.slice(start, end) + "\nthis.termHit = termHit;", ctx);
 const hit = (term, p, hay = "") => ctx.termHit(term, p, () => hay);
@@ -55,47 +55,68 @@ assert.equal(hit("1,02", { n: 102 }, ""), false, "and never reads as the number 
 assert.equal(hit("yougov", poll, "yougov 28 jul"), true, "words search as before");
 assert.equal(hit("1,000", { n: "1000" }), true, "a sample stored as text still compares as a number");
 
-const nullStart = template.indexOf("function missingForQuery("), nullEnd = template.indexOf("\nfunction undecided(", nullStart);
-assert.ok(nullStart >= 0 && nullEnd > nullStart, "the null-state search helpers are findable");
-const nullContext = vm.createContext({
-  facetSample: (p) => ({ sample: p.n, sampleEff: p.se }),
-  fieldDate: (p) => p.conf ? (p.fieldEnd || p.month || "") : p.tbc ? "" : p.d,
-});
-vm.runInContext(template.slice(nullStart, nullEnd) + "\nthis.searched = searched;", nullContext);
-const present = { n: 1200, se: 900, d: "2026-12-01", pub: "2026-12-02", links: [{ k: "release", href: "https://example.test/report" }] }, missing = { n: null, se: null, tbc: true, pub: null };
-const nullMatches = (query, rows = [present, missing]) => Array.from(vm.runInContext(`searched(${JSON.stringify(rows)}, ${JSON.stringify(query.split(" "))}).map(p=>p.n)`, nullContext));
-const missingPhrases = (field) => ["null", "unknown", "unreported"].map((prefix) => `${prefix} ${field}`);
-const metadataFields = ["client", "sample", "n", "effective sample", "eff n", "eff. n", "fieldwork dates", "fieldwork date", "publication date", "source", "primary source"];
-for (const field of metadataFields) for (const query of missingPhrases(field))
-  assert.deepEqual(nullMatches(query), field === "client" ? [1200, null] : [null], `"${query}" finds the expected missing ${field} rows`);
-const publishedPeriod = { ...present, period: { label: "Published 2025-05-02" } };
-for (const query of missingPhrases("fieldwork dates"))
-  assert.deepEqual(nullMatches(query, [publishedPeriod]), [1200], `"${query}" covers a publication-only period`);
-for (const query of missingPhrases("publication date"))
-  assert.deepEqual(nullMatches(query, [publishedPeriod]), [], `"${query}" recognises a publication-only period's publication date`);
-const methodOnly = { ...present, links: [{ k: "method", href: "https://example.test/methodology" }] };
-for (const query of missingPhrases("source"))
-  assert.deepEqual(nullMatches(query, [methodOnly]), [], `"${query}" recognises a methodology link as a source`);
-for (const query of missingPhrases("primary source"))
-  assert.deepEqual(nullMatches(query, [methodOnly]), [1200], `"${query}" does not mistake methodology for the primary source`);
-const archiveOnly = { ...present, links: [{ k: "archive", href: "https://example.test/archive" }] };
-for (const query of missingPhrases("primary source"))
-  assert.deepEqual(nullMatches(query, [archiveOnly]), [], `"${query}" recognises an archive report as a primary source`);
-const outletFields = ["publisher", "publication", "publication outlet", "publishing outlet", "outlet"];
-const missingOutletQueries = outletFields.flatMap((field) => [`null ${field}`, `unrecorded ${field}`]);
-const unsupportedOutletQueries = outletFields.flatMap((field) => [`no ${field}`, `unknown ${field}`, `unreported ${field}`]);
-for (const query of missingOutletQueries) {
-  assert.deepEqual(nullMatches(query), [1200, null], `"${query}" finds rows with no separately recorded outlet`);
-  assert.deepEqual(nullMatches(query, [{ ...present, o: "The Guardian" }]), [], `"${query}" excludes a named outlet`);
-}
-for (const query of unsupportedOutletQueries)
-  assert.deepEqual(nullMatches(query), [], `"${query}" makes no unsupported claim about a missing separate outlet`);
-assert.deepEqual(nullMatches("unrecorded client"), [], "unrecorded is the outlet-specific alternative, not a client prefix");
-for (const query of missingPhrases("client"))
-  assert.deepEqual(nullMatches(query, [{ ...present, o: "The Guardian" }]), [1200], `"${query}" is not settled by a named outlet`);
+/* Searches for what isn't recorded (owner's calls, 30 Dec 2026): "unknown", "unreported" and "null" find a blank, "no" a
+   known absence, in any mix with ordinary words. The expected answers here are written out, not worked out. */
+const D = JSON.parse(fs.readFileSync(path.join(ROOT, ".build/newtracker/assets/dawn-polls.json"), "utf8"));
+const cut = (from, to) => { const at = template.indexOf(from), stop = template.indexOf(to, at); assert.ok(at >= 0 && stop > at, `${from} is findable`); return template.slice(at, stop); };
+const heading = fs.readFileSync(path.join(ROOT, ".build/dawn/poll-heading.mjs"), "utf8");
+vm.runInContext(heading.match(/^const NOT_OUTLETS = .*$/m)[0] + "\nconst num=String,esc=String;"
+  + "\nconst facetSample=p=>p.sampleBases?.primary||{sample:p.n,sampleEff:p.se};const hayOf=p=>[p.h,p.c,p.o].join(' ').toLowerCase();"
+  + template.slice(end, end + 1) + cut("const selfPublished=", "\nfunction undecided(") + cut("function undecidedPhrase(", "\nfunction resultCells(")
+  + cut("function methodLine(p)", "function historyIssueHeading(")
+  + "\nthis.find=(rows,q)=>searched(rows,searchTerms(q));this.readQuery=readQuery;this.undecidedPhrase=undecidedPhrase;this.methodLine=methodLine;this.askedVote=askedVote;", ctx);
+const find = (q, rows) => Array.from(ctx.find(rows, q), (p) => p.k);
+const full = { h: "YouGov", c: "The Australian", n: 1200, se: 900, d: "2026-12-01", pub: "2026-12-02", b: "D", p: { alp: 30 }, u: { v: 8, label: "excluded" }, cycle: 2025,
+  methodMode: "Online", methodSampling: "Panel", methodWeighting: "Age", links: [{ k: "release", href: "https://example.test/report" }] };
+const rows = [
+  { ...full, k: "full" },
+  { ...full, k: "blank", h: "Newspoll", c: null, n: null, se: null, d: "", pub: null, u: null, methodMode: null, methodSampling: null, methodWeighting: null, links: [] },
+  { ...full, k: "own", h: "Essential", c: "Self-published", nc: 1 },
+  { ...full, k: "own-guardian", h: "Essential", c: "Self-published", nc: 1, o: "The Guardian" },
+  { ...full, k: "institute", c: "Climate Council" },
+  { ...full, k: "nine", c: null, o: "Nine Network" },
+  { ...full, k: "forced", h: "Resolve", b: "F", u: null },
+  { ...full, k: "no-share", u: { v: null, label: "excluded" } },
+  { ...full, k: "zero", u: { v: 0, label: "excluded" } },
+  { ...full, k: "mood", b: null, p: null, u: null },
+  { ...full, k: "method-only", links: [{ k: "method", href: "https://example.test/method" }] },
+  { ...full, k: "usual-n", ns: true },
+];
+const blanks = {
+  "client": ["blank", "nine"], "outlet": ["blank", "institute"], "publisher": ["blank", "institute"], "publication": ["blank", "institute"],
+  "publication outlet": ["blank", "institute"], "publishing outlet": ["blank", "institute"],
+  "sample": ["blank", "usual-n"], "sample size": ["blank", "usual-n"], "n": ["blank", "usual-n"],
+  "effective sample": ["blank", "usual-n"], "effective sample size": ["blank", "usual-n"], "eff n": ["blank", "usual-n"], "eff. n": ["blank", "usual-n"],
+  "undecided": ["blank", "no-share"], "undecideds": ["blank", "no-share"], "undecided share": ["blank", "no-share"],
+  "fieldwork date": ["blank"], "fieldwork dates": ["blank"], "fieldwork": ["blank"], "publication date": ["blank"],
+  "mode": ["blank"], "interview mode": ["blank"], "sampling": ["blank"], "sampling method": ["blank"], "weighting": ["blank"],
+  "source": ["blank"], "sources": ["blank"], "primary source": ["blank", "method-only"],
+};
+assert.deepEqual(Object.keys(blanks).sort(), Array.from(vm.runInContext("[...MISSING_BY_NAME.keys()]", ctx)).sort(), "every searchable field name is tested");
+const OUTLET = /^(outlet|publi(sher|cation( outlet)?|shing outlet))$/;
+for (const [field, keys] of Object.entries(blanks)) for (const prefix of ["unknown", "unreported", "null"])
+  assert.deepEqual(find(`${prefix} ${field}`, rows), prefix === "null" && OUTLET.test(field) ? rows.filter((p) => !["own-guardian", "nine"].includes(p.k)).map((p) => p.k) : keys, `"${prefix} ${field}"`);
+for (const [q, keys] of Object.entries({
+  "no client": ["own", "own-guardian"], "no undecided": ["forced"],
+  "no client guardian": ["own-guardian"], "guardian no client": ["own-guardian"], "essential no client 2026": ["own", "own-guardian"], "no client 1998": [],
+  "newspoll unknown sample": ["blank"], "Unknown Sample Newspoll": ["blank"], "yougov unknown sample": ["usual-n"],
+  "unknown client unknown sample": ["blank"], "null outlet no client": ["own"], "unknown undecided newspoll": ["blank"],
+  "no outlet": [], "no sample": [], "unknown pollster": [],
+})) assert.deepEqual(find(q, rows), keys, `"${q}"`);
+assert.equal(ctx.readQuery(["essential", "no", "publisher"]).denied.query, "essential unknown publisher", "a query no record can answer is offered as unknown");
+assert.equal(ctx.readQuery(["no", "client"]).denied, null);
+const period = { ...full, k: "period", pub: null, period: { label: "Published 2025-05-02" } };
+assert.deepEqual(find("unknown fieldwork dates", [period]), ["period"], "a publication-only period has no fieldwork dates");
+assert.deepEqual(find("unknown publication date", [period]), [], "and has a publication date");
+/* on the real polls, a search finds what the opened poll says is unstated */
+const asked = D.polls.filter((p) => ctx.askedVote(p));
+assert.deepEqual(find("unknown undecided", D.polls), asked.filter((p) => p.h === "AES" || /unreported|TBC/.test(ctx.undecidedPhrase(p))).map((p) => p.k), "unknown undecided is what the poll prints as unreported or TBC");
+assert.deepEqual(find("no undecided", D.polls), asked.filter((p) => /choice forced/.test(ctx.undecidedPhrase(p))).map((p) => p.k), "no undecided is what the poll prints as a forced choice");
+vm.runInContext(`DATA.methods=${JSON.stringify(D.methods)};DATA.methodWaves=${JSON.stringify(D.methodWaves)};`, ctx);
+for (const [field, label] of [["mode", "Interview mode"], ["sampling", "Sampling"], ["weighting", "Weighting"]])
+  assert.deepEqual(find(`unknown ${field}`, D.polls), D.polls.filter((p) => { const line = ctx.methodLine(p); return line.includes(`${label}: not stated`) || line.includes("Interview mode, sampling and weighting: not stated"); }).map((p) => p.k), `unknown ${field} is what the poll prints as not stated`);
 
 // In the page, against the built data
-const D = JSON.parse(fs.readFileSync(path.join(ROOT, ".build/newtracker/assets/dawn-polls.json"), "utf8"));
 const hasPrimary = (p) => p.p && Object.values(p.p).some((v) => v != null);
 const target = D.polls.find((p) => hasPrimary(p) && p.se >= 1000) || D.polls.find((p) => hasPrimary(p) && p.n >= 1000);
 assert.ok(target, "the archive holds a poll with a four-figure sample");
@@ -145,31 +166,22 @@ try {
   const expectedNoClient = D.polls.filter((p) => hasPrimary(p) && p.nc === 1).map((p) => p.k).sort();
   assert(expectedNoClient.length > 0, "the current rows include an explicit no-client poll");
   assert.deepEqual(await search("no client"), expectedNoClient, "no client remains the explicit no-client state");
-  const sampleState = (p) => p.sampleBases?.primary || { sample: p.n, sampleEff: p.se };
-  const missingState = {
-    client: (p) => p.c == null,
-    sample: (p) => sampleState(p).sample == null, n: (p) => sampleState(p).sample == null,
-    "effective sample": (p) => sampleState(p).sampleEff == null, "eff n": (p) => sampleState(p).sampleEff == null, "eff. n": (p) => sampleState(p).sampleEff == null,
-    "fieldwork dates": (p) => p.period && !p.iss?.date && p.iss?.family !== "aes" ? !p.period.label || /^Published /.test(p.period.label) : !(p.tbc ? "" : p.d),
-    "fieldwork date": (p) => p.period && !p.iss?.date && p.iss?.family !== "aes" ? !p.period.label || /^Published /.test(p.period.label) : !(p.tbc ? "" : p.d),
-    "publication date": (p) => !p.pub && !/^Published /.test(p.period?.label || ""),
-    source: (p) => !(p.links || []).some((l) => l?.href),
-    "primary source": (p) => !(p.links || []).some((l) => l?.href && ["release", "cite", "archive"].includes(l.k)),
-  };
-  for (const field of metadataFields) {
-    const expectedMissing = D.polls.filter((p) => hasPrimary(p) && missingState[field](p)).map((p) => p.k).sort();
-    for (const query of missingPhrases(field))
-      assert.deepEqual(await search(query), expectedMissing, `"${query}" finds precisely the missing ${field}`);
-  }
-  const expectedNoOutlet = D.polls.filter((p) => hasPrimary(p) && p.o == null).map((p) => p.k).sort();
-  assert(expectedNoOutlet.length > 0, "the current rows include polls with no separately recorded outlet");
-  for (const query of missingOutletQueries)
-    assert.deepEqual(await search(query), expectedNoOutlet, `"${query}" finds exactly the rows with no separately recorded outlet`);
-  for (const query of unsupportedOutletQueries)
-    assert.deepEqual(await search(query), [], `"${query}" is not a supported missing-outlet claim`);
-  const namedOutlet = D.polls.find((p) => hasPrimary(p) && p.o);
-  assert(namedOutlet, "the current rows include a named outlet");
-  assert(!(await search("null outlet")).includes(namedOutlet.k), "a named outlet is not missing");
+  const essential = await search("no client essential");
+  assert(essential.length > 0 && essential.every((k) => k.startsWith("essential-")), "a pollster narrows a no-client search");
+  assert.deepEqual(await search("essential no client"), essential, "in either order");
+  const in2025 = await search("no client 2025");
+  assert(in2025.length > 0 && in2025.every((k) => expectedNoClient.includes(k)), "a year narrows it too");
+  assert.equal(await page.$eval("#cycle", (el) => el.value), "current", "and stays in this term");
+  assert.deepEqual(await search("null undecided"), D.polls.filter((p) => hasPrimary(p) && !(p.b === "F" || p.u?.label === "not allowed") && p.u?.v == null).map((p) => p.k).sort(), "null undecided leaves out forced-choice polls");
+  assert.deepEqual(await search("null outlet"), D.polls.filter((p) => hasPrimary(p) && p.o == null).map((p) => p.k).sort(), "null outlet is every poll with none stored");
+  const unknownOutlet = await search("unknown outlet");
+  assert(!unknownOutlet.some((k) => expectedNoClient.includes(k)), "a poll its pollster published has a known publisher");
+  assert.deepEqual(await search("no outlet"), []);
+  assert.equal(await page.$eval("#list .empty", (el) => el.textContent), "No poll is recorded as having no outlet. Search “unknown outlet”", "a query no record answers says so");
+  await page.click("#search-unknown");
+  await new Promise((r) => setTimeout(r, 400));
+  assert.equal(await page.$eval("#q", (el) => el.value), "unknown outlet", "and its button searches for the unknown");
+  assert.deepEqual(await page.$$eval("#list tr.poll", (els) => els.map((el) => el.dataset.poll).sort()), unknownOutlet);
   assert.deepEqual(errors, [], "searching throws nothing");
 } finally {
   await browser.close();
