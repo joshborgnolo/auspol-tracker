@@ -65,7 +65,12 @@ try {
       if (centred) {
         const mismatches = notes.filter(note => !note.grouped || note.offset === null || note.offset >= 0.75);
         assert.equal(mismatches.length, 0, `${width}px ${facet}: each annotation shares its figure's centre axis (${JSON.stringify(mismatches.slice(0, 3))})`);
-      } else assert.ok(notes.every(note => note.align === (width > 1024 && ["leaders", "direction"].includes(facet) && note.grouped && /^±/.test(note.text) ? "center" : "left")), `${width}px ${facet}: annotations match the compact and desktop-readout layouts`);
+      } else {
+        /* on big screens a margin sits centred under its rating, and a preferred-PM note ends under its right-set figures (owner, 29 Dec 2026) */
+        const expected = note => width <= 1024 ? "left" : ["leaders", "direction"].includes(facet) && note.grouped && /^±/.test(note.text) ? "center" : facet === "leaders" && !note.grouped ? "right" : "left";
+        const wrong = notes.filter(note => note.align !== expected(note));
+        assert.equal(wrong.length, 0, `${width}px ${facet}: annotations match the compact and desktop-readout layouts (${JSON.stringify(wrong.slice(0, 3))})`);
+      }
     }
     await page.goto(`http://127.0.0.1:${server.address().port}/polls/?facet=issues`, { waitUntil: "networkidle0" });
     assert.equal(await page.$eval("#measure-plain", (e) => e.textContent), "Issue ownership (point lead)");

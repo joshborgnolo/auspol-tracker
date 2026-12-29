@@ -16,6 +16,16 @@ const sorter = template.slice(template.indexOf("function measureSortValue("), te
 const CHROME = process.env.CHROME || ["/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/usr/bin/google-chrome-stable", "/usr/bin/google-chrome"].find((p) => fs.existsSync(p));
 if (!CHROME) throw new Error("No Chrome executable found; set CHROME for the leadership regression");
 const MIME = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".woff2": "font/woff2" };
+/* each note in the preferred-PM column with how far its right edge, on every line it takes, falls from the last figure's above it */
+const noteEdges = (page) => page.$$eval("#list tr.poll > td.other-cell", (cells) => {
+  const rights = (el) => { const r = document.createRange(); r.selectNodeContents(el); return [...r.getClientRects()].filter((b) => b.width).map((b) => b.right); };
+  return cells.flatMap((td) => [...td.querySelectorAll(".f")]).flatMap((f) => {
+    const note = f.querySelector(":scope > .lab"), figures = f.querySelectorAll(":scope > b");
+    if (!note || !note.getClientRects().length || !figures.length) return [];
+    const edge = Math.max(...rights(figures[figures.length - 1]));
+    return [{ text: note.textContent, second: !!f.closest(".ppm-secondary"), align: getComputedStyle(note).textAlign, off: Math.max(...rights(note).map((x) => Math.abs(x - edge))) }];
+  });
+});
 const server = http.createServer((req, res) => {
   const pathname = decodeURIComponent(new URL(req.url, "http://localhost").pathname), absolute = path.join(ROOT, pathname.endsWith("/") ? pathname + "index.html" : pathname);
   if (!absolute.startsWith(ROOT) || !fs.existsSync(absolute) || !fs.statSync(absolute).isFile()) { res.writeHead(404); res.end(); return; }
@@ -149,6 +159,13 @@ try {
     assert.match(pastOpen, /Preferred prime minister: PM \d+(\.\d)?, Opposition \d+/, `${width}px: a past term's preferred PM is listed, not left empty; got ${pastOpen}`);
     assert.doesNotMatch(pastOpen, /appr\./, `${width}px: no approval label in a past term's opened poll`);
   }
+  for (const width of [390, 1024]) {
+    await page.setViewport({ width, height: 900 });
+    await page.goto(`http://127.0.0.1:${server.address().port}/polls/?facet=leaders`, { waitUntil: "domcontentloaded" });
+    await page.waitForFunction(() => document.body.dataset.f === "leaders" && document.querySelectorAll("#list tr.poll").length > 10);
+    const notes = await noteEdges(page);
+    assert.ok(notes.length && notes.every((n) => n.align === "left"), `${width}px: the compact rows keep their preferred-PM notes on the left`);
+  }
   for (const width of [1280, 1440]) {
     await page.setViewport({ width, height: 900 });
     await page.goto(`http://127.0.0.1:${server.address().port}/polls/?facet=leaders`, { waitUntil: "domcontentloaded" });
@@ -156,6 +173,11 @@ try {
     const currentDesktop = await page.$$eval('tr.poll[data-poll="newspoll-2026-12-10"] > td.other-cell', (els) => els.map((el) => ({
       text: el.textContent.replace(/\s+/g, " "), second: el.querySelector(".ppm-secondary")?.getBoundingClientRect().top || null, top: el.getBoundingClientRect().top,
     })));
+    /* the notes sat on the left of the column under figures on its right (owner, 29 Dec 2026) */
+    const notes = await noteEdges(page);
+    for (const text of ["three-way PPM", "not asked", "PM v Opp."]) assert.ok(notes.some((n) => n.text === text && !n.second), `${width}px: a "${text}" note is on the page`);
+    assert.ok(notes.some((n) => n.text === "two-PM preferred" && n.second), `${width}px: a second contest's note is on the page`);
+    assert.deepEqual(notes.filter((n) => n.off > 1), [], `${width}px: every preferred-PM note ends where its figures do`);
     assert.equal(currentDesktop.length, 7, `${width}px: desktop keeps PPM plus the six rating cells, not a separate 2PMP column`);
     assert.match(currentDesktop[0].text, /42 – 30 – 28/, `${width}px: the three-way PPM contest is in the first column`);
     assert.match(currentDesktop[0].text, /three-way PPM/, `${width}px: the three-way label is explicit in the first column`);
@@ -177,6 +199,9 @@ try {
     await page.select("#cycle", "2022");
     await page.waitForFunction(() => document.querySelector("#cycle").value === "2022" && document.querySelectorAll("#list tr.poll").length > 10);
     await page.waitForFunction(() => [...document.querySelectorAll(".measure-head")].some((el) => /Opp. fav./.test(el.textContent)));
+    const pastNotes = await noteEdges(page);
+    assert.ok(pastNotes.length, `${width}px: a past term has notes in its preferred-PM column`);
+    assert.deepEqual(pastNotes.filter((n) => n.off > 1), [], `${width}px: a past term's notes end where the figures do`);
     const widths = await page.$$eval("#list .ledger", (els) => els.filter((el) => el.getBoundingClientRect().width && el.querySelector(".headings th:nth-child(4)")?.textContent.includes("Preferred PM")).map((el) => ({
       sample: el.querySelector(".headings th:nth-child(3)")?.getBoundingClientRect().width || 0,
       full: el.getBoundingClientRect().width,

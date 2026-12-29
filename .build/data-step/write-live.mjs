@@ -332,7 +332,7 @@ if (!JUR && PRIMM && TPM) {
       const o = { k: dawnKey(q), h: q.pollster, f: q.field, d: q.released, m: q.fmid || q.released };
       if (q.mid != null) o.fieldStart = new Date(2 * q.mid - Date.parse(q.released)).toISOString().slice(0, 10);
       if (q.client) o.c = q.client;
-      if (q.noClient) o.nc = 1;
+      if (q.noClient != null) o.nc = q.noClient ? 1 : 0;   // no client, or none recorded: this term's voting polls alone say
       if (q.published) o.pub = q.published;
       if (q.sample != null) o.n = q.sample;
       if (q.sample != null && SAMPLE_NOT_STATED.has(q.released + "|" + q.pollster)) o.ns = 1;

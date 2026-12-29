@@ -36,6 +36,8 @@ new and worth looking at.
 | `"—"` | the poll's own release shows there was none | "published by" and the pollster's name, then "with no client" |
 | `null` | not recorded | "client not stated" |
 
+On big screens the table says "No client" or "Client not stated" under the pollster's name, where a client's name would
+be; a row with a flag ("Tasmania only") takes it on the flag's line, so that no row grows. Past terms stay blank there.
 A poll with no client that an outlet ran first also carries `publisher`, and reads "published by Capital Brief … with no
 client". Direction-only, issues-only, and past-term polls published by the pollster say only that: nobody has checked
 each for a client (`nc` in the page's data is set for this term's voting polls alone).

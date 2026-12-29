@@ -55,10 +55,11 @@ for (const p of POLLS) {
   assert.equal(q.c ?? null, publisherLabel(p), `${slug(p)}: the page's publisher is the one on file`);
   assert.equal(Boolean(q.nc), p.client === NO_CLIENT, `${slug(p)}: "with no client" only where the file says so`);
   assert.ok(!p.publisher || p.client === NO_CLIENT, `${slug(p)}: a poll with a client needs no separate publisher`);
+  assert.equal(q.nc, p.client === NO_CLIENT ? 1 : p.client ? undefined : 0, `${slug(p)}: and "client not stated" only where it records none`);
   shown.delete(slug(p));
   assert.ok(!/^self|associat/i.test(p.client || ""), `${slug(p)}: a statement's wording is not a client's name`);
 }
-assert.ok(![...shown.values()].some((q) => q.nc), "direction-only and issues-only polls claim nothing about a client");
+assert.ok(![...shown.values()].some((q) => q.nc != null), "direction-only and issues-only polls claim nothing about a client");
 /* no row on file has a null client today, so hold the build to the function that keeps one from reading as self-published */
 for (const [f, call] of [["poll-rows.mjs", "client: publisherLabel(p),"], ["latest.mjs", "client: publisherLabel(p),"], ["direction.mjs", "client: clientLabel(d.client) || "]])
   assert.ok(read(`.build/data-step/${f}`).includes(call), `${f} words every poll's client through poll-client.mjs`);

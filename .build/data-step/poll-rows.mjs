@@ -218,7 +218,7 @@ export const individualPolls = POLLS.map((p) => {
     // who published it, exactly as the Latest-polls table shows it, and whether
     // a source shows it had no client ("with no client"). A row that records
     // neither carries null ("client not stated"): poll-client.mjs
-    client: publisherLabel(p), ...(p.client === NO_CLIENT ? { noClient: true } : {}),
+    client: publisherLabel(p), ...(p.client === NO_CLIENT ? { noClient: true } : p.client ? {} : { noClient: false }),
     /* the house's own published effective n, where one was published in the
        house's APC methodology statement. Houses that publish none get no field at all
        and a "—" in the views; the estimator's derived weighting n is

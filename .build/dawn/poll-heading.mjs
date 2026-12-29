@@ -93,7 +93,8 @@ export function effWord(p) {
 }
 
 /* The main ledger's rdPollHead, over Dawn's schema. An effective sample is
-   shown only when the house publishes it. */
+   shown only when the house publishes it. A firm publishes its own poll, not
+   one of its series: "by YouGov", not "by YouGov (pooled)". */
 export function pollHeading(p) {
   let sample = "an unpublished sample";
   if (p.n != null) {
@@ -104,9 +105,9 @@ export function pollHeading(p) {
   const self = p.conf || (p.c && /^self/i.test(p.c));
   const when = out(p.pub), on = when ? " on " + when : "";
   /* who it was for, in Josh's three wordings (29 Dec 2026): the client or publisher by name; "with no client" where a
-     source shows there was none (nc); "client not stated" where nobody has recorded one. The date sits beside "published". */
+     source shows there was none (nc 1); "client not stated" where nobody has recorded one. The date sits by "published". */
   const by = !p.c && !p.conf ? (when ? "published" + on + ", " : "") + "client not stated"
-    : (!self && COMMISSIONED[p.c] ? "commissioned by " : "published by ") + (self ? houseName(p.h, p.d) : client(p.c)) + on + (p.nc ? ", with no client" : "");
+    : (!self && COMMISSIONED[p.c] ? "commissioned by " : "published by ") + (self ? houseName(p.h, p.d).replace(/ \((pooled|MRP|SMS)\)$/, "") : client(p.c)) + on + (p.nc ? ", with no client" : "");
   const field = p.tbc ? "dates TBC" : esc(p.f || (Number(p.d.slice(8, 10)) + " " + MONTH[Number(p.d.slice(5, 7)) - 1]));
   return `Conducted on ${field} from ${sample}, ${esc(by)}.`;
 }
