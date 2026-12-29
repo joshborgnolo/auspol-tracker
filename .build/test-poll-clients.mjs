@@ -68,6 +68,8 @@ assert.ok(![...shown.values()].some((q) => q.nc != null), "direction-only and is
   assert.ok(!past.some((p) => p.client === "—" || /^no client$/i.test(p.client || "")), "one spelling of no client in the past terms");
   assert.ok(read(".build/dawn/template-polls.html").includes("...(/^self.published$/i.test(p.client||'')?{nc:1}:{})"), "and the page turns it into No client");
 }
+for (const [c, words] of [["Time", "Time"], ["Seven News", "Seven News"], ["Fairfax", "Fairfax"], ["The Bulletin", "The Bulletin"], ["Seven Network", "the Seven Network"], ["SMH/Age", "the SMH/Age"]])
+  assert.match(pollHeading({ h: "Morgan", d: "1993-05-08", n: 1000, c }), new RegExp(`, published by ${words}\\.$`), `${c} reads as people say it`);
 /* no row on file has a null client today, so hold the build to the function that keeps one from reading as self-published */
 for (const [f, call] of [["poll-rows.mjs", "client: publisherLabel(p),"], ["latest.mjs", "client: publisherLabel(p),"], ["direction.mjs", "client: clientLabel(d.client) || "]])
   assert.ok(read(`.build/data-step/${f}`).includes(call), `${f} words every poll's client through poll-client.mjs`);

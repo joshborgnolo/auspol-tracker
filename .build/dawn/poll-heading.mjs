@@ -1,4 +1,6 @@
-const BARE = { "News24": 1, "Capital Brief": 1, "News.com.au": 1, "News Australia": 1, Amplify: 1, Crikey: 1 };
+const BARE = { "News24": 1, "Capital Brief": 1, "News.com.au": 1, "News Australia": 1, Amplify: 1, Crikey: 1,
+  Time: 1, "Time magazine/Channel 7": 1, "Seven News": 1, "Nine News": 1, "Sky News": 1, "Gazette News": 1, "News Corp": 1, Fairfax: 1, "Fairfax Media": 1,
+  "Fifty Acres": 1, "GetUp!": 1 };
 const COMMISSIONED = { "Blueprint Institute": 1, "Climate Council": 1, "Australia Inst.": 1, Amplify: 1 };
 const MONTH = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const DAY = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], N = v => Number(v).toLocaleString("en-AU");
