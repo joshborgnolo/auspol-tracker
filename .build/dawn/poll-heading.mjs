@@ -93,7 +93,8 @@ export function effWord(p) {
 }
 
 /* The main ledger's rdPollHead, over Dawn's schema. An effective sample is
-   shown only when the house publishes it. */
+   shown only when the house publishes it. A firm publishes its own poll, not
+   one of its series: "by YouGov", not "by YouGov (pooled)". */
 export function pollHeading(p) {
   let sample = "an unpublished sample";
   if (p.n != null) {
@@ -103,7 +104,7 @@ export function pollHeading(p) {
   }
   const self = p.conf || (p.c && /^self/i.test(p.c));
   const by = !p.c && !p.conf ? "publisher not stated"
-    : (!self && COMMISSIONED[p.c] ? "commissioned by " : "published by ") + (self ? houseName(p.h, p.d) : client(p.c));
+    : (!self && COMMISSIONED[p.c] ? "commissioned by " : "published by ") + (self ? houseName(p.h, p.d).replace(/ \((pooled|MRP|SMS)\)$/, "") : client(p.c));
   const when = out(p.pub);
   const field = p.tbc ? "dates TBC" : esc(p.f || (Number(p.d.slice(8, 10)) + " " + MONTH[Number(p.d.slice(5, 7)) - 1]));
   return `Conducted on ${field} from ${sample}, ${esc(by)}${when ? " on " + when : ""}.`;
