@@ -6,6 +6,7 @@ import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
+import { keepFiles } from "./keep-files.mjs";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const read = file => JSON.parse(fs.readFileSync(path.join(ROOT, file), "utf8"));
@@ -22,6 +23,11 @@ for (const [text, field, value, proves] of [
   ["Labor's primary vote rose to 42.5 per cent.", "alp", 42, false],
   ["Labor's vote also rose by 1 per cent to 42, giving the Coalition a lead on first preferences.", "alp", 42, true],
 ]) assert.equal(Boolean(nielsenPrimaryProof(text, field, value)), proves, text);
+// the admission and the data step write the repo itself: put back what they write when the test ends
+keepFiles(path.join(ROOT, "data"), name => name.endsWith(".json"));
+keepFiles(path.join(ROOT, ".build/historical-poll-src/research"), name => name.endsWith(".json"));
+keepFiles(path.join(ROOT, ".build/newtracker/assets"));
+keepFiles(ROOT, name => /^(cycle-source|hist|ghist|groups)(\.[\d-]+)?\.[a-f0-9]+\.json$/.test(name));
 const runAdmission = () => execFileSync(process.execPath, [".build/imports/admit-newsbank-2011-2014.mjs", "--apply"], { cwd: ROOT, encoding: "utf8", maxBuffer: 16 * 1024 * 1024 });
 const canonicalBefore = JSON.parse(execFileSync("git", ["show", "HEAD:data/polls.json"], { cwd: ROOT, encoding: "utf8", maxBuffer: 32 * 1024 * 1024 }));
 

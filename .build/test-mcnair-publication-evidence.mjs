@@ -3,12 +3,16 @@ import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { createHash } from "node:crypto";
+import { keepFiles } from "./keep-files.mjs";
 
 const ROOT = process.cwd();
 const SCRIPT = path.join(ROOT, ".build/imports/admit-agb-mcnair-publication-evidence.mjs");
 const ledgerPath = ".build/historical-poll-src/research/1992-1996-agb-mcnair.json";
 const read = relative => JSON.parse(fs.readFileSync(path.join(ROOT, relative), "utf8"));
 const sha = value => createHash("sha256").update(value).digest("hex");
+// the importer writes the repo itself: everything it writes is put back when the test ends
+keepFiles(path.join(ROOT, "data"), name => /^(polls|poll-wave-facts)\.json$/.test(name));
+keepFiles(path.join(ROOT, path.dirname(ledgerPath)), name => name === path.basename(ledgerPath));
 const canonicalBefore = read("data/polls.json");
 const factsBefore = read("data/poll-wave-facts.json");
 const VOTE_KEYS = ["firm", "date", "alp", "lnp", "grn", "onp", "dem", "dlp", "oth", "tpp_alp", "tpp_lnp", "dateStart", "sample", "raw", "primaryOnly", "und", "undBasis"];
@@ -58,6 +62,9 @@ for (const [row, cycle] of bottomOfTerm) {
 const updated = run(ROOT, ["--apply"]);
 assert.equal(updated.applied, true);
 const applied = read("data/polls.json"), facts = read("data/poll-wave-facts.json"), ledger = read(ledgerPath);
+const links = data => Object.values(data.cyclePolls).flat().flatMap(row => (row.sources || []).map(source => `${row.firm}|${row.date}|${source.url}`));
+const kept = new Set(links(applied));
+assert.deepEqual(links(canonicalBefore).filter(link => !kept.has(link)), [], "replaying the admission drops no link a wave already has");
 assert.equal(ledger.candidates.length, 18);
 assert.deepEqual(facts.waves.map(w => `${w.house}|${w.end}|${w.field}`), [...facts.waves].sort((a, b) => a.house.localeCompare(b.house) || a.end.localeCompare(b.end) || a.field.localeCompare(b.field)).map(w => `${w.house}|${w.end}|${w.field}`));
 for (const cycle of Object.keys(applied.cyclePolls)) {

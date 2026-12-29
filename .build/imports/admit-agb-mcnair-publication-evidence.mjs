@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { articleLink, articlePath, publicCopy } from "../poll-articles.mjs";
+import { PUBLIC_DIR, SITE, articleLink, articlePath, publicArticles, publicCopy } from "../poll-articles.mjs";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -218,7 +218,9 @@ export function admitMcnair() {
     const add = (url, label) => { if (url) links.set(url, { label, url, publisher: doc.publisher }); };
     add(doc.sourceUrl, doc.mode === "newsbank" ? "NewsBank record" : doc.mode === "trove" ? "Trove article" : "Newspapers.com page");
     if (doc.pdf) add(publicCopy(doc.pdf), "Self-hosted article PDF");
-    rows[0].sources = [...(rows[0].sources || []).filter(source => !/newsBank record|Self-hosted article PDF/.test(source.label))];
+    // other jobs add saved copies to these waves: drop only a copy the site no longer publishes
+    const gone = url => url.startsWith(`${SITE}${PUBLIC_DIR}/`) && !publicArticles().has(url.slice(`${SITE}${PUBLIC_DIR}/`.length));
+    rows[0].sources = (rows[0].sources || []).filter(source => !gone(source.url));
     for (const source of links.values()) if (!rows[0].sources.some(existing => existing.url === source.url)) rows[0].sources.push(source);
     rows[0].releaseUrl ||= doc.sourceUrl;
     const retainedType = doc.privateDocument ? `a protected NewsBank ${doc.kind === "newsbank-original-pdf" ? "PDF" : "text rendition"} retained privately for verification; redistribution of that PDF is not permitted` : doc.mode === "newsbank" ? "a NewsBank full-text document" : doc.mode === "trove" ? "a text rendition of the public Trove OCR page" : "a Newspapers.com image scan";
