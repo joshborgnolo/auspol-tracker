@@ -1144,7 +1144,7 @@
     "end": "2026-05-05"
    },
    "sample": 1500,
-   "published": "2026-05-06T08:45",
+   "published": "2026-05-06T03:15",
    "question": "What do you believe the government should prioritise in the Federal Budget?",
    "questionWordingSource": "infogram-question-caption",
    "responseOptions": [
@@ -1182,7 +1182,7 @@
     "end": "2026-05-05"
    },
    "sample": 1500,
-   "published": "2026-05-06T08:45",
+   "published": "2026-05-06T03:15",
    "question": "Compared to three months ago, how has your household's financial situation changed?",
    "questionWordingSource": "infogram-question-caption",
    "responseOptions": [
@@ -4015,7 +4015,7 @@
     "end": "2026-10-20"
    },
    "sample": 1500,
-   "published": "2026-10-21T05:20",
+   "published": "2026-10-20T21:00",
    "question": "What do you expect will happen to the level of unemployment over the coming 12 months?",
    "questionWordingSource": "infogram-question-caption",
    "responseOptions": [
@@ -4674,7 +4674,7 @@
     "end": "2026-10-20"
    },
    "sample": 1500,
-   "published": "2026-10-21T05:20",
+   "published": "2026-10-20T21:00",
    "question": "Do you support or oppose the government's ban on credit card surcharges if it means businesses will increase prices as a result?",
    "questionWordingSource": "tv-report-paraphrase",
    "responseOptions": [
