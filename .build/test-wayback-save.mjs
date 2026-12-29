@@ -126,10 +126,10 @@ const entryOf = (dir, url) =>
   const prestampedUrl = u("/prestamped");
   const fx = fixtureDir([u("/ok"), u("/wall"), prestampedUrl, u("/dead")],
     // a stamp recorded earlier survives without a second save
-    [seedEntry(prestampedUrl, { wayback: "2026-10-02" })]);
+    [seedEntry(prestampedUrl, { wayback: "2026-10-02" }), seedEntry(u("/dead"), { verdict: "gone", status: 404 })]);
   const wallRules = [{ host: `127.0.0.1:${content.port}`, bodyRe: "crawler bot" }];
   const r = await run(fx.dir, wb.port, {}, wallRules);
-  ok("living: exit 0 despite a gone entry", r.code === 0, `code=${r.code}\n${r.stdout}${r.stderr}`);
+  ok("living: exit 0 despite an entry already known to be gone", r.code === 0, `code=${r.code}\n${r.stdout}${r.stderr}`);
   ok("living: LINK_STATUS carries the wayback tally",
     r.status?.wayback && r.status.wayback.attempted === 2 && r.status.wayback.saved === 2 &&
     r.status.wayback.failed === 0 && r.status.wayback.pending === 0,

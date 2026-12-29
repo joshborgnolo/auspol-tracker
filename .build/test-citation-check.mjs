@@ -21,7 +21,9 @@
                              intermediates ledgered as hops (mapping first)
      pre-wall hops           same-host chain into a wall keeps its middle hop
      one-hop move            a single redirect has no intermediates to record
-     transitions             ok/wall/moved -> gone fires exit 2
+     transitions             ok/wall/moved/error -> gone fires exit 2
+     born dead               a link added since the last sweep that is gone fires too
+     added only              CITATION_CHECK_BASE checks just what a push added
      steady gone             gone staying gone stays green (exit 0)
      inconclusive            everything refuses -> exit 1
      error carry-forward     a transient error keeps the old verdict
@@ -260,7 +262,7 @@ const verdictOf = (dir, url) => JSON.parse(readFileSync(join(dir, "link-health.j
 }
 
 /* --- transitions fire exit 2 ------------------------------------------- */
-for (const [name, seedVerdict] of [["ok", "ok"], ["wall", "wall"], ["moved", "moved"]]) {
+for (const [name, seedVerdict] of [["ok", "ok"], ["wall", "wall"], ["moved", "moved"], ["error", "error"]]) {
   const srv = await serve(() => [404, PAGE]);
   const url = `http://127.0.0.1:${srv.port}/was-${name}`;
   const fx = fixtureDir([url], [seedEntry(url, seedVerdict)]);
@@ -283,6 +285,69 @@ for (const [name, seedVerdict] of [["ok", "ok"], ["wall", "wall"], ["moved", "mo
     `code=${r.code} ${JSON.stringify(r.status)}`);
   srv.server.close();
   fx.cleanup();
+}
+
+/* --- a link that was dead when it was added ------------------------------
+   Wolf & Smith's 13 May 2026 link was mistyped on 17 Dec (p5zaxa for p5zxaa)
+   and two sweeps logged it "gone" without a word, as it had never worked. */
+{
+  const srv = await serve((path) => (path === "/typo" ? [404, PAGE] : [200, PAGE]));
+  const u = (p) => `http://127.0.0.1:${srv.port}${p}`;
+  const fx = fixtureDir([u("/known"), u("/typo")], [seedEntry(u("/known"), "ok")]);
+  const r = await run(fx.dir, []);
+  ok("born dead: exit 2 naming the new url", r.code === 2 && JSON.stringify(r.status?.newGone) === JSON.stringify([u("/typo")]),
+    `code=${r.code} ${JSON.stringify(r.status)}`);
+  const r2 = await run(fx.dir, []);
+  ok("born dead: said once, not every week", r2.code === 0 && r2.status?.newGone?.length === 0, JSON.stringify(r2.status));
+  srv.server.close();
+  fx.cleanup();
+}
+
+/* --- a 404 in a sweep full of errors still fires: the ledger records it as
+   gone now, so next week's sweep would say nothing */
+{
+  const srv = await serve((path) => (path === "/dead" ? [404, PAGE] : [500, PAGE]));
+  const u = (p) => `http://127.0.0.1:${srv.port}${p}`;
+  const fx = fixtureDir([u("/a"), u("/b"), u("/dead")], [seedEntry(u("/a"), "ok"), seedEntry(u("/b"), "ok"), seedEntry(u("/dead"), "ok")]);
+  const r = await run(fx.dir, []);
+  ok("errors all round: the 404 still fires", r.code === 2 && r.status?.newGone?.length === 1, `code=${r.code} ${JSON.stringify(r.status)}`);
+  srv.server.close();
+  fx.cleanup();
+}
+
+/* --- only what a push added ---------------------------------------------- */
+{
+  const asked = [];
+  let slow = 0;
+  const srv = await serve((path) => {
+    asked.push(path);
+    if (path === "/typo" || path === "/old-dead") return [404, PAGE];
+    if (path === "/slow") return slow++ ? [200, PAGE] : [404, PAGE];
+    if (path === "/walled") return [403, NC_BOT];
+    if (path === "/broken") return [500, PAGE];
+    return [200, PAGE];
+  });
+  const u = (p) => `http://127.0.0.1:${srv.port}${p}`;
+  const rules = [{ host: `127.0.0.1:${srv.port}`, bodyRe: "crawler bot" }];
+  const added = async (before, after) => {
+    const was = fixtureDir(before.map(u)), now = fixtureDir(after.map(u));
+    asked.length = 0;
+    const r = await run(now.dir, rules, { CITATION_CHECK_BASE: was.dir, CITATION_CHECK_RECHECK_MS: "10", CITATION_CHECK_WAYBACK: "1", CITATION_CHECK_WAYBACK_BASE: u("/wb") });
+    const wrote = existsSync(now.state);
+    was.cleanup(); now.cleanup();
+    return { ...r, asked: [...asked], wrote };
+  };
+  const typo = await added(["/a", "/old-dead"], ["/a", "/old-dead", "/typo", "/b"]);
+  ok("added: a new dead link exits 2 and is named", typo.code === 2 && JSON.stringify(typo.status?.newGone) === JSON.stringify([u("/typo")]), `code=${typo.code} ${typo.stdout}`);
+  ok("added: links that were there before are not asked for", !typo.asked.includes("/a") && !typo.asked.includes("/old-dead"), typo.asked.join(" "));
+  ok("added: a 404 is asked for twice before it counts", typo.asked.filter((p) => p === "/typo").length === 2, typo.asked.join(" "));
+  ok("added: no ledger written, nothing archived", !typo.wrote && !typo.asked.some((p) => p.startsWith("/wb")), typo.asked.join(" "));
+  const fine = await added(["/a"], ["/a", "/slow", "/walled", "/broken"]);
+  ok("added: a paywall, an error and a page that was late all pass", fine.code === 0 && fine.status?.counts?.wall === 1 && fine.status.counts.error === 1 && fine.status.counts.ok === 1,
+    `code=${fine.code} ${fine.stdout}`);
+  const none = await added(["/a", "/b"], ["/a"]);
+  ok("added: nothing new asks for nothing", none.code === 0 && none.asked.length === 0, `code=${none.code} ${none.asked}`);
+  srv.server.close();
 }
 
 /* --- inconclusive when the sweep is mostly errors ----------------------- */
@@ -308,7 +373,7 @@ for (const [name, seedVerdict] of [["ok", "ok"], ["wall", "wall"], ["moved", "mo
   const fx = fixtureDir([...oks, gone]);
   // six urls: one 404 and five ok -> 0 errors, exit 0 even though one is gone
   const r = await run(fx.dir, []);
-  ok("small sweep: a first-seen gone fires no transition", r.code === 0 && r.status?.counts?.gone === 1,
+  ok("small sweep: with no ledger yet, a gone is recorded and fires nothing", r.code === 0 && r.status?.counts?.gone === 1,
     `code=${r.code} ${JSON.stringify(r.status)}`);
   const state = JSON.parse(readFileSync(fx.state, "utf8"));
   ok("small sweep: state holds all six entries", state.links.length === 6);

@@ -5,7 +5,8 @@
 #   class 0  no citation transitioned to gone → green
 #   class 1  inconclusive (>20% of the sweep errored) → GREEN; a bad
 #             network day is not an alarm
-#   class 2  a citation went from ok/wall/moved to gone → the job
+#   class 2  a citation is gone that wasn't recorded as gone before,
+#             a link that was dead when added included → the job
 #             fails (email); the rewrite is a human decision, so there
 #             is deliberately no repair job here
 #

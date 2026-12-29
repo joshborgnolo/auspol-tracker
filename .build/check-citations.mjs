@@ -65,10 +65,24 @@
 
      0  no citation transitioned to gone
      1  INCONCLUSIVE — too many transient errors to judge (>20%)
-     2  at least one URL went from ok/wall/moved to gone since the
-        last run (a recorded-gone link staying gone does not re-fire)
+     2  at least one URL is gone that the ledger did not already record
+        as gone: one that used to work, or one added since that never did
+        (a mistyped AFR link sat dead from 17 to 30 Dec 2026 because only
+        the first kind fired). A recorded-gone link staying gone does not
+        re-fire, nor does the first sweep of all, which has no ledger. A 404
+        outranks an inconclusive sweep: the ledger records it either way,
+        so an alarm withheld here would never be raised
 
    Usage:   node .build/check-citations.mjs
+
+   ONLY WHAT A PUSH ADDED (30 Dec 2026): with CITATION_CHECK_BASE set to
+   a folder holding an earlier commit's polls.json, issues.json and
+   vic-polls.json, it checks just the URLs those files don't have. It
+   writes nothing and archives nothing: the weekly sweep keeps the ledger.
+   A 404 is asked for a second time after a pause, as a page can lag its
+   own announcement. Exit 2 if one is gone; paywalls, redirects and
+   timeouts are printed and pass. link-check.yml runs it after each push.
+
    Last stdout line: LINK_STATUS {json} — {verdict, checked, counts,
    newGone, newMoved, wayback?} — the wayback key {attempted, saved,
    failed, pending} is present only when the save pass ran.
@@ -79,6 +93,8 @@
      CITATION_CHECK_STATE       link-health.json path
      CITATION_CHECK_ISSUES      issues.json path
      CITATION_CHECK_VIC         vic-polls.json path
+     CITATION_CHECK_BASE        folder of an earlier commit's data (above)
+     CITATION_CHECK_RECHECK_MS  pause before a new 404 is asked again (default 30000)
      CITATION_CHECK_DELAY_MS    inter-request delay (default 300)
      CITATION_CHECK_TIMEOUT_MS  per-hop fetch timeout (default 20000)
      CITATION_CHECK_429_BACKOFF_MS  retry wait after a 429 (default 5000)
@@ -104,6 +120,8 @@ const POLLS = process.env.CITATION_CHECK_POLLS || join(ROOT, "data/polls.json");
 const STATE = process.env.CITATION_CHECK_STATE || join(ROOT, "data/link-health.json");
 const ISSUES = process.env.CITATION_CHECK_ISSUES || join(ROOT, "data/issues.json");
 const VIC = process.env.CITATION_CHECK_VIC || join(ROOT, "data/vic-polls.json");
+const BASE = process.env.CITATION_CHECK_BASE || "";
+const RECHECK_MS = Number(process.env.CITATION_CHECK_RECHECK_MS ?? 30_000);
 const DELAY_MS = Number(process.env.CITATION_CHECK_DELAY_MS ?? 300);
 const TIMEOUT_MS = Number(process.env.CITATION_CHECK_TIMEOUT_MS ?? 20_000);
 const BACKOFF_429_MS = Number(process.env.CITATION_CHECK_429_BACKOFF_MS ?? 5000);
@@ -387,8 +405,8 @@ function classify(url, got) {
    against it, so a snapshot from BEFORE the content existed never counts
    as its copy. Hub pages (site/releaseHub) have no such date — any
    capture of a rolling page is a capture. */
-function collect() {
-  const data = JSON.parse(readFileSync(POLLS, "utf8"));
+function collect(files = { polls: POLLS, issues: ISSUES, vic: VIC }) {
+  const data = JSON.parse(readFileSync(files.polls, "utf8"));
   const byUrl = new Map(); // url -> {url, fields:Set}
   const since = new Map(); // url -> earliest citing date, "YYYY-MM-DD"
   const add = (u, field) => {
@@ -417,8 +435,8 @@ function collect() {
   }
   // Ipsos's issues waves (polled by nobody else) cite their report PDF and
   // APC statement from issues.json, not polls.json
-  if (existsSync(ISSUES)) {
-    const iss = JSON.parse(readFileSync(ISSUES, "utf8"));
+  if (existsSync(files.issues)) {
+    const iss = JSON.parse(readFileSync(files.issues, "utf8"));
     for (const w of [...(iss.salience || []), ...(iss.ownership || [])]) {
       cite(w.source, "issues.source", w.date);
       cite(w.methodUrl, "methodUrl", w.date);
@@ -434,8 +452,8 @@ function collect() {
   // the second jurisdiction: vic-polls.json rows cite their sources too,
   // per wave and per leadership/first-preference reading alike. A row's
   // own date is approxDate/fwEnd when no release date is curated at all
-  if (existsSync(VIC)) {
-    const vic = JSON.parse(readFileSync(VIC, "utf8"));
+  if (existsSync(files.vic)) {
+    const vic = JSON.parse(readFileSync(files.vic, "utf8"));
     for (const list of [vic.polls, vic.threeParty, vic.leadership]) {
       for (const v of list || []) {
         cite(v.sourceUrl, "vic.sourceUrl", v.date || v.approxDate || v.fwEnd);
@@ -450,7 +468,35 @@ function emit(code, payload) {
   process.exit(code);
 }
 
+async function verdictFor(url) {
+  try { return classify(url, await fetchWithBackoff(url)); }
+  catch (e) { return { verdict: "error", note: e.message }; }
+}
+
+/* only the URLs a push added: see the header */
+async function checkAdded() {
+  const had = new Set(collect({ polls: join(BASE, "polls.json"), issues: join(BASE, "issues.json"), vic: join(BASE, "vic-polls.json") }).targets.map((t) => t.url));
+  const added = collect().targets.filter((t) => !had.has(t.url));
+  console.log(`citation-check: ${added.length} URL(s) added since the last check`);
+  const seen = [];
+  for (const [i, t] of added.entries()) {
+    if (i) await sleep(DELAY_MS);
+    seen.push({ url: t.url, fields: [...t.fields].sort(), ...(await verdictFor(t.url)) });
+  }
+  if (seen.some((e) => e.verdict === "gone")) await sleep(RECHECK_MS);
+  const counts = { ok: 0, wall: 0, moved: 0, gone: 0, error: 0 };
+  for (const e of seen) {
+    if (e.verdict === "gone") Object.assign(e, await verdictFor(e.url));
+    counts[e.verdict]++;
+    console.log(`citation-check: ${e.verdict.toUpperCase()} ${e.url} (${e.fields.join(", ")})${e.note ? " — " + e.note : ""}`);
+  }
+  const newGone = seen.filter((e) => e.verdict === "gone").map((e) => e.url);
+  if (newGone.length) console.log(`citation-check: ${newGone.length} new link(s) already dead: look for a typo`);
+  emit(newGone.length ? 2 : 0, { verdict: newGone.length ? 2 : 0, checked: seen.length, counts, newGone });
+}
+
 async function main() {
+  if (BASE) return checkAdded();
   const sw = collect();
   const targets = sw.targets.slice(0, MAX === Infinity ? undefined : MAX);
   console.log(`citation-check: ${targets.length} unique URLs from ${POLLS}`);
@@ -501,13 +547,12 @@ async function main() {
     if (i < targets.length - 1) await sleep(DELAY_MS);
   }
 
-  /* transitions: only an alive verdict falling to gone fires. moved counts
-     as alive — a citation carried by a redirect chain dying unnoticed is
-     exactly the failure this tool exists for. */
+  /* anything gone that the ledger didn't already call gone fires: a link that
+     worked, one that had only ever errored, or one added since the last sweep.
+     With no ledger every link is new, so the first sweep of all only records. */
   const newGone = entries
     .filter((e) => {
-      const was = prev.get(e.url);
-      return e.verdict === "gone" && was && ["ok", "wall", "moved"].includes(was.verdict);
+      return e.verdict === "gone" && prev.size > 0 && prev.get(e.url)?.verdict !== "gone";
     })
     .map((e) => e.url);
   const newMoved = entries
@@ -556,15 +601,15 @@ async function main() {
     newMoved,
   };
   if (wayback) status.wayback = wayback;
-  if (inconclusive) {
-    console.log(`citation-check: ${counts.error}/${entries.length} errored — inconclusive, not an alarm`);
-    status.verdict = 1;
-    emit(1, status);
-  }
   if (newGone.length) {
     console.log(`citation-check: ${newGone.length} citation(s) newly gone`);
     status.verdict = 2;
     emit(2, status);
+  }
+  if (inconclusive) {
+    console.log(`citation-check: ${counts.error}/${entries.length} errored — inconclusive, not an alarm`);
+    status.verdict = 1;
+    emit(1, status);
   }
   console.log(`citation-check: ok ${counts.ok}, wall ${counts.wall}, moved ${counts.moved}, gone ${counts.gone}, error ${counts.error}`);
   emit(0, status);

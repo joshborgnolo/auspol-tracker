@@ -161,11 +161,27 @@ Following `coverage-doctor.mjs` (`check-coverage`'s `3` already means
 
 - `0` — no citation newly `gone`. `moved` and `wall` are report-only.
 - `1` — inconclusive: too many `error`s to judge (e.g. >20% of the sweep).
-- `2` — at least one URL went from `ok`/`wall`/`moved` to `gone` since the
-  last run.
+- `2` — at least one URL is `gone` that the ledger did not already record as
+  `gone`. It outranks `1`: the ledger records the 404 either way, so an alarm
+  withheld in a bad week would never be raised.
 
-Only a *transition* into `gone` fires. A link already known dead and recorded
-stays reported, not re-alarmed, or the light is permanently red.
+A link already known dead and recorded stays reported, not re-alarmed, or the
+light is permanently red. A link that was dead when it was added does fire
+(30 Dec 2026): Wolf & Smith's 13 May link was mistyped on 17 Dec, and two
+sweeps recorded it as `gone` in silence because it had never been `ok`. Only
+the first sweep of all, with no ledger, fires nothing.
+
+## New links, as they are pushed (added 2026-12-30)
+
+`link-check.yml` runs beside each Pages deploy, which every commit gets, a
+person's or an updater's. It hands the script the data files of the commit it
+last checked (`CITATION_CHECK_BASE`), and the script asks for only the URLs
+added since. A 404 is asked for again after 30 seconds. One that stays dead
+fails the run; paywalls, redirects and timeouts pass. It never writes the
+ledger, so the weekly sweep says it once more if nobody has fixed it.
+
+It covers what the sweep covers: this term's polls, the issues waves and
+Victoria. Past terms' links (`cyclePolls`) are in neither.
 
 Last stdout line: `LINK_STATUS {json}` with counts per verdict and the list of
 new `gone` and new `moved` entries.

@@ -1,0 +1,76 @@
+# New links, checked as they are pushed (30 Dec 2026). citation-check.yml sweeps
+# every link once a week; a mistyped one could sit on the site until then. This
+# asks only for the links added since the commit it last checked, and fails
+# (email) if one is a 404 twice. Paywalls and timeouts pass.
+#
+# It starts with pages-deploy, not on push: an updater's push starts no workflow,
+# but every commit gets a deploy (pages-after-bot.yml). GitHub keeps only the
+# newest waiting run, so it compares with the last commit a run finished on, not
+# the commit before, and a skipped run's links are still checked.
+
+name: link-check
+
+on:
+  workflow_run:
+    workflows: ["pages-deploy"]
+    types: [requested]
+  workflow_dispatch:
+    inputs:
+      since:
+        description: "Check links added since this commit (blank: the last commit checked)"
+        default: ""
+
+concurrency:
+  group: link-check
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  actions: read # which commit the last run checked
+
+jobs:
+  added:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      # the script, the Node pin and the three data files are all it reads
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          fetch-depth: 2
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.nvmrc
+            /.build/check-citations.mjs
+            /data/polls.json
+            /data/issues.json
+            /data/vic-polls.json
+
+      - name: Pin Node
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version-file: .nvmrc
+
+      - name: Check the links added since the last run
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SINCE: ${{ inputs.since }}
+        run: |
+          set -euo pipefail
+          base="$SINCE"
+          if [ -z "$base" ]; then
+            base="$(gh api "repos/$REPO/actions/workflows/link-check.yml/runs?branch=main&status=completed&per_page=50" \
+              --jq '[.workflow_runs[] | select(.conclusion == "success" or .conclusion == "failure")][0].head_sha // ""')"
+          fi
+          [ -n "$base" ] || base="$(git rev-parse HEAD^)"
+          echo "links added since ${base:0:9}"
+          git fetch -q --depth=1 origin "$base"
+          mkdir -p "$RUNNER_TEMP/base"
+          for f in polls issues vic-polls; do git show "$base:data/$f.json" > "$RUNNER_TEMP/base/$f.json"; done
+          code=0
+          CITATION_CHECK_BASE="$RUNNER_TEMP/base" node .build/check-citations.mjs > "$RUNNER_TEMP/out.txt" 2>&1 || code=$?
+          cat "$RUNNER_TEMP/out.txt"
+          if [ "$code" -ne 0 ]; then
+            { echo "### link-check"; echo '```'; grep -E ' GONE |already dead|internal error' "$RUNNER_TEMP/out.txt" || true; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          fi
+          exit "$code"
