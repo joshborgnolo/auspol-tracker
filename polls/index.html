@@ -3091,13 +3091,28 @@ function pollsterPhraseShort(shown){
   const group=groups[0];
   return group?(group.count>1||group.option.value!==group.firm?group.label:(group.option.short||'')):'';
 }
-function pollsterWrapped(){
-  const root=sel.closest('.pick'),siblings=[...root.parentElement.children],at=siblings.indexOf(root),r=root.getBoundingClientRect(),
-    previous=siblings.slice(0,at).reverse().find(e=>e.getClientRects().length),next=siblings.slice(at+1).find(e=>e.getClientRects().length&&!e.classList.contains('count'));
-  return !!(previous&&r.top>=previous.getBoundingClientRect().bottom-1||next&&next.getBoundingClientRect().top>=r.bottom-1);
+const pollsterMeasure=document.createElement('canvas').getContext('2d');
+function pollsterNeedsCompact(){
+  const root=sel.closest('.pick'),bar=root.parentElement,trigger=root.querySelector('.fd-trigger'),text=root.querySelector('.fd-text'),style=getComputedStyle(text);
+  pollsterMeasure.font=style.fontWeight+' '+style.fontSize+' '+style.fontFamily;
+  const fullWidth=pollsterMeasure.measureText(pollsterPhrase(pollsterOptions())).width,
+    prefix=root.querySelector('.pl'),prefixWidth=prefix.getClientRects().length?prefix.getBoundingClientRect().width:0,
+    rootWidth=prefixWidth+trigger.getBoundingClientRect().width-text.clientWidth+fullWidth,
+    siblings=[...bar.children].filter(e=>e.getClientRects().length&&!e.classList.contains('count')),
+    baseWidth=e=>{
+      if(e===root)return rootWidth;
+      if(e.classList.contains('search')){
+        const basis=getComputedStyle(e).flexBasis;
+        if(basis.endsWith('%'))return bar.clientWidth*parseFloat(basis)/100;
+        if(parseFloat(basis)>0)return parseFloat(basis);
+      }
+      return e.getBoundingClientRect().width;
+    },
+    gap=parseFloat(getComputedStyle(bar).columnGap)||0;
+  return siblings.reduce((sum,e)=>sum+baseWidth(e),gap*(siblings.length-1))>bar.clientWidth+0.5;
 }
 const pollsterOptions=()=>[...sel.options].map(o=>({value:o.value,label:o.textContent,short:o.dataset.short,data:o.dataset.nest?{nest:o.dataset.nest}:null}));
-const houseFilter=filterSelect({select:sel,label:"Pollster",multiple:true,selected:()=>HOUSE_SEL,summary:pollsterPhrase,summaryShort:pollsterPhraseShort,options:pollsterOptions,wrapped:pollsterWrapped,
+const houseFilter=filterSelect({select:sel,label:"Pollster",multiple:true,selected:()=>HOUSE_SEL,summary:pollsterPhrase,summaryShort:pollsterPhraseShort,options:pollsterOptions,wrapped:pollsterNeedsCompact,
   onPick:h=>{
     if(!h)HOUSE_SEL.clear();else if(HOUSE_SEL.has(h))HOUSE_SEL.delete(h);else HOUSE_SEL.add(h);
     sel.value=[...HOUSE_SEL].at(-1)||'';

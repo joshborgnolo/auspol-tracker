@@ -446,7 +446,11 @@ try {
   assert.equal(await page.evaluate(() => pollsterPhraseShort([...document.querySelector("#house").options].map((o) => ({ value: o.value, label: o.textContent, short: o.dataset.short })))), "6 pollsters", "the compact summary counts six firms across nine series");
   await page.setViewport({ width: 1024, height: 850 });
   await page.waitForFunction(() => document.querySelector("#house").closest(".pick").querySelector(".fd-text").textContent === "6 pollsters");
-  assert.equal(await page.evaluate(() => pollsterWrapped()), false, "the compact label keeps the search, pollster and sort controls on one row");
+  assert.equal(await page.evaluate(() => pollsterNeedsCompact()), true, "the compact decision still recognises that the full label would exceed the current row");
+  assert(await page.evaluate(() => {
+    const centres = [...document.querySelector(".ctl").children].filter((e) => e.getClientRects().length && !e.classList.contains("count")).map((e) => { const r = e.getBoundingClientRect(); return r.top + r.height / 2; });
+    return Math.max(...centres) - Math.min(...centres) < 1;
+  }), "the compact label keeps the search, pollster and sort controls on one row");
   await page.setViewport({ width: 1280, height: 850 });
   await page.click('#house-pop [data-value=""]');
   await openHouses();
