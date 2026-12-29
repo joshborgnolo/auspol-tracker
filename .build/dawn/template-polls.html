@@ -1606,6 +1606,7 @@ const electionRef=()=>CYCLE!=='current'&&CYCLE!=='all'&&((F==='primary'&&!consid
 const FOLD_NAME={grn:'the Greens',onp:'One Nation',dem:'the Democrats',dlp:'the DLP'};
 function refTable(e,labels,colCount,colgroup){
   const date=fdate(e.date),name=e.url?'AEC count':'Official count',open=!!e.ledger,
+    voters=e.votes==null?'–':Number(e.votes).toLocaleString('en-AU'),shortVoters=e.votes==null?'':(e.votes/1e6).toFixed(2)+' million',
     src=open?`<button class="expand" type="button" aria-label="${esc(name+', '+date+(e.ledger.sen?', state and Senate results':', results by state'))}" aria-controls="d-ref" aria-expanded="false"><span class="chev" aria-hidden="true"></span>${name}</button>`
       :e.url?`<a class="ref-name" href="${esc(e.url)}" target="_blank" rel="noopener">AEC count ↗︎</a>`:'<span class="ref-name">Official count</span>';
   let cells;
@@ -1635,7 +1636,7 @@ function refTable(e,labels,colCount,colgroup){
     cells=[`<span class="f">${pair}</span>`,'<span class="f"></span>','<span class="f"></span>'].map(c=>'<td class="value other-cell">'+c+'</td>').join('');
   }
   const heads=labels.map((label,i)=>`<th scope="col" class="measure-head"><span>${esc(F==='primary'&&i===labels.length-1?'Informal':label)}</span>${F==='primary'&&i<parties.length?`<abbr title="${esc(label)}">${ABBR[parties[i]]}</abbr>`:''}</th>`).join('');
-  return `<table class="ledger ref-ledger" aria-label="${esc('Election result, '+date)}">${colgroup}<thead><tr class="month-title"><th colspan="${colCount}"><h2>Election result</h2><span>${esc(e.year+' federal election, held '+(String(e.year)===e.date.slice(0,4)?fday(e.date):date))}</span></th></tr><tr class="headings"><th scope="col">Source</th><th scope="col">Election day</th><th scope="col"></th>${heads}</tr></thead><tbody><tr class="ref-row${open?' can-open':''}"><th scope="row">${src}<span class="short-date">${esc(date)}</span></th><td class="date">${esc(date)}<small>Election day</small></td><td class="sample"></td>${cells}</tr>${open?`<tr class="extra" id="d-ref" hidden><td colspan="${colCount}"></td></tr>`:''}</tbody></table>`;
+  return `<table class="ledger ref-ledger" aria-label="${esc('Election result, '+date)}">${colgroup}<thead><tr class="month-title"><th colspan="${colCount}"><h2>Election result</h2><span>${esc(e.year+' federal election, held '+(String(e.year)===e.date.slice(0,4)?fday(e.date):date))}</span></th></tr><tr class="headings"><th scope="col">Source</th><th scope="col">Election day</th><th scope="col">Voting population</th>${heads}</tr></thead><tbody><tr class="ref-row${open?' can-open':''}"><th scope="row">${src}<span class="short-date">${esc(date)}</span><span class="short-sample">${shortVoters?',&ensp;n '+shortVoters:''}</span></th><td class="date">${esc(date)}<small>Election day</small></td><td class="sample">${voters}</td>${cells}</tr>${open?`<tr class="extra" id="d-ref" hidden><td colspan="${colCount}"></td></tr>`:''}</tbody></table>`;
 }
 /* the result row opened: the election's House primaries by state, the Senate's, and the two-party vote by state, in
    the polls' party columns (a party under 4% of a view is "–" there and its share stays in Others); the open
@@ -2299,11 +2300,14 @@ cycleSelect.addEventListener('change',()=>chooseCycle(cycleSelect.value));
 function pollsterGroups(picked){
   const firms=new Map();
   for(const o of picked){
-    const firm=o.value.replace(/ \((?:pooled|MRP|SMS|exit)\)$/,'');
+    const firm=o.value.replace(/ \((?:pooled|MRP|SMS|exit|quarterly)\)$/,'');
     if(!firms.has(firm))firms.set(firm,[]);
     firms.get(firm).push(o);
   }
-  return [...firms].map(([firm,series])=>({option:series[0],count:series.length,label:series.length>1?firm+'+':(series[0].label||'').replace(/; [^)]*(?=\))/g,'')}));
+  return [...firms].map(([firm,series])=>{
+    const singleSeatModel=series.length===1&&series[0].value===firm+' (MRP)';
+    return {firm,option:series[0],count:series.length,label:singleSeatModel?firm:(series.length>1||series[0].value!==firm?firm+'+':(series[0].label||'').replace(/; [^)]*(?=\))/g,''))};
+  });
 }
 function pollsterPhrase(shown){
   const picked=shown.filter(o=>HOUSE_SEL.has(o.value));
@@ -2314,10 +2318,30 @@ function pollsterPhraseShort(shown){
   const picked=shown.filter(o=>HOUSE_SEL.has(o.value)),groups=pollsterGroups(picked);
   if(groups.length>1)return groups.length+' pollsters';
   const group=groups[0];
-  return group?(group.count>1?group.label:(group.option.short||'')):'';
+  return group?(group.count>1||group.option.value!==group.firm?group.label:(group.option.short||'')):'';
+}
+const pollsterMeasure=document.createElement('canvas').getContext('2d');
+function pollsterNeedsCompact(){
+  const root=sel.closest('.pick'),bar=root.parentElement,trigger=root.querySelector('.fd-trigger'),text=root.querySelector('.fd-text'),style=getComputedStyle(text);
+  pollsterMeasure.font=style.fontWeight+' '+style.fontSize+' '+style.fontFamily;
+  const fullWidth=pollsterMeasure.measureText(pollsterPhrase(pollsterOptions())).width,
+    prefix=root.querySelector('.pl'),prefixWidth=prefix.getClientRects().length?prefix.getBoundingClientRect().width:0,
+    rootWidth=prefixWidth+trigger.getBoundingClientRect().width-text.clientWidth+fullWidth,
+    siblings=[...bar.children].filter(e=>e.getClientRects().length&&!e.classList.contains('count')),
+    baseWidth=e=>{
+      if(e===root)return rootWidth;
+      if(e.classList.contains('search')){
+        const basis=getComputedStyle(e).flexBasis;
+        if(basis.endsWith('%'))return bar.clientWidth*parseFloat(basis)/100;
+        if(parseFloat(basis)>0)return parseFloat(basis);
+      }
+      return e.getBoundingClientRect().width;
+    },
+    gap=parseFloat(getComputedStyle(bar).columnGap)||0;
+  return siblings.reduce((sum,e)=>sum+baseWidth(e),gap*(siblings.length-1))>bar.clientWidth+0.5;
 }
 const pollsterOptions=()=>[...sel.options].map(o=>({value:o.value,label:o.textContent,short:o.dataset.short,data:o.dataset.nest?{nest:o.dataset.nest}:null}));
-const houseFilter=filterSelect({select:sel,label:"Pollster",multiple:true,selected:()=>HOUSE_SEL,summary:pollsterPhrase,summaryShort:pollsterPhraseShort,options:pollsterOptions,
+const houseFilter=filterSelect({select:sel,label:"Pollster",multiple:true,selected:()=>HOUSE_SEL,summary:pollsterPhrase,summaryShort:pollsterPhraseShort,options:pollsterOptions,wrapped:pollsterNeedsCompact,
   onPick:h=>{
     if(!h)HOUSE_SEL.clear();else if(HOUSE_SEL.has(h))HOUSE_SEL.delete(h);else HOUSE_SEL.add(h);
     sel.value=[...HOUSE_SEL].at(-1)||'';

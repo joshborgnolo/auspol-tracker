@@ -850,7 +850,8 @@ function filterSelect(cfg) {
     const cut = () => { if (!document.createRange) return false; const q = document.createRange(); q.selectNodeContents(text); const box = text.getBoundingClientRect().width; return box > 0 && q.getBoundingClientRect().width > box + 0.1; };
     const over = () => {
       const bound = (cfg.bound || root.parentElement || root).getBoundingClientRect(), r = root.getBoundingClientRect();
-      return cut() || text.scrollWidth > text.clientWidth + 1 || trigger.scrollWidth > trigger.clientWidth + 1 || (r.width && r.right > bound.right + 0.5);
+      // A flex item's edges fit again after it wraps, so its caller may also need to detect the row break.
+      return (cfg.wrapped && cfg.wrapped()) || cut() || text.scrollWidth > text.clientWidth + 1 || trigger.scrollWidth > trigger.clientWidth + 1 || (r.width && r.right > bound.right + 0.5);
     };
     for (const form of short.split("|")) { if (!over()) return; text.textContent = form; }
   }

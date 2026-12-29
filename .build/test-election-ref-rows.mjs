@@ -55,12 +55,18 @@ assert.match(page, /"electionRefs":\{/, "the polls page carries the reference ro
 assert.match(page, /const electionRef=\(\)=>CYCLE!=='current'&&CYCLE!=='all'&&\(\(F==='primary'&&!consideration\)\|\|F==='twopp'\)/, "past terms, Primary and 2PP only");
 assert.match(page, /<tr class="ref-row\$\{open\?' can-open':''\}">/, "the row is not a tr.poll, so nothing that reads polls (opening, sorting, tests) takes it for one");
 assert.ok(!/electionRef|ref-row/.test(page.match(/const FACETS=\{[\s\S]*?\n\};/)[0]), "no facet's rows, sort or search read it");
-/* informal and turnout: every past term's election carries both, and each figure agrees with the committed copy
-   of the source data/election-turnout.json names for it */
+/* informal, voting population and turnout: every past term's election carries all three, and each figure agrees with
+   the committed copy of the source data/election-turnout.json names for it */
 for (const [open, r] of Object.entries(refs)) {
   assert.ok(typeof r.informal === "number" && typeof r.turnout === "number", `${r.year}: informal and turnout`);
   assert.ok(r.informal > 0 && r.informal < 10 && r.turnout > 85 && r.turnout < 100, `${r.year}: plausible shares`);
+  assert.ok(Number.isInteger(r.votes) && r.votes > 0, `${r.year}: formal and informal votes counted`);
+  assert.equal(r.votes, turnout.votingPopulation[String(r.year)], `${r.year}: voting population is the source record's`);
 }
+assert.deepEqual(Object.keys(turnout.votingPopulation).sort(), Object.keys(turnout.elections).sort(), "one voting-population count per election");
+assert.equal(turnout.votingPopulation["1940"], 3983272, "1940: the Parliamentary Library's national Total row");
+assert.equal(refs[1940].votes, 4247847, "the term opened 1940: the 1943 election's national Total row");
+assert.equal(refs[1943].votes, 4456994, "the term opened 1943: the 1946 election's national Total row");
 const summary = fs.readFileSync(path.join(ROOT, ".build", "aec-informal-src", "aec-informality-summary.html"), "utf8");
 const house = summary.match(/<table[\s\S]*?<\/table>/g)[1], aecInf = {};
 for (const row of house.match(/<tr[\s\S]*?<\/tr>/g)) {
@@ -77,11 +83,13 @@ for (const [y, t] of Object.entries(turnout.elections)) {
 for (const [y, divs] of Object.entries(read(path.join(ROOT, "data", "division-results.json")).elections)) {
   const v = Object.values(divs), cast = v.reduce((a, d) => a + d.totalVote, 0), enrol = v.reduce((a, d) => a + d.enrolment, 0);
   assert.equal(Math.round(10000 * cast / enrol) / 100, turnout.elections[y].turnout, `${y}: turnout recomposes from the AEC statistics pack`);
+  assert.equal(turnout.votingPopulation[y], cast, `${y}: voting population recomposes from the division counts`);
 }
+assert.equal(turnout.votingPopulation["2025"], 16409748, "2025: voting population is the tally room's national count");
 assert.equal(turnout.elections["2025"].turnout, Math.round(10000 * 16409748 / 18091591) / 100, "2025: turnout is the tally room's votes over enrolment");
 assert.equal(turnout.elections["2025"].informal, Math.round(1000 * 919512 / 16409748) / 10, "2025: informal is the tally room's");
 assert.match(page, /castText=\[e\.informal!=null\?e\.informal\.toFixed\(1\)\+'% informal':'',e\.turnout!=null\?'from a turnout of '\+e\.turnout\.toFixed\(1\)\+'%':''\]\.filter\(Boolean\)\.join\(', '\)/, "the desktop note reads x% informal, from a turnout of y%");
-assert.match(page, /castShort=\[e\.informal!=null\?e\.informal\.toFixed\(1\)\+'% informal':'',e\.turnout!=null\?'from a turnout of '\+e\.turnout\.toFixed\(1\)\+'%':''\]\.filter\(Boolean\)\.join\(', '\)/, "the short note reads x% informal, from a turnout of y%");
+assert.match(page, /castShort=\[e\.informal!=null\?e\.informal\.toFixed\(1\)\+'% informal':'',e\.turnout!=null\?'from '\+e\.turnout\.toFixed\(1\)\+'% turnout':''\]\.filter\(Boolean\)\.join\(', '\)/, "the short note reads x% informal, from y% turnout");
 assert.match(page, /<span class="basis-short">\$\{shortFold\.trimStart\(\)\}<\/span><span class="basis-long">\$\{fold\.trimStart\(\)\}<\/span>/, "each width shows its own note");
 assert.match(page, /F==='primary'&&i===labels\.length-1\?'Informal':label/, "the election-result heading alone renames Undecided to Informal");
 assert.match(page, /esc\('\. Others include '\+folded\.join\(' and '\)\)/, "a later sentence follows a full stop and none ends the note, as the poll rows' notes end");

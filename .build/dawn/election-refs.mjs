@@ -39,8 +39,9 @@ export function electionRefs(cycleSource, cycles, primaryHistory, turnout, tppHi
     out[open] = {
       date: e.date, year: close, p, folded,
       tpp: e.tpp_alp ?? null,
-      /* the House's informal share and turnout (data/election-turnout.json, the AEC's figures); absent, not guessed */
+      /* the House's informal share, voting population and turnout (data/election-turnout.json); absent, not guessed */
       ...(() => { const t = turnout?.elections?.[String(close)]; return t ? { informal: t.informal ?? null, turnout: t.turnout ?? null } : {}; })(),
+      votes: turnout?.votingPopulation?.[String(close)] ?? null,
       ...(() => { const l = ledger(primaryHistory?.fed, tppHistory?.fed, close, stateResults); return l ? { ledger: l } : {}; })(),
       url: /^https:\/\/results\.aec\.gov\.au\//.test(e.url || "") ? e.url : null,
     };
