@@ -91,6 +91,13 @@ assert.ok(![...shown.values()].some((q) => q.nc != null), "direction-only and is
   assert.match(pollHeading({ h: "Essential", d: "2010-03-28", n: 1902, c: SELF_PUBLISHED, o: "Crikey", nc: 1, pub: "2010-03-29" }), /, published in Crikey, with no client, on Mon 29 Mar\.$/);
   assert.deepEqual(essential("2013-09-01", "2017-02-14"), ["Self-published|Crikey"]);
   assert.deepEqual(essential("2017-02-15", "2025-05-03"), ["Self-published|The Guardian"]);
+  /* RedBridge's own reports to March 2025 name no client; Accent's April pages say "commissioned by News Corp Australia" */
+  const redbridge = past.filter((p) => /^RedBridge/.test(p.firm));
+  assert.equal(redbridge.length, 15);
+  for (const p of redbridge) assert.deepEqual([p.client, p.outlet], [p.date < "2025-04-01" ? "Self-published" : "News Corp", undefined], `${p.firm}, ${p.date}`);
+  /* Galaxy's polls ran in the papers of a company called News Limited until mid-2013 */
+  for (const p of past.filter((p) => /Galaxy/.test(p.firm) && /^News/.test(p.client || ""))) assert.equal(p.client, p.date < "2013-07-01" ? "News Limited papers" : "News Corp papers", `Galaxy, ${p.date}`);
+  assert.ok(!past.some((p) => /tabloid/i.test(p.client || "")), "a client goes by its name, not a nickname");
   const ordinaryYouGov = past.find((p) => p.firm === "YouGov" && p.date === "2025-05-01" && p.sample === 3003);
   assert.equal(ordinaryYouGov?.client, "Self-published", "the ordinary final YouGov poll records no client");
   assert.equal(ordinaryYouGov?.sampleBase, "F", "the ordinary final YouGov poll keeps its forced-choice base");

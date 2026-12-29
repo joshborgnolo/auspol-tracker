@@ -3687,7 +3687,7 @@
    "house": "RedBridge",
    "end": "2025-02-11",
    "field": "client",
-   "value": "News Corp tabloids",
+   "value": "News Corp",
    "source": "https://www.accent-research.com/projects/federal-election-key-seat-campaign-track%3A-wave-1",
    "quote": "This project was commissioned by News Corp Australia."
   },
@@ -3719,7 +3719,7 @@
    "house": "RedBridge",
    "end": "2025-02-25",
    "field": "client",
-   "value": "News Corp tabloids",
+   "value": "News Corp",
    "source": "https://www.accent-research.com/projects/federal-election-key-seat-campaign-track%3A-wave-2--",
    "quote": "This project was commissioned by News Corp Australia."
   },
@@ -3751,7 +3751,7 @@
    "house": "RedBridge",
    "end": "2025-04-15",
    "field": "client",
-   "value": "News Corp tabloids",
+   "value": "News Corp",
    "source": "https://www.accent-research.com/projects/federal-election-key-seat-campaign-track-wave-four",
    "quote": "This project was commissioned by News Corp Australia."
   },
@@ -3783,7 +3783,7 @@
    "house": "RedBridge",
    "end": "2025-04-01",
    "field": "client",
-   "value": "News Corp tabloids",
+   "value": "News Corp",
    "source": "https://www.accent-research.com/projects/federal-election-campaign-week-1",
    "quote": "This project was commissioned by News Corp Australia."
   },
@@ -3791,7 +3791,7 @@
    "house": "RedBridge",
    "end": "2025-04-29",
    "field": "client",
-   "value": "News Corp tabloids",
+   "value": "News Corp",
    "source": "https://www.accent-research.com/projects/federal-election-campaign-final-week",
    "quote": "This project was commissioned by News Corp Australia."
   },
@@ -4103,7 +4103,7 @@
    "house": "RedBridge/Accent",
    "end": "2025-02-11",
    "field": "client",
-   "value": "News Corp tabloids",
+   "value": "News Corp",
    "source": "https://www.accent-research.com/projects/federal-election-key-seat-campaign-track%3A-wave-1",
    "quote": "This project was commissioned by News Corp Australia."
   },
@@ -4135,7 +4135,7 @@
    "house": "RedBridge/Accent",
    "end": "2025-02-25",
    "field": "client",
-   "value": "News Corp tabloids",
+   "value": "News Corp",
    "source": "https://www.accent-research.com/projects/federal-election-key-seat-campaign-track%3A-wave-2--",
    "quote": "This project was commissioned by News Corp Australia."
   },
@@ -4167,7 +4167,7 @@
    "house": "RedBridge/Accent",
    "end": "2025-04-01",
    "field": "client",
-   "value": "News Corp tabloids",
+   "value": "News Corp",
    "source": "https://www.accent-research.com/projects/federal-election-campaign-week-1",
    "quote": "This project was commissioned by News Corp Australia."
   },
@@ -4175,7 +4175,7 @@
    "house": "RedBridge/Accent",
    "end": "2025-04-29",
    "field": "client",
-   "value": "News Corp tabloids",
+   "value": "News Corp",
    "source": "https://www.accent-research.com/projects/federal-election-campaign-final-week",
    "quote": "This project was commissioned by News Corp Australia."
   },
@@ -4434,6 +4434,110 @@
    "value": "2025-04-30",
    "source": "https://www.accent-research.com/projects/federal-election-campaign-final-week",
    "quote": "Campaign snapshot: The Final Week, 30 April 2025 (publisher's page date)"
+  },
+  {
+   "house": "RedBridge Group",
+   "end": "2023-08-14",
+   "field": "client",
+   "value": "—",
+   "source": "https://redbridgegroup.com.au/wp-content/uploads/2023/08/National-Poll-August-2023.pdf",
+   "quote": "(report searched 30 Dec 2026: names no client; RedBridge published it)"
+  },
+  {
+   "house": "RedBridge Group",
+   "end": "2023-09-04",
+   "field": "client",
+   "value": "—",
+   "source": "https://redbridgegroup.com.au/wp-content/uploads/2023/09/Federal-Poll-Sept-2023.pdf",
+   "quote": "(report searched 30 Dec 2026: names no client; RedBridge published it)"
+  },
+  {
+   "house": "RedBridge Group",
+   "end": "2023-11-02",
+   "field": "client",
+   "value": "—",
+   "source": "https://redbridgegroup.com.au/wp-content/uploads/2023/11/Vote-intention-Nov-2023.pdf",
+   "quote": "(report searched 30 Dec 2026: names no client; RedBridge published it)"
+  },
+  {
+   "house": "RedBridge Group",
+   "end": "2023-12-11",
+   "field": "client",
+   "value": "—",
+   "source": "https://redbridgegroup.com.au/wp-content/uploads/2023/12/Federal-vote-intention-and-public-opinion-Dec-2023.pdf",
+   "quote": "(report searched 30 Dec 2026: names no client; RedBridge published it)"
+  },
+  {
+   "house": "RedBridge Group",
+   "end": "2024-02-07",
+   "field": "client",
+   "value": "—",
+   "source": "https://redbridgegroup.com.au/wp-content/uploads/2024/02/RedBridge-Federal-vote-intention-and-public-opinion-Feb-2024.pdf",
+   "quote": "(report searched 30 Dec 2026: names no client; RedBridge published it)"
+  },
+  {
+   "house": "RedBridge Group",
+   "end": "2024-04-21",
+   "field": "client",
+   "value": "—",
+   "source": "https://redbridgegroup.com.au/wp-content/uploads/2024/04/RedBridge-political-report-Apr-2024.pdf",
+   "quote": "(report searched 30 Dec 2026: names no client; RedBridge published it)"
+  },
+  {
+   "house": "RedBridge Group",
+   "end": "2024-07-19",
+   "field": "client",
+   "value": "—",
+   "source": "https://redbridgegroup.com.au/wp-content/uploads/2024/07/RedBridge-July-public-opinion-snapshot.pdf",
+   "quote": "(report searched 30 Dec 2026: names no client; RedBridge published it)"
+  },
+  {
+   "house": "RedBridge Group",
+   "end": "2024-08-27",
+   "field": "client",
+   "value": "—",
+   "source": "https://redbridgegroup.com.au/wp-content/uploads/2024/09/RedBridge-Political-Report-Aug.pdf",
+   "quote": "(report searched 30 Dec 2026: names no client; RedBridge published it)"
+  },
+  {
+   "house": "RedBridge Group",
+   "end": "2024-11-13",
+   "field": "client",
+   "value": "—",
+   "source": "https://redbridgegroup.com.au/wp-content/uploads/2024/11/RedBridge-November-public-opinion-snapshot.pdf",
+   "quote": "(report searched 30 Dec 2026: names no client; RedBridge published it)"
+  },
+  {
+   "house": "RedBridge Group",
+   "end": "2025-02-07",
+   "field": "client",
+   "value": "—",
+   "source": "https://www.pollbludger.net/2025/02/11/federal-polls-redbridge-group-and-roy-morgan-open-thread/",
+   "quote": "(RedBridge’s report not found; Poll Bludger lists it in the same series and names no client)"
+  },
+  {
+   "house": "RedBridge Group",
+   "end": "2025-03-11",
+   "field": "client",
+   "value": "—",
+   "source": "https://drive.google.com/file/d/1Ac8NJBTdHdhQMQIQGWicolmY_e9EB1kh/view",
+   "quote": "(report searched 30 Dec 2026: names no client; RedBridge published it)"
+  },
+  {
+   "house": "RedBridge Group",
+   "end": "2025-03-24",
+   "field": "client",
+   "value": "—",
+   "source": "https://drive.google.com/file/d/1_Lal6hoMcwTDQANnYziwUCTGzwBA626o/view",
+   "quote": "(report searched 30 Dec 2026: names no client; RedBridge published it)"
+  },
+  {
+   "house": "RedBridge/Accent (MRP)",
+   "end": "2024-11-20",
+   "field": "client",
+   "value": "—",
+   "source": "https://redbridgegroup.com.au/wp-content/uploads/2024/12/Accent-RedBridge-MRP-Australias-political-landscape-Spring-2024.pdf",
+   "quote": "(report searched 30 Dec 2026: names no client; RedBridge published it)"
   },
   {
    "house": "Essential",
@@ -12885,7 +12989,6 @@
   "Essential client Dec 2007-Mar 2010: only Wikipedia's undated 'originally published in partnership with Crikey'.",
   "Essential publication dates not established by the recovered reports remain blank, principally Dec 2007–Aug 2008 and later waves whose report or publication post is not archived. Source: .build/essential-historical-metadata.csv, reconciled 2026-12-20.",
   "Essential samples stay blank where the matching voting table has no separate denominator, including special single-week waves and the July 2015 conflict holds. The raw omnibus count never substitutes for that denominator. Source: .build/essential-historical-metadata.csv, reconciled 2026-12-20.",
-  "RedBridge client for 2023-2024 national polls and 2025 waves ending 02-07, 03-11, 03-24: News Corp reported several but no commissioning statement seen.",
   "RedBridge published for 2025-03-11 (Poll Bludger calls it new on 21 Mar, publication day not shown) and method_url for 2025-02-07, 03-11, 03-24."
  ]
 }

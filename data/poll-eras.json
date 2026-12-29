@@ -164,8 +164,18 @@
     "Galaxy"
    ],
    "from": "2004-09-01",
+   "to": "2013-06-30",
+   "value": "News Limited papers",
+   "source": "https://press-files.anu.edu.au/downloads/press/p309171/pdf/ch081.pdf"
+  },
+  {
+   "field": "client",
+   "houses": [
+    "Galaxy"
+   ],
+   "from": "2013-07-01",
    "to": "2016-06-30",
-   "value": "News Corp tabloids",
+   "value": "News Corp papers",
    "source": "https://press-files.anu.edu.au/downloads/press/p309171/pdf/ch081.pdf"
   },
   {
@@ -218,7 +228,7 @@
    ],
    "from": "2019-04-23",
    "to": "2019-05-31",
-   "value": "News Corp tabloids",
+   "value": "News Corp papers",
    "source": "https://www.pollbludger.net/2019/05/17/election-minus-one-day/"
   },
   {

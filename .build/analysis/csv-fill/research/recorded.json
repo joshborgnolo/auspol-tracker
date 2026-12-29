@@ -39,7 +39,7 @@
   {"house": "AGB McNair", "end": "1996-01-28", "field": "mode", "value": "Telephone"},
   {"house": "AGB McNair", "end": "1996-01-28", "field": "published", "value": "1996-01-29"},
   {"house": "AGB McNair", "end": "1996-01-28", "field": "sample", "value": 1276},
-  {"house": "Galaxy", "end": "2014-05-16", "field": "client", "value": "News Corp"},
+  {"house": "Galaxy", "end": "2014-05-16", "field": "client", "value": "News Corp papers"},
   {"house": "Galaxy", "end": "2014-05-16", "field": "method_url", "value": "https://auspoltracker.com/poll-articles/Galaxy_Guardian_2014-05-18_page-none.pdf"},
   {"house": "Ipsos", "end": "2014-11-01", "field": "client", "value": "Fairfax Media"},
   {"house": "Ipsos", "end": "2014-11-01", "field": "method_url", "value": "https://auspoltracker.com/poll-articles/Ipsos_SMH_2014-11-03_page-1.pdf"},

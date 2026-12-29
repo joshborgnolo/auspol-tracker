@@ -130,7 +130,7 @@ function fact(house, end, field, value) {
   } else facts.waves.push({ house, end, field, value });
 }
 fact("Galaxy", "2014-05-16", "published", "2014-05-18");
-fact("Galaxy", "2014-05-16", "client", "News Corp");
+fact("Galaxy", "2014-05-16", "client", "News Corp papers");
 fact("Galaxy", "2014-05-16", "method_url", evidence.galaxy.url);
 fact("Ipsos", "2014-11-01", "client", "Fairfax Media");
 fact("Ipsos", "2014-11-01", "mobile_share_percent", 21);

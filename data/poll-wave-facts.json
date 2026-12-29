@@ -13349,7 +13349,7 @@
       "house": "Galaxy",
       "end": "2014-05-16",
       "field": "client",
-      "value": "News Corp"
+      "value": "News Corp papers"
     },
     {
       "house": "Galaxy",
@@ -32903,7 +32903,7 @@
       "house": "RedBridge",
       "end": "2025-02-11",
       "field": "client",
-      "value": "News Corp tabloids"
+      "value": "News Corp"
     },
     {
       "house": "RedBridge",
@@ -32927,7 +32927,7 @@
       "house": "RedBridge",
       "end": "2025-02-25",
       "field": "client",
-      "value": "News Corp tabloids"
+      "value": "News Corp"
     },
     {
       "house": "RedBridge",
@@ -32981,7 +32981,7 @@
       "house": "RedBridge",
       "end": "2025-04-01",
       "field": "client",
-      "value": "News Corp tabloids"
+      "value": "News Corp"
     },
     {
       "house": "RedBridge",
@@ -33011,7 +33011,7 @@
       "house": "RedBridge",
       "end": "2025-04-15",
       "field": "client",
-      "value": "News Corp tabloids"
+      "value": "News Corp"
     },
     {
       "house": "RedBridge",
@@ -33053,13 +33053,19 @@
       "house": "RedBridge",
       "end": "2025-04-29",
       "field": "client",
-      "value": "News Corp tabloids"
+      "value": "News Corp"
     },
     {
       "house": "RedBridge",
       "end": "2025-04-29",
       "field": "published",
       "value": "2025-04-30"
+    },
+    {
+      "house": "RedBridge Group",
+      "end": "2023-08-14",
+      "field": "client",
+      "value": "—"
     },
     {
       "house": "RedBridge Group",
@@ -33088,6 +33094,12 @@
     {
       "house": "RedBridge Group",
       "end": "2023-09-04",
+      "field": "client",
+      "value": "—"
+    },
+    {
+      "house": "RedBridge Group",
+      "end": "2023-09-04",
       "field": "method_url",
       "value": "https://redbridgegroup.com.au/wp-content/uploads/2023/09/Federal-Poll-Sept-2023.pdf"
     },
@@ -33112,6 +33124,12 @@
     {
       "house": "RedBridge Group",
       "end": "2023-11-02",
+      "field": "client",
+      "value": "—"
+    },
+    {
+      "house": "RedBridge Group",
+      "end": "2023-11-02",
       "field": "method_url",
       "value": "https://redbridgegroup.com.au/wp-content/uploads/2023/11/Vote-intention-Nov-2023.pdf"
     },
@@ -33126,6 +33144,12 @@
       "end": "2023-11-02",
       "field": "weighting",
       "value": "Rim weighting on age, gender, education, and location"
+    },
+    {
+      "house": "RedBridge Group",
+      "end": "2023-12-11",
+      "field": "client",
+      "value": "—"
     },
     {
       "house": "RedBridge Group",
@@ -33154,6 +33178,12 @@
     {
       "house": "RedBridge Group",
       "end": "2024-02-07",
+      "field": "client",
+      "value": "—"
+    },
+    {
+      "house": "RedBridge Group",
+      "end": "2024-02-07",
       "field": "method_url",
       "value": "https://redbridgegroup.com.au/wp-content/uploads/2024/02/RedBridge-Federal-vote-intention-and-public-opinion-Feb-2024.pdf"
     },
@@ -33174,6 +33204,12 @@
       "end": "2024-02-07",
       "field": "weighting",
       "value": "Rim weighting on age, gender, education, religion, and location"
+    },
+    {
+      "house": "RedBridge Group",
+      "end": "2024-04-21",
+      "field": "client",
+      "value": "—"
     },
     {
       "house": "RedBridge Group",
@@ -33202,6 +33238,12 @@
     {
       "house": "RedBridge Group",
       "end": "2024-07-19",
+      "field": "client",
+      "value": "—"
+    },
+    {
+      "house": "RedBridge Group",
+      "end": "2024-07-19",
       "field": "method_url",
       "value": "https://redbridgegroup.com.au/wp-content/uploads/2024/07/RedBridge-July-public-opinion-snapshot.pdf"
     },
@@ -33222,6 +33264,12 @@
       "end": "2024-07-19",
       "field": "weighting",
       "value": "Rim weighting on age, gender, education, religion, and location"
+    },
+    {
+      "house": "RedBridge Group",
+      "end": "2024-08-27",
+      "field": "client",
+      "value": "—"
     },
     {
       "house": "RedBridge Group",
@@ -33250,6 +33298,12 @@
     {
       "house": "RedBridge Group",
       "end": "2024-11-13",
+      "field": "client",
+      "value": "—"
+    },
+    {
+      "house": "RedBridge Group",
+      "end": "2024-11-13",
       "field": "method_url",
       "value": "https://redbridgegroup.com.au/wp-content/uploads/2024/11/RedBridge-November-public-opinion-snapshot.pdf"
     },
@@ -33268,6 +33322,12 @@
     {
       "house": "RedBridge Group",
       "end": "2025-02-07",
+      "field": "client",
+      "value": "—"
+    },
+    {
+      "house": "RedBridge Group",
+      "end": "2025-02-07",
       "field": "sampling",
       "value": "Quota sample from an online panel"
     },
@@ -33278,10 +33338,22 @@
       "value": "Rim weighting on age, gender, education, religion, and location"
     },
     {
+      "house": "RedBridge Group",
+      "end": "2025-03-11",
+      "field": "client",
+      "value": "—"
+    },
+    {
+      "house": "RedBridge Group",
+      "end": "2025-03-24",
+      "field": "client",
+      "value": "—"
+    },
+    {
       "house": "RedBridge/Accent",
       "end": "2025-02-11",
       "field": "client",
-      "value": "News Corp tabloids"
+      "value": "News Corp"
     },
     {
       "house": "RedBridge/Accent",
@@ -33311,7 +33383,7 @@
       "house": "RedBridge/Accent",
       "end": "2025-02-25",
       "field": "client",
-      "value": "News Corp tabloids"
+      "value": "News Corp"
     },
     {
       "house": "RedBridge/Accent",
@@ -33371,7 +33443,7 @@
       "house": "RedBridge/Accent",
       "end": "2025-04-01",
       "field": "client",
-      "value": "News Corp tabloids"
+      "value": "News Corp"
     },
     {
       "house": "RedBridge/Accent",
@@ -33401,7 +33473,7 @@
       "house": "RedBridge/Accent",
       "end": "2025-04-29",
       "field": "client",
-      "value": "News Corp tabloids"
+      "value": "News Corp"
     },
     {
       "house": "RedBridge/Accent",
@@ -33414,6 +33486,12 @@
       "end": "2024-11-20",
       "field": "base",
       "value": "D+L"
+    },
+    {
+      "house": "RedBridge/Accent (MRP)",
+      "end": "2024-11-20",
+      "field": "client",
+      "value": "—"
     },
     {
       "house": "RedBridge/Accent (MRP)",
