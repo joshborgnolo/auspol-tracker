@@ -47,7 +47,10 @@ assert.equal(refs[2013].year, 2016);
 assert.equal(refs[2022].date, elections.e2025.date);
 /* a party the term's polls report, split out of Others where the AEC-derived history records it, else named as folded */
 assert.equal(refs[1987].p.dem, Math.round(ph.fed.dem[ph.fed.years.indexOf(1990)] * 10) / 10, "1990: the Democrats from primary-history");
-assert.ok(refs[1955].folded.includes("dlp"), "1958: the DLP has no national figure in the site's records, so Others carries it");
+assert.ok(refs[1955].folded.includes("dlp"), "1958: the compact row folds DLP");
+assert.equal(refs[1954].ledger.sen.find((r) => r.lab === "WA").p.dlp, 3.44, "1955: the expanded Senate ledger keeps WA's sub-4% DLP share");
+assert.ok(refs[1963].folded.includes("dlp"), "1966: the compact row folds DLP");
+assert.equal(refs[1963].ledger.house[0].p.dlp, 7.31, "1966: the expanded national House ledger still shows DLP separately");
 
 /* the page draws it only on a past term, only in Primary (not consideration) and 2PP, and never as a poll */
 const page = fs.readFileSync(path.join(ROOT, "polls", "index.html"), "utf8");
@@ -55,6 +58,7 @@ assert.match(page, /"electionRefs":\{/, "the polls page carries the reference ro
 assert.match(page, /const electionRef=\(\)=>CYCLE!=='current'&&CYCLE!=='all'&&\(\(F==='primary'&&!consideration\)\|\|F==='twopp'\)/, "past terms, Primary and 2PP only");
 assert.match(page, /<tr class="ref-row\$\{open\?' can-open':''\}">/, "the row is not a tr.poll, so nothing that reads polls (opening, sorting, tests) takes it for one");
 assert.ok(!/electionRef|ref-row/.test(page.match(/const FACETS=\{[\s\S]*?\n\};/)[0]), "no facet's rows, sort or search read it");
+assert.doesNotMatch(page, /under 4% of that vote/, "the expanded ledger has no obsolete 4% explanatory note");
 /* informal, voting population and turnout: every past term's election carries all three, and each figure agrees with
    the committed copy of the source data/election-turnout.json names for it */
 for (const [open, r] of Object.entries(refs)) {
