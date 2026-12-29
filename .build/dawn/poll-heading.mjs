@@ -105,9 +105,12 @@ export function pollHeading(p) {
     sample = `a sample of <span class="nocaps">${p.ns ? "~" : ""}${N(p.n)}${p.b ? ` (${sampleBase(p.b)})` : ""}${efficiency ? ` ${efficiency}` : ""}</span>`;
   }
   const self = p.conf || (p.c && /^self/i.test(p.c));
-  const by = !p.c && !p.conf ? "publisher not stated"
-    : (!self && COMMISSIONED[p.c] ? "commissioned by " : "published by ") + (self ? houseName(p.h, p.d).replace(/ \((pooled|MRP|SMS)\)$/, "") + (p.pubBy ? "’s " + p.pubBy : "") : client(p.c));
-  const when = out(p.pub);
+  const when = out(p.pub), on = when ? " on " + when : "";
+  /* who it was for, in Josh's three wordings (29 Dec 2026): the client or publisher by name; "with no client" where a
+     source shows there was none (nc 1); "client not stated" where nobody has recorded one. The date comes last, as in
+     the sentence he approved: "published by YouGov's Amir Daftari, with no client, on Tue 4 Nov, 9:38 am." */
+  const by = !p.c && !p.conf ? (when ? "published" + on + ", " : "") + "client not stated"
+    : (!self && COMMISSIONED[p.c] ? "commissioned by " : "published by ") + (self ? houseName(p.h, p.d).replace(/ \((pooled|MRP|SMS)\)$/, "") + (p.pubBy ? "’s " + p.pubBy : "") : client(p.c)) + (p.nc ? ", with no client" + (on && ",") : "") + on;
   const field = p.tbc ? "dates TBC" : esc(p.f || (Number(p.d.slice(8, 10)) + " " + MONTH[Number(p.d.slice(5, 7)) - 1]));
-  return `Conducted on ${field} from ${sample}, ${esc(by)}${when ? " on " + when : ""}.`;
+  return `Conducted on ${field} from ${sample}, ${esc(by)}.`;
 }

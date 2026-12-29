@@ -1,13 +1,16 @@
 /* poll-client.mjs: who a poll was for, and how a row in data/polls.json says so. Three cases, kept apart:
      a name      the client the poll's own source names ("AFR", "Capital Brief")
-     NO_CLIENT   "—": a source shows the pollster ran and published the poll itself
-     null        not recorded. The page says "publisher not stated", never that the pollster published it.
+     NO_CLIENT   "—": the poll's own release shows no one else asked for it. The page says "with no client".
+     null        not recorded. The page says "client not stated", never that there was none.
+   A poll with no client can still have been published first by an outlet; `publisher` on the row names it.
    So "—" is a finding, not a blank: file it only once a release, a report or a methodology statement shows it. */
 export const NO_CLIENT = "—";
 export const SELF_PUBLISHED = "Self-published";
 
 /* what the page's data carries: a name, "Self-published", or null for not recorded */
 export const clientLabel = (client) => (client === NO_CLIENT ? SELF_PUBLISHED : client || null);
+/* who the page says published a poll: the outlet that ran it first, the client, or the pollster itself */
+export const publisherLabel = (p) => p.publisher || clientLabel(p.client);
 
 /* The "Client commissioning the research" field of a methodology statement. DemosAU prints a name, "Self-initiated",
    "Self Generated", or "Conducted in association with Capital Brief" ("assoication" in two of them). */

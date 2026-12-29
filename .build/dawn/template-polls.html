@@ -353,7 +353,7 @@ body[data-f=issues] .headings th:nth-child(n+4),body[data-f=issues] .other-cell{
 .headings{display:none}
 :is(.poll,.ref-row){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,7rem),1fr));gap:5px 10px;padding:8px 0;border-bottom:1px solid var(--rule)}
 :is(.poll,.ref-row)>th,:is(.poll,.ref-row)>td{border:0;padding:0}
-:is(.poll,.ref-row)>th{grid-column:1/-1}:is(.poll,.ref-row) th small,:is(.poll,.ref-row) .sample,:is(.poll,.ref-row) .date{display:none}
+:is(.poll,.ref-row)>th{grid-column:1/-1}:is(.poll,.ref-row) th small,.flag-client,:is(.poll,.ref-row) .sample,:is(.poll,.ref-row) .date{display:none}
 .short-date{display:inline;color:var(--mute);font-size:12.5px;margin-left:10px}
 .short-sample{display:inline;font-size:12px;color:var(--mute);margin-left:0;white-space:nowrap}
 :is(.poll,.ref-row) .other-cell{text-align:left}
@@ -1309,7 +1309,7 @@ function hayOf(p){
   const dates=[fieldDate(p),p.pub].filter(Boolean).map(date=>[date,monthLabel(date.slice(0,7)),date.length>=10?fdate(date):''].join(' '));
   const series=seriesOf(p);
   /* a renamed house's other names find it; a brand's (Newspoll's) firm names find only the waves that firm ran */
-  return [nameOf(p),printedAs(p),...[p.h,series.name,...(series.brand?[]:series.of)].filter(h=>!/Gallup|second series/.test(h)),runBy(p)||'',p.c||'',p.f||'',...dates,effTxt(p),p.seats&&p.seats.p?'seats seat projection mrp':'',FACETS[F].hay(p)].join(' ').toLowerCase().replace(/[–—]/g,'-');
+  return [nameOf(p),printedAs(p),...[p.h,series.name,...(series.brand?[]:series.of)].filter(h=>!/Gallup|second series/.test(h)),runBy(p)||'',p.c||'',p.nc===1?'no client':p.nc===0?'client not stated':'',p.f||'',...dates,effTxt(p),p.seats&&p.seats.p?'seats seat projection mrp':'',FACETS[F].hay(p)].join(' ').toLowerCase().replace(/[–—]/g,'-');
 }
 /* the query, split into terms. The table prints a fieldwork range with an en dash ("21–25 Jun") and readers type
    a hyphen: every dash in the haystack and the query reads as a hyphen, and a dash with spaces on both sides closes
@@ -1541,11 +1541,15 @@ function rowMarkup(p,colCount,family,parties){
      the poll was taken while Roy Morgan ran telephone and face-to-face polls side by side */
   const by=runBy(p),mode=/^Morgan( \(second series\))?$/.test(p.h)&&p.methodMode&&p.d>='1996-06-01'&&p.d<='1998-10-03'?p.methodMode.toLowerCase():'',
     client=[p.c&&!/^self.published$/i.test(p.c)?esc(p.c):'',by?'run by '+esc(by):'',esc(mode)].filter(Boolean).join(' · '),
-    clientTag=client?'<small>'+client+'</small>':'';
+    /* a poll with no client says so where the client's name would be, and one of this term's whose client nobody has
+       recorded says that (Josh, 29 Dec 2026). A row that already has a flag there takes it on the flag's line, so no row
+       grows. Past terms stay blank: nobody has checked them. */
+    lack=p.c&&!/^self.published$/i.test(p.c)?'':p.nc===1?'No client':p.nc===0?'Client not stated':'',
+    clientTag=client||(lack&&!flag)?'<small>'+[lack,client].filter(Boolean).join(' · ')+'</small>':'';
   const effText=effTxt(p),eff=(F==='confidence'&&sampleNow.sampleEff==null)||!effText?'':`<small>${sampleNow.sampleEff==null&&!p.ns&&(p.eb==='TBC'||p.eb==='missing')?'eff. '+effWord(p):esc(effText)}</small>`;
   const shortEff=hidePreApcEffective(p)?'':sampleNow.sampleEff != null?' (eff. '+Number(sampleNow.sampleEff).toLocaleString('en-AU')+')':p.eb==='TBC'||p.eb==='missing'?' (eff. '+p.eb+')':'';
   const shortSample=[(sampleNow.sample?'n '+sample+(p.ns?' (sample undisclosed)':''):p.sampleUnreported?'Unreported':'')+shortEff,esc(mode)].map(t=>t.trimStart()).filter(Boolean).join(',&ensp;');
-  return `<tr class="poll" id="p-${id}" data-poll="${key}"><th scope="row"><button class="expand" type="button" aria-label="${house}, ${esc(dates.mobile)}, details" aria-controls="d-${id}" aria-expanded="false"><span class="chev" aria-hidden="true"></span>${house.replace(/\([^)]*\)$/,'<span class="firm">$&</span>')}</button><span class="short-date">${esc(dates.mobile)}</span><span class="short-sample">${shortSample?',&ensp;'+shortSample:''}</span>${flag?'<span class="flag">'+flag+'</span>':''}${clientTag}</th><td class="date">${esc(dates.main)}<small>${esc(dates.sub)}</small></td><td class="sample">${sample}${eff}</td>${resultCells(p,parties)}</tr>
+  return `<tr class="poll" id="p-${id}" data-poll="${key}"><th scope="row"><button class="expand" type="button" aria-label="${house}, ${esc(dates.mobile)}, details" aria-controls="d-${id}" aria-expanded="false"><span class="chev" aria-hidden="true"></span>${house.replace(/\([^)]*\)$/,'<span class="firm">$&</span>')}</button><span class="short-date">${esc(dates.mobile)}</span><span class="short-sample">${shortSample?',&ensp;'+shortSample:''}</span>${flag?'<span class="flag">'+flag+(lack&&!client?'<span class="flag-client"> · '+lack+'</span>':'')+'</span>':''}${clientTag}</th><td class="date">${esc(dates.main)}<small>${esc(dates.sub)}</small></td><td class="sample">${sample}${eff}</td>${resultCells(p,parties)}</tr>
     <tr class="extra" id="d-${id}" hidden><td colspan="${colCount}"><div class="det"></div></td></tr>`;
 }
 function apcEraDivider(){

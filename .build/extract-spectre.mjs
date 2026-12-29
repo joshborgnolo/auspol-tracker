@@ -464,7 +464,7 @@ function pollRows(w, item) {
     dateStart: w.dateStart,
     pollster: POLLSTER,
     // Spectre has polled for a newspaper (the Telegraph, November 2025), so a report that names anyone else is left
-    // for a person to fill in, and reads "publisher not stated" until then
+    // for a person to fill in, and reads "client not stated" until then
     client: w.namesClient ? null : NO_CLIENT,
     sample: w.sample,
     ...(w.undecided != null ? { undecided: w.undecided } : {}),
