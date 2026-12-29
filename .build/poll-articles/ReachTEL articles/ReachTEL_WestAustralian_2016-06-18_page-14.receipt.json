@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/ReachTEL articles/ReachTEL_WestAustralian_2016-06-18_page-14.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/191E39B5872C22C8",
+  "title": "Poll has Turnbull drawing ahead",
+  "published": "June 18, 2016",
+  "source": "West Australian (Perth, Australia)",
+  "page": "14",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F191E39B5872C22C8",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "29298c16db852b1f8d8020e34ff99a56d605489eaab2f375e477af42a1cc6545",
+  "pdfSha256": "29298c16db852b1f8d8020e34ff99a56d605489eaab2f375e477af42a1cc6545",
+  "bodyTextFile": ".build/poll-articles/ReachTEL articles/ReachTEL_WestAustralian_2016-06-18_page-14.txt",
+  "bodyTextSha256": "090e03af430d48e82ca633ef1290dafeaa87cb8734b0e4f4cd0254ecd03f2caf"
+}

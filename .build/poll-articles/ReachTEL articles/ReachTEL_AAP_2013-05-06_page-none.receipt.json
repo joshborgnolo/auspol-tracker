@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/ReachTEL articles/ReachTEL_AAP_2013-05-06_page-none.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/18299358A6BE3A68",
+  "title": "FED:Labor support below 30%: poll",
+  "published": "May 6, 2013",
+  "source": "Australian Associated Press (Australia)",
+  "page": null,
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F18299358A6BE3A68",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "9e0d13040064fa75e1b67496f2f7b6dfb701d31f5d2178b86aa29c2bf1da501d",
+  "pdfSha256": "9e0d13040064fa75e1b67496f2f7b6dfb701d31f5d2178b86aa29c2bf1da501d",
+  "bodyTextFile": ".build/poll-articles/ReachTEL articles/ReachTEL_AAP_2013-05-06_page-none.txt",
+  "bodyTextSha256": "07df01f56eef78fc206597c44830d0e716f4355f21fcd2c259477f9e4f4c058b"
+}

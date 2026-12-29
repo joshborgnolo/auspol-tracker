@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/ReachTEL articles/ReachTEL_Mercury_2018-06-04_page-2.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/16C51BB2C7573DF0",
+  "title": "Labor the loser in Braddon, says poll",
+  "published": "June 4, 2018",
+  "source": "Mercury (Hobart, Australia)",
+  "page": "2",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F16C51BB2C7573DF0",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "008cef3d38ede71bf0408ce1596543ff6395d96ea8ee005baa3c47f03909b216",
+  "pdfSha256": "008cef3d38ede71bf0408ce1596543ff6395d96ea8ee005baa3c47f03909b216",
+  "bodyTextFile": ".build/poll-articles/ReachTEL articles/ReachTEL_Mercury_2018-06-04_page-2.txt",
+  "bodyTextSha256": "08cb54006321913cf362b4b27aef009d9ab50c2fa14bd73d5db4688d9c474529"
+}

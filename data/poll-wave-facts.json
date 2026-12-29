@@ -32049,6 +32049,12 @@
     },
     {
       "house": "ReachTEL",
+      "end": "2015-10-22",
+      "field": "published",
+      "value": "2015-10-23"
+    },
+    {
+      "house": "ReachTEL",
       "end": "2015-11-26",
       "field": "client",
       "value": "Seven News"
@@ -32241,6 +32247,12 @@
     },
     {
       "house": "ReachTEL",
+      "end": "2017-01-12",
+      "field": "published",
+      "value": "2017-01-16"
+    },
+    {
+      "house": "ReachTEL",
       "end": "2017-05-11",
       "field": "client",
       "value": "Sky News"
@@ -32259,6 +32271,12 @@
     },
     {
       "house": "ReachTEL",
+      "end": "2017-06-29",
+      "field": "published",
+      "value": "2017-06-30"
+    },
+    {
+      "house": "ReachTEL",
       "end": "2017-07-19",
       "field": "client",
       "value": "Sky News"
@@ -32268,6 +32286,12 @@
       "end": "2017-08-23",
       "field": "client",
       "value": "Sky News"
+    },
+    {
+      "house": "ReachTEL",
+      "end": "2017-08-23",
+      "field": "published",
+      "value": "2017-08-24"
     },
     {
       "house": "ReachTEL",

@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/ReachTEL articles/ReachTEL_AAP_2016-05-20_page-none.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/18288A77474FCF98",
+  "title": "FED:Little change in polls despite campaign",
+  "published": "May 20, 2016",
+  "source": "Australian Associated Press (Australia)",
+  "page": null,
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F18288A77474FCF98",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "64c5648876eb7d31c479496fa27ec2353611853afc9bf67148606d70d96ddf38",
+  "pdfSha256": "64c5648876eb7d31c479496fa27ec2353611853afc9bf67148606d70d96ddf38",
+  "bodyTextFile": ".build/poll-articles/ReachTEL articles/ReachTEL_AAP_2016-05-20_page-none.txt",
+  "bodyTextSha256": "319930c8f121ddfbe88448c0be26271b9bb764f12aafb7c650aa737dc4363942"
+}

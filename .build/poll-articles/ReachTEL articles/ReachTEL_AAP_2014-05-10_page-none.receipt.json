@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/ReachTEL articles/ReachTEL_AAP_2014-05-10_page-none.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/18290BF653B040B0",
+  "title": "FED:Abbott govt facing budget backlash",
+  "published": "May 10, 2014",
+  "source": "Australian Associated Press (Australia)",
+  "page": null,
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F18290BF653B040B0",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "45d0e2a58671c9ae9e49e30865c6c78ca7f6c14ed8275d686f55268232f1e443",
+  "pdfSha256": "45d0e2a58671c9ae9e49e30865c6c78ca7f6c14ed8275d686f55268232f1e443",
+  "bodyTextFile": ".build/poll-articles/ReachTEL articles/ReachTEL_AAP_2014-05-10_page-none.txt",
+  "bodyTextSha256": "040eced17371a96b2cffb509aaa33e97aecc25b30d18aaa5628cf880936410cf"
+}

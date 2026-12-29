@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/ReachTEL articles/ReachTEL_AAP_2015-05-14_page-none.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/1828CF1406084FC0",
+  "title": "FED:Public mellow in budget response",
+  "published": "May 14, 2015",
+  "source": "Australian Associated Press (Australia)",
+  "page": null,
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1828CF1406084FC0",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "86b06ad162de5009bcd0515eac72f740496aa1012cb775cc4a0e79d5a1888729",
+  "pdfSha256": "86b06ad162de5009bcd0515eac72f740496aa1012cb775cc4a0e79d5a1888729",
+  "bodyTextFile": ".build/poll-articles/ReachTEL articles/ReachTEL_AAP_2015-05-14_page-none.txt",
+  "bodyTextSha256": "ff538687c85848b3bb68250652daac47a60168ed97598192f8a1e4e6f03b3b97"
+}

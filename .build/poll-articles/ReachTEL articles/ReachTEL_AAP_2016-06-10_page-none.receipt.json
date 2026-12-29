@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/ReachTEL articles/ReachTEL_AAP_2016-06-10_page-none.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/18288C433438AED0",
+  "title": "FED:Govt, Labor still neck and neck: poll",
+  "published": "June 10, 2016",
+  "source": "Australian Associated Press (Australia)",
+  "page": null,
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F18288C433438AED0",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "659f6825a534d72822604ed837404d90630d022739f44b401681cdd9e7f285e0",
+  "pdfSha256": "659f6825a534d72822604ed837404d90630d022739f44b401681cdd9e7f285e0",
+  "bodyTextFile": ".build/poll-articles/ReachTEL articles/ReachTEL_AAP_2016-06-10_page-none.txt",
+  "bodyTextSha256": "8113f34cf5a16cc361ee2d73a71f5e776acf0b6248c7be961a71f497876057c9"
+}

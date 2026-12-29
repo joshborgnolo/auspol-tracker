@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/ReachTEL articles/ReachTEL_SundayTerritorian_2013-08-11_page-6.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/1482072431848F38",
+  "title": "Poll confirms PM is underdog",
+  "published": "August 11, 2013",
+  "source": "Sunday Territorian (Darwin, Australia)",
+  "page": "006",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1482072431848F38",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "89ed7a4d021322a2d3a95125e3f8dac13877015f94685a40bbadcc2776d602af",
+  "pdfSha256": "89ed7a4d021322a2d3a95125e3f8dac13877015f94685a40bbadcc2776d602af",
+  "bodyTextFile": ".build/poll-articles/ReachTEL articles/ReachTEL_SundayTerritorian_2013-08-11_page-6.txt",
+  "bodyTextSha256": "60064c76a5272140a069f4d86755e4f29d9d6373e0ab4fa60c155ca08dc1c601"
+}

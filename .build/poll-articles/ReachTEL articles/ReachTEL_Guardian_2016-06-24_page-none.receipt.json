@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/ReachTEL articles/ReachTEL_Guardian_2016-06-24_page-none.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/190DC751DB3560B8",
+  "title": "More than 20% of Australian voters will go for minority parties, poll shows - Coalition leads the two-party preferred vote in the Seven ReachTel poll 51% to 49%, unchanged from the previous week",
+  "published": "June 24, 2016",
+  "source": "Guardian Australia, The (Australia)",
+  "page": null,
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F190DC751DB3560B8",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "f62a9b368c882b635793c3270a78b38c66dc5d1a1c6a7ad7d51e8380dc169f75",
+  "pdfSha256": "f62a9b368c882b635793c3270a78b38c66dc5d1a1c6a7ad7d51e8380dc169f75",
+  "bodyTextFile": ".build/poll-articles/ReachTEL articles/ReachTEL_Guardian_2016-06-24_page-none.txt",
+  "bodyTextSha256": "2fb6f746addf4df8e4cf09f3312e3372f9e4a2fdb9af4c6adb5890d1c380d9c8"
+}

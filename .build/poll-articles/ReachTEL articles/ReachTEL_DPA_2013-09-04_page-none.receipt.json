@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/ReachTEL articles/ReachTEL_DPA_2013-09-04_page-none.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/1489C2F134BF0D40",
+  "title": "Polling points to election loss for Australia's Kevin Rudd",
+  "published": "September 4, 2013",
+  "source": "Deutsche Press-Agentur",
+  "page": null,
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1489C2F134BF0D40",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "21104e4bec019c1c9ef48157c861e28370b88774758882f9158b71493c5bf1da",
+  "pdfSha256": "21104e4bec019c1c9ef48157c861e28370b88774758882f9158b71493c5bf1da",
+  "bodyTextFile": ".build/poll-articles/ReachTEL articles/ReachTEL_DPA_2013-09-04_page-none.txt",
+  "bodyTextSha256": "b387fe2d54c72e536af0ef11aba2b7e7e7204927b8ce84c4312ec2dbd37d143a"
+}

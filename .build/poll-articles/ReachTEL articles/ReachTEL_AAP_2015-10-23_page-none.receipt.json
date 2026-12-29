@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/ReachTEL articles/ReachTEL_AAP_2015-10-23_page-none.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/1828DE28EEEF6568",
+  "title": "FED:Turnbull surges in latest poll",
+  "published": "October 23, 2015",
+  "source": "Australian Associated Press (Australia)",
+  "page": null,
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1828DE28EEEF6568",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "689f9c7cc5608e7f957ba818743233804f9b6258f88fd23588fe7da705f8dc8f",
+  "pdfSha256": "689f9c7cc5608e7f957ba818743233804f9b6258f88fd23588fe7da705f8dc8f",
+  "bodyTextFile": ".build/poll-articles/ReachTEL articles/ReachTEL_AAP_2015-10-23_page-none.txt",
+  "bodyTextSha256": "1dbc1ad58aa505bd445e7223098282a4b376c5f465d720ecc9d9e3522b95f7d6"
+}

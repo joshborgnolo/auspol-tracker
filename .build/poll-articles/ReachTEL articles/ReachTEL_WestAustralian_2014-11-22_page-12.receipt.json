@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/ReachTEL articles/ReachTEL_WestAustralian_2014-11-22_page-12.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/194A16A575A68EE0",
+  "title": "Labor gains ground on Government",
+  "published": "November 22, 2014",
+  "source": "West Australian, The (Perth, Western Australia)",
+  "page": "12",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F194A16A575A68EE0",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "ce22f5211590667f13cea1d866e2a65120e3400e7434ab2f570c196ecf8f3285",
+  "pdfSha256": "ce22f5211590667f13cea1d866e2a65120e3400e7434ab2f570c196ecf8f3285",
+  "bodyTextFile": ".build/poll-articles/ReachTEL articles/ReachTEL_WestAustralian_2014-11-22_page-12.txt",
+  "bodyTextSha256": "bfe3f505ba287925d168c2eea637c34836d211d9c3a88b11e67c980a08a029ca"
+}

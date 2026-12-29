@@ -54299,7 +54299,14 @@
         "oth": 11.9,
         "tpp_lnp": 58,
         "tpp_alp": 42,
-        "url": "https://www.pollbludger.net/2013/05/06/newspoll-56-44-to-coalition-4/"
+        "url": "https://www.pollbludger.net/2013/05/06/newspoll-56-44-to-coalition-4/",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/ReachTEL_AAP_2013-05-06_page-none.pdf",
+            "publisher": "AAP"
+          }
+        ]
       },
       {
         "date": "2013-05-05",
@@ -54674,7 +54681,14 @@
         "oth": 7.8,
         "tpp_lnp": 52,
         "tpp_alp": 48,
-        "url": "https://www.pollbludger.net/2013/06/28/whole-lot-of-shakin-goin-on/"
+        "url": "https://www.pollbludger.net/2013/06/28/whole-lot-of-shakin-goin-on/",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/ReachTEL_AAP_2013-06-27_page-none.pdf",
+            "publisher": "AAP"
+          }
+        ]
       },
       {
         "date": "2013-06-28",
@@ -54840,7 +54854,14 @@
         "oth": 7,
         "tpp_lnp": 51,
         "tpp_alp": 49,
-        "url": "https://www.pollbludger.net/2013/07/19/reachtel-51-49-to-coalition/"
+        "url": "https://www.pollbludger.net/2013/07/19/reachtel-51-49-to-coalition/",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/ReachTEL_SMH_2013-07-20_page-6.pdf",
+            "publisher": "The Sydney Morning Herald"
+          }
+        ]
       },
       {
         "date": "2013-07-21",
@@ -55018,7 +55039,14 @@
         "oth": 7.4,
         "tpp_lnp": 53,
         "tpp_alp": 47,
-        "url": "https://www.pollbludger.net/2013/08/10/reachtel-53-47-to-coalition/"
+        "url": "https://www.pollbludger.net/2013/08/10/reachtel-53-47-to-coalition/",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/ReachTEL_SundayTerritorian_2013-08-11_page-6.pdf",
+            "publisher": "Sunday Territorian"
+          }
+        ]
       },
       {
         "date": "2013-08-11",
@@ -55309,7 +55337,14 @@
         "oth": 10.7,
         "tpp_lnp": 52,
         "tpp_alp": 48,
-        "url": "https://www.pollbludger.net/2013/09/04/reachtel-52-48-to-coalition-2/"
+        "url": "https://www.pollbludger.net/2013/09/04/reachtel-52-48-to-coalition-2/",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/ReachTEL_DPA_2013-09-04_page-none.pdf",
+            "publisher": "DPA"
+          }
+        ]
       },
       {
         "date": "2013-09-04",
@@ -55843,7 +55878,14 @@
         "oth": 9.5,
         "tpp_lnp": 48,
         "tpp_alp": 52,
-        "url": "https://www.pollbludger.net/2013/12/16/morgan-52-5-47-5-to-labor-2/"
+        "url": "https://www.pollbludger.net/2013/12/16/morgan-52-5-47-5-to-labor-2/",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/ReachTEL_Age_2013-12-17_page-6.pdf",
+            "publisher": "The Age"
+          }
+        ]
       },
       {
         "date": "2013-12-16",
@@ -56431,7 +56473,14 @@
         "oth": 11.8,
         "tpp_lnp": 46,
         "tpp_alp": 54,
-        "url": "https://www.theage.com.au/federal-politics/political-news/pension-plan-backlash-20140509-3813t.html"
+        "url": "https://www.theage.com.au/federal-politics/political-news/pension-plan-backlash-20140509-3813t.html",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/ReachTEL_AAP_2014-05-10_page-none.pdf",
+            "publisher": "AAP"
+          }
+        ]
       },
       {
         "date": "2014-05-12",
@@ -57357,7 +57406,14 @@
         "oth": 9.9,
         "tpp_lnp": 47,
         "tpp_alp": 53,
-        "url": "https://www.pollbludger.net/2014/11/21/reachtel-53-47-to-labor-3/"
+        "url": "https://www.pollbludger.net/2014/11/21/reachtel-53-47-to-labor-3/",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/ReachTEL_WestAustralian_2014-11-22_page-12.pdf",
+            "publisher": "The West Australian"
+          }
+        ]
       },
       {
         "date": "2014-11-24",
@@ -57627,7 +57683,14 @@
         "oth": 8.9,
         "tpp_lnp": 45,
         "tpp_alp": 55,
-        "url": "https://www.pollbludger.net/2015/02/06/reachtel-55-45-to-labor/"
+        "url": "https://www.pollbludger.net/2015/02/06/reachtel-55-45-to-labor/",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/ReachTEL_Guardian_2015-02-06_page-none.pdf",
+            "publisher": "The Guardian"
+          }
+        ]
       },
       {
         "date": "2015-02-08",
@@ -57844,7 +57907,14 @@
         "oth": 8.5,
         "tpp_lnp": 46,
         "tpp_alp": 54,
-        "url": "https://www.pollbludger.net/2015/04/01/reachtel-54-46-to-labor-2/"
+        "url": "https://www.pollbludger.net/2015/04/01/reachtel-54-46-to-labor-2/",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/ReachTEL_Guardian_2015-04-01_page-none.pdf",
+            "publisher": "The Guardian"
+          }
+        ]
       },
       {
         "date": "2015-03-30",
@@ -58033,7 +58103,14 @@
         "oth": 8.6,
         "tpp_lnp": 47,
         "tpp_alp": 53,
-        "url": "https://www.pollbludger.net/2015/05/14/reachtel-53-47-to-labor-4/"
+        "url": "https://www.pollbludger.net/2015/05/14/reachtel-53-47-to-labor-4/",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/ReachTEL_AAP_2015-05-14_page-none.pdf",
+            "publisher": "AAP"
+          }
+        ]
       },
       {
         "date": "2015-05-15",
@@ -58385,7 +58462,14 @@
         "oth": 8.7,
         "tpp_lnp": 47,
         "tpp_alp": 53,
-        "url": "https://www.theage.com.au/federal-politics/political-news/abbott-dragged-down-by-scandal-as-shorten-surges-ahead-20150807-giuivw.html"
+        "url": "https://www.theage.com.au/federal-politics/political-news/abbott-dragged-down-by-scandal-as-shorten-surges-ahead-20150807-giuivw.html",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/ReachTEL_AAP_2015-08-08_page-none.pdf",
+            "publisher": "AAP"
+          }
+        ]
       },
       {
         "date": "2015-08-09",
@@ -58585,7 +58669,14 @@
         "oth": 8.9,
         "tpp_lnp": 50,
         "tpp_alp": 50,
-        "url": "https://www.pollbludger.net/2015/09/16/reachtel-50-50/"
+        "url": "https://www.pollbludger.net/2015/09/16/reachtel-50-50/",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/ReachTEL_Guardian_2015-09-16_page-none.pdf",
+            "publisher": "The Guardian"
+          }
+        ]
       },
       {
         "date": "2015-09-16",
@@ -58744,7 +58835,14 @@
         "oth": 9.1,
         "tpp_lnp": 53,
         "tpp_alp": 47,
-        "url": "https://www.pollbludger.net/2015/10/23/reachtel-53-47-to-coalition-3/"
+        "url": "https://www.pollbludger.net/2015/10/23/reachtel-53-47-to-coalition-3/",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/ReachTEL_AAP_2015-10-23_page-none.pdf",
+            "publisher": "AAP"
+          }
+        ]
       },
       {
         "date": "2015-10-25",
@@ -58895,7 +58993,14 @@
         "oth": 8.9,
         "tpp_lnp": 55,
         "tpp_alp": 45,
-        "url": "https://www.pollbludger.net/2015/11/27/reachtel-55-45-to-coalition/"
+        "url": "https://www.pollbludger.net/2015/11/27/reachtel-55-45-to-coalition/",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/ReachTEL_AAP_2015-11-27_page-none.pdf",
+            "publisher": "AAP"
+          }
+        ]
       },
       {
         "date": "2015-11-29",
@@ -59008,7 +59113,14 @@
         "oth": 9.1,
         "tpp_lnp": 55,
         "tpp_alp": 45,
-        "url": "https://www.pollbludger.net/2016/01/22/reachtel-55-45-to-coalition-2/"
+        "url": "https://www.pollbludger.net/2016/01/22/reachtel-55-45-to-coalition-2/",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/ReachTEL_Guardian_2016-01-22_page-none.pdf",
+            "publisher": "The Guardian"
+          }
+        ]
       },
       {
         "date": "2016-01-24",
@@ -59288,7 +59400,14 @@
         "oth": 8.6,
         "tpp_lnp": 52,
         "tpp_alp": 48,
-        "url": "https://www.pollbludger.net/2016/03/22/reachtel-52-48-to-coalition-3/"
+        "url": "https://www.pollbludger.net/2016/03/22/reachtel-52-48-to-coalition-3/",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/ReachTEL_AAP_2016-03-22_page-none.pdf",
+            "publisher": "AAP"
+          }
+        ]
       },
       {
         "date": "2016-03-27",
@@ -59364,7 +59483,14 @@
         "oth": 10.9,
         "tpp_lnp": 50,
         "tpp_alp": 50,
-        "url": "https://www.pollbludger.net/2016/04/15/reachtel-50-50-2/"
+        "url": "https://www.pollbludger.net/2016/04/15/reachtel-50-50-2/",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/ReachTEL_WestAustralian_2016-04-16_page-11.pdf",
+            "publisher": "The West Australian"
+          }
+        ]
       },
       {
         "date": "2016-04-16",
@@ -59465,7 +59591,14 @@
         "oth": 12.2,
         "tpp_lnp": 50,
         "tpp_alp": 50,
-        "url": "https://www.pollbludger.net/2016/05/06/reachtel-50-50-3/"
+        "url": "https://www.pollbludger.net/2016/05/06/reachtel-50-50-3/",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/ReachTEL_Guardian_2016-05-07_page-none.pdf",
+            "publisher": "The Guardian"
+          }
+        ]
       },
       {
         "date": "2016-05-06",
@@ -59576,7 +59709,14 @@
         "oth": 10.9,
         "tpp_lnp": 50,
         "tpp_alp": 50,
-        "url": "https://www.pollbludger.net/2016/05/20/reachtel-50-50-4/"
+        "url": "https://www.pollbludger.net/2016/05/20/reachtel-50-50-4/",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/ReachTEL_AAP_2016-05-20_page-none.pdf",
+            "publisher": "AAP"
+          }
+        ]
       },
       {
         "date": "2016-05-22",
@@ -59615,7 +59755,14 @@
         "oth": 12.8,
         "tpp_lnp": 48,
         "tpp_alp": 52,
-        "url": "https://www.pollbludger.net/2016/05/27/reachtel-52-48-labor-3/"
+        "url": "https://www.pollbludger.net/2016/05/27/reachtel-52-48-labor-3/",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/ReachTEL_AAP_2016-05-27_page-none.pdf",
+            "publisher": "AAP"
+          }
+        ]
       },
       {
         "date": "2016-05-29",
@@ -59664,7 +59811,14 @@
         "oth": 13.5,
         "tpp_lnp": 50,
         "tpp_alp": 50,
-        "url": "https://www.pollbludger.net/2016/06/03/reachtel-2/"
+        "url": "https://www.pollbludger.net/2016/06/03/reachtel-2/",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/ReachTEL_AAP_2016-06-03_page-none.pdf",
+            "publisher": "AAP"
+          }
+        ]
       },
       {
         "dateStart": "2016-05-23",
@@ -59729,7 +59883,14 @@
         "oth": 14.3,
         "tpp_lnp": 50,
         "tpp_alp": 50,
-        "url": "https://www.pollbludger.net/2016/06/10/reachtel-50-50-5/"
+        "url": "https://www.pollbludger.net/2016/06/10/reachtel-50-50-5/",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/ReachTEL_AAP_2016-06-10_page-none.pdf",
+            "publisher": "AAP"
+          }
+        ]
       },
       {
         "date": "2016-06-12",
@@ -59766,7 +59927,14 @@
         "oth": 13.7,
         "tpp_lnp": 51,
         "tpp_alp": 49,
-        "url": "https://www.pollbludger.net/2016/06/17/reachtel-51-49-coalition-ipsos-51-49-labor/"
+        "url": "https://www.pollbludger.net/2016/06/17/reachtel-51-49-coalition-ipsos-51-49-labor/",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/ReachTEL_WestAustralian_2016-06-18_page-14.pdf",
+            "publisher": "The West Australian"
+          }
+        ]
       },
       {
         "date": "2016-06-19",
@@ -59817,7 +59985,14 @@
         "oth": 13.3,
         "tpp_lnp": 51,
         "tpp_alp": 49,
-        "url": "https://www.pollbludger.net/2016/06/24/reachtel-51-49-coalition-2/"
+        "url": "https://www.pollbludger.net/2016/06/24/reachtel-51-49-coalition-2/",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/ReachTEL_Guardian_2016-06-24_page-none.pdf",
+            "publisher": "The Guardian"
+          }
+        ]
       },
       {
         "date": "2016-06-26",
@@ -59893,7 +60068,14 @@
         "oth": 12,
         "tpp_lnp": 51,
         "tpp_alp": 49,
-        "url": "https://www.pollbludger.net/2016/07/01/reachtel-51-49-coalition-essential-research-50-5-49-5/"
+        "url": "https://www.pollbludger.net/2016/07/01/reachtel-51-49-coalition-essential-research-50-5-49-5/",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/ReachTEL_AAP_2016-07-02_page-none.pdf",
+            "publisher": "AAP"
+          }
+        ]
       },
       {
         "date": "2016-07-01",
@@ -59968,7 +60150,14 @@
         "oth": 12,
         "tpp_lnp": 51,
         "tpp_alp": 49,
-        "url": "https://www.pollbludger.net/2016/07/01/reachtel-51-49-coalition-essential-research-50-5-49-5/"
+        "url": "https://www.pollbludger.net/2016/07/01/reachtel-51-49-coalition-essential-research-50-5-49-5/",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/ReachTEL_AAP_2016-07-02_page-none.pdf",
+            "publisher": "AAP"
+          }
+        ]
       },
       {
         "date": "2016-07-01",
@@ -60424,7 +60613,14 @@
         "oth": 7.5,
         "tpp_lnp": 46,
         "tpp_alp": 54,
-        "url": "https://www.pollbludger.net/2017/01/16/reachtel-54-46-labor/"
+        "url": "https://www.pollbludger.net/2017/01/16/reachtel-54-46-labor/",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/ReachTEL_Guardian_2017-01-15_page-none.pdf",
+            "publisher": "The Guardian"
+          }
+        ]
       },
       {
         "date": "2017-01-16",
@@ -60881,7 +61077,14 @@
         "oth": 8.3,
         "tpp_lnp": 48,
         "tpp_alp": 52,
-        "url": "https://www.pollbludger.net/2017/06/30/reachtel-52-48-labor/"
+        "url": "https://www.pollbludger.net/2017/06/30/reachtel-52-48-labor/",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/ReachTEL_CourierMail_2017-07-01_page-52.pdf",
+            "publisher": "The Courier-Mail"
+          }
+        ]
       },
       {
         "date": "2017-07-02",
@@ -61102,7 +61305,14 @@
         "oth": 8.2,
         "tpp_lnp": 48,
         "tpp_alp": 52,
-        "url": "https://ghostwhovotes.net/wp-content/uploads/2017/08/reachtel-170823-federal.pdf"
+        "url": "https://ghostwhovotes.net/wp-content/uploads/2017/08/reachtel-170823-federal.pdf",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/ReachTEL_AAP_2017-08-24_page-none.pdf",
+            "publisher": "AAP"
+          }
+        ]
       },
       {
         "date": "2017-08-29",
@@ -61582,7 +61792,14 @@
         "oth": 12,
         "tpp_lnp": 48,
         "tpp_alp": 52,
-        "url": "https://www.pollbludger.net/2018/01/28/reachtel-52-48-labor-4/"
+        "url": "https://www.pollbludger.net/2018/01/28/reachtel-52-48-labor-4/",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/ReachTEL_AAP_2018-01-27_page-none.pdf",
+            "publisher": "AAP"
+          }
+        ]
       },
       {
         "date": "2018-01-28",
@@ -61645,7 +61862,14 @@
         "oth": 12,
         "tpp_lnp": 46,
         "tpp_alp": 54,
-        "url": "https://www.pollbludger.net/2018/02/25/reachtel-54-46-labor-2/"
+        "url": "https://www.pollbludger.net/2018/02/25/reachtel-54-46-labor-2/",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/ReachTEL_AAP_2018-02-24_page-none.pdf",
+            "publisher": "AAP"
+          }
+        ]
       },
       {
         "date": "2018-02-25",
@@ -61916,7 +62140,14 @@
         "oth": 11,
         "tpp_lnp": 48,
         "tpp_alp": 52,
-        "url": "https://www.pollbludger.net/2018/06/03/reachtel-52-48-labor-54-46-liberal-braddon-52-48-lnp-longman/"
+        "url": "https://www.pollbludger.net/2018/06/03/reachtel-52-48-labor-54-46-liberal-braddon-52-48-lnp-longman/",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/ReachTEL_Mercury_2018-06-04_page-2.pdf",
+            "publisher": "The Mercury"
+          }
+        ]
       },
       {
         "date": "2018-06-03",

@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/ReachTEL articles/ReachTEL_AAP_2015-11-27_page-none.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/1828E1388194C900",
+  "title": "FED:Turnbull far outpolls Abbott on security",
+  "published": "November 27, 2015",
+  "source": "Australian Associated Press (Australia)",
+  "page": null,
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1828E1388194C900",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "3000837304a08e41ee29f2b83a02f061a46eae84fdf2364f00318044d50c1be2",
+  "pdfSha256": "3000837304a08e41ee29f2b83a02f061a46eae84fdf2364f00318044d50c1be2",
+  "bodyTextFile": ".build/poll-articles/ReachTEL articles/ReachTEL_AAP_2015-11-27_page-none.txt",
+  "bodyTextSha256": "7ba357a895a72e0f171085fc60402a7a125eeea11e4315119da1c38c65845b5e"
+}

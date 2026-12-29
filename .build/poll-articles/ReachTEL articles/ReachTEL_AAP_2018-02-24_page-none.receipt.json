@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/ReachTEL articles/ReachTEL_AAP_2018-02-24_page-none.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/18279DD418537A60",
+  "title": "Joyce saga takes toll on government: poll",
+  "published": "February 24, 2018",
+  "source": "Australian Associated Press (Australia)",
+  "page": null,
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F18279DD418537A60",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "7cd8f974c264e210a0a72a734609b1b6c4dfa27f8af57d61e0d9ed83f38fd316",
+  "pdfSha256": "7cd8f974c264e210a0a72a734609b1b6c4dfa27f8af57d61e0d9ed83f38fd316",
+  "bodyTextFile": ".build/poll-articles/ReachTEL articles/ReachTEL_AAP_2018-02-24_page-none.txt",
+  "bodyTextSha256": "f28a8c4a9e527bc291a20c66100293ee97d2f003178a03537cbaaa82c45e64fd"
+}

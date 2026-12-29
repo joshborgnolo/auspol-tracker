@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/ReachTEL articles/ReachTEL_AAP_2016-06-03_page-none.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/18288C0152BA4408",
+  "title": "FED:Coalition, Labor tied in latest poll",
+  "published": "June 3, 2016",
+  "source": "Australian Associated Press (Australia)",
+  "page": null,
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F18288C0152BA4408",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "41cfbc8671df54e6a5d45dcf26742d1c922e89901cd6247ae5e0f158b4d27256",
+  "pdfSha256": "41cfbc8671df54e6a5d45dcf26742d1c922e89901cd6247ae5e0f158b4d27256",
+  "bodyTextFile": ".build/poll-articles/ReachTEL articles/ReachTEL_AAP_2016-06-03_page-none.txt",
+  "bodyTextSha256": "c357cf4c763cd7f71d990372ac423c5c41a9462edafaf8d41b6dfc1c095c54f1"
+}

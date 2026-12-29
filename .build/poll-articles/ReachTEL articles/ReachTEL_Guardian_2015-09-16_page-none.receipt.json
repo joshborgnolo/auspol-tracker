@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/ReachTEL articles/ReachTEL_Guardian_2015-09-16_page-none.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/157E568C7A203408",
+  "title": "Turnbull turns polls around as he aims for 'predictable, competent government' - ReachTel poll puts Coalition on 50% of two-party preferred vote and Malcolm Turnbull as preferred prime minister by 62% of voters",
+  "published": "September 16, 2015",
+  "source": "Guardian, The: Web Edition Articles (London, England)",
+  "page": null,
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F157E568C7A203408",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "4697cc7ba9865cc3f791d25085976fdbfa2ac7f580b52717522791e41a03a338",
+  "pdfSha256": "4697cc7ba9865cc3f791d25085976fdbfa2ac7f580b52717522791e41a03a338",
+  "bodyTextFile": ".build/poll-articles/ReachTEL articles/ReachTEL_Guardian_2015-09-16_page-none.txt",
+  "bodyTextSha256": "fbfd7a1d8ec1d03e4deca3032dc615f7725414318e4d959e3b92f96e01c2c449"
+}

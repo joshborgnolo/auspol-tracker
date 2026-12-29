@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/ReachTEL articles/ReachTEL_AAP_2015-08-08_page-none.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/1828D770C9F178A0",
+  "title": "FED:Labor and Shorten ahead in poll",
+  "published": "August 8, 2015",
+  "source": "Australian Associated Press (Australia)",
+  "page": null,
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1828D770C9F178A0",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "8157eb250db8e560ad50e8cb0ed6e653308526c0a9716e17929df1348b45c438",
+  "pdfSha256": "8157eb250db8e560ad50e8cb0ed6e653308526c0a9716e17929df1348b45c438",
+  "bodyTextFile": ".build/poll-articles/ReachTEL articles/ReachTEL_AAP_2015-08-08_page-none.txt",
+  "bodyTextSha256": "db6f0b0ecf49c510eaa0ada3316c1d2588b7e043b97f550b1d123d6db8cc776d"
+}

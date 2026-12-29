@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/ReachTEL articles/ReachTEL_Guardian_2015-02-06_page-none.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/153530F419FABDD8",
+  "title": "Malcolm Turnbull as leader would put Coalition well ahead of Labor, says poll - Poll says Coalition would go from trailing Labor to leading on the two-party vote if Turnbull or Bishop were in charge",
+  "published": "February 6, 2015",
+  "source": "Guardian, The: Web Edition Articles (London, England)",
+  "page": null,
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F153530F419FABDD8",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "14eebe8f4e450c83f6fb02df240dba7d03f3b72da82aefe388e5fd325563969e",
+  "pdfSha256": "14eebe8f4e450c83f6fb02df240dba7d03f3b72da82aefe388e5fd325563969e",
+  "bodyTextFile": ".build/poll-articles/ReachTEL articles/ReachTEL_Guardian_2015-02-06_page-none.txt",
+  "bodyTextSha256": "d5cb8cebe94b9265b97697a554e6532fee1092aa4d748fda25b6bccf9a4d3cb7"
+}

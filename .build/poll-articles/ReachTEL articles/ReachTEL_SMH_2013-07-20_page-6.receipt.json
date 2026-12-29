@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/ReachTEL articles/ReachTEL_SMH_2013-07-20_page-6.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/147A5A95B4EEEB28",
+  "title": "Opinion polls now turn around to threaten Abbott",
+  "published": "July 20, 2013",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "6",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F147A5A95B4EEEB28",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "66efb839077c7b931812f6f7a0923deb160f83813c29ff856d53d33d6211438b",
+  "pdfSha256": "66efb839077c7b931812f6f7a0923deb160f83813c29ff856d53d33d6211438b",
+  "bodyTextFile": ".build/poll-articles/ReachTEL articles/ReachTEL_SMH_2013-07-20_page-6.txt",
+  "bodyTextSha256": "53e5977a6e1aa8dbd8ec05036d81a493692b19a883279075fb36273bd8679b3f"
+}

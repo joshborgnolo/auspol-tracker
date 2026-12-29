@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/ReachTEL articles/ReachTEL_WestAustralian_2016-04-16_page-11.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/191DE39C862ED708",
+  "title": "Coalition, Labor 50-50, poll finds",
+  "published": "April 16, 2016",
+  "source": "West Australian (Perth, Australia)",
+  "page": "11",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F191DE39C862ED708",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "fc1f34ad642c0b28d61adff2d49659d6d16b32aacc031bb452fe0d303257b811",
+  "pdfSha256": "fc1f34ad642c0b28d61adff2d49659d6d16b32aacc031bb452fe0d303257b811",
+  "bodyTextFile": ".build/poll-articles/ReachTEL articles/ReachTEL_WestAustralian_2016-04-16_page-11.txt",
+  "bodyTextSha256": "dd75b8b09fdf13efd33839a3ed3d1aa4979b8dfd04f2d3f046ac55fb1946c5b3"
+}

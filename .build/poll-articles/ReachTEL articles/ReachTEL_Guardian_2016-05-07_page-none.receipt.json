@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/ReachTEL articles/ReachTEL_Guardian_2016-05-07_page-none.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/15CB9F3DC15A9E60",
+  "title": "Malcolm Turnbull expected to start longest election campaign since 1960s - With the Coalition tied 50-50 with Labor in the latest poll, the PM is set to meet the governor general on Sunday and begin a 56-day count down to 2 July",
+  "published": "May 7, 2016",
+  "source": "Guardian, The: Web Edition Articles (London, England)",
+  "page": null,
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F15CB9F3DC15A9E60",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "225fa561adf1b49d498e8c684642c95184becc441b7131c9b98a47e2934bdb59",
+  "pdfSha256": "225fa561adf1b49d498e8c684642c95184becc441b7131c9b98a47e2934bdb59",
+  "bodyTextFile": ".build/poll-articles/ReachTEL articles/ReachTEL_Guardian_2016-05-07_page-none.txt",
+  "bodyTextSha256": "babd5549e2daa337a6a1ec65e58a419aeec52168ed1308b3137c1955115151d9"
+}

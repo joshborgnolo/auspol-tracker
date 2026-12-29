@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/ReachTEL articles/ReachTEL_AAP_2017-08-24_page-none.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/1828531E92642140",
+  "title": "Labor leads coalition in latest poll",
+  "published": "August 24, 2017",
+  "source": "Australian Associated Press (Australia)",
+  "page": null,
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1828531E92642140",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "4059a5615d9ef6b8634d46e1589944497a170e1cf12052c8b0f5df860cc3e716",
+  "pdfSha256": "4059a5615d9ef6b8634d46e1589944497a170e1cf12052c8b0f5df860cc3e716",
+  "bodyTextFile": ".build/poll-articles/ReachTEL articles/ReachTEL_AAP_2017-08-24_page-none.txt",
+  "bodyTextSha256": "b0f5c56b273e8041a65eb5c9cb4630a040583315a2cbb1e3a6be0f8d48591097"
+}

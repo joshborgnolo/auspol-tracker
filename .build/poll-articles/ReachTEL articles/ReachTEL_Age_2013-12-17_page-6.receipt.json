@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/ReachTEL articles/ReachTEL_Age_2013-12-17_page-6.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/14ABC29018109178",
+  "title": "Survey puts Labor ahead of Coalition",
+  "published": "December 17, 2013",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "6",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F14ABC29018109178",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "418f7bcc6827907d0825cd7178ab9245990c310ca530bc9b9bc901f34a5f5129",
+  "pdfSha256": "418f7bcc6827907d0825cd7178ab9245990c310ca530bc9b9bc901f34a5f5129",
+  "bodyTextFile": ".build/poll-articles/ReachTEL articles/ReachTEL_Age_2013-12-17_page-6.txt",
+  "bodyTextSha256": "014254ff3482d65562c485f16d0013c9d69d387ab44ef3746caec2c2952c7d1a"
+}

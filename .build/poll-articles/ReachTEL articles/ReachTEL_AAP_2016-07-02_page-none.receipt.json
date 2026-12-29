@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/ReachTEL articles/ReachTEL_AAP_2016-07-02_page-none.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/18288E4BF1CE9470",
+  "title": "Exit polls point to tight coalition win=3",
+  "published": "July 2, 2016",
+  "source": "Australian Associated Press (Australia)",
+  "page": null,
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F18288E4BF1CE9470",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "48311c841ab638821b029f8e7e78705ab705208940da9c8bc89daee44d5e2e57",
+  "pdfSha256": "48311c841ab638821b029f8e7e78705ab705208940da9c8bc89daee44d5e2e57",
+  "bodyTextFile": ".build/poll-articles/ReachTEL articles/ReachTEL_AAP_2016-07-02_page-none.txt",
+  "bodyTextSha256": "fd31f7f660ff7793de25341b1d78c3eb953e5c450549d8373f68908a651a86d9"
+}

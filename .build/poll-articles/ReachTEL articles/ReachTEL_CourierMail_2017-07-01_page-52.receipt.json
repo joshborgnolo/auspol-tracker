@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/ReachTEL articles/ReachTEL_CourierMail_2017-07-01_page-52.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/1655A6DF03B4DE28",
+  "title": "LIBERAL BATTLE LINES DRAWN",
+  "published": "July 1, 2017",
+  "source": "Courier Mail, The (Brisbane, Australia)",
+  "page": "52",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1655A6DF03B4DE28",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "a3b40c9676f50fe49f5c52af53c2d402ebe944376f28237bc0c568740c693413",
+  "pdfSha256": "a3b40c9676f50fe49f5c52af53c2d402ebe944376f28237bc0c568740c693413",
+  "bodyTextFile": ".build/poll-articles/ReachTEL articles/ReachTEL_CourierMail_2017-07-01_page-52.txt",
+  "bodyTextSha256": "6994bf33ce0c29cd5d90c1fa1a6f5121f1af44c85f552904922e658229bd71b7"
+}

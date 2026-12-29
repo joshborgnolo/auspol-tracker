@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/ReachTEL articles/ReachTEL_AAP_2016-05-27_page-none.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/18288ABB74001E58",
+  "title": "FED:Labor edges ahead, coalition warns of risk",
+  "published": "May 27, 2016",
+  "source": "Australian Associated Press (Australia)",
+  "page": null,
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F18288ABB74001E58",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "7db06025a61423d88ebae7bf6ce5218e67ac38e767d90b427b748c5c4ffc8884",
+  "pdfSha256": "7db06025a61423d88ebae7bf6ce5218e67ac38e767d90b427b748c5c4ffc8884",
+  "bodyTextFile": ".build/poll-articles/ReachTEL articles/ReachTEL_AAP_2016-05-27_page-none.txt",
+  "bodyTextSha256": "ae0e4469aeeeb92cde1e91e90057cedb2754647e03dd137f2938d8ed82965b60"
+}

@@ -21,7 +21,7 @@ const PAPERS = {
   "conversation": "The Conversation", "courier-mail": "The Courier-Mail", "couriermail": "The Courier-Mail", "advertiser": "The Advertiser",
   "mercury": "The Mercury", "herald": "The Herald", "sun": "The Sun", "sun news-pictorial": "The Sun News-Pictorial", "sunnewspictorial": "The Sun News-Pictorial",
   "west australian": "The West Australian", "westaustralian": "The West Australian", "daily news": "The Daily News", "dailynews": "The Daily News",
-  "agepoll": "The Age", "goulburn evening post": "Goulburn Evening Post", "goulburneveningpost": "Goulburn Evening Post", "papua new guinea post-courier": "Papua New Guinea Post-Courier",
+  "agepoll": "The Age", "sunday territorian": "Sunday Territorian", "sundayterritorian": "Sunday Territorian", "deutsche press-agentur": "DPA", "dpa": "DPA", "goulburn evening post": "Goulburn Evening Post", "goulburneveningpost": "Goulburn Evening Post", "papua new guinea post-courier": "Papua New Guinea Post-Courier",
   "dubbo liberal and macquarie advocate": "The Dubbo Liberal", "roy morgan research centre": "Roy Morgan’s release",
 };
 export function paperName(raw) {

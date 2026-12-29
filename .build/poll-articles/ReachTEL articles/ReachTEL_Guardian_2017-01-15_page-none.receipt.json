@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/ReachTEL articles/ReachTEL_Guardian_2017-01-15_page-none.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/190E1DA1F5DDA470",
+  "title": "Coalition hits new low and Greens trail One Nation in poll showing Centrelink anger - One Nation gains ground in GetUp poll that finds 46.2% want Centrelink automated debt collection halted, compared with 31.8% who want to keep it",
+  "published": "January 15, 2017",
+  "source": "Guardian Australia, The (Australia)",
+  "page": null,
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F190E1DA1F5DDA470",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "557879cc60d86713c5fa54aae9907beaec33e72364e5d6964a2be94b20d0aeb9",
+  "pdfSha256": "557879cc60d86713c5fa54aae9907beaec33e72364e5d6964a2be94b20d0aeb9",
+  "bodyTextFile": ".build/poll-articles/ReachTEL articles/ReachTEL_Guardian_2017-01-15_page-none.txt",
+  "bodyTextSha256": "ce48f34612dd76d246a332bc16808829238c41de4ac8772c6c71a2e4780fbb62"
+}

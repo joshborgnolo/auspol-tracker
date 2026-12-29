@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/ReachTEL articles/ReachTEL_AAP_2013-06-27_page-none.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/1829C2774B8BC7B0",
+  "title": "FED:Coalition would still win election: poll",
+  "published": "June 27, 2013",
+  "source": "Australian Associated Press (Australia)",
+  "page": null,
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1829C2774B8BC7B0",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "ec16d8eb80e00c15be2da06364957de8b00d6b682ae31518848c0af9e22bac1b",
+  "pdfSha256": "ec16d8eb80e00c15be2da06364957de8b00d6b682ae31518848c0af9e22bac1b",
+  "bodyTextFile": ".build/poll-articles/ReachTEL articles/ReachTEL_AAP_2013-06-27_page-none.txt",
+  "bodyTextSha256": "1681d4221c6496c9bc3fc574f450ebf0687947826735ed1ed8f4c91e95c92fb2"
+}
