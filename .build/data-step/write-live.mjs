@@ -291,7 +291,8 @@ if (!JUR && PRIMM && TPM) {
     const APPROX_EFF = new Set(["Roy Morgan", "Spectre Strategy", "Resolve", "EMRS (Tas)"]);
     /* RedBridge is not an APC member: it still reads "TBC" for the three weeks
        after release, but once they pass a wave without a statement is
-       "undisclosed", never "missing" (user call 2026-12-08) */
+       "unreported", never "missing" (user calls 2026-12-08, and
+       2026-12-29 for the word) */
     const NOT_APC = /^RedBridge/;
     const effTag = (q) => {
       if (q.conf || q.sampleEff != null) return null;

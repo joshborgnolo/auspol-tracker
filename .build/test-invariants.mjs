@@ -334,7 +334,7 @@ for (const [label, rows] of [["All polls", A.individualPolls], ["Latest polls", 
   assert.ok(!A.notStated(y) && !y.samplePending, "the disclosed sample is neither provisional nor pending");
   const base = A.pollBaseOf(y.pollster, undefined, y);
   assert.equal(A.sampleTxt(y), y.sample.toLocaleString() + (base ? `\u00a0${base}` : ""));
-  assert.equal(A.sampleTxt({ pollster: "YouGov", sample: 1500, sampleNotStated: true }), "~1,500\u00a0D (sample undisclosed)");
+  assert.equal(A.sampleTxt({ pollster: "YouGov", sample: 1500, sampleNotStated: true }), "~1,500\u00a0D (sample unreported)");
   const dawn = JSON.parse(read(".build/newtracker/assets/dawn-polls.json")).polls.find((p) => p.h === "YouGov" && p.d === "2026-12-15");
   assert.equal(dawn.n, raw.sample);
   assert.equal(dawn.se, raw.sampleEff, "the ledger carries the disclosed effective sample");

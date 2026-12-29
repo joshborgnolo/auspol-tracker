@@ -334,7 +334,7 @@ async function main() {
      respondents", a later housing story). A stated count replaces a
      placeholder; with none stated two days on, the row takes the house's
      last stated count marked sampleNotStated ("~2,250", "sample
-     undisclosed"; user call 2026-12-07). */
+     unreported"; user call 2026-12-07). */
   const resolveRows = D.polls.filter((p) => p.pollster === "Resolve");
   for (const row of resolveRows) {
     if (!row.assimilated || !row.dateStart || !row.published || (row.sample != null && !row.sampleNotStated)) continue;
