@@ -62,13 +62,18 @@ const nullContext = vm.createContext({
   fieldDate: (p) => p.conf ? (p.fieldEnd || p.month || "") : p.tbc ? "" : p.d,
 });
 vm.runInContext(template.slice(nullStart, nullEnd) + "\nthis.searched = searched;", nullContext);
-const present = { n: 1200, se: 900, d: "2026-12-01", pub: "2026-12-02" }, missing = { n: null, se: null, tbc: true, pub: null };
+const present = { n: 1200, se: 900, d: "2026-12-01", pub: "2026-12-02", links: [{ k: "release", href: "https://example.test/report" }] }, missing = { n: null, se: null, tbc: true, pub: null };
 const nullMatches = (query, rows = [present, missing]) => Array.from(vm.runInContext(`searched(${JSON.stringify(rows)}, ${JSON.stringify(query.split(" "))}).map(p=>p.n)`, nullContext));
-for (const query of ["null sample", "null n", "null effective sample", "null eff n", "null eff. n", "null fieldwork dates", "null fieldwork date", "null publication date"])
+for (const query of ["null sample", "null n", "null effective sample", "null eff n", "null eff. n", "null fieldwork dates", "null fieldwork date", "null publication date", "null source", "null primary source"])
   assert.deepEqual(nullMatches(query), [null], `"${query}" finds the missing state, not a populated row`);
 const publishedPeriod = { ...present, period: { label: "Published 2025-05-02" } };
 assert.deepEqual(nullMatches("null fieldwork dates", [publishedPeriod]), [1200], "a publication-only period has no fieldwork dates");
 assert.deepEqual(nullMatches("null publication date", [publishedPeriod]), [], "a publication-only period's publication date is not null");
+const methodOnly = { ...present, links: [{ k: "method", href: "https://example.test/methodology" }] };
+assert.deepEqual(nullMatches("null source", [methodOnly]), [], "a methodology link is a source");
+assert.deepEqual(nullMatches("null primary source", [methodOnly]), [1200], "but it is not the poll's primary source");
+const archiveOnly = { ...present, links: [{ k: "archive", href: "https://example.test/archive" }] };
+assert.deepEqual(nullMatches("null primary source", [archiveOnly]), [], "an archive report is a primary source too");
 
 // In the page, against the built data
 const D = JSON.parse(fs.readFileSync(path.join(ROOT, ".build/newtracker/assets/dawn-polls.json"), "utf8"));

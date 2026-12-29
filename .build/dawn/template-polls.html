@@ -1393,6 +1393,8 @@ function missingForQuery(phrase,p){
       if(p.period&&!p.iss?.date&&p.iss?.family!=='aes')return !p.period.label||/^Published /.test(p.period.label);
       return !fieldDate(p);
     case 'null publication date':return !p.pub&&!/^Published /.test(p.period?.label||'');
+    case 'null source':return !(p.links||[]).some(l=>l?.href);
+    case 'null primary source':return !(p.links||[]).some(l=>l?.href&&['release','cite','archive'].includes(l.k));
   }
 }
 const searched=(rows,terms)=>{
