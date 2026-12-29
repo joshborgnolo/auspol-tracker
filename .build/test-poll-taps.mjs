@@ -87,8 +87,10 @@ try {
   await page.click("#house ~ .fd-trigger");
   await tap('#house-pop .fd-opt[data-value="Essential"]', text("#house ~ .fd-trigger"), "pollster");
   assert.ok(await rows() > 100 && await page.$$eval("tr.poll .expand", (bs) => bs.every((b) => b.textContent.includes("Essential"))), "one pollster's polls alone");
-  await page.select("#house", "");
-  await drawn();
+  /* the menu stays open for a second pollster, so the way back to all of them is its own first line */
+  await tap('#house-pop .fd-opt[data-value=""]', text("#house ~ .fd-trigger"), "all pollsters");
+  await page.click("#house ~ .fd-trigger");
+  assert.ok(await page.$eval("#house-pop", (p) => p.hidden), "a tap on the button closes the menu");
 
   /* a list sorted by a column is still one table, whole and in order */
   await tap('#list button[data-sort="party:alp"]', "document.querySelector('#list').getAttribute('aria-busy')", "sorted by Labor");
@@ -99,7 +101,8 @@ try {
   });
   const highestFirst = (got, least, when) => {
     assert.equal(got.tables, 1, `${when}: one table`);
-    assert.ok(got.alp.length > least && got.alp.every((v, i) => !i || v <= got.alp[i - 1]), `${when}: highest Labor vote first, to the last row`);
+    assert.ok(got.alp.length > least, `${when}: the whole list is there (${got.alp.length} rows with a Labor vote)`);
+    assert.ok(got.alp.every((v, i) => !i || v <= got.alp[i - 1]), `${when}: highest Labor vote first, to the last row`);
   };
   highestFirst(await sorted(), 3000, "all terms");
   /* a term with its election pinned above the polls: the rows go in the polls' table, not the election's */

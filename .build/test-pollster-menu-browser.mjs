@@ -1,6 +1,7 @@
 // The polls table's pollster menu hangs a firm's other series under the firm (owner's call, 29 Dec 2026): straight after
 // it, indented, behind a drawn grey L. Only pooled, MRP, SMS and exit-poll series nest, never under a firm that isn't
-// listed; the option's words, what choosing it shows, the closed button and the keys are as they were.
+// listed; the option's words, what choosing it shows and the keys are as they were. The closed button is short by design, and
+// the menu stays open for a second choice (both the same night): "Resolve+" for any series beside a firm's main one.
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import http from "node:http";
@@ -90,11 +91,22 @@ try {
       assert.equal(await on(), "Resolve (pooled)", "the arrow goes on to its series");
       await page.keyboard.press("Enter");
       await page.waitForFunction(() => !document.querySelector("#list").hasAttribute("aria-busy"));
-      assert.match(await page.$eval(button, (b) => b.textContent.trim()), /^Resolve \(quarterly[,)]/, "the closed button names the series in full");
+      const label = () => page.$eval(button, (b) => b.textContent.trim()), ticked = () => page.$$eval('#house-pop [aria-selected="true"]', (os) => os.map((o) => o.textContent));
+      const choose = async (v) => {
+        await page.$eval(`#house-pop [data-value="${v}"]`, (o) => o.click());
+        await page.waitForFunction(() => !document.querySelector("#list").hasAttribute("aria-busy"));
+      };
+      assert.equal(await label(), "Resolve+", "the button gives the firm, and a plus for a series beside its main one");
+      const said = await ticked();
+      assert.ok(said.length === 1 && /^Resolve \(quarterly[,)]/.test(said[0]), `the menu, still open, ticks the series under its whole name (${said})`);
       assert.ok(await page.$$eval("tr.poll .expand", (bs) => bs.length && bs.every((b) => b.textContent.includes("Resolve (quarterly)"))), "a series chosen shows that series alone");
-      await page.select("#house", "Resolve");
+      await choose("Resolve");
+      assert.equal((await ticked()).length, 2, "a second choice joins the first");
+      await choose("Resolve (pooled)");
+      assert.match(await label(), /^Resolve(?! \(quarterly|\+)/, "the firm's main series alone has no plus");
       assert.ok(await page.$$eval("tr.poll .expand", (bs) => bs.length && !bs.some((b) => b.textContent.includes("quarterly"))), "a firm chosen shows its main series alone, as before");
-      await page.select("#house", "");
+      await choose("");
+      assert.equal(await label(), await page.$eval('#house-pop [data-value=""]', (o) => o.textContent), "back to every pollster");
     }
     assert.ok(nested >= 40, `the menus do nest (${nested})`);
     assert.ok(alone >= 1, `and one whose firm isn't in the list stands alone (${alone})`);

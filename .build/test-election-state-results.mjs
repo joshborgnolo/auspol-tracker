@@ -81,8 +81,16 @@ for (const [y, e] of Object.entries(data.elections)) {
   if (e.tpp) assert.ok(Math.abs(e.tpp.alp.Aust - record[y].tpp_alp) < 0.051, `${y}: the two-party figure is the site's`);
   assert.equal(!!e.tpp, +y >= 1949 && +y <= 1993, `${y}: two-party by state from 1949, and the AEC's own from 1996`);
   if (e.tpp) assert.equal(e.tpp.estimate, +y < 1983, `${y}: an estimate says so`);
-  for (const c of [e.house, e.senate].filter(Boolean)) for (const [s, p] of Object.entries(c.views)) for (const k of ["grn", "onp", "dem", "dlp"])
-    if (k in p) assert.ok(p[k] >= FOLD, `${y} ${s}: a party under ${FOLD}% stays in Others`);
+  /* a party with a column keeps every share it won, however small (24b698136); only a party without one needs FOLD to be named */
+  for (const [c, votes, six] of [[e.house, house[y], +y <= 1963], [e.senate, senate[y], false]]) if (c) {
+    const won = (s, take) => Object.entries(votes).reduce((a, [p, v]) => a + (take(p) ? (s === "Aust" && six ? ["NSW", "VIC", "QLD", "SA", "WA", "TAS"].reduce((b, t) => b + v[STATES.find((x) => x.toUpperCase() === t)], 0) : v[s]) : 0), 0);
+    for (const [s, p] of Object.entries(c.views)) for (const k of ["grn", "onp", "dem", "dlp"]) {
+      const share = 100 * won(s, (n) => n !== "Formal" && family(n) === k) / won(s, (n) => n === "Formal");
+      assert.equal(k in p, share > 0, `${y} ${s} ${k}: shown exactly where it won votes`);
+      if (k in p) assert.ok(Math.abs(p[k] - share) < 0.0051, `${y} ${s} ${k}: ${p[k]} is its share of the formal vote`);
+    }
+    for (const o of c.others || []) for (const [s, v] of Object.entries(o.at)) assert.ok(v >= FOLD, `${y} ${s}: ${o.party} is named inside Others only from ${FOLD}%`);
+  }
 }
 assert.equal(tpp.states.nsw.years[0], 1996, "the AEC's state two-party counts begin where these end");
 console.log(`state and Senate results 1943 to 2001: ok (${HOUSE_YEARS.length} House, ${Object.keys(senate).length} Senate elections)`);
