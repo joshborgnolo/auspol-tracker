@@ -92,10 +92,11 @@ export const SOURCES = [
     id: "global-election-simulator", name: "Global Election Simulator", model: "current",
     url: "https://globalelectionsimulator.com/australia/", mode: "browser",
     read(text) {
-      const m = text.match(/What this sim actually reaches[\s\S]*?Labor\s+([\d.]+),\s*One Nation\s+([\d.]+),\s*the Coalition\s+([\d.]+),\s*the Greens\s+([\d.]+)\s+and\s+([\d.]+|eight|nine|ten|eleven|twelve)\s+others/i);
+      const m = text.match(/What this sim actually reaches[\s\S]*?Labor\s+([\d.]+),\s*One Nation\s+([\d.]+),\s*the Coalition\s+([\d.]+),\s*the Greens\s+([\d.]+)\s+and\s+([\d.]+|eight|nine|ten|eleven|twelve)\s+others/i)
+        || text.match(/Global Election Simulator[’']s official projection gives Labor\s+([\d.]+)\s+seats,\s*One Nation\s+([\d.]+),\s*the Coalition\s+([\d.]+),\s*the Greens\s+([\d.]+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\s+and other candidates\s+([\d.]+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)/i);
       if (!m) throw new Error("Global Election Simulator: published current-poll seat sentence not found");
-      const others = { eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12 }[m[5]] ?? m[5];
-      return one("projection", [row("Labor", m[1]), row("One Nation", m[2]), row("Coalition", m[3]), row("Greens", m[4]), row("Others", others)]);
+      const seatCount = (value) => ({ one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12 }[value] ?? value);
+      return one("projection", [row("Labor", m[1]), row("One Nation", m[2]), row("Coalition", m[3]), row("Greens", seatCount(m[4])), row("Others", seatCount(m[5]))]);
     },
   },
   {

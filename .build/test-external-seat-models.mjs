@@ -110,6 +110,14 @@ const legacyPollingForecast = readSource(pollingForecastSource, "In seats One Na
 assert.deepEqual(legacyPollingForecast.statistics[0].parties, pollingForecastReading.statistics[0].parties);
 assert.throws(() => readSource(pollingForecastSource, pollingForecastText.replace("Labor 50, the Coalition", "Labor, the Coalition"), {}), /national projection sentence not found/);
 assert.throws(() => readSource(pollingForecastSource, pollingForecastText.replace("and Centre Alliance 1.", "and Katter 1."), {}), /national projection sentence not found/);
+const globalElectionSource = SOURCE_BY_ID.get("global-election-simulator");
+const globalElectionText = readFileSync(join(FIXTURES, "global-election-simulator.txt"), "utf8");
+const globalElectionReading = readSource(globalElectionSource, globalElectionText, {});
+assert.deepEqual(globalElectionReading.statistics[0].parties.map((party) => [party.canonical, party.seats]), [["ALP", 56], ["ONP", 43], ["LNP", 37], ["GRN", 6], ["OTH", 8]]);
+const legacyGlobalElection = readSource(globalElectionSource, "What this sim actually reaches on the December polling is Labor 59, One Nation 44, the Coalition 33, the Greens 6 and eight others.", {});
+assert.deepEqual(legacyGlobalElection.statistics[0].parties.map((party) => [party.canonical, party.seats]), [["ALP", 59], ["ONP", 44], ["LNP", 33], ["GRN", 6], ["OTH", 8]]);
+assert.throws(() => readSource(globalElectionSource, globalElectionText.replaceAll("Labor 56 seats", "Labor seats"), {}), /seat sentence not found/);
+assert.throws(() => readSource(globalElectionSource, globalElectionText.replaceAll("other candidates eight", "Katter candidates eight"), {}), /seat sentence not found/);
 assert.equal(doc.snapshots.find((row) => row.source === "stephen-oates").inputThrough, "2026-12-14");
 assert.equal(doc.health["demosau-mrp"].freshness.maxAgeDays, 120);
 assert.equal(doc.health["redbridge-accent-mrp"].freshness.status, "fresh");
