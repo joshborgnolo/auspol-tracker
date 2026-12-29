@@ -8,7 +8,7 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import puppeteer from "puppeteer-core";
-import { hidePreApcEffective, pollHeading } from "./dawn/poll-heading.mjs";
+import { hidePreApcEffective, outletIn, pollHeading } from "./dawn/poll-heading.mjs";
 
 const ROOT = path.resolve(fileURLToPath(new URL("..", import.meta.url)));
 const template = fs.readFileSync(path.join(ROOT, ".build/dawn/template-polls.html"), "utf8");
@@ -19,7 +19,7 @@ const renderRow = template.slice(start, end).replace(/^function rowMarkup/, "row
   const ctx = vm.createContext({
     F: "primary", esc: String, nameOf: (p) => p.h, runBy: () => null, sampleMarkup: (p) => Number(p.n).toLocaleString("en-AU") + " D",
     facetSample: (p) => ({ sample: p.n, sampleEff: p.se }),
-    dateCells: () => ({ mobile: "8–15 Dec", main: "", sub: "" }), resultCells: () => "", effTxt: (p) => hidePreApcEffective(p) ? "" : p.se != null ? "eff. " + p.se.toLocaleString("en-AU") : "eff. unreported", effWord: () => "TBC", hidePreApcEffective,
+    dateCells: () => ({ mobile: "8–15 Dec", main: "", sub: "" }), resultCells: () => "", effTxt: (p) => hidePreApcEffective(p) ? "" : p.se != null ? "eff. " + p.se.toLocaleString("en-AU") : "eff. unreported", effWord: () => "TBC", hidePreApcEffective, outletIn,
   });
   vm.runInContext(renderRow, ctx);
   // who ran a Newspoll rides the row (owner's call, 20 Dec 2026): the real helper, not a stub
@@ -36,7 +36,9 @@ const renderRow = template.slice(start, end).replace(/^function rowMarkup/, "row
   assert.ok(html({ ...own, k: "rmp", nc: 1, na: "x" }).includes('Outside aggregate<span class="flag-client"> · No client</span></span></th>'), "a flagged row takes no extra line");
   assert.ok(html({ h: "New House", d: "2026-12-13", k: "nh", nc: 0, n: 1000 }).includes("<small>Client not stated</small></th>"), "an unrecorded client this term reads Client not stated");
   assert.ok(!/client/i.test(html({ ...own, k: "old" }).replace(/data-\S+/g, "")), "a past poll nobody has checked says nothing");
-  assert.ok(html({ h: "DemosAU (MRP)", d: "2026-03-03", k: "mrp", c: "Capital Brief", nc: 1, na: "x" }).includes("<small>Capital Brief</small></th>"), "an outlet that published a no-client poll keeps its name in the table");
+  assert.ok(html({ h: "DemosAU (MRP)", d: "2026-03-03", k: "mrp", o: "Capital Brief", nc: 1, na: "x" }).includes('<span class="flag-client"> · No client, in Capital Brief</span>'), "an outlet that published a no-client poll follows it");
+  assert.ok(html({ h: "Wolf & Smith", d: "2026-05-13", k: "ws", c: "Amplify", o: "AFR" }).includes("<small>Amplify, in the AFR</small></th>"), "a client, then the outlet");
+  assert.ok(html({ h: "Morgan", d: "1990-03-23", k: "m90", o: "Nine Network" }).includes("<small>On the Nine Network</small></th>"), "an outlet alone, where the client is unknown");
   assert.ok(html({ k: "punctuated", h: "YouGov", n: 4962, se: 4174 }).includes('<span class="short-date">8–15 Dec</span><span class="short-sample">,&ensp;n 4,962 D (eff. 4,174)</span>'), "an en space separates the comma from the sample without shifting the comma");
   assert.ok(!html({ k: "empty", h: "Essential" }).includes('<span class="short-date">8–15 Dec</span>,'), "no comma dangles after an unsampled date");
   assert.equal(short({ k: "n", h: "YouGov", n: 1504, se: 1051 }), ",&ensp;n 1,504 D (eff. 1,051)", "an effective figure follows the raw sample and basis");

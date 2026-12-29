@@ -1,11 +1,14 @@
-const BARE = { "News24": 1, "Capital Brief": 1, "News.com.au": 1, "News Australia": 1, Amplify: 1, Crikey: 1,
+const BARE = { "News24": 1, "Capital Brief": 1, "News.com.au": 1, "News Australia": 1, "Fair Go Australia": 1, Amplify: 1, Crikey: 1,
   Time: 1, "Time magazine/Channel 7": 1, "Seven News": 1, "Nine News": 1, "Sky News": 1, "Gazette News": 1, "News Corp": 1, Fairfax: 1, "Fairfax Media": 1,
-  "Fifty Acres": 1, "GetUp!": 1 };
-const COMMISSIONED = { "Blueprint Institute": 1, "Climate Council": 1, "Australia Inst.": 1, Amplify: 1 };
+  "Fifty Acres": 1, "GetUp!": 1, Bloomberg: 1 };
+/* clients that are not outlets, so they paid for a poll but someone else published it */
+const NOT_OUTLETS = { "Blueprint Institute": 1, "Climate Council": 1, "Australia Inst.": 1, "The Australia Institute": 1, Amplify: 1, "Fair Go Australia": 1, "Fifty Acres": 1, "GetUp!": 1, GIIA: 1 };
 const MONTH = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const DAY = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], N = v => Number(v).toLocaleString("en-AU");
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const client = name => /^the /i.test(name) || BARE[name] ? name : "the " + name;
+/* where a poll was published: "in The Guardian", "on the Nine Network" */
+export const outletIn = name => (/Network|Channel|News24|Sky|Bloomberg|\.com/.test(name) ? "on " : "in ") + client(name);
 /* when it was published, to the minute on file; a stamp on the hour reads "5 pm" (owner's call, 29 Dec 2026) */
 const out = stamp => {
   if (!stamp) return null;
@@ -107,12 +110,19 @@ export function pollHeading(p) {
     sample = `a sample of <span class="nocaps">${p.ns ? "~" : ""}${N(p.n)}${p.b ? ` (${sampleBase(p.b)})` : ""}${efficiency ? ` ${efficiency}` : ""}</span>`;
   }
   const self = p.conf || (p.c && /^self/i.test(p.c));
-  const when = out(p.pub), on = when ? " on " + when : "";
-  /* who it was for, in Josh's three wordings (29 Dec 2026): the client or publisher by name; "with no client" where a
-     source shows there was none (nc 1); "client not stated" where nobody has recorded one. The date comes last, as in
-     the sentence he approved: "published by YouGov's Amir Daftari, with no client, on Tue 4 Nov, 9:38 am." */
-  const by = !p.c && !p.conf ? (when ? "published" + on + ", " : "") + "client not stated"
-    : (!self && COMMISSIONED[p.c] ? "commissioned by " : "published by ") + (self ? houseName(p.h, p.d).replace(/ \((pooled|MRP|SMS)\)$/, "") + (p.pubBy ? "’s " + p.pubBy : "") : client(p.c)) + (p.nc ? ", with no client" + (on && ",") : "") + on;
+  /* no date where it isn't this publication's: one over 60 days after the fieldwork is a later printing, as the table's date
+     column says, and a network's poll is dated by the newspaper that reported it */
+  const reprint = p.pub && p.d && (Date.parse(String(p.pub).slice(0, 10)) - Date.parse(p.d)) / 864e5 > 60;
+  const when = reprint || /Network/.test(p.o || "") ? null : out(p.pub), on = when ? " on " + when : "";
+  /* who it was for and who published it, held apart (Josh, 30 Dec 2026). c is the client, and o the outlet where that is not
+     the client: "commissioned and published by The Australian", "published in The Guardian, with no client", "commissioned by
+     Amplify, published in the AFR". "With no client" only where a source shows there was none (nc 1); "client not stated"
+     where nobody has recorded one. A missing outlet is not mentioned. The date comes last, as in the sentence he approved:
+     "published by YouGov's Amir Daftari, with no client, on Tue 4 Nov, 9:38 am." */
+  const by = p.o ? (p.c && !self ? "commissioned by " + client(p.c) + ", " : "") + "published " + outletIn(p.o) + (p.nc ? ", with no client" + (on && ",") : "") + on + (p.c || p.conf ? "" : ", client not stated")
+    : p.c && !self ? (NOT_OUTLETS[p.c] ? "commissioned by " + client(p.c) + (on && ", published") : "commissioned and published by " + client(p.c)) + on
+    : !p.c && !p.conf ? (when ? "published" + on + ", " : "") + "client not stated"
+    : "published by " + houseName(p.h, p.d).replace(/ \((pooled|MRP|SMS)\)$/, "") + (p.pubBy ? "’s " + p.pubBy : "") + (p.nc ? ", with no client" + (on && ",") : "") + on;
   const field = p.tbc ? "dates TBC" : esc(p.f || (Number(p.d.slice(8, 10)) + " " + MONTH[Number(p.d.slice(5, 7)) - 1]));
   return `Conducted on ${field} from ${sample}, ${esc(by)}.`;
 }

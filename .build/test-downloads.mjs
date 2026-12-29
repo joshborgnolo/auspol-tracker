@@ -230,6 +230,11 @@ assert.ok(early1995.length && early1995.every((r) => r.client === "The Bulletin"
 const late1998 = rows.filter((r) => /Morgan/.test(r.house) && r.end > "1998-07-03" && r.end < "1998-10-03");
 assert.ok(late1998.length > 9 && late1998.every((r) => r.client === ""), "a client no source establishes stays blank: July 1998 to that year's election");
 const earlyEssential = rows.find((r) => r.house === "Essential" && r.end < "2009-01-01");
+assert.ok(late1998.some((r) => r.outlet === "Bloomberg" && r.outlet_basis === "stated"), "but the outlet its releases name is given");
+const nine1990 = rows.filter((r) => /Morgan/.test(r.house) && r.end === "1990-03-23");
+assert.ok(nine1990.length && nine1990.every((r) => r.client === "" && r.outlet === "Nine Network"), "an outlet alone does not take the period's client");
+const guardian = rows.filter((r) => r.house === "Essential" && r.end > "2017-02-15");
+assert.ok(guardian.length > 100 && guardian.every((r) => r.client === "—" && r.outlet === "The Guardian"), "The Guardian publishes Essential's poll and did not commission it");
 assert.ok(earlyEssential && earlyEssential.client === "—", "Essential's director: polling that no one has paid for");
 const dated = rows.filter((r) => !r.date_approx);
 assert.ok(!dated.some((r) => r.start && r.end && r.start > r.end && r.series === "this term"), "this term's fieldwork starts before it ends");

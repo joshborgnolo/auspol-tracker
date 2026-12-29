@@ -16931,7 +16931,7 @@
   {
    "house": "Morgan",
    "end": "1993-03-11",
-   "field": "client",
+   "field": "publisher",
    "value": "Seven Network",
    "source": "https://auspoltracker.com/poll-articles/Morgan_Finding_2396_1993-03-10.pdf",
    "quote": "(Gary Morgan, 12 March 1993, same PDF, page 1) Tonight on the Seven Network we will release our final poll"
@@ -16947,7 +16947,7 @@
   {
    "house": "Morgan",
    "end": "1990-03-23",
-   "field": "client",
+   "field": "publisher",
    "value": "Nine Network",
    "source": "https://auspoltracker.com/poll-articles/Morgan_Finding_2396_1993-03-10.pdf",
    "quote": "(Appendix 4 of the same PDF) The final Morgan Gallup Poll conducted on Friday night, and released by Network Nine, showed an L-NP lead over the ALP of 2%."
@@ -16975,6 +16975,54 @@
    "value": "The Australian",
    "source": "https://trove.nla.gov.au/newspaper/article/125628197",
    "quote": "A Morgan Gallup poll commissioned by The Australian showed a 6 per cent swing back to the coalition compared with earlier polls. The paper said the poll, conducted last weekend"
+  },
+  {
+   "house": "Morgan",
+   "end": "1977-12-04",
+   "field": "publisher",
+   "value": "The Australian",
+   "source": "https://auspoltracker.com/poll-articles/RoyMorgan_TheAge_1977-12-12_page-15.pdf",
+   "quote": "The Age, 12 December 1977: Morgan's final poll was published in The Australian on 8-9 December. It does not say who commissioned it."
+  },
+  {
+   "house": "Morgan",
+   "end": "1998-09-10",
+   "field": "publisher",
+   "value": "Bloomberg",
+   "source": "https://web.archive.org/web/19990208210611id_/http://www.roymorgan.com:80/polls/1998/3125/index.html",
+   "quote": "Finding 3125: \"Released To All Media And On THE BLOOMBERG Service\""
+  },
+  {
+   "house": "Morgan",
+   "end": "1998-09-17",
+   "field": "publisher",
+   "value": "Bloomberg",
+   "source": "https://web.archive.org/web/19990208210611id_/http://www.roymorgan.com:80/polls/1998/3125/index.html",
+   "quote": "Finding 3125: \"Released To All Media And On THE BLOOMBERG Service\""
+  },
+  {
+   "house": "Morgan",
+   "end": "1998-09-24",
+   "field": "publisher",
+   "value": "Bloomberg",
+   "source": "https://web.archive.org/web/20000925132004id_/http://www.roymorgan.com.au:80/polls/1998/3127/",
+   "quote": "Finding 3127: \"Released To All Media And On THE BLOOMBERG Service\""
+  },
+  {
+   "house": "Morgan",
+   "end": "1998-10-01",
+   "field": "publisher",
+   "value": "Bloomberg",
+   "source": "https://web.archive.org/web/20000826221539id_/http://www.roymorgan.com:80/polls/1998/3131/index.html",
+   "quote": "Finding 3131: \"Released To All Media And On THE BLOOMBERG Service\""
+  },
+  {
+   "house": "Morgan (second series)",
+   "end": "1998-09-27",
+   "field": "publisher",
+   "value": "Bloomberg",
+   "source": "https://web.archive.org/web/20000826221539id_/http://www.roymorgan.com:80/polls/1998/3131/index.html",
+   "quote": "Finding 3131: \"Released To All Media And On THE BLOOMBERG Service\""
   }
  ],
  "conflicts": [

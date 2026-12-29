@@ -371,7 +371,8 @@ for (const waveDate of [...vi.keys()].sort()) {
     ...(embargoed(stamp) ? { published: stamp } : {}),
     dateStart: fieldworkStart(date),
     pollster: "Essential",
-    client: "The Guardian",
+    // its APC statements: "End client/Commissioned by n/a". The Guardian publishes it
+    client: "—", publisher: "The Guardian",
     sample: null,
     alp: a["Labor"] ?? null,
     lnp: a["TOTAL: Coalition"] ?? null,

@@ -111,8 +111,8 @@ console.log("PASS: Lonergan, AMR and ReachTEL corrections, Morgan 2010, Galaxy 2
   const facts98 = (house, end) => Object.fromEntries(JSON.parse(readFileSync("data/poll-wave-facts.json", "utf8")).waves.filter((w) => w.house === house && w.end === end).map((w) => [w.field, w.value]));
   const url98 = (date) => canonical.cyclePolls["1998"].find((p) => p.firm === "Morgan" && p.date === date).url;
   assert.match(url98("1998-09-06"), /\/1998\/3122\//); assert.match(url98("1998-10-01"), /\/1998\/3131\//);
-  assert.deepEqual(facts98("Morgan", "1998-10-01"), { start: "1998-09-30", mode: "Telephone", sample: 1524, published: "1998-10-02", method_url: url98("1998-10-01") });
-  assert.deepEqual(facts98("Morgan (second series)", "1998-09-27"), { start: "1998-09-26", mode: "Face-to-face", sample: 1100, published: "1998-10-02", method_url: url98("1998-10-01") }, "the same release covers both polls");
+  assert.deepEqual(facts98("Morgan", "1998-10-01"), { start: "1998-09-30", mode: "Telephone", sample: 1524, published: "1998-10-02", publisher: "Bloomberg", method_url: url98("1998-10-01") });
+  assert.deepEqual(facts98("Morgan (second series)", "1998-09-27"), { start: "1998-09-26", mode: "Face-to-face", sample: 1100, published: "1998-10-02", publisher: "Bloomberg", method_url: url98("1998-10-01") }, "the same release covers both polls");
   /* Morgan's other telephone polls of the campaign, which 3133 leaves out: 9-10 and 16-17 September, first released in
      Finding 3125 (18 September), and 23-24 September (Finding 3127, 25 September), each filed as its release prints it */
   const phones98 = [   // L-NP, ALP, Greens, One Nation, Democrats + others, two-party L-NP, two-party ALP; start, sample, release, published

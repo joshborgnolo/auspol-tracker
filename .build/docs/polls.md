@@ -28,22 +28,33 @@ new and worth looking at.
 
 ### Who a poll was for
 
-`client` in `data/polls.json` has three cases, and `.build/poll-client.mjs` turns each into what readers see:
+Two fields, held apart since 30 December 2026: `client` is who the poll was for, and `publisher` is the outlet that put it
+out, filed only where that isn't the client. A paper can publish a poll it never paid for. `client` has three cases, and
+`.build/poll-client.mjs` turns each into what readers see:
 
-| `client` | Means | An opened poll says |
+| `client` | Means | The table says | An opened poll says |
+|---|---|---|---|
+| a name | the poll's own source names who it was for | "The Australian" | "commissioned and published by The Australian", or only "commissioned by" for a client that isn't an outlet (`NOT_OUTLETS`, `.build/dawn/poll-heading.mjs`: add any new one) |
+| `"—"` | a source shows there was none | "No client" | "published by" and the pollster's name, then "with no client" |
+| `null` | not recorded | "Client not stated" this term; blank for a past term | "client not stated" |
+
+| with a `publisher` | The table says | An opened poll says |
 |---|---|---|
-| a name | the poll's own source names who it was for | "published by the AFR", or "commissioned by" for the few in `COMMISSIONED` (`.build/dawn/poll-heading.mjs`) |
-| `"—"` | the poll's own release shows there was none | "published by" and the pollster's name, then "with no client" |
-| `null` | not recorded | "client not stated" |
+| and a client | "Amplify, in the AFR" | "commissioned by Amplify, published in the AFR" |
+| and `"—"` | "No client, in The Guardian" | "published in The Guardian, with no client" |
+| and no client recorded | "On the Nine Network" | "published on the Nine Network, client not stated" |
 
-On big screens the table says "No client" or "Client not stated" under the pollster's name, where a client's name would
-be; a row with a flag ("Tasmania only") takes it on the flag's line, so that no row grows.
-A past term's poll takes its client from `data/poll-eras.json` (periods) and `data/poll-wave-facts.json` (single polls); it
-says "No client" where a source there shows there was none and stays blank where nothing settles it.
-A poll with no client that an outlet ran first also carries `publisher`, and reads "published by Capital Brief, with no
-client", with the outlet's name still in the table; a period in `data/poll-eras.json` can carry `publisher` the same way
-(Essential's polls in Crikey, March 2010 to August 2013). Direction-only and issues-only polls published by the pollster say only that: nobody has checked
-each for a client (they carry no `nc` in the page's data).
+A missing outlet is never mentioned. The table's words show on big screens only, under the pollster's name; a row with a flag
+("Tasmania only") takes "No client" on the flag's line, so that no row grows.
+A past term's poll takes both from `data/poll-eras.json` (periods) and `data/poll-wave-facts.json` (single polls). A single
+poll whose source names an outlet and no client doesn't take its period's usual client: Roy Morgan's last poll of 1990 went
+out on Nine, in The Bulletin's years. Direction-only and issues-only polls published by the pollster say only that: nobody has
+checked each for a client (they carry no `nc` in the page's data).
+
+"Published in The Bulletin" isn't proof that it paid. A paper that ran a pollster's series for years under an arrangement or
+contract counts as its client; a report of one poll doesn't. Essential's polls have no client: its APC statements say "End
+client/Commissioned by: n/a", and Murray Goot (Inside Story, 2019) counts The Guardian, and Crikey before it, among outlets
+that get "first access to polls they have neither purchased from an outside provider nor conducted in-house".
 
 Where the only source for a pollster's own poll is one of its people's accounts, name them: `"publisherPerson": "Amir Daftari"`
 beside `"client": "—"`, a name with no title. The poll then says "published by YouGov’s Amir Daftari". Leave the field off

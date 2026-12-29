@@ -3538,14 +3538,14 @@
     {
       "house": "AGB McNair",
       "end": "1993-03-11",
-      "field": "client",
-      "value": "Nine Network"
+      "field": "published",
+      "value": "1993-03-13"
     },
     {
       "house": "AGB McNair",
       "end": "1993-03-11",
-      "field": "published",
-      "value": "1993-03-13"
+      "field": "publisher",
+      "value": "Nine Network"
     },
     {
       "house": "AGB McNair",
@@ -13564,14 +13564,14 @@
     {
       "house": "JWS",
       "end": "2010-08-15",
-      "field": "client",
-      "value": "SMH"
+      "field": "published",
+      "value": "2010-08-18"
     },
     {
       "house": "JWS",
       "end": "2010-08-15",
-      "field": "published",
-      "value": "2010-08-18"
+      "field": "publisher",
+      "value": "SMH"
     },
     {
       "house": "JWS",
@@ -13588,7 +13588,7 @@
     {
       "house": "Lonergan",
       "end": "2016-05-08",
-      "field": "client",
+      "field": "publisher",
       "value": "The Guardian"
     },
     {
@@ -14310,6 +14310,12 @@
       "end": "1977-11-27",
       "field": "start",
       "value": "1977-11-26"
+    },
+    {
+      "house": "Morgan",
+      "end": "1977-12-04",
+      "field": "publisher",
+      "value": "The Australian"
     },
     {
       "house": "Morgan",
@@ -16030,7 +16036,7 @@
     {
       "house": "Morgan",
       "end": "1990-03-23",
-      "field": "client",
+      "field": "publisher",
       "value": "Nine Network"
     },
     {
@@ -16564,7 +16570,7 @@
     {
       "house": "Morgan",
       "end": "1993-03-11",
-      "field": "client",
+      "field": "publisher",
       "value": "Seven Network"
     },
     {
@@ -18826,6 +18832,12 @@
     {
       "house": "Morgan",
       "end": "1998-09-10",
+      "field": "publisher",
+      "value": "Bloomberg"
+    },
+    {
+      "house": "Morgan",
+      "end": "1998-09-10",
       "field": "sample",
       "value": 543
     },
@@ -18882,6 +18894,12 @@
       "end": "1998-09-17",
       "field": "published",
       "value": "1998-09-18"
+    },
+    {
+      "house": "Morgan",
+      "end": "1998-09-17",
+      "field": "publisher",
+      "value": "Bloomberg"
     },
     {
       "house": "Morgan",
@@ -18946,6 +18964,12 @@
     {
       "house": "Morgan",
       "end": "1998-09-24",
+      "field": "publisher",
+      "value": "Bloomberg"
+    },
+    {
+      "house": "Morgan",
+      "end": "1998-09-24",
       "field": "sample",
       "value": 589
     },
@@ -18972,6 +18996,12 @@
       "end": "1998-10-01",
       "field": "published",
       "value": "1998-10-02"
+    },
+    {
+      "house": "Morgan",
+      "end": "1998-10-01",
+      "field": "publisher",
+      "value": "Bloomberg"
     },
     {
       "house": "Morgan",
@@ -25128,6 +25158,12 @@
       "end": "1998-09-27",
       "field": "published",
       "value": "1998-10-02"
+    },
+    {
+      "house": "Morgan (second series)",
+      "end": "1998-09-27",
+      "field": "publisher",
+      "value": "Bloomberg"
     },
     {
       "house": "Morgan (second series)",

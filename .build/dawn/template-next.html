@@ -298,7 +298,7 @@ function project(){
   const S=(ND.subCadence||[]).length?window.AP.nextPolls(null,{cadence:ND.subCadence,horizonDays:FWD}):{rows:[]};
   return {P,S,t0:P.t0,now:P.nowMs};
 }
-const clientOf=h=>{const m=SUB_RE.exec(h),c=ND.clients[m?m[1]:h];return c?(/^self/i.test(c)?'self-published':c):''};
+const clientOf=h=>{const m=SUB_RE.exec(h),p=m?m[1]:h,c=ND.clients[p],o=(ND.outlets||{})[p];return o&&(!c||/^self/i.test(c))?'in '+o:c?(/^self/i.test(c)?'self-published':c):''};
 const tagOf=r=>r.tracked?(TRACK[r.tracked]||''):clientOf(r.pollster);
 const isLate=r=>r.loose?r.missed:(r.overdue&&r.inDays<0);
 /* where a pollster publishes: its own page on the cadence table, or for an MRP or pooled series

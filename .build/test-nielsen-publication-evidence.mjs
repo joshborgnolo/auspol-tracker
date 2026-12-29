@@ -178,12 +178,15 @@ for (const document of printSourceDocs) {
 }
 // The client is who commissioned the poll, one name per commissioner, never the paper that reported it.
 const clients = {};
-for (const file of fs.readdirSync(ROOT).filter(file => /^cycle-source(\.[\d-]+)?\.[a-f0-9]+\.json$/.test(file)))
+// Only the files the page loads: the build keeps its last set beside them for readers holding a cached page.
+const loaded = [...new Set(fs.readFileSync(path.join(ROOT, "polls/index.html"), "utf8").match(/cycle-source(\.[\d-]+)?\.[a-f0-9]+\.json/g))];
+assert.ok(loaded.length > 10, `the polls page loads ${loaded.length} past terms`);
+for (const file of loaded)
   for (const cycle of Object.values(read(file)))
     for (const row of cycle?.polls ?? [])
       if (/McNair|Nielsen/.test(row.firm)) (clients[row.client ?? "none"] ??= new Set()).add(row.date.slice(0, 4));
-assert.deepEqual(Object.keys(clients).sort(), ["Daily Mirror/The Herald", "Daily Telegraph", "Herald and Weekly Times group", "Melbourne Sun", "Nine Network", "SMH/Age", "The Bulletin", "The Herald", "none"]);
-assert.deepEqual([...clients.none], ["1987"], "only the 9 July 1987 poll has no established client");
+assert.deepEqual(Object.keys(clients).sort(), ["Daily Mirror/The Herald", "Daily Telegraph", "Herald and Weekly Times group", "Melbourne Sun", "SMH/Age", "The Bulletin", "The Herald", "none"]);
+assert.deepEqual([...clients.none].sort(), ["1987", "1993"], "only two have no established client: 9 July 1987, and 11 March 1993, which ran on Nine");
 // Every report registered for an AGB McNair wave is linked from it, as a plain record and as our copy.
 for (const { firm, end, docref } of read(".build/historical-poll-src/research/mcnair-newsbank-evidence.json").candidates) {
   const row = Object.values(polls.cyclePolls).flat().find(row => row.firm === firm && row.date === end);

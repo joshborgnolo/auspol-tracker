@@ -5,7 +5,7 @@ import path from "node:path";
 import vm from "node:vm";
 import { fileURLToPath } from "node:url";
 import { dataStepText } from "./shared/read.mjs";
-import { publisherLabel, NO_CLIENT } from "./poll-client.mjs";
+import { clientLabel, NO_CLIENT } from "./poll-client.mjs";
 
 const require = (await import("node:module")).createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -141,7 +141,7 @@ const meta = vm.runInNewContext(`const ROOT=${JSON.stringify(ROOT)},
   ${finalFn}
   ${clientDef}
   ({cycWaveFacts, cycFinalMeta, cycleClient, CYC_FINAL_META})
-`, { require, publisherLabel, NO_CLIENT, ELECTIONS: { e1975: { date: "1975-12-13" }, e1977: { date: "1977-12-10" }, e1980: { date: "1980-10-18" }, e1993: { date: "1993-03-13" }, e1998: { date: "1998-10-03" }, e2001: { date: "2001-11-10" } } });
+`, { require, clientLabel, NO_CLIENT, ELECTIONS: { e1975: { date: "1975-12-13" }, e1977: { date: "1977-12-10" }, e1980: { date: "1980-10-18" }, e1993: { date: "1993-03-13" }, e1998: { date: "1998-10-03" }, e2001: { date: "2001-11-10" } } });
 /* A period rule that skips campaigns skips the 60 days before the election that closed the poll's term. Until 30 December
    2026 it counted to the one that opened it, so it skipped every poll and no Roy Morgan poll said The Bulletin or Time. */
 {
@@ -151,7 +151,7 @@ const meta = vm.runInNewContext(`const ROOT=${JSON.stringify(ROOT)},
   assert.equal(client("1977-12-04", "1977"), undefined, "publication in The Australian is not proof that it commissioned the final poll");
   assert.equal(client("1980-10-11", "1980"), "The Bulletin");
   assert.equal(client("1980-10-12", "1980"), "The Australian", "the contemporaneous report explicitly says The Australian commissioned this final wave");
-  assert.equal(client("1990-03-23", "1990"), "Nine Network", "the exact final-wave outlet beats the Bulletin era");
+  assert.equal(client("1990-03-23", "1990"), undefined, "Nine released the final poll; nothing says it, or The Bulletin, paid for it");
   assert.equal(client("1992-06-06", "1993"), "Time");
   assert.equal(client("1993-03-06", "1993"), "Time", "Time covers the 1993 campaign as well as the ordinary series");
   assert.equal(client("1995-01-14", "1996"), "The Bulletin", "the 4 January report dates the return to The Bulletin to January 1995");

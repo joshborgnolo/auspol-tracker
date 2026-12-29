@@ -422,7 +422,7 @@ const PRIM_ = ["alp", "lnp", "grn", "onp", "oth"];
 /* an opened poll's header, in the main ledger's sentence form */
 {
   const E = { h: "Essential", c: "The Guardian", d: "2026-11-24", f: "19–24 Nov", pub: "2026-11-25", n: 1017, b: "A", se: 793 };
-  eq(pollHeading(E), 'Conducted on 19–24 Nov from a sample of <span class="nocaps">1,017 (<span class="sample-base">A</span>) (eff. 793)</span>, published by The Guardian on Wed 25 Nov.');
+  eq(pollHeading(E), 'Conducted on 19–24 Nov from a sample of <span class="nocaps">1,017 (<span class="sample-base">A</span>) (eff. 793)</span>, commissioned and published by The Guardian on Wed 25 Nov.');
   for (const eb of [null, "~790"]) {
     ok(pollHeading({ ...E, se: null, eb }).includes("(eff. unreported)"), "a sample with no pending effective-sample badge stays unreported, including " + eb);
   }
@@ -485,8 +485,8 @@ const PRIM_ = ["alp", "lnp", "grn", "onp", "oth"];
   ok(!pollHeading({ ...E, se: null, eb: "~790" }).includes("Estimated from the raw sample"), "no model-estimate tooltip remains on the raw sample");
   ok(pollHeading({ ...E, se: null, eb: null, h: "Roy Morgan", c: "Self-published", n: 1500 }, 1.5).includes("(eff. unreported)"), "a design-effect estimate is not presented as the house's figure");
   ok(pollHeading({ ...E, c: "Self-published" }).includes("published by Essential"), "a self-published wave names its house, not Self-published");
-  ok(pollHeading({ ...E, c: "NEWS24" }).includes("published by the NEWS24"), "an unlisted client takes the article, as on the main ledger");
-  ok(pollHeading({ ...E, c: "News24" }).includes("published by News24"), "bare client names do not acquire an article");
+  ok(pollHeading({ ...E, c: "NEWS24" }).includes("commissioned and published by the NEWS24"), "an unlisted client takes the article, as on the main ledger");
+  ok(pollHeading({ ...E, c: "News24" }).includes("commissioned and published by News24"), "bare client names do not acquire an article");
   ok(pollHeading({ ...E, c: "Crikey", pub: null }).endsWith("published by Crikey."), "Crikey does not acquire an article in the expanded poll source line");
   ok(pollHeading({ ...E, c: "Blueprint Institute" }).includes("commissioned by the Blueprint Institute"), "a non-masthead client commissions a poll, named with the main ledger's article");
   ok(pollHeading({ ...E, tbc: true }).startsWith("Conducted on dates TBC from a sample"), "pending fieldwork uses the main header's exact form");

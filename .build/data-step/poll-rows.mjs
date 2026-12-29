@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fieldTbcUrl } from "../newtracker/field-tbc.mjs";
 import { linkName } from "../shared/ledger-links.mjs";
-import { publisherLabel, NO_CLIENT } from "../poll-client.mjs";
+import { clientLabel, NO_CLIENT } from "../poll-client.mjs";
 import { sourcesFor } from "../poll-source-links.mjs";
 import {
   ROOT, JUR, POLLS, NO_AGG_HOUSES, noAggPoll, noAggNoteFor, PROVISIONAL_APPR, mx, ymOf, dayOf, LATEST_ISO, fwLabel, fmidIso,
@@ -215,10 +215,10 @@ export const individualPolls = POLLS.map((p) => {
        the truncated fmid date. A row with no dateStart needs neither:
        its mid IS its released day */
     ...(p.dateStart ? { fmid: fmidIso(p.dateStart, p.date), mid: midMs(p) } : {}),
-    // who published it, exactly as the Latest-polls table shows it, and whether
-    // a source shows it had no client ("with no client"). A row that records
+    // who it was for, the outlet that published it where that is someone else, and
+    // whether a source shows it had no client ("with no client"). A row that records
     // neither carries null ("client not stated"): poll-client.mjs
-    client: publisherLabel(p), ...(p.client === NO_CLIENT ? { noClient: true } : p.client ? {} : { noClient: false }),
+    client: clientLabel(p.client), ...(p.publisher ? { outlet: p.publisher } : {}), ...(p.client === NO_CLIENT ? { noClient: true } : p.client ? {} : { noClient: false }),
     /* the house's own published effective n, where one was published in the
        house's APC methodology statement. Houses that publish none get no field at all
        and a "—" in the views; the estimator's derived weighting n is

@@ -8,7 +8,7 @@ import { publicCopy } from "../poll-articles.mjs";
 import { laterVotingSource } from "../later-voting-sources.mjs";
 import { laterLeadershipSource } from "../later-leadership-sources.mjs";
 import { gapGallupSource } from "../gap-gallup-sources.mjs";
-import { publisherLabel, NO_CLIENT } from "../poll-client.mjs";
+import { clientLabel, NO_CLIENT } from "../poll-client.mjs";
 import { sourcesFor } from "../poll-source-links.mjs";
 import { outOfNationalScope } from "../cycle-scope.mjs";
 import { buildIssueSourceWaves, issueCycleFor } from "../newtracker/issue-source-waves.mjs";
@@ -267,6 +267,8 @@ const CYC_CLIENT_FACTS = (() => {
       out.set(k, { client: r.value, ...(url ? { url } : {}) });
     }
   }
+  // the outlet that published one poll, where that is not known to be its client
+  const outlets = new Map(facts.filter((r) => r.field === "publisher").map((r) => [waveKey(r), { value: r.value, url: methodLinks.get(`${r.house}|${r.end}`) }]));
   const fields = new Map(), ambiguous = new Map();
   for (const r of facts) {
     const key = waveKey(r), bucket = fields.get(key) || {};
@@ -276,7 +278,7 @@ const CYC_CLIENT_FACTS = (() => {
     } else bucket[r.field] = r.value;
     fields.set(key, bucket);
   }
-  return { exact: out, periods: periods.filter((r) => r.field === "client"), fields, ambiguous, allPeriods: periods };
+  return { exact: out, outlets, periods: periods.filter((r) => r.field === "client"), fields, ambiguous, allPeriods: periods };
 })();
 /* In the 60 days before the election that CLOSED the poll's term (c.src). c.eDate is the one that opened it: measured
    to that, no poll was ever clear of a campaign, and Roy Morgan's went without The Bulletin or Time until
@@ -308,21 +310,26 @@ const cycWaveFacts = (p, c) => {
 const clientEvidence = (urls, client) => urls.split(/\s*;\s*|\s+and\s+(?=https?:)/).map((url) => ({ url, role: "client",
   label: client === "—" ? "Commission/publication statement" : client, publisher: client === "—" ? null : client }));
 const cycleClient = (p, c) => {
-  if (p.client) return { client: p.client === "—" ? "Self-published" : p.client };
-  const fact = CYC_CLIENT_FACTS.exact?.get?.(`${CYC_HOUSE_ALIASES[p.firm] || p.firm}|${p.date}`);
+  const wave = `${CYC_HOUSE_ALIASES[p.firm] || p.firm}|${p.date}`, ran = CYC_CLIENT_FACTS.outlets?.get?.(wave);
+  const outlet = p.publisher || ran?.value, named = outlet ? { outlet } : {};
+  if (p.client) return { client: clientLabel(p.client), ...named };
+  const fact = CYC_CLIENT_FACTS.exact?.get?.(wave);
   if (fact) {
     return {
-      client: fact.client === "—" ? "Self-published" : fact.client,
+      client: clientLabel(fact.client), ...named,
       ...(fact.url ? { sources: clientEvidence(fact.url, fact.client).map(({ role, ...s }) => s) } : {}),
     };
   }
+  /* A poll whose own report names an outlet and no client: the period's usual client is not assumed for it. Roy Morgan's last
+     poll of 1990 went out on Nine, in The Bulletin's years. */
+  if (outlet) return named;
   if (fact === undefined) {
     const r = (CYC_CLIENT_FACTS.periods || []).find((r) => r.houses?.includes(p.firm)
       && p.date >= r.from && p.date <= r.to && (!r.outsideCampaigns || !inCampaign(p, c)));
     if (r) {
       return {
-        // a poll with no client that an outlet ran: Essential's in Crikey, 2010-13
-        client: publisherLabel({ client: r.value, publisher: r.publisher }), ...(r.publisher && r.value === NO_CLIENT ? { noClient: true } : {}),
+        // a poll with no client can have an outlet: Essential's ran in Crikey, then The Guardian
+        client: clientLabel(r.value), ...(r.publisher ? { outlet: r.publisher } : {}), ...(r.value === NO_CLIENT ? { noClient: true } : {}),
         ...(r.source?.startsWith("https://") ? { sources: clientEvidence(r.source, r.value) } : {}),
       };
     }
@@ -463,7 +470,7 @@ for (const c of CYC_META) {
     const row = {
       date: p.date, ...(p.dateApprox ? { dateApprox: p.dateApprox } : {}), firm, m: mo(p.date),
       ...(/exit/i.test(p.firm || "") ? { noAgg: true, noAggWhy: CYC_EXIT_NOTE } : {}),
-      client: p.client || clientFields.client || null, ...(clientFields.noClient ? { noClient: true } : {}),
+      client: clientLabel(p.client) || clientFields.client || null, ...(clientFields.outlet ? { outlet: clientFields.outlet } : {}), ...(clientFields.noClient ? { noClient: true } : {}),
       ...(sources.length ? { sources } : {}),
       ...(p.dateStart ? { dateStart: p.dateStart } : {}),
       ...(p.sample != null ? { sample: p.sample } : {}), ...(p.sampleEff != null ? { sampleEff: p.sampleEff } : {}),

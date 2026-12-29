@@ -2,15 +2,15 @@
      a name      the client the poll's own source names ("AFR", "Capital Brief")
      NO_CLIENT   "—": the poll's own release shows no one else asked for it. The page says "with no client".
      null        not recorded. The page says "client not stated", never that there was none.
-   A poll with no client can still have been published first by an outlet; `publisher` on the row names it.
+   Who published it is kept apart (Josh, 30 Dec 2026): `publisher` names the outlet, whether the client is known, unknown
+   or none. A paper can run a poll it never paid for, as The Guardian does Essential's. Name it only where the outlet is not
+   the client itself.
    So "—" is a finding, not a blank: file it only once a release, a report or a methodology statement shows it. */
 export const NO_CLIENT = "—";
 export const SELF_PUBLISHED = "Self-published";
 
 /* what the page's data carries: a name, "Self-published", or null for not recorded */
 export const clientLabel = (client) => (client === NO_CLIENT ? SELF_PUBLISHED : client || null);
-/* who the page says published a poll: the outlet that ran it first, the client, or the pollster itself */
-export const publisherLabel = (p) => p.publisher || clientLabel(p.client);
 
 /* The "Client commissioning the research" field of a methodology statement. DemosAU prints a name, "Self-initiated",
    "Self Generated", or "Conducted in association with Capital Brief" ("assoication" in two of them). */
@@ -28,6 +28,9 @@ export function carriedClient(rows) {
   const last = rows.at(-1)?.client ?? null;
   return last === NO_CLIENT && rows.some((r) => r.client && r.client !== NO_CLIENT) ? null : last;
 }
+
+/* the outlet of a house's latest poll, for a provisional row: only beside the same client */
+export const carriedPublisher = (rows) => (carriedClient(rows) === (rows.at(-1)?.client ?? null) && rows.at(-1)?.publisher) || null;
 
 /* words in a pollster's own report that say someone else paid for it, or asked for it */
 export const NAMES_A_CLIENT = /\b(?:commissioned by|on behalf of|(?:conducted|prepared|produced|undertaken) for|in (?:partnership|association|conjunction) with|client\s*:)/i;

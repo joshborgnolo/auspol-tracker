@@ -333,6 +333,7 @@ if (!JUR && PRIMM && TPM) {
       const o = { k: dawnKey(q), h: q.pollster, f: q.field, d: q.released, m: q.fmid || q.released };
       if (q.mid != null) o.fieldStart = new Date(2 * q.mid - Date.parse(q.released)).toISOString().slice(0, 10);
       if (q.client) o.c = q.client;
+      if (q.outlet) o.o = q.outlet;   // who published it, where that is not the client
       if (q.noClient != null) o.nc = q.noClient ? 1 : 0;   // no client, or none recorded: this term's voting polls alone say
       if (q.published) o.pub = q.published;
       if (q.publisherPerson) o.pubBy = q.publisherPerson;
@@ -398,7 +399,7 @@ if (!JUR && PRIMM && TPM) {
     const confRel = (confidenceOnlyPolls || []).map((q) => {
       const wave = CONF_FILE[q.conf.k].rows.find((r) => r.date === q.released);
       return { k: dawnKey(q) + "-" + q.conf.k, h: q.pollster, f: q.field, d: q.released, m: q.fmid || q.released,
-        fieldEnd: wave.fwEnd || wave.fwm || null, ...(q.client ? { c: q.client } : {}),
+        fieldEnd: wave.fwEnd || wave.fwm || null, ...(q.client ? { c: q.client } : {}), ...(q.outlet ? { o: q.outlet } : {}),
         ...(q.published ? { pub: q.published } : {}), ...(q.sample != null ? { n: q.sample } : {}), ...(baseOf(q, "primary") ? { b: baseOf(q, "primary") } : {}),
         conf: { k: q.conf.k, lab: q.conf.lab, v: q.conf.v, chg: q.conf.chg != null ? q.conf.chg : q.conf.chgCalc != null ? q.conf.chgCalc : null, vs: q.conf.vs },
         ...(q.links ? { links: q.links.map((l) => ({ k: l.k, t: l.t, href: l.href })) } : {}) };
@@ -873,13 +874,16 @@ if (!JUR) {
       const d = String(q.published || q.released || "").slice(0, 10);
       if (/^\d{4}-\d{2}-\d{2}$/.test(d)) (rel[q.pollster] ||= new Set()).add(d);
     }
-    const clients = {};
-    for (const q of individualPolls.slice().sort((a, b) => (a.released < b.released ? -1 : 1))) if (q.client) clients[q.pollster] = q.client;
+    const clients = {}, outlets = {};
+    for (const q of individualPolls.slice().sort((a, b) => (a.released < b.released ? -1 : 1))) {
+      if (q.client) clients[q.pollster] = q.client;
+      if (q.outlet) outlets[q.pollster] = q.outlet; else delete outlets[q.pollster];
+    }
     const nextPage = {
       pollCadence: pollCadence.filter((c) => c.tracked !== "confidence"),
       subCadence,
       rel: Object.fromEntries(Object.entries(rel).map(([h, set]) => [h, [...set].sort()])),
-      clients,
+      clients, outlets,
     };
     writeAtomic(DAWN_NEXT_ASSET, steady(nextPage));
     console.log(`dawn next: ${nextPage.pollCadence.length} houses on a pattern, ${subCadence.length} sub-series`);

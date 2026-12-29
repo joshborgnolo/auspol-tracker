@@ -108,7 +108,7 @@
 
 import { readFileSync, writeFileSync, mkdirSync, existsSync, statSync } from "node:fs";
 import { writeJsonAtomic } from "./atomic-write.mjs";
-import { carriedClient } from "./poll-client.mjs";
+import { carriedClient, carriedPublisher } from "./poll-client.mjs";
 import { PB_MISMATCH_PT, caseJson } from "./adjudicate-cases.mjs";
 
 const FEED = "https://www.pollbludger.net/fed2028/bludgertrack/xml/current.xml";
@@ -472,6 +472,8 @@ for (const p of points) {
   const notes = [];
   const row = buildRow(p, h.house, latestClient(h.house), notes);
   if (!row) { status.skipped.push({ id: p.id, pollster: h.house, end: p.end, why: notes.join("; ") }); continue; }
+  const publisher = carriedPublisher(canon.filter((r) => r.pollster === h.house));
+  if (publisher) row.publisher = publisher;
   if (notes.length) status.notes.push(`${h.house} ${p.end}: ${notes.join("; ")}`);
   kept.push(row);
   status.filed.push({ pollster: h.house, date: p.end, sample: p.sample, feedId: p.id });

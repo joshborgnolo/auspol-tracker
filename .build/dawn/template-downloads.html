@@ -215,7 +215,7 @@ html:has(.sheet[open]){overflow:hidden}
         <li>The vote file marks each row&rsquo;s series: <em>this term</em>, <em>history</em> (2004&ndash;2025) or <em>past cycle</em>. History and past-cycle rows overlap from 2004, so filter on the series before counting polls.</li>
         <li>The model file identifies each parliamentary term with <em>term_start</em> and <em>term_end</em>; this term is weekly from the 2025 count, while past terms are monthly. The <em>lo95</em> and <em>hi95</em> columns bound each estimate&rsquo;s 95% credible interval. A party cell is blank where that term&rsquo;s model has no lane for it. <em>published_tpp_alp</em> is the separate model of pollsters&rsquo; published Labor&ndash;Coalition two-party preferred; Labor v One Nation has no election-day figure.</li>
         <li>Dates are the last day of fieldwork. Past-cycle polls published only by month carry the middle of that month and say so in the <em>date_approx</em> column.</li>
-        <li>The vote file carries methodology for this term&rsquo;s houses and each election&rsquo;s final polls, and shares fieldwork dates, sample, method, and base across matching historical rows. A basis of <em>era</em> means the period&rsquo;s usual method or client, not a statement about that poll. Blank means not established. From May 2021, when pollsters began publishing a statement for each poll, <em>method_url</em> is that poll&rsquo;s own statement or a general account of the pollster&rsquo;s method, and blank where there is neither.</li>
+        <li>The vote file carries methodology for this term&rsquo;s houses and each election&rsquo;s final polls, and shares fieldwork dates, sample, method, and base across matching historical rows. A basis of <em>era</em> means the period&rsquo;s usual method or client, not a statement about that poll. <em>client</em> is who the poll was for, and &mdash; means a source shows there was no one; <em>outlet</em> is who published it, given only where that isn&rsquo;t the client. Blank means not established. From May 2021, when pollsters began publishing a statement for each poll, <em>method_url</em> is that poll&rsquo;s own statement or a general account of the pollster&rsquo;s method, and blank where there is neither.</li>
         <li>From July 1973 two polls used the Gallup name: McNair Anderson&rsquo;s, for the newspapers that owned the original, and Roy Morgan&rsquo;s, in The Bulletin. By convention, <em>house</em> calls only McNair Anderson&rsquo;s Gallup. Roy Morgan&rsquo;s was printed as the Morgan Gallup Poll until April 1992.</li>
         <li>From June 1996 to October 1998 Roy Morgan ran telephone and face-to-face polls side by side. The vote file&rsquo;s <em>method</em> column says how each was taken.</li>
         <li>The base codes are D (decided only), D+L (leaners included, remaining undecided set aside), A (undecided kept), F (forced choice) and R (the pollster&rsquo;s own redistribution). <em>base_basis</em> says whether the base is stated for that poll, bracketed by the pollster&rsquo;s adjacent releases, taken from the pollster&rsquo;s usual practice (<em>house</em>), or taken from the compiled poll history (<em>compiled</em>).</li>
@@ -394,9 +394,9 @@ for(const open of $$('[aria-haspopup="dialog"]')){
     return parts.length > 1 ? "mixed:" + parts.join("+").replace("phone-live", "phone").replace("phone-robo", "robo (IVR)") : parts[0];
   }
   /* the researched facts: one poll's own (poll-wave-facts), then its period's (poll-eras). Both only fill blanks. */
-  var COLUMN = { mode: "survey_mode", sampling: "sampling_method", weighting: "weighting", client: "client", base: "base",
+  var COLUMN = { mode: "survey_mode", sampling: "sampling_method", weighting: "weighting", client: "client", publisher: "outlet", base: "base",
     start: "start", published: "published", sample: "sample", method_url: "method_url" };
-  var BASIS = { mode: "survey_mode_basis", sampling: "sampling_method_basis", weighting: "weighting_basis", client: "client_basis", base: "base_basis" };
+  var BASIS = { mode: "survey_mode_basis", sampling: "sampling_method_basis", weighting: "weighting_basis", client: "client_basis", publisher: "outlet_basis", base: "base_basis" };
   function fill(r, field, value, tier) {
     var column = COLUMN[field];
     if (r[column] != null && r[column] !== "") return false;
@@ -412,11 +412,14 @@ for(const open of $$('[aria-haspopup="dialog"]')){
   function withResearch(r, index, rules, electionDays) {
     if (r.house === "Election") return r;
     ((!r.date_approx && index[r.house + "|" + r.end]) || []).forEach(function (w) { fill(r, w.field, w.value, "stated"); });
+    /* a poll whose own report names an outlet and no client does not take the period's usual client */
+    var outletOnly = r.outlet && !r.client;
     var day = new Date(r.end).getTime();
     rules.forEach(function (x) {
       if (x.houses.indexOf(r.house) < 0 || r.end < x.from || r.end > x.to) return;
       if (x.outsideCampaigns && electionDays.some(function (e) { return e >= day && e - day <= 60 * 86400000; })) return;
-      fill(r, x.field, x.value, "era");
+      if (x.field === "client" && outletOnly) return;
+      if (fill(r, x.field, x.value, "era") && x.field === "client" && x.publisher) fill(r, "publisher", x.publisher, "era");
       /* the rule's own methodology source, only where the row says what the source says. Since May 2021 pollsters
          have put out a statement for each poll, so from then a poll without its own links none: the rule's is another poll's */
       if (x.methodUrl && !r.method_url && r.end < "2021-05-01" && r[COLUMN[x.field]] === x.value) r.method_url = x.methodUrl;
@@ -495,7 +498,7 @@ for(const open of $$('[aria-haspopup="dialog"]')){
           var base = currentBase(p), basis = base ? "stated" : null;
           if (!base && !p.isElection) { base = houseBase(bases, p.pollster); basis = base ? "house" : null; }
           rows.push(withMetadata({ series: "this term", end: p.date, start: p.dateStart, published: p.published, house: p.pollster, client: p.client,
-            client_basis: p.client && p.client !== "\u2014" ? "stated" : null, base: base, base_basis: basis,
+            client_basis: p.client && p.client !== "\u2014" ? "stated" : null, outlet: p.publisher, outlet_basis: p.publisher ? "stated" : null, base: base, base_basis: basis,
             sample: p.sample, sample_effective: p.sampleEff, alp: p.alp, lnp: p.lnp, grn: p.grn, onp: p.onp, ind: p.ind, oth: p.oth,
             undecided: first(p.undecided, p.undecidedIn), tpp_alp: p.tpp_alp, tpp_lnp: p.tpp_lnp, election_result: p.isElection ? "yes" : "",
             source_url: first(p.url, p.releaseUrl) }, currentMethod(houses, p)));
@@ -528,7 +531,7 @@ for(const open of $$('[aria-haspopup="dialog"]')){
           r.house = pollsterLabel(r.house, r.end, r.start);
         });
         rows.sort(byDate);
-        return toCSV(["series", "cycle", "start", "end", "date_approx", "published", "house", "client", "client_basis", "method", "survey_mode", "survey_mode_basis",
+        return toCSV(["series", "cycle", "start", "end", "date_approx", "published", "house", "client", "client_basis", "outlet", "outlet_basis", "method", "survey_mode", "survey_mode_basis",
           "sampling_method", "sampling_method_basis", "weighting", "weighting_basis", "method_url", "sample", "sample_effective", "base", "base_basis",
           "alp", "lnp", "grn", "onp", "dem", "dlp", "ind", "oth", "undecided", "tpp_alp", "tpp_lnp", "election_result", "source_url"], rows);
       });

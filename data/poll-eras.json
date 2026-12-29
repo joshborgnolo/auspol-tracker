@@ -398,7 +398,8 @@
    "from": "2013-09-01",
    "to": "2017-02-14",
    "value": "—",
-   "source": "https://press-files.anu.edu.au/downloads/press/p309171/pdf/ch081.pdf ; https://www.essentialvision.com.au/wp-content/uploads/2016/12/Essential-Report_161220.pdf"
+   "source": "https://insidestory.org.au/who-controls-opinion-polling-in-australia/ ; https://press-files.anu.edu.au/downloads/press/p309171/pdf/ch081.pdf ; https://www.essentialvision.com.au/wp-content/uploads/2016/12/Essential-Report_161220.pdf",
+   "publisher": "Crikey"
   },
   {
    "field": "sampling",
@@ -1084,8 +1085,9 @@
    ],
    "from": "2013-01-01",
    "to": "2013-09-07",
-   "value": "AFR",
-   "source": "https://press-files.anu.edu.au/downloads/press/p309171/pdf/ch081.pdf"
+   "value": "—",
+   "source": "https://insidestory.org.au/who-controls-opinion-polling-in-australia/ ; https://press-files.anu.edu.au/downloads/press/p309171/pdf/ch081.pdf",
+   "publisher": "AFR"
   },
   {
    "field": "sampling",
@@ -1452,7 +1454,7 @@
    "from": "1987-01-01",
    "to": "2025-05-31",
    "value": "The Australian",
-   "source": "Newspoll's publisher",
+   "source": "Goot, 'Who controls opinion polling in Australia?', Inside Story, 2019 (News set Newspoll up, and The Australian published it); the APC statements for the polls since July 2025 name The Australian as the client",
    "field": "client"
   },
   {
@@ -1492,9 +1494,10 @@
    ],
    "from": "2017-02-15",
    "to": "2025-05-31",
-   "value": "The Guardian",
-   "source": "https://www.mediaweek.com.au/guardian-essential-report-poll/",
-   "field": "client"
+   "value": "—",
+   "source": "https://insidestory.org.au/who-controls-opinion-polling-in-australia/ ; https://www.mediaweek.com.au/guardian-essential-report-poll/",
+   "field": "client",
+   "publisher": "The Guardian"
   },
   {
    "houses": [

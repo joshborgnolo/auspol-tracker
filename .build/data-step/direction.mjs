@@ -456,10 +456,12 @@ export const DIR_BY = new Map();
    questions in their own reports; any other house with no client recorded
    carries none, and the page says the publisher isn't stated. Needed here because a direction-only wave
    has no poll row to copy the label from. */
-const OWN_RELEASES = new Set(["SEC Newgate", "Ipsos", "Morning Consult"]);
-const CLIENT_BY_HOUSE = new Map();
+const OWN_RELEASES = new Set(["SEC Newgate", "Ipsos", "Morning Consult", "Essential"]);
+const CLIENT_BY_HOUSE = new Map(), OUTLET_BY_HOUSE = new Map();
 for (const p of POLLS)
   if (p.client && p.client !== NO_CLIENT) CLIENT_BY_HOUSE.set(p.pollster, p.client);
+// the outlet that runs a house's own poll, as The Guardian does Essential's
+for (const p of POLLS) if (p.pollster === "Essential" && p.publisher) OUTLET_BY_HOUSE.set(p.pollster, p.publisher);
 
 /* The readings above from waves with no voting-intention poll to join onto,
    as rows of their own for the archive table's direction facet – SEC Newgate,
@@ -502,6 +504,7 @@ export const directionOnlyPolls = [...auxiliaryWaves.values()].map((w) => {
     // a one-off commissioned by someone other than the house's usual outlet
     // names its own client on the direction row (Freshwater for GIIA, Aug 2026)
     client: clientLabel(d.client) || CLIENT_BY_HOUSE.get(w.pollster) || (OWN_RELEASES.has(w.pollster) ? SELF_PUBLISHED : null),
+    ...(!d.client && OUTLET_BY_HOUSE.has(w.pollster) ? { outlet: OUTLET_BY_HOUSE.get(w.pollster) } : {}),
     p: {}, appr: buildAppr(w.date, w.pollster), chg: null,
     ...(d.right != null ? { dir: DIR_BY.get(w.date + "|" + w.pollster) } : {}),
   };

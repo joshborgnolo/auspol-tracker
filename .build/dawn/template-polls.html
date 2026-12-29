@@ -675,7 +675,7 @@ function mapHistory(source,cycle){
       if(p.releaseUrl&&p.releaseUrl!==url)links.push({k:'release',href:p.releaseUrl});
       for(const s of p.sources||[])if(s.url&&s.url!==url)links.push({k:s.role||'archive',href:s.url});
       if(p.methodUrl&&p.methodUrl!==url)links.push({k:'method',href:p.methodUrl});
-      return {c:p.client||null,...(p.noClient||/^self.published$/i.test(p.client||'')?{nc:1}:{}),pub:p.published||null,fieldStart:p.dateStart||null,releaseUrl:url||null,
+      return {c:p.client||null,...(p.outlet?{o:p.outlet}:{}),...(p.noClient||/^self.published$/i.test(p.client||'')?{nc:1}:{}),pub:p.published||null,fieldStart:p.dateStart||null,releaseUrl:url||null,
         ...(p.sources?.length?{sources:p.sources}:{}),...(links.length?{links}:{}),methodUrl:p.methodUrl||null,
         methodMode:p.methodMode||null,methodSampling:p.methodSampling||null,methodWeighting:p.methodWeighting||null,
         methodTier:p.methodTier||null,methodModeTier:p.methodModeTier||p.modeTier||null,
@@ -1329,7 +1329,7 @@ function hayOf(p){
   const dates=[fieldDate(p),p.pub].filter(Boolean).map(date=>[date,monthLabel(date.slice(0,7)),date.length>=10?fdate(date):''].join(' '));
   const series=seriesOf(p);
   /* a renamed house's other names find it; a brand's (Newspoll's) firm names find only the waves that firm ran */
-  return [nameOf(p),printedAs(p),...[p.h,series.name,...(series.brand?[]:series.of)].filter(h=>!/Gallup|second series/.test(h)),runBy(p)||'',p.c||'',p.nc===1?'no client':p.c==null?'client not stated null client':'',p.f||'',...dates,effTxt(p),p.seats&&p.seats.p?'seats seat projection mrp':'',FACETS[F].hay(p)].join(' ').toLowerCase().replace(/[–—]/g,'-');
+  return [nameOf(p),printedAs(p),...[p.h,series.name,...(series.brand?[]:series.of)].filter(h=>!/Gallup|second series/.test(h)),runBy(p)||'',p.c||'',p.o||'',p.nc===1?'no client':p.c==null?'client not stated null client':'',p.f||'',...dates,effTxt(p),p.seats&&p.seats.p?'seats seat projection mrp':'',FACETS[F].hay(p)].join(' ').toLowerCase().replace(/[–—]/g,'-');
 }
 /* the query, split into terms. The table prints a fieldwork range with an en dash ("21–25 Jun") and readers type
    a hyphen: every dash in the haystack and the query reads as a hyphen, and a dash with spaces on both sides closes
@@ -1583,12 +1583,16 @@ function rowMarkup(p,colCount,family,parties){
      poll was taken, while Roy Morgan ran telephone and face-to-face polls side by side, goes with the sample: under the
      pollster's name it read as the client (Josh, 29 Dec 2026) */
   const by=runBy(p),mode=/^Morgan( \(second series\))?$/.test(p.h)&&p.methodMode&&p.d>='1996-06-01'&&p.d<='1998-10-03'?p.methodMode.toLowerCase():'',
-    client=[p.c&&!/^self.published$/i.test(p.c)?esc(p.c):'',by?'run by '+esc(by):''].filter(Boolean).join(' · '),
+    named=p.c&&!/^self.published$/i.test(p.c),
+    client=[named?esc(p.c)+(p.o?', '+esc(outletIn(p.o)):''):'',by?'run by '+esc(by):''].filter(Boolean).join(' · '),
     /* a poll with no client says so where the client's name would be, and one of this term's whose client nobody has
        recorded says that (Josh, 29 Dec 2026). A row that already has a flag there takes it on the flag's line, so no row
        grows. A past term's poll says "No client" where a source shows there was none (30 Dec 2026), and stays blank where
        no source settles it. */
-    lack=p.c&&!/^self.published$/i.test(p.c)?'':p.nc===1?'No client':p.nc===0?'Client not stated':'',
+    /* the outlet that published it follows, where that isn't the client: "No client, in The Guardian", or alone where the
+       client is unknown, "On the Nine Network" (30 Dec 2026) */
+    at=p.o?esc(outletIn(p.o)):'',
+    lack=named?'':p.nc===1?'No client'+(at?', '+at:''):at?at[0].toUpperCase()+at.slice(1):p.nc===0?'Client not stated':'',
     clientTag=client||(lack&&!flag)?'<small>'+[lack,client].filter(Boolean).join(' · ')+'</small>':'';
   const effText=effTxt(p),effLine=(F==='confidence'&&sampleNow.sampleEff==null)||!effText?'':sampleNow.sampleEff==null&&!p.ns&&(p.eb==='TBC'||p.eb==='missing')?'eff. '+effWord(p):esc(effText),
     eff=effLine||mode?`<small>${[effLine,esc(mode)].filter(Boolean).join(' · ')}</small>`:'';

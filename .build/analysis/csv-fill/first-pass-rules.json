@@ -100,7 +100,7 @@
   "from": "1987-01-01",
   "to": "2025-05-31",
   "value": "The Australian",
-  "source": "Newspoll's publisher",
+  "source": "Goot, 'Who controls opinion polling in Australia?', Inside Story, 2019 (News set Newspoll up, and The Australian published it); the APC statements for the polls since July 2025 name The Australian as the client",
   "field": "client"
  },
  {
@@ -140,9 +140,10 @@
   ],
   "from": "2017-02-15",
   "to": "2025-05-31",
-  "value": "The Guardian",
-  "source": "https://www.mediaweek.com.au/guardian-essential-report-poll/",
-  "field": "client"
+  "value": "—",
+  "source": "https://insidestory.org.au/who-controls-opinion-polling-in-australia/ ; https://www.mediaweek.com.au/guardian-essential-report-poll/",
+  "field": "client",
+  "publisher": "The Guardian"
  },
  {
   "houses": [

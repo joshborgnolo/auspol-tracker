@@ -4,7 +4,7 @@ import path from "node:path";
 import { bonhamReplica } from "../newtracker/bonham-replica.mjs";
 import { tppNowOut, tppChgOut } from "../newtracker/primary-model.mjs";
 import { fieldTbcUrl } from "../newtracker/field-tbc.mjs";
-import { publisherLabel } from "../poll-client.mjs";
+import { clientLabel } from "../poll-client.mjs";
 import {
   ROOT, JUR, POLLS, NO_AGG_HOUSES, reusesWaves, noAggPoll, noAggNoteFor, monthName, mx, ymOf, dayOf, r1, r2, LATEST_ISO, refNow,
   LATEST_PUB_ISO, MONTHS, fwLabel,
@@ -195,7 +195,7 @@ for (const p of recent.sort((a, b) => a.date.localeCompare(b.date))) perHouse.se
 export const pollsterTable = [...perHouse.values()].map((p) => {
   const m = Number(p.date.slice(5, 7)), day = dayOf(p.date);
   return {
-    pollster: p.pollster, client: publisherLabel(p),
+    pollster: p.pollster, client: clientLabel(p.client), ...(p.publisher ? { outlet: p.publisher } : {}),
     field: fwLabel(p.dateStart, p.date), released: p.date, releasedLabel: `${day} ${monthName(m)}`,
     ...(p.sampleNotStated ? { sampleNotStated: true } : {}),
     // fieldwork not yet published: the views say TBC (see individualPolls)
@@ -285,7 +285,7 @@ for (const p of pollsterTable) {
   if (!q || q.released < p.released) continue;
   const date = new Date(q.released + "T00:00:00Z"), day = date.getUTCDate();
   p.leadershipLatest = {
-    pollster: q.pollster, client: q.client, field: q.field, released: q.released,
+    pollster: q.pollster, client: q.client, ...(q.outlet ? { outlet: q.outlet } : {}), field: q.field, released: q.released,
     releasedLabel: `${day} ${monthName(date.getUTCMonth() + 1)}`,
     published: q.published, pubSort: q.published || q.released,
     ...(q.published ? { publishedLabel: `${dayOf(q.published)} ${monthName(Number(q.published.slice(5, 7)))}` } : {}),

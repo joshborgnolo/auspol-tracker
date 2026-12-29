@@ -120,11 +120,12 @@
    "from": "2013-01-01",
    "to": "2013-09-07",
    "outsideCampaigns": false,
-   "value": "AFR",
-   "source": "https://press-files.anu.edu.au/downloads/press/p309171/pdf/ch081.pdf",
+   "value": "—",
+   "source": "https://insidestory.org.au/who-controls-opinion-polling-in-australia/ ; https://press-files.anu.edu.au/downloads/press/p309171/pdf/ch081.pdf",
    "methodSource": false,
-   "quote": "JWS’s findings were exclusive to the Australian Financial Review even when the paper hadn’t paid for them.",
-   "note": ""
+   "quote": "Other media outlets have established arrangements through which they get first access to polls they have neither purchased from an outside provider nor conducted in-house. The two most prominent pollsters to have come to arrangements of this kind are JWS Research ... and Essential ... JWS has a relationship with the AFR / Four companies paid their own way: AMR, Essential and Morgan (all of which conducted national polls), and JWS",
+   "note": "",
+   "publisher": "AFR"
   }
  ],
  "waves": [
@@ -1643,7 +1644,7 @@
   {
    "house": "JWS",
    "end": "2010-08-15",
-   "field": "client",
+   "field": "publisher",
    "value": "SMH",
    "source": "https://press-files.anu.edu.au/downloads/press/p169031/pdf/ch06.pdf",
    "quote": "JWS, whose findings were taken up and published by the Sydney Morning Herald"
@@ -1699,7 +1700,7 @@
   {
    "house": "Lonergan",
    "end": "2016-05-08",
-   "field": "client",
+   "field": "publisher",
    "value": "The Guardian",
    "source": "https://www.pollbludger.net/2016/05/10/highlights-day-one-2/",
    "quote": "We also have a poll today in The Guardian for Lonergan"

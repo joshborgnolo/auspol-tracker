@@ -150,10 +150,11 @@
    "to": "2017-02-14",
    "outsideCampaigns": false,
    "value": "—",
-   "source": "https://press-files.anu.edu.au/downloads/press/p309171/pdf/ch081.pdf ; https://www.essentialvision.com.au/wp-content/uploads/2016/12/Essential-Report_161220.pdf",
+   "source": "https://insidestory.org.au/who-controls-opinion-polling-in-australia/ ; https://press-files.anu.edu.au/downloads/press/p309171/pdf/ch081.pdf ; https://www.essentialvision.com.au/wp-content/uploads/2016/12/Essential-Report_161220.pdf",
    "methodSource": false,
    "quote": "Four companies paid their own way: AMR, Essential and Morgan (all of which conducted national polls), and JWS ... Essential published its results online via Crikey [Goot, on the 2013 campaign] / Each week, the team at Essential Media Communications discusses issues that are topical and a series of questions are devised to put to the Australian public. [Essential Report, 20 December 2016]",
-   "note": "Goot speaks of the September 2013 election; the years after rest on Essential's own reports, opened on 29 December 2026 for 16 Sep 2013, 16 Jun 2014, 4 Aug 2015, 1 Mar, 7 Jun and 20 Dec 2016 and 7 Feb 2017: each says Essential prepared it and chose the questions, and none names a client. Crikey went on publishing the poll (The Conversation, May 2016: 'Crikey, but also published at Essential Report'), which is an outlet and not a client. Ends the day before the Guardian partnership was announced (Mediaweek, 15 February 2017)."
+   "note": "Goot speaks of the September 2013 election; the years after rest on Essential's own reports, opened on 29 December 2026 for 16 Sep 2013, 16 Jun 2014, 4 Aug 2015, 1 Mar, 7 Jun and 20 Dec 2016 and 7 Feb 2017: each says Essential prepared it and chose the questions, and none names a client. Crikey went on publishing the poll (The Conversation, May 2016: 'Crikey, but also published at Essential Report'), which is an outlet and not a client. Ends the day before the Guardian partnership was announced (Mediaweek, 15 February 2017). Goot, 2019, names Crikey as the outlet before The Guardian, so it is filed as the publisher from 30 December 2026.",
+   "publisher": "Crikey"
   },
   {
    "field": "sampling",

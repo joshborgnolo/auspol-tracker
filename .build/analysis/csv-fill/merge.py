@@ -7,7 +7,7 @@ import json, re, sys, datetime as dt, collections, pathlib
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 SETS = ["open-items", "newspoll", "modern", "fairfax", "small", "morgan", "waves", "base", "samples-2026-12-19"]
-FIELDS = {"mode", "sampling", "weighting", "client", "base", "start", "published", "sample", "method_url"}
+FIELDS = {"mode", "sampling", "weighting", "client", "publisher", "base", "start", "published", "sample", "method_url"}
 MODES = {"Online", "Telephone", "Automated telephone", "Face-to-face", "SMS"}
 dropped = collections.Counter()
 
@@ -59,7 +59,7 @@ for name in SETS:
         out = {"field": r["field"], "houses": r["houses"], "from": r["from"], "to": r["to"], "value": value, "source": r["source"]}
         if r.get("outsideCampaigns"):
             out["outsideCampaigns"] = True
-        if r.get("publisher"):  # the outlet that ran a poll with no client
+        if r.get("publisher"):  # the outlet that ran it, where that is not the client
             out["publisher"] = r["publisher"]
         if r.get("methodSource") and url_of(r["source"]):
             out["methodUrl"] = url_of(r["source"])
