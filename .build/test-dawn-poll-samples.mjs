@@ -30,6 +30,13 @@ const renderRow = template.slice(start, end).replace(/^function rowMarkup/, "row
   const short = (p) => html(p).match(/<span class="short-sample">([^<]*)<\/span>/)[1];
   assert.ok(html({ k: "np", h: "Newspoll", d: "2024-06-07", c: "The Australian", n: 1232 }).includes("<small>The Australian · run by Pyxis</small>"), "a Pyxis-era Newspoll names its firm beside its client");
   assert.ok(html({ k: "np-old", h: "Newspoll", d: "2010-06-07", c: "The Australian", n: 1150 }).includes("<small>The Australian</small>"), "Newspoll's own era names no other firm");
+  // a poll with no client says so where a client's name would be (Josh, 29 Dec 2026), on the flag's line where there is one
+  const own = { h: "Roy Morgan", d: "2026-12-13", c: "Self-published", n: 2714 };
+  assert.ok(html({ ...own, k: "rm", nc: 1 }).includes("<small>No client</small></th>"), "Roy Morgan's own poll reads No client");
+  assert.ok(html({ ...own, k: "rmp", nc: 1, na: "x" }).includes('Outside aggregate<span class="flag-client"> · No client</span></span></th>'), "a flagged row takes no extra line");
+  assert.ok(html({ h: "New House", d: "2026-12-13", k: "nh", nc: 0, n: 1000 }).includes("<small>Client not stated</small></th>"), "an unrecorded client this term reads Client not stated");
+  assert.ok(!/client/i.test(html({ ...own, k: "old" }).replace(/data-\S+/g, "")), "a past poll nobody has checked says nothing");
+  assert.ok(html({ h: "DemosAU (MRP)", d: "2026-03-03", k: "mrp", c: "Capital Brief", nc: 1, na: "x" }).includes("<small>Capital Brief</small></th>"), "an outlet that published a no-client poll keeps its name in the table");
   assert.ok(html({ k: "punctuated", h: "YouGov", n: 4962, se: 4174 }).includes('<span class="short-date">8–15 Dec</span><span class="short-sample">,&ensp;n 4,962 D (eff. 4,174)</span>'), "an en space separates the comma from the sample without shifting the comma");
   assert.ok(!html({ k: "empty", h: "Essential" }).includes('<span class="short-date">8–15 Dec</span>,'), "no comma dangles after an unsampled date");
   assert.equal(short({ k: "n", h: "YouGov", n: 1504, se: 1051 }), ",&ensp;n 1,504 D (eff. 1,051)", "an effective figure follows the raw sample and basis");

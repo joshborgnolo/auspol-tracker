@@ -33,12 +33,20 @@ new and worth looking at.
 | `client` | Means | An opened poll says |
 |---|---|---|
 | a name | the poll's own source names who it was for | "published by the AFR", or "commissioned by" for the few in `COMMISSIONED` (`.build/dawn/poll-heading.mjs`) |
-| `"—"` | a source shows the pollster ran and published it itself | "published by" and the pollster's name |
-| `null` | not recorded | "publisher not stated" |
+| `"—"` | the poll's own release shows there was none | "published by" and the pollster's name, then "with no client" |
+| `null` | not recorded | "client not stated" |
+
+On big screens the table says "No client" or "Client not stated" under the pollster's name, where a client's name would
+be; a row with a flag ("Tasmania only") takes it on the flag's line, so that no row grows. Past terms stay blank there.
+A poll with no client that an outlet ran first also carries `publisher`, and reads "published by Capital Brief … with no
+client". Direction-only, issues-only, and past-term polls published by the pollster say only that: nobody has checked
+each for a client (`nc` in the page's data is set for this term's voting polls alone).
 
 Never file `"—"` for a client you couldn't find. An outlet reporting a poll isn't proof that it was the client: look for
 the methodology statement's "Client commissioning the research", or whose name is on the report. DemosAU's MRP of
-January to March 2026 ran first in Capital Brief, but its statement says "Self-initiated", so it stays `"—"`.
+January to March 2026 ran first in Capital Brief, but its statement says "Self-initiated", so it is `"—"` with a `publisher`.
+DemosAU's poll of 5–6 January 2026 stays Capital Brief's: its statement says "Self-initiated" too, but Capital Brief's
+story says it was "conducted exclusively for Capital Brief", so "no client" can't be claimed.
 
 This term's 71 polls with `"—"` were checked on 29 December 2026. Four gained a client: RedBridge/Accent, 19 March 2026
 (the report is titled "Australian Financial Review, RedBridge Group and Accent Research", and the AFR carried it),

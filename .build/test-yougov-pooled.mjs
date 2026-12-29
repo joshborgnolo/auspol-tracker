@@ -41,7 +41,7 @@ assert.ok(!fs.readFileSync(path.join(ROOT, A, "dawn-leaders.json"), "utf8").incl
 assert.ok(!json(A + "dawn-next.json").pollCadence.some((c) => c.pollster === HOUSE), "no next release is expected of it");
 
 const { pollHeading } = await import("./dawn/poll-heading.mjs");
-assert.match(pollHeading(live[0]), /^Conducted on 25 Sep–29 Oct .*published by YouGov on Tue 4 Nov, 9 am\.$/, "the firm published it, not its series");
+assert.match(pollHeading(live[0]), /^Conducted on 25 Sep–29 Oct .*published by YouGov on Tue 4 Nov, 9 am, with no client\.$/, "the firm published it, not its series");
 
 /* the Australia Institute's own survey keeps its dates, sample and report on the public opinion page */
 const inst = json("data/ausinst-one-offs.json").entries.filter((e) => e.waveDate === "2025-10-30");
