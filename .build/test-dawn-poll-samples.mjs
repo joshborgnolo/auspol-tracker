@@ -163,7 +163,7 @@ try {
   assert.equal(await page.$eval(".ref-ledger .headings th:nth-child(3)", (el) => el.textContent), "Voting population", "the desktop election cell is Voting population, not Sample");
   assert.equal(await page.$eval(".ref-ledger .ref-row td.sample", (el) => el.textContent.trim()), "16,409,748", "the desktop row prints the exact votes cast");
   await page.setViewport({ width: 320, height: 900 });
-  assert.equal(await page.$eval(".ref-ledger .short-sample", (el) => el.textContent), ",\u2002n 16.41 million", "the phone row compacts votes cast to millions");
+  assert.equal(await page.$eval(".ref-ledger .short-sample", (el) => el.textContent), ",\u2002n 16,409,748", "the phone row prints the exact votes cast");
   assert.equal(await page.$eval(".ref-ledger .ref-row td.sample", (el) => getComputedStyle(el).display), "none", "the phone does not duplicate the desktop cell");
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "the voting-population label causes no phone overflow");
   await page.select("#cycle", "2001");
