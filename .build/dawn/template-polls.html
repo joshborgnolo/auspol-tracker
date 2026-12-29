@@ -1383,6 +1383,11 @@ const termHit=(term,p,hay)=>yearRangeHit(term,p)??sampleHit(term,p)??hay().inclu
 function missingForQuery(phrase,p){
   switch(phrase){
     case 'null client':return p.c==null;
+    case 'null publisher':
+    case 'null publication':
+    case 'null publication outlet':
+    case 'null publishing outlet':
+    case 'null outlet':return p.o==null;
     case 'null sample':
     case 'null n':return facetSample(p).sample==null;
     case 'null effective sample':

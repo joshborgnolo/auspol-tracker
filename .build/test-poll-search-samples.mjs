@@ -74,6 +74,12 @@ assert.deepEqual(nullMatches("null source", [methodOnly]), [], "a methodology li
 assert.deepEqual(nullMatches("null primary source", [methodOnly]), [1200], "but it is not the poll's primary source");
 const archiveOnly = { ...present, links: [{ k: "archive", href: "https://example.test/archive" }] };
 assert.deepEqual(nullMatches("null primary source", [archiveOnly]), [], "an archive report is a primary source too");
+const nullOutletQueries = ["null publisher", "null publication", "null publication outlet", "null publishing outlet", "null outlet"];
+for (const query of nullOutletQueries) {
+  assert.deepEqual(nullMatches(query), [1200, null], `"${query}" finds rows with no separately recorded outlet`);
+  assert.deepEqual(nullMatches(query, [{ ...present, o: "The Guardian" }]), [], `"${query}" excludes a named outlet`);
+}
+assert.deepEqual(nullMatches("null client", [{ ...present, o: "The Guardian" }]), [1200], "a named outlet does not imply a client");
 
 // In the page, against the built data
 const D = JSON.parse(fs.readFileSync(path.join(ROOT, ".build/newtracker/assets/dawn-polls.json"), "utf8"));
@@ -128,6 +134,13 @@ try {
     assert(expectedClients.length > 0, `"${query}" has a current-row fixture`);
     assert.deepEqual(await search(query), expectedClients, `"${query}" finds exactly the rows whose client state it names`);
   }
+  const expectedNoOutlet = D.polls.filter((p) => hasPrimary(p) && p.o == null).map((p) => p.k).sort();
+  assert(expectedNoOutlet.length > 0, "the current rows include polls with no separately recorded outlet");
+  for (const query of nullOutletQueries)
+    assert.deepEqual(await search(query), expectedNoOutlet, `"${query}" finds exactly the rows with no separately recorded outlet`);
+  const namedOutlet = D.polls.find((p) => hasPrimary(p) && p.o);
+  assert(namedOutlet, "the current rows include a named outlet");
+  assert(!(await search("null outlet")).includes(namedOutlet.k), "a named outlet is not missing");
   const effectiveSample = (p) => p.sampleBases?.primary ? p.sampleBases.primary.sampleEff : p.se;
   const expectedNoEff = D.polls.filter((p) => hasPrimary(p) && effectiveSample(p) == null).map((p) => p.k).sort();
   assert(expectedNoEff.length > 0, "the current rows include a null effective sample");
