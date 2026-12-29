@@ -36171,6 +36171,12 @@
     },
     {
       "house": "Saulwick",
+      "end": "1977-11-27",
+      "field": "published",
+      "value": "1977-11-30"
+    },
+    {
+      "house": "Saulwick",
       "end": "1987-02-28",
       "field": "published",
       "value": "1987-03-07"

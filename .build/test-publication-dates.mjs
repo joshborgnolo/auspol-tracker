@@ -22,6 +22,18 @@ stable({ 1971: { polls: [{ firm: "ANOP", date: "1971-03-07", published: "1971-08
   assert.equal(src[1971].polls[0].published, "1971-08-31T23:30", "an existing timestamp is never overwritten");
 });
 
+stable({ 1975: {
+  polls: [{ firm: "ANOP", date: "1977-12-02" }],
+  approval: [
+    { firm: "Morgan Gallup", date: "1977-11-27", pmNet: -4, oppNet: -14 },
+    { firm: "Saulwick", date: "1977-11-27", pmNet: -8, oppNet: -14 },
+  ],
+} }, (src) => {
+  assert.equal(src[1975].polls[0].published, undefined, "a paper quoting the National Times does not date the National Times");
+  assert.equal(src[1975].approval[0].published, "1977-12-10");
+  assert.equal(src[1975].approval[1].published, undefined, "The Bulletin's Morgan table never dates Saulwick's poll of the same day and net");
+});
+
 const secRelease = JSON.parse(fs.readFileSync("data/direction-publication-dates.json", "utf8")).rows.find((r) => r.firm === "SEC Newgate" && r.published === "2022-03-28");
 assert(secRelease, "the SEC report's dated metadata must be present");
 

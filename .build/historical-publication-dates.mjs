@@ -51,6 +51,9 @@ function addCandidates(map, key, value) {
   if (key && value?.published) insert(map, key, value);
 }
 
+/* polls whose only dated report on file quotes an earlier printing we can't date: their day of publication stays unknown.
+   ANOP's final 1977 poll ran in the National Times; the Post-Courier quoted it on 9 December. */
+const QUOTED_ONLY = new Set(["ANOP|1977-12-02"]);
 export function primaryCandidates(source) {
   const capture = read(".build/historical-poll-src/captured-sources.json").sources;
   const old = read("data/historical-poll-waves.json");
@@ -71,7 +74,7 @@ export function primaryCandidates(source) {
     }
   }
   for (const row of old.enrichments || []) {
-    if (row.evidence?.reportedPublication?.length !== 1) continue;
+    if (row.evidence?.reportedPublication?.length !== 1 || QUOTED_ONLY.has(`${firmKey(row.firm)}|${row.date}`)) continue;
     addCandidates(map, `${firmKey(row.firm)}|${row.date}`, {
       published: row.evidence.reportedPublication[0], sourceId: row.sourceId, source: row,
     });
@@ -116,7 +119,8 @@ export function leadershipCandidates(source) {
   const rows = approvals(source), map = new Map(), articles = new Map(csvFile("data/trove-poll-articles.csv").map((r) => [r.id, r]));
   for (const r of csvFile("data/bulletin-leader-approval.csv")) {
     if (!["pm", "opposition"].includes(r.role) || r.approve === "" || r.disapprove === "") continue;
-    for (const p of rows.filter((p) => p.date === r.date)) {
+    // The Bulletin printed Morgan's ratings: another firm's poll of the same day can share a net by chance
+    for (const p of rows.filter((p) => p.date === r.date && /Morgan|APOP/.test(p.firm))) {
       const net = Number(r.approve) - Number(r.disapprove);
       if (p[`${r.role === "pm" ? "pm" : "opp"}Net`] !== net) continue;
       const role = r.role === "pm" ? "pm" : "opp";
