@@ -1387,7 +1387,12 @@ function missingForQuery(phrase,p){
     case 'null publication':
     case 'null publication outlet':
     case 'null publishing outlet':
-    case 'null outlet':return p.o==null;
+    case 'null outlet':
+    case 'no publisher':
+    case 'no publication':
+    case 'no publication outlet':
+    case 'no publishing outlet':
+    case 'no outlet':return p.o==null;
     case 'null sample':
     case 'null n':return facetSample(p).sample==null;
     case 'null effective sample':
@@ -1405,7 +1410,7 @@ function missingForQuery(phrase,p){
 const searched=(rows,terms)=>{
   const phrase=terms.join(' ');
   if(phrase==='no client')return rows.filter(p=>p.nc===1);
-  if(phrase.startsWith('null '))return rows.filter(p=>missingForQuery(phrase,p));
+  if(phrase.startsWith('null ')||phrase.startsWith('no '))return rows.filter(p=>missingForQuery(phrase,p));
   return rows.filter(p=>terms.every(term=>termHit(term,p,()=>hayOf(p))));
 };
 function undecided(p){
