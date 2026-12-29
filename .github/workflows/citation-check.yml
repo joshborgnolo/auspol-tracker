@@ -30,7 +30,7 @@ on:
     - cron: '37 21 * * 0' # 07:37 AEST Mondays
   workflow_dispatch:
 
-# Its own group: it commits only data/link-health.json, which nothing else
+# Its own group: its two jobs commit only data/link-health*.json, which nothing else
 # writes, and push_main's rebase resolves a race with another writer.
 concurrency:
   group: citation-check
@@ -79,7 +79,9 @@ jobs:
           # only class 2 (a citation newly gone) goes red
           [ "$CODE" -ne 2 ]
 
+      # after a red sweep too: unsaved, the same dead link would fail every week
       - name: Commit whatever moved
+        if: ${{ !cancelled() }}
         run: |
           git add data/link-health.json
           if git diff --cached --quiet; then
@@ -94,3 +96,55 @@ jobs:
           log() { echo "$*"; }
           . .build/git-push-main.sh
           push_main "Refresh the citation link-health ledger" data/link-health.json
+
+  # Past terms' links, on their own clock (31 Dec 2026): about ten times as many,
+  # on sites that mostly never change. Its record lists only the dead ones.
+  past-terms:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+
+      - name: Pin Node
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version-file: .nvmrc
+
+      - name: Configure git identity
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Check past terms' links
+        id: check
+        env:
+          CITATION_CHECK_PAST: "1"
+        run: |
+          set +e
+          node .build/check-citations.mjs > "$RUNNER_TEMP/out.txt" 2>&1
+          CODE=$?
+          cat "$RUNNER_TEMP/out.txt"
+          {
+            echo "### past terms' links"
+            echo '```'
+            grep -E ' GONE |newly gone|judge|internal error' "$RUNNER_TEMP/out.txt"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit "$CODE"
+
+      # after a red check too: the record is what keeps next week from saying it again
+      - name: Commit the list of dead links
+        if: ${{ !cancelled() }}
+        run: |
+          git add data/link-health-past.json
+          if git diff --cached --quiet; then
+            echo "no newly dead links this week"
+            exit 0
+          fi
+          git commit -m "Refresh the list of past terms' dead links"
+          LOG=/dev/null
+          log() { echo "$*"; }
+          . .build/git-push-main.sh
+          push_main "Refresh the list of past terms' dead links" data/link-health-past.json

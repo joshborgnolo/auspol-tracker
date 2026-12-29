@@ -180,8 +180,21 @@ added since. A 404 is asked for again after 30 seconds. One that stays dead
 fails the run; paywalls, redirects and timeouts pass. It never writes the
 ledger, so the weekly sweep says it once more if nobody has fixed it.
 
-It covers what the sweep covers: this term's polls, the issues waves and
-Victoria. Past terms' links (`cyclePolls`) are in neither.
+It covers what the main sweep covers: this term's polls, the issues waves and
+Victoria.
+
+## Past terms' links (added 2026-12-31)
+
+The weekly workflow's second job, `past-terms`, runs the script with
+`CITATION_CHECK_PAST=1` over every link in the built `cycle-source.json`: polls,
+approval, direction, issues and groups. Sites are asked side by side, each one
+link at a time. `data/link-health-past.json` lists the dead links only, with the
+poll each is on; a dead link that is not on it fails the run. Delete a line, or
+the file, to have it said again. NewsBank links are skipped (they open a
+library's login), as are archive.org's (it blocked the first sweep after 100
+requests, and its captures last), and a site that refuses ten running is left alone, so links to
+The Australian and newspapers.com are not judged. Nothing is archived: 3,800 saves
+would crowd out this term's.
 
 Last stdout line: `LINK_STATUS {json}` with counts per verdict and the list of
 new `gone` and new `moved` entries.

@@ -104,7 +104,6 @@ export const NEWSPOLL_2019_PRIMARY_SOURCES = {
   "2016-10-23": "https://www.theaustralian.com.au/national-affairs/newspoll/turnbull-hits-lowest-rating-as-labor-maintains-lead-says-newspoll/news-story/597f0c5e467b37f7f81269ac11f1e6cf",
   "2016-11-20": "https://www.theaustralian.com.au/national-affairs/newspoll/newspoll-another-labor-win-as-turnbull-loses-his-economic-touch/news-story/c587b4df4a3f655feb96eeecffa3a0a2",
   "2017-02-05": "https://www.theaustralian.com.au/national-affairs/newspoll-coalition-loses-more-ground-amid-tensions-between-pm-and-tony-abbott/news-story/b663ad837c3a47bac74dde409b21ee3a",
-  "2017-06-18": "https://theaustralianatnewscorpau.files.wordpress.com/2017/06/web_newspoll_leaders.pdf",
   "2017-12-03": "https://www.news.com.au/national/politics/newspoll-coalition-gains-ground-on-labor-with-turnbull-still-preferred-prime-minister/news-story/e1e8f0319ce017d03a00661b2eac09b0",
   "2018-04-08": "https://www.theaustralian.com.au/national-affairs/newspoll/prime-minister-malcolm-turnbull-hits-30-straight-newspoll-losses/news-story/386d5f79a71c6de3184bc60f6b225399",
   "2019-05-05": "https://www.theaustralian.com.au/nation/politics/newspoll-promises-fail-to-prevent-bill-shortens-slide-in-popularity/news-story/51ca4e3f1405aaa275022e0e2a2b6ef0",

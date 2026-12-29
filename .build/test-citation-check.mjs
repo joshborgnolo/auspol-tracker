@@ -23,6 +23,7 @@
      one-hop move            a single redirect has no intermediates to record
      transitions             ok/wall/moved/error -> gone fires exit 2
      born dead               a link added since the last sweep that is gone fires too
+     past terms              CITATION_CHECK_PAST: a list of the dead, and what isn't on it fires
      added only              CITATION_CHECK_BASE checks just what a push added
      steady gone             gone staying gone stays green (exit 0)
      inconclusive            everything refuses -> exit 1
@@ -348,6 +349,44 @@ for (const [name, seedVerdict] of [["ok", "ok"], ["wall", "wall"], ["moved", "mo
   const none = await added(["/a", "/b"], ["/a"]);
   ok("added: nothing new asks for nothing", none.code === 0 && none.asked.length === 0, `code=${none.code} ${none.asked}`);
   srv.server.close();
+}
+
+/* --- past terms' links --------------------------------------------------- */
+{
+  const asked = [], down = new Set(["/typo", "/old-dead"]);
+  let ill = false;
+  const srv = await serve((path) => {
+    asked.push(path);
+    if (path.startsWith("/refuse")) return [403, PAGE];
+    if (ill) return [500, PAGE];
+    return down.has(path) ? [404, PAGE] : [200, PAGE];
+  });
+  const u = (p) => `http://127.0.0.1:${srv.port}${p}`, alt = (p) => `http://localhost:${srv.port}${p}`;
+  const fx = fixtureDir([u("/this-term")]), source = join(fx.dir, "cycle-source.json"), state = join(fx.dir, "past.json");
+  const past = async (links) => {
+    writeFileSync(source, JSON.stringify({ 2019: { polls: links.map((url, i) => (i % 2 ? { firm: "Galaxy", date: "2019-04-25", sources: [{ url, label: "x" }] } : { firm: "Galaxy", date: "2019-04-25", url })) } }));
+    asked.length = 0;
+    const r = await run(fx.dir, [], { CITATION_CHECK_PAST: "1", CITATION_CHECK_PAST_SOURCE: source, CITATION_CHECK_PAST_STATE: state, CITATION_CHECK_RECHECK_MS: "10", CITATION_CHECK_WAYBACK: "1", CITATION_CHECK_WAYBACK_BASE: u("/wb") });
+    return { ...r, asked: [...asked], gone: Object.keys(JSON.parse(readFileSync(state, "utf8")).gone) };
+  };
+  const old = [u("/a"), u("/old-dead"), u("/this-term"), u("/page#one"), u("/page#two"), "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/x?docref=1", "https://web.archive.org/web/2017/http://x.au/"];
+  const first = await past(old);
+  ok("past: with no record yet, the dead are listed and nothing fires", first.code === 0 && JSON.stringify(first.gone) === JSON.stringify([u("/old-dead")]), `code=${first.code} ${first.stdout}`);
+  ok("past: this term's links, NewsBank's and archive.org's are left out, and a page is asked for once", first.status?.checked === 3 && !first.asked.includes("/this-term"), first.asked.join(" "));
+  ok("past: a 404 is asked for twice", first.asked.filter((p) => p === "/old-dead").length === 2, first.asked.join(" "));
+  ok("past: this term's ledger is not written, and nothing is archived", !existsSync(fx.state) && !first.asked.some((p) => p.startsWith("/wb")));
+  const typo = await past([...old, u("/typo")]);
+  ok("past: a dead link not on the list exits 2 and names its poll", typo.code === 2 && JSON.stringify(typo.status?.newGone) === JSON.stringify([u("/typo")]) && /typo \(2019 term, Galaxy 2019-04-25\)/.test(typo.stdout), `code=${typo.code} ${typo.stdout}`);
+  ok("past: said once", (await past([...old, u("/typo")])).code === 0);
+  ill = true;
+  const bad = await past([...old, u("/typo")]);
+  ok("past: a site's bad day neither fires nor clears the list", bad.code === 0 && bad.gone.length === 2, `code=${bad.code} ${bad.gone}`);
+  ill = false; down.delete("/old-dead");
+  ok("past: a link that comes back, or is replaced, leaves the list", (await past(old)).gone.length === 0);
+  const many = await past(Array.from({ length: 25 }, (_, i) => u("/refuse" + i)).concat(alt("/b")));
+  ok("past: a site that refuses ten running is left alone, others go on", many.code === 0 && many.asked.filter((p) => p.startsWith("/refuse")).length === 10 && many.asked.includes("/b"), many.asked.join(" "));
+  srv.server.close();
+  fx.cleanup();
 }
 
 /* --- inconclusive when the sweep is mostly errors ----------------------- */

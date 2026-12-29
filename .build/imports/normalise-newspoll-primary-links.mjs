@@ -9,7 +9,6 @@ import { writeAtomic } from "../atomic-write.mjs";
 const RECOVERED = new Map(Object.entries(NEWSPOLL_2019_PRIMARY_SOURCES));
 for (const change of NEWSPOLL_2016_CHANGES) if (change.primary) RECOVERED.set(change.date, change.primary);
 RECOVERED.set("2017-03-19", "https://www.theaustralian.com.au/national-affairs/newspoll/newspoll-coalition-wins-back-deserters-to-regain-ground-against-labor/news-story/eee9458a078b96ca9d7b3368efec3096");
-RECOVERED.set("2017-06-18", "https://theaustralianatnewscorpau.files.wordpress.com/2017/06/web_newspoll_leaders.pdf");
 RECOVERED.set("2018-02-04", "https://www.theaustralian.com.au/news/malcolm-turnbull-extends-lead-as-preferred-pm-as-coalition-hit-back-in-polls/news-story/72975538619bedb61b0b508371b34ab7");
 
 export const NEWSPOLL_SUPPLIED_PRIMARY_URLS = new Map([

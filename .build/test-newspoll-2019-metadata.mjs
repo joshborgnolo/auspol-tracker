@@ -75,7 +75,7 @@ assert.equal(staleFinal.fieldEnd, "2019-05-16");
 assert.equal(staleFinal.published, "2019-05-17");
 assert(read("data/final-poll-sizes.json").polls.some((p) => p.year === 2019 && p.firm === "Newspoll" && p.n === 3008));
 const { NEWSPOLL_2019_PRIMARY_SOURCES } = await import("./imports/backfill-newspoll-2019-metadata.mjs");
-assert.equal(Object.keys(NEWSPOLL_2019_PRIMARY_SOURCES).length, 8);
+assert.equal(Object.keys(NEWSPOLL_2019_PRIMARY_SOURCES).length, 7);
 for (const [end, url] of Object.entries(NEWSPOLL_2019_PRIMARY_SOURCES)) {
   const row = national.find((p) => p.date === end);
   assert.equal(row.url, url, `${end}: Australian article is the primary source`);

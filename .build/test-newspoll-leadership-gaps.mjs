@@ -46,7 +46,7 @@ assert.equal(data.cycleApproval["2016"].find((r) => r.firm === "Newspoll" && r.d
 assert.equal(data.cycleApproval["2016"].find((r) => r.firm === "Newspoll" && r.date === "2019-05-12").oppNet, -10);
 const reconstruction = data.cycleApproval["2016"].find((r) => r.firm === "Newspoll" && r.date === "2017-09-25");
 assert.equal(reconstruction.oppNet, -20);
-assert.equal(reconstruction.url, "https://www.pollbludger.net/2017/10/15/newspoll-54-46-to-labor-3/");
+assert.equal(reconstruction.url, "https://www.pollbludger.net/2017/10/15/newspoll-54-46-labor-3/");
 assert.match(reconstruction.sourceNote, /55 − 2 = 53/);
 assert.match(reconstruction.sourceNote, /not a directly printed September gross split/);
 assert.match(reconstruction.sourceNote, /fielded 21–24 Sep and published 25 Sep 2017/);

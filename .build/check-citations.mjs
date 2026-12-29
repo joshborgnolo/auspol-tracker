@@ -87,7 +87,23 @@
    newGone, newMoved, wayback?} — the wayback key {attempted, saved,
    failed, pending} is present only when the save pass ran.
 
+   PAST TERMS (31 Dec 2026): with CITATION_CHECK_PAST set, it checks every
+   link past terms' pages carry instead (cycle-source.json, as last built),
+   about 3,800 of them. Sites are asked side by side and each site one link at a
+   time, so the sweep takes minutes without hurrying anyone. NewsBank links
+   are skipped, as they open a library's login whatever is behind them, and
+   archive.org's, as it blocks robots and its captures last. A site
+   that refuses ten in a row (The Australian, newspapers.com) is left alone. Its
+   record, data/link-health-past.json, lists only the dead links, as that is
+   all the alarm needs: exit 2 when a link is dead and not on the list. A
+   404 is asked for twice. Nothing is archived. With no record yet, it
+   writes one and passes.
+
    Env seams (testing):
+     CITATION_CHECK_PAST        any value checks past terms' links (above)
+     CITATION_CHECK_PAST_SOURCE cycle-source.json path
+     CITATION_CHECK_PAST_STATE  link-health-past.json path
+     CITATION_CHECK_PAST_LOG    write every verdict here as JSON
      CITATION_CHECK_ROOT        repo root (default: this file's repo root)
      CITATION_CHECK_POLLS       polls.json path
      CITATION_CHECK_STATE       link-health.json path
@@ -120,6 +136,13 @@ const POLLS = process.env.CITATION_CHECK_POLLS || join(ROOT, "data/polls.json");
 const STATE = process.env.CITATION_CHECK_STATE || join(ROOT, "data/link-health.json");
 const ISSUES = process.env.CITATION_CHECK_ISSUES || join(ROOT, "data/issues.json");
 const VIC = process.env.CITATION_CHECK_VIC || join(ROOT, "data/vic-polls.json");
+const PAST = !!process.env.CITATION_CHECK_PAST;
+const PAST_SOURCE = process.env.CITATION_CHECK_PAST_SOURCE || join(ROOT, ".build/newtracker/assets/cycle-source.json");
+const PAST_STATE = process.env.CITATION_CHECK_PAST_STATE || join(ROOT, "data/link-health-past.json");
+const REFUSALS = 10;   // this many failures running, and the rest of that site is left alone
+/* a library's login, whatever is behind it; and archive.org, which after 100 requests asked robots to keep away (31 Dec 2026).
+   Its captures don't disappear */
+const PAST_SKIP = /(^|[.-])newsbank[.-]|^web\.archive\.org$/;
 const BASE = process.env.CITATION_CHECK_BASE || "";
 const RECHECK_MS = Number(process.env.CITATION_CHECK_RECHECK_MS ?? 30_000);
 const DELAY_MS = Number(process.env.CITATION_CHECK_DELAY_MS ?? 300);
@@ -495,8 +518,68 @@ async function checkAdded() {
   emit(newGone.length ? 2 : 0, { verdict: newGone.length ? 2 : 0, checked: seen.length, counts, newGone });
 }
 
+/* every link past terms' pages carry, less this term's (the main sweep has those) and a page's #fragment */
+function collectPast() {
+  const here = new Set(collect().targets.map((t) => t.url)), found = new Map();
+  let skipped = 0;
+  const walk = (x, term, firm) => {
+    if (Array.isArray(x)) for (const y of x) walk(y, term, firm);
+    else if (x && typeof x === "object") {
+      const who = x.firm || x.house || x.pollster, name = who ? `${who} ${x.date || x.released || ""}`.trim() : firm;
+      for (const y of Object.values(x)) walk(y, term, name);
+    } else if (typeof x === "string" && /^https?:\/\/\S+$/.test(x)) {
+      const url = x.replace(/#.*$/, "");
+      if (!URL.canParse(url) || here.has(x) || here.has(url) || found.has(url)) return;
+      if (PAST_SKIP.test(new URL(url).hostname)) { skipped++; return; }
+      found.set(url, `${term} term${firm ? ", " + firm : ""}`);
+    }
+  };
+  for (const [term, page] of Object.entries(JSON.parse(readFileSync(PAST_SOURCE, "utf8")))) walk(page, term, "");
+  return { targets: [...found].map(([url, on]) => ({ url, on })), skipped };
+}
+
+async function checkPast() {
+  const { targets, skipped } = collectPast();
+  const hosts = new Map();
+  for (const t of targets) {
+    const h = new URL(t.url).host;
+    hosts.set(h, [...(hosts.get(h) || []), t]);
+  }
+  console.log(`citation-check: ${targets.length} past-term URLs on ${hosts.size} sites (${skipped} NewsBank and archive.org links skipped)`);
+  const known = existsSync(PAST_STATE) ? JSON.parse(readFileSync(PAST_STATE, "utf8")).gone : null;
+  await Promise.all([...hosts.values()].map(async (list) => {
+    let refused = 0;
+    for (const [i, t] of list.entries()) {
+      if (refused >= REFUSALS) { Object.assign(t, { verdict: "error", note: "site refused the ones before it" }); continue; }
+      if (i) await sleep(DELAY_MS);
+      Object.assign(t, await verdictFor(t.url));
+      refused = t.verdict === "error" && !/^expected pdf/.test(t.note) ? refused + 1 : 0;
+    }
+    const dead = list.filter((t) => t.verdict === "gone");
+    if (dead.length) await sleep(RECHECK_MS);
+    for (const t of dead) { Object.assign(t, await verdictFor(t.url)); await sleep(DELAY_MS); }
+  }));
+  if (process.env.CITATION_CHECK_PAST_LOG) writeFileSync(process.env.CITATION_CHECK_PAST_LOG, JSON.stringify(targets, null, 1));
+  const counts = { ok: 0, wall: 0, moved: 0, gone: 0, error: 0 }, gone = {}, newGone = [];
+  for (const t of targets) {
+    counts[t.verdict]++;
+    /* a site having a bad day says nothing about a link already known to be dead */
+    if (t.verdict === "error" && known?.[t.url]) gone[t.url] = known[t.url];
+    if (t.verdict !== "gone") continue;
+    gone[t.url] = known?.[t.url] || { since: today(), note: t.note, on: t.on };
+    if (known && !known[t.url]) { newGone.push(t.url); console.log(`citation-check: GONE ${t.url} (${t.on}) — ${t.note}`); }
+  }
+  const text = JSON.stringify({ version: 1, gone: Object.fromEntries(Object.entries(gone).sort(([a], [b]) => (a < b ? -1 : 1))) }, null, 1) + "\n";
+  if (!existsSync(PAST_STATE) || readFileSync(PAST_STATE, "utf8") !== text) writeFileSync(PAST_STATE, text);
+  const failing = [...hosts].map(([h, l]) => [h, l.filter((t) => t.verdict === "error").length, l.length]).filter(([, n]) => n).sort((a, b) => b[1] - a[1]);
+  for (const [h, n, all] of failing.slice(0, 15)) console.log(`citation-check: couldn't judge ${n} of ${all} on ${h}`);
+  console.log(`citation-check: ok ${counts.ok}, wall ${counts.wall}, moved ${counts.moved}, gone ${counts.gone}, error ${counts.error}; ${newGone.length} newly gone`);
+  emit(newGone.length ? 2 : 0, { verdict: newGone.length ? 2 : 0, checked: targets.length, counts, newGone });
+}
+
 async function main() {
   if (BASE) return checkAdded();
+  if (PAST) return checkPast();
   const sw = collect();
   const targets = sw.targets.slice(0, MAX === Infinity ? undefined : MAX);
   console.log(`citation-check: ${targets.length} unique URLs from ${POLLS}`);
