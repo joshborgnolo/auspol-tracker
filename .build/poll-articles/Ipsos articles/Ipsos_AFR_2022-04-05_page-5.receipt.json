@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Ipsos articles/Ipsos_AFR_2022-04-05_page-5.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/18B90988E078FD00",
+  "title": "Labor leads in all states and territories - Latest poll",
+  "published": "April 5, 2022",
+  "source": "Australian Financial Review, The (Australia)",
+  "page": "5",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F18B90988E078FD00",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "2388fc8626b7437bad731c8521198a2c62f03596ee9b89e814cb77081e11ba0b",
+  "pdfSha256": "2388fc8626b7437bad731c8521198a2c62f03596ee9b89e814cb77081e11ba0b",
+  "bodyTextFile": ".build/poll-articles/Ipsos articles/Ipsos_AFR_2022-04-05_page-5.txt",
+  "bodyTextSha256": "3a9f9f9c0a3cd2bb4055f5605e65a27a9225afc6586e2c40313d3abf854deaf2"
+}

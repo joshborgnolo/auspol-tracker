@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Ipsos articles/Ipsos_AAP_2022-05-08_page-none.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/189E0DB785CB1FB0",
+  "title": "Labor leads in the polls, debate a draw",
+  "published": "May 8, 2022",
+  "source": "Australian Associated Press (Australia)",
+  "page": null,
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F189E0DB785CB1FB0",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "f70273addd97cb6d988dd7395bc382d30b6ef6f4276af8778396657a17e3ca35",
+  "pdfSha256": "f70273addd97cb6d988dd7395bc382d30b6ef6f4276af8778396657a17e3ca35",
+  "bodyTextFile": ".build/poll-articles/Ipsos articles/Ipsos_AAP_2022-05-08_page-none.txt",
+  "bodyTextSha256": "4d4a5d06deb85d2e2c025e484c06965150ea289e1e1b2a3db16d565fefb277cf"
+}

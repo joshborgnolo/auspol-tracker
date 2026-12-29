@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Ipsos articles/Ipsos_SMHWeb_2019-04-07_page-none.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/172A88BE94A199D8",
+  "title": "Ipsos poll: 53-47 result puts Morrison government on course for major election defeat - Scott Morrison has maintained his lead on key personal approval ratings but the government is well behind Labor.",
+  "published": "April 7, 2019",
+  "source": "Sydney Morning Herald, The: Web Edition Articles (Australia)",
+  "page": null,
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F172A88BE94A199D8",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "181bbef0cb50b89400e1830eab8f3f2c7b36ef791810b84276f801c347a3562d",
+  "pdfSha256": "181bbef0cb50b89400e1830eab8f3f2c7b36ef791810b84276f801c347a3562d",
+  "bodyTextFile": ".build/poll-articles/Ipsos articles/Ipsos_SMHWeb_2019-04-07_page-none.txt",
+  "bodyTextSha256": "9bf707b78ce1091b969f6b0cce4a34863e1f89cf0db4d86f3283669eef82c8ed"
+}

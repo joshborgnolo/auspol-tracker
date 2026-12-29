@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Ipsos articles/Ipsos_Age_2015-03-02_page-1.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/153CC83C61269E38",
+  "title": "Poll surge gives PM a lifeline - Voter shift - Coalition support rebounds - EXCLUSIVE",
+  "published": "March 2, 2015",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F153CC83C61269E38",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "e6508422b6bed49ac4a8b7a507af28d7c75d626a8a65cc55e7d5e4318cf3fd59",
+  "pdfSha256": "e6508422b6bed49ac4a8b7a507af28d7c75d626a8a65cc55e7d5e4318cf3fd59",
+  "bodyTextFile": ".build/poll-articles/Ipsos articles/Ipsos_Age_2015-03-02_page-1.txt",
+  "bodyTextSha256": "827cad26f5fd27d255602daa2653bc7a499b4db6ccf50426dbf03d27ccbf2ad2"
+}

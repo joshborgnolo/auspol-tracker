@@ -57307,7 +57307,14 @@
         "oth": 10,
         "tpp_lnp": 49,
         "tpp_alp": 51,
-        "url": "https://www.pollbludger.net/2014/11/02/fairfax-ipsos-51-49-to-labor/"
+        "url": "https://www.pollbludger.net/2014/11/02/fairfax-ipsos-51-49-to-labor/",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Ipsos_SMH_2014-11-03_page-1.pdf",
+            "publisher": "The Sydney Morning Herald"
+          }
+        ]
       },
       {
         "date": "2014-11-02",
@@ -57491,7 +57498,14 @@
         "oth": 11,
         "tpp_lnp": 48,
         "tpp_alp": 52,
-        "url": "https://www.pollbludger.net/2014/12/07/fairfax-ipsos-52-48-to-labor-2/"
+        "url": "https://www.pollbludger.net/2014/12/07/fairfax-ipsos-52-48-to-labor-2/",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Ipsos_AFR_2014-12-08_page-1.pdf",
+            "publisher": "The Australian Financial Review"
+          }
+        ]
       },
       {
         "date": "2014-12-08",
@@ -57639,7 +57653,7 @@
         "url": "https://www.dailytelegraph.com.au/news/nsw/galaxy-poll-reveals-support-for-prime-minister-tony-abbott-and-the-coalition-plunges-dramatically/story-fnpn118l-1227203595932"
       },
       {
-        "date": "2015-01-30",
+        "date": "2015-01-31",
         "firm": "Ipsos",
         "lnp": 38,
         "alp": 40,
@@ -57648,7 +57662,14 @@
         "oth": 11,
         "tpp_lnp": 46,
         "tpp_alp": 54,
-        "url": "https://www.smh.com.au/federal-politics/political-news/tony-abbotts-woes-deepen-as-fairfax-ipsos-poll-shows-voters-heading-for-the-exit-20150201-1334af.html"
+        "url": "https://www.smh.com.au/federal-politics/political-news/tony-abbotts-woes-deepen-as-fairfax-ipsos-poll-shows-voters-heading-for-the-exit-20150201-1334af.html",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Ipsos_AFR_2015-02-02_page-5.pdf",
+            "publisher": "The Australian Financial Review"
+          }
+        ]
       },
       {
         "date": "2015-02-02",
@@ -57794,7 +57815,14 @@
         "oth": 10,
         "tpp_lnp": 49,
         "tpp_alp": 51,
-        "url": "https://www.watoday.com.au/federal-politics/political-news/tony-abbott-thrown-lifeline-in-fairfaxipsos-poll-20150301-13ryao.html"
+        "url": "https://www.watoday.com.au/federal-politics/political-news/tony-abbott-thrown-lifeline-in-fairfaxipsos-poll-20150301-13ryao.html",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Ipsos_Age_2015-03-02_page-1.pdf",
+            "publisher": "The Age"
+          }
+        ]
       },
       {
         "date": "2015-03-02",
@@ -57965,7 +57993,14 @@
         "oth": 9,
         "tpp_lnp": 46,
         "tpp_alp": 54,
-        "url": "https://www.pollbludger.net/2015/04/12/fairfax-ipsos-54-46-to-labor/"
+        "url": "https://www.pollbludger.net/2015/04/12/fairfax-ipsos-54-46-to-labor/",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Ipsos_SMH_2015-04-13_page-1.pdf",
+            "publisher": "The Sydney Morning Herald"
+          }
+        ]
       },
       {
         "date": "2015-04-12",
@@ -58129,6 +58164,26 @@
         "url": "https://www.pollbludger.net/2015/05/16/galaxy-52-48-to-labor-6/"
       },
       {
+        "date": "2015-05-16",
+        "firm": "Ipsos",
+        "lnp": 43,
+        "alp": 35,
+        "grn": 13,
+        "onp": null,
+        "oth": 9,
+        "tpp_lnp": 50,
+        "tpp_alp": 50,
+        "url": "https://www.afr.com/news/policy/budget/fairfax-ipsos-poll-budget-a-winner-for-old-blokes-but-women-underwhelmed-20150517-gh3j3u",
+        "dateStart": "2015-05-14",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Ipsos_AFR_2015-05-18_page-1.pdf",
+            "publisher": "The Australian Financial Review"
+          }
+        ]
+      },
+      {
         "date": "2015-05-17",
         "firm": "Essential",
         "lnp": 41,
@@ -58140,18 +58195,6 @@
         "tpp_alp": 52,
         "url": "https://essentialvision.com.au/federal-politics-voting-intention-83",
         "releaseUrl": "https://web.archive.org/web/20160323220044id_/http://essentialvision.com.au/documents/essential_report_150519.pdf"
-      },
-      {
-        "date": "2015-05-17",
-        "firm": "Ipsos",
-        "lnp": 43,
-        "alp": 35,
-        "grn": 13,
-        "onp": null,
-        "oth": 9,
-        "tpp_lnp": 50,
-        "tpp_alp": 50,
-        "url": "https://www.afr.com/news/policy/budget/fairfax-ipsos-poll-budget-a-winner-for-old-blokes-but-women-underwhelmed-20150517-gh3j3u"
       },
       {
         "date": "2015-05-17",
@@ -58253,7 +58296,14 @@
         "oth": 10,
         "tpp_lnp": 47,
         "tpp_alp": 53,
-        "url": "https://www.smh.com.au/federal-politics/political-news/voters-drift-away-from-tony-abbott-amid-worsening-housing-affordability-crisis-and-samesex-marriage-debate-20150614-ghnofr.html"
+        "url": "https://www.smh.com.au/federal-politics/political-news/voters-drift-away-from-tony-abbott-amid-worsening-housing-affordability-crisis-and-samesex-marriage-debate-20150614-ghnofr.html",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Ipsos_SMH_2015-06-15_page-1.pdf",
+            "publisher": "The Sydney Morning Herald"
+          }
+        ]
       },
       {
         "date": "2015-06-14",
@@ -58352,7 +58402,14 @@
         "oth": 10,
         "tpp_lnp": 47,
         "tpp_alp": 53,
-        "url": "https://www.theage.com.au/federal-politics/political-news/bill-shorten-and-tony-abbott-hit-by-popularity-nosedive-fairfaxipsos-poll-20150705-gi5ga4.html"
+        "url": "https://www.theage.com.au/federal-politics/political-news/bill-shorten-and-tony-abbott-hit-by-popularity-nosedive-fairfaxipsos-poll-20150705-gi5ga4.html",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Ipsos_Age_2015-07-06_page-6.pdf",
+            "publisher": "The Age"
+          }
+        ]
       },
       {
         "date": "2015-07-05",
@@ -58533,7 +58590,14 @@
         "oth": 11,
         "tpp_lnp": 44,
         "tpp_alp": 56,
-        "url": "https://www.smh.com.au/federal-politics/political-news/tony-abbotts-leadership-faces-new-dangers-as-new-ipsos-poll-predicts-coalition-wipeout-20150816-gj01ip.html"
+        "url": "https://www.smh.com.au/federal-politics/political-news/tony-abbotts-leadership-faces-new-dangers-as-new-ipsos-poll-predicts-coalition-wipeout-20150816-gj01ip.html",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Ipsos_SMH_2015-08-17_page-1.pdf",
+            "publisher": "The Sydney Morning Herald"
+          }
+        ]
       },
       {
         "date": "2015-08-23",
@@ -58801,7 +58865,14 @@
         "oth": 10,
         "tpp_lnp": 54,
         "tpp_alp": 46,
-        "url": "https://www.smh.com.au/federal-politics/political-news/dog-days-for-labor-as-coalition-surges-under-malcolm-turnbull-20151018-gkbx59.html"
+        "url": "https://www.smh.com.au/federal-politics/political-news/dog-days-for-labor-as-coalition-surges-under-malcolm-turnbull-20151018-gkbx59.html",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Ipsos_Age_2015-10-19_page-1.pdf",
+            "publisher": "The Age"
+          }
+        ]
       },
       {
         "date": "2015-10-18",
@@ -58933,7 +59004,14 @@
         "oth": 10,
         "tpp_lnp": 57,
         "tpp_alp": 43,
-        "url": "https://www.smh.com.au/federal-politics/political-news/gst-rise-backed-by-voters-if-other-taxes-cut-fairfaxipsos-poll-20151115-gkzmpf.html"
+        "url": "https://www.smh.com.au/federal-politics/political-news/gst-rise-backed-by-voters-if-other-taxes-cut-fairfaxipsos-poll-20151115-gkzmpf.html",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Ipsos_SMH_2015-11-17_page-8.pdf",
+            "publisher": "The Sydney Morning Herald"
+          }
+        ]
       },
       {
         "date": "2015-11-15",
@@ -59222,7 +59300,14 @@
         "oth": 10,
         "tpp_lnp": 52,
         "tpp_alp": 48,
-        "url": "https://www.afr.com/news/politics/fairfax-ipsos-poll-malcolm-turnbulls-honeymoon-is-over-20160213-gmtjyb"
+        "url": "https://www.afr.com/news/politics/fairfax-ipsos-poll-malcolm-turnbulls-honeymoon-is-over-20160213-gmtjyb",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Ipsos_SMH_2016-02-15_page-1.pdf",
+            "publisher": "The Sydney Morning Herald"
+          }
+        ]
       },
       {
         "date": "2016-02-14",
@@ -59338,7 +59423,14 @@
         "oth": 10,
         "tpp_lnp": 53,
         "tpp_alp": 47,
-        "url": "https://www.afr.com/news/politics/fairfaxipsos-poll-government-holds-lead-but-malcolm-turnbulls-star-falls-20160312-gnhlg5"
+        "url": "https://www.afr.com/news/politics/fairfaxipsos-poll-government-holds-lead-but-malcolm-turnbulls-star-falls-20160312-gnhlg5",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Ipsos_SMH_2016-03-14_page-1.pdf",
+            "publisher": "The Sydney Morning Herald"
+          }
+        ]
       },
       {
         "date": "2016-03-12",
@@ -59504,7 +59596,14 @@
         "oth": 11,
         "tpp_lnp": 50,
         "tpp_alp": 50,
-        "url": "https://www.afr.com/news/politics/labor-draws-level-with-coaliton-as-election-looms-20160416-go86bi.html"
+        "url": "https://www.afr.com/news/politics/labor-draws-level-with-coaliton-as-election-looms-20160416-go86bi.html",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Ipsos_Age_2016-04-18_page-1.pdf",
+            "publisher": "The Age"
+          }
+        ]
       },
       {
         "date": "2016-04-17",
@@ -59624,7 +59723,14 @@
         "oth": 9,
         "tpp_lnp": 51,
         "tpp_alp": 49,
-        "url": "https://www.pollbludger.net/2016/05/08/newspoll-ipsos-galaxy/"
+        "url": "https://www.pollbludger.net/2016/05/08/newspoll-ipsos-galaxy/",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Ipsos_SMH_2016-05-09_page-1.pdf",
+            "publisher": "The Sydney Morning Herald"
+          }
+        ]
       },
       {
         "date": "2016-05-07",
@@ -59699,7 +59805,14 @@
         "oth": 9,
         "tpp_lnp": 51,
         "tpp_alp": 49,
-        "url": "https://www.smh.com.au/federal-politics/federal-election-2016/fairfaxipsos-poll-malcolm-turnbulls-approval-slides-as-election-campaign-drags-20160520-goztv0.html"
+        "url": "https://www.smh.com.au/federal-politics/federal-election-2016/fairfaxipsos-poll-malcolm-turnbulls-approval-slides-as-election-campaign-drags-20160520-goztv0.html",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Ipsos_AFR_2016-05-21_page-4.pdf",
+            "publisher": "The Australian Financial Review"
+          }
+        ]
       },
       {
         "date": "2016-05-19",
@@ -59801,7 +59914,14 @@
         "oth": 9,
         "tpp_lnp": 49,
         "tpp_alp": 51,
-        "url": "https://www.afr.com/news/politics/election-2016-labor-takes-the-halftime-lead-in-election-cliffhanger-20160603-gpaydo"
+        "url": "https://www.afr.com/news/politics/election-2016-labor-takes-the-halftime-lead-in-election-cliffhanger-20160603-gpaydo",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Ipsos_AAP_2016-06-03_page-none.pdf",
+            "publisher": "AAP"
+          }
+        ]
       },
       {
         "date": "2016-06-02",
@@ -59917,7 +60037,14 @@
         "oth": 14,
         "tpp_lnp": 49,
         "tpp_alp": 51,
-        "url": "https://www.theage.com.au/federal-politics/federal-election-2016/federal-election-2016-labor-within-striking-distance-20160617-gplsgi.html"
+        "url": "https://www.theage.com.au/federal-politics/federal-election-2016/federal-election-2016-labor-within-striking-distance-20160617-gplsgi.html",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Ipsos_AAP_2016-06-17_page-none.pdf",
+            "publisher": "AAP"
+          }
+        ]
       },
       {
         "date": "2016-06-16",
@@ -60045,7 +60172,14 @@
         "oth": 14,
         "tpp_lnp": 50,
         "tpp_alp": 50,
-        "url": "https://www.theage.com.au/federal-politics/federal-election-2016/fairfaxipsos-poll-dead-heat-on-election-eve--coalition-faces-shock-loss-20160630-gpvmom.html"
+        "url": "https://www.theage.com.au/federal-politics/federal-election-2016/fairfaxipsos-poll-dead-heat-on-election-eve--coalition-faces-shock-loss-20160630-gpvmom.html",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Ipsos_CanberraTimes_2016-07-01_page-1.pdf",
+            "publisher": "The Canberra Times"
+          }
+        ]
       },
       {
         "date": "2016-06-30",
@@ -60128,7 +60262,14 @@
         "oth": 14,
         "tpp_lnp": 50,
         "tpp_alp": 50,
-        "url": "https://www.theage.com.au/federal-politics/federal-election-2016/fairfaxipsos-poll-dead-heat-on-election-eve--coalition-faces-shock-loss-20160630-gpvmom.html"
+        "url": "https://www.theage.com.au/federal-politics/federal-election-2016/fairfaxipsos-poll-dead-heat-on-election-eve--coalition-faces-shock-loss-20160630-gpvmom.html",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Ipsos_CanberraTimes_2016-07-01_page-1.pdf",
+            "publisher": "The Canberra Times"
+          }
+        ]
       },
       {
         "date": "2016-06-30",
@@ -60542,7 +60683,14 @@
         "oth": 9,
         "tpp_lnp": 49,
         "tpp_alp": 51,
-        "url": "https://www.theage.com.au/federal-politics/political-news/crashing-to-zero-malcolm-turnbulls-support-evaporates-in-fairfaxipsos-poll-20161127-gsykvw.html"
+        "url": "https://www.theage.com.au/federal-politics/political-news/crashing-to-zero-malcolm-turnbulls-support-evaporates-in-fairfaxipsos-poll-20161127-gsykvw.html",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Ipsos_AFR_2016-11-28_page-1.pdf",
+            "publisher": "The Australian Financial Review"
+          }
+        ]
       },
       {
         "date": "2016-11-28",
@@ -60795,7 +60943,14 @@
         "oth": 15,
         "tpp_lnp": 45,
         "tpp_alp": 55,
-        "url": "https://www.smh.com.au/federal-politics/political-news/fairfaxipsos-poll-support-for-turnbull-government-crashes-as-labor-takes-thumping-lead-20170326-gv6lpo.html"
+        "url": "https://www.smh.com.au/federal-politics/political-news/fairfaxipsos-poll-support-for-turnbull-government-crashes-as-labor-takes-thumping-lead-20170326-gv6lpo.html",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Ipsos_AFR_2017-03-27_page-1.pdf",
+            "publisher": "The Australian Financial Review"
+          }
+        ]
       },
       {
         "date": "2017-03-27",
@@ -60911,18 +61066,6 @@
       },
       {
         "date": "2017-05-11",
-        "firm": "Ipsos",
-        "lnp": 37,
-        "alp": 35,
-        "grn": 13,
-        "onp": 2,
-        "oth": 13,
-        "tpp_lnp": 47,
-        "tpp_alp": 53,
-        "url": "https://www.smh.com.au/federal-politics/political-news/big-spending-higher-taxing-budget-delivers-turnbull-poll-boost--but-shorten-ahead-20170514-gw4ecp.html"
-      },
-      {
-        "date": "2017-05-11",
         "firm": "ReachTEL",
         "lnp": 38,
         "alp": 34.1,
@@ -60932,6 +61075,25 @@
         "tpp_lnp": 47,
         "tpp_alp": 53,
         "url": "https://www.pollbludger.net/2017/05/12/reachtel-53-47-labor/"
+      },
+      {
+        "date": "2017-05-13",
+        "firm": "Ipsos",
+        "lnp": 37,
+        "alp": 35,
+        "grn": 13,
+        "onp": 2,
+        "oth": 13,
+        "tpp_lnp": 47,
+        "tpp_alp": 53,
+        "url": "https://www.smh.com.au/federal-politics/political-news/big-spending-higher-taxing-budget-delivers-turnbull-poll-boost--but-shorten-ahead-20170514-gw4ecp.html",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Ipsos_SMH_2017-05-15_page-1.pdf",
+            "publisher": "The Sydney Morning Herald"
+          }
+        ]
       },
       {
         "date": "2017-05-14",
@@ -61376,7 +61538,14 @@
         "oth": 15,
         "tpp_lnp": 47,
         "tpp_alp": 53,
-        "url": "https://www.afr.com/news/labor-thumps-the-coalition-53pc-to-47pc-but-not-on-the-economy-fairfaxipsos-poll-20170909-gyeb0d"
+        "url": "https://www.afr.com/news/labor-thumps-the-coalition-53pc-to-47pc-but-not-on-the-economy-fairfaxipsos-poll-20170909-gyeb0d",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Ipsos_Age_2017-09-11_page-1.pdf",
+            "publisher": "The Age"
+          }
+        ]
       },
       {
         "date": "2017-09-12",
@@ -61695,7 +61864,14 @@
         "oth": 13,
         "tpp_lnp": 47,
         "tpp_alp": 53,
-        "url": "https://www.afr.com/news/fairfaxipsos-poll-voters-warn-against-toppling-malcolm-turnbull-20171202-gzxkdl"
+        "url": "https://www.afr.com/news/fairfaxipsos-poll-voters-warn-against-toppling-malcolm-turnbull-20171202-gzxkdl",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Ipsos_SMH_2017-12-04_page-1.pdf",
+            "publisher": "The Sydney Morning Herald"
+          }
+        ]
       },
       {
         "date": "2017-12-03",
@@ -61993,7 +62169,14 @@
         "oth": 10,
         "tpp_lnp": 48,
         "tpp_alp": 52,
-        "url": "https://www.smh.com.au/politics/federal/fairfax-ipsos-poll-voters-warn-liberal-mps-to-keep-malcolm-turnbull-as-prime-minister-20180406-p4z840.html"
+        "url": "https://www.smh.com.au/politics/federal/fairfax-ipsos-poll-voters-warn-liberal-mps-to-keep-malcolm-turnbull-as-prime-minister-20180406-p4z840.html",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Ipsos_SMH_2018-04-07_page-1.pdf",
+            "publisher": "The Sydney Morning Herald"
+          }
+        ]
       },
       {
         "date": "2018-04-08",
@@ -62080,7 +62263,14 @@
         "oth": 11,
         "tpp_lnp": 46,
         "tpp_alp": 54,
-        "url": "https://www.theage.com.au/politics/federal/turnbull-government-loses-ground-to-labor-in-budget-tax-cut-battle-20180513-p4zf29.html"
+        "url": "https://www.theage.com.au/politics/federal/turnbull-government-loses-ground-to-labor-in-budget-tax-cut-battle-20180513-p4zf29.html",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Ipsos_Age_2018-05-14_page-1.pdf",
+            "publisher": "The Age"
+          }
+        ]
       },
       {
         "date": "2018-05-13",
@@ -62189,7 +62379,7 @@
         "published": "2018-06-20"
       },
       {
-        "date": "2018-06-24",
+        "date": "2018-06-23",
         "firm": "Ipsos",
         "lnp": 35,
         "alp": 35,
@@ -62198,7 +62388,14 @@
         "oth": 12,
         "tpp_lnp": 47,
         "tpp_alp": 53,
-        "url": "https://www.theage.com.au/national/age-editorial-voters-choice-would-be-to-mix-and-match-20180624-p4zngg.html"
+        "url": "https://www.theage.com.au/national/age-editorial-voters-choice-would-be-to-mix-and-match-20180624-p4zngg.html",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Ipsos_AgeWeb_2018-06-25_page-none.pdf",
+            "publisher": "The Age"
+          }
+        ]
       },
       {
         "date": "2018-07-01",
@@ -62252,7 +62449,7 @@
         "published": "2018-07-16"
       },
       {
-        "date": "2018-07-20",
+        "date": "2018-07-21",
         "firm": "Ipsos",
         "lnp": 39,
         "alp": 34,
@@ -62261,7 +62458,15 @@
         "oth": 15,
         "tpp_lnp": 49,
         "tpp_alp": 51,
-        "url": "https://www.smh.com.au/politics/federal/coalition-narrows-gap-but-labor-keeps-slim-lead-in-fairfax-ipsos-poll-20180722-p4zsyw.html"
+        "url": "https://www.smh.com.au/politics/federal/coalition-narrows-gap-but-labor-keeps-slim-lead-in-fairfax-ipsos-poll-20180722-p4zsyw.html",
+        "dateStart": "2018-07-18",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Ipsos_AgeWeb_2018-07-23_page-none.pdf",
+            "publisher": "The Age"
+          }
+        ]
       },
       {
         "date": "2018-07-29",
@@ -62334,7 +62539,14 @@
         "oth": 11,
         "tpp_lnp": 45,
         "tpp_alp": 55,
-        "url": "https://www.afr.com/news/fairfaxipsos-poll-coalition-support-crumbles-to-45pc-20180819-h14695"
+        "url": "https://www.afr.com/news/fairfaxipsos-poll-coalition-support-crumbles-to-45pc-20180819-h14695",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Ipsos_SMHWeb_2018-08-19_page-none.pdf",
+            "publisher": "The Sydney Morning Herald"
+          }
+        ]
       },
       {
         "date": "2018-08-19",
@@ -62420,7 +62632,14 @@
         "oth": 13,
         "tpp_lnp": 47,
         "tpp_alp": 53,
-        "url": "https://www.canberratimes.com.au/politics/federal/fairfax-ipsos-poll-scott-morrison-ahead-of-bill-shorten-on-leadership-qualities-but-lags-behind-malcolm-turnbull-20180916-p5044t.html"
+        "url": "https://www.canberratimes.com.au/politics/federal/fairfax-ipsos-poll-scott-morrison-ahead-of-bill-shorten-on-leadership-qualities-but-lags-behind-malcolm-turnbull-20180916-p5044t.html",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Ipsos_SMHWeb_2018-09-16_page-none.pdf",
+            "publisher": "The Sydney Morning Herald"
+          }
+        ]
       },
       {
         "date": "2018-09-23",
@@ -62469,7 +62688,14 @@
         "oth": 10,
         "tpp_lnp": 45,
         "tpp_alp": 55,
-        "url": "https://www.afr.com/news/fairfaxipsos-labor-leads-coalition-5545-20181013-h16ly6"
+        "url": "https://www.afr.com/news/fairfaxipsos-labor-leads-coalition-5545-20181013-h16ly6",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Ipsos_SMHWeb_2018-10-14_page-none.pdf",
+            "publisher": "The Sydney Morning Herald"
+          }
+        ]
       },
       {
         "date": "2018-10-13",
@@ -62544,7 +62770,14 @@
         "oth": 11,
         "tpp_lnp": 48,
         "tpp_alp": 52,
-        "url": "https://www.afr.com/news/voters-put-price-before-emissions-but-not-by-a-lot-20181118-h180uh"
+        "url": "https://www.afr.com/news/voters-put-price-before-emissions-but-not-by-a-lot-20181118-h180uh",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Ipsos_SMH_2018-11-19_page-1.pdf",
+            "publisher": "The Sydney Morning Herald"
+          }
+        ]
       },
       {
         "date": "2018-11-18",
@@ -62606,7 +62839,14 @@
         "oth": 9,
         "tpp_lnp": 46,
         "tpp_alp": 54,
-        "url": "https://www.theage.com.au/politics/federal/ipsos-poll-australians-not-convinced-by-labor-s-flagship-negative-gearing-reforms-20181216-p50mjn.html"
+        "url": "https://www.theage.com.au/politics/federal/ipsos-poll-australians-not-convinced-by-labor-s-flagship-negative-gearing-reforms-20181216-p50mjn.html",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Ipsos_SMHWeb_2018-12-16_page-none.pdf",
+            "publisher": "The Sydney Morning Herald"
+          }
+        ]
       },
       {
         "date": "2018-12-16",
@@ -62704,7 +62944,14 @@
         "oth": 11,
         "tpp_lnp": 49,
         "tpp_alp": 51,
-        "url": "https://www.smh.com.au/politics/federal/ipsos-poll-support-for-labor-falls-after-clash-over-refugees-and-border-security-20190217-p50ycu.html"
+        "url": "https://www.smh.com.au/politics/federal/ipsos-poll-support-for-labor-falls-after-clash-over-refugees-and-border-security-20190217-p50ycu.html",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Ipsos_SMHWeb_2019-02-17_page-none.pdf",
+            "publisher": "The Sydney Morning Herald"
+          }
+        ]
       },
       {
         "date": "2019-02-17",
@@ -62825,7 +63072,14 @@
         "oth": 11,
         "tpp_lnp": 47,
         "tpp_alp": 53,
-        "url": "https://www.smh.com.au/politics/federal/ipsos-poll-53-47-result-puts-morrison-government-on-course-for-major-election-defeat-20190407-p51bpq.html"
+        "url": "https://www.smh.com.au/politics/federal/ipsos-poll-53-47-result-puts-morrison-government-on-course-for-major-election-defeat-20190407-p51bpq.html",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Ipsos_SMHWeb_2019-04-07_page-none.pdf",
+            "publisher": "The Sydney Morning Herald"
+          }
+        ]
       },
       {
         "date": "2019-04-07",
@@ -62948,7 +63202,14 @@
         "oth": 12,
         "tpp_lnp": 48,
         "tpp_alp": 52,
-        "url": "https://www.theage.com.au/politics/federal/ipsos-poll-labor-keeps-election-winning-lead-over-coalition-as-preferred-pm-contest-narrows-20190505-p51k71.html"
+        "url": "https://www.theage.com.au/politics/federal/ipsos-poll-labor-keeps-election-winning-lead-over-coalition-as-preferred-pm-contest-narrows-20190505-p51k71.html",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Ipsos_SMHWeb_2019-05-05_page-none.pdf",
+            "publisher": "The Sydney Morning Herald"
+          }
+        ]
       },
       {
         "date": "2019-05-05",
@@ -63035,7 +63296,14 @@
         "oth": 11,
         "tpp_lnp": 49,
         "tpp_alp": 51,
-        "url": "https://www.theage.com.au/politics/federal/ipsos-poll-contest-narrows-as-election-night-becomes-more-uncertain-20190516-p51o5r.html"
+        "url": "https://www.theage.com.au/politics/federal/ipsos-poll-contest-narrows-as-election-night-becomes-more-uncertain-20190516-p51o5r.html",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Ipsos_AgeWeb_2019-05-16_page-none.pdf",
+            "publisher": "The Age"
+          }
+        ]
       },
       {
         "date": "2019-05-15",
@@ -64838,7 +65106,14 @@
           55,
           45
         ],
-        "url": "https://www.afr.com/politics/federal/liberals-to-start-from-behind-after-lukewarm-budget-response-poll-20220401-p5a9z4"
+        "url": "https://www.afr.com/politics/federal/liberals-to-start-from-behind-after-lukewarm-budget-response-poll-20220401-p5a9z4",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Ipsos_AFR_2022-04-05_page-5.pdf",
+            "publisher": "The Australian Financial Review"
+          }
+        ]
       },
       {
         "date": "2022-04-03",
@@ -64973,7 +65248,14 @@
         "oth": 11,
         "tpp_lnp": 45,
         "tpp_alp": 55,
-        "url": "https://www.afr.com/politics/federal/coalition-fails-to-make-ground-on-labor-20220425-p5aftw"
+        "url": "https://www.afr.com/politics/federal/coalition-fails-to-make-ground-on-labor-20220425-p5aftw",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Ipsos_AFR_2022-04-26_page-1.pdf",
+            "publisher": "The Australian Financial Review"
+          }
+        ]
       },
       {
         "date": "2022-04-23",
@@ -65073,7 +65355,14 @@
           57,
           43
         ],
-        "url": "https://www.afr.com/politics/federal/labor-steams-ahead-with-two-weeks-to-go-poll-20220508-p5ajgv"
+        "url": "https://www.afr.com/politics/federal/labor-steams-ahead-with-two-weeks-to-go-poll-20220508-p5ajgv",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Ipsos_AAP_2022-05-08_page-none.pdf",
+            "publisher": "AAP"
+          }
+        ]
       },
       {
         "date": "2022-05-07",
@@ -65165,7 +65454,14 @@
         "oth": 11,
         "tpp_lnp": 47,
         "tpp_alp": 53,
-        "url": "https://www.afr.com/politics/federal/coalition-closing-the-gap-on-labor-in-final-days-20220519-p5amlj"
+        "url": "https://www.afr.com/politics/federal/coalition-closing-the-gap-on-labor-in-final-days-20220519-p5amlj",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Ipsos_Conversation_2022-05-20_page-none.pdf",
+            "publisher": "The Conversation"
+          }
+        ]
       },
       {
         "date": "2022-05-19",
@@ -82795,7 +83091,7 @@
         "oppNet": null
       },
       {
-        "date": "2015-01-30",
+        "date": "2015-01-31",
         "firm": "Ipsos",
         "pmNet": -38,
         "oppNet": null
@@ -82928,7 +83224,7 @@
         "url": "https://www.pollbludger.net/2015/05/14/reachtel-53-47-to-labor-4/"
       },
       {
-        "date": "2015-05-17",
+        "date": "2015-05-16",
         "firm": "Ipsos",
         "pmNet": -8,
         "oppNet": -4,

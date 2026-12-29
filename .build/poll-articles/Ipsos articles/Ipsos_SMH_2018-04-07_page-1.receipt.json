@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Ipsos articles/Ipsos_SMH_2018-04-07_page-1.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/16B1E2B3195CB0E8",
+  "title": "VOTERS WARN 'LEAVE PM ALONE' - EXCLUSIVE | IPSOS POLL",
+  "published": "April 7, 2018",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F16B1E2B3195CB0E8",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "a7d94c875edb446b2aa36faee0ac2ffd99c2fd68023eef0144667e778eb93ddd",
+  "pdfSha256": "a7d94c875edb446b2aa36faee0ac2ffd99c2fd68023eef0144667e778eb93ddd",
+  "bodyTextFile": ".build/poll-articles/Ipsos articles/Ipsos_SMH_2018-04-07_page-1.txt",
+  "bodyTextSha256": "78cac7eb9e1dba908cd73d139fdd4a9b098565ce3e07b1b82bdc3140b34c6635"
+}

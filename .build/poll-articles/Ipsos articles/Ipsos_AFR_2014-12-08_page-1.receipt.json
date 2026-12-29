@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Ipsos articles/Ipsos_AFR_2014-12-08_page-1.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/18BC9F0219F6E190",
+  "title": "PM's stocks hit Gillard lows - - Labor leads two-party vote 52-48 - Abbott disapproval rises to 57pc - Leadership speculation grows",
+  "published": "December 8, 2014",
+  "source": "Australian Financial Review, The (Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F18BC9F0219F6E190",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "5af51af053c1ffb40eda1c7bb8394d09248265a4572b452215f60d9451476839",
+  "pdfSha256": "5af51af053c1ffb40eda1c7bb8394d09248265a4572b452215f60d9451476839",
+  "bodyTextFile": ".build/poll-articles/Ipsos articles/Ipsos_AFR_2014-12-08_page-1.txt",
+  "bodyTextSha256": "8179d359c0b829b5503a5dbcb8ff6c8afe97c6280d5ab639ac8eb745ce6e9943"
+}

@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Ipsos articles/Ipsos_SMH_2018-11-19_page-1.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/16FC8C6FAD4E4C10",
+  "title": "Nation split on Muslim migrants - FAIRFAX-IPSOS POLL",
+  "published": "November 19, 2018",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F16FC8C6FAD4E4C10",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "c74d3a59f5473dbc60548f22b5821b8392830db6def1b47a86b10e06177efc2f",
+  "pdfSha256": "c74d3a59f5473dbc60548f22b5821b8392830db6def1b47a86b10e06177efc2f",
+  "bodyTextFile": ".build/poll-articles/Ipsos articles/Ipsos_SMH_2018-11-19_page-1.txt",
+  "bodyTextSha256": "83d4884dac80077a813830caf3801017a86a11fdf7eae743585e5e54efd8e91c"
+}

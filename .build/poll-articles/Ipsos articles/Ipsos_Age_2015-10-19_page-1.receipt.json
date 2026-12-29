@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Ipsos articles/Ipsos_Age_2015-10-19_page-1.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/1588F402CC0A9888",
+  "title": "Turnbull surges to clear lead - EXCLUSIVE - Poll stunner - ALP collapse leaves Shorten on the ropes",
+  "published": "October 19, 2015",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1588F402CC0A9888",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "55b2f08a302c271af883746602d007602832fbea65bf94461fd374fbeb1988ff",
+  "pdfSha256": "55b2f08a302c271af883746602d007602832fbea65bf94461fd374fbeb1988ff",
+  "bodyTextFile": ".build/poll-articles/Ipsos articles/Ipsos_Age_2015-10-19_page-1.txt",
+  "bodyTextSha256": "86ce74c5393d2d94ceb379810af6b3b1483ae8536a85bd6d13cb1ea7140f5889"
+}

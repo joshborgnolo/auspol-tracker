@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Ipsos articles/Ipsos_SMH_2015-08-17_page-1.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/157427DEFAC77858",
+  "title": "PM pays for horror month - Exclusive",
+  "published": "August 17, 2015",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F157427DEFAC77858",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "8d5bb0dcf41e40c2e49da10a870a42eb66500010065d585e9f531acc8cd844ab",
+  "pdfSha256": "8d5bb0dcf41e40c2e49da10a870a42eb66500010065d585e9f531acc8cd844ab",
+  "bodyTextFile": ".build/poll-articles/Ipsos articles/Ipsos_SMH_2015-08-17_page-1.txt",
+  "bodyTextSha256": "bd1d9bb93f8a99e83a8c66e8d5794de237093f31ec93ed321afc34b03903a5be"
+}

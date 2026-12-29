@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Ipsos articles/Ipsos_SMH_2015-06-15_page-1.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/155F62BD8A0BC318",
+  "title": "PM under pressure - Exclusive- House prices, same-sex marriage hurt Abbott",
+  "published": "June 15, 2015",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F155F62BD8A0BC318",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "17aecde748e130ea2f446f2785c928970a584db9528d38af22bfaa57c2857ddf",
+  "pdfSha256": "17aecde748e130ea2f446f2785c928970a584db9528d38af22bfaa57c2857ddf",
+  "bodyTextFile": ".build/poll-articles/Ipsos articles/Ipsos_SMH_2015-06-15_page-1.txt",
+  "bodyTextSha256": "d387c98096033bfb511e0f24760038be1fdbeef0b449c5cbf363dbb50bdb9069"
+}

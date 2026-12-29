@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Ipsos articles/Ipsos_AgeWeb_2019-05-16_page-none.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/1737641A60C44A58",
+  "title": "Ipsos poll shows election contest tightens to 51-49 - Some 55 per cent said they expected Labor to win the election while only 32 per cent said the Coalition would win.",
+  "published": "May 16, 2019",
+  "source": "Age, The/The Sunday Age: Web Edition Articles (Melbourne, Australia)",
+  "page": null,
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1737641A60C44A58",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "b64feaea662c0d2d619b46be542b78c95fe3b3bfdf4291d34f57fa045cd88d58",
+  "pdfSha256": "b64feaea662c0d2d619b46be542b78c95fe3b3bfdf4291d34f57fa045cd88d58",
+  "bodyTextFile": ".build/poll-articles/Ipsos articles/Ipsos_AgeWeb_2019-05-16_page-none.txt",
+  "bodyTextSha256": "5aee35d3bc3210c765a568350b9a09fc761a0efd12f7cfe6aaece8eff30a3093"
+}

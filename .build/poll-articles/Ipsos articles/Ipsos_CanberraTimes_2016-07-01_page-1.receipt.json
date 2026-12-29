@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Ipsos articles/Ipsos_CanberraTimes_2016-07-01_page-1.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/15DD7EAB606ECF88",
+  "title": "Last poll points to dead-heat",
+  "published": "July 1, 2016",
+  "source": "Canberra Times, The (Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F15DD7EAB606ECF88",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "4f8816b89eabe1ada74afa68640d9f6e2c1b961e2dde0b720145ac5f1f07c5d3",
+  "pdfSha256": "4f8816b89eabe1ada74afa68640d9f6e2c1b961e2dde0b720145ac5f1f07c5d3",
+  "bodyTextFile": ".build/poll-articles/Ipsos articles/Ipsos_CanberraTimes_2016-07-01_page-1.txt",
+  "bodyTextSha256": "78b5d4dc841bef5b70d47ded217ff5e04d4433d8cc0862ca058c9d51e77cd1b5"
+}

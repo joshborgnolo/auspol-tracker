@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Ipsos articles/Ipsos_Age_2016-04-18_page-1.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/15C4DF470CA6A9A8",
+  "title": "'Dithering' PM takes poll hit - EXCLUSIVE Swing of 3.5 per cent",
+  "published": "April 18, 2016",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F15C4DF470CA6A9A8",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "52ac99b6f7fe46a4118589f36356edfcd1a3537977c27a5e1f336a591a470fe9",
+  "pdfSha256": "52ac99b6f7fe46a4118589f36356edfcd1a3537977c27a5e1f336a591a470fe9",
+  "bodyTextFile": ".build/poll-articles/Ipsos articles/Ipsos_Age_2016-04-18_page-1.txt",
+  "bodyTextSha256": "e802a866badc10cce9eb84f1be929149dfd71e91d97206f00a9d1d911264d858"
+}

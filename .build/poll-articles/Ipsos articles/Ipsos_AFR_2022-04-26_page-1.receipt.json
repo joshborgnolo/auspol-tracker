@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Ipsos articles/Ipsos_AFR_2022-04-26_page-1.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/18B90985FAD2BB28",
+  "title": "Coalition struggles to gain ground",
+  "published": "April 26, 2022",
+  "source": "Australian Financial Review, The (Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F18B90985FAD2BB28",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "941cc92bc09d8369c2c7d10b2231065aa0cad59d283ca800da7d25f24f1651b2",
+  "pdfSha256": "941cc92bc09d8369c2c7d10b2231065aa0cad59d283ca800da7d25f24f1651b2",
+  "bodyTextFile": ".build/poll-articles/Ipsos articles/Ipsos_AFR_2022-04-26_page-1.txt",
+  "bodyTextSha256": "c4f79f749e8aeaf9a5c89983af8d6878f50707f64ad0d604fccf8a532f7a6122"
+}

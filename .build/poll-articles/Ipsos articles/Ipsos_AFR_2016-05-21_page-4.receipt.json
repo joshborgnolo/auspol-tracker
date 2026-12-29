@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Ipsos articles/Ipsos_AFR_2016-05-21_page-4.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/18B0C9BB2169F868",
+  "title": "Campaign failing to shift any voters - The polls - Election 2016",
+  "published": "May 21, 2016",
+  "source": "Australian Financial Review, The (Australia)",
+  "page": "4",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F18B0C9BB2169F868",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "228e23c73183ced053e3360154cc28c65395402673fda0cec7204d089bd4d569",
+  "pdfSha256": "228e23c73183ced053e3360154cc28c65395402673fda0cec7204d089bd4d569",
+  "bodyTextFile": ".build/poll-articles/Ipsos articles/Ipsos_AFR_2016-05-21_page-4.txt",
+  "bodyTextSha256": "b4e07c675d1ca5f1e9c1f2a8137de531c13959ddf27e1a8572ef9d572ef6afba"
+}

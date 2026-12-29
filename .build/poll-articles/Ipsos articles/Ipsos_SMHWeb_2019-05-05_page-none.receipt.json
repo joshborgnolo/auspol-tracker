@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Ipsos articles/Ipsos_SMHWeb_2019-05-05_page-none.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/1733C3441BECBA38",
+  "title": "Ipsos poll: Labor keeps election-winning lead over Coalition as preferred PM contest narrows - Scott Morrison's disapproval rating is on the rise, as is the number of people who prefer Bill Shorten as prime minister.",
+  "published": "May 5, 2019",
+  "source": "Sydney Morning Herald, The: Web Edition Articles (Australia)",
+  "page": null,
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1733C3441BECBA38",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "36dcdf77b7eed8810d06af7d9a043c5efc9bee6374b57865b51a5e6fd3ee6b16",
+  "pdfSha256": "36dcdf77b7eed8810d06af7d9a043c5efc9bee6374b57865b51a5e6fd3ee6b16",
+  "bodyTextFile": ".build/poll-articles/Ipsos articles/Ipsos_SMHWeb_2019-05-05_page-none.txt",
+  "bodyTextSha256": "872390734a064c12b1a53db8e8b21071deb9bff0afeda7a608e9e9459144416a"
+}

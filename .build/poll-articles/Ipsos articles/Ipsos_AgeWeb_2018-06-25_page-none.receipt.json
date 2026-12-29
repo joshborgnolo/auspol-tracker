@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Ipsos articles/Ipsos_AgeWeb_2018-06-25_page-none.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/16CC0E7955905708",
+  "title": "Polling gets personal: What voters really think of Malcolm Turnbull and Bill Shorten - A new Fairfax-Ipsos poll asked Australians to rate their leaders. We now know who has the edge - but will it be enough to win him the election?",
+  "published": "June 25, 2018",
+  "source": "Age, The/The Sunday Age: Web Edition Articles (Melbourne, Australia)",
+  "page": null,
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F16CC0E7955905708",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "be17d06298898e2d98f9df202c57b10d1e76341b58d606420eb8b59979eed36e",
+  "pdfSha256": "be17d06298898e2d98f9df202c57b10d1e76341b58d606420eb8b59979eed36e",
+  "bodyTextFile": ".build/poll-articles/Ipsos articles/Ipsos_AgeWeb_2018-06-25_page-none.txt",
+  "bodyTextSha256": "ca446acb082ea6b26a2885d8ac36db97def5d01f52f4f1f06b74e02ebed4c65d"
+}

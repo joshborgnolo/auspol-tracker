@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Ipsos articles/Ipsos_SMH_2016-02-15_page-1.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/15B02B92D00B3938",
+  "title": "Honeymoon over as summer storms hit - Exclusive- Turnbull hurt by cabinet controversies, GST debate",
+  "published": "February 15, 2016",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F15B02B92D00B3938",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "5277e39c84b428c25f7e4962741e7c9d2f9d0319dc0ec7579b91e0c742a15e7e",
+  "pdfSha256": "5277e39c84b428c25f7e4962741e7c9d2f9d0319dc0ec7579b91e0c742a15e7e",
+  "bodyTextFile": ".build/poll-articles/Ipsos articles/Ipsos_SMH_2016-02-15_page-1.txt",
+  "bodyTextSha256": "a2eff45ad3a114b32fc5c82e103da8c8fb3914f181cf7d77545855e136ce0a1e"
+}

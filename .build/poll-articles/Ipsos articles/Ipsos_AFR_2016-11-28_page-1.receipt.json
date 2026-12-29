@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Ipsos articles/Ipsos_AFR_2016-11-28_page-1.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/18B11FE3F5793198",
+  "title": "PM's battle for authority - -Fairfax-Ipsos poll puts Coalition behind 51:49 -Turnbull ratings down, but still lead Shorten",
+  "published": "November 28, 2016",
+  "source": "Australian Financial Review, The (Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F18B11FE3F5793198",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "2804bfe5e34129d4e7ce7f42af165c345ef1d4213dab9e30dd1ff4acd5709542",
+  "pdfSha256": "2804bfe5e34129d4e7ce7f42af165c345ef1d4213dab9e30dd1ff4acd5709542",
+  "bodyTextFile": ".build/poll-articles/Ipsos articles/Ipsos_AFR_2016-11-28_page-1.txt",
+  "bodyTextSha256": "ef7a683d63393f3a771e8f6fdb11dd32b1920558cc57a7b70ba53350e80bb07c"
+}

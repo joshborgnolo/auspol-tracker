@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Ipsos articles/Ipsos_SMHWeb_2018-09-16_page-none.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/16E79FF1220E4AD0",
+  "title": "Fairfax-Ipsos poll: Scott Morrison ahead of Bill Shorten on leadership qualities but lags behind Malcolm Turnbull - Bill Shorten still enjoys a convincing lead in the most decisive contest, with Labor ahead of the Coalition by 53 to 47 per cent.",
+  "published": "September 16, 2018",
+  "source": "Sydney Morning Herald, The: Web Edition Articles (Australia)",
+  "page": null,
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F16E79FF1220E4AD0",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "8dd4786884aa41a58ce01e72f2fdffd689fba9fd9623d6dabd31535194605480",
+  "pdfSha256": "8dd4786884aa41a58ce01e72f2fdffd689fba9fd9623d6dabd31535194605480",
+  "bodyTextFile": ".build/poll-articles/Ipsos articles/Ipsos_SMHWeb_2018-09-16_page-none.txt",
+  "bodyTextSha256": "a6454ffd693610b29209a9a776d62693bf9b0f0d48e300972cde58bd935a0127"
+}

@@ -13425,7 +13425,13 @@
     },
     {
       "house": "Ipsos",
-      "end": "2015-05-17",
+      "end": "2015-05-16",
+      "field": "published",
+      "value": "2015-05-18"
+    },
+    {
+      "house": "Ipsos",
+      "end": "2015-05-16",
       "field": "sample",
       "value": 1403
     },
@@ -13443,7 +13449,7 @@
     },
     {
       "house": "Ipsos",
-      "end": "2017-05-11",
+      "end": "2017-05-13",
       "field": "published",
       "value": "2017-05-14"
     },
@@ -13455,15 +13461,15 @@
     },
     {
       "house": "Ipsos",
-      "end": "2018-07-20",
-      "field": "sample",
-      "value": 1200
+      "end": "2018-07-21",
+      "field": "published",
+      "value": "2018-07-23"
     },
     {
       "house": "Ipsos",
       "end": "2018-07-21",
-      "field": "published",
-      "value": "2018-07-23"
+      "field": "sample",
+      "value": 1200
     },
     {
       "house": "Ipsos",

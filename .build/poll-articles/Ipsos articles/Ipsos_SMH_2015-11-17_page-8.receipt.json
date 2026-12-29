@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Ipsos articles/Ipsos_SMH_2015-11-17_page-8.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/159278C417BF5880",
+  "title": "GST increase finds favour if other taxes cut - IPSOS poll- PM's reform plan bolstered",
+  "published": "November 17, 2015",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "8",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F159278C417BF5880",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "99cb6faf6bb14babb3c92a62150c2e92f1f45eb9457a2d6436f51f7162af639b",
+  "pdfSha256": "99cb6faf6bb14babb3c92a62150c2e92f1f45eb9457a2d6436f51f7162af639b",
+  "bodyTextFile": ".build/poll-articles/Ipsos articles/Ipsos_SMH_2015-11-17_page-8.txt",
+  "bodyTextSha256": "457e165eb536ea9e2ee50020e7608fa3ad279348033fa862e80eb2b75fc17b57"
+}

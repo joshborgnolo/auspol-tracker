@@ -13,6 +13,14 @@
     { "house": "AGB McNair", "was": "1996-02-23", "start": "1996-02-23", "end": "1996-02-25", "evidence": "SMH 1 Mar 1996, table column 'Feb 23-25' (newspapers.com image 120369948)" },
     { "house": "AGB McNair", "was": "1996-02-27", "start": "1996-02-26", "end": "1996-02-27", "evidence": "SMH 1 Mar 1996, table column 'Feb 26-27' (newspapers.com image 120369948)" },
     { "house": "AGB McNair", "was": "1996-02-29", "start": "1996-02-26", "end": "1996-02-29", "evidence": "SMH 1 Mar 1996, table column 'Feb 26-29' (newspapers.com image 120369948)" },
-    { "house": "Nielsen", "was": "2014-04-13", "start": "2014-04-10", "end": "2014-04-12", "evidence": "AFR 14 Apr 2014: 'taken from Thursday night to Saturday night'", "docref": "news/18BC9C11D23D53A8" }
+    { "house": "Nielsen", "was": "2014-04-13", "start": "2014-04-10", "end": "2014-04-12", "evidence": "AFR 14 Apr 2014: 'taken from Thursday night to Saturday night'", "docref": "news/18BC9C11D23D53A8" },
+    {"house":"Ipsos","was":"2015-01-30","start":"2015-01-29","end":"2015-01-31","evidence":"AFR 2 Feb 2015: 'from Thursday night to Saturday night last week'","docref":"news/18AF25208566A8F0"},
+    {"house":"Ipsos","was":"2015-05-17","start":"2015-05-14","end":"2015-05-16","evidence":"AFR 18 May 2015: 'from Thursday night to Saturday night after Tuesday's federal budget'","docref":"news/18B128FAC6F28C98"},
+    {"house":"Ipsos","was":"2017-03-25","start":"2017-03-23","end":"2017-03-25","evidence":"AFR 27 Mar 2017: 'from Thursday night to Saturday evening last week'","docref":"news/18B0741677F07EE0"},
+    {"house":"Ipsos","was":"2017-05-11","start":"2017-05-10","end":"2017-05-13","evidence":"SMH 15 May 2017: 'conducted from Wednesday to Saturday'","docref":"news/16461E184D5F1498"},
+    {"house":"Ipsos","was":"2017-12-02","start":"2017-11-29","end":"2017-12-02","evidence":"SMH 4 Dec 2017: 'from November 29 to December 2'"},
+    {"house":"Ipsos","was":"2018-05-12","start":"2018-05-09","end":"2018-05-12","evidence":"The Age 14 May 2018: 'from May 9 to 12'","docref":"news/16BE13FD27096880"},
+    {"house":"Ipsos","was":"2018-06-24","start":"2018-06-20","end":"2018-06-23","evidence":"The Age web 25 June 2018: 'from June 20 to 23'","docref":"news/16CC0E7955905708"},
+    {"house":"Ipsos","was":"2018-07-20","start":"2018-07-18","end":"2018-07-21","evidence":"The Age web 23 July 2018: 'from July 18 to 21'","docref":"news/16D549454AC274A0"}
   ]
 }

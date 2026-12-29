@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Ipsos articles/Ipsos_SMHWeb_2018-10-14_page-none.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/16F0D648578E0398",
+  "title": "Fairfax-Ipsos poll: Voters split on immigration and Morrison government trails Labor 45-55 - Calls to cut the Australia's migrant intake have split voters ahead of a federal cabinet decision on a new population policy.",
+  "published": "October 14, 2018",
+  "source": "Sydney Morning Herald, The: Web Edition Articles (Australia)",
+  "page": null,
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F16F0D648578E0398",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "7d9ef2dd6d100c3d7101c6287c241358c95aca4f71f7bbccf9dec9337982cb8c",
+  "pdfSha256": "7d9ef2dd6d100c3d7101c6287c241358c95aca4f71f7bbccf9dec9337982cb8c",
+  "bodyTextFile": ".build/poll-articles/Ipsos articles/Ipsos_SMHWeb_2018-10-14_page-none.txt",
+  "bodyTextSha256": "162c3cca18d3356f50b37bc386e58e25ee8e7714bf28dcd73082ec0d2bf90897"
+}

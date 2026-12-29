@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Ipsos articles/Ipsos_AFR_2015-02-02_page-5.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/18AF25208566A8F0",
+  "title": "Prince Philip's gong may finish Abbott's reign as support plunges - Fairfax Ipsos poll - Honours row",
+  "published": "February 2, 2015",
+  "source": "Australian Financial Review, The (Australia)",
+  "page": "5",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F18AF25208566A8F0",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "f83285e618ee940b8d50995f30f814802acf8393df5cc26ee0654af12d265b2e",
+  "pdfSha256": "f83285e618ee940b8d50995f30f814802acf8393df5cc26ee0654af12d265b2e",
+  "bodyTextFile": ".build/poll-articles/Ipsos articles/Ipsos_AFR_2015-02-02_page-5.txt",
+  "bodyTextSha256": "e290b87fde82ab407527695d13758b8759d46812d3aec0bd963b2b3e1efa5dd6"
+}

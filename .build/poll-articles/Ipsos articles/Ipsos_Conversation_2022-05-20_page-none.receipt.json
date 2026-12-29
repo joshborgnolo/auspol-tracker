@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Ipsos articles/Ipsos_Conversation_2022-05-20_page-none.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/18A1E7C699B33D28",
+  "title": "MIL-Evening Report: Newspoll and Ipsos both give Labor clear leads in final polls; counting of early votes",
+  "published": "May 20, 2022",
+  "source": "ForeignAffairs (New Zealand)",
+  "page": null,
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F18A1E7C699B33D28",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "b3c9d01f050015581e77a668be4f4701d53c83fbef894a78ac76ab88e7e2de59",
+  "pdfSha256": "b3c9d01f050015581e77a668be4f4701d53c83fbef894a78ac76ab88e7e2de59",
+  "bodyTextFile": ".build/poll-articles/Ipsos articles/Ipsos_Conversation_2022-05-20_page-none.txt",
+  "bodyTextSha256": "d56547a1b2dedd3a11037bc756ebd9fcdf44612e8752b1409defa787f060692c"
+}

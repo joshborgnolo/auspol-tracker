@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Ipsos articles/Ipsos_AAP_2016-06-03_page-none.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/18288C0033716730",
+  "title": "FED:Ipsos poll shows Labor in front 51-49",
+  "published": "June 3, 2016",
+  "source": "Australian Associated Press (Australia)",
+  "page": null,
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F18288C0033716730",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "e73349366daed1f014f2727306b0ce2b4cf6c9a1a67dbe49441185c83755b09b",
+  "pdfSha256": "e73349366daed1f014f2727306b0ce2b4cf6c9a1a67dbe49441185c83755b09b",
+  "bodyTextFile": ".build/poll-articles/Ipsos articles/Ipsos_AAP_2016-06-03_page-none.txt",
+  "bodyTextSha256": "6e40af00257d5f2640b2a77c3080cc6f419deca602713d4d22ec811c8f6f2039"
+}

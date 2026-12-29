@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Ipsos articles/Ipsos_SMH_2016-05-09_page-1.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/15CBD462EF12A8C0",
+  "title": "It's neck and neck - Election 2016 - Fairfax Ipsos Poll - Exclusive",
+  "published": "May 9, 2016",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F15CBD462EF12A8C0",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "3a33fff2adce957c697dacf1945e0bda64b716d7895c1cc001aba1d2ba3fdf3a",
+  "pdfSha256": "3a33fff2adce957c697dacf1945e0bda64b716d7895c1cc001aba1d2ba3fdf3a",
+  "bodyTextFile": ".build/poll-articles/Ipsos articles/Ipsos_SMH_2016-05-09_page-1.txt",
+  "bodyTextSha256": "aed504968993ebd94c653bc78b65dc807c825292c1c2483ecbda32c154e12f1d"
+}

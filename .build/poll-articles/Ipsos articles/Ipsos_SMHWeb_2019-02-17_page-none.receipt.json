@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Ipsos articles/Ipsos_SMHWeb_2019-02-17_page-none.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/171A686FA4DBF578",
+  "title": "Ipsos poll: Support for Labor falls after clash over refugees and border security - Labor is leading the Coalition 51-49 in its narrowest result in more than six months.",
+  "published": "February 17, 2019",
+  "source": "Sydney Morning Herald, The: Web Edition Articles (Australia)",
+  "page": null,
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F171A686FA4DBF578",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "de30adf82c464bd8e666c586c11fa8825400a2d6ea65863eec82afb7322b6aae",
+  "pdfSha256": "de30adf82c464bd8e666c586c11fa8825400a2d6ea65863eec82afb7322b6aae",
+  "bodyTextFile": ".build/poll-articles/Ipsos articles/Ipsos_SMHWeb_2019-02-17_page-none.txt",
+  "bodyTextSha256": "d2296ed971a967265551ebec56926a287e5bae543d3e62c084d1c810d8467d13"
+}

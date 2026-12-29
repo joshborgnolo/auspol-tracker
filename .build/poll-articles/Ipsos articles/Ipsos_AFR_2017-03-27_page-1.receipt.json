@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Ipsos articles/Ipsos_AFR_2017-03-27_page-1.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/18B0741677F07EE0",
+  "title": "Voters lean to company tax cuts - -Fairfax-Ipsos poll: Labor leads Coalition 55:45",
+  "published": "March 27, 2017",
+  "source": "Australian Financial Review, The (Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F18B0741677F07EE0",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "8c9eb201a92f4a67355a37a5812a3992e53c36f265f25656019127eb979c20ea",
+  "pdfSha256": "8c9eb201a92f4a67355a37a5812a3992e53c36f265f25656019127eb979c20ea",
+  "bodyTextFile": ".build/poll-articles/Ipsos articles/Ipsos_AFR_2017-03-27_page-1.txt",
+  "bodyTextSha256": "2e47e0b0cc0294ca1513d1b818f040b5f23a8042e5d4855c414ea3710aebff44"
+}
