@@ -1,10 +1,12 @@
 {
- "_comment": "House of Representatives informal vote (informal / (formal + informal), %) and turnout ((formal + informal) / enrolment, %) at each federal election from 1940, national. Read by the polls page's election result row (.build/dawn/election-refs.mjs). Checked by .build/test-election-ref-rows.mjs against the committed copies named below.",
+ "_comment": "House of Representatives informal vote (informal / (formal + informal), %), voting population (formal + informal votes) and turnout ((formal + informal) / enrolment, %) at each federal election from 1940, national. Read by the polls page's election result row (.build/dawn/election-refs.mjs). Checked by .build/test-election-ref-rows.mjs against the committed copies named below.",
  "_sources": {
   "aec-turnout": "AEC, 'Voter turnout' (https://www.aec.gov.au/elections/federal_elections/voter-turnout.htm, updated 7 Nov 2023, read 20 Dec 2026): House of Representatives column, 1940-2022. 1993/1996/1998 recompose from data/division-results.json (AEC statistics pack) to 2dp.",
   "tally-2025": "AEC Tally Room, 2025 federal election: HouseTurnoutByState-31496 (National: enrolment 18,091,591, votes 16,409,748, 90.70%) and HouseInformalByState-31496 (National: informal 919,512 of 16,409,748, 5.60%), both updated 10 Jun 2025, read 20 Dec 2026.",
   "aec-summary": "AEC, 'Informality (%) House of Representatives and Senate' (https://www.aec.gov.au/Voting/Informal_Voting/summary.htm, updated 24 Aug 2022), House table Total column, 1977-2022; committed copy .build/aec-informal-src/aec-informality-summary.html. 1983 includes missing and discarded ballots (the page's note).",
-  "aph-handbook": "Parliamentary Library election handbook appendix 'Informal votes: House of Representatives', 1940-1975, via data/informal-history.json (committed copy .build/aec-informal-src/aph-informal-house.htm). The AEC prints no national House informal share before 1977."
+  "aph-handbook": "Parliamentary Library election handbook appendix 'Informal votes: House of Representatives', 1940-1975, via data/informal-history.json (committed copy .build/aec-informal-src/aph-informal-house.htm). The AEC prints no national House informal share before 1977.",
+  "aph-results": "Parliamentary Library, 'Federal election results 1901–2010' (https://prsa.org.au/federal_elections_to_2010_parl_library.pdf), detailed House tables: national Total row (formal + informal), 1940-2010, read 29 Dec 2026.",
+  "aec-results": "AEC Tally Room, HouseTurnoutByState for 2013 (event 17496), 2016 (20499), 2019 (24310) and 2022 (27966): national Turnout count, read 29 Dec 2026."
  },
  "elections": {
   "1940": {
@@ -205,5 +207,40 @@
    "informalSource": "tally-2025",
    "turnoutSource": "tally-2025"
   }
+ },
+ "votingPopulation": {
+  "1940": 3983272,
+  "1943": 4247847,
+  "1946": 4456994,
+  "1949": 4714360,
+  "1951": 4671415,
+  "1954": 4638944,
+  "1955": 4540751,
+  "1958": 5166100,
+  "1961": 5420548,
+  "1963": 5609410,
+  "1966": 5892327,
+  "1969": 6273611,
+  "1972": 6747244,
+  "1974": 7535768,
+  "1975": 7881873,
+  "1977": 8127762,
+  "1980": 8513992,
+  "1983": 8870175,
+  "1984": 9295421,
+  "1987": 9715440,
+  "1990": 10225800,
+  "1993": 10900861,
+  "1996": 11244017,
+  "1998": 11545201,
+  "2001": 12054665,
+  "2004": 12354983,
+  "2007": 12930814,
+  "2010": 13131667,
+  "2013": 13726070,
+  "2016": 14262016,
+  "2019": 15088616,
+  "2022": 15461379,
+  "2025": 16409748
  }
 }

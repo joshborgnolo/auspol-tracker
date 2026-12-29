@@ -153,13 +153,19 @@ try {
   assert.match(historyNote, /Printed fieldwork window: 2004-10-01–2004-10-03\./);
   assert.doesNotMatch(historyNote, /just as much chance|\bnull\b/, "the opened ledger carries the clean source note");
   await page.select("#cycle", "2022");
+  await page.waitForFunction(() => document.querySelector(".ref-ledger .ref-row td.sample")?.textContent.trim() === "16,409,748");
   await page.waitForSelector(".ref-ledger .basis-short");
   const desktopElectionNote = await page.$eval(".ref-ledger .basis", (el) => ({
     short: el.querySelector(".basis-short").textContent.trim(), long: el.querySelector(".basis-long").textContent.trim(),
     shortDisplay: getComputedStyle(el.querySelector(".basis-short")).display, longDisplay: getComputedStyle(el.querySelector(".basis-long")).display,
   }));
   assert.deepEqual(desktopElectionNote, { short: "5.6% informal, from 90.7% turnout", long: "5.6% informal, from a turnout of 90.7%", shortDisplay: "block", longDisplay: "none" }, "the rendered desktop row uses the concise turnout wording");
+  assert.equal(await page.$eval(".ref-ledger .headings th:nth-child(3)", (el) => el.textContent), "Voting population", "the desktop election cell is Voting population, not Sample");
+  assert.equal(await page.$eval(".ref-ledger .ref-row td.sample", (el) => el.textContent.trim()), "16,409,748", "the desktop row prints the exact votes cast");
   await page.setViewport({ width: 320, height: 900 });
+  assert.equal(await page.$eval(".ref-ledger .short-sample", (el) => el.textContent), ",\u2002n 16.41 million", "the phone row compacts votes cast to millions");
+  assert.equal(await page.$eval(".ref-ledger .ref-row td.sample", (el) => getComputedStyle(el).display), "none", "the phone does not duplicate the desktop cell");
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "the voting-population label causes no phone overflow");
   await page.select("#cycle", "2001");
   await page.waitForSelector(october2004);
   assert.equal(await page.$eval(october2004, (row) => row.querySelector(".short-sample").textContent), ",\u2002Unreported", "the real phone row also names the unreported sample");
