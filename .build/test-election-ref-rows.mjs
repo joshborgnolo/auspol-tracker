@@ -59,6 +59,7 @@ assert.match(page, /const electionRef=\(\)=>CYCLE!=='current'&&CYCLE!=='all'&&\(
 assert.match(page, /<tr class="ref-row\$\{open\?' can-open':''\}">/, "the row is not a tr.poll, so nothing that reads polls (opening, sorting, tests) takes it for one");
 assert.ok(!/electionRef|ref-row/.test(page.match(/const FACETS=\{[\s\S]*?\n\};/)[0]), "no facet's rows, sort or search read it");
 assert.doesNotMatch(page, /under 4% of that vote/, "the expanded ledger has no obsolete 4% explanatory note");
+assert.match(page, /– means the party did not stand/, "the dash legend explains a party that did not stand");
 /* informal, voting population and turnout: every past term's election carries all three, and each figure agrees with
    the committed copy of the source data/election-turnout.json names for it */
 for (const [open, r] of Object.entries(refs)) {
