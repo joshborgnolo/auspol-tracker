@@ -56,7 +56,7 @@ regression", its sample is ~7–10k, and its changes are on the previous MRP:
 `DemosAU (MRP)` row reconciled with the previous `DemosAU (MRP)` row, and
 sets aside follow-up pieces on a poll already on file. If an MRP article
 still reaches you, hand-enter it as `pollster: "DemosAU (MRP)"`, `client:
-"—"`, NOT as a monthly `DemosAU` row, with `dateStart`/`date` the fieldwork
+"Capital Brief"`, NOT as a monthly `DemosAU` row, with `dateStart`/`date` the fieldwork
 the article states (whole months: the 1st to the month's end) — the window
 decides whether gen-data's `reusesWaves` keeps it out of the aggregates, so
 never give it the 4-day provisional window. Its seats come later from the

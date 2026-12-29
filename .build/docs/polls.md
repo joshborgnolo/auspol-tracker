@@ -26,6 +26,27 @@ undecided-inclusive 2PP, two polls whose published shares don't total 100) are
 recorded in the data as `pollsterRules` / `sumNote`, so anything it reports is
 new and worth looking at.
 
+### Who a poll was for
+
+`client` in `data/polls.json` has three cases, and `.build/poll-client.mjs` turns each into what readers see:
+
+| `client` | Means | An opened poll says |
+|---|---|---|
+| a name | the poll's own source names who it was for | "published by the AFR", or "commissioned by" for the few in `COMMISSIONED` (`.build/dawn/poll-heading.mjs`) |
+| `"—"` | a source shows the pollster ran and published it itself | "published by" and the pollster's name |
+| `null` | not recorded | "publisher not stated" |
+
+Never file `"—"` for a client you couldn't find. An outlet reporting a poll isn't proof that it was the client: look for
+the methodology statement's "Client commissioning the research", or whose name is on the report. DemosAU's MRP of
+January to March 2026 ran first in Capital Brief, but its statement says "Self-initiated", so it stays `"—"`.
+
+This term's 71 polls with `"—"` were checked on 29 December 2026. Four gained a client: RedBridge/Accent, 19 March 2026
+(the report is titled "Australian Financial Review, RedBridge Group and Accent Research", and the AFR carried it),
+and DemosAU's MRPs of July, September, and December 2026 (their statements say "in association with Capital Brief"; an
+earlier copy of July's said "Self-initiated"). The other 67 are the pollsters' own: Roy Morgan (56), Spectre Strategy (4),
+and EMRS (3) in releases on their own sites that name no client; DemosAU's three "Self-initiated" or "Self Generated"
+by their statements; and YouGov's of 30 September 2025, whose statement is filed as "Public Data" with the client left empty.
+
 ### Pollster conventions worth knowing
 
 - **Roy Morgan** publishes two ALP-v-L/NP 2PPs. The **respondent-allocated** one is

@@ -108,6 +108,7 @@
 
 import { readFileSync, writeFileSync, mkdirSync, existsSync, statSync } from "node:fs";
 import { writeJsonAtomic } from "./atomic-write.mjs";
+import { carriedClient } from "./poll-client.mjs";
 import { PB_MISMATCH_PT, caseJson } from "./adjudicate-cases.mjs";
 
 const FEED = "https://www.pollbludger.net/fed2028/bludgertrack/xml/current.xml";
@@ -327,7 +328,7 @@ const nearestCanon = (names, end, slack) => {
   }
   return best;
 };
-const latestClient = (house) => { const rows = canon.filter((r) => r.pollster === house); return rows.length ? rows[rows.length - 1].client ?? "—" : "—"; };
+const latestClient = (house) => carriedClient(canon.filter((r) => r.pollster === house));
 
 // ---- adjudication: verdict file + the machine ledger -----------------------
 // Verdicts are routing only (validated upstream by adjudicate.mjs and the

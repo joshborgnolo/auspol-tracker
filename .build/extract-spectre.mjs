@@ -71,6 +71,7 @@ import { execFileSync } from "node:child_process";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { melbourneMinute } from "./melbourne-time.mjs";
+import { NO_CLIENT, NAMES_A_CLIENT } from "./poll-client.mjs";
 
 const argv = process.argv.slice(2);
 const CHECK = argv.includes("--check");
@@ -200,7 +201,7 @@ const SECTION = (txt, from, to) => {
 };
 
 function parseReport(txt, slug, D) {
-  const w = { slug };
+  const w = { slug, namesClient: NAMES_A_CLIENT.test(txt) };
 
   // methodology box — the fieldwork window itself can wrap
   // ("…between 11-23\n       July 2026"), so glue the continuation line
@@ -462,7 +463,9 @@ function pollRows(w, item) {
     published: w.published,
     dateStart: w.dateStart,
     pollster: POLLSTER,
-    client: "—",
+    // Spectre has polled for a newspaper (the Telegraph, November 2025), so a report that names anyone else is left
+    // for a person to fill in, and reads "publisher not stated" until then
+    client: w.namesClient ? null : NO_CLIENT,
     sample: w.sample,
     ...(w.undecided != null ? { undecided: w.undecided } : {}),
     alp: w.alp, lnp: w.lnp, grn: w.grn, onp: w.onp, ind: w.ind, oth: null,

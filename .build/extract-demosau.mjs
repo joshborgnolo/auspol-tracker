@@ -23,7 +23,7 @@
 //     duplicated as "Sample size  N" in the methodology table (MRP Feb/Mar 26
 //     prints 8,424 on the cover yet 8,484 in the table — the cover figure is
 //     authoritative, and the clash is reported as a note), and
-//     "Client commissioning the research  X" (Self-initiated → client "—").
+//     "Client commissioning the research  X" (Self-initiated → client "—"; no such line → null).
 //   - primary votes: the trend table whose first data row is the
 //     "May 25 Election" anchor (34.6/31.8/12.2/6.4/15.0 — the actual 2025
 //     results). Column ORDER VARIES between releases (Aug 2026 is
@@ -142,6 +142,7 @@ import { join } from "node:path";
 import { fetchBuffer, passSgCaptcha, FETCH_TRIES } from "./demosau-fetch.mjs";
 import { readDemosau, planCapitalBrief } from "./demosau-read.mjs";
 import { parseSeats } from "./demosau-seats.mjs";
+import { statementClient } from "./poll-client.mjs";
 import { loadInteractive, interactiveFacts, interactiveApproval } from "./demosau-trends.mjs";
 import { matildaCli } from "./matilda-json.mjs";
 
@@ -444,8 +445,7 @@ function parsePdf(txt, slug, notes) {
   }
 
   const cm = txt.match(/client commissioning the research\s+(.{1,60})/i);
-  const clientRaw = cm ? cm[1].trim().replace(/\s{2,}.*$/, "").trim() : "";
-  out.client = !clientRaw || /self-initiated|demosau/i.test(clientRaw) ? "—" : clientRaw;
+  out.client = statementClient(cm && cm[1], "DemosAU");
 
   const um = txt.match(/(\d+)%\s*of (?:respondents|voters) who were undecided/i);
   if (um) out.undecidedLeaner = +um[1];
@@ -903,6 +903,8 @@ try {
         match.date = w.date;
         match.dateStart = w.dateStart;
         delete match.fieldworkPending;
+        // and its statement says who the poll was for, which the article only implied
+        match.client = statementClient(w.client, "DemosAU") ?? match.client;
         /* the report itself is now linked (user 2026-10-12: "pdf should also
            be linked to when uploaded"): as the methodology statement, and as
            the release where the row has none yet – the hand reconciliation's
@@ -970,7 +972,7 @@ try {
       date: w.date,
       dateStart: w.dateStart,
       pollster: c.pollster,
-      client: w.client,
+      client: statementClient(w.client, "DemosAU"),
       sample: w.sample,
       ...(w.undecidedLeaner != null ? { undecidedLeaner: w.undecidedLeaner } : {}),
       alp: w.alp, lnp: w.lnp, grn: w.grn, onp: w.onp, ind: w.ind, oth: null,

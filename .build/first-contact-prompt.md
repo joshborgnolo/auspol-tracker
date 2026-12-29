@@ -65,7 +65,8 @@ scout report, not a polls.json row.
 3. Wave shape per wave: `date` = fieldwork END, `dateStart` = fieldwork
    start (both from the report's stated window, never the publication
    date), `pollster` = the canonical label (below), `client` = the
-   commissioning outlet's own name, or "—" for a self-published house,
+   commissioning outlet's own name, "—" only where the report shows the
+   house ran and published the poll itself, or null where neither is stated,
    `url` = the canonical report/release link, `sample` only if stated.
    Primary-vote fields `alp`, `lnp`, `grn`, `onp`, `ind`, `oth` exactly
    as the source buckets them; ABSENT-NOT-ZERO for everything else —
