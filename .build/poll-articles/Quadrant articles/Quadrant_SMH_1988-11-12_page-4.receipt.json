@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Quadrant articles/Quadrant_SMH_1988-11-12_page-4.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCF137E4E2EEA0",
+  "title": "MOST PEOPLE DISBELIEVE GOVT'S TAX PROMISES",
+  "published": "November 12, 1988",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "4",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCF137E4E2EEA0",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "4596b5c550b7484b0cba5d2cefbb895cbfeaefe489a10678cc40b6f4e4d19755",
+  "pdfSha256": "4596b5c550b7484b0cba5d2cefbb895cbfeaefe489a10678cc40b6f4e4d19755",
+  "bodyTextFile": ".build/poll-articles/Quadrant articles/Quadrant_SMH_1988-11-12_page-4.txt",
+  "bodyTextSha256": "56d1d376a0c7492c7cb4e04178b04918a0e9bebf15f298394d4d071310f18a15"
+}

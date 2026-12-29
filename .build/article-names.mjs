@@ -14,7 +14,7 @@ const day = (iso) => new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-AU", { 
 
 /* a paper as its records spell it ("Age, The (Melbourne, Australia)", "TheAge", "The Sun, Sydney") and as the site does */
 const PAPERS = {
-  "age": "The Age", "border-mail": "The Border Mail", "border mail": "The Border Mail", "ageweb": "The Age", "sydney morning herald": "SMH", "smh": "SMH", "smhweb": "SMH", "sun-herald": "The Sun-Herald",
+  "age": "The Age", "border-mail": "The Border Mail", "border mail": "The Border Mail", "ageweb": "The Age", "sydney morning herald": "SMH", "smh": "SMH", "smhweb": "SMH", "sun-herald": "The Sun-Herald", "sundaytelegraph": "The Sunday Telegraph",
   "australian": "The Australian", "australianweb": "The Australian", "weekend australian": "The Weekend Australian", "weekendaustralian": "The Weekend Australian",
   "australian financial review": "AFR", "afr": "AFR", "afrweb": "AFR", "australian associated press": "AAP", "aap": "AAP", "aap finance news wire": "AAP",
   "canberra times": "The Canberra Times", "canberratimes": "The Canberra Times", "bulletin": "The Bulletin", "guardian": "The Guardian",

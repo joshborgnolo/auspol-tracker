@@ -31605,6 +31605,54 @@
     },
     {
       "house": "Quadrant",
+      "end": "1988-11-06",
+      "field": "client",
+      "value": "Seven Network"
+    },
+    {
+      "house": "Quadrant",
+      "end": "1988-11-06",
+      "field": "sample",
+      "value": 1247
+    },
+    {
+      "house": "Quadrant",
+      "end": "1988-11-06",
+      "field": "start",
+      "value": "1988-11-05"
+    },
+    {
+      "house": "Quadrant",
+      "end": "1989-10-22",
+      "field": "client",
+      "value": "Seven Network"
+    },
+    {
+      "house": "Quadrant",
+      "end": "1989-10-22",
+      "field": "published",
+      "value": "1989-10-22"
+    },
+    {
+      "house": "Quadrant",
+      "end": "1989-10-22",
+      "field": "sample",
+      "value": 1217
+    },
+    {
+      "house": "Quadrant",
+      "end": "1993-01-18",
+      "field": "client",
+      "value": "Herald Sun"
+    },
+    {
+      "house": "Quadrant",
+      "end": "1993-01-18",
+      "field": "published",
+      "value": "1993-01-18"
+    },
+    {
+      "house": "Quadrant",
       "end": "1996-01-27",
       "field": "method_url",
       "value": "https://australianpolitics.com/1996/01/29/early-opinion-polls.html/"
@@ -31626,6 +31674,102 @@
       "end": "1996-01-27",
       "field": "start",
       "value": "1996-01-26"
+    },
+    {
+      "house": "Quadrant",
+      "end": "1997-10-17",
+      "field": "client",
+      "value": "Sunday Telegraph"
+    },
+    {
+      "house": "Quadrant",
+      "end": "1997-10-17",
+      "field": "published",
+      "value": "1997-10-19"
+    },
+    {
+      "house": "Quadrant",
+      "end": "1998-02-13",
+      "field": "client",
+      "value": "Sunday Telegraph"
+    },
+    {
+      "house": "Quadrant",
+      "end": "1998-02-13",
+      "field": "published",
+      "value": "1998-02-15"
+    },
+    {
+      "house": "Quadrant",
+      "end": "1998-04-10",
+      "field": "client",
+      "value": "Sunday Telegraph"
+    },
+    {
+      "house": "Quadrant",
+      "end": "1998-04-10",
+      "field": "published",
+      "value": "1998-04-12"
+    },
+    {
+      "house": "Quadrant",
+      "end": "1998-04-10",
+      "field": "sample",
+      "value": 827
+    },
+    {
+      "house": "Quadrant",
+      "end": "1998-08-14",
+      "field": "client",
+      "value": "Herald Sun"
+    },
+    {
+      "house": "Quadrant",
+      "end": "1998-08-14",
+      "field": "published",
+      "value": "1998-08-16"
+    },
+    {
+      "house": "Quadrant",
+      "end": "1998-08-14",
+      "field": "start",
+      "value": "1998-08-14"
+    },
+    {
+      "house": "Quadrant",
+      "end": "1998-08-28",
+      "field": "client",
+      "value": "Herald Sun"
+    },
+    {
+      "house": "Quadrant",
+      "end": "1998-08-28",
+      "field": "published",
+      "value": "1998-08-31"
+    },
+    {
+      "house": "Quadrant",
+      "end": "1998-08-28",
+      "field": "sample",
+      "value": 827
+    },
+    {
+      "house": "Quadrant",
+      "end": "1998-08-28",
+      "field": "start",
+      "value": "1998-08-28"
+    },
+    {
+      "house": "Quadrant",
+      "end": "1998-09-24",
+      "field": "client",
+      "value": "Sunday Mail"
+    },
+    {
+      "house": "Quadrant",
+      "end": "1998-09-24",
+      "field": "published",
+      "value": "1998-09-27"
     },
     {
       "house": "Quadrant",

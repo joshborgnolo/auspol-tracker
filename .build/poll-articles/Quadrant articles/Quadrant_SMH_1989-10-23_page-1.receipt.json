@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Quadrant articles/Quadrant_SMH_1989-10-23_page-1.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCEE0557796258",
+  "title": "POLL POINTS TO COALITION WIN",
+  "published": "October 23, 1989",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "1",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCEE0557796258",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "7c95ded8d33b688822eaa6ea0ecdaff816b24999c6d4cdc4e0ca485f7290e20d",
+  "pdfSha256": "7c95ded8d33b688822eaa6ea0ecdaff816b24999c6d4cdc4e0ca485f7290e20d",
+  "bodyTextFile": ".build/poll-articles/Quadrant articles/Quadrant_SMH_1989-10-23_page-1.txt",
+  "bodyTextSha256": "27f741d3b76981ef693a874bfdae70e78f5e1d53aa7e53117515440091dec6c3"
+}

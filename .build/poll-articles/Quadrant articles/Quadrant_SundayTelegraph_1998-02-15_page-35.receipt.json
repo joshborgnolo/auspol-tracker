@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Quadrant articles/Quadrant_SundayTelegraph_1998-02-15_page-35.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/0FD14233069CD38C",
+  "title": "PM in poll comeback",
+  "published": "February 15, 1998",
+  "source": "Sunday Telegraph (Sydney, Australia)",
+  "page": "035",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FD14233069CD38C",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "cf72bbdd33d7a6ebef490e6b1fe4a5be855eeda78ad4d113240c04ce252a9f89",
+  "pdfSha256": "cf72bbdd33d7a6ebef490e6b1fe4a5be855eeda78ad4d113240c04ce252a9f89",
+  "bodyTextFile": ".build/poll-articles/Quadrant articles/Quadrant_SundayTelegraph_1998-02-15_page-35.txt",
+  "bodyTextSha256": "e9d2e12fc6a4b78372d8e2d3a18f16e55f5db0d066e421f855b85b21035a31e3"
+}

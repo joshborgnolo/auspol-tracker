@@ -23886,7 +23886,7 @@
         "tpp_alp": null
       },
       {
-        "date": "1988-11-05",
+        "date": "1988-11-06",
         "firm": "Quadrant",
         "lnp": 36,
         "alp": 38,
@@ -23894,7 +23894,14 @@
         "onp": null,
         "oth": 5,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Quadrant_SMH_1988-11-12_page-4.pdf",
+            "publisher": "The Sydney Morning Herald"
+          }
+        ]
       },
       {
         "date": "1988-11-19",
@@ -24627,7 +24634,14 @@
         "onp": null,
         "oth": 15,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Quadrant_SMH_1989-10-23_page-1.pdf",
+            "publisher": "The Sydney Morning Herald"
+          }
+        ]
       },
       {
         "date": "1989-10-22",
@@ -27690,7 +27704,14 @@
         "oth": 9,
         "tpp_lnp": null,
         "tpp_alp": null,
-        "primaryOnly": true
+        "primaryOnly": true,
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Quadrant_Age_1993-01-19_page-4.pdf",
+            "publisher": "The Age"
+          }
+        ]
       },
       {
         "date": "1993-01-24",
@@ -33818,7 +33839,14 @@
         "onp": null,
         "oth": 8,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Quadrant_AAP_1997-10-17_page-none.pdf",
+            "publisher": "AAP"
+          }
+        ]
       },
       {
         "date": "1997-10-18",
@@ -34161,7 +34189,14 @@
         "onp": 3,
         "oth": 9,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Quadrant_SundayTelegraph_1998-02-15_page-35.pdf",
+            "publisher": "The Sunday Telegraph"
+          }
+        ]
       },
       {
         "date": "1998-02-15",
@@ -34375,7 +34410,14 @@
         "onp": null,
         "oth": 14,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Quadrant_SundayTelegraph_1998-04-12_page-2.pdf",
+            "publisher": "The Sunday Telegraph"
+          }
+        ]
       },
       {
         "date": "1998-04-16",
@@ -34831,7 +34873,14 @@
         "onp": 10,
         "oth": 7,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Quadrant_AAP_1998-08-15_page-none.pdf",
+            "publisher": "AAP"
+          }
+        ]
       },
       {
         "date": "1998-08-15",
@@ -34908,7 +34957,14 @@
         "onp": 7,
         "oth": 9,
         "tpp_lnp": 49,
-        "tpp_alp": 51
+        "tpp_alp": 51,
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Quadrant_AAP_1998-08-30_page-none.pdf",
+            "publisher": "AAP"
+          }
+        ]
       },
       {
         "date": "1998-08-30",
@@ -35175,7 +35231,14 @@
         "onp": 8,
         "oth": 9,
         "tpp_lnp": 50,
-        "tpp_alp": 50
+        "tpp_alp": 50,
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Quadrant_AAP_1998-09-26_page-none.pdf",
+            "publisher": "AAP"
+          }
+        ]
       },
       {
         "date": "1998-09-27",
@@ -73491,17 +73554,17 @@
       },
       {
         "date": "1988-11-05",
-        "firm": "Quadrant",
-        "pmNet": 21,
-        "oppNet": null
-      },
-      {
-        "date": "1988-11-05",
         "firm": "Saulwick",
         "pmNet": 26,
         "oppNet": -27,
         "pmPpm": null,
         "oppPpm": null
+      },
+      {
+        "date": "1988-11-06",
+        "firm": "Quadrant",
+        "pmNet": 21,
+        "oppNet": null
       },
       {
         "date": "1988-11-15",

@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Quadrant articles/Quadrant_AAP_1998-09-26_page-none.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/182F6C827144FDC8",
+  "title": "FED: LABOR AND COALITION NECK AND NECK - POLL",
+  "published": "September 26, 1998",
+  "source": "Australian Associated Press (Australia)",
+  "page": null,
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F182F6C827144FDC8",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "5a9ff9eddd72a5d2563d4c2bd98bb76156e8d3b889bcfa85b65fc4b598e395c9",
+  "pdfSha256": "5a9ff9eddd72a5d2563d4c2bd98bb76156e8d3b889bcfa85b65fc4b598e395c9",
+  "bodyTextFile": ".build/poll-articles/Quadrant articles/Quadrant_AAP_1998-09-26_page-none.txt",
+  "bodyTextSha256": "e219661731ad745d13a57a2afc4c421b17ce384e17503754d36c15b6ae621c24"
+}

@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Quadrant articles/Quadrant_AAP_1998-08-15_page-none.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/182F6A25C0EB2350",
+  "title": "VIC: POLL SHOWS GST REJECTED BY 45 PER CENT OF VOT",
+  "published": "August 15, 1998",
+  "source": "Australian Associated Press (Australia)",
+  "page": null,
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F182F6A25C0EB2350",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "02415466ce7ca5f92010d0e4613261c000f35b3d0d3cf8f9712f190156dd74da",
+  "pdfSha256": "02415466ce7ca5f92010d0e4613261c000f35b3d0d3cf8f9712f190156dd74da",
+  "bodyTextFile": ".build/poll-articles/Quadrant articles/Quadrant_AAP_1998-08-15_page-none.txt",
+  "bodyTextSha256": "70290ae2dbeeab964178b53a4293fa9bedce489d5def104b588abf242632ead9"
+}

@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Quadrant articles/Quadrant_AAP_1998-08-30_page-none.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/182F6A8C85CA2998",
+  "title": "FED: LABOR JUST AHEAD IN QUADRANT POLL",
+  "published": "August 30, 1998",
+  "source": "Australian Associated Press (Australia)",
+  "page": null,
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F182F6A8C85CA2998",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "cec1c4bfe245c6ab01006d32d79adf2fa63b3e4606adb780fa774d2477d22db7",
+  "pdfSha256": "cec1c4bfe245c6ab01006d32d79adf2fa63b3e4606adb780fa774d2477d22db7",
+  "bodyTextFile": ".build/poll-articles/Quadrant articles/Quadrant_AAP_1998-08-30_page-none.txt",
+  "bodyTextSha256": "5ba6f5fa05f228c49d30bed2e0659cad6a0b18fbbc06ad36d08319795d60a8e9"
+}

@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Quadrant articles/Quadrant_Age_1993-01-19_page-4.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BC4720F09919E0",
+  "title": "Labor retains its lead by a nose, say poll",
+  "published": "January 19, 1993",
+  "source": "Age, The (Melbourne, Australia)",
+  "page": "4",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC4720F09919E0",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "b043f5e317dd3ad434b9dfdbe744942a647f50df93f11037bdec4c8932dfa599",
+  "pdfSha256": "b043f5e317dd3ad434b9dfdbe744942a647f50df93f11037bdec4c8932dfa599",
+  "bodyTextFile": ".build/poll-articles/Quadrant articles/Quadrant_Age_1993-01-19_page-4.txt",
+  "bodyTextSha256": "4971cd8a8a30b7b72da3d69f97b35dcda5203d2e7add65a08ba225d6c5a128f8"
+}

@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Quadrant articles/Quadrant_SundayTelegraph_1998-04-12_page-2.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/0FD1424D12BF4644",
+  "title": "Libs lose their way",
+  "published": "April 12, 1998",
+  "source": "Sunday Telegraph (Sydney, Australia)",
+  "page": "002",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FD1424D12BF4644",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "4a659a66a79efd61f4d54bb1bb7004e8fcaae452f475a22c260c35b1bd95a345",
+  "pdfSha256": "4a659a66a79efd61f4d54bb1bb7004e8fcaae452f475a22c260c35b1bd95a345",
+  "bodyTextFile": ".build/poll-articles/Quadrant articles/Quadrant_SundayTelegraph_1998-04-12_page-2.txt",
+  "bodyTextSha256": "2a3b311de0d8feeb0cb02a7ed0caa209b1ba63d73d5b24a87c904e31b0fb8c93"
+}

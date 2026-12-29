@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Quadrant articles/Quadrant_AAP_1997-10-17_page-none.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/182F8C6C01E8EC10",
+  "title": "FED: NEWSPAPER POLLS SAY VOTERS APPROVE OF KERNOT",
+  "published": "October 17, 1997",
+  "source": "Australian Associated Press (Australia)",
+  "page": null,
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F182F8C6C01E8EC10",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "b46a0c60f4ab67d99d8daf403192fa540367890a832c6303d50dc72bf5dc659d",
+  "pdfSha256": "b46a0c60f4ab67d99d8daf403192fa540367890a832c6303d50dc72bf5dc659d",
+  "bodyTextFile": ".build/poll-articles/Quadrant articles/Quadrant_AAP_1997-10-17_page-none.txt",
+  "bodyTextSha256": "f57ce0410c25dc23738cb0c4963801909ca2c23ce784c068d2fb078a2241becc"
+}
