@@ -55,7 +55,7 @@ try {
       const r = td.getBoundingClientRect(), c = cast.getBoundingClientRect();
       return { text: shown.textContent, short: shown.classList.contains("basis-short"), lines: cast.getClientRects().length, inside: c.right <= r.right + 0.5 };
     });
-    assert.equal(basis.text, `${ref.informal.toFixed(1)}% informal, from a turnout of ${ref.turnout.toFixed(1)}%`, `${width}px: the responsive basis line reads informal and turnout (${basis.text})`);
+    assert.equal(basis.text, `${ref.informal.toFixed(1)}% informal, from ${basis.short ? `${ref.turnout.toFixed(1)}% turnout` : `a turnout of ${ref.turnout.toFixed(1)}%`}`, `${width}px: the responsive basis line reads informal and turnout (${basis.text})`);
     if (width < 1024) assert.ok(basis.lines === 1 && basis.inside, `${width}px: informal and turnout sit together inside the row`);
     /* opened: the House by state first in Primary, every line inside the screen; closed again on a second tap */
     await page.click(".ref-row > td.value");
