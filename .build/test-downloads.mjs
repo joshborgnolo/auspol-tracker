@@ -225,8 +225,10 @@ assert.equal(ordinary1946.base, "", "non-final polling has no invented response 
 const leakedModes = rows.filter((r) => /^(phone-|mixed:|online$|face-to-face$)/.test(r.survey_mode));
 assert.equal(leakedModes.length, 0, `survey_mode holds words, never archive codes: ${leakedModes.map((r) => `${r.series} ${r.house} ${r.end}: ${r.survey_mode}`).join("; ")}`);
 assert.ok(!rows.some((r) => /^(Morgan|Roy Morgan)$/.test(r.house) && r.series === "past cycle" && r.end < "1996" && r.weighting), "no source states Morgan's early weighting");
+const early1995 = rows.filter((r) => /Morgan/.test(r.house) && r.end > "1995-01-01" && r.end < "1995-06-30");
+assert.ok(early1995.length && early1995.every((r) => r.client === ""), "a client no source establishes stays blank");
 const earlyEssential = rows.find((r) => r.house === "Essential" && r.end < "2009-01-01");
-assert.ok(earlyEssential && earlyEssential.client === "", "a client no source establishes stays blank");
+assert.ok(earlyEssential && earlyEssential.client === "—", "Essential's director: polling that no one has paid for");
 const dated = rows.filter((r) => !r.date_approx);
 assert.ok(!dated.some((r) => r.start && r.end && r.start > r.end && r.series === "this term"), "this term's fieldwork starts before it ends");
 for (const r of rows) for (const [value, basis] of [["survey_mode", "survey_mode_basis"], ["sampling_method", "sampling_method_basis"], ["weighting", "weighting_basis"]])
