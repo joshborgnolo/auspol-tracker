@@ -76,8 +76,8 @@ const renderRow = template.slice(start, end).replace(/^function rowMarkup/, "row
     e: { folded: [], informal: 5.6, turnout: 90.7, p: {} }, F: "primary", FACETS: { primary: { cols: (p) => p } },
     ORDER: [], FOLD_NAME: {}, esc: String,
   });
-  assert.equal(electionNote.castText, "5.6% informal, from 90.7% turnout", "the desktop election note is concise");
-  assert.equal(electionNote.castShort, "5.6% informal, from a turnout of 90.7%", "the existing phone wording stays put");
+  assert.equal(electionNote.castShort, "5.6% informal, from 90.7% turnout", "the desktop election note is concise");
+  assert.equal(electionNote.castText, "5.6% informal, from a turnout of 90.7%", "the existing phone wording stays put");
 }
 const D = JSON.parse(fs.readFileSync(path.join(ROOT, ".build/newtracker/assets/dawn-polls.json"), "utf8"));
 const byKey = Object.fromEntries(D.polls.map((p) => [p.k, p]));
@@ -152,7 +152,16 @@ try {
   const historyNote = await page.$eval(october2004, (row) => row.nextElementSibling.textContent);
   assert.match(historyNote, /Printed fieldwork window: 2004-10-01–2004-10-03\./);
   assert.doesNotMatch(historyNote, /just as much chance|\bnull\b/, "the opened ledger carries the clean source note");
+  await page.select("#cycle", "2022");
+  await page.waitForSelector(".ref-ledger .basis-short");
+  const desktopElectionNote = await page.$eval(".ref-ledger .basis", (el) => ({
+    short: el.querySelector(".basis-short").textContent.trim(), long: el.querySelector(".basis-long").textContent.trim(),
+    shortDisplay: getComputedStyle(el.querySelector(".basis-short")).display, longDisplay: getComputedStyle(el.querySelector(".basis-long")).display,
+  }));
+  assert.deepEqual(desktopElectionNote, { short: "5.6% informal, from 90.7% turnout", long: "5.6% informal, from a turnout of 90.7%", shortDisplay: "block", longDisplay: "none" }, "the rendered desktop row uses the concise turnout wording");
   await page.setViewport({ width: 320, height: 900 });
+  await page.select("#cycle", "2001");
+  await page.waitForSelector(october2004);
   assert.equal(await page.$eval(october2004, (row) => row.querySelector(".short-sample").textContent), ",\u2002Unreported", "the real phone row also names the unreported sample");
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "the unreported sample label causes no phone overflow");
   assert.deepEqual(errors, [], "no page errors");
