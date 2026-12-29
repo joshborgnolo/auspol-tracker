@@ -429,9 +429,15 @@ try {
   assert.deepEqual(await tickedHouses(), [""], "all pollsters clears the set and becomes the selected option");
   await page.click('#house-pop [data-value="Roy Morgan"]');
   await page.click('#house-pop [data-value="Roy Morgan (SMS)"]');
+  await page.click('#house-pop [data-value="Roy Morgan (pooled)"]');
   assert.equal(await page.$eval("#house", (s) => s.closest(".pick").querySelector(".fd-text").textContent), "Roy Morgan+", "selected series of the one firm collapse to firm-plus in the trigger");
   await page.setViewport({ width: 390, height: 850 });
   assert.equal(await page.$eval("#house", (s) => s.closest(".pick").querySelector(".fd-text").textContent), "Roy Morgan+", "the compact phone trigger uses firm-plus rather than a pollster count");
+  await page.setViewport({ width: 1280, height: 850 });
+  await page.click('#house-pop [data-value="YouGov"]');
+  assert.equal(await page.$eval("#house", (s) => s.closest(".pick").querySelector(".fd-text").textContent), "Roy Morgan+, YouGov", "the full summary names each selected firm once");
+  await page.setViewport({ width: 390, height: 850 });
+  assert.equal(await page.evaluate(() => pollsterPhraseShort([...document.querySelector("#house").options].map((o) => ({ value: o.value, label: o.textContent, short: o.dataset.short })))), "2 pollsters", "the compact summary counts firms rather than four selected series");
   await page.setViewport({ width: 1280, height: 850 });
   await page.click('#house-pop [data-value=""]');
   await openHouses();

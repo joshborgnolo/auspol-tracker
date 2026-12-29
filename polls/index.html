@@ -3066,18 +3066,28 @@ fillCycles();
 const cycleFilter=filterSelect({select:cycleSelect,label:"Election cycle",root:$('#cycle-pick'),summary:cyclePhrase});
 cycleSelect.addEventListener('change',()=>chooseCycle(cycleSelect.value));
 
-function pollsterFirmPlus(picked){
-  if(picked.length<2)return '';
-  const firms=[...new Set(picked.map(o=>o.value.replace(/ \((?:pooled|MRP|SMS|exit)\)$/,'')))];
-  return firms.length===1?firms[0]+'+':'';
+function pollsterGroups(picked){
+  const firms=new Map();
+  for(const o of picked){
+    const firm=o.value.replace(/ \((?:pooled|MRP|SMS|exit)\)$/,'');
+    if(!firms.has(firm))firms.set(firm,[]);
+    firms.get(firm).push(o);
+  }
+  return [...firms].map(([firm,series])=>({option:series[0],count:series.length,label:series.length>1?firm+'+':(series[0].label||'').replace(/; [^)]*(?=\))/g,'')}));
 }
 function pollsterPhrase(shown){
-  const picked=shown.filter(o=>HOUSE_SEL.has(o.value)),labels=picked.length?picked:[shown[0]];
-  return pollsterFirmPlus(picked)||labels.filter(Boolean).map(o=>(o.label||'').replace(/; [^)]*(?=\))/g,'')).join(', ');
+  const picked=shown.filter(o=>HOUSE_SEL.has(o.value));
+  if(!picked.length)return ((shown[0]?.label)||'').replace(/; [^)]*(?=\))/g,'');
+  return pollsterGroups(picked).map(g=>g.label).join(', ');
+}
+function pollsterPhraseShort(shown){
+  const picked=shown.filter(o=>HOUSE_SEL.has(o.value)),groups=pollsterGroups(picked);
+  if(groups.length>1)return groups.length+' pollsters';
+  const group=groups[0];
+  return group?(group.count>1?group.label:(group.option.short||'')):'';
 }
 const pollsterOptions=()=>[...sel.options].map(o=>({value:o.value,label:o.textContent,short:o.dataset.short,data:o.dataset.nest?{nest:o.dataset.nest}:null}));
-const houseFilter=filterSelect({select:sel,label:"Pollster",multiple:true,selected:()=>HOUSE_SEL,summary:pollsterPhrase,options:pollsterOptions,
-  summaryShort:shown=>pollsterFirmPlus(shown.filter(o=>HOUSE_SEL.has(o.value)))||(HOUSE_SEL.size>1?HOUSE_SEL.size+' pollsters':(shown.find(o=>HOUSE_SEL.has(o.value))?.short||'')),
+const houseFilter=filterSelect({select:sel,label:"Pollster",multiple:true,selected:()=>HOUSE_SEL,summary:pollsterPhrase,summaryShort:pollsterPhraseShort,options:pollsterOptions,
   onPick:h=>{
     if(!h)HOUSE_SEL.clear();else if(HOUSE_SEL.has(h))HOUSE_SEL.delete(h);else HOUSE_SEL.add(h);
     sel.value=[...HOUSE_SEL].at(-1)||'';
