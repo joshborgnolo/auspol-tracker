@@ -1377,9 +1377,25 @@ function cycleForYearQuery(value){
   return shared&&(CYCLE==='current'||HISTORY.length)&&!searched(FACETS[F].rows(),searchTerms(value)).length?'all':null;
 }
 const termHit=(term,p,hay)=>yearRangeHit(term,p)??sampleHit(term,p)??hay().includes(term);
+function missingForQuery(phrase,p){
+  switch(phrase){
+    case 'null client':return p.c==null;
+    case 'null sample':
+    case 'null n':return facetSample(p).sample==null;
+    case 'null effective sample':
+    case 'null eff n':
+    case 'null eff. n':return facetSample(p).sampleEff==null;
+    case 'null fieldwork dates':
+    case 'null fieldwork date':
+      if(p.period&&!p.iss?.date&&p.iss?.family!=='aes')return !p.period.label||/^Published /.test(p.period.label);
+      return !fieldDate(p);
+    case 'null publication date':return !p.pub&&!/^Published /.test(p.period?.label||'');
+  }
+}
 const searched=(rows,terms)=>{
   const phrase=terms.join(' ');
-  if(phrase==='no client'||phrase==='null client')return rows.filter(p=>phrase==='no client'?p.nc===1:p.c==null);
+  if(phrase==='no client')return rows.filter(p=>p.nc===1);
+  if(phrase.startsWith('null '))return rows.filter(p=>missingForQuery(phrase,p));
   return rows.filter(p=>terms.every(term=>termHit(term,p,()=>hayOf(p))));
 };
 function undecided(p){

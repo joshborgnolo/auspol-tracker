@@ -55,9 +55,24 @@ assert.equal(hit("1,02", { n: 102 }, ""), false, "and never reads as the number 
 assert.equal(hit("yougov", poll, "yougov 28 jul"), true, "words search as before");
 assert.equal(hit("1,000", { n: "1000" }), true, "a sample stored as text still compares as a number");
 
+const nullStart = template.indexOf("function missingForQuery("), nullEnd = template.indexOf("\nfunction undecided(", nullStart);
+assert.ok(nullStart >= 0 && nullEnd > nullStart, "the null-state search helpers are findable");
+const nullContext = vm.createContext({
+  facetSample: (p) => ({ sample: p.n, sampleEff: p.se }),
+  fieldDate: (p) => p.conf ? (p.fieldEnd || p.month || "") : p.tbc ? "" : p.d,
+});
+vm.runInContext(template.slice(nullStart, nullEnd) + "\nthis.searched = searched;", nullContext);
+const present = { n: 1200, se: 900, d: "2026-12-01", pub: "2026-12-02" }, missing = { n: null, se: null, tbc: true, pub: null };
+const nullMatches = (query, rows = [present, missing]) => Array.from(vm.runInContext(`searched(${JSON.stringify(rows)}, ${JSON.stringify(query.split(" "))}).map(p=>p.n)`, nullContext));
+for (const query of ["null sample", "null n", "null effective sample", "null eff n", "null eff. n", "null fieldwork dates", "null fieldwork date", "null publication date"])
+  assert.deepEqual(nullMatches(query), [null], `"${query}" finds the missing state, not a populated row`);
+const publishedPeriod = { ...present, period: { label: "Published 2025-05-02" } };
+assert.deepEqual(nullMatches("null fieldwork dates", [publishedPeriod]), [1200], "a publication-only period has no fieldwork dates");
+assert.deepEqual(nullMatches("null publication date", [publishedPeriod]), [], "a publication-only period's publication date is not null");
+
 // In the page, against the built data
 const D = JSON.parse(fs.readFileSync(path.join(ROOT, ".build/newtracker/assets/dawn-polls.json"), "utf8"));
-const hasPrimary = (p) => p.p && Object.keys(p.p).length;
+const hasPrimary = (p) => p.p && Object.values(p.p).some((v) => v != null);
 const target = D.polls.find((p) => hasPrimary(p) && p.se >= 1000) || D.polls.find((p) => hasPrimary(p) && p.n >= 1000);
 assert.ok(target, "the archive holds a poll with a four-figure sample");
 const num = target.se != null && target.se >= 1000 ? target.se : target.n;
@@ -108,6 +123,11 @@ try {
     assert(expectedClients.length > 0, `"${query}" has a current-row fixture`);
     assert.deepEqual(await search(query), expectedClients, `"${query}" finds exactly the rows whose client state it names`);
   }
+  const effectiveSample = (p) => p.sampleBases?.primary ? p.sampleBases.primary.sampleEff : p.se;
+  const expectedNoEff = D.polls.filter((p) => hasPrimary(p) && effectiveSample(p) == null).map((p) => p.k).sort();
+  assert(expectedNoEff.length > 0, "the current rows include a null effective sample");
+  for (const query of ["null effective sample", "null eff n", "null eff. n"])
+    assert.deepEqual(await search(query), expectedNoEff, `"${query}" finds every row without an effective sample`);
   assert.deepEqual(errors, [], "searching throws nothing");
 } finally {
   await browser.close();
