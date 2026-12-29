@@ -1404,7 +1404,7 @@ const searched=(rows,terms)=>{
   return rows.filter(p=>terms.every(term=>termHit(term,p,()=>hayOf(p))));
 };
 function undecided(p){
-  if(p.h==='AES')return 'Informal/non-voter share unreported, excluded';
+  if(p.h==='AES')return 'Informal- and non-voting share unreported, excluded';
   if(p.u?.label==='TBC')return 'TBC';
   if(p.u?.label==='not allowed'||p.b==='F')return /^Resolve(?: \(|$)/.test(p.h||'')?'0%, forced choice':'Forced choice';
   if(!p.u)return p.b==='D'?'Share unreported, excluded':'Unreported';
@@ -1413,7 +1413,7 @@ function undecided(p){
 }
 /* the same, read on its own (phones, where no column heading names it, and the opened poll) */
 function undecidedPhrase(p){
-  if(p.h==='AES')return 'Informal and non-voter share unreported, excluded';
+  if(p.h==='AES')return 'Informal- and non-voting share unreported, excluded';
   if(p.u?.label==='TBC')return 'Undecided TBC';
   if(p.u?.label==='not allowed'||p.b==='F')return 'No undecided (choice forced)';
   if(!p.u)return p.b==='D'?'Undecided excluded, share unreported':'Undecided share unreported';
