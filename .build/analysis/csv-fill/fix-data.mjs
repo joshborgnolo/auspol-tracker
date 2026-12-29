@@ -11,12 +11,13 @@ const count = (k, by = 1) => { n[k] = (n[k] || 0) + by; };
 /* 1. The doubled Morgan face-to-face copies are held out by data/morgan-f2f-quarantine.json. */
 
 /* 2. RedBridge/Accent's key-seat track waves polled 20 marginal electorates, not the
-   nation (accent-research.com project pages); JWS's 2013 pair polled 54 marginal seats. */
+   nation (accent-research.com project pages); JWS's 2013 pair polled 54 marginal seats.
+   Since 30 December 2026 the past terms list them again, marked with cycleScope, so only an unmarked row goes. */
 const SEAT_WAVES = ["2025-02-11", "2025-02-25", "2025-04-15"];
 const seatPoll = (firm, date) => /^RedBridge/.test(firm) && SEAT_WAVES.includes(date);
 for (const group of [D.cyclePolls, D.cycleApproval]) {
   for (const [y, rows] of Object.entries(group)) {
-    const keep = rows.filter((p) => !seatPoll(p.firm, p.date));
+    const keep = rows.filter((p) => p.cycleScope || !seatPoll(p.firm, p.date));
     count("seat-poll rows removed from the cycles", rows.length - keep.length);
     group[y] = keep;
   }

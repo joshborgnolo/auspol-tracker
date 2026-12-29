@@ -713,7 +713,7 @@ function mapHistory(source,cycle){
         i:p.imp_alp??null,t:plus?(p.tppRb?p.tppRb[0]:Math.round(p.tpp_alp/(p.tpp_alp+p.tpp_lnp)*1000)/10):(p.tpp_alp??null),...(plus?{tr:[p.tpp_alp,p.tpp_lnp],...(p.firm==='Essential'?{}:{trn:'2PP (undecided kept in)'})}:{}),y:null,
         ...((lean.lnp||lean.imp)?{yd:{lnp:lean.lnp,imp:lean.imp}}:{}),
         start:p.dateStart||null,historyNote:[p.sampleEffNote,p.sourceNote||((src.notes||{})[p.firm]||null)].filter(Boolean).join(' '),cycle:cycleYear,
-        ...(p.noAggWhy?{na:p.noAggWhy}:{}),...(fin?{fin:1}:{})});
+        ...(p.noAggWhy?{na:p.noAggWhy}:{}),...(p.scope?{sc:p.scope}:{}),...(fin?{fin:1}:{})});
     }
     /* a house's quarterly releases, each already one whole row */
     for(const q of src.quarterlies||[]){
@@ -1340,7 +1340,7 @@ function hayOf(p){
   const dates=[fieldDate(p),p.pub].filter(Boolean).map(date=>[date,monthLabel(date.slice(0,7)),date.length>=10?fdate(date):''].join(' '));
   const series=seriesOf(p);
   /* a renamed house's other names find it; a brand's (Newspoll's) firm names find only the waves that firm ran */
-  return [nameOf(p),printedAs(p),...[p.h,series.name,...(series.brand?[]:series.of)].filter(h=>!/Gallup|second series/.test(h)),runBy(p)||'',p.c||'',p.o||'',p.fin?'final poll':'',p.nc===1?'no client':p.c==null?'client not stated':'',p.f||'',...dates,effTxt(p),p.seats&&p.seats.p?'seats seat projection mrp':'',FACETS[F].hay(p)].join(' ').toLowerCase().replace(/[–—]/g,'-');
+  return [nameOf(p),printedAs(p),...[p.h,series.name,...(series.brand?[]:series.of)].filter(h=>!/Gallup|second series/.test(h)),runBy(p)||'',p.c||'',p.o||'',p.fin?'final poll':'',p.nc===1?'no client':p.c==null?'client not stated':'',p.sc||'',p.f||'',...dates,effTxt(p),p.seats&&p.seats.p?'seats seat projection mrp':'',FACETS[F].hay(p)].join(' ').toLowerCase().replace(/[–—]/g,'-');
 }
 /* the query, split into terms. The table prints a fieldwork range with an en dash ("21–25 Jun") and readers type
    a hyphen: every dash in the haystack and the query reads as a hyphen, and a dash with spaces on both sides closes
@@ -1622,7 +1622,7 @@ function seatChart(p){
 const finalTag=cls=>`<span class="fin${cls?' '+cls:''}" title="This pollster’s last poll before the election" aria-hidden="true">Final</span>`;
 function rowMarkup(p,colCount,family,parties){
   const id=esc((family?family.id+'-':'')+p.k),key=esc(p.k),house=esc(nameOf(p)),dates=dateCells(p),sample=sampleMarkup(p),sampleNow=facetSample(p);
-  const flag=/Tasmanian voters only/i.test(p.na||'')?'Tasmania only':p.h==='AES'&&p.na?'Recalled formal House first preferences, outside aggregate':p.na?'Outside aggregate':'';
+  const flag=p.sc?esc(p.sc):/Tasmanian voters only/i.test(p.na||'')?'Tasmania only':p.h==='AES'&&p.na?'Recalled formal House first preferences, outside aggregate':p.na?'Outside aggregate':'';
   /* the client; for Newspoll the firm that ran the wave (owner's call, 20 Dec 2026: one brand, its firm by row). How a
      poll was taken, while Roy Morgan ran telephone and face-to-face polls side by side, goes with the sample: under the
      pollster's name it read as the client (Josh, 29 Dec 2026) */

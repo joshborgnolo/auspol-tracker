@@ -2,6 +2,7 @@
 import { writeAtomic } from "../atomic-write.mjs";
 import { FLOW_3CNR, FLOW_LEF, FLOW_ERAS, FP_ON, FP_ON_BAND } from "../newtracker/flows.mjs";
 import { steady } from "../steady-json.mjs";
+import { outOfNationalScope } from "../cycle-scope.mjs";
 import {
   SAMPLE_NOT_STATED, JUR, FLOW, DATA_ASSET, CYCLE_SOURCE_ASSET, ONEOFFS_ASSET, GROUP_HIST_ASSET, ISSUES_HIST_ASSET, ELECTIONS, cyclePolls,
   MN, MNF, r1, ELECTION, MONTHS,
@@ -144,7 +145,7 @@ window.AUSPOL = (function () {
       const v = Object.entries(cyclePolls).map(([cy, ps]) => {
         const e = ELECTIONS["e" + cy];
         if (!e || +cy < lo || +cy > hi) return null;
-        const pre = ps.filter((p) => p.date < e.date && p.tpp_alp != null && (Date.parse(e.date) - Date.parse(p.date)) / 864e5 <= 60)
+        const pre = ps.filter((p) => p.date < e.date && p.tpp_alp != null && !outOfNationalScope(p) && (Date.parse(e.date) - Date.parse(p.date)) / 864e5 <= 60)
           .sort((a, b) => (a.date < b.date ? -1 : 1));
         const last = pre[pre.length - 1];
         return last ? { tpp: Math.abs(last.tpp_alp - e.tpp_alp), prim: Math.abs(last.alp - e.alp) } : null;

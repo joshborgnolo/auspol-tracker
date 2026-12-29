@@ -47,9 +47,9 @@ const html = fs.readFileSync(".build/dawn/template-polls.html", "utf8");
 const mapper = html.slice(html.indexOf("const WAVE_META="), html.indexOf("const archiveRows="));
 const rows = vm.runInNewContext(`const PK=['alp','lnp','onp','grn','oth'],MONF=[],cycleSourceYear=id=>id,FINALS=new Set(),fday=iso=>Number(iso.slice(8,10))+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][Number(iso.slice(5,7))-1];${mapper};mapHistory(${JSON.stringify(cycleSource)},'all')`);
 const gallupRows = rows.filter((p) => p.d >= "1943-01-01" && p.d <= "1955-12-31");
-assert.equal(gallupRows.length, 58);
+assert.equal(gallupRows.length, 60);
 for (const row of gallupRows) {
   assert((row.links || []).some((l) => /^https:\/\/trove\.nla\.gov\.au\/newspaper\/article\/\d+$/.test(l.href)), `${row.k}: original Trove article link`);
   assert(!(row.links || []).some((l) => /auspoltracker\.com\/(?:data|downloads)\//.test(l.href)), `${row.k}: no link to a scan the site doesn't publish`);
 }
-console.log("PASS: all 58 Gallup rows, 1943–55, link to their original Trove articles; 47 evidence enrichments verified");
+console.log("PASS: all 60 Gallup rows, 1943–55, link to their original Trove articles; 47 evidence enrichments verified");

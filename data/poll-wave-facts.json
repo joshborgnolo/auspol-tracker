@@ -13575,9 +13575,21 @@
     },
     {
       "house": "JWS",
+      "end": "2013-01-17",
+      "field": "mode",
+      "value": "Automated telephone"
+    },
+    {
+      "house": "JWS",
       "end": "2013-03-25",
       "field": "published",
       "value": "2013-03-28"
+    },
+    {
+      "house": "JWS",
+      "end": "2013-03-27",
+      "field": "mode",
+      "value": "Automated telephone"
     },
     {
       "house": "Lonergan",
@@ -33364,6 +33376,12 @@
     {
       "house": "RedBridge/Accent",
       "end": "2025-02-11",
+      "field": "mode",
+      "value": "Online"
+    },
+    {
+      "house": "RedBridge/Accent",
+      "end": "2025-02-11",
       "field": "sample",
       "value": 1002
     },
@@ -33390,6 +33408,12 @@
       "end": "2025-02-25",
       "field": "method_url",
       "value": "https://www.accent-research.com/projects/federal-election-key-seat-campaign-track%3A-wave-2--"
+    },
+    {
+      "house": "RedBridge/Accent",
+      "end": "2025-02-25",
+      "field": "mode",
+      "value": "Online"
     },
     {
       "house": "RedBridge/Accent",
@@ -33471,6 +33495,96 @@
     },
     {
       "house": "RedBridge/Accent",
+      "end": "2025-04-09",
+      "field": "client",
+      "value": "News Corp"
+    },
+    {
+      "house": "RedBridge/Accent",
+      "end": "2025-04-09",
+      "field": "method_url",
+      "value": "https://www.accent-research.com/projects/federal-election-key-seat-campaign-track-wave-three"
+    },
+    {
+      "house": "RedBridge/Accent",
+      "end": "2025-04-09",
+      "field": "mode",
+      "value": "Online"
+    },
+    {
+      "house": "RedBridge/Accent",
+      "end": "2025-04-09",
+      "field": "sampling",
+      "value": "Quota sample from an online panel"
+    },
+    {
+      "house": "RedBridge/Accent",
+      "end": "2025-04-09",
+      "field": "weighting",
+      "value": "Weighted on age, gender, education, religion, and location (multilevel calibration)"
+    },
+    {
+      "house": "RedBridge/Accent",
+      "end": "2025-04-15",
+      "field": "client",
+      "value": "News Corp"
+    },
+    {
+      "house": "RedBridge/Accent",
+      "end": "2025-04-15",
+      "field": "method_url",
+      "value": "https://www.accent-research.com/projects/federal-election-key-seat-campaign-track-wave-four"
+    },
+    {
+      "house": "RedBridge/Accent",
+      "end": "2025-04-15",
+      "field": "mode",
+      "value": "Online"
+    },
+    {
+      "house": "RedBridge/Accent",
+      "end": "2025-04-15",
+      "field": "sampling",
+      "value": "Quota sample from an online panel"
+    },
+    {
+      "house": "RedBridge/Accent",
+      "end": "2025-04-15",
+      "field": "weighting",
+      "value": "Weighted on age, gender, education, religion, and location (multilevel calibration)"
+    },
+    {
+      "house": "RedBridge/Accent",
+      "end": "2025-04-22",
+      "field": "client",
+      "value": "News Corp"
+    },
+    {
+      "house": "RedBridge/Accent",
+      "end": "2025-04-22",
+      "field": "method_url",
+      "value": "https://www.accent-research.com/projects/federal-election-key-seat-campaign-track-wave-five"
+    },
+    {
+      "house": "RedBridge/Accent",
+      "end": "2025-04-22",
+      "field": "mode",
+      "value": "Online"
+    },
+    {
+      "house": "RedBridge/Accent",
+      "end": "2025-04-22",
+      "field": "sampling",
+      "value": "Quota sample from an online panel"
+    },
+    {
+      "house": "RedBridge/Accent",
+      "end": "2025-04-22",
+      "field": "weighting",
+      "value": "Weighted on age, gender, education, religion, and location (multilevel calibration)"
+    },
+    {
+      "house": "RedBridge/Accent",
       "end": "2025-04-29",
       "field": "client",
       "value": "News Corp"
@@ -33480,6 +33594,36 @@
       "end": "2025-04-29",
       "field": "published",
       "value": "2025-04-30"
+    },
+    {
+      "house": "RedBridge/Accent",
+      "end": "2025-04-30",
+      "field": "client",
+      "value": "News Corp"
+    },
+    {
+      "house": "RedBridge/Accent",
+      "end": "2025-04-30",
+      "field": "method_url",
+      "value": "https://www.accent-research.com/projects/federal-election-key-seat-campaign-track-wave-six"
+    },
+    {
+      "house": "RedBridge/Accent",
+      "end": "2025-04-30",
+      "field": "mode",
+      "value": "Online"
+    },
+    {
+      "house": "RedBridge/Accent",
+      "end": "2025-04-30",
+      "field": "sampling",
+      "value": "Quota sample from an online panel"
+    },
+    {
+      "house": "RedBridge/Accent",
+      "end": "2025-04-30",
+      "field": "weighting",
+      "value": "Weighted on age, gender, education, religion, and location (multilevel calibration)"
     },
     {
       "house": "RedBridge/Accent (MRP)",
@@ -36324,6 +36468,12 @@
       "end": "1987-05-31",
       "field": "start",
       "value": "1987-05-23"
+    },
+    {
+      "house": "Saulwick",
+      "end": "1987-06-11",
+      "field": "mode",
+      "value": "Telephone"
     },
     {
       "house": "Saulwick",

@@ -1207,27 +1207,6 @@
     },
     {
       "year": 1983,
-      "firm": "ANOP",
-      "mode": null,
-      "modeTier": null,
-      "sampling": null,
-      "weighting": null,
-      "weightingTier": null,
-      "methodUrl": "https://auspoltracker.com/poll-articles/Polls_SMH_1983-03-04_page-2.pdf",
-      "evidence": "The Herald's 4 March 1983 'How the polls compare' table gives sample size and fieldwork dates but no interview mode, selection design or weighting for ANOP. The poll covers voters in the capital cities only. The Bulletin's 15 March post-election comparison instead prints ALP 51.5, L-NCP 42, Democrats 5 and Others 1.5 for ANOP on 27–28 February, while the Herald has 53.5, 40, 5.5 and 1. Those differing published figures are retained rather than averaged or silently reconciled.",
-      "sources": [
-        {
-          "url": "https://auspoltracker.com/poll-articles/Polls_SMH_1983-03-04_page-2.pdf",
-          "label": "Herald, 4 Mar 1983"
-        },
-        {
-          "url": "https://nla.gov.au/nla.obj-1604878659",
-          "label": "Bulletin, 15 Mar 1983 (post-election comparison)"
-        }
-      ]
-    },
-    {
-      "year": 1983,
       "firm": "McNair Anderson",
       "mode": "Telephone",
       "modeTier": "stated",

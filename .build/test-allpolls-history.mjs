@@ -53,7 +53,7 @@ assert.equal(selectedJws.published, "2010-08-18");
 assert.equal(selectedJws.sampleBase, "D");
 assert.equal(selectedJws.tpp_alp ?? null, null);
 assert.equal(selectedJws.imp_alp ?? null, null, "no national implied 2PP is invented from the 54 selected seats");
-assert.match(selectedJws.sourceNote, /not an unqualified national poll/);
+assert.match(selectedJws.sourceNote, /not a national poll/);
 const { outOfNationalScope } = await import("./cycle-scope.mjs");
 assert.equal(outOfNationalScope(selectedJws), true, "the model/estimator shared guard recognises a selected-seat aggregate");
 

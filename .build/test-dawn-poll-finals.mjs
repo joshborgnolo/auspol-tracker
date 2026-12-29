@@ -40,14 +40,14 @@ const lines = (el) => { const cs = getComputedStyle(el); return Math.round(el.ge
 try {
   const page = await open({ width: 1280, height: 900 });
   const finals = JSON.parse(fs.readFileSync(path.join(ROOT, "polls/index.html"), "utf8").match(/"finals":(\[[^\]]*\])/)[1]);
-  assert.equal(finals.length, 104, "every past election's final polls are named, 104 from 1943 to 2025");
+  assert.equal(finals.length, 103, "every past election's final polls are named, 103 from 1943 to 2025");
   assert.equal(await page.$$eval("#list .fin", (t) => t.length), 0, "this term has no final poll yet");
 
   /* 2025: the ten final polls, each tagged once beside its dates; DemosAU's earlier poll of the same days is not */
   await choose(page, "2022");
   const tagged = await page.$$eval("#list tr.poll", (rows) => rows.filter((r) => r.querySelector("td.date .fin")).map((r) => r.dataset.poll));
   assert.equal(tagged.length, 10, "the 2025 term tags its ten final polls: " + tagged.join(", "));
-  for (const k of ["2022|Roy Morgan|2025-05-02|345", "2022|DemosAU|2025-04-30|340", "2022|Ipsos|2025-05-01|342"]) assert.ok(tagged.includes(k), k + " is a final poll");
+  for (const k of ["2022|Roy Morgan|2025-05-02|", "2022|DemosAU|2025-04-30|", "2022|Ipsos|2025-05-01|"]) assert.ok(tagged.some((t) => t.startsWith(k)), k + " is a final poll");
   assert.ok(!tagged.some((k) => k.startsWith("2022|DemosAU|2025-04-29")), "DemosAU's 27–29 April poll is not its final");
   const flagged = await page.$$eval("#list .flag", (f) => f.map((x) => x.textContent).filter((t) => /final/i.test(t)));
   assert.deepEqual(flagged, [], "no final poll is named on the flag's line");

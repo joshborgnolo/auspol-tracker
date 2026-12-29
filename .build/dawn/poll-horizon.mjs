@@ -24,6 +24,7 @@
    from polling day outward, never as month-by-month claims.
    FROM = 1972: before it the record holds one pollster (Morgan Gallup) every
    few months, often one poll in a window. */
+import { outOfNationalScope } from "../cycle-scope.mjs";
 import { FLOW_LEF, FLOW_ERAS, impliedLefAlp2pp, impliedEraAlp2pp } from "../newtracker/flows.mjs";
 
 export const FROM = 1972, MAX_M = 24, WIN = 1, DAY = 86400000, MONTH = 30.44;
@@ -73,7 +74,7 @@ export function pollHorizon(P) {
     const ps = [];
     for (const p of P.cyclePolls[y]) {
       const t = Date.parse(p.date);
-      if (!(t > P0 && t < E) || p.firm === "Election Result") continue;
+      if (!(t > P0 && t < E) || p.firm === "Election Result" || outOfNationalScope(p)) continue;
       const v = imp(p);
       if (v != null && isFinite(v)) ps.push({ mo: (E - t) / DAY / MONTH, v });
     }

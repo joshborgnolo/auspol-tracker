@@ -352,7 +352,7 @@
       "published": "1975-04-19",
       "seen": "first in a new series: 2,000 voters in Canberra, six capital cities and Newcastle (78 metropolitan electorates); Labor 46.8 raw / 48.7 allocated vs L/NCP 44.2 raw (Age 19 Apr 1975 p1, 'Labor loses support in the cities'); readings partly cut off",
       "why": "capital-city-only sample, not a national poll; figures not fully legible",
-      "status": "not filed"
+      "status": "filed 30 December 2026 as a poll of part of the country (imports/bootstrap-scoped-polls.mjs)"
     },
     {
       "year": 1975,
@@ -382,7 +382,7 @@
       "year": 1975,
       "house": "Saulwick (The Age Poll, capital cities)",
       "seen": "the 10 Dec 1975 table's capitals block prints April, June, Aug, Oct (n 2,000), Nov and Dec 1975 capital-city columns; not national, not filed",
-      "status": "noted"
+      "status": "filed 30 December 2026 as a poll of part of the country (imports/bootstrap-scoped-polls.mjs)"
     },
     {
       "year": "1982-83",
@@ -407,7 +407,7 @@
       "house": "Herald Survey",
       "seen": "SMH 12 Jun 1987 p1 and p9: a special telephone Herald Survey of 600 registered voters in NSW and Victoria on 11 Jun 1987 (Labor 42, Liberals 32, Nationals 4, Democrats 2, others 1, undecided 19), about the Liberal tax policy",
       "why": "two-State sample with undecideds left in, not a national wave",
-      "status": "not filed"
+      "status": "filed 30 December 2026 as a poll of part of the country (imports/bootstrap-scoped-polls.mjs)"
     },
     {
       "year": 1987,
@@ -426,14 +426,14 @@
       "house": "Saulwick (The Age Poll, marginal seats)",
       "seen": "Age 4 May 1974 p1: marginal-seat Age Poll (25 marginal electorates, five States) L-CP 46.7, ALP 44.7; Age 16 May 1974 p1 ('Poll shows Labor set for victory'): 25 marginals interviewed 11-12 May, n 2,000, ALP 50.5 raw (52.2 allocated), L-CP 40.6/42.0, DLP 2.6/2.7, AP 2.0/2.1",
       "why": "marginal-seat samples, not national",
-      "status": "not filed"
+      "status": "filed 30 December 2026 as a poll of part of the country (imports/bootstrap-scoped-polls.mjs)"
     },
     {
       "year": 1972,
       "house": "Herald Survey (SMH)",
       "seen": "SMH 2 Dec 1972 p1: final Herald Survey taken Wed 29 Nov, 2,000 voters in 25 marginal seats, a 3.5 point increase in the ALP vote since 1969; Gallup 'taken last weekend' also favoured Labor (report SMH 2 Dec p10, scan unreadable on first view)",
       "why": "marginal-seat sample; Gallup final needs the page read",
-      "status": "open: read SMH 2 Dec 1972 p10 and Age 1 Dec 1972 p25"
+      "status": "filed 30 December 2026 as a poll of part of the country (imports/bootstrap-scoped-polls.mjs)"
     },
     {
       "year": 1984,
@@ -607,7 +607,8 @@
       "house": "Age Poll (Saulwick)",
       "seen": "Apr 1975 and 25-26 Oct 1975 waves; Jul 1975 popularity only",
       "source": "The Age 19 Apr 1975 p1 (id 121972573); The Age 5 Nov 1975",
-      "why": "Capital cities (plus Newcastle) only, not national, so not filed. No national Age Poll vote wave found between Jul 1975 and the Dec election poll; the Dec 1975 pages need a user download. Jul 1975 popularity only: Fraser 34, Whitlam 33, Anthony 28."
+      "why": "Capital cities (plus Newcastle) only, not national, so not filed. No national Age Poll vote wave found between Jul 1975 and the Dec election poll; the Dec 1975 pages need a user download. Jul 1975 popularity only: Fraser 34, Whitlam 33, Anthony 28.",
+      "status": "filed 30 December 2026 as a poll of part of the country (imports/bootstrap-scoped-polls.mjs)"
     },
     {
       "house": "Age Poll (Saulwick), Oct 1982 to Feb 1983",

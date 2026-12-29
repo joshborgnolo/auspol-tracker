@@ -92,6 +92,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", ".
 const D = JSON.parse(execSync("git show HEAD:data/polls.json", { cwd: ROOT, maxBuffer: 1 << 28 }).toString("utf8"));
 
 import { HOUSE_RENAMES } from "./house-renames.mjs";
+import { outOfNationalScope } from "../cycle-scope.mjs";
 const ACC_CANON = {
   "Morgan": "Roy Morgan", "Newspoll-YouGov": "Newspoll",
   "Resolve Strategic": "Resolve", "Freshwater Strategy": "Freshwater",
@@ -207,7 +208,7 @@ function accRecord(before) {
     const eMs = new Date(e.date).getTime();
     const winDays = ACC_WINDOW_DAYS;
     const inWin = (D.cyclePolls[src] || []).filter((p) => {
-      if (p.firm === "Election" || /exit/i.test(p.firm) || p.tpp_alp == null) return false;
+      if (p.firm === "Election" || /exit/i.test(p.firm) || outOfNationalScope(p) || p.tpp_alp == null) return false;
       const d = ddays(eMs, new Date(p.date).getTime());
       return d >= 0 && d <= winDays;
     });
@@ -389,7 +390,7 @@ for (const name of Object.keys(ARMS)) {
   for (const src of CYCLE_SRCS) {
     const e = D.elections["e" + src];
     const rows = tppRows((D.cyclePolls[src] || [])
-      .filter((p) => p.firm !== "Election" && !/exit/i.test(p.firm) && !p.isElection && p.tpp_alp != null)
+      .filter((p) => p.firm !== "Election" && !/exit/i.test(p.firm) && !outOfNationalScope(p) && !p.isElection && p.tpp_alp != null)
       .map((p) => ({ ...p, firm: ACC_CANON[p.firm] || p.firm })));
     if (!rows.length) { recs.push({ src, n: 0 }); continue; }
     const he = houseEffectsFor(rows);

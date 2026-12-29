@@ -29,7 +29,7 @@ for (const [party, byFirm] of Object.entries(EL.parties))
     for (const c of cycles) {
       /* the final poll: this house's last row before polling day that scores this way */
       const day = raw.elections["e" + c.year].date;
-      const mine = raw.cyclePolls[c.year].filter((r) => (EL.canon[r.firm] || r.firm) === firm && r.date <= day && r.alp != null && r.lnp != null && !r.dateApprox)
+      const mine = raw.cyclePolls[c.year].filter((r) => (EL.canon[r.firm] || r.firm) === firm && r.date <= day && r.alp != null && r.lnp != null && !r.dateApprox && !r.cycleScope)
         .sort((a, b) => a.date.localeCompare(b.date));
       const r = mine[mine.length - 1];
       assert.ok(r, `${firm} ${c.year}: no final poll`);

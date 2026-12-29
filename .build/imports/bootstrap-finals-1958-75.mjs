@@ -5,7 +5,7 @@
    Gallup's 1958 and 1963 finals are printed outright in Roy Morgan's December 1975 papers, as is McNair Anderson's 1975 one.
    For the other three no source read gives a fieldwork day, so they carry dateApprox "final": the last poll before that
    election, scored as such, its day shown as unknown. `date` is then only a place in the order, two days before the count.
-   The same table's marginal-seat (ASRB 1972, 1974) and capital-city (ANOP 1975) polls are not national, so not filed.
+   The same table's marginal-seat (ASRB 1972, 1974) and capital-city (ANOP 1975) polls are not national: see bootstrap-scoped-polls.mjs.
    Idempotent. node .build/imports/bootstrap-finals-1958-75.mjs [--apply] */
 import { readFileSync } from "node:fs";
 import { writeAtomic } from "../atomic-write.mjs";

@@ -30,6 +30,7 @@
 import path from "node:path";
 import { execSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
+import { outOfNationalScope } from "../cycle-scope.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 const D = JSON.parse(execSync("git show HEAD:data/polls.json", { cwd: ROOT, maxBuffer: 1 << 28 }).toString("utf8"));
@@ -103,7 +104,7 @@ const rms = (a) => Math.sqrt(mean(a.map((x) => x * x)));
 const f2 = (v) => (v >= 0 ? " " : "") + v.toFixed(2);
 const sg = (v) => (v >= 0 ? "+" : "") + v.toFixed(1);
 const firmOf = (p) => p.firm || p.pollster || "";
-const isPoll = (p) => !p.isElection && !/^(election|election result)$/i.test(firmOf(p)) && !/exit/i.test(firmOf(p));
+const isPoll = (p) => !p.isElection && !/^(election|election result)$/i.test(firmOf(p)) && !/exit/i.test(firmOf(p)) && !outOfNationalScope(p);
 
 const PARTIES = [["alp", "Labor"], ["lnp", "Coalition"], ["grn", "Greens"], ["onp", "One Nation"]];
 const ARMS = ["A0", "R", "S21", "S14", "L14"];

@@ -197,7 +197,9 @@ export function applyAdmissions({ apply = false } = {}) {
   // JWS is retained for the source ledger, excluded nationally downstream via
   // its cycleScope=selected-seat-54 guard. This is the best-supported handling
   // of a real 54-seat aggregate, not inserting a national-imputed 2PP.
-  const jwsNote = "Selected-seat aggregate (54 seats JWS judged possibly in play), not an unqualified national poll. NewsBank, The Australian 19 Aug 2010 (page 9): 28,000 respondents, interactive voice response (robopoll), age/gender weighting. The review reports individual-seat samples of 400, not an authorised 54×400 allocation or a 21,600 total. Do not invent a party 2PP, a measured response rate, a seat list or a client from this article.";
+  // what readers see. The review reports samples of 400 a seat, which don't add to the 28,000; it names no client and prints no
+  // two-party figure or response rate.
+  const jwsNote = "JWS made automated calls to 28,000 people in the 54 seats it judged might change hands, not a national poll. It weighted them by age and gender. The Australian reported it on 19 August 2010.";
   const jwsFacts = read("data/poll-wave-facts.json").waves.filter((r) => r.house === "JWS" && r.end === "2010-08-15");
   const jwsFact = (field) => jwsFacts.find((r) => r.field === field)?.value ?? null;
   if (jwsFact("base") !== "D" || jwsFact("published") !== "2010-08-18") {

@@ -55,7 +55,7 @@ const CANON = { "Morgan": "Roy Morgan", "Morgan (second series)": "Roy Morgan (s
 for (const c of DATA.primaries) {
   const day = Date.parse(elections["e" + c.year].date);
   for (const r of c.rows) {
-    const later = Object.values(cyclePolls).flat().filter((p) => (CANON[p.firm] || p.firm) === r.firm && !/exit/i.test(p.kind || "") && p.tpp_alp != null && Date.parse(p.date) > Date.parse(r.date) && Date.parse(p.date) <= day);
+    const later = Object.values(cyclePolls).flat().filter((p) => (CANON[p.firm] || p.firm) === r.firm && !p.cycleScope && !/exit/i.test(p.kind || "") && p.tpp_alp != null && Date.parse(p.date) > Date.parse(r.date) && Date.parse(p.date) <= day);
     eq(later.map((p) => p.date), [], `${c.year} ${r.firm}: no later poll of its own before the count`);
   }
 }

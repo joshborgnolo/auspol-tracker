@@ -19,6 +19,7 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { FLOW_LEF, impliedLefAlp2pp } from "./flows.mjs";
+import { outOfNationalScope } from "../cycle-scope.mjs";
 
 let fails = 0;
 const ok = (name, cond, extra = "") => {
@@ -80,7 +81,7 @@ const replayCycle = (src) => {
   const eMs = new Date(e.date).getTime();
   const winDays = ACC_WINDOW_DAYS;
   const inWindow = (cyclePolls[src] || []).filter((p) => {
-    if (p.firm === "Election" || /exit/i.test(p.firm)) return false;
+    if (p.firm === "Election" || /exit/i.test(p.firm) || outOfNationalScope(p)) return false;
     if (p.tpp_alp == null && p.primaryOnly !== true) return false;
     if (p.dateApprox && p.dateApprox !== "final") return false;
     const d = ddays(eMs, new Date(p.date).getTime());

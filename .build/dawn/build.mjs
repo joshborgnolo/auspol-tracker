@@ -47,6 +47,7 @@ import { pollTermFiles } from "./poll-term-files.mjs";
 import { referencedAssets } from "../asset-refs.mjs";
 import { DIRECTION_HOUSE_NOTES, TRUST_HOUSE_NOTES } from "../shared/mood-questions.mjs";
 import { CYC_EVENTS } from "../shared/past-events.mjs";
+import { pollScope } from "../cycle-scope.mjs";
 import { readShared, sharedFile } from "../shared/read.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -482,6 +483,7 @@ menuThemeSwitch(document.getElementById("menu"));})();
       .replace("/*{{ISSUECHARTJS}}*/", () => fs.readFileSync(path.join(HERE, "issue-charts.mjs"), "utf8").replaceAll("export function", "function"))
       .replace("/*{{POLLMETA}}*/", () => fs.readFileSync(path.join(HERE, "poll-meta.mjs"), "utf8").replaceAll("export function", "function"))
       .replace("/*{{POLLSTERLABEL}}*/", () => pollsterLabel.toString())
+      .replace("/*{{POLLSCOPE}}*/", () => pollScope.toString())
       .replace("{{PASTEVENTS}}", () => steady(past).replace(/</g, "\\u003c"))
       .replace("{{DATA}}", () => steady(PG).replace(/</g, "\\u003c"))
       .replace("/*{{STARS}}*/", () => fs.readFileSync(path.join(HERE, "stars.js"), "utf8").trim());

@@ -50,6 +50,7 @@ const D = JSON.parse(execSync("git show HEAD:data/polls.json", { cwd: ROOT, maxB
    mirror gen-data.mjs by hand — past-cycle canonicalisation has no shared
    home yet. */
 import { HOUSE_RENAMES } from "./house-renames.mjs";
+import { outOfNationalScope } from "../cycle-scope.mjs";
 const ACC_CANON = {
   "Morgan": "Roy Morgan", "Newspoll-YouGov": "Newspoll",
   "Resolve Strategic": "Resolve", "Freshwater Strategy": "Freshwater",
@@ -368,7 +369,7 @@ for (const [name, arm] of Object.entries(ARMS)) {
   for (const src of srcs) {
     const e = D.elections["e" + src];
     const rows = (D.cyclePolls[src] || [])
-      .filter((p) => p.firm !== "Election" && !/exit/i.test(p.firm) && !p.isElection && p.tpp_alp != null)
+      .filter((p) => p.firm !== "Election" && !/exit/i.test(p.firm) && !outOfNationalScope(p) && !p.isElection && p.tpp_alp != null)
       .map((p) => ({ ...p, firm: ACC_CANON[p.firm] || p.firm }));
     const trows = tppRowsFor(rowN, rows);
     if (!trows.length) { recs.push({ src, n: 0 }); continue; }

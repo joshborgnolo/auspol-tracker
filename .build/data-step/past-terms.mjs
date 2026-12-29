@@ -10,7 +10,7 @@ import { laterLeadershipSource } from "../later-leadership-sources.mjs";
 import { gapGallupSource } from "../gap-gallup-sources.mjs";
 import { clientLabel, NO_CLIENT } from "../poll-client.mjs";
 import { sourcesFor } from "../poll-source-links.mjs";
-import { outOfNationalScope } from "../cycle-scope.mjs";
+import { outOfNationalScope, pollScope } from "../cycle-scope.mjs";
 import { buildIssueSourceWaves, issueCycleFor } from "../newtracker/issue-source-waves.mjs";
 import { ROOT, D, JUR, OUT_DIR, ELECTIONS, cyclePolls, cycleAppr, metricOf, mx, dx, ymOf, r1, r2, fillSeries } from "./polls.mjs";
 import { HE_WINDOW, rowN, ddays, HEADLINE_K, houseEffectsFor, heV, weightedWithSe, nowcastPts, monthWithSe } from "./averages.mjs";
@@ -480,7 +480,7 @@ for (const c of CYC_META) {
       ...(forcedResolve ? { sampleBase: "F" } : {}),
       alp: p.alp ?? null, lnp: p.lnp ?? null, grn: p.grn ?? null,
       onp: p.onp ?? null, oth: p.oth ?? null,
-      ...(p.cycleScope ? { cycleScope: p.cycleScope, seatCount: p.seatCount ?? null } : {}),
+      ...(p.cycleScope ? { cycleScope: p.cycleScope, ...(p.seatCount ? { seatCount: p.seatCount } : {}), scope: pollScope(p).short, noAgg: true, noAggWhy: pollScope(p).why } : {}),
       ...(p.othSubthreshold ? { othSubthreshold: p.othSubthreshold } : {}),
       ...(p.dlp != null ? { dlp: p.dlp } : {}), ...(p.dem != null ? { dem: p.dem } : {}),
       ...(p.sum != null ? { sum: p.sum } : {}), ...base,
@@ -499,7 +499,7 @@ for (const c of CYC_META) {
       ...(p.tpp_alp_flow != null ? { tpp_alp_flow: p.tpp_alp_flow, tpp_lnp_flow: p.tpp_lnp_flow, tpp_alt_basis: p.tpp_alt_basis } : {}),
       // the figure the term's line is built from (cycleTppImp): each wave's
       // primaries at the opening election's flows; the house's own published
-      // pair rides beside it for the download. A selected-seat aggregate has no
+      // pair rides beside it for the download. A poll of part of the country has no
       // national implied 2PP either (its source row is still retained below).
       ...(() => {
         if (p.firm === "Election" || outOfNationalScope(p)) return {};

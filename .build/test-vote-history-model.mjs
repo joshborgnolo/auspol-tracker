@@ -37,7 +37,7 @@ for (const t of M.terms) {
    or a reading the shares fall short by. A share set aside or allocated stays as printed. */
 {
   const LN = ["alp", "lnp", "grn", "onp", "oth", "dem", "dlp"], B = D.cyclePollBases || {};
-  const rows = Object.entries(D.cyclePolls).filter(([k, v]) => k !== "current" && Array.isArray(v)).flatMap(([y, v]) => v.map((p) => [y, p])).filter(([, p]) => p.firm !== "Election");
+  const rows = Object.entries(D.cyclePolls).filter(([k, v]) => k !== "current" && Array.isArray(v)).flatMap(([y, v]) => v.map((p) => [y, p])).filter(([, p]) => p.firm !== "Election" && !p.cycleScope);
   const R = undReadings(rows.map(([, p]) => p), undecidedWaves(ROOT)), got = [];
   for (const [y, p] of rows) {
     const s = LN.reduce((a, k) => a + (p[k] ?? 0), 0), b = B[y + "|" + p.firm], decl = Math.abs(s - 100) > 2 && b && b.undecided && s < 100 ? 100 - s : null;

@@ -154,6 +154,11 @@ by their statements; and YouGov's of 30 September 2025, whose statement is filed
   ratings until the laptop's Chrome run lands the real ones.
 - Votes and leader ratings here are **national**. A poll of one state or a few seats goes in
   [state-and-seat-leader-polls.md](state-and-seat-leader-polls.md) instead, with who it polled.
+- **A federal poll of part of the country** (marginal seats, the capital cities, two States) goes in
+  `cyclePolls` with a `cycleScope` (`.build/cycle-scope.mjs`). The polls page and the download say where it
+  sampled, in words, and nothing national uses it: no average, trend, house lean, or score. Give it a
+  two-party figure only where the pollster printed one, never an implied one, and no `tppEra`. List it
+  whether it is of seats or of cities; don't remove a poll for its scope.
 - Leadership rows must key to **fieldwork end**, matching their poll. An
   unexplained "leadership-only" row in the build output usually means a date has
   drifted off its poll, not that the firm skipped voting intention.
