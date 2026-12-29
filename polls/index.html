@@ -132,6 +132,11 @@ h1{font:400 clamp(28px,7.3vw,46px)/1.06 var(--serif);letter-spacing:-.01em;margi
 .dek-pick .fd-text{overflow:visible;line-height:inherit}
 .dek-pick .fd-chev{width:14px;height:14px;align-self:center;color:var(--mute)}
 .dek-pick .fd-pop{min-width:9rem;font-weight:400}
+/* a firm's other series hang under it: a grey L from the entry above to the first line of the name, its upright
+   running on where another follows. Drawn only: the option's words are its full name, so nothing more is read out */
+#house-pop .fd-opt[data-nest]{position:relative;padding-left:34px}
+#house-pop .fd-opt[data-nest]::before{content:"";position:absolute;left:17px;top:-3px;width:10px;height:17px;border:solid color-mix(in srgb,var(--mute) 75%,var(--bg));border-width:0 0 1px 1px;pointer-events:none}
+#house-pop .fd-opt[data-nest=mid]::after{content:"";position:absolute;left:17px;top:13px;bottom:0;border-left:1px solid color-mix(in srgb,var(--mute) 75%,var(--bg));pointer-events:none}
 .fdek{font-size:14.5px;color:var(--ink2);margin:10px 0 0;max-width:70ch}
 .f{white-space:nowrap;font-size:14.5px}
 .f>i{font-style:normal;color:var(--mute);font-size:12.5px;margin-right:4px}
@@ -1754,10 +1759,22 @@ function houses(rows){
     return [e.s.name,e.n,!note?name:/\)$/.test(name)?name.replace(/\)$/,', '+note+')'):name+' ('+note+')',both?GALLUP_BOTH+'|Gallup (Morgan, then McNair)':name];
   });
 }
+/* The menu puts a firm's other series under the firm (owner's call, 29 Dec 2026): its pooled or quarterly tables, its
+   seat model (MRP), its text-message polls and its exit poll, which the rows name for the firm with the kind in
+   brackets. Nothing else nests: the three Ipsos entries are separate polls and none is the firm's main one, and YouGov
+   and YouGov Galaxy, or Gallup and Roy Morgan, are kept apart by the lineage above. A family stands where its largest
+   entry would, and a series whose firm isn't listed stands alone. Each entry gains whether it hangs under a firm:
+   'last' for the last of its family, 'mid' for one with another below it. */
+function nestHouses(list){
+  const listed=new Set(list.map(([h])=>h)),families=new Map();
+  for(const e of list){const firm=e[0].replace(/ \((?:pooled|MRP|SMS|exit)\)$/,''),head=listed.has(firm)?firm:e[0];(families.get(head)||families.set(head,[]).get(head)).push(e)}
+  return [...families].flatMap(([head,all])=>{const under=all.filter(([h])=>h!==head);
+    return [...all.filter(([h])=>h===head),...under.map((e,i)=>[...e,i===under.length-1?'last':'mid'])]});
+}
 function fillHouses(){const rows=FACETS[F].rows(),cur=sel.value,list=houses(rows);
   // A pending history fetch must not clear a still-valid choice; once loaded, no zero-row choices.
   if(cur&&!list.some(([h])=>h===cur)&&CYCLE!=='current'&&!HISTORY.length&&!historyError){const name=cur===GALLUP.name?GALLUP_BOTH:houseName(cur);list.push([cur,0,name,name])}
-  const html=`<option value="">all pollsters</option>`+list.map(([h,,label,short])=>`<option value="${esc(h)}"${label!==short?` data-short="${esc(short)}"`:''}>${esc(label)}</option>`).join('');
+  const html=`<option value="">all pollsters</option>`+nestHouses(list).map(([h,,label,short,nest])=>`<option value="${esc(h)}"${label!==short?` data-short="${esc(short)}"`:''}${nest?` data-nest="${nest}"`:''}>${esc(label)}</option>`).join('');
   if(html!==housesHtml)sel.innerHTML=housesHtml=html;
   sel.value=cur}
 let housesHtml='';
@@ -3010,7 +3027,8 @@ function pollsterPhrase(shown){
   const o=shown.find(o=>o.value===sel.value)||shown[0]||{};
   return (o.label||'').replace(/; [^)]*(?=\))/g,'');
 }
-const houseFilter=filterSelect({select:sel,label:"Pollster",summary:pollsterPhrase});
+const pollsterOptions=()=>[...sel.options].map(o=>({value:o.value,label:o.textContent,short:o.dataset.short,data:o.dataset.nest?{nest:o.dataset.nest}:null}));
+const houseFilter=filterSelect({select:sel,label:"Pollster",summary:pollsterPhrase,options:pollsterOptions});
 const menus=[cycleFilter,houseFilter,filterSelect({select:offcutSel,label:"Split by other"}),filterSelect({select:splitSel,label:"Demographic split"})];
 /* an iPhone sends no click for a tap on plain page, so an open menu would stay over the controls below it: close it as
    the finger lifts (a scroll cancels the pointer, and leaves the menu open) */
