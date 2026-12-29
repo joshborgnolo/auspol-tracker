@@ -69,6 +69,7 @@ const polls = pollsOf(stores), every = readings({ polls, read: reads, from, prim
   near(r.balance.y, Math.log(23.4 / 66.2) - Math.log(26.8 / 59.8), 1e-9, "a reading is the group's balance less all voters' in the same poll");
   assert.ok(rows.some((x) => x.house === "Roy Morgan" && x.set === "gender"), "Roy Morgan's men and women, against its own row");
   assert.ok(!rows.some((x) => x.set === "state" && x.house !== "Freshwater"), "nobody else's states: SEC Newgate's are about the state's own direction");
+  assert.deepEqual(rows.filter((x) => x.set === "state" && x.date === "2026-08-26").map((x) => x.group).sort(), ["NSW", "Qld", "SA", "Vic", "WA"], "Freshwater's August 2026 states, named in full, still read");
 }
 
 /* ---- which groups are offered ---- */

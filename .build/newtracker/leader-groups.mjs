@@ -58,7 +58,9 @@ const SAME = {
   generation: { "Gen-Z": "Gen Z", Millennials: "Millennials", "Gen-X": "Gen X", "Baby Boomers": "Boomers" },
   education: { edu_school: "Year 12 or less", edu_tafe: "TAFE or trade", edu_uni: "University", "TAFE, trade or vocational": "TAFE or trade", "University degree": "University",
     "No tertiary": "Year 12 or less", School: "Year 12 or less", TAFE: "TAFE or trade", University: "University" },
-  state: { NSW: "NSW", Vic: "Vic", Qld: "Qld", "Rest of Australia": "Non-NSW/Vic/Qld", VIC: "Vic", QLD: "Qld", SA: "SA", WA: "WA" },
+  state: { NSW: "NSW", Vic: "Vic", Qld: "Qld", "Rest of Australia": "Non-NSW/Vic/Qld", VIC: "Vic", QLD: "Qld", SA: "SA", WA: "WA",
+    /* Freshwater's August 2026 workbook names the states in full */
+    "New South Wales": "NSW", Victoria: "Vic", Queensland: "Qld", "South Australia": "SA", "Western Australia": "WA" },
   location: { inner: "Inner metro", outer: "Outer metro", "Inner Metropolitan": "Inner metro", "Outer Metropolitan": "Outer metro", Provincial: "Provincial", Rural: "Rural" },
   housing: { own: "Own outright", mortgage: "Mortgage", rent: "Renting", "Owned outright": "Own outright", "Owned with a mortgage": "Mortgage", "Own outright": "Own outright", Mortgage: "Mortgage", "Paying a mortgage": "Mortgage", Renting: "Renting",
     "Owned Outright": "Own outright", "Owned with Mortgage": "Mortgage", Rented: "Renting" },
