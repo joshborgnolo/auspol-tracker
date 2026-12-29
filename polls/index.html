@@ -3068,6 +3068,10 @@ cycleSelect.addEventListener('change',()=>chooseCycle(cycleSelect.value));
 
 function pollsterPhrase(shown){
   const picked=shown.filter(o=>HOUSE_SEL.has(o.value)),labels=picked.length?picked:[shown[0]];
+  if(picked.length>1){
+    const firms=[...new Set(picked.map(o=>o.value.replace(/ \((?:pooled|MRP|SMS|exit)\)$/,'')))];
+    if(firms.length===1)return firms[0]+'+';
+  }
   return labels.filter(Boolean).map(o=>(o.label||'').replace(/; [^)]*(?=\))/g,'')).join(', ');
 }
 const pollsterOptions=()=>[...sel.options].map(o=>({value:o.value,label:o.textContent,short:o.dataset.short,data:o.dataset.nest?{nest:o.dataset.nest}:null}));

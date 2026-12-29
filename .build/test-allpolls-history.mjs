@@ -427,6 +427,10 @@ try {
   assert.deepEqual(await tickedHouses(), ["YouGov"], "ticking a selected pollster removes only that pollster");
   await page.click('#house-pop [data-value=""]');
   assert.deepEqual(await tickedHouses(), [""], "all pollsters clears the set and becomes the selected option");
+  await page.click('#house-pop [data-value="Roy Morgan"]');
+  await page.click('#house-pop [data-value="Roy Morgan (SMS)"]');
+  assert.equal(await page.$eval("#house", (s) => s.closest(".pick").querySelector(".fd-text").textContent), "Roy Morgan+", "selected series of the one firm collapse to firm-plus in the trigger");
+  await page.click('#house-pop [data-value=""]');
   await openHouses();
   await page.select("#cycle", "1940");
   await page.$eval("#tabs button[data-f=leaders]", (b) => b.click());
