@@ -59,6 +59,8 @@ for name in SETS:
         out = {"field": r["field"], "houses": r["houses"], "from": r["from"], "to": r["to"], "value": value, "source": r["source"]}
         if r.get("outsideCampaigns"):
             out["outsideCampaigns"] = True
+        if r.get("publisher"):  # the outlet that ran a poll with no client
+            out["publisher"] = r["publisher"]
         if r.get("methodSource") and url_of(r["source"]):
             out["methodUrl"] = url_of(r["source"])
         rules.append(out)

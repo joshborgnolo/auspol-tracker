@@ -65,14 +65,19 @@ assert.ok(![...shown.values()].some((q) => q.nc != null), "direction-only and is
   const past = Object.values(json(".build/newtracker/assets/cycle-source.json")).flatMap((c) => c.polls).filter((p) => p.firm !== "Election");
   const morgan = past.filter((p) => p.firm === "Roy Morgan" && p.date > "2013-09-07");
   assert.ok(morgan.length > 190 && morgan.every((p) => p.client === "Self-published"), "Roy Morgan has polled for itself since it left The Bulletin");
-  /* Essential's director, 18 May 2010: "polling that noone has paid for"; Crikey (2010-13) and The Guardian (2017 on) stay named */
+  /* Essential's director, 18 May 2010: "polling that noone has paid for". Crikey (2010-13) ran it and paid nothing, so its polls
+     read "published by Crikey, with no client" and keep its name in the table; The Guardian (2017 on) stays the client */
   const essential = (from, to) => [...new Set(past.filter((p) => p.firm === "Essential" && p.date >= from && p.date <= to).map((p) => p.client))];
   assert.deepEqual(essential("2007-12-01", "2010-03-21"), ["Self-published"]);
   assert.deepEqual(essential("2010-03-22", "2013-08-31"), ["Crikey"]);
+  const crikey = past.filter((p) => p.client === "Crikey");
+  assert.ok(crikey.length === 171 && crikey.every((p) => p.firm === "Essential" && p.noClient), `Crikey ran ${crikey.length} polls and paid for none`);
+  assert.ok(!past.some((p) => p.noClient && p.client !== "Crikey"), "no other past poll holds a publisher apart from its client");
+  assert.match(pollHeading({ h: "Essential", d: "2010-03-28", n: 1902, c: "Crikey", nc: 1, pub: "2010-03-29" }), /, published by Crikey, with no client, on Mon 29 Mar\.$/);
   assert.deepEqual(essential("2013-09-01", "2017-02-14"), ["Self-published"]);
   assert.deepEqual(essential("2017-02-15", "2025-05-03"), ["The Guardian"]);
   assert.ok(!past.some((p) => p.client === "—" || /^no client$/i.test(p.client || "")), "one spelling of no client in the past terms");
-  assert.ok(read(".build/dawn/template-polls.html").includes("...(/^self.published$/i.test(p.client||'')?{nc:1}:{})"), "and the page turns it into No client");
+  assert.ok(read(".build/dawn/template-polls.html").includes("...(p.noClient||/^self.published$/i.test(p.client||'')?{nc:1}:{})"), "and the page turns it into No client");
 }
 for (const [c, words] of [["Time", "Time"], ["Seven News", "Seven News"], ["Fairfax", "Fairfax"], ["The Bulletin", "The Bulletin"], ["Seven Network", "the Seven Network"], ["SMH/Age", "the SMH/Age"]])
   assert.match(pollHeading({ h: "Morgan", d: "1993-05-08", n: 1000, c }), new RegExp(`, published by ${words}\\.$`), `${c} reads as people say it`);

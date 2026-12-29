@@ -8,6 +8,7 @@ import { publicCopy } from "../poll-articles.mjs";
 import { laterVotingSource } from "../later-voting-sources.mjs";
 import { laterLeadershipSource } from "../later-leadership-sources.mjs";
 import { gapGallupSource } from "../gap-gallup-sources.mjs";
+import { publisherLabel, NO_CLIENT } from "../poll-client.mjs";
 import { sourcesFor } from "../poll-source-links.mjs";
 import { outOfNationalScope } from "../cycle-scope.mjs";
 import { buildIssueSourceWaves, issueCycleFor } from "../newtracker/issue-source-waves.mjs";
@@ -320,7 +321,8 @@ const cycleClient = (p, c) => {
       && p.date >= r.from && p.date <= r.to && (!r.outsideCampaigns || !inCampaign(p, c)));
     if (r) {
       return {
-        client: r.value === "—" ? "Self-published" : r.value,
+        // a poll with no client that an outlet ran: Essential's in Crikey, 2010-13
+        client: publisherLabel({ client: r.value, publisher: r.publisher }), ...(r.publisher && r.value === NO_CLIENT ? { noClient: true } : {}),
         ...(r.source?.startsWith("https://") ? { sources: clientEvidence(r.source, r.value) } : {}),
       };
     }
@@ -461,7 +463,7 @@ for (const c of CYC_META) {
     const row = {
       date: p.date, ...(p.dateApprox ? { dateApprox: p.dateApprox } : {}), firm, m: mo(p.date),
       ...(/exit/i.test(p.firm || "") ? { noAgg: true, noAggWhy: CYC_EXIT_NOTE } : {}),
-      client: p.client || clientFields.client || null,
+      client: p.client || clientFields.client || null, ...(clientFields.noClient ? { noClient: true } : {}),
       ...(sources.length ? { sources } : {}),
       ...(p.dateStart ? { dateStart: p.dateStart } : {}),
       ...(p.sample != null ? { sample: p.sample } : {}), ...(p.sampleEff != null ? { sampleEff: p.sampleEff } : {}),

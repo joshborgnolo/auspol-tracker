@@ -675,7 +675,7 @@ function mapHistory(source,cycle){
       if(p.releaseUrl&&p.releaseUrl!==url)links.push({k:'release',href:p.releaseUrl});
       for(const s of p.sources||[])if(s.url&&s.url!==url)links.push({k:s.role||'archive',href:s.url});
       if(p.methodUrl&&p.methodUrl!==url)links.push({k:'method',href:p.methodUrl});
-      return {c:p.client||null,...(/^self.published$/i.test(p.client||'')?{nc:1}:{}),pub:p.published||null,fieldStart:p.dateStart||null,releaseUrl:url||null,
+      return {c:p.client||null,...(p.noClient||/^self.published$/i.test(p.client||'')?{nc:1}:{}),pub:p.published||null,fieldStart:p.dateStart||null,releaseUrl:url||null,
         ...(p.sources?.length?{sources:p.sources}:{}),...(links.length?{links}:{}),methodUrl:p.methodUrl||null,
         methodMode:p.methodMode||null,methodSampling:p.methodSampling||null,methodWeighting:p.methodWeighting||null,
         methodTier:p.methodTier||null,methodModeTier:p.methodModeTier||p.modeTier||null,

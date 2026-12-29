@@ -41,7 +41,8 @@ be; a row with a flag ("Tasmania only") takes it on the flag's line, so that no 
 A past term's poll takes its client from `data/poll-eras.json` (periods) and `data/poll-wave-facts.json` (single polls); it
 says "No client" where a source there shows there was none and stays blank where nothing settles it.
 A poll with no client that an outlet ran first also carries `publisher`, and reads "published by Capital Brief, with no
-client". Direction-only and issues-only polls published by the pollster say only that: nobody has checked
+client", with the outlet's name still in the table; a period in `data/poll-eras.json` can carry `publisher` the same way
+(Essential's polls in Crikey, March 2010 to August 2013). Direction-only and issues-only polls published by the pollster say only that: nobody has checked
 each for a client (they carry no `nc` in the page's data).
 
 Where the only source for a pollster's own poll is one of its people's accounts, name them: `"publisherPerson": "Amir Daftari"`

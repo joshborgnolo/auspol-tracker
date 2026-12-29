@@ -120,11 +120,12 @@
    "from": "2010-03-22",
    "to": "2013-08-31",
    "outsideCampaigns": false,
-   "value": "Crikey",
-   "source": "https://www.pollbludger.net/2010/03/22/essential-research-56-44-3/",
+   "value": "—",
+   "publisher": "Crikey",
+   "source": "https://essentialvision.com.au/polling-to-the-people ; https://press-files.anu.edu.au/downloads/press/p309171/pdf/ch081.pdf",
    "methodSource": false,
-   "quote": "Poll Bludger 22 Mar 2010: 'Crikey will henceforth be getting a march on the regular Monday Essential Research survey'. Bonham Aug 2013 (https://kevinbonham.blogspot.com/2013/08/a-field-guide-to-australian-opinion.html): 'a weekly online poll and the house pollster for the Crikey website's subscriber newsletter'.",
-   "note": "WEAK: a publication partnership, not a documented commission (2021+ disclosure statements say commissioned by n/a)."
+   "quote": "Lewis, 18 May 2010: 'polling that noone has paid for ... none makes money through the process'. Goot, on the 2013 campaign: 'Four companies paid their own way: AMR, Essential and Morgan ... Essential published its results online via Crikey'. Poll Bludger 22 Mar 2010 (https://www.pollbludger.net/2010/03/22/essential-research-56-44-3/): 'Crikey will henceforth be getting a march on the regular Monday Essential Research survey'. Bonham Aug 2013 (https://kevinbonham.blogspot.com/2013/08/a-field-guide-to-australian-opinion.html): 'a weekly online poll and the house pollster for the Crikey website's subscriber newsletter'.",
+   "note": "Crikey published the poll and paid nothing for it, so it is the publisher and not the client (Josh, 29 December 2026: \"Add it\"). Lewis speaks for the start of the stretch and Goot for its end; nothing found says it changed between. The start is Poll Bludger's; the end is the older rule's, and Crikey went on carrying the poll after it (The Conversation, May 2016), beside Essential's own site."
   },
   {
    "field": "client",
@@ -138,7 +139,7 @@
    "source": "https://essentialvision.com.au/polling-to-the-people",
    "methodSource": false,
    "quote": "We hatched a plan to feed a few political questions into their omnibus every week and then give them away ... a growing list of media who like the idea of using polling that noone has paid for. ... none of this is a sale – none makes money through the process.",
-   "note": "Peter Lewis, director of Essential Media Communications, 18 May 2010, on the weekly Essential Report since it began. Its reports of 7 Oct and 8 Dec 2008, 19 Jan and 13 Jul 2009 and 15 Mar 2010, opened on 29 December 2026, name no client. It ends where the Crikey rule starts; Lewis's words cover that stretch too, so there Crikey is the outlet that published the poll and not one that paid for it."
+   "note": "Peter Lewis, director of Essential Media Communications, 18 May 2010, on the weekly Essential Report since it began. Its reports of 7 Oct and 8 Dec 2008, 19 Jan and 13 Jul 2009 and 15 Mar 2010, opened on 29 December 2026, name no client. It ends where Crikey becomes the publisher."
   },
   {
    "field": "client",

@@ -5,6 +5,7 @@ import path from "node:path";
 import vm from "node:vm";
 import { fileURLToPath } from "node:url";
 import { dataStepText } from "./shared/read.mjs";
+import { publisherLabel, NO_CLIENT } from "./poll-client.mjs";
 
 const require = (await import("node:module")).createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -140,7 +141,7 @@ const meta = vm.runInNewContext(`const ROOT=${JSON.stringify(ROOT)},
   ${finalFn}
   ${clientDef}
   ({cycWaveFacts, cycFinalMeta, cycleClient, CYC_FINAL_META})
-`, { require, ELECTIONS: { e1993: { date: "1993-03-13" }, e1975: { date: "1975-12-13" }, e1998: { date: "1998-10-03" }, e2001: { date: "2001-11-10" } } });
+`, { require, publisherLabel, NO_CLIENT, ELECTIONS: { e1993: { date: "1993-03-13" }, e1975: { date: "1975-12-13" }, e1998: { date: "1998-10-03" }, e2001: { date: "2001-11-10" } } });
 /* A period rule that skips campaigns skips the 60 days before the election that closed the poll's term. Until 30 December
    2026 it counted to the one that opened it, so it skipped every poll and no Roy Morgan poll said The Bulletin or Time. */
 {
