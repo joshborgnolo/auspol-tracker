@@ -1389,36 +1389,37 @@ function cycleForYearQuery(value){
 }
 const termHit=(term,p,hay)=>yearRangeHit(term,p)??sampleHit(term,p)??hay().includes(term);
 function missingForQuery(phrase,p){
-  switch(phrase){
-    case 'null client':return p.c==null;
-    case 'null publisher':
-    case 'null publication':
-    case 'null publication outlet':
-    case 'null publishing outlet':
-    case 'null outlet':
-    case 'no publisher':
-    case 'no publication':
-    case 'no publication outlet':
-    case 'no publishing outlet':
-    case 'no outlet':return p.o==null;
-    case 'null sample':
-    case 'null n':return facetSample(p).sample==null;
-    case 'null effective sample':
-    case 'null eff n':
-    case 'null eff. n':return facetSample(p).sampleEff==null;
-    case 'null fieldwork dates':
-    case 'null fieldwork date':
+  const match=/^(null|unknown|unreported|unrecorded) (.+)$/.exec(phrase);
+  if(!match)return;
+  const [,prefix,field]=match,ordinary=prefix!=='unrecorded';
+  switch(field){
+    case 'client':return ordinary?p.c==null:undefined;
+    /* a null outlet can mean no separate outlet was recorded, not that the
+       publisher is unknown; only the technical null and unrecorded names fit */
+    case 'publisher':
+    case 'publication':
+    case 'publication outlet':
+    case 'publishing outlet':
+    case 'outlet':return prefix==='null'||prefix==='unrecorded'?p.o==null:undefined;
+    case 'sample':
+    case 'n':return ordinary?facetSample(p).sample==null:undefined;
+    case 'effective sample':
+    case 'eff n':
+    case 'eff. n':return ordinary?facetSample(p).sampleEff==null:undefined;
+    case 'fieldwork dates':
+    case 'fieldwork date':
+      if(!ordinary)return;
       if(p.period&&!p.iss?.date&&p.iss?.family!=='aes')return !p.period.label||/^Published /.test(p.period.label);
       return !fieldDate(p);
-    case 'null publication date':return !p.pub&&!/^Published /.test(p.period?.label||'');
-    case 'null source':return !(p.links||[]).some(l=>l?.href);
-    case 'null primary source':return !(p.links||[]).some(l=>l?.href&&['release','cite','archive'].includes(l.k));
+    case 'publication date':return ordinary?!p.pub&&!/^Published /.test(p.period?.label||''):undefined;
+    case 'source':return ordinary?!(p.links||[]).some(l=>l?.href):undefined;
+    case 'primary source':return ordinary?!(p.links||[]).some(l=>l?.href&&['release','cite','archive'].includes(l.k)):undefined;
   }
 }
 const searched=(rows,terms)=>{
   const phrase=terms.join(' ');
   if(phrase==='no client')return rows.filter(p=>p.nc===1);
-  if(phrase.startsWith('null ')||phrase.startsWith('no '))return rows.filter(p=>missingForQuery(phrase,p));
+  if(/^(?:null|unknown|unreported|unrecorded|no) /.test(phrase))return rows.filter(p=>missingForQuery(phrase,p));
   return rows.filter(p=>terms.every(term=>termHit(term,p,()=>hayOf(p))));
 };
 function undecided(p){
