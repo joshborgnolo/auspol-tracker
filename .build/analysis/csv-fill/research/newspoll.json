@@ -2990,6 +2990,14 @@
    "quote": "Publication date: 1 May 2025; Fieldwork dates 1st of April and 29th April 2025; Sample size 35,185; Voters were not given and undecided choice."
   },
   {
+   "house": "YouGov",
+   "end": "2025-05-01",
+   "field": "client",
+   "value": "—",
+   "source": "https://yougov.com/articles/52103-labor-on-track-for-victory-as-dutton-records-lowest-satisfaction-rating-on-record",
+   "quote": "YouGov Public Data"
+  },
+  {
    "house": "Newspoll",
    "end": "2021-05-16",
    "field": "method_url",

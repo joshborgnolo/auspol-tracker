@@ -100,6 +100,14 @@ try {
     assert.deepEqual(await search(typed), asPrinted, `"${typed}" finds the same polls as "${ranged.f}"`);
   const across = D.polls.find((p) => hasPrimary(p) && /^\d+ [A-Z][a-z]{2}–\d+ [A-Z][a-z]{2}$/.test(p.f || ""));
   if (across) assert.ok((await search(across.f.replace("–", " - ").toLowerCase())).includes(across.k), `a spaced hyphen finds "${across.f}"`);
+  const namedClient = D.polls.find((p) => hasPrimary(p) && p.c && p.c !== "Self-published");
+  assert.ok(namedClient, "the current rows include a named client");
+  assert.ok((await search(namedClient.c)).includes(namedClient.k), `"${namedClient.c}" finds its own poll`);
+  for (const [query, matches] of [["no client", (p) => p.nc === 1], ["null client", (p) => p.c == null]]) {
+    const expectedClients = D.polls.filter((p) => hasPrimary(p) && matches(p)).map((p) => p.k).sort();
+    assert(expectedClients.length > 0, `"${query}" has a current-row fixture`);
+    assert.deepEqual(await search(query), expectedClients, `"${query}" finds exactly the rows whose client state it names`);
+  }
   assert.deepEqual(errors, [], "searching throws nothing");
 } finally {
   await browser.close();

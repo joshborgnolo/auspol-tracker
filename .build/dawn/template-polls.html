@@ -1268,7 +1268,7 @@ function runBy(p){
 function newspollFirms(by){
   const ygs=['Galaxy','YouGov Galaxy','YouGov'].filter(f=>by.has(f)),yg=!ygs.length?'':by.has('Galaxy')&&ygs.length>1?'Galaxy and YouGov':ygs[0]==='YouGov Galaxy'?'YouGov':ygs[0];
   const runs=[by.has('')&&['Newspoll Market Research','June 2015'],yg&&[yg,'July 2023'],by.has('Pyxis')&&['Pyxis']].filter(Boolean);
-  return runs.length<2?'':'run by '+runs.map((r,i)=>i===runs.length-1?'then '+r[0]:r[0]+' to '+r[1]).join(', ');
+  return runs.length<2?'':'run by '+runs.map((r,i)=>i===runs.length-1?'then by '+r[0]:(i?'by ':'')+r[0]+' to '+r[1]).join(', ');
 }
 /* "1973–96", "1996–2014", "2017, 2023–26": a gap of more than three years (a term without a poll) breaks the run.
    The last span stays open while the latest release (fieldwork date if publication is unknown) is inside four months. */
@@ -1326,7 +1326,7 @@ function hayOf(p){
   const dates=[fieldDate(p),p.pub].filter(Boolean).map(date=>[date,monthLabel(date.slice(0,7)),date.length>=10?fdate(date):''].join(' '));
   const series=seriesOf(p);
   /* a renamed house's other names find it; a brand's (Newspoll's) firm names find only the waves that firm ran */
-  return [nameOf(p),printedAs(p),...[p.h,series.name,...(series.brand?[]:series.of)].filter(h=>!/Gallup|second series/.test(h)),runBy(p)||'',p.c||'',p.nc===1?'no client':p.nc===0?'client not stated':'',p.f||'',...dates,effTxt(p),p.seats&&p.seats.p?'seats seat projection mrp':'',FACETS[F].hay(p)].join(' ').toLowerCase().replace(/[–—]/g,'-');
+  return [nameOf(p),printedAs(p),...[p.h,series.name,...(series.brand?[]:series.of)].filter(h=>!/Gallup|second series/.test(h)),runBy(p)||'',p.c||'',p.nc===1?'no client':p.c==null?'client not stated null client':'',p.f||'',...dates,effTxt(p),p.seats&&p.seats.p?'seats seat projection mrp':'',FACETS[F].hay(p)].join(' ').toLowerCase().replace(/[–—]/g,'-');
 }
 /* the query, split into terms. The table prints a fieldwork range with an en dash ("21–25 Jun") and readers type
    a hyphen: every dash in the haystack and the query reads as a hyphen, and a dash with spaces on both sides closes
@@ -1377,7 +1377,11 @@ function cycleForYearQuery(value){
   return shared&&(CYCLE==='current'||HISTORY.length)&&!searched(FACETS[F].rows(),searchTerms(value)).length?'all':null;
 }
 const termHit=(term,p,hay)=>yearRangeHit(term,p)??sampleHit(term,p)??hay().includes(term);
-const searched=(rows,terms)=>rows.filter(p=>terms.every(term=>termHit(term,p,()=>hayOf(p))));
+const searched=(rows,terms)=>{
+  const phrase=terms.join(' ');
+  if(phrase==='no client'||phrase==='null client')return rows.filter(p=>phrase==='no client'?p.nc===1:p.c==null);
+  return rows.filter(p=>terms.every(term=>termHit(term,p,()=>hayOf(p))));
+};
 function undecided(p){
   if(p.h==='AES')return 'Informal/non-voter share unreported, excluded';
   if(p.u?.label==='TBC')return 'TBC';
@@ -1593,7 +1597,7 @@ function refTable(e,labels,colCount,colgroup){
     const folded=e.folded.filter(k=>ORDER.includes(k)).map(k=>FOLD_NAME[k]),
       /* the short election note names the figure because its column heading is hidden. Each figure is left off where
          the record has none; a further sentence follows a full stop and none ends the note, as the poll rows' notes end */
-      castText=[e.informal!=null?e.informal.toFixed(1)+'% informal':'',e.turnout!=null?'from a turnout of '+e.turnout.toFixed(1)+'%':''].filter(Boolean).join(', '),
+      castText=[e.informal!=null?e.informal.toFixed(1)+'% informal':'',e.turnout!=null?'from '+e.turnout.toFixed(1)+'% turnout':''].filter(Boolean).join(', '),
       castShort=[e.informal!=null?e.informal.toFixed(1)+'% informal':'',e.turnout!=null?'from a turnout of '+e.turnout.toFixed(1)+'%':''].filter(Boolean).join(', '),
       fold=(castText?' <span class="ref-cast">'+esc(castText)+'</span>':'')+(folded.length?esc('. Others include '+folded.join(' and ')):''),
       shortFold=(castShort?' <span class="ref-cast">'+esc(castShort)+'</span>':'')+(folded.length?esc('. Others include '+folded.join(' and ')):'');

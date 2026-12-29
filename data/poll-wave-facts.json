@@ -37388,6 +37388,12 @@
       "value": "Rim weighting on age, gender, education, region, household income, 2022 vote, and 2023 Voice vote"
     },
     {
+      "house": "YouGov",
+      "end": "2025-05-01",
+      "field": "client",
+      "value": "—"
+    },
+    {
       "house": "YouGov MRP",
       "end": "2025-02-12",
       "field": "base",

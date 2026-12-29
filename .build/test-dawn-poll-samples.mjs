@@ -65,6 +65,20 @@ const renderRow = template.slice(start, end).replace(/^function rowMarkup/, "row
   assert.equal(desktopSample({ n: null }), "–", "an unresearched sample still gets the ordinary em dash");
   assert.equal(desktopSample({ n: 1150 }), "1,150", "a reported sample is unchanged");
 }
+{
+  const start = template.indexOf("function newspollFirms("), end = template.indexOf("\n}\n", start) + 3;
+  const firms = vm.runInNewContext(template.slice(start, end) + "\nthis.firms = newspollFirms;", {});
+  assert.equal(firms(new Set(["", "Galaxy", "Pyxis"])), "run by Newspoll Market Research to June 2015, by Galaxy to July 2023, then by Pyxis", "every runner gets by in the pollster menu");
+}
+{
+  const start = template.indexOf("    const folded=", template.indexOf("function refTable(")), end = template.indexOf("    cells=", start);
+  const electionNote = vm.runInNewContext(template.slice(start, end) + "\n({ castText, castShort })", {
+    e: { folded: [], informal: 5.6, turnout: 90.7, p: {} }, F: "primary", FACETS: { primary: { cols: (p) => p } },
+    ORDER: [], FOLD_NAME: {}, esc: String,
+  });
+  assert.equal(electionNote.castText, "5.6% informal, from 90.7% turnout", "the desktop election note is concise");
+  assert.equal(electionNote.castShort, "5.6% informal, from a turnout of 90.7%", "the existing phone wording stays put");
+}
 const D = JSON.parse(fs.readFileSync(path.join(ROOT, ".build/newtracker/assets/dawn-polls.json"), "utf8"));
 const byKey = Object.fromEntries(D.polls.map((p) => [p.k, p]));
 const CHROME = process.env.CHROME || ["/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/usr/bin/google-chrome-stable", "/usr/bin/google-chrome"].find((p) => fs.existsSync(p));

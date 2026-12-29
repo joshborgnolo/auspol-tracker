@@ -76,6 +76,10 @@ assert.ok(![...shown.values()].some((q) => q.nc != null), "direction-only and is
   assert.match(pollHeading({ h: "Essential", d: "2010-03-28", n: 1902, c: "Crikey", nc: 1, pub: "2010-03-29" }), /, published by Crikey, with no client, on Mon 29 Mar\.$/);
   assert.deepEqual(essential("2013-09-01", "2017-02-14"), ["Self-published"]);
   assert.deepEqual(essential("2017-02-15", "2025-05-03"), ["The Guardian"]);
+  const ordinaryYouGov = past.find((p) => p.firm === "YouGov" && p.date === "2025-05-01" && p.sample === 3003);
+  assert.equal(ordinaryYouGov?.client, "Self-published", "the ordinary final YouGov poll records no client");
+  assert.equal(ordinaryYouGov?.sampleBase, "F", "the ordinary final YouGov poll keeps its forced-choice base");
+  assert.equal(json("data/final-poll-bases.json").polls.find((p) => p.year === 2025 && p.firm === "YouGov").tier, "bracketed", "its base is inherited, not claimed from a missing final-wave statement");
   assert.ok(!past.some((p) => p.client === "—" || /^no client$/i.test(p.client || "")), "one spelling of no client in the past terms");
   assert.ok(read(".build/dawn/template-polls.html").includes("...(p.noClient||/^self.published$/i.test(p.client||'')?{nc:1}:{})"), "and the page turns it into No client");
 }

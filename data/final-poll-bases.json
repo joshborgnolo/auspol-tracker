@@ -23,7 +23,7 @@
       "year": 2025,
       "firm": "YouGov",
       "code": "F",
-      "tier": "stated",
+      "tier": "bracketed",
       "source": [
         "https://d3nkl3psvxxpe9.cloudfront.net/documents/YouGov_Polling_Methodolology_Statement_180425.pdf",
         "https://press-files.anu.edu.au/downloads/press/n14784/pdf/ch20.pdf"
