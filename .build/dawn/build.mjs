@@ -381,6 +381,20 @@ menuThemeSwitch(document.getElementById("menu"));})();
       const name = sideFile(Buffer.from(steady(terms)), stem);
       for (const year of Object.keys(terms)) PD.cycleSources[year] = "/" + name;
     }
+    /* each past election's final polls, as the Polls vs results page scores them (accuracy.mjs: one a house, its last
+       within 14 days of the election), found again among the terms' polls by house and date, the last row of that day
+       with a two-party figure, as results-data.mjs finds them. The table tags each (owner, 30 Dec 2026) */
+    const finalCanon = (mainData.electionLean && mainData.electionLean.canon) || {};
+    PD.finals = [];
+    for (const c of (mainData.accuracy && mainData.accuracy.cycles) || []) for (const h of c.houses) {
+      const day = [];
+      for (const [year, src] of Object.entries(cycleSource))
+        (src.polls || []).forEach((q, i) => { if ((finalCanon[q.firm] || q.firm) === h.firm && q.date === h.date) day.push([year + "|" + i, q]); });
+      /* the terms' copy drops primaryOnly, so a primaries-only final is the day's row with primaries */
+      const tpp = day.filter(([, q]) => q.tpp_alp != null), hits = (tpp.length ? tpp : day.filter(([, q]) => q.alp != null)).map(([k]) => k);
+      if (!hits.length) throw new Error(`dawn: final poll ${h.firm} ${h.date} (${c.year}) is not among the terms' polls`);
+      PD.finals.push(hits.at(-1));
+    }
     PD.cycleTerms = (mainData.cycles || []).map((c) => ({ year: c.year, current: !!c.current, gov: c.gov, opp: c.opp }));
     PD.nextElectionYear = ((mainData.cycles || []).find((c) => c.current) || { year: 2025 }).year + 3;
     /* a past term's closing election, pinned above its polls (election-refs.mjs) */

@@ -312,6 +312,7 @@ test-dawn-final-return.mjs
 test-dawn-poll-year-search.mjs
 test-dawn-poll-samples.mjs
 test-dawn-poll-columns.mjs
+test-dawn-poll-finals.mjs
 test-dawn-poll-prefs.mjs
 test-dawn-leadership-2pmp.mjs
 test-leaders-measure.mjs

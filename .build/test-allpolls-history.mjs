@@ -150,7 +150,7 @@ assert.equal(cycleQuery("2026", "2022"), "all", "a year outside the selected his
 assert.equal(cycleQuery("2024-2026", "2022"), "all", "a range spanning beyond the selected historical term goes to all terms");
 assert.equal(cycleQuery("pollster"), null, "a non-date query never changes the term");
 const rawMapper = dawnPolls.slice(dawnPolls.indexOf("const WAVE_META="), dawnPolls.indexOf("const archiveRows="));
-const sameDayFields = vm.runInNewContext(`const fday = (iso) => Number(iso.slice(8, 10)) + " " + ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][Number(iso.slice(5, 7)) - 1]; const MONF = [], PK = ["alp", "lnp", "onp", "grn", "oth"]; const cycleSourceYear = (id) => id;
+const sameDayFields = vm.runInNewContext(`const fday = (iso) => Number(iso.slice(8, 10)) + " " + ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][Number(iso.slice(5, 7)) - 1]; const MONF = [], PK = ["alp", "lnp", "onp", "grn", "oth"]; const cycleSourceYear = (id) => id; const FINALS = new Set();
 ${rawMapper}
 mapHistory({1980: {polls: [
   {firm: "Morgan", date: "1983-03-03", dateStart: "1983-03-03"},
@@ -185,7 +185,7 @@ assert(nabMay.dateStart === "2025-05-26" && nabMay.dateEnd === "2025-05-30", "NA
 assert(confidenceRows.every((p) => p.sampleEff == null), "historical confidence has no inferred effective samples");
 const monthlyAnz = confidenceRows.find((p) => p.panel === "consumer");
 assert.equal(monthlyAnz.n ?? null, null, "monthly ANZ averages never inherit a weekly article's sample");
-const confidenceSourceKeys = vm.runInNewContext(`const fday = (iso) => "3 Mar", MONF = [], cycleSourceYear = (id) => id;
+const confidenceSourceKeys = vm.runInNewContext(`const fday = (iso) => "3 Mar", MONF = [], cycleSourceYear = (id) => id, FINALS = new Set();
 ${rawMapper}
 mapHistory({2019: {confidence: [{firm: "Roy Morgan", panel: "business", ym: "2022-05", v: 100.2, lab: "Business confidence", measure: "business"}]},
             2022: {confidence: [{firm: "Roy Morgan", panel: "business", ym: "2022-05", v: 100.2, lab: "Business confidence", measure: "business"}]}}, "all").length`);
@@ -193,7 +193,7 @@ assert.equal(confidenceSourceKeys, 1, "a shared month in two terms does not read
 assert(cycleSource["2022"].demographics?.sets.age, "historical demographic waves are included");
 assert(cycleSource["2007"].direction.length > 5, "direction continues into earlier terms");
 assert(Object.values(cycleSource).flatMap((s) => Object.values(s.demographics?.sets || {}).flatMap((g) => Object.values(g).flatMap((r) => r.dots || []))).some((d) => d[1] == null), "the adapter must tolerate historically missing midpoints");
-const adaptHistory = (src, cycle = "2010") => vm.runInNewContext(`const PK = ["alp", "lnp", "onp", "grn", "oth"], MONF = [], cycleSourceYear = id => id, fday = iso => Number(iso.slice(8,10)) + " " + ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][Number(iso.slice(5,7))-1];
+const adaptHistory = (src, cycle = "2010") => vm.runInNewContext(`const PK = ["alp", "lnp", "onp", "grn", "oth"], MONF = [], cycleSourceYear = id => id, FINALS = new Set(), fday = iso => Number(iso.slice(8,10)) + " " + ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][Number(iso.slice(5,7))-1];
 ${rawMapper}
 mapHistory(${JSON.stringify(src)}, ${JSON.stringify(cycle)})`, {});
 const earlyCurtin = adaptHistory({ 1940: cycleSource["1940"] }, "1940").filter((p) => p.h === "APOP Gallup");

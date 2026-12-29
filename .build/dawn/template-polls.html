@@ -261,6 +261,11 @@ h1{font:400 clamp(28px,7.3vw,46px)/1.06 var(--serif);letter-spacing:-.01em;margi
 .sample-base{font-variant-caps:all-small-caps;letter-spacing:.035em}
 .rival-pick{display:inline-flex;align-items:center;gap:4px;font-size:13.5px;color:var(--ink2)}
 .poll-col{width:17%}.date-col{width:15%}.sample-col{width:10%}
+/* the undecided column takes its room from the party columns, whose figures need far less than an equal share: its notes
+   ran to three and four lines (owner, 30 Dec 2026) */
+@media(min-width:64.01em){.und-col{width:19%}}
+.fin{display:inline-block;margin-left:8px;padding:2px 6px 1px;border:1px solid color-mix(in srgb,var(--ink) 45%,var(--bg));border-radius:4px;font:600 10px/1.3 var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--ink2);vertical-align:2px;white-space:nowrap;text-indent:0}
+.fin-ph{display:none}
 .lanes .poll-col{width:15%}.lanes .date-col{width:12%}.lanes .sample-col{width:9%}.lanes .lf{width:14%}.lanes .ls{width:7.5%}
 .groups th{text-align:right;font:600 13px/1.2 var(--sans);color:var(--ink);padding:5px 6px 6px 14px}
 .groups th>i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;background:currentColor;vertical-align:1px}
@@ -359,7 +364,7 @@ body[data-f=issues] .headings th:nth-child(n+4),body[data-f=issues] .other-cell{
 :is(.poll,.ref-row){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,7rem),1fr));gap:5px 10px;padding:8px 0;border-bottom:1px solid var(--rule)}
 :is(.poll,.ref-row)>th,:is(.poll,.ref-row)>td{border:0;padding:0}
 :is(.poll,.ref-row)>th{grid-column:1/-1}:is(.poll,.ref-row) th small,.flag-client,:is(.poll,.ref-row) .sample,:is(.poll,.ref-row) .date{display:none}
-.short-date{display:inline;color:var(--mute);font-size:12.5px;margin-left:10px}
+.short-date{display:inline;color:var(--mute);font-size:12.5px;margin-left:10px;white-space:nowrap}.fin-ph{display:inline-block}
 .short-sample{display:inline;font-size:12px;color:var(--mute);margin-left:0;white-space:nowrap}
 :is(.poll,.ref-row) .other-cell{text-align:left}
 .other-cell .f>i{display:block;margin:0;white-space:normal}
@@ -537,7 +542,9 @@ const typographicText=s=>String(s==null?'':s)
   .replace(/(^|[\s([{])'(?![\d])/gu,'$1‘').replace(/'/g,'’')
   .replace(/(^|[\s([{])"(?=[\p{L}\p{N}])/gu,'$1“').replace(/"/g,'”');
 const pm=m=>m==null||!isFinite(m)||m<=0?'':`<em>±${m.toFixed(1)}</em>`;
-const POLLS=DATA.polls,CONF=DATA.conf,CYCLE_TERMS=DATA.cycleTerms||[];
+const POLLS=DATA.polls,CONF=DATA.conf,CYCLE_TERMS=DATA.cycleTerms||[],
+  /* each past election's final polls (build.mjs), by term and place in that term's polls */
+  FINALS=new Set(DATA.finals||[]);
 let CYCLE='current',HISTORY=[],historyError=false,historyToken=0;
 const HISTORY_CACHE=new Map(),cycleSelect=$('#cycle');
 function cycleOptions(){
@@ -687,15 +694,16 @@ function mapHistory(source,cycle){
   for(const [year,src] of Object.entries(source||{})){
     if(cycle!=='all'&&String(year)!==String(sourceYear))continue;
     const cycleYear=Number(year);
-    for(const p of src.polls||[]){
+    for(const [i,p] of (src.polls||[]).entries()){
       if(p.firm==='Election')continue;
+      const fin=FINALS.has(year+'|'+i);
       registerWave(p);
       const yard=(key)=>{const y=p.yd&&p.yd[key];return y?[y.v??null,y.he??null]:null};
       const lean={lnp:yard('lnp'),imp:yard('imp')};
       // A 2PP printed with the undecided kept in the pair (Essential's 2PP+, two Ipsos polls): shown rebased (the house's own rebased pair where it printed one), the printed pair named beside it, as the current term's rows are
       const plus=p.undIn&&p.und!=null&&p.tpp_alp!=null&&p.tpp_lnp!=null&&p.tpp_alp+p.tpp_lnp<99.5;
       rows.push({...sourceMeta(p),k:year+'|'+p.firm+'|'+p.date+'|'+rows.length,h:p.firm,d:p.date,
-        f:p.dateStart?fieldSpan(p.dateStart,p.date):(p.dateApprox==='month'?MONF[Number(p.date.slice(5,7))-1]:p.dateApprox==='final'?'Final poll, day unknown':null),
+        f:p.dateStart?fieldSpan(p.dateStart,p.date):(p.dateApprox==='month'?MONF[Number(p.date.slice(5,7))-1]:p.dateApprox==='final'?(fin?'Day unknown':'Final poll, day unknown'):null),
         n:p.sample??null,se:p.sampleEff??null,b:p.sampleBase||null,
         ...(p.sampleUnreported?{sampleUnreported:true}:{}),
         p:{alp:p.alp,lnp:p.lnp,grn:p.grn,onp:p.onp,oth:p.oth,...(p.dem==null?{}:{dem:p.dem}),...(p.dlp==null?{}:{dlp:p.dlp})},
@@ -703,7 +711,7 @@ function mapHistory(source,cycle){
         i:p.imp_alp??null,t:plus?(p.tppRb?p.tppRb[0]:Math.round(p.tpp_alp/(p.tpp_alp+p.tpp_lnp)*1000)/10):(p.tpp_alp??null),...(plus?{tr:[p.tpp_alp,p.tpp_lnp],...(p.firm==='Essential'?{}:{trn:'2PP (undecided kept in)'})}:{}),y:null,
         ...((lean.lnp||lean.imp)?{yd:{lnp:lean.lnp,imp:lean.imp}}:{}),
         start:p.dateStart||null,historyNote:[p.sampleEffNote,p.sourceNote||((src.notes||{})[p.firm]||null)].filter(Boolean).join(' '),cycle:cycleYear,
-        ...(p.noAggWhy?{na:p.noAggWhy}:{})});
+        ...(p.noAggWhy?{na:p.noAggWhy}:{}),...(fin?{fin:1}:{})});
     }
     /* a house's quarterly releases, each already one whole row */
     for(const q of src.quarterlies||[]){
@@ -1586,6 +1594,9 @@ function seatChart(p){
     ${midpoints?'<p class="seat-method">Bar shares use interval midpoints; the published range is shown below each midpoint.</p>':''}
   </section>`;
 }
+/* a past election's final poll, as the Polls vs results page counts it: beside the fieldwork dates, or after the name on a
+   phone, where the dates sit beside it. Not on the flag's line, which says why a poll is set apart (owner, 30 Dec 2026) */
+const finalTag=cls=>`<span class="fin${cls?' '+cls:''}" title="This pollster’s last poll before the election" aria-hidden="true">Final</span>`;
 function rowMarkup(p,colCount,family,parties){
   const id=esc((family?family.id+'-':'')+p.k),key=esc(p.k),house=esc(nameOf(p)),dates=dateCells(p),sample=sampleMarkup(p),sampleNow=facetSample(p);
   const flag=/Tasmanian voters only/i.test(p.na||'')?'Tasmania only':p.h==='AES'&&p.na?'Recalled formal House first preferences, outside aggregate':p.na?'Outside aggregate':'';
@@ -1608,7 +1619,7 @@ function rowMarkup(p,colCount,family,parties){
     eff=effLine||mode?`<small>${[effLine,esc(mode)].filter(Boolean).join(' · ')}</small>`:'';
   const shortEff=hidePreApcEffective(p)?'':sampleNow.sampleEff != null?' (eff. '+Number(sampleNow.sampleEff).toLocaleString('en-AU')+')':p.eb==='TBC'||p.eb==='missing'?' (eff. '+p.eb+')':'';
   const shortSample=[(sampleNow.sample?'n '+sample+(p.ns?' (sample unreported)':''):p.sampleUnreported?'Unreported':'')+shortEff,esc(mode)].map(t=>t.trimStart()).filter(Boolean).join(',&ensp;');
-  return `<tr class="poll" id="p-${id}" data-poll="${key}"><th scope="row"><button class="expand" type="button" aria-label="${house}, ${esc(dates.mobile)}${mode?', '+esc(mode):''}, details" aria-controls="d-${id}" aria-expanded="false"><span class="chev" aria-hidden="true"></span>${house.replace(/\([^)]*\)$/,'<span class="firm">$&</span>')}</button><span class="short-date">${esc(dates.mobile)}</span><span class="short-sample">${shortSample?',&ensp;'+shortSample:''}</span>${flag?'<span class="flag">'+flag+(lack&&!client?'<span class="flag-client"> · '+lack+'</span>':'')+'</span>':''}${clientTag}</th><td class="date">${esc(dates.main)}<small>${esc(dates.sub)}</small></td><td class="sample">${sample}${eff}</td>${resultCells(p,parties)}</tr>
+  return `<tr class="poll" id="p-${id}" data-poll="${key}"><th scope="row"><button class="expand" type="button" aria-label="${house}, ${esc(dates.mobile)}${mode?', '+esc(mode):''}${p.fin?', final poll':''}, details" aria-controls="d-${id}" aria-expanded="false"><span class="chev" aria-hidden="true"></span>${house.replace(/\([^)]*\)$/,'<span class="firm">$&</span>')}</button>${p.fin?finalTag('fin-ph'):''}<span class="short-date">${esc(dates.mobile)}</span><span class="short-sample">${shortSample?',&ensp;'+shortSample:''}</span>${flag?'<span class="flag">'+flag+(lack&&!client?'<span class="flag-client"> · '+lack+'</span>':'')+'</span>':''}${clientTag}</th><td class="date">${esc(dates.main)}${p.fin?finalTag(''):''}<small>${esc(dates.sub)}</small></td><td class="sample">${sample}${eff}</td>${resultCells(p,parties)}</tr>
     <tr class="extra" id="d-${id}" hidden><td colspan="${colCount}"><div class="det"></div></td></tr>`;
 }
 function apcEraDivider(){
@@ -1629,7 +1640,7 @@ function refTable(e,labels,colCount,colgroup){
   if(F==='primary'){
     labels=FACETS.primary.cols(parties);
     colCount=3+labels.length;
-    colgroup=`<colgroup><col class="poll-col"><col class="date-col"><col class="sample-col">${labels.map(()=>'<col>').join('')}</colgroup>`;
+    colgroup=`<colgroup><col class="poll-col"><col class="date-col"><col class="sample-col">${labels.map((_,i)=>i===labels.length-1?'<col class="und-col">':'<col>').join('')}</colgroup>`;
     const folded=e.folded.filter(k=>ORDER.includes(k)).map(k=>FOLD_NAME[k]),
       /* the short election note names the figure because its column heading is hidden. Each figure is left off where
          the record has none; a further sentence follows a full stop and none ends the note, as the poll rows' notes end */
@@ -1787,7 +1798,7 @@ function drawList(){
       /* a list sorted by a column is one table, so it goes in by runs of rows, each its own body */
       const runs=[list];
       if(long&&columnSort){runs.length=0;for(let i=0;i<list.length;i+=RUN)runs.push(list.slice(i,i+RUN))}
-      tables.push(()=>`<table class="ledger${lane?' lanes':''}" style="--partyN:${parties.length}" aria-label="${esc(measure+(columnSort?', sorted'+(name?' by '+name:''):', '+name))}"><colgroup><col class="poll-col"><col class="date-col"><col class="sample-col">${labels.map((_,i)=>lane?`<col class="${i%3?'ls':'lf'}">`:F==='leaders'&&i===0?'<col class="ppm-col">':'<col>').join('')}</colgroup><thead>${ym?`<tr class="month-title"><th colspan="${colCount}"><h2>${month}</h2><span>${list.length} ${noun}${list.length===1?'':'s'}</span></th></tr>`:''}${lane?'<tr class="groups"><td colspan="3"></td><th colspan="3" scope="colgroup" class="g-lnp"><i></i>Labor v Coalition</th><th colspan="3" scope="colgroup" class="g-on"><i></i>Labor v One Nation</th></tr>':''}<tr class="headings">${sortHeader('pollster','pollster name','Pollster')}${sortHeader('date',dateLabel,dateLabel)}${sortHeader('sample','sample size','Sample')}${headers}</tr></thead><tbody>${runs[0].map(p=>rowMarkup(p,colCount,family,parties)).join('')}</tbody></table>`);
+      tables.push(()=>`<table class="ledger${lane?' lanes':''}" style="--partyN:${parties.length}" aria-label="${esc(measure+(columnSort?', sorted'+(name?' by '+name:''):', '+name))}"><colgroup><col class="poll-col"><col class="date-col"><col class="sample-col">${labels.map((_,i)=>lane?`<col class="${i%3?'ls':'lf'}">`:F==='leaders'&&i===0?'<col class="ppm-col">':F==='primary'&&!consideration&&i===labels.length-1?'<col class="und-col">':'<col>').join('')}</colgroup><thead>${ym?`<tr class="month-title"><th colspan="${colCount}"><h2>${month}</h2><span>${list.length} ${noun}${list.length===1?'':'s'}</span></th></tr>`:''}${lane?'<tr class="groups"><td colspan="3"></td><th colspan="3" scope="colgroup" class="g-lnp"><i></i>Labor v Coalition</th><th colspan="3" scope="colgroup" class="g-on"><i></i>Labor v One Nation</th></tr>':''}<tr class="headings">${sortHeader('pollster','pollster name','Pollster')}${sortHeader('date',dateLabel,dateLabel)}${sortHeader('sample','sample size','Sample')}${headers}</tr></thead><tbody>${runs[0].map(p=>rowMarkup(p,colCount,family,parties)).join('')}</tbody></table>`);
       tables.at(-1).rows=runs[0].length;
       for(const run of runs.slice(1)){tables.push(()=>run.map(p=>rowMarkup(p,colCount,family,parties)).join(''));Object.assign(tables.at(-1),{rows:run.length,body:true})}
       if(ym===(forward?'2021-05':'2021-06')&&months.has(forward?'2021-06':'2021-05'))tables.push(apcEraDivider());
