@@ -57307,7 +57307,14 @@
         "oth": 9.1,
         "tpp_lnp": 47,
         "tpp_alp": 53,
-        "url": "https://www.pollbludger.net/2014/01/27/reachtel-53-47-to-labor/"
+        "url": "https://www.pollbludger.net/2014/01/27/reachtel-53-47-to-labor/",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/ReachTEL_Age_2014-01-28_page-none.pdf",
+            "publisher": "The Age"
+          }
+        ]
       },
       {
         "date": "2014-01-27",
@@ -57771,7 +57778,14 @@
         "oth": 10.3,
         "tpp_lnp": 46,
         "tpp_alp": 54,
-        "url": "https://www.pollbludger.net/2014/05/03/galaxy-52-48-to-labor-4/"
+        "url": "https://www.pollbludger.net/2014/05/03/galaxy-52-48-to-labor-4/",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/ReachTEL_SMH_2014-05-05_page-none.pdf",
+            "publisher": "The Sydney Morning Herald"
+          }
+        ]
       },
       {
         "date": "2014-05-04",
@@ -62419,7 +62433,14 @@
         "oth": 6,
         "tpp_lnp": 47,
         "tpp_alp": 53,
-        "url": "https://www.pollbludger.net/2017/05/12/reachtel-53-47-labor/"
+        "url": "https://www.pollbludger.net/2017/05/12/reachtel-53-47-labor/",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/ReachTEL_WeekendAustralian_2017-05-13_page-none.pdf",
+            "publisher": "The Weekend Australian"
+          }
+        ]
       },
       {
         "date": "2017-05-13",

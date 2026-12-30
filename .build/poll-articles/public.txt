@@ -1641,3 +1641,6 @@ Saulwick_SMH_1986-04-07_page-1.pdf  # beside its own address: the publisher's ow
 Saulwick_SMH_1987-11-07_page-7.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
 Saulwick_SMH_1992-12-08_page-4.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
 Saulwick_SMH_1993-03-01_page-1.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
+ReachTEL_Age_2014-01-28_page-none.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
+ReachTEL_SMH_2014-05-05_page-none.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
+ReachTEL_WeekendAustralian_2017-05-13_page-none.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
