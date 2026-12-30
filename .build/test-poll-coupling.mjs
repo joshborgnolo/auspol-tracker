@@ -19,7 +19,7 @@ const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","
 const ctx = {
   MONF: ["January","February","March","April","May","June","July","August","September","October","November","December"],
   fday: (iso) => { const [, m, d] = iso.slice(0, 10).split("-").map(Number); return d + " " + MON[m - 1]; },
-  PK: ["alp","lnp","grn","onp","oth"], cycleSourceYear: (id) => id, console,
+  PK: ["alp","lnp","grn","onp","oth"], cycleSourceYear: (id) => id, FINALS: new Set(), console,
 };
 vm.createContext(ctx);
 vm.runInContext(tpl.slice(start, end) + ";globalThis.mapHistory=mapHistory;globalThis.WAVE_META=WAVE_META;globalThis.NEAR_WAVES=NEAR_WAVES;globalThis.PART_WAVES=PART_WAVES;", ctx);

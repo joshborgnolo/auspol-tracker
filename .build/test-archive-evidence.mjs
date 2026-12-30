@@ -19,7 +19,7 @@ const productionPk = vm.runInNewContext(template.match(/const PK=(\[[^\]]+\])/)[
 const mapper = template.slice(template.indexOf("const WAVE_META="), template.indexOf("const archiveRows="));
 const history = vm.runInNewContext(`
   const PK=${JSON.stringify(productionPk)}, MONF=${JSON.stringify(Array.from({length: 12}, (_, i) => "month" + (i + 1)))},
-    cycleSourceYear=id=>id,
+    cycleSourceYear=id=>id,FINALS=new Set(),
     fday=iso=>Number(iso.slice(8,10))+" "+["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][Number(iso.slice(5,7))-1];
   ${mapper}
   mapHistory(${JSON.stringify(source)}, "all")
@@ -228,7 +228,7 @@ assert.equal(sharedMethod.tier, "stated", "an era-labelled row cannot alter the 
 assert(!renderedShared({ h: "ExampleHouse" }).includes("last disclosed"), "the shared record's tier cannot leak into another poll");
 const collisionDot = (share) => ["2000-01-01", null, "Saulwick", 100, 0, 0, 0, 0, 0, 0, share, share, share, share, share, { id: 53, source: "https://example.test/cohort.pdf", parties: productionPk }];
 const warnings = [];
-const rejectedConflict = vm.runInNewContext(`const PK=${JSON.stringify(productionPk)}, MONF=[], cycleSourceYear=id=>id,
+const rejectedConflict = vm.runInNewContext(`const PK=${JSON.stringify(productionPk)}, MONF=[], cycleSourceYear=id=>id,FINALS=new Set(),
   fday=iso=>iso;
 ${mapper}
 mapHistory({2010:{polls:[],demographics:{sets:{age:{"18–34":{dots:${JSON.stringify([collisionDot(1), collisionDot(2)])}}}}}}}, "2010")`, { console: { warn: (message) => warnings.push(message) } });
