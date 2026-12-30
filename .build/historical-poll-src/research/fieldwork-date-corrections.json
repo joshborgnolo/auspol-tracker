@@ -32,6 +32,10 @@
     {"house":"Saulwick","was":"1992-12-08","start":"1992-12-01","end":"1992-12-02","evidence":"SMH, 8 December 1992: December 1 and 2, sample 1,000"},
     {"house":"Saulwick","was":"1988-05-04","start":"1988-05-04","end":"1988-05-05","evidence":"The Age, 6 May 1988, About the poll: 4 and 5 May, 1,000 voters"},
     {"house":"Saulwick","was":"1974-11-10","start":"1974-11-02","end":"1974-11-03","evidence":"The Age, 16 November 1974: 'conducted two weekends ago', 2,000 people"},
-    {"house":"Saulwick","was":"1980-10-15","start":"1980-10-11","end":"1980-10-12","evidence":"The Age, 15 October 1980: interviewing last weekend, 11-12 October"}
+    {"house":"Saulwick","was":"1980-10-15","start":"1980-10-11","end":"1980-10-12","evidence":"The Age, 15 October 1980: interviewing last weekend, 11-12 October"},
+    {"house":"AGB McNair","was":"1992-06-03","start":"1992-05-29","end":"1992-06-07","evidence":"The Canberra Times, Trove article 126928866"},
+    {"house":"AGB McNair","was":"1992-09-23","start":"1992-09-18","end":"1992-09-27","evidence":"The Canberra Times, Trove article 126948101"},
+    {"house":"AGB McNair","was":"1993-03-18","start":"1993-03-14","end":"1993-03-21","evidence":"The Canberra Times, Trove article 127205554"},
+    {"house":"AGB McNair","was":"1993-05-26","start":"1993-05-21","end":"1993-05-30","evidence":"The Canberra Times, Trove article 127232220"}
   ]
 }
