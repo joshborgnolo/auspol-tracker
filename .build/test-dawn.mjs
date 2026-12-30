@@ -1270,7 +1270,8 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     for (const date of ["2016-06-29", "2019-05-15", "2022-05-18"]) {
       const u = ipFinal(date)?.undShown;
       eq(u?.label, "excluded", `Ipsos final ${date.slice(0, 4)}: the published primaries exclude the undecided`);
-      eq(u?.v, date === "2022-05-18" ? 5 : 7, `Ipsos final ${date.slice(0, 4)}: the reported undecided share reaches the row`);
+      eq(u?.v, ({ 2016: 8, 2019: 7, 2022: 5 })[date.slice(0, 4)], `Ipsos final ${date.slice(0, 4)}: the reported undecided share reaches the row`);
+      ok(/already total 100 without them/.test(ipFinal(date)?.sourceNote || ""), `Ipsos final ${date.slice(0, 4)}: the row's own note says its shares leave the undecided out`);
     }
     for (const [y, firm, date, want, why] of [
       ["1943", "Morgan", "1946-05-15", "15 allocated", "a Gallup estimate, whose undecided Gallup shared out before printing"],
@@ -2578,7 +2579,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   eq(undFor({ basePhrase: null, und: 5, sharedOut: true }), "5%; shared out for scoring", "undecided: a share with no stated method says only what scoring did");
   eq(undFor({ basePhrase: null, und: 5 }), "5%; treatment not stated", "undecided: a share printed beside figures that already total 100 is not shared out again");
   eq(undFor(fieldOf(2025, "Ipsos")), "5%; shared out for scoring", "Ipsos 2025: its published primary figures include the 5%; scoring shares them out");
-  for (const [y, f, u] of [[1998, "Roy Morgan", 5], [1998, "Roy Morgan (second series)", 5], [2016, "Ipsos", 7]]) {
+  for (const [y, f, u] of [[1998, "Roy Morgan", 5], [1998, "Roy Morgan (second series)", 5], [2016, "Ipsos", 8]]) {
     const r = fieldOf(y, f);
     ok(r.sharedOut === false && Math.abs(PRIM_.reduce((s, k) => s + (r.v[k] || 0), 0) - 100) < 0.05, `${f} ${y}: its shares already total 100, so scoring shares nothing out`);
     eq(undFor(r), `${u}%; treatment not stated`, `${f} ${y}: the printed share and its unknown treatment, with no scoring step claimed`);

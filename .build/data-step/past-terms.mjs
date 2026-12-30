@@ -144,7 +144,11 @@ const cycFinalMeta = (p, c) => {
     ...(p.sampleEff == null && m.sampleEff != null ? { sampleEff: m.sampleEff } : {}),
     ...(p.sampleBase == null && b.code ? { sampleBase: b.code } : {}),
     ...(p.firm === "Ipsos" && p.und == null && l.und != null ? { und: l.und } : {}),
-    ...(p.firm === "Ipsos" && !p.undBasis && l.und != null && b.code !== "A" ? { undBasis: "decided" } : {}),
+    // undecided left out of shares that total 100: the row carries the printed shares and says so
+    ...(p.firm === "Ipsos" && !p.undBasis && l.und != null && b.code !== "A" ? {
+      undBasis: "decided", raw: { ...Object.fromEntries(CYC_LANES.filter((k) => p[k] != null).map((k) => [k, p[k]])), und: l.und },
+      ...(l.note ? { sourceNote: l.note } : {}),
+    } : {}),
     ...(l.tppMethod ? { tppMethod: l.tppMethod } : {}),
     ...(l.published && !p.published ? { published: l.published } : {}),
     ...(l.url ? { releaseUrl: l.url } : {}),

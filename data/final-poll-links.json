@@ -113,6 +113,7 @@
       "fieldEnd": "2022-05-18",
       "und": 5,
       "corroboration": "https://www.ipsos.com/en-au/ipsos-national-poll-report-1",
+      "note": "5% didn’t know which party they would vote for; the party shares already total 100 without them. With them counted, Ipsos had Labor on 34, the Coalition 33, the Greens 12 and One Nation 4.",
       "evidence": "15–18 May, n=1,996; 5% 'do not know' and are excluded from the primary figures. The report separately reassigns undecided on recalled 2019 vote for its 53% Labor 2PP.",
       "tppMethod": "2019-election preference flows, with undecided reallocated on recalled 2019 vote"
     },
@@ -161,6 +162,7 @@
       "fieldStart": "2019-05-12",
       "fieldEnd": "2019-05-15",
       "und": 7,
+      "note": "7% were undecided. Ipsos left them out of its first-preference and two-party figures, so the party shares already total 100 without them.",
       "evidence": "12–15 May, n=1,842; 7% undecided were excluded from both primary and two-party stated-preference figures."
     },
     {
@@ -219,9 +221,10 @@
       "published": "2016-07-01",
       "fieldStart": "2016-06-26",
       "fieldEnd": "2016-06-29",
-      "und": 7,
+      "und": 8,
       "corroboration": "https://press-files.anu.edu.au/downloads/press/n4149/pdf/ch05.pdf",
-      "evidence": "The Ipsos release gives 26–29 June and n=1,377. Ipsos's own post-election statement (https://www.ipsos.com/en-au/statement-ipsos) says 7% of the final poll's respondents 'didn't know' whom they would support and that the published primary and two-party figures effectively assume those people vote like everyone else, so they are outside the published shares. (Goot, in the ANU chapter, puts the same group at 8%, read from the table.) Neither source says whether leaners had already been included, so the treatment stays unclassified between D and D+L."
+      "note": "8% said they didn’t know how they would vote; the party shares already total 100 without them. Ipsos’s own release leaves that figure out: it comes from Murray Goot’s chapter on the campaign’s polls in Double Disillusion (2018).",
+      "evidence": "The Ipsos release gives 26–29 June and n=1,377, and says nothing of undecided voters. Goot, in the ANU chapter (table 5.1), gives DK [8]; his brackets mark a share outside the array that adds to 100, so they are outside the published shares. Neither source says whether leaners had already been included, so the treatment stays unclassified between D and D+L. The 7% that stood here from 9 to 30 December 2026 was the wrong poll's: Ipsos's statement that 7% 'didn't know' (https://www.ipsos.com/en-au/statement-ipsos) is dated 20 May 2019 and is about its final poll of 2019."
     },
     {
       "year": 2016,
