@@ -106,6 +106,24 @@ try {
     assert.deepEqual(states2004.heads, ["", "L/NP", "ALP", "GRN", "OTH"], `${width}px: the 2004 state table also drops the One Nation column`);
     assert.deepEqual(states2004.national, ["Australia", "46.7", "37.6", "7.2", "8.5"], `${width}px: the surviving figures retain their party columns`);
     assert.ok(states2004.widths.every((n) => n === states2004.heads.length), `${width}px: every state row follows the reduced header`);
+    /* 2016 has One Nation shares in Queensland's expanded figures, but none in the compact national row. */
+    await page.select("#cycle", "2013");
+    await page.waitForFunction(() => /^2016/.test(document.querySelector(".ref-ledger .month-title span")?.textContent || ""));
+    const ref2016 = await page.$eval(".ref-ledger", (table) => ({
+      heads: [...table.querySelectorAll(".headings .measure-head abbr")].map((el) => el.textContent),
+      parties: [...table.querySelectorAll(".ref-row > td.value[data-party]")].map((el) => el.dataset.party),
+      cells: table.querySelector(".ref-row").children.length,
+      span: table.querySelector("#d-ref > td").colSpan,
+    }));
+    for (const parties of [ref2016.heads, ref2016.parties]) assert.deepEqual(parties, ["L/NP", "ALP", "GRN", "OTH"], `${width}px: the 2016 compact row omits a party with no national figure`);
+    assert.equal(ref2016.cells, ref2016.span, `${width}px: the 2016 summary and detail span the same reduced table`);
+    await page.click(".ref-row .expand");
+    const states2016 = await page.$eval("#d-ref", (detail) => {
+      const table = detail.querySelector("h3 + .scroll table.tb"), heads = [...table.querySelectorAll("thead th")].map((el) => el.textContent);
+      return { heads, qld: [...table.tBodies[0].rows].find((row) => row.cells[0].textContent === "Qld").textContent };
+    });
+    assert.deepEqual(states2016.heads, ["", "L/NP", "ON", "ALP", "GRN", "OTH"], `${width}px: the expanded 2016 state table keeps Queensland's One Nation column`);
+    assert.ok(!states2016.qld.includes("–"), `${width}px: the expanded 2016 Queensland row has One Nation's measured share`);
     /* an election before the AEC's downloads opens too, in both facets, with its notes and its source */
     await page.select("#cycle", "1958");
     await page.waitForFunction(() => /^1961/.test(document.querySelector(".ref-ledger .month-title span")?.textContent || ""));

@@ -2119,7 +2119,7 @@ function refTable(e,labels,colCount,colgroup){
       :e.url?`<a class="ref-name" href="${esc(e.url)}" target="_blank" rel="noopener">AEC count ↗︎</a>`:'<span class="ref-name">Official count</span>';
   let cells;
   const observed=e.ledger?.house,
-    parties=F==='primary'?ORDER.filter(k=>!e.folded.includes(k)&&(observed?observed.some(r=>(k==='oth'?r.rest:r.p[k])!=null):e.p[k]!=null)):ORDER;
+    parties=F==='primary'?ORDER.filter(k=>!e.folded.includes(k)&&e.p[k]!=null&&(!observed||observed.some(r=>(k==='oth'?r.rest:r.p[k])!=null))):ORDER;
   if(F==='primary'){
     labels=FACETS.primary.cols(parties);
     colCount=3+labels.length;
