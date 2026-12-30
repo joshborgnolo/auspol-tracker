@@ -90,8 +90,8 @@ h1{font:400 clamp(28px,7.3vw,46px)/1.06 var(--serif);letter-spacing:-.01em;margi
 .sub a{font-size:15px;color:inherit;text-decoration:none;opacity:.7;padding:4px 0;position:relative}
 .sub a[aria-current]{opacity:1}
 .sub a[aria-current]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1.5px;border-radius:1px;background:currentColor}
-/* the election graphics: this term's (28) and the 2025 and 2022 elections', each with its own term only, and only where the heading leaves room.
-   A past election's term is filed by the year it opened: 2022 for 2025, 2019 for 2022. It runs from the top of the page
+/* the election graphics: this term's (28) and those of 2025, 2022, 2019, and 2016, each with its own term only, and only where the heading leaves room.
+   A past election's term is filed by the year it opened: 2022 for 2025, 2019 for 2022, and so on. It runs from the top of the page
    switch to the foot of the tabs, in the page's ink; in the dark it keeps its ink and stands on a pale tile, since
    turned over the faces would read as negatives */
 .hd{position:relative}
@@ -102,9 +102,11 @@ h1{font:400 clamp(28px,7.3vw,46px)/1.06 var(--serif);letter-spacing:-.01em;margi
   .e28{--eg:url(../assets/election-28.svg)}
   .e25{--eg:url(../assets/election-25.svg)}
   .e22{--eg:url(../assets/election-22.svg)}
+  .e19{--eg:url(../assets/election-19.svg)}
+  .e16{--eg:url(../assets/election-16.svg)}
   .eg-credit{margin:14px 0 0;font-size:12px;line-height:1.45;color:var(--mute)}
   .eg-credit a{color:inherit;text-underline-offset:2px}
-  body:is(:not([data-term]),[data-term=current]) :is(.e28,.e28-credit),body[data-term="2022"] :is(.e25,.e25-credit),body[data-term="2019"] :is(.e22,.e22-credit){display:block}
+  body:is(:not([data-term]),[data-term=current]) :is(.e28,.e28-credit),body[data-term="2022"] :is(.e25,.e25-credit),body[data-term="2019"] :is(.e22,.e22-credit),body[data-term="2016"] :is(.e19,.e19-credit),body[data-term="2013"] :is(.e16,.e16-credit){display:block}
   :root[data-theme=dark] .eg{background:#fbf6f1}
   :root[data-theme=dark] .eg::before{inset:8px}
 }
@@ -626,6 +628,8 @@ body:is([data-f=direction],[data-f=confidence]) .headings .measure-head{display:
       <div class="eg e28" role="img" aria-label="Election 28: Angus Taylor, Anthony Albanese and Pauline Hanson"></div>
       <div class="eg e25" role="img" aria-label="Election 25: Peter Dutton and Anthony Albanese"></div>
       <div class="eg e22" role="img" aria-label="Election 22: Scott Morrison and Anthony Albanese"></div>
+      <div class="eg e19" role="img" aria-label="Election 19: Scott Morrison and Bill Shorten"></div>
+      <div class="eg e16" role="img" aria-label="Election 16: Malcolm Turnbull and Bill Shorten"></div>
     </header>
     <div class="tabs" role="tablist" aria-label="Facet" id="tabs"></div>
     <p class="fdek" id="fdek" hidden></p>
@@ -643,6 +647,8 @@ body:is([data-f=direction],[data-f=confidence]) .headings .measure-head{display:
     <div class="measure-line"><h2 id="measure-plain" hidden></h2><h2 class="fopt" data-for="primary"><button type="button" class="vote-flip" id="vote-mode" title="Switch to voting consideration"><span class="vote-label" id="measure"></span> <span aria-hidden="true">⇄</span></button></h2><h2 class="fopt" data-for="issues"><button type="button" class="vote-flip" id="issue-mode" title="Switch to issue priorities"><span class="vote-label" id="issue-measure">Issue ownership (point lead)</span> <span aria-hidden="true">⇄</span></button></h2><h2 class="fopt" data-for="confidence"><button type="button" class="vote-flip" id="conf-pick" title="Switch to business confidence"><span class="vote-label" id="conf-kind">Consumer confidence (index)</span> <span aria-hidden="true">⇄</span></button></h2><span id="method-key"></span><label class="interval-toggle fopt" data-for="primary demographics"><input id="intervals" type="checkbox">95% credible intervals</label></div>
     <div id="list"></div>
     <p class="note" id="note"></p>
+    <p class="eg-credit e16-credit">Election 16 graphic adapted from photos by <a href="https://commons.wikimedia.org/wiki/File:Bill_Shorten-crop.jpg">Ross Caldwell</a> and <a href="https://commons.wikimedia.org/wiki/File:Malcolm_Turnbull_at_the_Pentagon_2016_cropped.jpg">Clydell Kinchen, US Department of Defense</a>. The graphic is licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+    <p class="eg-credit e19-credit">Election 19 graphic adapted from photos by <a href="https://commons.wikimedia.org/wiki/File:Bill_and_Chloe_Shorten.jpg">the Governor-General of New Zealand</a> and <a href="https://commons.wikimedia.org/wiki/File:Scott_Morrison_2019_(crop).jpg">the US Secretary of Commerce’s office</a>. The graphic is licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
     <p class="eg-credit e22-credit">Election 22 graphic adapted from photos by <a href="https://commons.wikimedia.org/wiki/File:Scott_Morrison_Feb_2022.jpg">the Department of Foreign Affairs</a> and <a href="https://commons.wikimedia.org/wiki/File:Anthony_Albanese_portrait_(re-crop).jpg">the Australian Government</a>, both <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
     <p class="eg-credit e25-credit">Election 25 graphic adapted from photos by <a href="https://commons.wikimedia.org/wiki/File:Anthony_Albanese_in_2025_(2).jpg">Simon Dawson / No 10 Downing Street</a> (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>) and <a href="https://commons.wikimedia.org/wiki/File:Peter_Dutton-2024.jpg">the Presidential Communications Office, Philippines</a>.</p>
     <p class="eg-credit e28-credit">Election 28 graphic adapted from photos by <a href="https://commons.wikimedia.org/wiki/File:Anthony_Albanese_at_the_2026_Australian_Labor_Party_National_Conference_(028A9068).jpg">Yu Chu Chin</a>, <a href="https://commons.wikimedia.org/wiki/File:Prime_Minister_of_Bharat,_Shri_Narendra_Damodardas_Modi_meets_the_Leader_of_the_Opposition_of_Australia,_Mr._Angus_Taylor.jpg">the Prime Minister’s Office, India</a>, and <a href="https://commons.wikimedia.org/wiki/File:Pauline_Hanson_U.S._Embassy_Independence_Day_Reception_cropped.jpg">the US Embassy</a>. The graphic is licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
