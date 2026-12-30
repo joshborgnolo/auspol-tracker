@@ -93,8 +93,11 @@ assert.ok(![...shown.values()].some((q) => q.nc != null), "direction-only and is
   assert.deepEqual(essential("2017-02-15", "2025-05-03"), ["Self-published|The Guardian"]);
   /* RedBridge's own reports to March 2025 name no client; Accent's April pages, and all six
      of its Key Seat Campaign Track, say News Corp Australia */
-  const redbridge = past.filter((p) => /^RedBridge/.test(p.firm));
+  const redbridge = past.filter((p) => /^RedBridge/.test(p.firm) && !p.seatsOnly);
   assert.equal(redbridge.length, 21);
+  /* the three MRPs shown for their seats alone (data/past-seat-estimates.json): Accent and RedBridge's own reports, no client named */
+  const seatsOnly = past.filter((p) => /^RedBridge/.test(p.firm) && p.seatsOnly);
+  assert.deepEqual(seatsOnly.map((p) => [p.date, p.client]), [["2024-05-15", "Self-published"], ["2024-08-27", "Self-published"], ["2025-04-01", "Self-published"]]);
   for (const p of redbridge) assert.deepEqual([p.client, p.outlet], [p.date < "2025-04-01" && !p.cycleScope ? "Self-published" : "News Corp", undefined], `${p.firm}, ${p.date}`);
   /* "commissioned by News Ltd to service its metropolitan mastheads" (Goot); the company became News Corp in mid-2013 */
   for (const p of past.filter((p) => /Galaxy/.test(p.firm) && /^News/.test(p.client || ""))) assert.equal(p.client, p.date < "2013-07-01" ? "News Limited" : "News Corp", `Galaxy, ${p.date}`);

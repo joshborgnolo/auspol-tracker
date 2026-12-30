@@ -168,6 +168,12 @@ by their statements; and YouGov's of 30 September 2025, whose statement is filed
   waves. It is a deliberate editorial exception (the December 2026
   RedBridge/Accent MRP, by user call 2026-12-16), not the default: every other
   MRP keeps its usual overlap exclusion, and it cannot coexist with `noAgg`.
+- **Past terms' MRP seats** live in `data/past-seat-estimates.json`, not in `cyclePolls`: an entry with
+  `match: true` adds seats to the stored poll of that firm and date; any other is a seat model shown in the
+  Seats view alone (no vote figures, no average). MRPs only (Josh, 31 Dec 2026): leave out seat counts
+  simulated from one ordinary poll and journalists' uniform-swing readings. Where the source printed ranges
+  only, keep `rangeOnly` and no `est`; the table shows the midpoint and says so. A current-term seat count
+  that isn't an MRP carries its own `seats.method`, and the Basis cell then says "Swing".
 - **Effective sample size** travels per poll as `sampleEff`, filled from the
   house's own Australian Polling Council methodology statement by
   `.build/extract-sampleeff.mjs` (Newspoll via Pyxis, YouGov's Sky/News24/Public

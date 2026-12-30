@@ -945,7 +945,7 @@ function mapHistory(source,cycle){
         ...(p.imp_alp!=null?{flowYear:cycleYear}:{}),   // the election that opened the term: its flows, not this term's
         ...((lean.lnp||lean.imp||lean.onp||lean.onimp)?{yd:lean}:{}),
         start:p.dateStart||null,historyNote:[p.sampleEffNote,p.sourceNote||((src.notes||{})[p.firm]||null)].filter(Boolean).join(' '),cycle:cycleYear,
-        ...(p.noAggWhy?{na:p.noAggWhy}:{}),...(p.scope?{sc:p.scope}:{}),...(fin?{fin:1}:{})});
+        ...(p.noAggWhy?{na:p.noAggWhy}:{}),...(p.scope?{sc:p.scope}:{}),...(fin?{fin:1}:{}),...(p.seats?{seats:p.seats}:{})});
     }
     /* a house's quarterly releases, each already one whole row */
     for(const q of src.quarterlies||[]){
@@ -1418,7 +1418,8 @@ const FACETS={
         const [whole,fraction]=String(v).split('.'),range=s.lo!=null&&s.hi!=null?`<em>${s.lo}–${s.hi}</em>`:'';
         return `<td class="value" data-party="${ABBR[k]}" style="--c:var(--${CV[k]})">${readout(`<b class="number">${whole}<span class="fraction">${fraction?'.'+fraction:''}</span></b>${range}`)}</td>`;
       });
-      cells.push(`<td class="basis"><span class="basis-short">MRP</span><span class="basis-long">${rangeOnly?'Modelled midpoint of seats':'Modelled median seats'}</span></td>`);
+      /* a seat count simulated from swings in an ordinary poll is no MRP, and says so */
+      cells.push(seatsMrp(p)?`<td class="basis"><span class="basis-short">MRP</span><span class="basis-long">${rangeOnly?'Modelled midpoint of seats':'Modelled median seats'}</span></td>`:`<td class="basis"><span class="basis-short">Swing</span><span class="basis-long">${rangeOnly?'Midpoint of a uniform-swing simulation':'Uniform-swing simulation'}</span></td>`);
       return cells;
     },
     hay:p=>Object.entries(p.seats.p).map(([k,s])=>ABBR[k]+' '+(s.est!=null?s.est:s.lo+'–'+s.hi)).join(' ')},
@@ -1867,6 +1868,7 @@ function seatSummary(p){
     return v==null?null:ABBR[k]+' '+v+(s.est!=null&&s.lo!=null&&s.hi!=null?' ('+s.lo+'–'+s.hi+')':'');
   }).filter(Boolean).join(', ');
 }
+const seatsMrp=p=>!p.seats.method||/^MRP\b/.test(p.seats.method);   // a count simulated from one poll's swings says so
 function seatChart(p){
   const sp=p.seats&&p.seats.p, parts=sp?ORDER.filter(k=>sp[k]):[];
   if(!parts.length)return '';
@@ -1884,7 +1886,7 @@ function seatChart(p){
       const s=sp[k],range=s.lo!=null&&s.hi!=null?`${s.lo}–${s.hi}`:'';
       return `<div class="seat-count" style="--c:var(--${CV[k]||'oth'})"><span class="seat-party"><i aria-hidden="true"></i>${esc(ABBR[k])}</span><strong>${shown(s)}</strong>${range?`<small>${esc(range)}</small>`:''}</div>`;
     }).join('')}</div>
-    ${midpoints?'<p class="seat-method">Bar shares use interval midpoints; the published range is shown below each midpoint.</p>':''}
+    ${midpoints?'<p class="seat-method">Bar shares use interval midpoints; the published range is shown below each midpoint.</p>':''}${seatsMrp(p)?'':`<p class="seat-method">${esc(p.seats.method)}.</p>`}
   </section>`;
 }
 /* a past election's final poll, as the Polls vs results page counts it: beside the fieldwork dates, or after the name on a
@@ -2416,7 +2418,7 @@ function detail(p){
   if(links.length)b.push('<div class="lk">'+links.map((l,i)=>`<a href="${esc(l.href)}" target="_blank" rel="noopener"${l.pending?' class="pend"':i===0&&l.k!=='method'&&l.k!=='client'?' class="main"':''}${l.title?` title="${esc(l.title)}"`:''}>${esc(l.t)}${l.pending?'':'\u00a0↗︎'}</a>`).join('')+'</div>');
   if(p.na)b.push(`<p><b>Not counted.</b> ${esc(p.na)}</p>`);
   if(p.conf)sec.push(['confidence',`<h3>${esc(p.conf.lab)}</h3><p>${num(p.conf.v)}${p.conf.chg!=null?', '+sg(p.conf.chg)+' on the release before':''}${p.conf.vs!=null?'; '+num(p.conf.vs)+' is neutral':''}.</p>`]);
-  if(p.p&&Object.keys(p.p).length){
+  if(p.p&&Object.values(p.p).some(v=>v!=null)){   // a seat model with no vote figures has no first preferences to show
     let s='<h3>First preferences (%)</h3>';
     if(p.mw){const vals=ORDER.map(k=>p.p[k]).filter(v=>v!=null),mx=Math.max(45,...vals,...p.mw)+2,pc=v=>(v/mx*100).toFixed(2)+'%';
       s+='<div class="key"><span><i></i>This poll</span><span><s></s>Tracker that week</span></div><div class="vs">'+ORDER.map(k=>{const j=PK.indexOf(k),v=p.p[k],m=p.mw[j];if(v==null)return '';return `<span class="nm">${NAME[k]}</span><span class="tr" style="--c:var(--${CV[k]})"><s style="left:${pc(m)}"></s><i style="left:${pc(v)}"></i></span><span class="vl"><b>${num(v)}</b> <span>v ${f1(m)}</span></span>`}).join('')+'</div>'}

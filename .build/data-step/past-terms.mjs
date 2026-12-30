@@ -460,6 +460,42 @@ const cycFacetData = (c) => {
   };
 };
 
+/* MRP seat estimates of past terms (data/past-seat-estimates.json), keyed like cyclePolls. A `match` entry adds its
+   seats to the cyclePolls row of the same firm and date; any other is a seat model with no stored vote figures,
+   appended (after every cyclePolls row, so the finals' indices hold) for the Seats view alone. */
+const PAST_SEATS = JUR ? {} : JSON.parse(fs.readFileSync(path.join(ROOT, "data", "past-seat-estimates.json"), "utf8"));
+const SEATS_ONLY_NOTE = "A seat model whose national vote figures aren’t stored here, so it counts in no average; it appears in the Seats view only.";
+const seatsOut = ({ source, ...seats }) => seats;
+/* the client the house rules give a poll of that firm and day (cycleClient), unless the entry names one */
+const seatClient = (s, c) => {
+  const f = cycleClient({ firm: s.firm, date: s.date }, c);
+  if (s.client) return { client: s.client, ...(s.outlet ? { outlet: s.outlet } : {}) };
+  return { client: clientLabel(f.client) || f.client || null, ...(f.outlet ? { outlet: f.outlet } : {}), ...(f.noClient ? { noClient: true } : {}) };
+};
+const withPastSeats = (polls, c, mo) => {
+  for (const s of PAST_SEATS[c.src] || []) {
+    const firm = cycFirmLabel(s.firm), link = s.seats.source ? [{ label: "Seat estimates", url: s.seats.source }] : [];
+    if (s.match) {
+      const row = polls.find((r) => r.firm === firm && r.date === s.date);
+      if (!row) throw new Error(`past-seat-estimates.json: no ${c.src} row for ${s.firm} ${s.date}`);
+      row.seats = seatsOut(s.seats);
+      if (link.length) row.sources = [...(row.sources || []), ...link];
+      continue;
+    }
+    polls.push({
+      date: s.date, ...(s.dateApprox ? { dateApprox: s.dateApprox } : {}), firm, m: mo(s.date),
+      noAgg: true, noAggWhy: SEATS_ONLY_NOTE, ...seatClient(s, c),
+      ...(s.sources?.length || link.length ? { sources: [...(s.sources || []), ...link] } : {}),
+      ...(s.dateStart ? { dateStart: s.dateStart } : {}), ...(s.sample != null ? { sample: s.sample } : {}),
+      ...(s.published ? { published: s.published } : {}),
+      alp: null, lnp: null, grn: null, onp: null, oth: null,
+      ...(s.sourceNote ? { sourceNote: s.sourceNote } : {}),
+      ...(s.url ? { url: s.url } : {}), ...(s.releaseUrl ? { releaseUrl: s.releaseUrl } : {}),
+      tpp_alp: null, tpp_lnp: null, seats: seatsOut(s.seats), seatsOnly: true,
+    });
+  }
+  return polls;
+};
 for (const c of CYC_META) {
   if (c.current) continue;
   const mo = (d) => Math.round(monthsSince(d, c.eDate) * 10) / 10;
@@ -523,7 +559,7 @@ for (const c of CYC_META) {
   cycleSource[c.year] = {
     ...cycFacetData(c),
     ...(troveByTerm && troveByTerm[c.year] ? { trove: troveByTerm[c.year] } : {}),
-    polls: withCycleYard(polls),
+    polls: withCycleYard(withPastSeats(polls, c, mo)),
     ...(Object.keys(notes).length ? { notes } : {}),
     issues: (() => {
       const rows = [];

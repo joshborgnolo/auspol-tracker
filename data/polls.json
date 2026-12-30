@@ -71696,18 +71696,6 @@
         "published": "2025-04-27"
       },
       {
-        "date": "2025-04-25",
-        "firm": "YouGov MRP",
-        "lnp": 31.1,
-        "alp": 31.4,
-        "grn": 12.6,
-        "onp": 9.1,
-        "oth": 15.7,
-        "tpp_lnp": 47.1,
-        "tpp_alp": 52.9,
-        "url": "https://yougov.com/articles/52098-labour-to-win-with-an-increased-majority-in-yougovs-final-mrp-of-the-election"
-      },
-      {
         "date": "2025-04-27",
         "firm": "Essential",
         "lnp": 34,
@@ -71822,6 +71810,18 @@
         "sample": 1011,
         "sampleEff": 801,
         "releaseUrl": "https://www.accent-research.com/projects/federal-election-campaign-final-week"
+      },
+      {
+        "date": "2025-04-29",
+        "firm": "YouGov MRP",
+        "lnp": 31.1,
+        "alp": 31.4,
+        "grn": 12.6,
+        "onp": 9.1,
+        "oth": 15.7,
+        "tpp_lnp": 47.1,
+        "tpp_alp": 52.9,
+        "url": "https://yougov.com/articles/52098-labour-to-win-with-an-increased-majority-in-yougovs-final-mrp-of-the-election"
       },
       {
         "date": "2025-04-30",

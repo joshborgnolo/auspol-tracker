@@ -37965,55 +37965,55 @@
     },
     {
       "house": "YouGov MRP",
-      "end": "2025-04-25",
+      "end": "2025-04-29",
       "field": "base",
       "value": "F"
     },
     {
       "house": "YouGov MRP",
-      "end": "2025-04-25",
+      "end": "2025-04-29",
       "field": "client",
       "value": "—"
     },
     {
       "house": "YouGov MRP",
-      "end": "2025-04-25",
+      "end": "2025-04-29",
       "field": "method_url",
       "value": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGov_Public_Data_Public_Polling_Methodolology_StatementMay1st_Yi7MdmN.pdf"
     },
     {
       "house": "YouGov MRP",
-      "end": "2025-04-25",
+      "end": "2025-04-29",
       "field": "mode",
       "value": "Online"
     },
     {
       "house": "YouGov MRP",
-      "end": "2025-04-25",
+      "end": "2025-04-29",
       "field": "published",
       "value": "2025-05-01"
     },
     {
       "house": "YouGov MRP",
-      "end": "2025-04-25",
+      "end": "2025-04-29",
       "field": "sample",
       "value": 35185
     },
     {
       "house": "YouGov MRP",
-      "end": "2025-04-25",
+      "end": "2025-04-29",
       "field": "sampling",
       "value": "Online panel"
     },
     {
       "house": "YouGov MRP",
-      "end": "2025-04-25",
+      "end": "2025-04-29",
       "field": "start",
       "value": "2025-04-01"
     },
     {
       "house": "YouGov MRP",
-      "end": "2025-04-25",
+      "end": "2025-04-29",
       "field": "weighting",
       "value": "MRP post-stratification on age, gender, education, past vote, country of birth, and location"
     }

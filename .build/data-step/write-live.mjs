@@ -262,7 +262,7 @@ if (!JUR && PRIMM && TPM) {
       const drawn = t.lanes.filter((k) => k !== "oth" && k !== "tpp");
       const rows = [];
       for (const r of (cycleSource[t.year] && cycleSource[t.year].polls) || []) {
-        if (r.firm === "Election" || /exit/i.test(r.firm || "") || r.firm === "YouGov MRP") continue;
+        if (r.firm === "Election" || /exit/i.test(r.firm || "") || r.firm === "YouGov MRP" || r.seatsOnly) continue;
         const x = dx(r.date);
         if (x <= t.a || x > t.b) continue;
         const u = r.undShown, kk = u && u.label === "included" && u.v > 0 ? 100 / (100 - u.v) : 1, v = {};

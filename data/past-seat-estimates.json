@@ -1,0 +1,64 @@
+{
+  "$comment": "Seat estimates from MRPs in past terms, shown in the polls table's Seats view. Keyed like cyclePolls (the election that ENDED the term). A row with match: true adds its seats to the cyclePolls row of the same firm and date; any other row is a seat model with no stored vote figures, shown in the Seats view only and counted in no average. MRPs only: simulations from one ordinary poll and uniform-swing readings are left out (research: /mnt/project-files/seats-past-terms/ in the project's files, 31 Dec 2026). rangeOnly: the source printed ranges, not central figures, so the table shows midpoints and says so. p.<party>: est = the source's own central figure; lo/hi = its range.",
+  "2025": [
+    {
+      "firm": "RedBridge/Accent (MRP)", "date": "2024-05-15", "dateApprox": "month", "client": "Self-published", "outlet": "The Australian Financial Review", "published": "2024-05-27", "sample": 4040,
+      "url": "https://redbridgegroup.com.au/wp-content/uploads/2024/05/Accent-RedBridge-MRP-May-2024-for-web.pdf",
+      "releaseUrl": "https://www.accent-research.com/projects/the-political-landscape-a-year-from-the-2025-election",
+      "sourceNote": "Accent Research and RedBridge's first MRP of the term, published in the Financial Review. Fieldwork ran from February to May 2024; the report gives no days. The report's text prints seat ranges only.",
+      "seats": { "total": 150, "rangeOnly": true, "method": "MRP", "p": {
+        "alp": { "lo": 71, "hi": 83 }, "lnp": { "lo": 53, "hi": 64 }, "grn": { "lo": 2, "hi": 5 }, "oth": { "lo": 8, "hi": 14 } } }
+    },
+    {
+      "firm": "RedBridge/Accent (MRP)", "date": "2024-08-27", "client": "Self-published", "dateStart": "2024-07-10", "published": "2024-09-09", "sample": 5976,
+      "url": "https://www.accent-research.com/projects/australia%E2%80%99s-political-landscape:-winter-2024",
+      "sources": [{ "label": "The Poll Bludger", "url": "https://www.pollbludger.net/2024/09/08/polls-resolve-strategic-redbridge-accent-mrp-poll-wolf-smith-federal-and-state-open-thread/" }],
+      "sourceNote": "Accent Research and RedBridge's winter 2024 MRP. Fieldwork and sample from The Poll Bludger; seats from Accent's release.",
+      "seats": { "total": 150, "method": "MRP", "p": {
+        "alp": { "est": 69, "lo": 65, "hi": 75 }, "lnp": { "est": 68, "lo": 61, "hi": 73 }, "grn": { "est": 3, "lo": 2, "hi": 5 }, "oth": { "est": 10, "lo": 8, "hi": 13 } } }
+    },
+    {
+      "match": true, "firm": "RedBridge/Accent (MRP)", "date": "2024-11-20",
+      "seats": { "total": 150, "rangeOnly": true, "method": "MRP", "source": "https://www.accent-research.com/projects/australia%E2%80%99s-political-landscape:-spring-2024", "p": {
+        "alp": { "lo": 59, "hi": 71 }, "lnp": { "lo": 64, "hi": 78 }, "grn": { "lo": 3, "hi": 5 }, "oth": { "lo": 7, "hi": 13 } } }
+    },
+    {
+      "match": true, "firm": "YouGov MRP", "date": "2025-02-12",
+      "seats": { "total": 150, "method": "MRP", "source": "https://yougov.com/articles/51612-mrp-coming-soon", "p": {
+        "alp": { "est": 66, "lo": 59, "hi": 72 }, "lnp": { "est": 73, "lo": 65, "hi": 80 }, "grn": { "est": 1, "lo": 1, "hi": 3 },
+        "oth": { "est": 10, "note": "Independents 8 (7–10), KAP 1, Centre Alliance 1" } } }
+    },
+    {
+      "firm": "RedBridge/Accent (MRP)", "date": "2025-04-01", "client": "Self-published", "dateStart": "2025-02-03", "published": "2025-04-10", "sample": 9953,
+      "url": "https://www.accent-research.com/projects/australias-political-landscape-2025",
+      "sourceNote": "Accent Research and RedBridge's last MRP before the 2025 election; most of its fieldwork was in March. It printed seat ranges only.",
+      "seats": { "total": 150, "rangeOnly": true, "method": "MRP", "p": {
+        "alp": { "lo": 67, "hi": 78 }, "lnp": { "lo": 56, "hi": 69 }, "grn": { "lo": 2, "hi": 4 }, "oth": { "lo": 9, "hi": 14 } } }
+    },
+    {
+      "match": true, "firm": "YouGov MRP", "date": "2025-03-26",
+      "seats": { "total": 150, "method": "MRP", "source": "https://yougov.com/articles/51908-labor-one-seat-short-of-a-majority-in-yougovs-second-mrp-of-the-2025-australian-election", "p": {
+        "alp": { "est": 75, "lo": 69, "hi": 80 }, "lnp": { "est": 60, "lo": 55, "hi": 68 }, "grn": { "est": 2, "lo": 1, "hi": 3 },
+        "oth": { "est": 13, "note": "Independents 11 (7–12), KAP 1, Centre Alliance 1" } } }
+    },
+    {
+      "match": true, "firm": "YouGov MRP", "date": "2025-04-29",
+      "seats": { "total": 150, "method": "MRP", "source": "https://yougov.com/articles/52098-labour-to-win-with-an-increased-majority-in-yougovs-final-mrp-of-the-election", "p": {
+        "alp": { "est": 84, "lo": 76, "hi": 85 }, "lnp": { "est": 47, "lo": 45, "hi": 53 }, "grn": { "est": 3, "lo": 2, "hi": 5 },
+        "oth": { "est": 16, "note": "Independents 14 (13–16), KAP 1, Centre Alliance 1" } } }
+    }
+  ],
+  "2022": [
+    {
+      "firm": "YouGov MRP", "date": "2022-05-07", "dateStart": "2022-04-14", "published": "2022-05-12", "sample": 18923, "client": "The Australian",
+      "url": "https://pollbludger.net/2022/05/12/yougov-mrp-poll-part-two-labor-80-seats-coalition-63-others-8",
+      "sources": [
+        { "label": "The Conversation", "url": "https://theconversation.com/labor-retains-large-newspoll-lead-but-albaneses-ratings-fall-special-poll-gives-labor-clear-house-majority-182858" },
+        { "label": "YouGov's review", "url": "https://yougov.com/articles/42933-successes-and-lessons-from-yougov-mrp" }
+      ],
+      "sourceNote": "YouGov's MRP for The Australian, the first in Australia to estimate votes and seats. It printed state primary votes only, not national ones. The ranges are from YouGov's review after the election.",
+      "seats": { "total": 151, "method": "MRP", "p": {
+        "alp": { "est": 80, "lo": 76, "hi": 85 }, "lnp": { "est": 63, "lo": 58, "hi": 68 }, "grn": { "est": 1 }, "oth": { "est": 7 } } }
+    }
+  ]
+}

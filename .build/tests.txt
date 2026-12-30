@@ -248,6 +248,7 @@ analysis/seat-model/test-candidate-set.mjs
 analysis/seat-model/test-fed-model.mjs
 test-latest-mrp-seats.mjs
 test-seat-chart.mjs
+test-past-term-seats.mjs
 test-external-seat-models.mjs
 analysis/seat-model/test-2025-baseline.mjs
 analysis/seat-model/test-2025-seat-flows.mjs
