@@ -161,6 +161,13 @@ mapHistory({1980: {polls: [
 assert.deepEqual(JSON.parse(JSON.stringify(sameDayFields)), ["3 Mar", "3–4 Mar", "13–14 Jul", "30 Jul–1 Aug"], "single-day fieldwork is not repeated and same-month spans stay as ranges");
 assert.equal(sameDayFields[2], "13–14 Jul", "same-month fieldwork shares the month instead of repeating it");
 assert.equal(sameDayFields[3], "30 Jul–1 Aug", "a month-crossing span keeps both months");
+const historicalON = vm.runInNewContext(`const fday = (iso) => Number(iso.slice(8, 10)); const MONF = [], PK = [], cycleSourceYear = id => id, FINALS = new Set();
+${rawMapper}
+mapHistory({2022: {polls: [{firm: "YouGov", date: "2025-04-25", tppOnImp: 51.3, tppAlt: {alp: 53.7}, yd: {onimp: {v: 50, he: -0.5}, onp: {v: 52, he: 0.6}}}] }}, "2022")[0]`, {});
+assert.equal(historicalON.io, 51.3, "a supplied historical ALP-v-ON estimate joins its poll row");
+assert.equal(historicalON.to, 53.7, "and so does its published ALP-v-ON figure");
+assert.deepEqual([historicalON.yd.onimp[0], historicalON.yd.onimp[1]], [50, -0.5], "the own-flow lean stays attached to that contest");
+assert.equal(historicalON.yd.onp[0], 52, "and so does the published-flow lean");
 assert(cycleSource["2022"].approval.length > 100, "historical leader ratings are included");
 assert(cycleSource["2022"].direction.length > 10, "historical direction waves are included");
 assert(cycleSource["2022"].confidence.length > 20, "historical confidence readings are included");
@@ -1046,7 +1053,7 @@ try {
   assert(!(await page.$eval("#list", (e) => e.textContent)).includes("ACCI"), "roy Morgan business confidence is not relabelled ACCI");
   await page.$eval("#tabs button[data-f=twopp]", (b) => b.click());
   await page.waitForFunction(() => document.querySelector("#list .headings").textContent.includes("Lean") && !document.querySelector("#list").textContent.includes("Loading historical"));
-  assert.equal(await page.$$eval(".poll", (rs) => rs.some((r) => { const leans = [...r.querySelectorAll("td.ln")]; return leans.length === 2 && leans.every((td) => /^[+−]?\d/.test(td.textContent)); })), true, "historical 2PP rows carry computed lean and house lean, not just dashes");
+  assert.equal(await page.$$eval(".poll", (rs) => rs.some((r) => { const leans = [...r.querySelectorAll("td.ln")]; return leans.length === 4 && leans.slice(0, 2).every((td) => /^[+−]?\d/.test(td.textContent)) && leans.slice(2).every((td) => /^(?:–|[+−]?\d)/.test(td.textContent)); })), true, "both contests have lean and house-lean columns, with computed Coalition readings and One Nation readings only where present");
   await page.select("#cycle", "current");
   await page.waitForFunction(() => document.querySelectorAll("#tabs button").length > 2);
   await page.$eval("#tabs button[data-f=issues]", (b) => b.click());

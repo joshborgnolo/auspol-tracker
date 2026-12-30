@@ -129,6 +129,23 @@ try {
     assert.equal(await page.$eval("#method-key", (e) => e.textContent), "Share preferring either major party, after preferences are distributed according to the preference flows at the last election", at("nor a word on published figures in the subtitle"));
     await page.select("#cycle", "current");
     await page.waitForFunction(() => document.querySelector("[data-basis-name]").textContent === "Published 2PP" && !document.querySelector("#basis-toggle").disabled);
+    if (width === 1280) {
+      await page.select("#cycle", "all");
+      await page.waitForFunction(() => !document.querySelector("#list").textContent.includes("Loading historical"));
+      await page.evaluate(() => finishTables());
+      check(await page.evaluate(measure), { where: at("all terms"), wide: true, contests: BOTH, own: false });
+      const latestON = await page.evaluate(() => {
+        const source = JSON.parse(document.querySelector("#polls-data").textContent).polls.find((p) => p.io != null || p.to != null);
+        const row = [...document.querySelectorAll("#list tr.poll")].find((r) => r.dataset.poll === source.k);
+        return [...row.querySelectorAll("td.tp-c")].map((td) => td.textContent);
+      });
+      assert.equal(latestON.length, 8, "all terms: an actual ALP-v-ON reading takes the second four cells");
+      assert(latestON.slice(4, 6).some((text) => text !== "–"), "all terms: actual current-term ON figures are present");
+      const allResult = await page.$eval("#list .ref-row", (row) => [...row.querySelectorAll("td.tp-c")].map((td) => td.textContent));
+      assert.equal(allResult.length, 8, "all terms: the result row aligns with both contests");
+      assert(allResult.slice(4).every((text) => text === "–"), "all terms: no impossible One Nation election result is inferred");
+      await page.select("#cycle", "current");
+    }
     assert.deepEqual(errors, [], at("no page errors"));
     await page.close();
   }

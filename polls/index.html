@@ -974,7 +974,7 @@ function mapHistory(source,cycle){
       const fin=FINALS.has(year+'|'+i);
       registerWave(p);
       const yard=(key)=>{const y=p.yd&&p.yd[key];return y?[y.v??null,y.he??null]:null};
-      const lean={lnp:yard('lnp'),imp:yard('imp')};
+      const lean={lnp:yard('lnp'),imp:yard('imp'),onp:yard('onp'),onimp:yard('onimp')};
       // A 2PP printed with the undecided kept in the pair (Essential's 2PP+, two Ipsos polls): shown rebased (the house's own rebased pair where it printed one), the printed pair named beside it, as the current term's rows are
       const plus=p.undIn&&p.und!=null&&p.tpp_alp!=null&&p.tpp_lnp!=null&&p.tpp_alp+p.tpp_lnp<99.5;
       rows.push({...sourceMeta(p),k:year+'|'+p.firm+'|'+p.date+'|'+rows.length,h:p.firm,d:p.date,
@@ -984,8 +984,9 @@ function mapHistory(source,cycle){
         p:{alp:p.alp,lnp:p.lnp,grn:p.grn,onp:p.onp,oth:p.oth,...(p.dem==null?{}:{dem:p.dem}),...(p.dlp==null?{}:{dlp:p.dlp})},
         u:p.undShown||null,
         i:p.imp_alp??null,t:plus?(p.tppRb?p.tppRb[0]:Math.round(p.tpp_alp/(p.tpp_alp+p.tpp_lnp)*1000)/10):(p.tpp_alp??null),...(plus?{tr:[p.tpp_alp,p.tpp_lnp],...(p.firm==='Essential'?{}:{trn:'2PP (undecided kept in)'})}:{}),...(p.tppMethod?{tppMethod:p.tppMethod}:{}),y:null,
+        io:p.tppOnImp??null,to:p.tppAlt?.alp??null,
         ...(p.imp_alp!=null?{flowYear:cycleYear}:{}),   // the election that opened the term: its flows, not this term's
-        ...((lean.lnp||lean.imp)?{yd:{lnp:lean.lnp,imp:lean.imp}}:{}),
+        ...((lean.lnp||lean.imp||lean.onp||lean.onimp)?{yd:lean}:{}),
         start:p.dateStart||null,historyNote:[p.sampleEffNote,p.sourceNote||((src.notes||{})[p.firm]||null)].filter(Boolean).join(' '),cycle:cycleYear,
         ...(p.noAggWhy?{na:p.noAggWhy}:{}),...(p.scope?{sc:p.scope}:{}),...(fin?{fin:1}:{})});
     }
@@ -1570,7 +1571,7 @@ const ydKeyOf=c=>c==='lnp'?(BASIS==='imp'?'imp':'lnp'):(BASIS==='imp'?'onimp':'o
 const tpKey=()=>tpKeyOf(CONTEST);
 /* on a wide screen the 2PP facet draws both contests side by side, so nothing needs switching; the compact
    layout keeps one contest at a time behind the Labor v flip */
-const LANES=()=>F==='twopp'&&CYCLE==='current'&&!compact.matches;
+const LANES=()=>F==='twopp'&&(CYCLE==='current'||CYCLE==='all')&&!compact.matches;
 /* one contest's four cells: the poll's pair on the basis picked, its pair on the other basis, the poll's lean on the line
    at its fieldwork, and its house's lean. The site's own figures always carry a decimal; a published one is as printed */
 const tpLeanInk=(v,c)=>v==null||Math.abs(v)<.05?'var(--ink2)':v>0?'var(--alp)':'var(--'+c+')';
@@ -2230,12 +2231,20 @@ function refTable(e,labels,colCount,colgroup,key=CYCLE){
       return `<td class="value" data-party="${ABBR[k]}" style="--c:var(--${CV[k]})">${readout(`<b class="number">${whole}<span class="fraction">${fraction?'.'+fraction:''}</span></b>`)}</td>`;
     }).join('')+`<td class="basis">${readout(`<span class="basis-short">${shortFold.trimStart()}</span><span class="basis-long">${fold.trimStart()}</span>`)}</td>`;
   }else{
-    labels=[tpRival('lnp'),...Array(TP.length-1).fill('')];
-    colgroup=`<colgroup><col class="poll-col"><col class="date-col"><col class="sample-col">${tpCols(TP.length)}</colgroup>`;
-    cells=`<td class="value tp-c pc">${e.tpp==null?tpNil:tpPair(e.tpp,'lnp',true,true)}</td>`+'<td class="value tp-c"></td>'.repeat(TP.length-1);
+    if(CYCLE==='all'&&LANES()){
+      labels=[tpRival('lnp'),'','','',tpRival('on'),'','',''];
+      colgroup=`<colgroup><col class="poll-col"><col class="date-col"><col class="sample-col">${tpCols(labels.length)}</colgroup>`;
+      const result=e.tpp==null?tpNil:tpPair(e.tpp,'lnp',true,true);
+      cells=`<td class="value tp-c pc">${result}</td>`+('<td class="value tp-c pc alt">'+tpNil+'</td>').repeat(TP.length-1)
+        +('<td class="value tp-c pc">'+tpNil+'</td>').repeat(TP.length);
+    }else{
+      labels=[tpRival('lnp'),...Array(TP.length-1).fill('')];
+      colgroup=`<colgroup><col class="poll-col"><col class="date-col"><col class="sample-col">${tpCols(TP.length)}</colgroup>`;
+      cells=`<td class="value tp-c pc">${e.tpp==null?tpNil:tpPair(e.tpp,'lnp',true,true)}</td>`+'<td class="value tp-c"></td>'.repeat(TP.length-1);
+    }
   }
-  const heads=labels.map((label,i)=>`<th scope="col" class="measure-head${F==='twopp'?' h-'+TP[i]:''}"><span>${esc(F==='primary'&&i===labels.length-1?'Informal':label)}</span>${F==='primary'&&i<parties.length?`<abbr title="${esc(label)}">${ABBR[parties[i]]}</abbr>`:''}</th>`).join('');
-  return `<table class="ledger ref-ledger${F==='twopp'?' tp tp-'+TP.length:''}" aria-label="${esc('Election result, '+date)}">${colgroup}<thead><tr class="month-title"><th colspan="${colCount}"><h2>${CYCLE==='all'?e.year+' election result':'Election result'}</h2><span>${esc((CYCLE==='all'?'Federal election held ':e.year+' federal election, held ')+(String(e.year)===e.date.slice(0,4)?fday(e.date):date))}</span></th></tr><tr class="headings"><th scope="col">Source</th><th scope="col">Election day</th><th scope="col">Voting population</th>${heads}</tr></thead><tbody><tr class="ref-row${open?' can-open':''}" data-election="${key}"><th scope="row">${src}<span class="short-date">${esc(date)}</span><span class="short-sample">${e.votes==null?'':',&ensp;n '+voters}</span></th><td class="date">${esc(date)}<small>Election day</small></td><td class="sample">${voters}</td>${cells}</tr>${open?`<tr class="extra" id="${detailId}" hidden><td colspan="${colCount}"></td></tr>`:''}</tbody></table>`;
+  const heads=labels.map((label,i)=>`<th scope="col" class="measure-head${F==='twopp'?' h-'+TP[i%TP.length]:''}"><span>${esc(F==='primary'&&i===labels.length-1?'Informal':label)}</span>${F==='primary'&&i<parties.length?`<abbr title="${esc(label)}">${ABBR[parties[i]]}</abbr>`:''}</th>`).join('');
+  return `<table class="ledger ref-ledger${F==='twopp'?' tp tp-'+TP.length+(LANES()?' lanes':''):''}" aria-label="${esc('Election result, '+date)}">${colgroup}<thead><tr class="month-title"><th colspan="${colCount}"><h2>${CYCLE==='all'?e.year+' election result':'Election result'}</h2><span>${esc((CYCLE==='all'?'Federal election held ':e.year+' federal election, held ')+(String(e.year)===e.date.slice(0,4)?fday(e.date):date))}</span></th></tr><tr class="headings"><th scope="col">Source</th><th scope="col">Election day</th><th scope="col">Voting population</th>${heads}</tr></thead><tbody><tr class="ref-row${open?' can-open':''}" data-election="${key}"><th scope="row">${src}<span class="short-date">${esc(date)}</span><span class="short-sample">${e.votes==null?'':',&ensp;n '+voters}</span></th><td class="date">${esc(date)}<small>Election day</small></td><td class="sample">${voters}</td>${cells}</tr>${open?`<tr class="extra" id="${detailId}" hidden><td colspan="${colCount}"></td></tr>`:''}</tbody></table>`;
 }
 /* the result row opened: the election's House primaries by state, the Senate's, and the two-party vote by state, in
    the polls' party columns. Every named party keeps its share; only unclassified parties sit in Others. The open
