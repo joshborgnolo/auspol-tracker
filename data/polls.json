@@ -20528,7 +20528,15 @@
         "sample": 1871,
         "tpp_lnp": null,
         "tpp_alp": null,
-        "primaryOnly": true
+        "primaryOnly": true,
+        "url": "https://www.proquest.com/docview/2521207943",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Spectrum_SMH_1983-02-23_page-1.pdf",
+            "publisher": "The Sydney Morning Herald"
+          }
+        ]
       },
       {
         "date": "1983-02-20",
@@ -20542,7 +20550,8 @@
         "oth": null,
         "tpp_lnp": null,
         "tpp_alp": null,
-        "primaryOnly": true
+        "primaryOnly": true,
+        "url": "https://www.proquest.com/docview/3389403326"
       },
       {
         "date": "1983-02-20",
@@ -21650,7 +21659,8 @@
         "tpp_alp": 56.6,
         "tpp_lnp": 43.4,
         "tppEra": "1983",
-        "sourceNote": "The recorded shares sum to 93%; the other 7% (undecided, or parties not listed) is not recorded in the source this row comes from."
+        "sourceNote": "The recorded shares sum to 93%; the other 7% (undecided, or parties not listed) is not recorded in the source this row comes from.",
+        "url": "https://www.proquest.com/docview/2521146584"
       },
       {
         "date": "1984-11-04",
@@ -21705,7 +21715,8 @@
         "tpp_lnp": null,
         "tpp_alp": null,
         "primaryOnly": true,
-        "sourceNote": "Only Labor and the Coalition are recorded for this poll (together 87%); the other 13% (minor parties and any undecided) is not recorded in the source this row comes from."
+        "sourceNote": "Only Labor and the Coalition are recorded for this poll (together 87%); the other 13% (minor parties and any undecided) is not recorded in the source this row comes from.",
+        "url": "https://www.proquest.com/docview/2521146584"
       },
       {
         "date": "1984-11-11",
@@ -21772,7 +21783,14 @@
         "url": "https://trove.nla.gov.au/newspaper/article/122529807",
         "sourceId": "historical:1984:1984-11-18:Spectrum",
         "sum": 93,
-        "sourceNote": "ELECTION 84: Peacock 'sceptical' of polls | Small swing back to coalition, The Canberra Times, 1984-11-22; the displayed national voting intention and the figures quoted by that report. Only 93% of the vote is assigned to printed party shares; the unprinted remainder is not assigned to Other or undecided. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "ELECTION 84: Peacock 'sceptical' of polls | Small swing back to coalition, The Canberra Times, 1984-11-22; the displayed national voting intention and the figures quoted by that report. Only 93% of the vote is assigned to printed party shares; the unprinted remainder is not assigned to Other or undecided. Saved evidence and hashes are recorded in data/historical-poll-waves.json.",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Spectrum_Age_1984-11-21_page-1.pdf",
+            "publisher": "The Age"
+          }
+        ]
       },
       {
         "date": "1984-11-25",

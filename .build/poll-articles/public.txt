@@ -1586,3 +1586,7 @@ trove-demographics-25984557.pdf  # beside its own address: the publisher's own a
 trove-demographics-42019253.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
 trove-demographics-48763639.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
 trove-demographics-48765520.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
+Spectrum_Age_1983-02-21_page-1.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
+Spectrum_Age_1984-11-15_page-1.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
+Spectrum_Age_1984-11-21_page-1.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
+Spectrum_SMH_1983-02-23_page-1.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
