@@ -1,0 +1,5 @@
+const {webkit,chromium}=require('playwright-core');
+(async()=>{await Promise.all(['webkit','chrome'].map(async k=>{const b=await(k==='webkit'?webkit.launch():chromium.launch({executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'}));
+for(const d of[2,3]){const c=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:d}),g=await c.newPage();await g.goto(process.argv[2],{waitUntil:'domcontentloaded'});await g.waitForSelector('#cycle option',{state:'attached'});await g.waitForTimeout(500);
+for(const w of[360,375,384,393,402,412,414,428,430,440,600,820,1024]){await g.setViewportSize({width:w,height:844});for(const v of['current','2016','1975']){await g.selectOption('#cycle',v,{force:true});await g.waitForTimeout(150);const r=await g.evaluate(()=>{const r=[...document.querySelectorAll('.eg')].find(e=>getComputedStyle(e).display!=='none').getBoundingClientRect();return[r.left,r.top,r.width,r.height]});
+await g.screenshot({path:`edge-${k}-${d}-${w}-${v}.png`,clip:{x:Math.floor(r[0])-3,y:Math.ceil(r[1]),width:Math.ceil(r[2])+6,height:Math.floor(r[3])}})}}await c.close()}await b.close()}))})();
