@@ -90,7 +90,7 @@ h1{font:400 clamp(28px,7.3vw,46px)/1.06 var(--serif);letter-spacing:-.01em;margi
 .sub a{font-size:15px;color:inherit;text-decoration:none;opacity:.7;padding:4px 0;position:relative}
 .sub a[aria-current]{opacity:1}
 .sub a[aria-current]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1.5px;border-radius:1px;background:currentColor}
-/* the election graphics: this term's (28) and those of 2025, 2022, 2019, and 2016, each with its own term only, and only where the heading leaves room.
+/* the election graphics: this term's (28) and those of the elections from 1993 to 2025, each with its own term only, and only where the heading leaves room.
    A past election's term is filed by the year it opened: 2022 for 2025, 2019 for 2022, and so on. It runs from the top of the page
    switch to the foot of the tabs, in the page's ink; in the dark it keeps its ink and stands on a pale tile, since
    turned over the faces would read as negatives */
@@ -104,9 +104,25 @@ h1{font:400 clamp(28px,7.3vw,46px)/1.06 var(--serif);letter-spacing:-.01em;margi
   .e22{--eg:url(../assets/election-22.svg)}
   .e19{--eg:url(../assets/election-19.svg)}
   .e16{--eg:url(../assets/election-16.svg)}
+  .e13{--eg:url(../assets/election-13.svg)}
+  .e10{--eg:url(../assets/election-10.svg)}
+  .e07{--eg:url(../assets/election-07.svg)}
+  .e04{--eg:url(../assets/election-04.svg)}
+  .e01{--eg:url(../assets/election-01.svg)}
+  .e98{--eg:url(../assets/election-98.svg)}
+  .e96{--eg:url(../assets/election-96.svg)}
+  .e93{--eg:url(../assets/election-93.svg)}
   .eg-credit{margin:14px 0 0;font-size:12px;line-height:1.45;color:var(--mute)}
   .eg-credit a{color:inherit;text-underline-offset:2px}
-  body:is(:not([data-term]),[data-term=current]) :is(.e28,.e28-credit),body[data-term="2022"] :is(.e25,.e25-credit),body[data-term="2019"] :is(.e22,.e22-credit),body[data-term="2016"] :is(.e19,.e19-credit),body[data-term="2013"] :is(.e16,.e16-credit){display:block}
+  body:is(:not([data-term]),[data-term=current]) :is(.e28,.e28-credit),body[data-term="2022"] :is(.e25,.e25-credit),body[data-term="2019"] :is(.e22,.e22-credit),body[data-term="2016"] :is(.e19,.e19-credit),body[data-term="2013"] :is(.e16,.e16-credit),
+  body[data-term="2010"] :is(.e13,.e13-credit),
+  body[data-term="2007"] :is(.e10,.e10-credit),
+  body[data-term="2004"] :is(.e07,.e07-credit),
+  body[data-term="2001"] :is(.e04,.e04-credit),
+  body[data-term="1998"] :is(.e01,.e01-credit),
+  body[data-term="1996"] :is(.e98,.e98-credit),
+  body[data-term="1993"] :is(.e96,.e96-credit),
+  body[data-term="1990"] :is(.e93,.e93-credit){display:block}
   :root[data-theme=dark] .eg{background:#fbf6f1}
   :root[data-theme=dark] .eg::before{inset:8px}
 }
@@ -630,6 +646,14 @@ body:is([data-f=direction],[data-f=confidence]) .headings .measure-head{display:
       <div class="eg e22" role="img" aria-label="Election 22: Scott Morrison and Anthony Albanese"></div>
       <div class="eg e19" role="img" aria-label="Election 19: Scott Morrison and Bill Shorten"></div>
       <div class="eg e16" role="img" aria-label="Election 16: Malcolm Turnbull and Bill Shorten"></div>
+      <div class="eg e13" role="img" aria-label="Election 13: Tony Abbott and Kevin Rudd"></div>
+      <div class="eg e10" role="img" aria-label="Election 10: Tony Abbott and Julia Gillard"></div>
+      <div class="eg e07" role="img" aria-label="Election 07: John Howard and Kevin Rudd"></div>
+      <div class="eg e04" role="img" aria-label="Election 04: John Howard and Mark Latham"></div>
+      <div class="eg e01" role="img" aria-label="Election 01: John Howard and Kim Beazley"></div>
+      <div class="eg e98" role="img" aria-label="Election 98: John Howard and Kim Beazley"></div>
+      <div class="eg e96" role="img" aria-label="Election 96: John Howard and Paul Keating"></div>
+      <div class="eg e93" role="img" aria-label="Election 93: John Hewson and Paul Keating"></div>
     </header>
     <div class="tabs" role="tablist" aria-label="Facet" id="tabs"></div>
     <p class="fdek" id="fdek" hidden></p>
@@ -647,6 +671,14 @@ body:is([data-f=direction],[data-f=confidence]) .headings .measure-head{display:
     <div class="measure-line"><h2 id="measure-plain" hidden></h2><h2 class="fopt" data-for="primary"><button type="button" class="vote-flip" id="vote-mode" title="Switch to voting consideration"><span class="vote-label" id="measure"></span> <span aria-hidden="true">⇄</span></button></h2><h2 class="fopt" data-for="issues"><button type="button" class="vote-flip" id="issue-mode" title="Switch to issue priorities"><span class="vote-label" id="issue-measure">Issue ownership (point lead)</span> <span aria-hidden="true">⇄</span></button></h2><h2 class="fopt" data-for="confidence"><button type="button" class="vote-flip" id="conf-pick" title="Switch to business confidence"><span class="vote-label" id="conf-kind">Consumer confidence (index)</span> <span aria-hidden="true">⇄</span></button></h2><span id="method-key"></span><label class="interval-toggle fopt" data-for="primary demographics"><input id="intervals" type="checkbox">95% credible intervals</label></div>
     <div id="list"></div>
     <p class="note" id="note"></p>
+    <p class="eg-credit e93-credit">Election 93 graphic adapted from photos by <a href="https://commons.wikimedia.org/wiki/File:Paul_Keating_1993_portrait_full.jpg">the National Archives of Australia</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) and <a href="https://catalog.archives.gov/id/543954923">David Valdez, White House Photograph Office</a>.</p>
+    <p class="eg-credit e96-credit">Election 96 graphic adapted from photos by <a href="https://commons.wikimedia.org/wiki/File:Second_Keating_Cabinet_1994_(cropped_Keating).jpg">the National Archives of Australia</a> (<a href="https://creativecommons.org/licenses/by/3.0/au/">CC BY 3.0 AU</a>) and <a href="https://commons.wikimedia.org/wiki/File:HowardCohen97.jpg">Helene C. Stikkel, US Department of Defense</a>.</p>
+    <p class="eg-credit e98-credit">Election 98 graphic adapted from photos by <a href="https://commons.wikimedia.org/wiki/File:Kim_Beazley_crop.jpg">the Department of Foreign Affairs and Trade</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) and <a href="https://commons.wikimedia.org/wiki/File:John_howard.jpg">Helene C. Stikkel, US Department of Defense</a>.</p>
+    <p class="eg-credit e01-credit">Election 01 graphic adapted from photos by <a href="https://commons.wikimedia.org/wiki/File:Howard_John_BANNER.jpg">the Australian Government</a> and <a href="https://commons.wikimedia.org/wiki/File:Ac.kimbeazleynew.jpg">Adam Carr</a>. The graphic is licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+    <p class="eg-credit e04-credit">Election 04 graphic adapted from photos by <a href="https://commons.wikimedia.org/wiki/File:Ac.marklatham.jpg">Adam Carr</a> and <a href="https://commons.wikimedia.org/wiki/File:The_Prime_Minister,_Dr._Manmohan_Singh_meeting_with_the_Prime_Minister_of_Australia_Mr._Howard_John_at_Vientiane,_Laos_on_November_30,_2004.jpg">the Government of India</a>. The graphic is licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+    <p class="eg-credit e07-credit">Election 07 graphic adapted from photos by <a href="https://commons.wikimedia.org/wiki/File:Howard6c.JPG">Alex Bakharev</a> and <a href="https://commons.wikimedia.org/wiki/File:Kevin_Rudd_2007_portrait_cropped.jpg">the Australian Government</a>. The graphic is licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+    <p class="eg-credit e10-credit">Election 10 graphic adapted from photos by <a href="https://commons.wikimedia.org/wiki/File:Abbott.jpg">MystifyMe Concert Photography</a> (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>) and <a href="https://commons.wikimedia.org/wiki/File:Julia-gillard-official-portrait-pmc_(cropped).jpg">the National Archives of Australia</a> (<a href="https://creativecommons.org/licenses/by/3.0/au/">CC BY 3.0 AU</a>).</p>
+    <p class="eg-credit e13-credit">Election 13 graphic adapted from photos by <a href="https://commons.wikimedia.org/wiki/File:Kevin_Rudd_(Pic_11).jpg">Eva Rinaldi</a> and <a href="https://commons.wikimedia.org/wiki/File:Prime_Minister_Tony_Abbott.jpg">the Department of Foreign Affairs and Trade</a>. The graphic is licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
     <p class="eg-credit e16-credit">Election 16 graphic adapted from photos by <a href="https://commons.wikimedia.org/wiki/File:Bill_Shorten-crop.jpg">Ross Caldwell</a> and <a href="https://commons.wikimedia.org/wiki/File:Malcolm_Turnbull_at_the_Pentagon_2016_cropped.jpg">Clydell Kinchen, US Department of Defense</a>. The graphic is licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
     <p class="eg-credit e19-credit">Election 19 graphic adapted from photos by <a href="https://commons.wikimedia.org/wiki/File:Bill_and_Chloe_Shorten.jpg">the Governor-General of New Zealand</a> and <a href="https://commons.wikimedia.org/wiki/File:Scott_Morrison_2019_(crop).jpg">the US Secretary of Commerce’s office</a>. The graphic is licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
     <p class="eg-credit e22-credit">Election 22 graphic adapted from photos by <a href="https://commons.wikimedia.org/wiki/File:Scott_Morrison_Feb_2022.jpg">the Department of Foreign Affairs</a> and <a href="https://commons.wikimedia.org/wiki/File:Anthony_Albanese_portrait_(re-crop).jpg">the Australian Government</a>, both <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
