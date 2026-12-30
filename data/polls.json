@@ -21977,13 +21977,6 @@
         "tpp_lnp": 39.9,
         "tppEra": "1983",
         "url": "https://www.proquest.com/docview/3389432513",
-        "sources": [
-          {
-            "label": "Self-hosted article PDF",
-            "url": "https://auspoltracker.com/poll-articles/Saulwick_Age_1984-11-17_page-3.pdf",
-            "publisher": "The Age"
-          }
-        ],
         "dateStart": "1984-11-03",
         "published": "1984-11-16",
         "sample": 2000
@@ -74700,7 +74693,8 @@
         "pmPpm": null,
         "oppPpm": null,
         "dateStart": "1984-11-10",
-        "published": "1984-11-17"
+        "published": "1984-11-17",
+        "url": "https://www.proquest.com/docview/2564092940"
       },
       {
         "date": "1984-11-18",

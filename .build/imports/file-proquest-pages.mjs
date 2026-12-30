@@ -194,7 +194,7 @@ for (const p of PAGES) {
   for (const date of p.dates) {
     const moved = FACTS.find((f) => f[0] === p.firm && f[1] === date)?.[2].end;
     let hit = p.ratings ? [] : find(D.cyclePolls, p.firm, date);
-    if (!hit.length && moved) hit = find(D.cyclePolls, p.firm, moved);
+    if (!p.ratings && !hit.length && moved) hit = find(D.cyclePolls, p.firm, moved);
     /* a page that only rates the leaders is filed on the ratings row */
     if (!hit.length) hit = find(D.cycleApproval, p.firm, date);
     if (hit.length !== 1) throw new Error(`${p.file}: ${hit.length} rows for ${p.firm} ${date}`);
