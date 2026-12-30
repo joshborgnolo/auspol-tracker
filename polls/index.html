@@ -352,8 +352,8 @@ body:is([data-f=primary],[data-f=seats]) .measure-head:not(:last-child){padding-
 body:is([data-f=primary],[data-f=seats]) :is(.poll,.ref-row)>td.value,body:is([data-f=primary],[data-f=seats]) :is(.poll,.ref-row)>td.value em{text-align:center}
 body[data-f=demographics] :is(.poll,.ref-row)>td.value{text-align:center}
 @media(min-width:64.01em){
-body:is([data-f=direction],[data-f=leaders]) :is(.poll,.ref-row)>td.value:has(>span.f>.readout){text-align:center}
-body:is([data-f=direction],[data-f=leaders]) :is(.poll,.ref-row)>td.value .readout>em{text-align:center}
+body[data-f=leaders] :is(.poll,.ref-row)>td.value:has(>span.f>.readout){text-align:center}
+body[data-f=leaders] :is(.poll,.ref-row)>td.value .readout>em{text-align:center}
 /* the note under a preferred-PM figure ends where the figure does (owner, 29 Dec 2026) */
 body[data-f=leaders] .other-cell .lab{text-align:right}
 }
@@ -367,6 +367,18 @@ body:is([data-f=primary],[data-f=seats]):not(.intervals-on) :is(.poll,.ref-row) 
 .value .readout em,.basis .readout em{margin-left:0;margin-right:0}
 body:is([data-f=primary],[data-f=seats],[data-f=demographics]) :is(.poll,.ref-row)>.basis{padding-left:0}
 .ledger .bar{min-width:0}
+/* Direction and Confidence: figures centred under their heads as in the other views, then a bar marked at its middle,
+   50% or a neutral 100, which its head labels */
+.fig-col{width:9%}
+body:is([data-f=direction],[data-f=confidence]) :is(.poll>td.value,.poll>td.value em,.headings .measure-head){text-align:center}
+body:is([data-f=direction],[data-f=confidence]) .headings .sort-arr{position:absolute}
+.ledger .poll>.axis,.ledger .headings .axis-head{padding-left:18px;padding-right:0}
+.axis-bar{position:relative;display:flex;height:8px;margin-top:7px;background:var(--rule)}
+.axis-bar i{height:100%}
+.axis-bar::after{content:"";position:absolute;left:calc(50% - .5px);top:-4px;bottom:-4px;width:1px;background:var(--ink)}
+.axis-ends{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);column-gap:8px}
+.axis-ends>:first-child{text-align:right}.axis-ends>:last-child{text-align:left}
+.headings .axis-head button{display:block;width:100%}
 .extra>td{padding:0;border-bottom:1px solid var(--rule2)}
 /* a past term's closing election, pinned above its polls: tinted, not a poll, nothing to open */
 .ref-ledger .ref-row,.ref-ledger .ref-row:hover{cursor:default;background:color-mix(in srgb,var(--ink) 5%,var(--bg))}
@@ -404,7 +416,6 @@ body[data-f=issues] .headings th:nth-child(n+4),body[data-f=issues] .other-cell{
 .short-sample{display:inline;font-size:12px;color:var(--mute);margin-left:0;white-space:nowrap}
 :is(.poll,.ref-row) .other-cell{text-align:left}
 .other-cell .f>i{display:block;margin:0;white-space:normal}
-body[data-f=direction] :is(.poll,.ref-row){grid-template-columns:repeat(4,minmax(0,1fr));column-gap:6px}
 body[data-f=leaders] :is(.poll,.ref-row){grid-template-columns:minmax(0,1.35fr) repeat(3,minmax(0,1fr));column-gap:6px}
 body[data-f=leaders] :is(.poll,.ref-row)>td:has(> .rating-fav){grid-row:3}
 body[data-f=leaders] :is(.poll,.ref-row)>td:has(> .fav-col-1){grid-column:1}
@@ -426,6 +437,16 @@ body:not([data-f=demographics]) .measure-head abbr{display:inline;text-decoratio
 body[data-f=demographics] :is(.poll,.ref-row),body[data-f=demographics] .headings{display:grid;grid-template-columns:repeat(var(--partyN,5),minmax(0,1fr));column-gap:6px}
 body[data-f=demographics] .headings th:not(.measure-head),body[data-f=demographics] .headings th:last-child{display:none}
 }
+/* phones: Direction and Confidence keep the wide table's columns, the bar beside the figures, under one heading row a month */
+@media(max-width:64em){
+body:is([data-f=direction],[data-f=confidence]) :is(.poll,.headings){display:grid;column-gap:6px;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,2.3fr)}
+body[data-f=confidence] :is(.poll,.headings){grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,3fr)}
+body:is([data-f=direction],[data-f=confidence]) .headings{border-bottom:1px solid var(--rule2)}
+body:is([data-f=direction],[data-f=confidence]) .headings th:not(.measure-head){display:none}
+body:is([data-f=direction],[data-f=confidence]) .headings .measure-head{display:block;border:0;padding:3px 0 5px}
+.ledger .poll>.axis,body:is([data-f=direction],[data-f=confidence]) .headings .axis-head{padding-left:6px}
+}
+@media(max-width:23em){body[data-f=direction] .poll .number{font-size:15px}body:is([data-f=direction],[data-f=confidence]) .headings th{font-size:11.5px}}
 /* phones: one contest's four columns under one heading row a month, one line of figures a poll */
 @media(max-width:64em){
 .tp :is(.poll,.ref-row,.headings){display:grid;column-gap:6px;grid-template-columns:minmax(0,1.15fr) minmax(0,1.15fr) minmax(0,.7fr) minmax(0,1fr)}
@@ -1604,6 +1625,16 @@ function issuePriorityHeading(p,mode=ISSUE_MODE){
   return `Issue priorities (${order.filter(([id])=>bases.has(id)).map(([,label])=>label).join(' · ')||'named shares'})`;
 }
 
+const dirNet=d=>d.net!=null?d.net:d.right!=null&&d.wrong!=null?d.right-d.wrong:null;
+/* how far a confidence reading sits from its own neutral, as a share of the way to the end of its scale. An index
+   centred on 100 and a net balance centred on 0 both have 100 points each side; one centred on 50 has 50. */
+const confGap=p=>p.conf.vs==null?null:(p.conf.v-p.conf.vs)/(p.conf.vs===50?50:100)*100;
+/* the bars' reach each side of neutral: the furthest reading of the term and kind, so a search or a pollster doesn't rescale them */
+let confReach=null;
+const confSpan=()=>confReach||(confReach=Math.max(40,Math.ceil(FACETS.confidence.rows().filter(p=>confKind(p)===CONF_MEASURE).reduce((m,p)=>Math.max(m,Math.abs(confGap(p)||0)),0)/10)*10));
+/* the facets whose last column is a bar: its head marks the bar's middle. A confidence row whose neutral isn't 100 says so under its figure */
+const AXIS_HEAD={direction:'<span>50%</span>',confidence:'<span class="axis-ends"><span>Pessimistic</span><span>100</span><span>Optimistic</span></span>'};
+
 const FACETS={
   primary:{label:'Primary',rows:()=>archiveRows().filter(p=>consideration?p.cons:p.p&&Object.values(p.p).some(v=>v!=null)),cols:(parties=ORDER)=>[...parties.map(k=>NAME[k]),consideration?'Response':'Undecided'],
     hay:p=>consideration&&p.cons?ranges(p).map(([shares,label])=>label+' '+Object.values(shares).join(' ')).join(' '):ORDER.map(k=>num(p.p[k])).join(' ')},
@@ -1626,10 +1657,11 @@ const FACETS={
       return [ppmFig(ppmOf(p),true),...netFigs('approval'),...netFigs('fav'),...(compact.matches&&hasPpm2()?[(two?ppmFig(two):ppmFig(null,false,true))]:[])];
     },
     hay:p=>leaderDefs(p).map(([k,,,kind])=>{const n=netOf(p,k,kind);return n?n.v:''}).join(' ')},
-  direction:{label:'Direction',rows:()=>archiveRows().filter(p=>p.dir&&p.dir.right!=null),cols:()=>['Right','Wrong','Unsure','Net','Right direction, unsure, wrong track'],
-    fig:p=>{const d=p.dir;
-      return [`<span class="f"><i>right</i>${compact.matches?`<b style="--c:var(--pos)">${num(d.right)}</b>${pm(shareMoe(p,d.right))}`:readout(`<b style="--c:var(--pos)">${num(d.right)}</b>${pm(shareMoe(p,d.right))}`)}</span>`,`<span class="f"><i>wrong</i>${compact.matches?`<b style="--c:var(--neg)">${num(d.wrong)}</b>${pm(shareMoe(p,d.wrong))}`:readout(`<b style="--c:var(--neg)">${num(d.wrong)}</b>${pm(shareMoe(p,d.wrong))}`)}</span>`,`<span class="f"><i>unsure</i>${compact.matches?`<b style="--c:var(--ink2)">${num(d.unsure)}</b>${pm(shareMoe(p,d.unsure))}`:readout(`<b style="--c:var(--ink2)">${num(d.unsure)}</b>${pm(shareMoe(p,d.unsure))}`)}</span>`
-        ,`<span class="f"><i>net</i>${compact.matches?`<b>${sg(d.net!=null?d.net:d.right-d.wrong)}</b>${pm(diffMoe(p,d.right,d.wrong))}`:readout(`<b>${sg(d.net!=null?d.net:d.right-d.wrong)}</b>${pm(diffMoe(p,d.right,d.wrong))}`)}</span>`,`<span class="f wide"><span class="bar" aria-hidden="true"><i style="width:${d.right}%;background:var(--pos)"></i><i style="width:${d.unsure||0}%;background:var(--rule2)"></i><i style="width:${d.wrong}%;background:var(--neg)"></i></span></span>`]},
+  direction:{label:'Direction',rows:()=>archiveRows().filter(p=>p.dir&&p.dir.right!=null),cols:()=>['Right','Unsure','Wrong','Net','50%'],
+    /* the columns run in the bar's order, so the bar needs no key of its own */
+    fig:p=>{const d=p.dir,cell=(v,c,m)=>`<td class="value">${readout(`<b class="number" style="--c:var(--${c})">${v}</b>${pm(m)}`)}</td>`;
+      return [cell(num(d.right),'pos',shareMoe(p,d.right)),cell(num(d.unsure),'ink2',shareMoe(p,d.unsure)),cell(num(d.wrong),'neg',shareMoe(p,d.wrong)),cell(sg(dirNet(d)),'ink',diffMoe(p,d.right,d.wrong)),
+        `<td class="axis"><span class="axis-bar" aria-hidden="true"><i style="width:${d.right}%;background:var(--pos)"></i><i style="width:${d.unsure||0}%;background:var(--rule2)"></i><i style="width:${d.wrong}%;background:var(--neg)"></i></span></td>`]},
     hay:p=>[p.dir.right,p.dir.wrong,p.dir.unsure].join(' ')},
   issues:{label:'Issues',rows:()=>archiveRows().filter(p=>hasIssueData(p,ISSUE_MODE)),cols:()=>ISS.map(id=>ISSL[id]),
     fig:p=>{
@@ -1671,8 +1703,12 @@ const FACETS={
       if(seen.has(key))return false;
       seen.add(key);return true;
     });
-  },cols:()=>['Figure','Change','Scale'],noun:'release',
-    fig:p=>[`<span class="f"><i>figure</i><b>${num(p.conf.v)}</b></span>`,`<span class="f"><i>change</i><b style="--c:${p.conf.chg>0?'var(--pos)':p.conf.chg<0?'var(--neg)':'var(--ink2)'}">${p.conf.chg==null?'–':sg(p.conf.chg)}</b></span>`,`<span class="f wide"><span class="lab" style="text-align:left">${p.conf.vs!=null?num(p.conf.vs)+' is neutral':esc(p.conf.lab)}</span></span>`],
+  },cols:()=>['Index','Change','Distance from neutral'],noun:'release',
+    fig:p=>{const c=p.conf,gap=confGap(p),w=gap==null?0:Math.min(50,Math.abs(gap)/confSpan()*50),
+        said=v=>(c.vs===0?num(v):f1(v)).replace(/^-/,'−'),chg=c.chg==null?'–':(c.chg>0?'+':c.chg<0?'−':'')+said(Math.abs(c.chg));
+      return [`<td class="value">${readout(`<b class="number" style="--c:var(--ink)">${said(c.v)}</b>${c.vs!=null&&c.vs!==100?`<em>neutral ${num(c.vs)}</em>`:''}`)}</td>`,
+        `<td class="value"><b class="number" style="--c:var(--${c.chg>0?'pos':c.chg<0?'neg':'ink2'})">${chg}</b></td>`,
+        `<td class="axis">${gap==null?'':`<span class="axis-bar" aria-hidden="true"><i style="position:absolute;${gap<0?'right':'left'}:50%;width:${w.toFixed(2)}%;background:var(--${gap<0?'neg':'pos'})"></i></span>`}</td>`]},
     hay:p=>[p.conf.v,p.conf.lab].join(' ')},
 };
 const FDEK={demographics:'Each poll’s own gap between two groups, party by party: the first group less the second.',confidence:'Each confidence or sentiment release, as the bank or pollster published it.'};
@@ -2056,7 +2092,7 @@ function measureSortValue(p,index){
     if(compact.matches&&hasPpm2()&&index===leaderDefs(p).length+1){const pp=ppm2Of(p);return pp?(pp.s.alb??pp.s.taylor??pp.s.hanson??null):null}
     const def=leaderDefs(p)[index-1];return def?netOf(p,def[0],def[3])?.v:null;
   }
-  if(F==='direction')return p.dir?p.dir[['right','wrong','unsure','net'][index]||'net']:null;
+  if(F==='direction')return !p.dir?null:index>2?dirNet(p.dir):p.dir[['right','unsure','wrong'][index]];
   if(F==='issues'){
     if(p.iss?.batteries?.length)return historicalIssueCells(p,ISSUE_MODE)[index]?.value??null;
     if(ISSUE_MODE==='priorities')return legacyPriorityValue(p,ISS[index]);
@@ -2067,7 +2103,7 @@ function measureSortValue(p,index){
     const s=p.seats.p[ORDER[index]];
     return s?.est!=null?s.est:s?.lo!=null&&s?.hi!=null?(s.lo+s.hi)/2:null;
   }
-  if(F==='confidence')return index===0?p.conf.v:index===1?p.conf.chg:p.conf.lab;
+  if(F==='confidence')return index===0?p.conf.v:index===1?p.conf.chg:confGap(p);
 }
 function sortValue(p,key){
   if(key==='pollster')return p.h;
@@ -2326,6 +2362,7 @@ $('#note').addEventListener('click',e=>{
   const open=$('#note').classList.toggle('open');button.setAttribute('aria-expanded',String(open));button.textContent=open?'Less':'More';noted='';
 });
 function drawList(){
+  confReach=null;
   const fa=FACETS[F],all=fa.rows(),terms=searchTerms(q.value),lane=LANES(),measure=$('#measure-plain').textContent;
   const measure0=F==='leaders'?MEASURE:'all',confAll=F==='confidence'?all.filter(p=>confKind(p)===CONF_MEASURE):all;
   const waiting=CYCLE!=='current'&&!HISTORY.length&&!historyError,forward=!newest&&!columnSort;
@@ -2382,13 +2419,16 @@ function drawList(){
         /* side by side, the two contests' columns share their names, so each says which contest it sorts */
         const said=lane?label+', '+tpRival(i<TP.length?'lnp':'on'):label;
         if(columnSort&&columnSort.key===sortKey)name=said;
+        const axis=i===labels.length-1&&AXIS_HEAD[F];
+        /* the direction bar would sort as Net does, so only Net's head is a button */
+        if(axis)return F==='direction'?`<th scope="col" class="measure-head axis-head" aria-label="Right, unsure and wrong as a bar, marked at 50%">${axis}</th>`:sortHeader(sortKey,said.toLowerCase(),axis).replace('<th scope="col"','<th scope="col" class="measure-head axis-head"');
         return sortHeader(sortKey,said,`<span>${esc(label)}</span>${abbr}`).replace('<th scope="col"','<th scope="col" class="measure-head'+(F==='twopp'?' h-'+TP[i%TP.length]:'')+'"');
       }).join('');
       const tp=F==='twopp',contests=!tp?'':(lane?['lnp','on']:[CONTEST]).map(c=>`<th colspan="${TP.length}" scope="colgroup" class="g-${c}">${tpRival(c)}</th>`).join('');
       /* a list sorted by a column is one table, so it goes in by runs of rows, each its own body */
       const runs=[list];
       if(long&&columnSort){runs.length=0;for(let i=0;i<list.length;i+=RUN)runs.push(list.slice(i,i+RUN))}
-      tables.push(()=>`<table class="ledger${tp?' tp tp-'+TP.length:''}${lane?' lanes':''}" style="--partyN:${parties.length}" aria-label="${esc(measure+(columnSort?', sorted'+(name?' by '+name:''):', '+name))}"><colgroup><col class="poll-col"><col class="date-col"><col class="sample-col">${tp?tpCols(labels.length):labels.map((_,i)=>F==='leaders'&&i===0?'<col class="ppm-col">':F==='primary'&&!consideration&&i===labels.length-1?'<col class="und-col">':'<col>').join('')}</colgroup><thead>${ym?`<tr class="month-title${tp?' groups':''}"><th colspan="${tp?3:colCount}"><h2>${month}</h2><span>${list.length} ${noun}${list.length===1?'':'s'}</span></th>${contests}</tr>`:tp?`<tr class="groups"><td colspan="3"></td>${contests}</tr>`:''}<tr class="headings">${sortHeader('pollster','pollster name','Pollster')}${sortHeader('date',dateLabel,dateLabel)}${sortHeader('sample','sample size','Sample')}${headers}</tr></thead><tbody>${runs[0].map(p=>rowMarkup(p,colCount,family,parties)).join('')}</tbody></table>`);
+      tables.push(()=>`<table class="ledger${tp?' tp tp-'+TP.length:''}${lane?' lanes':''}" style="--partyN:${parties.length}" aria-label="${esc(measure+(columnSort?', sorted'+(name?' by '+name:''):', '+name))}"><colgroup><col class="poll-col"><col class="date-col"><col class="sample-col">${tp?tpCols(labels.length):labels.map((_,i)=>F==='leaders'&&i===0?'<col class="ppm-col">':F==='primary'&&!consideration&&i===labels.length-1?'<col class="und-col">':AXIS_HEAD[F]?`<col class="${i===labels.length-1?'axis-col':'fig-col'}">`:'<col>').join('')}</colgroup><thead>${ym?`<tr class="month-title${tp?' groups':''}"><th colspan="${tp?3:colCount}"><h2>${month}</h2><span>${list.length} ${noun}${list.length===1?'':'s'}</span></th>${contests}</tr>`:tp?`<tr class="groups"><td colspan="3"></td>${contests}</tr>`:''}<tr class="headings">${sortHeader('pollster','pollster name','Pollster')}${sortHeader('date',dateLabel,dateLabel)}${sortHeader('sample','sample size','Sample')}${headers}</tr></thead><tbody>${runs[0].map(p=>rowMarkup(p,colCount,family,parties)).join('')}</tbody></table>`);
       tables.at(-1).rows=runs[0].length;
       for(const run of runs.slice(1)){tables.push(()=>run.map(p=>rowMarkup(p,colCount,family,parties)).join(''));Object.assign(tables.at(-1),{rows:run.length,body:true})}
       if(ym===(forward?'2021-05':'2021-06')&&months.has(forward?'2021-06':'2021-05'))tables.push(apcEraDivider());

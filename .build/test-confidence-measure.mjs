@@ -32,8 +32,29 @@ try {
   page.on("pageerror", (e) => errors.push(String(e)));
   const rows = () => page.$$eval("#list tr.poll", (els) => els.map((r) => ({
     house: r.querySelector(".expand").textContent.trim(),
-    note: [...r.querySelectorAll("td.other-cell")].at(-1).textContent.replace(/\s+/g, " ").trim(),
+    note: r.querySelector("td.value em")?.textContent || "",
+    head: r.closest("table").querySelector(".axis-ends > :nth-child(2)").textContent,
   })));
+  /* every figure, and the middle of the bar, sits under its own heading (30 Dec 2026: Direction's headings were 45px off
+     their figures and its last one ran off the page). A month the page still holds shut has no size to measure. */
+  const astray = () => page.evaluate(() => {
+    const mid = (e) => { const r = document.createRange(); r.selectNodeContents(e); const b = r.getBoundingClientRect(); return b.left + b.width / 2; };
+    const out = [];
+    let measured = 0;
+    for (const row of document.querySelectorAll("#list tr.poll")) {
+      if (!row.getBoundingClientRect().height || row.closest(".far")) continue;
+      const heads = [...row.closest("table").querySelectorAll(".measure-head")], cells = [...row.children].slice(3);
+      cells.forEach((cell, i) => {
+        const bar = cell.querySelector(".axis-bar"), number = cell.querySelector(".number"), box = bar?.getBoundingClientRect();
+        if (!bar && !number) return;
+        const label = heads[i].querySelector(".axis-ends > :nth-child(2)") || heads[i].querySelector("span");
+        const gap = Math.abs((bar ? box.left + box.width / 2 : mid(number)) - mid(label));
+        measured++;
+        if (gap > 1) out.push(`${label.textContent}: ${gap.toFixed(1)}px`);
+      });
+    }
+    return { measured, out: [...new Set(out)] };
+  });
   for (const width of [1280, 390, 320]) {
     await page.setViewport({ width, height: 714 });
     await page.goto(`http://127.0.0.1:${server.address().port}/polls/?facet=confidence`, { waitUntil: "domcontentloaded" });
@@ -64,8 +85,12 @@ try {
       assert.ok(list.length > 5, `${width}px ${kind}: releases listed`);
       for (const r of list) {
         assert.ok(houses.includes(r.house), `${width}px ${kind}: ${r.house} belongs to ${kind}`);
-        assert.equal(r.note, NEUTRAL[r.house] + " is neutral", `${width}px ${kind}: ${r.house}'s note is its neutral point`);
+        assert.equal(r.head, "100", `${width}px ${kind}: the bar's head gives the usual neutral point`);
+        assert.equal(r.note, NEUTRAL[r.house] === "100" ? "" : "neutral " + NEUTRAL[r.house], `${width}px ${kind}: ${r.house} is marked where its neutral point isn't 100`);
       }
+      const set = await astray();
+      assert.ok(set.measured > 10, `${width}px ${kind}: figures measured`);
+      assert.deepEqual(set.out, [], `${width}px ${kind}: figures sit under their headings`);
       assert.match(await page.$eval("#count", (e) => e.textContent.trim()), /^[\d,]+ releases$/, `${width}px ${kind}: the count is the measure's own`);
       return list;
     };
@@ -101,6 +126,12 @@ try {
     assert.equal(await page.$eval("#conf-pick .vote-label", (e) => e.textContent), "Consumer confidence (index)", `${width}px: a second activation returns to Consumer confidence`);
     assert.equal(await page.$eval("#method-key", (e) => e.textContent), SUBTITLE.consumer, `${width}px: the Consumer confidence subtitle returns too`);
     await check("consumer, 2022–25", CONSUMER);
+    await page.$eval("#tabs [data-f=direction]", (b) => b.click());
+    await page.waitForFunction(() => document.body.dataset.f === "direction" && document.querySelectorAll("#list tr.poll").length > 5);
+    const direction = await astray();
+    assert.ok(direction.measured > 10, `${width}px Direction: figures measured`);
+    assert.deepEqual(direction.out, [], `${width}px Direction: figures sit under their headings`);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${width}px Direction: no document overflow`);
     console.log(`PASS: ${width}px — Confidence: voting-mode heading and active-measure subtitle`);
   }
   assert.deepEqual(errors, [], "no page errors");
