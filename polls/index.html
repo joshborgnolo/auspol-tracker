@@ -472,6 +472,8 @@ body[data-f=demographics] .headings th:not(.measure-head),body[data-f=demographi
 @media (pointer:coarse){
   .ctl :is(.vote-flip,.rival-toggle,.pick>.fd-trigger),.measure-line :is(.vote-flip,.interval-toggle){position:relative}
   .ctl :is(.vote-flip,.rival-toggle,.pick>.fd-trigger)::after,.measure-line :is(.vote-flip,.interval-toggle)::after{content:"";position:absolute;inset:-3px -2px}
+  /* (a menu is wide enough already, and a side overhang would read as a name that doesn't fit) */
+  .ctl .pick>.fd-trigger::after{inset:-3px 0}
   .measure-line .vote-flip::after{inset:-12px -4px -10px 0}
   .measure-line .interval-toggle::after{inset:-12px 0 -10px -6px}
 }
@@ -3021,7 +3023,7 @@ $('#conf-pick').addEventListener('click',()=>{
 $('#measure-pick').addEventListener('click',e=>{const b=e.target.closest('button[data-m]');if(!b||b.dataset.m===MEASURE)return;MEASURE=b.dataset.m;respond()});
 $('#measure-pick').addEventListener('keydown',e=>{const bs=$$('#measure-pick button'),i=bs.findIndex(b=>b.dataset.m===MEASURE),d=e.key==='ArrowRight'||e.key==='ArrowDown'?1:e.key==='ArrowLeft'||e.key==='ArrowUp'?-1:0;
   if(!d)return;e.preventDefault();const b=bs[(i+d+bs.length)%bs.length];b.focus();b.click()});
-$('#sort-by').addEventListener('click',()=>{published=!published;columnSort=null;respond()});
+$('#sort-by').addEventListener('click',()=>{published=!published;columnSort=null;respond();houseFilter.fit()}); // (its two names differ in width, and the pollster's shares the line)
 $('#sort-dir').addEventListener('click',()=>{newest=!newest;columnSort=null;respond()});
 $('#vote-mode').addEventListener('click',e=>{
   consideration=!consideration;
@@ -3144,23 +3146,28 @@ function pollsterGroups(picked){
 }
 function pollsterPhrase(shown){
   const picked=shown.filter(o=>HOUSE_SEL.has(o.value));
-  if(!picked.length)return ((shown[0]?.label)||'').replace(/; [^)]*(?=\))/g,'');
+  // one series alone goes by its own name, "Resolve (quarterly)"; a firm's "+" is for several, or for want of room
+  if(picked.length<2)return (((picked[0]||shown[0])?.label)||'').replace(/; [^)]*(?=\))/g,'');
   return pollsterGroups(picked).map(g=>g.label).join(', ');
 }
 function pollsterPhraseShort(shown){
   const picked=shown.filter(o=>HOUSE_SEL.has(o.value)),groups=pollsterGroups(picked);
   if(groups.length>1)return groups.length+' pollsters';
   const group=groups[0];
-  return group?(group.count>1||group.option.value!==group.firm?group.label:(group.option.short||'')):'';
+  if(!group)return '';
+  if(group.count>1)return group.label;
+  return [group.option.short,group.option.value!==group.firm&&group.firm+'+'].filter(Boolean).join('|');
 }
 const pollsterMeasure=document.createElement('canvas').getContext('2d');
-function pollsterNeedsCompact(){
+function pollsterNeedsCompact(words=pollsterPhrase(pollsterOptions())){
   const root=sel.closest('.pick'),bar=root.parentElement,trigger=root.querySelector('.fd-trigger'),text=root.querySelector('.fd-text'),style=getComputedStyle(text);
   pollsterMeasure.font=style.fontWeight+' '+style.fontSize+' '+style.fontFamily;
-  const fullWidth=pollsterMeasure.measureText(pollsterPhrase(pollsterOptions())).width,
+  const fullWidth=pollsterMeasure.measureText(words).width,
     prefix=root.querySelector('.pl'),prefixWidth=prefix.getClientRects().length?prefix.getBoundingClientRect().width:0,
     rootWidth=prefixWidth+trigger.getBoundingClientRect().width-text.clientWidth+fullWidth,
-    siblings=[...bar.children].filter(e=>e.getClientRects().length&&!e.classList.contains('count')),
+    // a phone gives the search a line of its own, and the menu shares the next with the date switch alone
+    ownLine=getComputedStyle(bar.querySelector('.search')).flexBasis==='100%',
+    siblings=(ownLine?[root,bar.querySelector('.sort-date')]:[...bar.children]).filter(e=>e.getClientRects().length&&!e.classList.contains('count')),
     baseWidth=e=>{
       if(e===root)return rootWidth;
       if(e.classList.contains('search')){
@@ -3174,7 +3181,7 @@ function pollsterNeedsCompact(){
   return siblings.reduce((sum,e)=>sum+baseWidth(e),gap*(siblings.length-1))>bar.clientWidth+0.5;
 }
 const pollsterOptions=()=>[...sel.options].map(o=>({value:o.value,label:o.textContent,short:o.dataset.short,data:o.dataset.nest?{nest:o.dataset.nest}:null}));
-const houseFilter=filterSelect({select:sel,label:"Pollster",multiple:true,selected:()=>HOUSE_SEL,summary:pollsterPhrase,summaryShort:pollsterPhraseShort,options:pollsterOptions,wrapped:pollsterNeedsCompact,
+const houseFilter=filterSelect({select:sel,label:"Pollster",multiple:true,selected:()=>HOUSE_SEL,summary:pollsterPhrase,summaryShort:pollsterPhraseShort,options:pollsterOptions,wrapped:()=>pollsterNeedsCompact(sel.closest('.pick').querySelector('.fd-text').textContent),
   onPick:h=>{
     if(!h)HOUSE_SEL.clear();else if(HOUSE_SEL.has(h))HOUSE_SEL.delete(h);else HOUSE_SEL.add(h);
     sel.value=[...HOUSE_SEL].at(-1)||'';

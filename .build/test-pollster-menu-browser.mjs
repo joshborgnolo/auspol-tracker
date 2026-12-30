@@ -1,7 +1,8 @@
 // The polls table's pollster menu hangs a firm's other series under the firm (owner's call, 29 Dec 2026): straight after
 // it, indented, behind a drawn grey L. Only pooled, MRP, SMS and exit-poll series nest, never under a firm that isn't
-// listed; the option's words, what choosing it shows and the keys are as they were. The closed button is short by design, and
-// the menu stays open for a second choice (both the same night): "Resolve+" for any series beside a firm's main one.
+// listed; the option's words, what choosing it shows and the keys are as they were. The menu stays open for a second choice (the
+// same night). The closed button names a lone series in full where there's room (owner's call, 30 Dec); "Resolve+" is
+// for several of a firm's series together, or for a lone one that wouldn't fit.
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import http from "node:http";
@@ -39,7 +40,7 @@ function check(list, where) {
   });
 }
 try {
-  for (const width of [320, 1280]) {
+  for (const width of [320, 390, 1280]) {
     const small = width < 640, page = settled(await browser.newPage()), errors = [];
     page.setDefaultTimeout(45000);
     page.on("pageerror", (e) => errors.push(String(e)));
@@ -96,15 +97,35 @@ try {
         await page.$eval(`#house-pop [data-value="${v}"]`, (o) => o.click());
         await page.waitForFunction(() => !document.querySelector("#list").hasAttribute("aria-busy"));
       };
-      assert.equal(await label(), "Resolve+", "the button gives the firm, and a plus for a series beside its main one");
+      /* (with every term listed the name has its years, which go first; at 320 even the bare name would push the date switch off the line) */
+      const name = width === 320 ? "Resolve+" : width === 1280 && cycle === "all" ? "Resolve (quarterly, 2021–)" : "Resolve (quarterly)";
+      assert.equal(await label(), name, `${width}px: the button names a lone series in full where it fits`);
+      const line = await page.evaluate(() => {
+        const box = (e) => e.getBoundingClientRect(), bar = document.querySelector("#house").closest(".pick"), t = bar.querySelector(".fd-text");
+        return { cut: t.scrollWidth > t.clientWidth + 1, over: box(bar).right > box(bar.parentElement).right + 0.5, wraps: box(document.querySelector("#sort-by")).top > box(bar).bottom };
+      });
+      assert.deepEqual(line, { cut: false, over: false, wraps: false }, `${width}px: and the name is whole, with the date switch beside it`);
+      /* with no room, the firm and a plus */
+      const tight = await page.evaluate(() => {
+        const pick = document.querySelector("#house").closest(".pick"); pick.style.maxWidth = "110px"; pick.style.overflow = "hidden"; dispatchEvent(new Event("resize"));
+        const said = pick.querySelector(".fd-text").textContent; pick.style.maxWidth = pick.style.overflow = ""; dispatchEvent(new Event("resize"));
+        return [said, pick.querySelector(".fd-text").textContent];
+      });
+      assert.deepEqual(tight, ["Resolve+", name], `${width}px: shortened only while there is no room`);
       const said = await ticked();
       assert.ok(said.length === 1 && /^Resolve \(quarterly[,)]/.test(said[0]), `the menu, still open, ticks the series under its whole name (${said})`);
       assert.ok(await page.$$eval("tr.poll .expand", (bs) => bs.length && bs.every((b) => b.textContent.includes("Resolve (quarterly)"))), "a series chosen shows that series alone");
       await choose("Resolve");
       assert.equal((await ticked()).length, 2, "a second choice joins the first");
+      assert.equal(await label(), "Resolve+", "a firm's series together are the firm and a plus");
       await choose("Resolve (pooled)");
       assert.match(await label(), /^Resolve(?! \(quarterly|\+)/, "the firm's main series alone has no plus");
       assert.ok(await page.$$eval("tr.poll .expand", (bs) => bs.length && !bs.some((b) => b.textContent.includes("quarterly"))), "a firm chosen shows its main series alone, as before");
+      /* a seat model alone, cut short, must not read as the firm's ordinary polls */
+      await choose("Resolve");
+      await choose("RedBridge/Accent (MRP)");
+      const mrp = await label();
+      assert.ok(width === 1280 ? mrp.startsWith("RedBridge/Accent (MRP") : mrp === "RedBridge/Accent+", `${width}px: RedBridge/Accent's MRP alone says so (${mrp})`);
       await choose("");
       assert.equal(await label(), await page.$eval('#house-pop [data-value=""]', (o) => o.textContent), "back to every pollster");
     }
