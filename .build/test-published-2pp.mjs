@@ -99,6 +99,32 @@ try {
       }
       if (published) assert(said.some((t) => /Published: /.test(t)), `${width}px, ${id}: a pollster's own figure still shows`);
     }
+    /* a poll with too few others near it has no lean, in its row, its details or the sorted column: it once showed the
+       two-party figure itself, "+54.8" (30 Dec 2026). Its house's lean still shows */
+    for (const [id, want] of [["1977", "Implied"], ["1984", "Implied"], ["1990", "Implied"], ["1996", "Published"]]) {
+      await term(id);
+      await basis(want);
+      const lone = terms[id].polls.filter((p) => p.firm !== "Election" && (want === "Implied" ? p.imp_alp != null && p.yd?.imp && p.yd.imp.v == null : p.tpp_alp != null && p.yd?.lnp && p.yd.lnp.v == null)).length;
+      assert(lone > 0, `${id}, ${want}: there are such polls`);
+      const read = () => page.$$eval("#list tr.poll", (rs) => rs.map((r) => { const t = r.closest("table"), at = (name) => [...t.querySelectorAll(".measure-head")].findIndex((h) => h.querySelector("button > span").textContent.trim() === name), c = r.querySelectorAll("td.tp-c"); return [c[at("Lean")].textContent, c[at("House lean")].textContent]; }));
+      const got = await read(), figure = (s) => s === "–" ? null : Number(s.replace("−", "-"));
+      assert(got.every(([lean]) => figure(lean) == null || Math.abs(figure(lean)) < 15), `${width}px, ${id}, ${want}: no lean is a two-party figure: ${got.map(([l]) => l).filter((l) => Math.abs(figure(l)) >= 15)}`);
+      assert.equal(got.filter(([lean, house]) => lean === "–" && house !== "–").length, lone, `${width}px, ${id}, ${want}: each such poll has a dash, and its house's lean`);
+      if (want === "Published") continue;
+      const said = await page.evaluate(() => {
+        const rows = [...document.querySelectorAll("#list tr.poll")].filter((r) => { const c = [...r.querySelectorAll("td.tp-c")].slice(-2); return c[0].textContent === "–" && c[1].textContent !== "–"; }).slice(0, 2);
+        return rows.map((r) => { if (r.nextElementSibling?.classList.contains("extra") ? r.nextElementSibling.hidden : true) r.querySelector(".expand").click(); return r.nextElementSibling.textContent; });
+      });
+      for (const text of said) assert(/Too few polls by other pollsters ran near its fieldwork to give it a lean of its own; the house’s lean then [+−]?\d+(\.\d)?\./.test(text) && !/Against the line/.test(text), `${width}px, ${id}: the opened poll says why: ${text.slice(0, 300)}`);
+      const click = () => page.evaluate(() => [...document.querySelectorAll("#list table:not(.ref-ledger) .measure-head button")].find((b) => b.querySelector("span").textContent.trim() === "Lean").click());
+      for (let i = 0; i < 2; i++) {
+        await click();
+        const leans = (await read()).map(([l]) => figure(l)), some = leans.filter((v) => v != null);
+        assert(leans.slice(some.length).every((v) => v == null), `${width}px, ${id}: sorted by lean, polls with none are last`);
+      }
+      await page.select("#cycle", "current");
+    }
+    await basis("Implied");
     await term("current");
     for (const text of await opened(3)) assert(!/Implied by the/.test(text) || text.startsWith("Implied by the 2025 election flows: "), `${width}px: this term's polls keep 2025's: ${text}`);
     assert.deepEqual(errors, [], `${width}px: no page errors`);
