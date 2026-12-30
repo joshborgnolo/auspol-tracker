@@ -1266,6 +1266,8 @@ let LEADER_MONTH=null;
 function leaderMonth(list){
   const names={pm:new Set(),opp:new Set()},defs=leaderDefsOf(CYCLE==='current'?LEAD:[...HIST_LEAD,LEAD[2]]);let hanson=false;
   for(const p of list)for(const [k,,,kind] of defs)if(netOf(p,k,kind)){const office=officeOf(k);if(office==='hanson')hanson=true;else{const n=ratedName(p,k);if(n)names[office].add(n)}}
+  /* an office no poll rated that month is headed by whoever held it when the month's polls were taken */
+  for(const office of ['pm','opp'])if(!names[office].size)for(const p of list){const n=ratedName(p,office==='pm'?'pm':'opp');if(n)names[office].add(n)}
   return {hanson,names:{pm:names.pm.size===1?[...names.pm][0]:null,opp:names.opp.size===1?[...names.opp][0]:null,hanson:'Hanson'}};
 }
 const inMonth=(ctx,draw)=>(...args)=>{const was=LEADER_MONTH;LEADER_MONTH=ctx;try{return draw(...args)}finally{LEADER_MONTH=was}};

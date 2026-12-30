@@ -62,6 +62,8 @@ try {
   assert.deepEqual(t.heads.slice(1, 3), ["Albanese appr.", "Opp. appr."], "February 2026: Ley gave way to Taylor, so the opposition columns keep the role");
   const oppNames = new Set(t.rows.map((r) => r[1]).filter((c) => c.value !== "–").map((c) => c.label));
   assert.deepEqual([...oppNames].sort(), ["Ley", "Taylor"], "and each opposition figure names its leader");
+  t = await month(page, "June 2025");
+  assert.equal(t.heads[2], "Ley appr.", "a month whose polls rated no opposition leader is headed by the one who held the office");
   assert.deepEqual(errors, [], "this term: no page errors");
   await page.close();
 
