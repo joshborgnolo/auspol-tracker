@@ -70,9 +70,16 @@ try {
   /* a release that names only its month reads short, with its year only where it isn't the row's (owner, 30 Dec 2026) */
   const aesDate = (p) => p.$$eval("#list tr.poll", (rows) => rows.filter((r) => /^AES/.test(r.querySelector(".expand").textContent)).map((r) => r.querySelector("td.date small").textContent));
   assert.deepEqual(await aesDate(page), ["Published Nov"], "the 2025 study reads Published Nov");
-  await choose(page, "2013");
+  /* a pooled release's date is its first printing, never a later one (owner, 30 Dec 2026) */
+  await choose(page, "2022", "demographics");
+  const pooledDate = (p, k) => p.$eval(`#list tr.poll[data-poll="${k}"] td.date small`, (s) => s.textContent);
+  assert.equal(await pooledDate(page, "quarterly|2023-q3"), "Published 7 May 2024", "Resolve's Jul–Sep 2023 figures were first printed in May 2024");
+  assert.equal(await page.$$eval("#list tr.poll", (rows) => rows.filter((r) => /^Resolve \(quarterly\)/.test(r.querySelector(".expand").textContent) && /Later printing/.test(r.querySelector("td.date").textContent)).length), 0, "no Resolve quarterly row reads Later printing");
+  await choose(page, "current", "demographics");
+  assert.equal(await pooledDate(page, "resolve-pooled-2026-03-14"), "Published 28 Dec", "Resolve's Jan–Mar 2026 quarter reads Published");
+  assert.equal(await pooledDate(page, "resolve-pooled-2025-12-07"), "Published 4 Jun 2026", "Resolve's Oct–Dec 2025 figures read Published");
+  await choose(page, "2013", "primary");
   assert.deepEqual(await aesDate(page), ["Published Feb 2017"], "the 2016 study, printed the next year, keeps its year");
-  await choose(page, "2022");
 
   /* other facets keep equal columns */
   await choose(page, "2022", "twopp");

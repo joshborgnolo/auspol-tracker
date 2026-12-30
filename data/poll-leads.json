@@ -1169,7 +1169,7 @@
       "seen": "ALP 52, L-NCP 42, Democrats 5, others 1, dated 2 March by The Bulletin of 15 March 1983 and by Wikipedia after it",
       "source": "https://nla.gov.au/nla.obj-1604878659",
       "why": "The listed 27 February poll (49/39/4/1, 7 undecided) comes to 53/42/4/1 with the undecided shared out, and The Australian published it about 2 March, so this looks like the same poll",
-      "status": "not filed as a second poll; open: The Australian of 2-4 March 1983 would settle it"
+      "status": "open: The Age of 5 March 1983 (page 14, ProQuest 2521211801, search extract) says a last Spectrum poll was in The Australian that day, with a figure of 50 per cent, against '51-37' the weekend before. So there was a final poll we don't list; the page gives its figures"
     },
     {
       "year": 1972,
@@ -1195,8 +1195,8 @@
       "published": "1993-02-28",
       "seen": "Labor 41, Coalition 36, undecided 16",
       "source": "https://trove.nla.gov.au/newspaper/article/127198931",
-      "why": "the report doesn't say whether it was national or Victorian",
-      "status": "open: needs The Sunday Age of 28 February 1993"
+      "why": "300 people in Sydney and Melbourne on Friday 26 February 1993 (The Sun-Herald, 28 February 1993, page 8, NewsBank 11BC577FD52E5148); its polls of 14 February and 7 March were of four marginal seats",
+      "status": "settled: not a national poll"
     },
     {
       "year": 1988,
@@ -1221,8 +1221,18 @@
       "house": "Count of the polls taken",
       "seen": "Between the 1974 and 1975 elections: Morgan 32, McNair Anderson 20, ANOP and the Age Poll at least 12 between them. In 1976: McNair Anderson 6, Age Poll 3, ANOP 2. In 1977 before the campaign: McNair Anderson in February and every month but March and July, Age Poll 4, ANOP in February and early October",
       "source": "https://www.aei.org/wp-content/uploads/2018/02/The-Australian-National-Elections-1977.pdf#page=155 (pp. 142-143)",
-      "why": "We list 4 of McNair Anderson's 20 for 1974-75, 5 of its 6 for 1976, and none of ANOP's of 1976 and early 1977. Morgan and the Age Poll are complete",
-      "status": "open: McNair Anderson's were in The Sun News-Pictorial, The Herald, The Sun, and The Sun-Herald; ANOP's in The Australian and The National Times. About 35 unread Trove articles were read on 30 December 2026 and had none of them"
+      "why": "The Sun-Herald's tables settled McNair Anderson's run: we now list 17 of its 20 for 1974-75. Its table of 21 August 1977 prints five for 1976, all listed. None of ANOP's of 1976 and early 1977 is listed",
+      "status": "open: McNair Anderson for April 1975 (The Sun-Herald, 20 April 1975, page 24) and early November 1975 (16 November 1975, page 4; Labor 44); the minor parties for 4-5 May 1974 (12 May 1974, page 1) and October 1975 (19 October 1975, page 2). ProQuest's Herald and Age carry no ANOP national figure for 1976 or early 1977"
+    },
+    {
+      "year": 1974,
+      "house": "McNair Anderson, April 1974",
+      "fieldwork": "30-31 Mar and 6-7 Apr 1974",
+      "published": "1974-04-14",
+      "seen": "ALP 45, L-CP 47, DLP 3, Australia Party 5; 1,907 people",
+      "source": "https://news.google.com/newspapers?id=HPljAAAAIBAJ&sjid=BeUDAAAAIBAJ&pg=544,3924040",
+      "why": "It asked how people would vote for the Senate, not the House",
+      "status": "settled: not listed as House voting intention"
     }
   ]
 }
