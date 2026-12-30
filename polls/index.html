@@ -1961,6 +1961,9 @@ function monthLabel(ym){
   if(/^\d{4}$/.test(ym))return ym;
   return MONF[Number(ym.slice(5,7))-1]+' '+ym.slice(0,4);
 }
+/* a release that names only its month, under a poll's dates: short, as the dates are, with the year only where it isn't
+   the year the row sits under (owner, 30 Dec 2026: "Published Nov", "Published Feb 2017") */
+const pubMonth=(ym,year)=>MON[Number(ym.slice(5,7))-1]+(ym.slice(0,4)===String(year||'')?'':' '+ym.slice(0,4));
 /* a source period is written as the fieldwork dates are: short month, year, en dash for a range */
 function periodText(label){
   let l=String(label||'').trim();
@@ -1981,13 +1984,13 @@ function dateCells(p){
     const hy=String(sortDate(p)||p.period.sort||'').slice(0,4),sort=String(p.period.sort||''),start=Date.parse(sort.length===4?sort+'-12-31':sort.length===7?sort+'-28':sort.slice(0,10));
     /* a printing more than 60 days after the period closed is a later table, not the release */
     const later=p.h!=='AES'&&stamp&&start&&(Date.parse(stamp.slice(0,10))-start)/864e5>60;
-    const release=stamp?(later?'Later printing ':'Published ')+(stamp.length===7?monthLabel(stamp):yr&&yr===hy?fday(stamp):fdate(stamp)):'Publication date unknown';
+    const release=stamp?(later?'Later printing ':'Published ')+(stamp.length===7?pubMonth(stamp,hy):yr&&yr===hy?fday(stamp):fdate(stamp)):'Publication date unknown';
     return {main:label,sub:release,mobile:label};
   }
   const ym=sortDate(p).slice(0,7);
   const field=fieldDate(p),stamp=p.pub||'';
   const yearNeeded=iso=>iso&&iso.slice(0,4)!==ym.slice(0,4);
-  const release=stamp?(stamp.length===7?monthLabel(stamp):yearNeeded(stamp)?fdate(stamp):fday(stamp)):'unknown';
+  const release=stamp?(stamp.length===7?pubMonth(stamp,ym.slice(0,4)):yearNeeded(stamp)?fdate(stamp):fday(stamp)):'unknown';
   /* a printing more than 60 days after fieldwork is a later table, not the poll's release: say so rather than call it published */
   const later=p.h!=='AES'&&stamp&&field&&(Date.parse(stamp.slice(0,10))-Date.parse(field.slice(0,10)))/864e5>60,pubWord=later?'Later printing ':'Published ';
   const fieldwork=field?(p.f||fday(field))+(yearNeeded(field)&&!(p.f||'').includes(field.slice(0,4))?' '+field.slice(0,4):''):'Unknown';
