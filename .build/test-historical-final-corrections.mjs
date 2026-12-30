@@ -26,7 +26,7 @@ const aux = auxiliary.polls.find((p) => p.house === "Roy Morgan" && p.method ===
 assert.deepEqual({ alp: aux.alp, lnp: aux.lnp, grn: aux.grn }, { alp: 38.5, lnp: 41.5, grn: 13 }, "auxiliary export matches Morgan's 21 August Finding 4571, not the 20 August recontact set");
 assert.equal(aux.n, 1220);
 
-const saulwick1980 = canonical.cyclePolls["1980"].find((p) => p.firm === "Saulwick" && p.date === "1980-10-15");
+const saulwick1980 = canonical.cyclePolls["1980"].find((p) => p.firm === "Saulwick" && p.date === "1980-10-12");
 assert.ok(saulwick1980, "one Age Poll record is filed for 1980");
 assert.deepEqual({ alp: saulwick1980.alp, lnp: saulwick1980.lnp, dem: saulwick1980.dem, oth: saulwick1980.oth }, { alp: 49.6, lnp: 40.8, dem: 9, oth: 0.6 });
 assert.deepEqual({ alp: saulwick1980.tpp_alp, lnp: saulwick1980.tpp_lnp }, { alp: 54.2, lnp: 45.8 }, "retain The Age's printed 2PP; McNair's 53/47 is a different wave");
@@ -51,22 +51,22 @@ for (const row of changed.cyclePolls["2013"]) {
   if (row.firm === "ReachTEL" && row.date === "2013-09-05") row.oth = 12.6;
   if (row.firm === "AMR" && row.date === "2013-09-01") { row.tpp_alp = 48; row.tpp_lnp = 52; }
 }
-changed.cyclePolls["1980"] = changed.cyclePolls["1980"].filter((p) => !(p.firm === "Saulwick" && p.date === "1980-10-15") && p.firm !== "McNair Anderson");
+changed.cyclePolls["1980"] = changed.cyclePolls["1980"].filter((p) => !(p.firm === "Saulwick" && p.date === "1980-10-12") && p.firm !== "McNair Anderson");
 delete changed.cyclePollBases["1980|Saulwick"];
 delete changed.cyclePollBases["1980|McNair Anderson"];
 for (const p of auxChanged.polls) if (p.start === "2010-08-21" && p.house === "Roy Morgan" && p.method === "phone-live") Object.assign(p, { alp: 39, lnp: 42.5, grn: 11.5 });
 const repaired = applyHistoricalFinalCorrections(changed, auxChanged);
 assert.equal(repaired.length, 6, "four corrections plus the missing 1980 Age Poll and McNair Gallup");
 assert.equal(repaired.filter((c) => c.target === "1980-10-17|McNair Anderson").length, 1);
-assert.equal(repaired.filter((c) => c.target === "1980-10-15|Saulwick").length, 1);
+assert.equal(repaired.filter((c) => c.target === "1980-10-12|Saulwick").length, 1);
 assert.deepEqual(applyHistoricalFinalCorrections(canonical, auxiliary), [], "all final corrections, including the 1980 addition, are idempotent");
 const legacyN = structuredClone(canonical);
-const legacyRow = legacyN.cyclePolls["1980"].find((p) => p.firm === "Saulwick" && p.date === "1980-10-15");
+const legacyRow = legacyN.cyclePolls["1980"].find((p) => p.firm === "Saulwick" && p.date === "1980-10-12");
 legacyRow.n = legacyRow.sample;
 delete legacyRow.sample;
 const migrated = applyHistoricalFinalCorrections(legacyN, auxiliary);
 assert.equal(migrated.length, 1, "only the n/sample schema migration is needed on a one-time legacy row");
-assert.equal(migrated[0].target, "1980-10-15|Saulwick");
+assert.equal(migrated[0].target, "1980-10-12|Saulwick");
 assert.equal(legacyRow.sample, 2000);
 assert.equal(legacyRow.n, undefined);
 assert.deepEqual(applyHistoricalFinalCorrections(legacyN, auxiliary), [], "the schema migration is also idempotent");

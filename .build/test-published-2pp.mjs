@@ -15,7 +15,7 @@ const read = (f) => JSON.parse(fs.readFileSync(path.join(ROOT, f), "utf8"));
 const { cyclePolls } = read("data/polls.json"), terms = read(".build/newtracker/assets/cycle-source.json");
 
 /* ---- the store and what the site is given ---- */
-const PRINTED = ["1977 Saulwick 1977-11-27 48.6", "1977 Saulwick 1977-12-07 46", "1977 Morgan 1977-11-13 51", "1980 Saulwick 1980-09-28 57.4", "1980 Saulwick 1980-10-15 54.2",
+const PRINTED = ["1977 Saulwick 1977-11-27 48.6", "1977 Saulwick 1977-12-07 46", "1977 Morgan 1977-11-13 51", "1980 Saulwick 1980-09-28 57.4", "1980 Saulwick 1980-10-12 54.2",
   "1980 McNair Anderson 1980-10-05 53", "1980 McNair Anderson 1980-10-17 53", "1983 Saulwick 1981-05-03 55", "1984 Saulwick 1984-11-18 58", "1984 Saulwick 1984-11-25 58", "1984 Saulwick 1984-11-29 56.3"];
 const rows = Object.entries(cyclePolls).flatMap(([year, polls]) => polls.map((p, i) => ({ year, i, p })));
 const printed = rows.filter(({ p }) => p.tppPrinted);
