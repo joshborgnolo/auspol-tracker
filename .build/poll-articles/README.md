@@ -11,11 +11,13 @@ Newspapers.com. Not published: a second copy of the same article, and files we m
   doesn't say. File names are unique across all the folders, so code finds an article by name alone.
 - `addresses.json` gives each scan the address of the same article elsewhere: Trove, Google News, Newspapers.com, or
   NewsBank. That address is what a poll links to. `null` means we don't know of one.
-- `public.txt` names the published files, with the reason. The deploy copies those, and only those, to
-  `https://auspoltracker.com/poll-articles/<file name>`. If the site gains readers, the owner may ask for those links to
+- `public.txt` names the published files, with the reason. Those, and only those, are served from their own site,
+  `https://joshborgnolo.github.io/auspol-tracker-articles/<file name>` (the repo `joshborgnolo/auspol-tracker-articles`).
+  In this repo, write the address as `https://auspoltracker.com/poll-articles/<file name>`: the deploy swaps in the other
+  one, and the 404 page forwards old links. If the site gains readers, the owner may ask for those links to
   come off the polls, leaving the address only.
-- `.build/poll-articles-web/` holds a lighter copy of each heavy page scan, the same size in pixels. The site carries
-  that one; the scan here stays as it was saved. Pages publishes 1 GB at most, and the deploy stops at 950 MB.
+- `.build/poll-articles-web/` holds a lighter copy of each heavy page scan, the same size in pixels. Readers get
+  that one; the scan here stays as it was saved. Pages publishes 1 GB at most, for each site.
 - A poll that links to an article's address gets our copy beside it when the site is built (`withCopies` in
   `.build/poll-articles.mjs`). `data/saved-articles.csv`, on the downloads page, lists every one.
 
@@ -25,7 +27,9 @@ Newspapers.com. Not published: a second copy of the same article, and files we m
 2. Add its name to `addresses.json`, in alphabetical order, with the article's own address.
 3. Link the poll in `data/polls.json` to that address.
 4. Run `node .build/imports/publish-article-scans.mjs --apply`: it adds the file to `public.txt`, makes the lighter copy,
-   and updates the list. A link names itself: the paper, date and page from the file's name, then "(our copy)" or the
+   updates the list, and sends the file to the articles' site (`send-articles.mjs`). If the sending fails, the deploy
+   carries the file itself until it is sent. To take an article down, remove it from `public.txt` and its links, then run
+   `node .build/imports/send-articles.mjs --remove`. A link names itself: the paper, date and page from the file's name, then "(our copy)" or the
    archive's name (`.build/article-names.mjs`), so name the file `<Pollster>_<Paper>_<date>_page-<n>.pdf`.
 5. Run `npm test -- poll-articles stage-site ledger-links downloads`.
 

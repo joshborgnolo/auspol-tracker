@@ -82,10 +82,14 @@ const capturedPage = (href) => {
   const m = /^https?:\/\/web\.archive\.org\/web\/\d+[a-z_]*\/(.+)$/.exec(String(href).trim());
   return m ? (/^https?:/.test(m[1]) ? m[1] : "http://" + m[1]) : null;
 };
+/* our copies of newspaper pages are served from a site of their own. The repo writes their address as
+   auspoltracker.com/poll-articles/<file name>, and the deploy swaps in this one (stage-site.mjs) */
+export const SCANS = "https://joshborgnolo.github.io/auspol-tracker-articles/";
+const ourCopy = (href) => href.startsWith(SCANS) ? "https://auspoltracker.com/poll-articles/" + href.slice(SCANS.length) : href;
 /* one page, one key: the same article under http and https, with and without www, or as two NewsBank searches;
    a Roy Morgan finding and its print version */
 export function linkKey(href) {
-  const h = capturedPage(href) || String(href).trim();
+  const h = ourCopy(capturedPage(href) || String(href).trim());
   let m;
   if (/newsbank/.test(h) && (m = /[?&]docref=([^&]+)/.exec(h))) return "newsbank:" + decodeURIComponent(m[1]);
   if ((m = /trove\.nla\.gov\.au\/(?:newspaper|ndp\/del)\/article\/(\d+)/.exec(h))) return "trove:" + m[1];
@@ -112,7 +116,7 @@ function editionName(path) {
    keeper: whose site a borrowed document is on }.
    articles: newspaper pages by linkKey, "The Age, 8 October 1977, page 1" (poll-term-files.mjs) */
 export function linkName(href, articles = {}) {
-  const captured = capturedPage(href), page = (captured || String(href).trim()).replace(/:80\//, "/"), url = linkUrl(page);
+  const captured = capturedPage(href), page = ourCopy((captured || String(href).trim()).replace(/:80\//, "/")), url = linkUrl(page);
   if (!url) return { t: "Source" };
   const host = url.hostname.replace(/^www\./, ""), kept = captured ? " (archived copy)" : "",
     article = articles[linkKey(href)], ours = host === "auspoltracker.com",

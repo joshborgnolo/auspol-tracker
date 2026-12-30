@@ -4,7 +4,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { ledgerRows } from "./ledger-rows.mjs";
-import { ledgerLinks, linkKey, linkName } from "./shared/ledger-links.mjs";
+import { SCANS, ledgerLinks, linkKey, linkName } from "./shared/ledger-links.mjs";
 
 /* ---- the rule, a page at a time ---- */
 const articles = { "ours:Polls_Age_1977-10-08_page-1.pdf": "The Age, 8 October 1977, page 1", "nla:nla.obj-1335338114": "The Bulletin, 1 December 1973" };
@@ -18,7 +18,9 @@ for (const [href, says] of [
   ["https://auspoltracker.com/poll-articles/Polls_Age_1977-10-08_page-1.pdf", "The Age, 8 October 1977, page 1 (our copy)"],
   ["https://nla.gov.au/nla.obj-1335338114/view?sectionId=nla.obj-1335338114", "The Bulletin, 1 December 1973 (National Library of Australia)"],
   ["https://pyxispolling.com/api.php/images/document/1/NewspollMethodologyStatement4September2023byPyxis.pdf", "APC methodology"],
+  [SCANS + "Polls_Age_1977-10-08_page-1.pdf", "The Age, 8 October 1977, page 1 (our copy)"],
 ]) assert.equal(linkName(href, articles).t, says, href);
+assert.equal(linkKey(SCANS + "x.pdf"), linkKey("https://auspoltracker.com/poll-articles/x.pdf"), "a copy is one page at either address");
 
 const names = (links, more) => ledgerLinks(links, { articles, ...more }).map((l) => l.t);
 assert.deepEqual(names([

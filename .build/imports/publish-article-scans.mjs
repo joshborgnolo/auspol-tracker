@@ -6,6 +6,7 @@
      node .build/imports/publish-article-scans.mjs            say what it would do
      node .build/imports/publish-article-scans.mjs --apply    do it (needs Ghostscript for the lighter copies)
 
+   With --apply it also sends the new files to the scans site (send-articles.mjs).
    Safe to run again after a scan is added: it only adds what is missing. */
 import fs from "node:fs";
 import path from "node:path";
@@ -48,3 +49,4 @@ if (APPLY) {
 /* read afresh: public.txt has just grown */
 if (APPLY) await run(process.execPath, ["-e", 'import("./.build/article-names.mjs").then((m) => require("node:fs").writeFileSync("data/saved-articles.csv", m.savedArticlesCsv()))']);
 console.log(JSON.stringify({ applied: APPLY, published: added.length, heavy: heavy.length, lighter: made, leftAsSaved: slow, savedMB: Math.round(saved / 1048576) }));
+if (APPLY) await import("./send-articles.mjs");

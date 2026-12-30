@@ -6,8 +6,8 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { execFileSync, spawnSync } from "node:child_process";
-import { SHIPS, addPublicArticles, brokenLinks, listFiles, plan } from "./stage-site.mjs";
-import { articleFiles, publicArticles, SCAN } from "./poll-articles.mjs";
+import { SHIPS, addPublicArticles, brokenLinks, listFiles, plan, pointAtScans } from "./stage-site.mjs";
+import { articleFiles, blobId, parseList, publicArticles, SCAN, SCANS } from "./poll-articles.mjs";
 
 const ROOT = path.resolve(import.meta.dirname, ".."), CLI = path.join(import.meta.dirname, "stage-site.mjs");
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), "stage-site-")), small = fs.mkdtempSync(path.join(os.tmpdir(), "stage-source-"));
@@ -43,7 +43,17 @@ try {
   src(".build/poll-articles/Newspoll articles/A.pdf", "a"); src(".build/poll-articles/Newspoll articles/B.pdf", "b");
   src(".build/poll-articles/public.txt", "A.pdf  # the only source\n");
   const mini = path.join(small, "stage");
-  assert.deepEqual(addPublicArticles(mini, small), ["A.pdf"]); assert.deepEqual(listFiles(mini), ["poll-articles/A.pdf"], "only the named scan is copied in");
+  assert.deepEqual(addPublicArticles(mini, small).added, ["A.pdf"]); assert.deepEqual(listFiles(mini), ["poll-articles/A.pdf"], "only the named scan is copied in");
+  /* an article on the scans site is linked there and not shipped; one it lacks, or holds in another version, still ships */
+  src(".build/poll-articles/public.txt", "A.pdf\nB.pdf\n");
+  const two = path.join(small, "stage2"), list = parseList(`${blobId(Buffer.from("a"))} A.pdf\n${blobId(Buffer.from("old"))} B.pdf\n`);
+  assert.equal(blobId(Buffer.from("a")), "2e65efe2a145dda7ee51d1741299f848e5bf752e", "git's own fingerprint");
+  const split = addPublicArticles(two, small, list);
+  assert.deepEqual([split.added, [...split.sent]], [["B.pdf"], ["A.pdf"]]); assert.deepEqual(listFiles(two), ["poll-articles/B.pdf"]);
+  const page = (base) => `<a href="${base}A.pdf">a</a> see ${base}A.pdf. {"u":"${base.replaceAll("/", "\\/")}A.pdf"}`, home = "https://auspoltracker.com/poll-articles/", kept = `<a href="${home}B.pdf">b</a> f("${home}"+n)`;
+  fs.writeFileSync(path.join(two, "index.html"), page(home) + kept);
+  assert.equal(pointAtScans(two, split.sent), 3);
+  assert.equal(fs.readFileSync(path.join(two, "index.html"), "utf8"), page(SCANS) + kept);
   src(".build/poll-articles/public.txt", "Gone.pdf  # a typo\n");
   assert.throws(() => addPublicArticles(mini, small), /Gone\.pdf/, "a public scan that isn't in the folders fails the deploy");
 
@@ -66,5 +76,7 @@ const app = fs.readFileSync(path.join(ROOT, "map/map.js"), "utf8");
 assert.ok(/if \(\w+\.handbook\) \w+\.geoHi = \w+\.geo;/.test(app), "map.js draws a Handbook frame's lo outline at every zoom, so its hi file is never fetched");
 const flow = fs.readFileSync(path.join(ROOT, ".github/workflows/pages-deploy.yml"), "utf8");
 assert.ok(flow.indexOf("rsync -a") < flow.indexOf("stage-site.mjs pagesite") && flow.indexOf("stage-site.mjs pagesite") < flow.search(/test "\$mb" -lt \d+/), "pages-deploy prunes the stage before it weighs it");
+assert.ok(flow.includes(`${SCANS}files.txt`), "the deploy reads the scans site's own list");
+assert.ok(fs.readFileSync(path.join(ROOT, "404.html"), "utf8").includes(`location.replace('${SCANS}'+location.pathname.slice(15)`), "an old link to a scan follows it");
 assert.ok(flow.includes("--exclude=/.build"), "nothing under .build ships");
 console.log("PASS: stage-site – saved scans, unlinked receipts and duplicate outlines stay out of the deploy, linked files stay in, a cut link fails it");

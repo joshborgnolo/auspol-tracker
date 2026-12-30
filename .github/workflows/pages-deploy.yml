@@ -61,10 +61,15 @@ jobs:
             --exclude=/data/resolve-political-monitor.csv \
             ./ pagesite/
       # any scan or article PDF outside its place, evidence text no page links
-      # to, and the map's duplicate files; adds the few scans in
-      # .build/poll-articles/public.txt (stage-site.mjs)
+      # to, and the map's duplicate files. Links to saved articles go to their own
+      # Pages site (joshborgnolo/auspol-tracker-articles), whose live list of files is
+      # read here; an article missing from it ships with this site (stage-site.mjs)
       - name: Leave out what nothing links to
-        run: node .build/stage-site.mjs pagesite
+        run: |
+          curl -fsS --retry 5 --retry-all-errors --max-time 60 -o "$RUNNER_TEMP/scans.txt" \
+            "https://joshborgnolo.github.io/auspol-tracker-articles/files.txt?run=$GITHUB_RUN_ID" \
+            || echo "::warning::the scans site's list could not be read: this deploy carries every saved article"
+          node .build/stage-site.mjs pagesite --scans="$RUNNER_TEMP/scans.txt"
       - name: Size gate (Pages publishes 1 GB max)
         run: |
           mb=$(du -sm pagesite | cut -f1)

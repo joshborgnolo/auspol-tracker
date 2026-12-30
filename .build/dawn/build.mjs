@@ -45,6 +45,7 @@ import { ensureGoogleTag } from "../google-tag.mjs";
 import { steady } from "../steady-json.mjs";
 import { pollTermFiles } from "./poll-term-files.mjs";
 import { referencedAssets } from "../asset-refs.mjs";
+import { SCANS } from "../shared/ledger-links.mjs";
 import { DIRECTION_HOUSE_NOTES, TRUST_HOUSE_NOTES } from "../shared/mood-questions.mjs";
 import { CYC_EVENTS } from "../shared/past-events.mjs";
 import { pollScope } from "../cycle-scope.mjs";
@@ -751,7 +752,8 @@ menuThemeSwitch(document.getElementById("menu"));})();
     .replace("/*{{SHARED:sky}}*/", () => sharedBlock(base, "sky"))
     .replace("/*{{SHARED:nav}}*/", () => sharedBlock(base, "nav"))
     .replace("/*{{STARS}}*/", () => fs.readFileSync(path.join(HERE, "stars.js"), "utf8").trim())
-    .replace(/\{\{FONT\}\}/g, "/assets/fonts/" + font);
+    .replace(/\{\{FONT\}\}/g, "/assets/fonts/" + font)
+    .replace("{{SCANS}}", SCANS);
   const left404 = notFound.match(/\{\{[A-Za-z]+\}\}/);
   if (left404) throw new Error("dawn: template-404.html placeholder left unfilled: " + left404[0]);
   write(notFoundFile, notFound, ensureGoogleTag(notFound));

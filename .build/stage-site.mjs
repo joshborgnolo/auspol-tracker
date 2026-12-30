@@ -2,15 +2,18 @@
    staged copy itself (pages-deploy.yml, after its rsync):
 
      node .build/stage-site.mjs pagesite           prune the stage, then check it
+     node .build/stage-site.mjs pagesite --scans=files.txt    the same, given the scans site's list
      node .build/stage-site.mjs <dir> --dry-run    say what it would drop
 
    By 25 Dec 2026 newspaper scans had carried the published set to 914 MB of the
    deploy's 900. They now live in .build/poll-articles/, which never ships whole, and
    this step does four things:
 
-     1. copies in the original articles, the ones named in
-        .build/poll-articles/public.txt, as /poll-articles/<file name>: the lighter
-        copy in .build/poll-articles-web/ where a heavy page scan has one;
+     1. points each link to an original article (the ones named in
+        .build/poll-articles/public.txt) at the scans site, which holds them
+        (imports/send-articles.mjs). An article that site doesn't list yet, or lists
+        in another version, is copied in as /poll-articles/<file name>, so a link
+        works whether or not anyone remembered to send it;
      2. drops any other scan: a PDF or picture outside the folders in SHIPS is a
         scan filed in the wrong place, and is never published by accident;
      3. drops the receipts and notes under data/historical-polls/ that no published
@@ -27,7 +30,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { ARTICLES, PUBLIC_DIR, SCAN, WEB_COPIES, parsePublic } from "./poll-articles.mjs";
+import { ARTICLES, PUBLIC_DIR, SCAN, SCANS, WEB_COPIES, blobId, parseList, parsePublic } from "./poll-articles.mjs";
 
 export const EVIDENCE = /^data\/historical-polls\/.+$/;
 /* the only places a PDF or picture ships from */
@@ -67,18 +70,42 @@ export function mentions(dir, files) {
   return { names, links };
 }
 
-/* the published articles, from .build into the stage */
-export function addPublicArticles(dir, source) {
+/* the published articles' files, by name: the lighter copy of a heavy scan where there is one */
+export function publicFiles(source) {
   const home = path.join(source, ARTICLES), names = parsePublic(fs.readFileSync(path.join(home, "public.txt"), "utf8")).map((r) => r.name);
   const held = new Map(listFiles(home).map((f) => [path.posix.basename(f), path.join(home, f)]));
   const lost = names.filter((n) => !held.has(n));
   if (lost.length) throw new Error(`${ARTICLES}/public.txt names ${lost.length} files that aren't in its folders: ${lost.slice(0, 5).join(", ")}`);
-  fs.mkdirSync(path.join(dir, PUBLIC_DIR), { recursive: true });
-  for (const n of names) {
-    const light = path.join(source, WEB_COPIES, n);
-    fs.copyFileSync(fs.existsSync(light) ? light : held.get(n), path.join(dir, PUBLIC_DIR, n));
+  return new Map(names.map((n) => { const light = path.join(source, WEB_COPIES, n); return [n, fs.existsSync(light) ? light : held.get(n)]; }));
+}
+/* the articles the scans site lacks, from .build into the stage. `listed`: its files.txt, name -> fingerprint */
+export function addPublicArticles(dir, source, listed = new Map()) {
+  const added = [], sent = new Set();
+  for (const [n, file] of publicFiles(source)) {
+    if (listed.has(n) && listed.get(n) === blobId(fs.readFileSync(file))) { sent.add(n); continue; }
+    fs.mkdirSync(path.join(dir, PUBLIC_DIR), { recursive: true });
+    fs.copyFileSync(file, path.join(dir, PUBLIC_DIR, n));
+    added.push(n);
   }
-  return names;
+  return { added, sent };
+}
+/* every link to an article the scans site holds, pointed there: plain, or with a script's escaped slashes */
+const OURS = /https:(\\?\/)\1auspoltracker\.com\1poll-articles\1([A-Za-z0-9_.~+%-]+)/g;
+export function pointAtScans(dir, sent, files = listFiles(dir)) {
+  let links = 0;
+  if (sent.size) for (const f of files) {
+    if (f.startsWith("map/data/") || !TEXT.test(f)) continue;
+    const text = fs.readFileSync(path.join(dir, f), "utf8");
+    if (!text.includes("poll-articles")) continue;
+    const to = text.replace(OURS, (all, slash, name) => {
+      const bare = name.replace(/\.+$/, "");
+      if (!sent.has(decode(bare))) return all;
+      links++;
+      return SCANS.replaceAll("/", () => slash) + name;
+    });
+    if (to !== text) fs.writeFileSync(path.join(dir, f), to);
+  }
+  return links;
 }
 
 /* what to drop, each with its size */
@@ -112,7 +139,10 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   if (!dry && path.resolve(dir) === source) { console.error("refusing to prune the repo itself: stage a copy first"); process.exit(1); }
   const mb = (rows) => (rows.reduce((s, r) => s + r.bytes, 0) / 1048576).toFixed(0) + " MB";
   if (!dry) {
-    const added = addPublicArticles(dir, source);
+    const list = process.argv.find((a) => a.startsWith("--scans="))?.slice(8), listed = list && fs.existsSync(list) ? parseList(fs.readFileSync(list, "utf8")) : new Map();
+    const { added, sent } = addPublicArticles(dir, source, listed);
+    console.log(`pointed ${pointAtScans(dir, sent)} links at the ${sent.size} articles on ${SCANS}`);
+    if (list && added.length) console.log(`::warning::${added.length} saved articles aren't on ${SCANS} as they are here, so this deploy carries them. Send them: node .build/imports/send-articles.mjs`);
     console.log(`added ${added.length} saved articles (${mb(added.map((n) => ({ bytes: fs.statSync(path.join(dir, PUBLIC_DIR, n)).size })))})`);
   }
   const { unlinked, strays, twins } = plan(dir);

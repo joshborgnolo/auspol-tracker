@@ -5,14 +5,15 @@
    folder a pollster or archive. A poll links to the article's own address (Trove,
    Google News, Newspapers.com, NewsBank), kept in addresses.json by file name, and to
    our copy. Every original article is published, one copy each: public.txt names them,
-   and the deploy copies those to /poll-articles/<file name> (stage-site.mjs). What isn't:
+   written here as /poll-articles/<file name>. They are served from a site of their own, SCANS
+   (imports/send-articles.mjs), and the deploy swaps in that address (stage-site.mjs). What isn't:
    second copies, and files we made ourselves from an article's words.
    How to add one: .build/poll-articles/README.md. */
 import fs from "node:fs";
 import path from "node:path";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
-import { linkKey } from "./shared/ledger-links.mjs";
+import { SCANS, linkKey } from "./shared/ledger-links.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 export const ARTICLES = ".build/poll-articles";
@@ -20,6 +21,11 @@ export const ARTICLES = ".build/poll-articles";
 export const WEB_COPIES = ".build/poll-articles-web";
 export const SITE = "https://auspoltracker.com/", PUBLIC_DIR = "poll-articles";
 export const SCAN = /\.(?:pdf|jpe?g|png\d?|webp|gif|tiff?)$/i;
+
+export { SCANS };
+/* git's own fingerprint of a file, which the scans site lists beside each name in files.txt */
+export const blobId = (bytes) => createHash("sha1").update(`blob ${bytes.length}\0`).update(bytes).digest("hex");
+export const parseList = (text) => new Map(String(text).split("\n").map((l) => /^([0-9a-f]{40}) (\S+)$/.exec(l)).filter(Boolean).map((m) => [m[2], m[1]]));
 
 export function parsePublic(text) {
   return text.split("\n").map((line) => {
