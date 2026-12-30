@@ -44,7 +44,7 @@ try {
         const signErrors = crossZero.filter(({ explicitPositive }) => !explicitPositive);
         assert.deepEqual(signErrors, [], `${width}px Demographics: cross-zero ranges sign their positive upper bound`);
       }
-      const centred = ["primary", "seats", "demographics"].includes(facet);
+      const centred = ["primary", "seats", "demographics", "direction"].includes(facet);
       const notes = await page.$$eval("#list .poll td.value em, #list .poll td.value .lab, #list .poll td.basis > .readout > em", els =>
         els.filter(el => el.getClientRects().length).map(el => {
           const cell = el.closest("td"), wrapped = el.closest(".readout");
@@ -68,7 +68,7 @@ try {
         assert.equal(mismatches.length, 0, `${width}px ${facet}: each annotation shares its figure's centre axis (${JSON.stringify(mismatches.slice(0, 3))})`);
       } else {
         /* on big screens a margin sits centred under its rating, and a preferred-PM note ends under its right-set figures (owner, 29 Dec 2026) */
-        const expected = note => width <= 1024 ? "left" : ["leaders", "direction"].includes(facet) && note.grouped && /^±/.test(note.text) ? "center" : facet === "leaders" && !note.grouped ? "right" : "left";
+        const expected = note => width <= 1024 ? "left" : facet === "leaders" && note.grouped && /^±/.test(note.text) ? "center" : facet === "leaders" && !note.grouped ? "right" : "left";
         const wrong = notes.filter(note => note.align !== expected(note));
         assert.equal(wrong.length, 0, `${width}px ${facet}: annotations match the compact and desktop-readout layouts (${JSON.stringify(wrong.slice(0, 3))})`);
       }
