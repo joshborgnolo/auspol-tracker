@@ -196,6 +196,8 @@ try {
   const taggedFinal = await page.$$eval("#list tr.poll", (els) => els.filter((el) => el.querySelector(".fin")).map((el) => el.dataset.poll).sort());
   assert.deepEqual(finalPolls, taggedFinal, "every poll returned by final carries the final-poll badge");
   assert.equal(await page.$$eval("#list .ref-row", (els) => els.length), 1, "the election result stays beside them");
+  assert.equal(await page.$eval("#list .ref-ledger h2", (el) => el.textContent), "Election result", "a single term keeps the unnumbered heading");
+  assert.equal(await page.$eval("#list .ref-ledger .month-title span", (el) => el.textContent), "2025 federal election, held 3 May", "and its existing subtitle");
   await page.select("#cycle", "all");
   await search("");
   await page.waitForFunction(() => !document.querySelector("#list").textContent.includes("Loading historical"));
@@ -205,6 +207,9 @@ try {
   assert.equal(await page.$$eval("#list .ref-row", (els) => els.length), electionCount, "all terms places every election result in the table");
   const detailIds = await page.$$eval("#list tr.extra[id]", (els) => els.map((el) => el.id));
   assert.equal(new Set(detailIds).size, detailIds.length, "every election detail target is unique");
+  const electionHeadings = await page.$$eval("#list .ref-ledger", (els) => els.map((el) => ({ term: el.querySelector(".ref-row").dataset.election, title: el.querySelector("h2").textContent, subtitle: el.querySelector(".month-title span").textContent })));
+  assert(electionHeadings.every((h) => h.title === `${electionRefs[h.term].year} election result` && /^Federal election held \d/.test(h.subtitle) && !h.subtitle.includes(",")), "all-terms headings name the election and omit the subtitle comma");
+  assert(electionHeadings.some((h) => h.term === "2022" && h.title === "2025 election result" && h.subtitle === "Federal election held 3 May"), "the 2025 result is labelled in words, not by the term's opening year");
   const refOrder = await page.$$eval("#list .ref-row", (els) => els.map((el) => el.dataset.election));
   const chronological = Object.entries(electionRefs).sort((a, b) => a[1].date.localeCompare(b[1].date)).map(([key]) => key);
   assert(refOrder.join() === chronological.join() || refOrder.join() === chronological.slice().reverse().join(), "results keep their chronological order");
