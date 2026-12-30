@@ -1415,21 +1415,27 @@ const MISSING=[
   {names:['primary source'],test:p=>!(p.links||[]).some(l=>l?.href&&['release','cite','archive'].includes(l.k))},
 ];
 const MISSING_BY_NAME=new Map(MISSING.flatMap(field=>field.names.map(name=>[name,field])));
-/* the query's missing-field phrases, the longest name first ("unknown sample size"), and the words left over. `denied`
-   is a "no ..." phrase that no record can answer, and the query to offer instead. */
+/* the query's missing-field phrases, in either order ("null undecided", "undecided null", "client not stated"), and the
+   words left over. Where a word could go with the field on either side of it, the reading that leaves the fewest words
+   over wins, then the one with the field last: "sample unknown client" asks about the client. "No" only comes first.
+   `denied` is a "no ..." phrase that no record can answer, and the query to offer instead. */
 function readQuery(terms){
-  const tests=[],rest=[];let denied=null;
-  for(let i=0;i<terms.length;i++){
-    let size=0,field;
-    if(/^(null|unknown|unreported|no)$/.test(terms[i]))
-      for(size=3;size&&!(field=i+size<terms.length&&MISSING_BY_NAME.get(terms.slice(i+1,i+1+size).join(' ')));)size--;
-    if(!field){rest.push(terms[i]);continue}
-    if(terms[i]!=='no')tests.push(terms[i]==='null'&&field.stored||field.test);
-    else if(field.none)tests.push(field.none);
-    else{tests.push(()=>false);denied??={name:field.names[0],query:terms.map((term,at)=>at===i?'unknown':term).join(' ')}}
-    i+=size;
+  const fieldAt=(i,size)=>i+size<=terms.length?MISSING_BY_NAME.get(terms.slice(i,i+size).join(' ')):null,
+    blankAt=i=>/^(null|unknown|unreported)$/.test(terms[i]||'')?1:terms[i]==='not'&&/^(stated|reported)$/.test(terms[i+1]||'')?2:0;
+  const after=[];after[terms.length]={rest:[],found:[]};
+  for(let i=terms.length-1;i>=0;i--){
+    let best=null;
+    const take=(field,word,end)=>{const then=after[end];
+      if(!best||then.rest.length<best.rest.length)best={rest:then.rest,found:[{field,word,at:i},...then.found]}};
+    for(let size=3;size;size--){const field=/^(null|unknown|unreported|no)$/.test(terms[i])&&fieldAt(i+1,size);if(field)take(field,terms[i],i+1+size)}
+    for(let size=3;size;size--){const field=fieldAt(i,size),blank=field&&blankAt(i+size);if(blank)take(field,terms[i+size],i+size+blank)}
+    const skip=after[i+1];
+    if(!best||skip.rest.length+1<best.rest.length)best={rest:[terms[i],...skip.rest],found:skip.found};
+    after[i]=best;
   }
-  return {tests,rest,denied};
+  const {rest,found}=after[0],denied=found.find(({field,word})=>word==='no'&&!field.none);
+  return {rest,tests:found.map(({field,word})=>word==='no'?field.none||(()=>false):word==='null'&&field.stored||field.test),
+    denied:denied?{name:denied.field.names[0],query:terms.map((term,i)=>i===denied.at?'unknown':term).join(' ')}:null};
 }
 const searched=(rows,terms)=>{
   const {tests,rest}=readQuery(terms);

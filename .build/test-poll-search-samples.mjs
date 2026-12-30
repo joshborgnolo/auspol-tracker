@@ -96,7 +96,12 @@ assert.deepEqual(Object.keys(blanks).sort(), Array.from(vm.runInContext("[...MIS
 const OUTLET = /^(outlet|publi(sher|cation( outlet)?|shing outlet))$/;
 for (const [field, keys] of Object.entries(blanks)) for (const prefix of ["unknown", "unreported", "null"])
   assert.deepEqual(find(`${prefix} ${field}`, rows), prefix === "null" && OUTLET.test(field) ? rows.filter((p) => !["own-guardian", "nine"].includes(p.k)).map((p) => p.k) : keys, `"${prefix} ${field}"`);
+// the words the other way round find the same polls (owner's call, 30 Dec 2026)
+for (const field of Object.keys(blanks)) for (const word of ["unknown", "unreported", "null", "not stated", "not reported"])
+  assert.deepEqual(find(`${field} ${word}`, rows), find(`${word === "null" ? word : "unknown"} ${field}`, rows), `"${field} ${word}"`);
 for (const [q, keys] of Object.entries({
+  "newspoll undecided null": ["blank"], "undecided null newspoll": ["blank"], "sample unknown client": [], "undecided null client unknown": ["blank"],
+  "unknown client unreported sample": ["blank"], "client unknown sample unreported": ["blank"], "outlet null no client": ["own"], "client no": [],
   "no client": ["own", "own-guardian"], "no undecided": ["forced"],
   "no client guardian": ["own-guardian"], "guardian no client": ["own-guardian"], "essential no client 2026": ["own", "own-guardian"], "no client 1998": [],
   "newspoll unknown sample": ["blank"], "Unknown Sample Newspoll": ["blank"], "yougov unknown sample": ["usual-n"],
@@ -173,6 +178,7 @@ try {
   assert(in2025.length > 0 && in2025.every((k) => expectedNoClient.includes(k)), "a year narrows it too");
   assert.equal(await page.$eval("#cycle", (el) => el.value), "current", "and stays in this term");
   assert.deepEqual(await search("null undecided"), D.polls.filter((p) => hasPrimary(p) && !(p.b === "F" || p.u?.label === "not allowed") && p.u?.v == null).map((p) => p.k).sort(), "null undecided leaves out forced-choice polls");
+  assert.deepEqual(await search("undecided null"), await search("null undecided"), "in either order");
   assert.deepEqual(await search("null outlet"), D.polls.filter((p) => hasPrimary(p) && p.o == null).map((p) => p.k).sort(), "null outlet is every poll with none stored");
   const unknownOutlet = await search("unknown outlet");
   assert(!unknownOutlet.some((k) => expectedNoClient.includes(k)), "a poll its pollster published has a known publisher");
