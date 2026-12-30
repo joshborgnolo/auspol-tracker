@@ -18,7 +18,7 @@
 
 import { readFileSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { FLOW_LEF, impliedLefAlp2pp } from "./flows.mjs";
+import { FLOW_ERAS, FLOW_LEF, impliedEraAlp2pp, impliedLefAlp2pp, tppIsOurs } from "./flows.mjs";
 import { outOfNationalScope } from "../cycle-scope.mjs";
 
 let fails = 0;
@@ -96,7 +96,7 @@ const replayCycle = (src) => {
     .map(([firm, p]) => {
       const primaryOnly = p.primaryOnly === true && p.tpp_alp == null;
       const alp = primaryOnly ? null : share2pp(p);
-      const imp = primaryOnly ? null : (p.tppEra != null ? alp : impliedLefAlp2pp(t, p));
+      const imp = primaryOnly ? null : tppIsOurs(p) ? alp : p.tppEra != null ? impliedEraAlp2pp(FLOW_ERAS[p.tppEra], p) : impliedLefAlp2pp(t, p);
       return { firm, date: p.date, alp, errRaw: alp == null ? null : alp - e.tpp_alp, imp, primaryOnly };
     });
   if (!raw.length) return null;
@@ -174,11 +174,11 @@ for (const c of A.cycles) {
   for (const c of eraCycles)
     for (const h of c.houses) {
       const raw = (cyclePolls[c.year] || []).find((p) => accCanon(p.firm) === h.firm && p.date === h.date);
-      if (raw && raw.tppEra == null && raw.tpp_alp != null) {
+      if (raw && !tppIsOurs(raw) && raw.tpp_alp != null) {
         /* a pre-1993 row that carries the house's PRINTED 2PP (1990 Saulwick,
-           SMH 24 Mar 1990) is scored like any later house: published = what it
+           SMH 24 Mar 1990; Saulwick and McNair Anderson, 1977–84) is scored like any later house: published = what it
            printed, implied = its primaries through the term's flow table */
-        const imp = impliedLefAlp2pp(lefFor(Number(c.year)), raw);
+        const imp = raw.tppEra != null ? impliedEraAlp2pp(FLOW_ERAS[raw.tppEra], raw) : impliedLefAlp2pp(lefFor(Number(c.year)), raw);
         if (imp == null || h.alp2ppImp !== r1(imp) || h.alp2pp !== r1(share2pp(raw)))
           printedDrift.push(`${c.year} ${h.firm}: pub ${h.alp2pp} imp ${h.alp2ppImp} vs flows ${imp}`);
         continue;

@@ -192,7 +192,7 @@ html:has(.sheet[open]){overflow:hidden}
   <div class="in">
       <dl class="what">
         <dt>Voting intention polls</dt>
-        <dd>Labor, Coalition, Greens, One Nation and others, with two-party preferred where published. Polls from this term, the 2004&ndash;2025 history, and every past cycle back to 1943.
+        <dd>Labor, Coalition, Greens, One Nation and others, with two-party preferred where the pollster published it, and the site&rsquo;s own figure where polls before July 1987 did not. Polls from this term, the 2004&ndash;2025 history, and every past cycle back to 1943.
           <div class="fl">auspol_voting_intention.csv</div></dd>
         <dt>Voting intention model</dt>
         <dd>The site&rsquo;s primary-vote and two-party-preferred estimates for every modelled term since 1940, with 95% credible intervals. Weekly for this term, monthly for past terms.
@@ -220,6 +220,7 @@ html:has(.sheet[open]){overflow:hidden}
         <li>From July 1973 two polls used the Gallup name: McNair Anderson&rsquo;s, for the newspapers that owned the original, and Roy Morgan&rsquo;s, in The Bulletin. By convention, <em>house</em> calls only McNair Anderson&rsquo;s Gallup. Roy Morgan&rsquo;s was printed as the Morgan Gallup Poll until April 1992.</li>
         <li>From June 1996 to October 1998 Roy Morgan ran telephone and face-to-face polls side by side. The vote file&rsquo;s <em>method</em> column says how each was taken.</li>
         <li>The base codes are D (decided only), D+L (leaners included, remaining undecided set aside), A (undecided kept), F (forced choice) and R (the pollster&rsquo;s own redistribution). <em>base_basis</em> says whether the base is stated for that poll, bracketed by the pollster&rsquo;s adjacent releases, taken from the pollster&rsquo;s usual practice (<em>house</em>), or taken from the compiled poll history (<em>compiled</em>).</li>
+        <li><em>tpp_alp</em> and <em>tpp_lnp</em> are the pollster&rsquo;s published figures. Few polls before July 1987 published any: for the rest, <em>tpp_alp_implied</em> is Labor&rsquo;s share as the site works it out, from the poll&rsquo;s primary votes and the preference flows at the election before it.</li>
         <li>Essential reports a two-party preferred that includes undecided voters, so its two figures add to less than 100.</li>
         <li>The leadership file is long: one row per leader per poll per measure, with approve and disapprove shares where the pollster published them.</li>
         <li>How each figure is built is in <a href="/info/">Info</a>, and where the data comes from is in <a href="/provenance/">Provenance</a>.</li>
@@ -523,9 +524,10 @@ for(const open of $$('[aria-haspopup="dialog"]')){
           P.cyclePolls[y].forEach(function (p) {
             var detail = finals[y + "|" + finalHouse(p.firm) + "|" + p.date];
             var twin = historyFor(history, p.firm, p.date) || near.get(p);
+            var ours = p.tppEra != null && !p.tppPrinted;   // worked out here from the primary votes, never published (flows.mjs)
             var r = withMetadata({ series: "past cycle", cycle: y, end: p.date, start: p.dateStart, house: p.firm, date_approx: p.dateApprox,
               sample: p.sample, sample_effective: p.sampleEff, alp: p.alp, lnp: p.lnp, grn: p.grn, onp: p.onp, dem: p.dem, dlp: p.dlp, oth: p.oth,
-              tpp_alp: p.tpp_alp, tpp_lnp: p.tpp_lnp, sampled_only: scopeOf(p), source_url: p.releaseUrl }, detail && detail.method, detail,
+              tpp_alp: ours ? null : p.tpp_alp, tpp_lnp: ours ? null : p.tpp_lnp, tpp_alp_implied: ours ? p.tpp_alp : null, sampled_only: scopeOf(p), source_url: p.releaseUrl }, detail && detail.method, detail,
               twin);
             if (r.sample == null && /Nielsen$/.test(p.firm)) r.sample = sheet[p.date + "|" + p.alp];
             ownStatement(withResearch(fromTwin(r, twin && filled.get(twin)), facts, rules, electionDays), p.firm, twin || p);
@@ -539,7 +541,7 @@ for(const open of $$('[aria-haspopup="dialog"]')){
         rows.sort(byDate);
         return toCSV(["series", "cycle", "start", "end", "date_approx", "published", "house", "client", "client_basis", "outlet", "outlet_basis", "method", "survey_mode", "survey_mode_basis",
           "sampling_method", "sampling_method_basis", "weighting", "weighting_basis", "method_url", "sampled_only", "sample", "sample_effective", "base", "base_basis",
-          "alp", "lnp", "grn", "onp", "dem", "dlp", "ind", "oth", "undecided", "tpp_alp", "tpp_lnp", "election_result", "source_url"], rows);
+          "alp", "lnp", "grn", "onp", "dem", "dlp", "ind", "oth", "undecided", "tpp_alp", "tpp_lnp", "tpp_alp_implied", "election_result", "source_url"], rows);
       });
     } },
     model: { name: "auspol_voting_intention_model.csv", build: function () {

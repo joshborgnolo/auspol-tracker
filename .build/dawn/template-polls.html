@@ -711,6 +711,7 @@ function mapHistory(source,cycle){
         p:{alp:p.alp,lnp:p.lnp,grn:p.grn,onp:p.onp,oth:p.oth,...(p.dem==null?{}:{dem:p.dem}),...(p.dlp==null?{}:{dlp:p.dlp})},
         u:p.undShown||null,
         i:p.imp_alp??null,t:plus?(p.tppRb?p.tppRb[0]:Math.round(p.tpp_alp/(p.tpp_alp+p.tpp_lnp)*1000)/10):(p.tpp_alp??null),...(plus?{tr:[p.tpp_alp,p.tpp_lnp],...(p.firm==='Essential'?{}:{trn:'2PP (undecided kept in)'})}:{}),y:null,
+        ...(p.imp_alp!=null?{flowYear:cycleYear}:{}),   // the election that opened the term: its flows, not this term's
         ...((lean.lnp||lean.imp)?{yd:{lnp:lean.lnp,imp:lean.imp}}:{}),
         start:p.dateStart||null,historyNote:[p.sampleEffNote,p.sourceNote||((src.notes||{})[p.firm]||null)].filter(Boolean).join(' '),cycle:cycleYear,
         ...(p.noAggWhy?{na:p.noAggWhy}:{}),...(p.scope?{sc:p.scope}:{}),...(fin?{fin:1}:{})});
@@ -1794,8 +1795,8 @@ function noteText(rows){
   ]:[
     'Historical rows keep the fieldwork, samples and source links their record carries.',
     said&&said+'.',
-    tpp&&(pub?'Under a published 2PP, an implied figure reads':'An implied 2PP reads')+' the poll’s primary votes through the preference flows counted at the election that opened its term, not today’s flows'+(!pub&&rows.some(p=>p.cycle&&p.flowYear)?'; the AES, asked after an election, uses that election’s':'')+'.',
-    tpp&&'A poll’s lean is measured against the other houses polling around it within its term; a house’s lean is measured within that term too, never borrowed from today’s series.',
+    tpp&&rows.length&&(pub?'Under a published 2PP, an implied figure reads':'An implied 2PP reads')+' the poll’s primary votes through the preference flows counted at the election that opened its term, not today’s flows'+(!pub&&rows.some(p=>p.cycle&&p.flowYear&&p.flowYear!==p.cycle)?'; the AES, asked after an election, uses that election’s':'')+'.',
+    tpp&&rows.length&&'A poll’s lean is measured against the other houses polling around it within its term; a house’s lean is measured within that term too, never borrowed from today’s series.',
     'No consideration option is shown where the record has no consideration figures.',
   ]).filter(Boolean).join(' ')};
 }
@@ -1888,6 +1889,8 @@ let started=false;   // the page's first table goes in whole, so a reload can go
 const LOADING='<p class="empty loading">Loading historical polls…</p>',LOADING_NOW='<p class="empty loading">Loading polls…</p>',RETRY='<p class="empty loading">The historical polls did not load. <button type="button" class="vote-flip" id="history-retry">Try again</button></p>';
 /* a term picked while the search still names a year outside it */
 const ELSEWHERE='<p class="empty">No matches in this term. <button type="button" class="vote-flip" id="search-all">Search all terms</button></p>';
+/* before July 1987 few pollsters published a two-party figure, so a term can have none to list */
+const UNPUBLISHED='<p class="empty">No published two-party figures are on file for this term. <button type="button" class="vote-flip" id="show-implied">Show implied 2PP</button></p>';
 let drawing=null;   // the tables still to go in, while there are some
 let farAll=[];const shut=new Set();   // the months past the first screens, and those of them still shut
 function stopDrawing(){clearTimeout(drawing?.timer);clearTimeout(opening);drawing=null}
@@ -1903,8 +1906,9 @@ function drawTables(head,tables,long,waiting,forward){
   list.textContent='';if(long)list.setAttribute('aria-busy','true');else list.removeAttribute('aria-busy');
   document.body.dataset.f=F;document.body.style.setProperty('--partyN',ORDER.length);
   if(!long){
-    list.innerHTML=head+(tables.map(html).join('')||(missing?'':denied?`<p class="empty">No poll is recorded as having no ${denied.name}. <button type="button" class="vote-flip" id="search-unknown">Search “unknown ${denied.name}”</button></p>`:cycleForYearQuery(q.value)?ELSEWHERE:'<p class="empty">No matches. Try another pollster or search term.</p>'))+tail;
+    list.innerHTML=head+(tables.map(html).join('')||(missing?'':denied?`<p class="empty">No poll is recorded as having no ${denied.name}. <button type="button" class="vote-flip" id="search-unknown">Search “unknown ${denied.name}”</button></p>`:F==='twopp'&&BASIS==='pub'&&CYCLE!=='current'&&!FACETS.twopp.rows().length?UNPUBLISHED:cycleForYearQuery(q.value)?ELSEWHERE:'<p class="empty">No matches. Try another pollster or search term.</p>'))+tail;
     $('#search-all')?.addEventListener('click',followSearch);
+    $('#show-implied')?.addEventListener('click',()=>$('#basis-toggle').click());
     $('#search-unknown')?.addEventListener('click',()=>{q.value=denied.query;q.dispatchEvent(new Event('input',{bubbles:true}));q.focus()});
   }else{
     let first='',n=0,i=0;

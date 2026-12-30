@@ -190,8 +190,10 @@ export const makeImpliedAlp2pp = (flow, threeCorner = 0) => (p) => {
    cyclePollBases notes quote the relevant pre-1987 estimated-basis
    limitation to the reader instead of a single budget line. The implied
    figure is tagged per row with `tppEra` (the opening election year, i.e.
-   the key below), and validate.mjs inverts era rows against THESE
-   constants instead of the 2025 set. */
+   the key below). A few of those rows hold the two-party figure their
+   pollster printed instead: `tppPrinted` says where. Without it the row's
+   tpp_alp is ours and is never shown as published (tppIsOurs). validate.mjs
+   inverts era rows against THESE constants instead of the 2025 set. */
 export const FLOW_ERAS = Object.freeze({
   1940: { oth: 0.6302, bt: 4.08 },
   1943: { oth: 0.4213, bt: -1.59 },
@@ -225,6 +227,8 @@ export const impliedEraAlp2pp = (era, p) => {
     + n0(era.dlp) * n0(p.dlp)
     + era.oth * n0(p.oth);
 };
+/* a two-party figure in the store that we worked out, not one its pollster published */
+export const tppIsOurs = (p) => p.tppEra != null && !p.tppPrinted;
 
 /* FLOW_LEF – one flow table per election from 1987 to 2022, so every past
    term's two-party line on Past cycles is read the way the current term's

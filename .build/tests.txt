@@ -334,6 +334,7 @@ test-poll-history-loading.mjs
 test-poll-taps.mjs
 test-pollster-menu-browser.mjs
 test-poll-note.mjs
+test-published-2pp.mjs
 test-poll-sort-direction.mjs
 test-aes-archive-row.mjs
 test-aes-answers.mjs

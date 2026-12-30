@@ -19,6 +19,7 @@ import { CONF_LANES } from "./confidence.mjs";
 import { MS_MONTH, monthsSince, CYC_META } from "./cycles.mjs";
 import { confDeep } from "./economy.mjs";
 import { ACC_EXCLUDED, cycleTppImp, CYCLE_DEFS } from "./accuracy.mjs";
+import { tppIsOurs } from "../newtracker/flows.mjs";
 
 /* ---- per-cycle source rows, for the Past-cycles download ----------------
    The charts are monthly aggregates; these are the individual readings behind
@@ -493,7 +494,8 @@ for (const c of CYC_META) {
       ...(p.sourceNote || earlyGallup?.sourceNote ? { sourceNote: [p.sourceNote, earlyGallup?.sourceNote].filter(Boolean).join(" ") } : {}),
       ...(p.raw ? { raw: p.raw } : {}),
       ...(p.url ? { url: p.url } : {}), ...(p.releaseUrl ? { releaseUrl: p.releaseUrl } : {}),
-      tpp_alp: p.tpp_alp ?? null, tpp_lnp: p.tpp_lnp ?? null,
+      /* only what the pollster published: a figure we worked out (nearly every one before July 1987) is imp_alp alone */
+      tpp_alp: tppIsOurs(p) ? null : p.tpp_alp ?? null, tpp_lnp: tppIsOurs(p) ? null : p.tpp_lnp ?? null,
       // a pair the house printed with its undecided removed, beside one printed with them kept in
       ...(p.tpp_rebased ? { tppRb: p.tpp_rebased } : {}),
       ...(p.tpp_alp_flow != null ? { tpp_alp_flow: p.tpp_alp_flow, tpp_lnp_flow: p.tpp_lnp_flow, tpp_alt_basis: p.tpp_alt_basis } : {}),

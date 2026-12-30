@@ -61,11 +61,9 @@ for (const c of DATA.primaries) {
 }
 
 /* ---- 3. a worked-out two-party figure leaves the undecided out ---- */
-/* these three printed their own (SMH and Canberra Times, 1980 and 1984) */
-const PRINTED = new Set(["1980|Saulwick", "1980|McNair Anderson", "1984|Saulwick"]);
 for (const [term, polls] of Object.entries(cyclePolls)) for (const p of polls) {
   const c = DATA.primaries.find((q) => q.year === +term || (q.rows || []).some((r) => r.date === p.date && r.firm === (p.firm === "Morgan" ? "Roy Morgan" : p.firm)));
-  if (!p.tppEra || !FLOW_ERAS[p.tppEra] || !c || !c.rows.some((r) => r.date === p.date && r.firm === (p.firm === "Morgan" ? "Roy Morgan" : p.firm)) || PRINTED.has(`${c.year}|${p.firm}`)) continue;
+  if (!p.tppEra || !FLOW_ERAS[p.tppEra] || !c || !c.rows.some((r) => r.date === p.date && r.firm === (p.firm === "Morgan" ? "Roy Morgan" : p.firm)) || p.tppPrinted) continue;
   const total = ["alp", "lnp", "grn", "onp", "dem", "dlp", "oth"].reduce((t, k) => t + (p[k] || 0), 0);
   if (total > 98.5) continue;   // nothing left over but rounding
   const scaled = Object.fromEntries(["alp", "lnp", "grn", "onp", "dem", "dlp", "oth"].map((k) => [k, p[k] == null ? null : p[k] * 100 / total]));

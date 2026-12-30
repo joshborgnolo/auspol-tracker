@@ -1,7 +1,7 @@
 /* accuracy.mjs: How final polls have done against results, each pollster's lean, and past terms' two-party
    votes. */
 import { outOfNationalScope } from "../cycle-scope.mjs";
-import { FLOW_LEF, impliedLefAlp2pp } from "../newtracker/flows.mjs";
+import { FLOW_ERAS, FLOW_LEF, impliedEraAlp2pp, impliedLefAlp2pp, tppIsOurs } from "../newtracker/flows.mjs";
 import { D, ELECTIONS, ppmAgg as ppm, apprAgg, cyclePolls, cycleAppr, metricOf, r1, r2, LATEST_ISO, fillSeries } from "./polls.mjs";
 import { share2pp, ddays, houseEffectsFor, heV, eraOf, agg2ppSynth, agg2ppSynthOn, aggPrimary } from "./averages.mjs";
 import { ppmN, leaderNow, ppmMarginNow, ppmHMarginNow } from "./leaders.mjs";
@@ -107,14 +107,15 @@ const accuracyCycles = CYC_META.filter((c) => !c.current && c.src).map((c) => {
      the same poll through the implied basis: its primaries put through ONE
      flow table, the one counted at the election that opened the term
      (FLOW_LEF) – the eve-of-poll-fair normaliser, which takes each house's
-     own allocation method out of its score. Era rows already score implied
-     figures (tppEra, FLOW_ERAS), so for them both bases are the one number. */
+     own allocation method out of its score. Era rows (tppEra, FLOW_ERAS) hold an
+     implied figure already, so for them both bases are the one number, except
+     the few that keep the figure their pollster printed (tppPrinted). */
   const raw = [...byHouse.entries()]
     .filter(([firm]) => !ACC_EXCLUDED.has(firm) || ACC_BOARD_SHOWN.has(c.src + "|" + firm))
     .map(([firm, p]) => {
       const primaryOnly = p.primaryOnly === true && p.tpp_alp == null;
       const alp = primaryOnly ? null : share2pp(p);
-      const imp = primaryOnly ? null : (p.tppEra != null ? alp : impliedLefAlp2pp(FLOW_LEF[c.year], p));
+      const imp = primaryOnly ? null : tppIsOurs(p) ? alp : p.tppEra != null ? impliedEraAlp2pp(FLOW_ERAS[p.tppEra], p) : impliedLefAlp2pp(FLOW_LEF[c.year], p);
       return { firm, date: p.date, alp, imp, primaryOnly, errRaw: alp == null ? null : alp - e.tpp_alp };
     });
   if (!raw.length) return null;
@@ -250,16 +251,17 @@ export const electionLean = (() => {
    only table anyone inside the term could have used). So a line moves when
    voting intentions moved, never because the houses' allocation methods
    changed, and every term back to 1987 is on the same footing as today's.
-   The 1972–84 Morgan rows already carry this figure (tppEra, FLOW_ERAS).
+   The rows before July 1987 already carry this figure (tppEra, FLOW_ERAS),
+   but for the few whose pollster printed its own (tppPrinted).
    The election row is the count itself and stays so. The houses' own
    published 2PPs are untouched in the data and still score the final polls
    (accuracyCycles), because there the question is what the pollsters said. */
 export const cycleTppImp = (p, c) => {
   const pub = p["tpp_" + c.gov] ?? null;
-  if (p.firm === "Election" || p.tppEra != null || p.primaryOnly) return pub;
+  if (p.firm === "Election" || tppIsOurs(p) || p.primaryOnly) return pub;
   const t = FLOW_LEF[c.year];
-  if (!t) return pub;
-  const a = impliedLefAlp2pp(t, p);
+  if (!t && p.tppEra == null) return pub;
+  const a = p.tppEra != null ? impliedEraAlp2pp(FLOW_ERAS[p.tppEra], p) : impliedLefAlp2pp(t, p);
   if (a == null) return null;
   return r2(c.gov === "alp" ? a : 100 - a);
 };

@@ -1,0 +1,112 @@
+// A two-party figure the site worked out is never called the pollster's (owner's call, 30 Dec 2026), and an opened poll
+// names the election whose flows its implied figure really used. Before July 1987 nearly every figure in the store is ours
+// (tppEra); the few a pollster printed say where (tppPrinted), and only those may show as published.
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import http from "node:http";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import puppeteer from "puppeteer-core";
+import { settled } from "./polls-settled.mjs";
+import { FLOW_ERAS, impliedEraAlp2pp, tppIsOurs } from "./newtracker/flows.mjs";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const read = (f) => JSON.parse(fs.readFileSync(path.join(ROOT, f), "utf8"));
+const { cyclePolls } = read("data/polls.json"), terms = read(".build/newtracker/assets/cycle-source.json");
+
+/* ---- the store and what the site is given ---- */
+const PRINTED = ["1977 Saulwick 1977-11-27 48.6", "1977 Saulwick 1977-12-07 46", "1977 Morgan 1977-11-13 51", "1980 Saulwick 1980-09-28 57.4", "1980 Saulwick 1980-10-15 54.2",
+  "1980 McNair Anderson 1980-10-05 53", "1980 McNair Anderson 1980-10-17 53", "1983 Saulwick 1981-05-03 55", "1984 Saulwick 1984-11-18 58", "1984 Saulwick 1984-11-25 58", "1984 Saulwick 1984-11-29 56.3"];
+const rows = Object.entries(cyclePolls).flatMap(([year, polls]) => polls.map((p, i) => ({ year, i, p })));
+const printed = rows.filter(({ p }) => p.tppPrinted);
+/* one more found in print is welcome, with where it was printed; none of these may go */
+for (const want of PRINTED) assert(printed.some(({ year, p }) => `${year} ${p.firm} ${p.date} ${p.tpp_alp}` === want), `still published: ${want}`);
+for (const { p } of printed) assert(p.tppEra && typeof p.tppPrinted === "string" && /\d{4}/.test(p.tppPrinted), `${p.firm} ${p.date}: says where and when it was printed`);
+const termOf = Object.fromEntries(Object.entries(terms).map(([year, t]) => [t.polls.find((p) => p.firm === "Election")?.date?.slice(0, 4), { year, polls: t.polls }]));
+let ours = 0;
+for (const { year, i, p } of rows) {
+  if (p.firm === "Election" || p.tppEra == null || p.tpp_alp == null) continue;
+  const row = termOf[year].polls[i], at = `${p.firm} ${p.date}`;
+  assert.equal(row.date, p.date, `${at}: the term's row is this poll`);
+  assert.equal(String(p.tppEra), termOf[year].year, `${at}: its flows are the opening election's`);
+  if (tppIsOurs(p)) {
+    ours++;
+    assert.deepEqual([row.tpp_alp, row.tpp_lnp], [null, null], `${at}: nothing published`);
+    assert.equal(row.imp_alp, p.tpp_alp, `${at}: the implied figure stays`);
+  } else {
+    assert.equal(row.tpp_alp, p.tpp_alp, `${at}: published as printed`);
+    assert(Math.abs(row.imp_alp - impliedEraAlp2pp(FLOW_ERAS[p.tppEra], p)) < 0.051, `${at}: its implied figure is worked out, not the printed one`);
+  }
+}
+assert(ours > 600, `${ours} figures of ours`);
+
+/* ---- the page ---- */
+const CHROME = process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".json": "application/json", ".css": "text/css", ".svg": "image/svg+xml", ".woff2": "font/woff2" };
+const server = http.createServer((req, res) => {
+  let name = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
+  if (name.endsWith("/")) name += "index.html";
+  const file = path.join(ROOT, name);
+  if (!file.startsWith(ROOT + path.sep) || !fs.existsSync(file) || !fs.statSync(file).isFile()) { res.writeHead(404); return res.end(); }
+  res.writeHead(200, { "Content-Type": TYPES[path.extname(file)] || "application/octet-stream" });
+  fs.createReadStream(file).pipe(res);
+});
+await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+const browser = await puppeteer.launch({ executablePath: CHROME, headless: true, args: ["--no-sandbox", "--disable-background-networking"] });
+try {
+  for (const width of [390, 1280]) {
+    const page = settled(await browser.newPage()), errors = [];
+    page.setDefaultTimeout(45000);
+    page.on("pageerror", (e) => errors.push(String(e)));
+    await page.setViewport({ width, height: 844 });
+    await page.goto(`http://127.0.0.1:${server.address().port}/polls/`, { waitUntil: "load" });
+    await page.waitForSelector("tr.poll");
+    await page.$eval("#tabs [data-f=twopp]", (b) => b.click());
+    const name = () => page.$eval("[data-basis-name]", (e) => e.textContent);
+    const basis = async (want) => { if (!(await name()).startsWith(want)) await page.$eval("#basis-toggle", (b) => b.click()); };
+    const term = async (id) => {
+      await page.select("#cycle", id);
+      await page.waitForFunction(() => { const l = document.querySelector("#list"); return !l.hasAttribute("aria-busy") && !l.textContent.includes("Loading "); });
+    };
+    const count = () => page.$$eval("#list tr.poll", (r) => r.length);
+    /* what the first polls of the term say of their two-party figures once opened. The AES, asked after the election that
+       closed the term, is on that election's flows, so it isn't among them */
+    const opened = async (n) => {
+      await page.$$eval("#list tr.poll", (all, n) => all.filter((r) => !/AES|Election Study/.test(r.textContent)).slice(0, n).forEach((r) => r.querySelector(".expand").click()), n);
+      return page.$$eval("#list h3", (heads) => heads.filter((h) => h.textContent === "Two-party preferred").map((h) => h.nextElementSibling.textContent));
+    };
+
+    /* a term with nothing published says so, and leads to the implied figures */
+    await term("1961");
+    await basis("Published");
+    assert.equal(await count(), 0, `${width}px: no poll of 1961–63 shows a published figure`);
+    assert.equal(await page.$eval("#list .empty", (e) => e.textContent), "No published two-party figures are on file for this term. Show implied 2PP", `${width}px: and the page says so`);
+    await page.$eval("#show-implied", (b) => b.click());
+    assert((await name()).startsWith("Implied") && await count() > 0, `${width}px: its button shows them implied`);
+    /* 1975–77 keeps the three that were printed */
+    await term("1975");
+    await basis("Published");
+    assert.equal(await count(), printed.filter(({ year }) => year === "1977").length, `${width}px: 1975–77 lists the printed ones alone`);
+    for (const said of await opened(3)) assert(/^Implied by the 1975 election flows: .* Published: /.test(said), `${width}px: a printed one gives both: ${said}`);
+
+    await basis("Implied");
+    for (const [id, published] of [["1966", false], ["1984", false], ["2010", true], ["2022", true]]) {
+      await term(id);
+      const said = await opened(6);
+      assert(said.length >= 4, `${width}px, ${id}: opened polls give their two-party figures`);
+      for (const text of said) {
+        assert(text.startsWith(`Implied by the ${id} election flows: `), `${width}px, ${id}: names its own term's flows: ${text}`);
+        if (!published) assert(!/Published/.test(text), `${width}px, ${id}: claims nothing published: ${text}`);
+      }
+      if (published) assert(said.some((t) => /Published: /.test(t)), `${width}px, ${id}: a pollster's own figure still shows`);
+    }
+    await term("current");
+    for (const text of await opened(3)) assert(!/Implied by the/.test(text) || text.startsWith("Implied by the 2025 election flows: "), `${width}px: this term's polls keep 2025's: ${text}`);
+    assert.deepEqual(errors, [], `${width}px: no page errors`);
+    await page.close();
+  }
+  console.log(`published 2PP: ${printed.length} printed before July 1987, ${ours} worked out and never called published; opened polls name their own term's flows`);
+} finally {
+  await browser.close();
+  server.close();
+}

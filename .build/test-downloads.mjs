@@ -151,6 +151,14 @@ for (const term of historyData.terms) {
 assert.equal(offset, historicalRows.length);
 
 const rows = csvRows(await FILES.vote.build());
+/* a two-party figure the site worked out is in its own column, never among the pollsters' published ones */
+{
+  const store = Object.values(JSON.parse(fs.readFileSync(path.join(ROOT, "data", "polls.json"), "utf8")).cyclePolls).flat(), past = rows.filter((r) => r.series === "past cycle");
+  const tally = (list) => list.map(String).sort(), era = store.filter((p) => p.tppEra != null && p.tpp_alp != null);
+  assert.deepEqual(tally(past.filter((r) => r.tpp_alp_implied !== "").map((r) => `${r.end} ${r.tpp_alp_implied} ${r.tpp_alp}|${r.tpp_lnp}`)), tally(era.filter((p) => !p.tppPrinted).map((p) => `${p.date} ${p.tpp_alp} |`)), "ours: implied column only");
+  assert.deepEqual(tally(past.filter((r) => r.end < "1987-07-11" && r.tpp_alp !== "" && r.election_result !== "yes" && r.house !== "Election").map((r) => `${r.end} ${r.tpp_alp}`)), tally(store.filter((p) => p.date < "1987-07-11" && p.firm !== "Election" && p.tpp_alp != null && (p.tppEra == null || p.tppPrinted)).map((p) => `${p.date} ${p.tpp_alp}`)), "before July 1987 only the printed figures are published");
+  assert(rows.every((r) => r.series === "past cycle" || r.tpp_alp_implied === ""), "the implied column is for past terms' polls");
+}
 const current = rows.find((r) => r.series === "this term" && r.house === "YouGov");
 assert.ok(current, "the CSV has a current YouGov poll");
 assert.equal(current.survey_mode, "Online", "current poll exports its survey mode");

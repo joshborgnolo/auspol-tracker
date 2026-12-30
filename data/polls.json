@@ -17237,6 +17237,7 @@
         "tpp_lnp": 49,
         "tpp_alp": 51,
         "tppEra": "1975",
+        "tppPrinted": "The Canberra Times, 23 November 1977: “understood to give” Labor 51–49",
         "sample": 1035
       },
       {
@@ -17339,6 +17340,7 @@
         "tpp_lnp": 51.4,
         "tpp_alp": 48.6,
         "tppEra": "1975",
+        "tppPrinted": "The Canberra Times, 1 December 1977, page 1: 51.4 Government, 48.6 Labor",
         "sample": 2000
       },
       {
@@ -17417,6 +17419,7 @@
         "tpp_lnp": 54,
         "tpp_alp": 46,
         "tppEra": "1975",
+        "tppPrinted": "The Age’s own estimate of 54–46, as the Papua New Guinea Post-Courier reported it, 9 December 1977",
         "sample": 2000
       },
       {
@@ -19055,7 +19058,8 @@
         "sample": 2000,
         "tpp_lnp": 42.6,
         "tpp_alp": 57.4,
-        "tppEra": "1977"
+        "tppEra": "1977",
+        "tppPrinted": "The Age, 4 October 1980, page 1"
       },
       {
         "date": "1980-10-05",
@@ -19069,7 +19073,8 @@
         "oth": 2,
         "tpp_lnp": 47,
         "tpp_alp": 53,
-        "tppEra": "1977"
+        "tppEra": "1977",
+        "tppPrinted": "The Canberra Times, 11 October 1980, page 1"
       },
       {
         "date": "1980-10-05",
@@ -19112,7 +19117,8 @@
         "tpp_lnp": 45.8,
         "tpp_alp": 54.2,
         "sample": 2000,
-        "tppEra": "1977"
+        "tppEra": "1977",
+        "tppPrinted": "The Age, 15 and 17 October 1980"
       },
       {
         "date": "1980-10-17",
@@ -19126,7 +19132,8 @@
         "oth": 8,
         "tpp_lnp": 47,
         "tpp_alp": 53,
-        "tppEra": "1977"
+        "tppEra": "1977",
+        "tppPrinted": "The Sydney Morning Herald, 17 October 1980, page 1; The Canberra Times, 18 October 1980, page 18"
       },
       {
         "date": "1980-10-18",
@@ -19280,7 +19287,8 @@
         "sample": 2000,
         "tpp_lnp": 45,
         "tpp_alp": 55,
-        "tppEra": "1980"
+        "tppEra": "1980",
+        "tppPrinted": "The Age, 20 May 1981, page 4"
       },
       {
         "date": "1981-05-10",
@@ -21277,7 +21285,8 @@
         "sample": 2000,
         "tpp_lnp": 42,
         "tpp_alp": 58,
-        "tppEra": "1983"
+        "tppEra": "1983",
+        "tppPrinted": "The Sydney Morning Herald, 23 November 1984, page 6"
       },
       {
         "date": "1984-11-18",
@@ -21343,7 +21352,8 @@
         "sample": 2000,
         "tpp_lnp": 42,
         "tpp_alp": 58,
-        "tppEra": "1983"
+        "tppEra": "1983",
+        "tppPrinted": "The Age, 28 November 1984, page 3"
       },
       {
         "date": "1984-11-25",
@@ -21373,7 +21383,8 @@
         "sample": 634,
         "tpp_lnp": 43.7,
         "tpp_alp": 56.3,
-        "tppEra": "1983"
+        "tppEra": "1983",
+        "tppPrinted": "The Age, 30 November 1984, page 3"
       },
       {
         "date": "1984-12-01",
