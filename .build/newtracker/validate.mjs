@@ -784,6 +784,9 @@ export function validate(D) {
       }
       if (p.dateStart != null && (!validISO(p.dateStart) || p.dateStart > p.date))
         errors.push({ type: "fieldwork-dates", poll: where, detail: `dateStart ${p.dateStart} must be a real day no later than ${p.date}` });
+      const d = p.fieldDays;
+      if (d != null && (!Array.isArray(d) || d.length < 2 || !d.every(validISO) || d.some((x, i) => i && x <= d[i - 1]) || d[0] !== p.dateStart || d[d.length - 1] !== p.date))
+        errors.push({ type: "field-days", poll: where, detail: "fieldDays must list each interview day in order, from dateStart to date" });
       if (p.und != null && !(Number.isFinite(p.und) && p.und >= 0 && p.und <= 30))
         errors.push({ type: "und-range", poll: where, detail: `und = ${p.und} (bounds 0–30; printed historical undecided only)` });
       if (p.undBasis != null && !["raw", "decided", "partial"].includes(p.undBasis))

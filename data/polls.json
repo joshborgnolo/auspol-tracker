@@ -14376,7 +14376,13 @@
           "lnp": 42,
           "dlp": 5,
           "oth": 6
-        }
+        },
+        "fieldDays": [
+          "1972-10-21",
+          "1972-10-22",
+          "1972-10-28",
+          "1972-10-29"
+        ]
       },
       {
         "date": "1972-10-29",
@@ -14438,7 +14444,13 @@
           "lnp": 41,
           "dlp": 5,
           "oth": 5
-        }
+        },
+        "fieldDays": [
+          "1972-11-11",
+          "1972-11-12",
+          "1972-11-18",
+          "1972-11-19"
+        ]
       },
       {
         "date": "1972-11-26",
@@ -15079,7 +15091,13 @@
           }
         ],
         "dateStart": "1973-12-01",
-        "sample": 1917
+        "sample": 1917,
+        "fieldDays": [
+          "1973-12-01",
+          "1973-12-02",
+          "1973-12-08",
+          "1973-12-09"
+        ]
       },
       {
         "date": "1973-12-15",
@@ -15146,7 +15164,13 @@
           }
         ],
         "dateStart": "1974-02-02",
-        "sample": 1778
+        "sample": 1778,
+        "fieldDays": [
+          "1974-02-02",
+          "1974-02-03",
+          "1974-02-09",
+          "1974-02-10"
+        ]
       },
       {
         "date": "1974-02-15",
@@ -15527,7 +15551,13 @@
           }
         ],
         "dateStart": "1974-08-03",
-        "sample": 1914
+        "sample": 1914,
+        "fieldDays": [
+          "1974-08-03",
+          "1974-08-04",
+          "1974-08-10",
+          "1974-08-11"
+        ]
       },
       {
         "date": "1974-08-15",
@@ -15742,7 +15772,13 @@
           }
         ],
         "dateStart": "1974-11-30",
-        "published": "1974-12-15"
+        "published": "1974-12-15",
+        "fieldDays": [
+          "1974-11-30",
+          "1974-12-01",
+          "1974-12-07",
+          "1974-12-08"
+        ]
       },
       {
         "date": "1974-12-15",
@@ -17991,7 +18027,12 @@
         "tppPrinted": "The Age’s own estimate of 54–46, as the Papua New Guinea Post-Courier reported it, 9 December 1977",
         "sample": 2000,
         "url": "https://www.proquest.com/docview/3389336316",
-        "dateStart": "1977-12-03"
+        "dateStart": "1977-12-03",
+        "fieldDays": [
+          "1977-12-03",
+          "1977-12-04",
+          "1977-12-07"
+        ]
       },
       {
         "date": "1977-12-10",
@@ -21836,6 +21877,12 @@
             "url": "https://auspoltracker.com/poll-articles/trove-The-Canberra-Times-1984-11-03-122526447.pdf",
             "publisher": "The Canberra Times"
           }
+        ],
+        "fieldDays": [
+          "1984-10-20",
+          "1984-10-21",
+          "1984-10-27",
+          "1984-10-28"
         ]
       },
       {
@@ -22202,7 +22249,13 @@
         "tppEra": "1984",
         "url": "https://www.proquest.com/docview/2526277856",
         "dateStart": "1985-03-23",
-        "published": "1985-04-06"
+        "published": "1985-04-06",
+        "fieldDays": [
+          "1985-03-23",
+          "1985-03-24",
+          "1985-03-30",
+          "1985-03-31"
+        ]
       },
       {
         "date": "1985-04-13",
@@ -22426,7 +22479,13 @@
         "tppEra": "1984",
         "url": "https://www.proquest.com/docview/2521256181",
         "dateStart": "1985-07-20",
-        "published": "1985-08-06"
+        "published": "1985-08-06",
+        "fieldDays": [
+          "1985-07-20",
+          "1985-07-21",
+          "1985-07-27",
+          "1985-07-28"
+        ]
       },
       {
         "date": "1985-08-03",
@@ -22577,7 +22636,13 @@
         "url": "https://www.proquest.com/docview/2521332320",
         "dateStart": "1985-09-21",
         "published": "1985-10-07",
-        "sample": 2000
+        "sample": 2000,
+        "fieldDays": [
+          "1985-09-21",
+          "1985-09-22",
+          "1985-09-28",
+          "1985-09-29"
+        ]
       },
       {
         "date": "1985-10-05",
@@ -22930,7 +22995,13 @@
         "tppEra": "1984",
         "url": "https://www.proquest.com/docview/2526459746",
         "dateStart": "1986-03-22",
-        "published": "1986-04-07"
+        "published": "1986-04-07",
+        "fieldDays": [
+          "1986-03-22",
+          "1986-03-23",
+          "1986-03-29",
+          "1986-03-30"
+        ]
       },
       {
         "date": "1986-04-12",
@@ -22990,7 +23061,13 @@
         "url": "https://www.proquest.com/docview/2521165355",
         "dateStart": "1986-04-19",
         "published": "1986-05-05",
-        "sample": 2000
+        "sample": 2000,
+        "fieldDays": [
+          "1986-04-19",
+          "1986-04-20",
+          "1986-04-26",
+          "1986-04-27"
+        ]
       },
       {
         "date": "1986-05-10",
@@ -23293,7 +23370,13 @@
         "url": "https://www.proquest.com/docview/2521243468",
         "dateStart": "1986-09-20",
         "published": "1986-10-04",
-        "sample": 2000
+        "sample": 2000,
+        "fieldDays": [
+          "1986-09-20",
+          "1986-09-21",
+          "1986-09-27",
+          "1986-09-28"
+        ]
       },
       {
         "date": "1986-10-01",
@@ -23353,7 +23436,13 @@
         "url": "https://www.proquest.com/docview/2521417082",
         "dateStart": "1986-10-18",
         "published": "1986-11-01",
-        "sample": 2000
+        "sample": 2000,
+        "fieldDays": [
+          "1986-10-18",
+          "1986-10-19",
+          "1986-10-25",
+          "1986-10-26"
+        ]
       },
       {
         "date": "1986-10-29",
@@ -25130,7 +25219,8 @@
             "url": "https://auspoltracker.com/poll-articles/Quadrant_SMH_1988-11-12_page-4.pdf",
             "publisher": "The Sydney Morning Herald"
           }
-        ]
+        ],
+        "cycleScope": "capital-cities"
       },
       {
         "date": "1988-11-19",
@@ -25778,7 +25868,13 @@
         },
         "url": "https://trove.nla.gov.au/newspaper/article/122090639",
         "sourceId": "historical:1990:1989-09-24:Morgan",
-        "sourceNote": "Even struggle between parties — Poll Watch, The Canberra Times, 1989-10-07; the displayed national voting intention and the figures quoted by that report. Fieldwork was 16–17 and 23–24 September. The 24 September endpoint is not a continuous nine-day interviewing claim. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Even struggle between parties — Poll Watch, The Canberra Times, 1989-10-07; the displayed national voting intention and the figures quoted by that report. Fieldwork was 16–17 and 23–24 September. The 24 September endpoint is not a continuous nine-day interviewing claim. Saved evidence and hashes are recorded in data/historical-poll-waves.json.",
+        "fieldDays": [
+          "1989-09-16",
+          "1989-09-17",
+          "1989-09-23",
+          "1989-09-24"
+        ]
       },
       {
         "date": "1989-10-07",
@@ -25872,7 +25968,8 @@
             "url": "https://auspoltracker.com/poll-articles/Quadrant_SMH_1989-10-23_page-1.pdf",
             "publisher": "The Sydney Morning Herald"
           }
-        ]
+        ],
+        "cycleScope": "capital-cities"
       },
       {
         "date": "1989-10-22",
@@ -25896,7 +25993,13 @@
         },
         "url": "https://trove.nla.gov.au/newspaper/article/120857686",
         "sourceId": "historical:1990:1989-10-22:Morgan",
-        "sourceNote": "Swimming against a tide of unfavourable opinion — Poll Watch, The Canberra Times, 1989-11-04; the displayed national voting intention and the figures quoted by that report. The national poll used 14–15 and 21–22 October, method face-to-face. The separate Queensland and British tables in this article are not national inputs. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Swimming against a tide of unfavourable opinion — Poll Watch, The Canberra Times, 1989-11-04; the displayed national voting intention and the figures quoted by that report. The national poll used 14–15 and 21–22 October, method face-to-face. The separate Queensland and British tables in this article are not national inputs. Saved evidence and hashes are recorded in data/historical-poll-waves.json.",
+        "fieldDays": [
+          "1989-10-14",
+          "1989-10-15",
+          "1989-10-21",
+          "1989-10-22"
+        ]
       },
       {
         "date": "1989-11-01",
@@ -26045,7 +26148,13 @@
         "primaryOnly": true,
         "url": "https://auspoltracker.com/data/historical-polls/receipts/Native_1990-01-28_Morgan.html",
         "sourceId": "historical:1990:1990-01-28:Morgan",
-        "sourceNote": "Verified native-report excerpts — Morgan, 1990-01-28, The Canberra Times, 1990-02-07; the displayed national voting intention and the figures quoted by that report. Printed 20-28 January 1990. The companion repeats the same two weekends and 45/42/10 shares. No raw/undecided split or published 2PP is printed. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Verified native-report excerpts — Morgan, 1990-01-28, The Canberra Times, 1990-02-07; the displayed national voting intention and the figures quoted by that report. Printed 20-28 January 1990. The companion repeats the same two weekends and 45/42/10 shares. No raw/undecided split or published 2PP is printed. Saved evidence and hashes are recorded in data/historical-poll-waves.json.",
+        "fieldDays": [
+          "1990-01-20",
+          "1990-01-21",
+          "1990-01-27",
+          "1990-01-28"
+        ]
       },
       {
         "date": "1990-02-07",
@@ -26071,7 +26180,11 @@
         "undBasis": "partial",
         "url": "https://auspoltracker.com/poll-articles/Saulwick_SMH_1990-02-09_page-4.pdf",
         "sourceId": "historical:1990:1990-02-07:Saulwick",
-        "sourceNote": "GOVT AHEAD AGAIN AFTER NINE - MONTHS - SYDNEY MORNING HERALD SAULWICK - POLL, Sydney Morning Herald, 1990-02-09; the displayed national voting intention and the figures quoted by that report. The printed national primaries are ALP 40, Coalition 37, Democrat 13, with 3% who did not give a first preference distributed according to intended party support. The Other share is not printed and incomplete party cohorts remain null; it is not derived by subtraction. Fieldwork 5 and 7 February, n=1,000 by telephone, published 9 February in the Herald. The if-60%-of-preferences passage is hypothetical, not a published 2PP. Incomplete party cohorts remain null; no Other share or residual is inferred from the independently reported undecided share. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "GOVT AHEAD AGAIN AFTER NINE - MONTHS - SYDNEY MORNING HERALD SAULWICK - POLL, Sydney Morning Herald, 1990-02-09; the displayed national voting intention and the figures quoted by that report. The printed national primaries are ALP 40, Coalition 37, Democrat 13, with 3% who did not give a first preference distributed according to intended party support. The Other share is not printed and incomplete party cohorts remain null; it is not derived by subtraction. Fieldwork 5 and 7 February, n=1,000 by telephone, published 9 February in the Herald. The if-60%-of-preferences passage is hypothetical, not a published 2PP. Incomplete party cohorts remain null; no Other share or residual is inferred from the independently reported undecided share. Saved evidence and hashes are recorded in data/historical-poll-waves.json.",
+        "fieldDays": [
+          "1990-02-05",
+          "1990-02-07"
+        ]
       },
       {
         "date": "1990-02-10",
@@ -27048,7 +27161,11 @@
         "sourceNote": "Saulwick Herald Poll, 4 and 6 March 1991, 1,000 voters by telephone. SMH 8 Mar 1991 p4 (id 120278001) prints Labor 35, Coalition 49 (Liberal 45, National 4), Democrat 8, other 8; previously filed with Democrat + other lumped as 16.",
         "url": "https://www.proquest.com/docview/2521898499",
         "dateStart": "1991-03-04",
-        "published": "1991-03-08"
+        "published": "1991-03-08",
+        "fieldDays": [
+          "1991-03-04",
+          "1991-03-06"
+        ]
       },
       {
         "date": "1991-03-09",
@@ -27654,7 +27771,8 @@
           }
         ],
         "dateStart": "1991-12-20",
-        "sample": 1234
+        "sample": 1234,
+        "cycleScope": "capital-cities"
       },
       {
         "date": "1992-01-05",
@@ -30051,8 +30169,7 @@
         "onp": null,
         "oth": 18,
         "tpp_lnp": null,
-        "tpp_alp": null,
-        "url": "https://www.proquest.com/docview/2527686874"
+        "tpp_alp": null
       },
       {
         "date": "1993-09-18",
@@ -30131,6 +30248,11 @@
             "label": "Self-hosted article PDF",
             "url": "https://auspoltracker.com/poll-articles/AGB-McNair_Age_1993-09-29_page-5.pdf",
             "publisher": "Age, The (Melbourne, Australia)"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/AGB-McNair_SMH_1993-09-29_page-2.pdf",
+            "publisher": "The Sydney Morning Herald"
           }
         ],
         "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC452B50254148",

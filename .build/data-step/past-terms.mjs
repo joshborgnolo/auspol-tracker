@@ -482,6 +482,7 @@ for (const c of CYC_META) {
       client: clientLabel(p.client) || clientFields.client || null, ...(clientFields.outlet ? { outlet: clientFields.outlet } : {}), ...(clientFields.noClient ? { noClient: true } : {}),
       ...(sources.length ? { sources } : {}),
       ...(p.dateStart ? { dateStart: p.dateStart } : {}),
+      ...(p.fieldDays ? { fieldDays: p.fieldDays } : {}),
       ...(p.sample != null ? { sample: p.sample } : {}), ...(p.sampleEff != null ? { sampleEff: p.sampleEff } : {}),
       ...(p.sampleUnreported ? { sampleUnreported: true } : {}),
       ...(p.sampleBase ? { sampleBase: p.sampleBase } : {}), ...(p.published ? { published: p.published } : earlyGallup?.published ? { published: earlyGallup.published } : {}),

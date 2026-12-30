@@ -626,7 +626,7 @@ function cycleSourceYear(id){return id;}
    (Roy Morgan's confidence rating, a pooled quarter's demographic cut) and stays its own record. A facet that
    states its own sample or publication date keeps it: a wave's leader ratings can be printed the day after its
    voting intention, or on a different base; those differences are listed on rows.differ. */
-const WAVE_META=['c','pub','fieldStart','fieldEnd','releaseUrl','methodUrl','methodMode','methodSampling','methodWeighting',
+const WAVE_META=['c','pub','fieldStart','fieldDays','fieldEnd','releaseUrl','methodUrl','methodMode','methodSampling','methodWeighting',
   'methodTier','methodModeTier','methodSamplingTier','methodWeightingTier','n','se','b','ns'];
 /* the same survey, recorded on different days by its two lists. Each pair was checked against the pollster's
    own release or the paper that printed it. wave: a Morgan Gallup poll of one weekend whose voting
@@ -688,7 +688,7 @@ function coupleWaves(rows,alias={},span=null){
   for(const [a,members] of coupled){
     const dated=r=>nearMode.get(r)!=='own',merged={},links=[],sources=[],
       start=startOf(a)||members.filter(dated).map(startOf).find(Boolean)||null;
-    for(const f of WAVE_META)for(const r of members)if(r[f]!=null&&(dated(r)||(f!=='fieldStart'&&f!=='fieldEnd'))){merged[f]=r[f];break}
+    for(const f of WAVE_META)for(const r of members)if(r[f]!=null&&(dated(r)||(f!=='fieldStart'&&f!=='fieldDays'&&f!=='fieldEnd'))){merged[f]=r[f];break}
     for(const r of members){
       for(const l of r.links||[])if(l.href&&!links.some(x=>x.href===l.href))links.push(l);
       for(const x of r.sources||[])if(!sources.some(y=>y.url===x.url&&y.label===x.label))sources.push(x);
@@ -696,17 +696,17 @@ function coupleWaves(rows,alias={},span=null){
     for(const r of members){
       for(const f of ['n','pub'])if(r[f]!=null&&merged[f]!=null&&String(r[f])!==String(merged[f]))differ.push({wave:a.k,row:r.k,field:f,own:r[f],wave_value:merged[f]});
       const mode=nearMode.get(r);
-      for(const f of WAVE_META)if(r[f]==null&&merged[f]!=null&&(mode!=='own'||(f!=='fieldStart'&&f!=='fieldEnd')))r[f]=merged[f];
+      for(const f of WAVE_META)if(r[f]==null&&merged[f]!=null&&(mode!=='own'||(f!=='fieldStart'&&f!=='fieldDays'&&f!=='fieldEnd')))r[f]=merged[f];
       if(mode)r.waveMode=mode;
       if(mode==='own'){if(r.d!==a.d)differ.push({wave:a.k,row:r.k,field:'fieldEnd',own:r.d,wave_value:a.d})}
       else if(mode==='wave'){
         if(!startOf(r)&&start){r.start=start;if(r.fieldStart==null)r.fieldStart=start}
         differ.push({wave:a.k,row:r.k,field:'fieldEnd',own:r.d,wave_value:a.d});r.fieldEnd=r.fieldEnd||r.d;
-        if(r.f==null)r.f=start&&span?span(start,r.d):null;
+        if(r.f==null)r.f=start&&span?span(start,r.d,r.fieldDays):null;
       }else{
         if(!startOf(r)&&start){r.start=start;if(r.fieldStart==null)r.fieldStart=start}
         if(r.d!==a.d){if(!mode&&r.start&&r.start===start)differ.push({wave:a.k,row:r.k,field:'fieldEnd',own:r.d,wave_value:a.d});r.fieldEnd=mode?a.d:r.fieldEnd||a.d}
-        if(r.f==null)r.f=start&&span?span(start,a.d):a.f??null;
+        if(r.f==null)r.f=start&&span?span(start,a.d,r.fieldDays):a.f??null;
       }
       if(links.length)r.links=links.slice();
       if(sources.length)r.sources=sources.slice();
@@ -720,9 +720,19 @@ function mapHistory(source,cycle){
   const rows=[],confidenceSeen=new Set(),sourceYear=cycleSourceYear(cycle),waveMeta=new Map(),
     houseAlias={Morgan:'Roy Morgan','Roy Morgan':'Roy Morgan','Morgan Gallup':'Roy Morgan',ACNielsen:'Nielsen',Nielsen:'Nielsen','Newspoll-YouGov':'Newspoll','Freshwater Strategy':'Freshwater','Resolve Strategic':'Resolve','RedBridge Group':'RedBridge','RedBridge/Accent':'RedBridge'},
     waveKey=(house,date)=>(houseAlias[house]||house)+'|'+date,
-    fieldSpan=(start,end)=>{
+    fieldSpan=(start,end,days)=>{
       if(!start)return null;
       if(start===end)return fday(end);
+      /* interviews on days that don't run together ("4, 6 Mar", "19–20, 26–27 Apr"): each run, its month said once */
+      if(days&&days[0]===start&&days[days.length-1]===end){
+        const runs=[];
+        for(const d of days){const run=runs[runs.length-1];if(run&&Date.parse(d)-Date.parse(run[1])===864e5)run[1]=d;else runs.push([d,d])}
+        return runs.map(([a,b],i)=>{
+          const same=a.slice(0,7)===b.slice(0,7),next=runs[i+1],said=same&&next&&next[0].slice(0,7)===b.slice(0,7)&&next[1].slice(0,7)===b.slice(0,7);
+          const tail=said?String(Number(b.slice(8,10))):fday(b);
+          return a===b?tail:same?Number(a.slice(8,10))+'–'+tail:fday(a)+'–'+tail;
+        }).join(', ');
+      }
       return start.slice(0,7)===end.slice(0,7)?Number(start.slice(8,10))+'–'+fday(end):fday(start)+'–'+fday(end);
     },
     sourceMeta=p=>{
@@ -735,7 +745,7 @@ function mapHistory(source,cycle){
       return {c:p.client||null,...(p.outlet?{o:p.outlet}:{}),...(p.noClient||/^self.published$/i.test(p.client||'')?{nc:1}:{}),pub:p.published||null,fieldStart:p.dateStart||null,releaseUrl:url||null,
         ...(p.sources?.length?{sources:p.sources}:{}),...(links.length?{links}:{}),methodUrl:p.methodUrl||null,
         methodMode:p.methodMode||null,methodSampling:p.methodSampling||null,methodWeighting:p.methodWeighting||null,
-        methodTier:p.methodTier||null,methodModeTier:p.methodModeTier||p.modeTier||null,
+        methodTier:p.methodTier||null,...(p.fieldDays?{fieldDays:p.fieldDays}:{}),methodModeTier:p.methodModeTier||p.modeTier||null,
         methodSamplingTier:p.methodSamplingTier||p.samplingTier||null,methodWeightingTier:p.methodWeightingTier||p.weightingTier||null,
         ...(p.dateEnd||p.fwEnd?{fieldEnd:p.dateEnd||p.fwEnd}:{})};
     },
@@ -753,7 +763,7 @@ function mapHistory(source,cycle){
       // A 2PP printed with the undecided kept in the pair (Essential's 2PP+, two Ipsos polls): shown rebased (the house's own rebased pair where it printed one), the printed pair named beside it, as the current term's rows are
       const plus=p.undIn&&p.und!=null&&p.tpp_alp!=null&&p.tpp_lnp!=null&&p.tpp_alp+p.tpp_lnp<99.5;
       rows.push({...sourceMeta(p),k:year+'|'+p.firm+'|'+p.date+'|'+rows.length,h:p.firm,d:p.date,
-        f:p.dateStart?fieldSpan(p.dateStart,p.date):(p.dateApprox==='month'?MONF[Number(p.date.slice(5,7))-1]:p.dateApprox==='final'?'Day unknown':null),
+        f:p.dateStart?fieldSpan(p.dateStart,p.date,p.fieldDays):(p.dateApprox==='month'?MONF[Number(p.date.slice(5,7))-1]:p.dateApprox==='final'?'Day unknown':null),
         n:p.sample??null,se:p.sampleEff??null,b:p.sampleBase||null,
         ...(p.sampleUnreported?{sampleUnreported:true}:{}),
         p:{alp:p.alp,lnp:p.lnp,grn:p.grn,onp:p.onp,oth:p.oth,...(p.dem==null?{}:{dem:p.dem}),...(p.dlp==null?{}:{dlp:p.dlp})},
@@ -796,7 +806,7 @@ function mapHistory(source,cycle){
         if(!end||(Date.parse(iso)>=Date.parse(end)&&Date.parse(iso)-Date.parse(end)<=60*864e5))return iso}return null})();
       rows.push({...meta,k:year+'|issues|'+(p.id||p.firm+'|'+p.date+'|'+i),
         h:p.pollster||p.firm,d:p.released||p.date||p.period?.sort||'',start,period:p.period||null,
-        f:p.field||(start&&p.date?fieldSpan(start,p.date):p.date?fday(p.date):p.period?.label||null),
+        f:p.field||(start&&p.date?fieldSpan(start,p.date,meta?.fieldDays):p.date?fday(p.date):p.period?.label||null),
         pub:p.published||meta?.pub||linkedPub||null,n:p.sample??meta?.n??null,se:p.sampleEff??null,
         ...(Object.values(recalled).some((value) => value != null) ? { p: { alp: recalled.alp ?? null, lnp: recalled.lnp ?? null, grn: recalled.grn ?? null, onp: recalled.onp ?? null, oth: recalled.oth ?? null } } : {}),
         i:p.alpImp ?? p.imp_alp ?? null, ...(p.tppFlowYear ? { flowYear: p.tppFlowYear } : {}),
@@ -811,7 +821,7 @@ function mapHistory(source,cycle){
         links=[...(meta?.links||[]),{k:'direction',href:p.url},...(p.sources||[]).map(s=>({k:'direction',href:s.url})),{k:'method',href:p.methodUrl||meta?.methodUrl},{k:'sample',href:p.sampleUrl}]
           .filter((l,j,a)=>l.href&&a.findIndex(x=>x.href===l.href)===j);
       rows.push({...meta,k:year+'|direction|'+p.firm+'|'+p.end+'|'+i,
-        h:p.firm,d:p.end,start,f:start?fieldSpan(start,p.end):null,pub:p.published||meta?.pub||null,
+        h:p.firm,d:p.end,start,f:start?fieldSpan(start,p.end,meta?.fieldDays):null,pub:p.published||meta?.pub||null,
         n:p.n??null,se:p.sampleEff??null,dir:{right:p.right,wrong:p.wrong,unsure:p.unsure,...(p.question?{q:p.question}:{})},
         methodUrl:p.methodUrl||null,methodMode:p.methodMode||meta?.methodMode||null,methodSampling:p.methodSampling||meta?.methodSampling||null,methodWeighting:p.methodWeighting||meta?.methodWeighting||null,
         historyNote:p.note||'',cycle:cycleYear,
