@@ -67,6 +67,24 @@ const PAGES = [
   {"file": "Saulwick_Age_1986-11-01_page-4.pdf", "dir": "Saulwick articles", "saved": "November_1,_1986_(Page_4_of_24.pdf", "id": "2521417082", "paper": "The Age", "on": "1 November 1986", "page": 4, "firm": "Saulwick", "dates": ["1986-10-26"]},
   {"file": "Saulwick_Age_1988-05-06_page-4.pdf", "dir": "Saulwick articles", "saved": "May_6,_1988_(Page_4_of_113).pdf", "id": "2521269272", "paper": "The Age", "on": "6 May 1988", "page": 4, "firm": "Saulwick", "dates": ["1988-05-04"]},
   {"file": "Spectrum_SMH_1983-02-19_page-6.pdf", "dir": "Spectrum articles", "saved": "February_19,_1983_(Page_6).pdf", "id": "3389405196", "paper": "The Sydney Morning Herald", "on": "19 February 1983", "page": 6, "firm": "Spectrum", "dates": ["1983-02-14", "1983-02-16"]},
+  {"file": "AGB-McNair_Age_1992-04-07_page-6.pdf", "dir": "McNair articles", "saved": "April_7,_1992_(Page_6_of_40).pdf", "id": "2521549662", "paper": "The Age", "on": "7 April 1992", "page": 6, "firm": "AGB McNair", "dates": ["1992-03-25"]},
+  {"file": "AGB-McNair_Age_1992-06-29_page-3.pdf", "dir": "McNair articles", "saved": "June_29,_1992_(Page_3_of_32).pdf", "id": "2521681623", "paper": "The Age", "on": "29 June 1992", "page": 3, "firm": "AGB McNair", "dates": ["1992-06-17"]},
+  {"file": "AGB-McNair_Age_1992-12-14_page-1.pdf", "dir": "McNair articles", "saved": "December_14,_1992_(Page_1_of_3.pdf", "id": "2521739913", "paper": "The Age", "on": "14 December 1992", "page": 1, "firm": "AGB McNair", "dates": ["1992-12-02"]},
+  {"file": "AGB-McNair_SMH_1993-02-15_page-1.pdf", "dir": "McNair articles", "saved": "February_15,_1993_(Page_1_of_6.pdf", "id": "2527587483", "paper": "The Sydney Morning Herald", "on": "15 February 1993", "page": 1, "firm": "AGB McNair", "dates": ["1993-02-07"]},
+  {"file": "AGB-McNair_Age_1993-02-24_page-1.pdf", "dir": "McNair articles", "saved": "February_24,_1993_(Page_1_of_6.pdf", "id": "2521633668", "paper": "The Age", "on": "24 February 1993", "page": 1, "firm": "AGB McNair", "dates": ["1993-02-13"]},
+  {"file": "AGB-McNair_Age_1993-09-01_page-1.pdf", "dir": "McNair articles", "saved": "September_1,_1993_(Page_1_of_6.pdf", "id": "2521557487", "paper": "The Age", "on": "1 September 1993", "page": 1, "firm": "AGB McNair", "dates": ["1993-08-17"]},
+  {"file": "AGB-McNair_SMH_1994-09-12_page-2_scan.pdf", "dir": "McNair articles", "saved": "September_12,_1994_(Page_2_of_.pdf", "id": "2527467544", "paper": "The Sydney Morning Herald", "on": "12 September 1994", "page": 2, "firm": "AGB McNair", "dates": ["1994-08-31"]},
+  {"file": "AGB-McNair_SMH_1994-11-09_page-1_scan.pdf", "dir": "McNair articles", "saved": "November_9,_1994_(Page_1_of_67.pdf", "id": "2527659168", "paper": "The Sydney Morning Herald", "on": "9 November 1994", "page": 1, "firm": "AGB McNair", "dates": ["1994-10-26"]},
+  {"file": "AGB-McNair_SMH_1994-12-05_page-2.pdf", "dir": "McNair articles", "saved": "December_5,_1994_(Page_2_of_67.pdf", "id": "2527398266", "paper": "The Sydney Morning Herald", "on": "5 December 1994", "page": 2, "firm": "AGB McNair", "dates": ["1994-11-23"]},
+  {"file": "AGB-McNair_Age_1992-04-07_page-6.pdf", "dir": "McNair articles", "saved": "April_7,_1992_(Page_6_of_40).pdf", "id": "2521549662", "paper": "The Age", "on": "7 April 1992", "page": 6, "firm": "Saulwick", "dates": ["1992-04-03"]},
+  {"file": "Saulwick_Age_1974-11-16_page-1.pdf", "dir": "Saulwick articles", "saved": "November_16,_1974_(Page_1_of_1.pdf", "id": "2676019709", "paper": "The Age", "on": "16 November 1974", "page": 1, "firm": "Saulwick", "dates": ["1974-11-10"]},
+  {"file": "Saulwick_SMH_1975-12-12_page-12.pdf", "dir": "Saulwick articles", "saved": "December_12,_1975_(Page_12_of_.pdf", "id": "2526030841", "paper": "The Sydney Morning Herald", "on": "12 December 1975", "page": 12, "firm": "Saulwick", "dates": ["1975-12-07"]},
+  {"file": "Saulwick_Age_1977-03-19_page-4.pdf", "dir": "Saulwick articles", "saved": "March_19,_1977_(Page_4_of_140).pdf", "id": "2676324750", "paper": "The Age", "on": "19 March 1977", "page": 4, "firm": "Saulwick", "dates": ["1977-03-06"]},
+  {"file": "Saulwick_SMH_1977-07-09_page-1.pdf", "dir": "Saulwick articles", "saved": "July_9,_1977_(Page_1_of_104).pdf", "id": "2525951713", "paper": "The Sydney Morning Herald", "on": "9 July 1977", "page": 1, "firm": "Saulwick", "dates": ["1977-06-26"]},
+  {"file": "Saulwick_Age_1980-10-15_page-1.pdf", "dir": "Saulwick articles", "saved": "October_15,_1980_(Page_1_of_65.pdf", "id": "2676325672", "paper": "The Age", "on": "15 October 1980", "page": 1, "firm": "Saulwick", "dates": ["1980-10-15"]},
+  {"file": "Saulwick_SMH_1984-12-01_page-1.pdf", "dir": "Saulwick articles", "saved": "December_1,_1984_(Page_1).pdf", "id": "3389435199", "paper": "The Sydney Morning Herald", "on": "1 December 1984", "page": 1, "firm": "Saulwick", "dates": ["1984-11-29"]},
+  {"file": "ACNielsen_SMH_1998-02-10_page-6.pdf", "dir": "Nielsen articles", "saved": "February_10,_1998_(Page_6_of_6.pdf", "id": "2527571580", "paper": "The Sydney Morning Herald", "on": "10 February 1998", "page": 6, "firm": "ACNielsen", "dates": ["1998-02-01"]},
+  {"file": "AGB-McNair_SMH_1994-03-28_page-1_scan.pdf", "dir": "McNair articles", "saved": "March_28,_1994_(Page_1_of_66).pdf", "id": "2527845241", "paper": "The Sydney Morning Herald", "on": "28 March 1994", "page": 1, "firm": "AGB McNair", "dates": ["1994-03-16"]},
 ];
 /* firm, the date on file, then what the page prints */
 const FACTS = [
@@ -109,6 +127,13 @@ const FACTS = [
   ["Saulwick", "1986-10-26", {"start": "1986-10-18", "end": "1986-10-26", "published": "1986-11-01", "sample": 2000, "evidence": "The Age, 1 November 1986: 2,000 voters, the last two weekends of October"}],
   ["Saulwick", "1988-05-04", {"start": "1988-05-04", "end": "1988-05-05", "published": "1988-05-06", "sample": 1000, "evidence": "The Age, 6 May 1988, About the poll: 4 and 5 May, 1,000 voters"}],
   ["Spectrum", "1983-02-16", {"end": "1983-02-16", "published": "1983-02-19", "sample": 1871, "evidence": "SMH, 19 February 1983: the Spectrum survey published in today's Weekend Australian"}],
+  ["Saulwick", "1974-11-10", {"start": "1974-11-02", "end": "1974-11-03", "published": "1974-11-16", "evidence": "The Age, 16 November 1974: 'conducted two weekends ago', 2,000 people"}],
+  ["Saulwick", "1975-12-07", {"start": "1975-12-06", "end": "1975-12-07", "evidence": "SMH, 12 December 1975: 2,000 voters 'last weekend'"}],
+  ["Saulwick", "1977-03-06", {"start": "1977-03-05", "end": "1977-03-06", "published": "1977-03-19", "evidence": "The Age, 19 March 1977: the weekend of March 5-6"}],
+  ["Saulwick", "1977-06-26", {"start": "1977-06-25", "end": "1977-06-26", "published": "1977-07-09", "evidence": "SMH, 9 July 1977: polling on the weekend of June 25-26"}],
+  ["Saulwick", "1980-10-15", {"start": "1980-10-11", "end": "1980-10-12", "published": "1980-10-15", "evidence": "The Age, 15 October 1980: interviewing last weekend, 11-12 October"}],
+  ["Saulwick", "1984-11-29", {"start": "1984-11-28", "end": "1984-11-29", "published": "1984-12-01", "evidence": "SMH, 1 December 1984: by telephone on Wednesday and Thursday"}],
+  ["ACNielsen", "1998-02-01", {"published": "1998-02-10", "sample": 2059, "evidence": "SMH, 10 February 1998: 2,059 people, January 30 to February 1"}],
 ];
 /* a leader-ratings row filed under its publication day, moved to its fieldwork end */
 const LEADERS = [
