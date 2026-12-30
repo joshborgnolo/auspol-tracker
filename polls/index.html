@@ -90,7 +90,7 @@ h1{font:400 clamp(28px,7.3vw,46px)/1.06 var(--serif);letter-spacing:-.01em;margi
 .sub a{font-size:15px;color:inherit;text-decoration:none;opacity:.7;padding:4px 0;position:relative}
 .sub a[aria-current]{opacity:1}
 .sub a[aria-current]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1.5px;border-radius:1px;background:currentColor}
-/* the election graphics: this term's (28) and those of the elections from 1993 to 2025, each with its own term only, and only where the heading leaves room.
+/* the election graphics: this term's (28) and those of the elections from 1969 to 2025, each with its own term only, and only where the heading leaves room.
    A past election's term is filed by the year it opened: 2022 for 2025, 2019 for 2022, and so on. It runs from the top of the page
    switch to the foot of the tabs, in the page's ink; in the dark it keeps its ink and stands on a pale tile, since
    turned over the faces would read as negatives */
@@ -112,6 +112,16 @@ h1{font:400 clamp(28px,7.3vw,46px)/1.06 var(--serif);letter-spacing:-.01em;margi
   .e98{--eg:url(../assets/election-98.svg)}
   .e96{--eg:url(../assets/election-96.svg)}
   .e93{--eg:url(../assets/election-93.svg)}
+  .e90{--eg:url(../assets/election-90.svg)}
+  .e87{--eg:url(../assets/election-87.svg)}
+  .e84{--eg:url(../assets/election-84.svg)}
+  .e83{--eg:url(../assets/election-83.svg)}
+  .e80{--eg:url(../assets/election-80.svg)}
+  .e77{--eg:url(../assets/election-77.svg)}
+  .e75{--eg:url(../assets/election-75.svg)}
+  .e74{--eg:url(../assets/election-74.svg)}
+  .e72{--eg:url(../assets/election-72.svg)}
+  .e69{--eg:url(../assets/election-69.svg)}
   .eg-credit{margin:14px 0 0;font-size:12px;line-height:1.45;color:var(--mute)}
   .eg-credit a{color:inherit;text-underline-offset:2px}
   body:is(:not([data-term]),[data-term=current]) :is(.e28,.e28-credit),body[data-term="2022"] :is(.e25,.e25-credit),body[data-term="2019"] :is(.e22,.e22-credit),body[data-term="2016"] :is(.e19,.e19-credit),body[data-term="2013"] :is(.e16,.e16-credit),
@@ -122,7 +132,17 @@ h1{font:400 clamp(28px,7.3vw,46px)/1.06 var(--serif);letter-spacing:-.01em;margi
   body[data-term="1998"] :is(.e01,.e01-credit),
   body[data-term="1996"] :is(.e98,.e98-credit),
   body[data-term="1993"] :is(.e96,.e96-credit),
-  body[data-term="1990"] :is(.e93,.e93-credit){display:block}
+  body[data-term="1990"] :is(.e93,.e93-credit),
+  body[data-term="1987"] :is(.e90,.e90-credit),
+  body[data-term="1984"] :is(.e87,.e87-credit),
+  body[data-term="1983"] :is(.e84,.e84-credit),
+  body[data-term="1980"] :is(.e83,.e83-credit),
+  body[data-term="1977"] :is(.e80,.e80-credit),
+  body[data-term="1975"] :is(.e77,.e77-credit),
+  body[data-term="1974"] :is(.e75,.e75-credit),
+  body[data-term="1972"] :is(.e74,.e74-credit),
+  body[data-term="1969"] :is(.e72,.e72-credit),
+  body[data-term="1966"] :is(.e69,.e69-credit){display:block}
   :root[data-theme=dark] .eg{background:#fbf6f1}
   :root[data-theme=dark] .eg::before{inset:8px}
 }
@@ -654,6 +674,16 @@ body:is([data-f=direction],[data-f=confidence]) .headings .measure-head{display:
       <div class="eg e98" role="img" aria-label="Election 98: John Howard and Kim Beazley"></div>
       <div class="eg e96" role="img" aria-label="Election 96: John Howard and Paul Keating"></div>
       <div class="eg e93" role="img" aria-label="Election 93: John Hewson and Paul Keating"></div>
+      <div class="eg e90" role="img" aria-label="Election 90: Andrew Peacock and Bob Hawke"></div>
+      <div class="eg e87" role="img" aria-label="Election 87: John Howard and Bob Hawke"></div>
+      <div class="eg e84" role="img" aria-label="Election 84: Andrew Peacock and Bob Hawke"></div>
+      <div class="eg e83" role="img" aria-label="Election 83: Malcolm Fraser and Bob Hawke"></div>
+      <div class="eg e80" role="img" aria-label="Election 80: Malcolm Fraser and Bill Hayden"></div>
+      <div class="eg e77" role="img" aria-label="Election 77: Malcolm Fraser and Gough Whitlam"></div>
+      <div class="eg e75" role="img" aria-label="Election 75: Malcolm Fraser and Gough Whitlam"></div>
+      <div class="eg e74" role="img" aria-label="Election 74: Billy Snedden and Gough Whitlam"></div>
+      <div class="eg e72" role="img" aria-label="Election 72: William McMahon and Gough Whitlam"></div>
+      <div class="eg e69" role="img" aria-label="Election 69: John Gorton and Gough Whitlam"></div>
     </header>
     <div class="tabs" role="tablist" aria-label="Facet" id="tabs"></div>
     <p class="fdek" id="fdek" hidden></p>
@@ -671,6 +701,16 @@ body:is([data-f=direction],[data-f=confidence]) .headings .measure-head{display:
     <div class="measure-line"><h2 id="measure-plain" hidden></h2><h2 class="fopt" data-for="primary"><button type="button" class="vote-flip" id="vote-mode" title="Switch to voting consideration"><span class="vote-label" id="measure"></span> <span aria-hidden="true">⇄</span></button></h2><h2 class="fopt" data-for="issues"><button type="button" class="vote-flip" id="issue-mode" title="Switch to issue priorities"><span class="vote-label" id="issue-measure">Issue ownership (point lead)</span> <span aria-hidden="true">⇄</span></button></h2><h2 class="fopt" data-for="confidence"><button type="button" class="vote-flip" id="conf-pick" title="Switch to business confidence"><span class="vote-label" id="conf-kind">Consumer confidence (index)</span> <span aria-hidden="true">⇄</span></button></h2><span id="method-key"></span><label class="interval-toggle fopt" data-for="primary demographics"><input id="intervals" type="checkbox">95% credible intervals</label></div>
     <div id="list"></div>
     <p class="note" id="note"></p>
+    <p class="eg-credit e69-credit">Election 69 graphic adapted from photos from the National Archives of Australia, of <a href="https://commons.wikimedia.org/wiki/File:John_Gorton_1969.jpg">John Gorton</a> (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>) and <a href="https://commons.wikimedia.org/wiki/File:Lance_Barnard_and_Gough_Whitlam.jpg">Gough Whitlam</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</p>
+    <p class="eg-credit e72-credit">Election 72 graphic adapted from photos by the Australian News and Information Bureau, of <a href="https://commons.wikimedia.org/wiki/File:William_McMahon_1972_b%26w.jpg">William McMahon</a> and <a href="https://commons.wikimedia.org/wiki/File:Gough_Whitlam_1972_(2).jpg">Gough Whitlam</a>.</p>
+    <p class="eg-credit e74-credit">Election 74 graphic adapted from photos by <a href="https://commons.wikimedia.org/wiki/File:Algemene_verkiezingen_in_Australi%C3%A9._Bill_Snedden,_leider_van_de_oppositie,_spreekt_in_Melbourne_tijdens_zijn_verkiezingscampagne,_Bestanddeelnr_333001_032.tif">Keystone, Dutch National Archives</a> and <a href="https://commons.wikimedia.org/wiki/File:Gough_Whitlam_at_the_Lodge_1974_(cropped).jpg">the Australian Government</a>.</p>
+    <p class="eg-credit e75-credit">Election 75 graphic adapted from photos by the Australian Government, of <a href="https://commons.wikimedia.org/wiki/File:Fraser_Malcolm_BANNER.jpg">Malcolm Fraser</a> and <a href="https://commons.wikimedia.org/wiki/File:Gough_Whitlam_headshot.jpg">Gough Whitlam</a>. The graphic is licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+    <p class="eg-credit e77-credit">Election 77 graphic adapted from photos from the National Archives of Australia, of <a href="https://commons.wikimedia.org/wiki/File:Malcolm_Fraser_1977_(3x4_cropped).jpg">Malcolm Fraser</a> (<a href="https://creativecommons.org/licenses/by/3.0/au/">CC BY 3.0 AU</a>) and <a href="https://commons.wikimedia.org/wiki/File:Gough_Whitlam_1977_portrait.jpg">Gough Whitlam</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</p>
+    <p class="eg-credit e80-credit">Election 80 graphic adapted from photos by <a href="https://commons.wikimedia.org/wiki/File:Interview_with_Australian_Prime_Minister_Malcolm_Fraser,_1979_(cropped).jpg">Thomas J. O’Halloran, U.S. News &amp; World Report</a> and <a href="https://commons.wikimedia.org/wiki/File:Bill_Hayden_1974_(cropped).jpg">the Australian Information Service</a>.</p>
+    <p class="eg-credit e83-credit">Election 83 graphic adapted from photos by <a href="https://commons.wikimedia.org/wiki/File:MalcolmFraser1982.JPEG">A1C Montgomery, US Air Force</a> and <a href="https://commons.wikimedia.org/wiki/File:BobHawke2.JPEG">Robert Ward, US Department of Defense</a>.</p>
+    <p class="eg-credit e84-credit">Election 84 graphic adapted from photos by the Australian Government, of <a href="https://commons.wikimedia.org/wiki/File:Andrew_Peacock_1974_(cropped).jpg">Andrew Peacock</a> and <a href="https://commons.wikimedia.org/wiki/File:Hawke_Bob_BANNER.jpg">Bob Hawke</a>. The graphic is licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+    <p class="eg-credit e87-credit">Election 87 graphic adapted from photos by <a href="https://commons.wikimedia.org/wiki/File:Bob_Hawke_1987_portrait_crop.jpg">the Department of Foreign Affairs and Trade</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) and <a href="https://commons.wikimedia.org/wiki/File:John_Howard_1974_(cropped).jpg">the Australian Information Service</a>.</p>
+    <p class="eg-credit e90-credit">Election 90 graphic adapted from photos by <a href="https://commons.wikimedia.org/wiki/File:(41)_1990_Hawke_with_Chairman_of_USSR_Ryzhkov.jpg">the Department of Foreign Affairs and Trade</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) and <a href="https://commons.wikimedia.org/wiki/File:Andrew_Peacock.jpg">Robert D. Ward, US Department of Defense</a>.</p>
     <p class="eg-credit e93-credit">Election 93 graphic adapted from photos by <a href="https://commons.wikimedia.org/wiki/File:Paul_Keating_1993_portrait_full.jpg">the National Archives of Australia</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) and <a href="https://catalog.archives.gov/id/543954923">David Valdez, White House Photograph Office</a>.</p>
     <p class="eg-credit e96-credit">Election 96 graphic adapted from photos by <a href="https://commons.wikimedia.org/wiki/File:Second_Keating_Cabinet_1994_(cropped_Keating).jpg">the National Archives of Australia</a> (<a href="https://creativecommons.org/licenses/by/3.0/au/">CC BY 3.0 AU</a>) and <a href="https://commons.wikimedia.org/wiki/File:HowardCohen97.jpg">Helene C. Stikkel, US Department of Defense</a>.</p>
     <p class="eg-credit e98-credit">Election 98 graphic adapted from photos by <a href="https://commons.wikimedia.org/wiki/File:Kim_Beazley_crop.jpg">the Department of Foreign Affairs and Trade</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) and <a href="https://commons.wikimedia.org/wiki/File:John_howard.jpg">Helene C. Stikkel, US Department of Defense</a>.</p>
