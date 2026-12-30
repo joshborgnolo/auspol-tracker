@@ -85,6 +85,10 @@ const PAGES = [
   {"file": "Saulwick_SMH_1984-12-01_page-1.pdf", "dir": "Saulwick articles", "saved": "December_1,_1984_(Page_1).pdf", "id": "3389435199", "paper": "The Sydney Morning Herald", "on": "1 December 1984", "page": 1, "firm": "Saulwick", "dates": ["1984-11-29"]},
   {"file": "ACNielsen_SMH_1998-02-10_page-6.pdf", "dir": "Nielsen articles", "saved": "February_10,_1998_(Page_6_of_6.pdf", "id": "2527571580", "paper": "The Sydney Morning Herald", "on": "10 February 1998", "page": 6, "firm": "ACNielsen", "dates": ["1998-02-01"]},
   {"file": "AGB-McNair_SMH_1994-03-28_page-1_scan.pdf", "dir": "McNair articles", "saved": "March_28,_1994_(Page_1_of_66).pdf", "id": "2527845241", "paper": "The Sydney Morning Herald", "on": "28 March 1994", "page": 1, "firm": "AGB McNair", "dates": ["1994-03-16"]},
+  {"file": "AGB-McNair_Age_1992-02-26_page-1.pdf", "dir": "McNair articles", "saved": "February_26,_1992_(Page_1_of_6.pdf", "id": "2521903593", "paper": "The Age", "on": "26 February 1992", "page": 1, "firm": "AGB McNair", "dates": ["1992-02-12"]},
+  {"file": "AGB-McNair_Age_1992-07-27_page-3.pdf", "dir": "McNair articles", "saved": "July_27,_1992_(Page_3_of_46).pdf", "id": "2521790922", "paper": "The Age", "on": "27 July 1992", "page": 3, "firm": "AGB McNair", "dates": ["1992-07-15"]},
+  {"file": "AGB-McNair_Age_1992-12-01_page-10.pdf", "dir": "McNair articles", "saved": "December_1,_1992_(Page_10_of_4.pdf", "id": "2521849953", "paper": "The Age", "on": "1 December 1992", "page": 10, "firm": "AGB McNair", "dates": ["1992-11-18"]},
+  {"file": "AGB-McNair_SMH_1993-01-04_page-1.pdf", "dir": "McNair articles", "saved": "January_4,_1993_(Page_1).pdf", "id": "3389458191", "paper": "The Sydney Morning Herald", "on": "4 January 1993", "page": 1, "firm": "AGB McNair", "dates": ["1992-12-19"]},
 ];
 /* firm, the date on file, then what the page prints */
 const FACTS = [

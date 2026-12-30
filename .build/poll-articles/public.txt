@@ -1668,3 +1668,7 @@ Saulwick_Age_1980-10-15_page-1.pdf  # beside its own address: the publisher's ow
 Saulwick_SMH_1975-12-12_page-12.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
 Saulwick_SMH_1977-07-09_page-1.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
 Saulwick_SMH_1984-12-01_page-1.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
+AGB-McNair_Age_1992-02-26_page-1.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
+AGB-McNair_Age_1992-07-27_page-3.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
+AGB-McNair_Age_1992-12-01_page-10.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
+AGB-McNair_SMH_1993-01-04_page-1.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
