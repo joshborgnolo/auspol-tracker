@@ -92,6 +92,17 @@ const PAGES = [
   {"file": "AGB-McNair_Age_1992-05-06_page-5.pdf", "dir": "McNair articles", "saved": "May_6,_1992_(Page_5_of_50).pdf", "id": "2521549042", "paper": "The Age", "on": "6 May 1992", "page": 5, "firm": "AGB McNair", "dates": ["1992-04-22"]},
   {"file": "AGB-McNair_Age_1992-09-21_page-3.pdf", "dir": "McNair articles", "saved": "September_21,_1992_(Page_3_of_.pdf", "id": "2521826252", "paper": "The Age", "on": "21 September 1992", "page": 3, "firm": "AGB McNair", "dates": ["1992-09-09"]},
   {"file": "AGB-McNair_Age_1992-11-02_page-17.pdf", "dir": "McNair articles", "saved": "November_2,_1992_(Page_17_of_3.pdf", "id": "2521847430", "paper": "The Age", "on": "2 November 1992", "page": 17, "firm": "AGB McNair", "dates": ["1992-10-21"]},
+  {"file": "Saulwick_Age_1980-04-28_page-1.pdf", "dir": "Saulwick articles", "saved": "April_28,_1980_(Page_1_of_38).pdf", "id": "2520784406", "paper": "The Age", "on": "28 April 1980", "page": 1, "firm": "Saulwick", "dates": ["1980-04-13"]},
+  {"file": "Saulwick_SMH_1981-05-20_page-1.pdf", "dir": "Saulwick articles", "saved": "May_20,_1981_(Page_1).pdf", "id": "3389384159", "paper": "The Sydney Morning Herald", "on": "20 May 1981", "page": 1, "firm": "Saulwick", "dates": ["1981-05-03"]},
+  {"file": "Saulwick_Age_1981-05-20_page-1.pdf", "dir": "Saulwick articles", "saved": "May_20,_1981_(Page_1_of_62).pdf", "id": "2521202302", "paper": "The Age", "on": "20 May 1981", "page": 1, "firm": "Saulwick", "dates": ["1981-05-03"]},
+  {"file": "Saulwick_Age_1981-09-09_page-1.pdf", "dir": "Saulwick articles", "saved": "September_9,_1981_(Page_1_of_6.pdf", "id": "2521248597", "paper": "The Age", "on": "9 September 1981", "page": 1, "firm": "Saulwick", "dates": ["1981-08-23"]},
+  {"file": "Saulwick_SMH_1984-11-16_page-6.pdf", "dir": "Saulwick articles", "saved": "November_16,_1984_(Page_6).pdf", "id": "3389432513", "paper": "The Sydney Morning Herald", "on": "16 November 1984", "page": 6, "firm": "Saulwick", "dates": ["1984-11-11"]},
+  {"file": "Saulwick_Age_1984-11-17_page-3.pdf", "dir": "Saulwick articles", "saved": "November_17,_1984_(Page_3_of_1.pdf", "id": "2564092940", "paper": "The Age", "on": "17 November 1984", "page": 3, "firm": "Saulwick", "dates": ["1984-11-11"], "ratings": true},
+  {"file": "Saulwick_Age_1984-11-23_page-1.pdf", "dir": "Saulwick articles", "saved": "November_23,_1984_(Page_1_of_5.pdf", "id": "2564092505", "paper": "The Age", "on": "23 November 1984", "page": 1, "firm": "Saulwick", "dates": ["1984-11-18"]},
+  {"file": "Saulwick_Age_1975-12-08_page-1.pdf", "dir": "Saulwick articles", "saved": "December_8,_1975_(Page_1_of_29.pdf", "id": "2520836684", "paper": "The Age", "on": "8 December 1975", "page": 1, "firm": "Saulwick", "dates": ["1975-11-30"]},
+  {"file": "Saulwick_Age_1975-12-09_page-5.pdf", "dir": "Saulwick articles", "saved": "December_9,_1975_(Page_5_of_46.pdf", "id": "2520803055", "paper": "The Age", "on": "9 December 1975", "page": 5, "firm": "Saulwick", "dates": ["1975-11-30"]},
+  {"file": "Saulwick_Age_1979-05-12_page-1.pdf", "dir": "Saulwick articles", "saved": "May_12,_1979_(Page_1_of_149).pdf", "id": "2520823793", "paper": "The Age", "on": "12 May 1979", "page": 1, "firm": "Saulwick", "dates": ["1979-04-22"], "ratings": true},
+  {"file": "Saulwick_Age_1985-11-05_page-1.pdf", "dir": "Saulwick articles", "saved": "November_5,_1985_(Page_1_of_48.pdf", "id": "2521165661", "paper": "The Age", "on": "5 November 1985", "page": 1, "firm": "Saulwick", "dates": ["1985-10-27"], "ratings": true}
 ];
 /* firm, the date on file, then what the page prints */
 const FACTS = [
@@ -141,6 +152,12 @@ const FACTS = [
   ["Saulwick", "1980-10-15", {"start": "1980-10-11", "end": "1980-10-12", "published": "1980-10-15", "evidence": "The Age, 15 October 1980: interviewing last weekend, 11-12 October"}],
   ["Saulwick", "1984-11-29", {"start": "1984-11-28", "end": "1984-11-29", "published": "1984-12-01", "evidence": "SMH, 1 December 1984: by telephone on Wednesday and Thursday"}],
   ["ACNielsen", "1998-02-01", {"published": "1998-02-10", "sample": 2059, "evidence": "SMH, 10 February 1998: 2,059 people, January 30 to February 1"}],
+  ["Saulwick", "1975-11-30", { start: "1975-11-29", end: "1975-11-30", evidence: "The Age, 9 December 1975: 2,000 people, the weekend of November 29-30" }],
+  ["Saulwick", "1980-04-13", { end: "1980-04-13", published: "1980-04-28", evidence: "The Age, 28 April 1980: front page report of the AGE POLL" }],
+  ["Saulwick", "1981-05-03", { end: "1981-05-03", published: "1981-05-20", evidence: "The Age and SMH, 20 May 1981: front page reports" }],
+  ["Saulwick", "1981-08-23", { end: "1981-08-23", published: "1981-09-09", evidence: "The Age, 9 September 1981: front page report of the AGE POLL" }],
+  ["Saulwick", "1984-11-11", { start: "1984-11-03", end: "1984-11-11", published: "1984-11-16", sample: 2000, evidence: "SMH, 16 November 1984: 2,000 voters, the first two weekends of November" }],
+  ["Saulwick", "1984-11-18", { end: "1984-11-18", published: "1984-11-23", evidence: "The Age, 23 November 1984: front page report of the AGE POLL" }],
 ];
 /* a leader-ratings row filed under its publication day, moved to its fieldwork end */
 const LEADERS = [
@@ -155,6 +172,20 @@ let fixes = readFileSync(FIXES, "utf8");
 const find = (map, firm, date) => Object.entries(map).flatMap(([term, rows]) => rows.filter((r) => r.firm === firm && r.date === date).map((r) => ({ term, rows, r })));
 const sort = (rows) => rows.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : a.firm === "Election" ? 1 : b.firm === "Election" ? -1 : 0));
 
+/* the second weekend of the November 1984 wave rated the leaders on its own: no row held it */
+{
+  const rows = D.cycleApproval["1983"], date = "1984-11-11", f = "data/newspapers-leader-ratings.csv";
+  if (!rows.some((r) => r.firm === "Saulwick" && r.date === date)) {
+    rows.push({ date, firm: "Saulwick", pmNet: 58, oppNet: -32, pmPpm: null, oppPpm: null, dateStart: "1984-11-10", published: "1984-11-17" });
+    sort(rows);
+    log.push(`approval Saulwick ${date}: 58/-32`);
+  }
+  for (const [who, role, a, d, u, five] of [["bob_hawke", "pm", 66, 8, 26, "very good 27, good 39, fair 26, poor 5, very poor 3"], ["andrew_peacock", "opposition", 15, 47, 38, "very good 3, good 12, fair 38, poor 25, very poor 22"]]) {
+    if (csv[f].includes(`\n${date},${who},`)) continue;
+    csv[f] += `${date},${who},${role},performance-rating-5pt,${a},${d},${u},all voters,1000,Age Poll (Saulwick),printed,"Rating of performance, 10-11 Nov 1984: ${five}. approve = very good + good, disapprove = poor + very poor, undecided column = fair; not the approve/disapprove question the Morgan and Newspoll rows ask. The Age 17 Nov 1984 p3 (Tim Colebatch, 'Hawke is 4 per cent more popular, says poll'), 'How they rate' table, 1,000 voters",2564092940,https://www.proquest.com/docview/2564092940\n`;
+  }
+}
+
 /* links first, by the date on file */
 for (const p of PAGES) {
   const to = `${ART}/${p.dir}/${p.file}`, at = `https://www.proquest.com/docview/${p.id}`, ours = `https://auspoltracker.com/poll-articles/${p.file}`;
@@ -162,7 +193,7 @@ for (const p of PAGES) {
   A[p.file] = at;
   for (const date of p.dates) {
     const moved = FACTS.find((f) => f[0] === p.firm && f[1] === date)?.[2].end;
-    let hit = find(D.cyclePolls, p.firm, date);
+    let hit = p.ratings ? [] : find(D.cyclePolls, p.firm, date);
     if (!hit.length && moved) hit = find(D.cyclePolls, p.firm, moved);
     /* a page that only rates the leaders is filed on the ratings row */
     if (!hit.length) hit = find(D.cycleApproval, p.firm, date);
