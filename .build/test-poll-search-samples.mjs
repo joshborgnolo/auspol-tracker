@@ -196,6 +196,26 @@ try {
   const taggedFinal = await page.$$eval("#list tr.poll", (els) => els.filter((el) => el.querySelector(".fin")).map((el) => el.dataset.poll).sort());
   assert.deepEqual(finalPolls, taggedFinal, "every poll returned by final carries the final-poll badge");
   assert.equal(await page.$$eval("#list .ref-row", (els) => els.length), 1, "the election result stays beside them");
+  await page.select("#cycle", "all");
+  await search("");
+  await page.waitForFunction(() => !document.querySelector("#list").textContent.includes("Loading historical"));
+  await page.evaluate(() => finishTables());
+  const { electionRefs } = await page.$eval("#polls-data", (el) => JSON.parse(el.textContent));
+  const electionCount = Object.keys(electionRefs).length;
+  assert.equal(await page.$$eval("#list .ref-row", (els) => els.length), electionCount, "all terms places every election result in the table");
+  const detailIds = await page.$$eval("#list tr.extra[id]", (els) => els.map((el) => el.id));
+  assert.equal(new Set(detailIds).size, detailIds.length, "every election detail target is unique");
+  const refOrder = await page.$$eval("#list .ref-row", (els) => els.map((el) => el.dataset.election));
+  const chronological = Object.entries(electionRefs).sort((a, b) => a[1].date.localeCompare(b[1].date)).map(([key]) => key);
+  assert(refOrder.join() === chronological.join() || refOrder.join() === chronological.slice().reverse().join(), "results keep their chronological order");
+  await page.click("#list .ref-row.can-open .expand");
+  assert.equal(await page.$eval("#list .ref-row.can-open .expand", (el) => el.getAttribute("aria-expanded")), "true", "an all-terms election result expands");
+  await search("final");
+  await page.evaluate(() => finishTables());
+  const allFinalPolls = await page.$$eval("#list tr.poll", (els) => els.map((el) => ({ key: el.dataset.poll, final: !!el.querySelector(".fin") })));
+  assert(allFinalPolls.length > finalPolls.length && allFinalPolls.every((p) => p.final), "final across all terms returns only final polls, across every term");
+  assert(Number((await page.$eval("#count", (el) => el.textContent)).split(" ")[0].replaceAll(",", "")) === allFinalPolls.length, "the poll count does not include election results");
+  assert.equal(await page.$$eval("#list .ref-row", (els) => els.length), electionCount, "final returns every result alongside those polls");
   assert.deepEqual(errors, [], "searching throws nothing");
 } finally {
   await browser.close();

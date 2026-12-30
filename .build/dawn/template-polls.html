@@ -1652,10 +1652,11 @@ function apcEraDivider(){
    election record (election-refs.mjs), drawn here alone, so no sort, filter, lean or trend reads it */
 const electionRef=()=>CYCLE!=='current'&&CYCLE!=='all'&&((F==='primary'&&!consideration)||F==='twopp')?(DATA.electionRefs||{})[CYCLE]||null:null;
 const FOLD_NAME={grn:'the Greens',onp:'One Nation',dem:'the Democrats',dlp:'the DLP'};
-function refTable(e,labels,colCount,colgroup){
+function refTable(e,labels,colCount,colgroup,key=CYCLE){
   const date=fdate(e.date),name=e.url?'AEC count':'Official count',open=!!e.ledger,
+    detailId=key===CYCLE?'d-ref':'d-ref-'+key,
     voters=e.votes==null?'–':Number(e.votes).toLocaleString('en-AU'),
-    src=open?`<button class="expand" type="button" aria-label="${esc(name+', '+date+(e.ledger.sen?', state and Senate results':', results by state'))}" aria-controls="d-ref" aria-expanded="false"><span class="chev" aria-hidden="true"></span>${name}</button>`
+    src=open?`<button class="expand" type="button" aria-label="${esc(name+', '+date+(e.ledger.sen?', state and Senate results':', results by state'))}" aria-controls="${detailId}" aria-expanded="false"><span class="chev" aria-hidden="true"></span>${name}</button>`
       :e.url?`<a class="ref-name" href="${esc(e.url)}" target="_blank" rel="noopener">AEC count ↗︎</a>`:'<span class="ref-name">Official count</span>';
   let cells;
   const observed=e.ledger?.house,
@@ -1684,7 +1685,7 @@ function refTable(e,labels,colCount,colgroup){
     cells=[`<span class="f">${pair}</span>`,'<span class="f"></span>','<span class="f"></span>'].map(c=>'<td class="value other-cell">'+c+'</td>').join('');
   }
   const heads=labels.map((label,i)=>`<th scope="col" class="measure-head"><span>${esc(F==='primary'&&i===labels.length-1?'Informal':label)}</span>${F==='primary'&&i<parties.length?`<abbr title="${esc(label)}">${ABBR[parties[i]]}</abbr>`:''}</th>`).join('');
-  return `<table class="ledger ref-ledger" aria-label="${esc('Election result, '+date)}">${colgroup}<thead><tr class="month-title"><th colspan="${colCount}"><h2>Election result</h2><span>${esc(e.year+' federal election, held '+(String(e.year)===e.date.slice(0,4)?fday(e.date):date))}</span></th></tr><tr class="headings"><th scope="col">Source</th><th scope="col">Election day</th><th scope="col">Voting population</th>${heads}</tr></thead><tbody><tr class="ref-row${open?' can-open':''}"><th scope="row">${src}<span class="short-date">${esc(date)}</span><span class="short-sample">${e.votes==null?'':',&ensp;n '+voters}</span></th><td class="date">${esc(date)}<small>Election day</small></td><td class="sample">${voters}</td>${cells}</tr>${open?`<tr class="extra" id="d-ref" hidden><td colspan="${colCount}"></td></tr>`:''}</tbody></table>`;
+  return `<table class="ledger ref-ledger" aria-label="${esc('Election result, '+date)}">${colgroup}<thead><tr class="month-title"><th colspan="${colCount}"><h2>Election result</h2><span>${esc(e.year+' federal election, held '+(String(e.year)===e.date.slice(0,4)?fday(e.date):date))}</span></th></tr><tr class="headings"><th scope="col">Source</th><th scope="col">Election day</th><th scope="col">Voting population</th>${heads}</tr></thead><tbody><tr class="ref-row${open?' can-open':''}" data-election="${key}"><th scope="row">${src}<span class="short-date">${esc(date)}</span><span class="short-sample">${e.votes==null?'':',&ensp;n '+voters}</span></th><td class="date">${esc(date)}<small>Election day</small></td><td class="sample">${voters}</td>${cells}</tr>${open?`<tr class="extra" id="${detailId}" hidden><td colspan="${colCount}"></td></tr>`:''}</tbody></table>`;
 }
 /* the result row opened: the election's House primaries by state, the Senate's, and the two-party vote by state, in
    the polls' party columns. Every named party keeps its share; only unclassified parties sit in Others. The open
@@ -1821,7 +1822,17 @@ function drawList(){
   drawNote(confAll);
   const labels=fa.cols(),refColCount=3+labels.length,dateLabel=published?'Published':'Fieldwork';
   const tables=[],byFamily=F==='demographics'&&SPLIT==='country',ref=electionRef();
-  const refHtml=ref?refTable(ref,labels,refColCount,`<colgroup><col class="poll-col"><col class="date-col"><col class="sample-col">${labels.map(()=>'<col>').join('')}</colgroup>`):'';
+  const refTableFor=(key,e)=>refTable(e,labels,refColCount,`<colgroup><col class="poll-col"><col class="date-col"><col class="sample-col">${labels.map(()=>'<col>').join('')}</colgroup>`,key);
+  let refHtml=ref?refTableFor(CYCLE,ref):'';
+  const allRefs=CYCLE==='all'&&((F==='primary'&&!consideration)||F==='twopp')?Object.entries(DATA.electionRefs||{}):[],refMonths=new Map();
+  for(const [key,e] of allRefs){
+    if(columnSort)refHtml+=refTableFor(key,e);
+    else{
+      const ym=e.date.slice(0,7);
+      if(!refMonths.has(ym))refMonths.set(ym,[]);
+      refMonths.get(ym).push([key,e]);
+    }
+  }
   const groups=byFamily?OFFCUTS.filter(f=>!offcutSel.value||f.id===offcutSel.value).map(f=>[f,rows.filter(p=>pairOf(p,'country',f.id))]):[[null,rows]];
   const long=started&&!byFamily&&rows.length>FIRST_ROWS;
   /* This term's months keep a column for every party the term's polls measured, whatever the search or pollster
@@ -1839,7 +1850,10 @@ function drawList(){
       if(!months.has(month))months.set(month,[]);
       months.get(month).push(p);
     }
-    for(const [ym,list] of months){
+    for(const ym of refMonths.keys())if(!months.has(ym))months.set(ym,[]);
+    for(const [ym,list] of [...months].sort(([a],[b])=>(newest?-1:1)*a.localeCompare(b))){
+      for(const [key,e] of refMonths.get(ym)||[])tables.push(refTableFor(key,e));
+      if(!list.length)continue;
       const month=monthLabel(ym),partyColumns=['primary','demographics','seats'].includes(F),
         parties=!partyColumns?ORDER:list.every(p=>!p.cycle)?standing:partyColumnsOf(list),
         labels=fa.cols(parties),colCount=3+labels.length;
@@ -2258,7 +2272,7 @@ function toggle(li,open){
 }
 $('#list').addEventListener('click',e=>{const b=e.target.closest('button[data-sort]');if(!b)return;const key=b.dataset.sort;columnSort=columnSort&&columnSort.key===key?{key,dir:-columnSort.dir}:{key,dir:-1};respond()});
 $('#list').addEventListener('click',e=>{const row=e.target.closest('tr.poll');if(row&&!e.target.closest('.eff-link'))toggle(row)});
-$('#list').addEventListener('click',e=>{const row=e.target.closest('tr.ref-row.can-open'),ref=electionRef();if(!row||!ref)return;
+$('#list').addEventListener('click',e=>{const row=e.target.closest('tr.ref-row.can-open'),ref=row&&(CYCLE==='all'?(DATA.electionRefs||{})[row.dataset.election]:electionRef());if(!row||!ref)return;
   const btn=$('.expand',row),x=row.nextElementSibling,on=btn.getAttribute('aria-expanded')!=='true';
   if(on&&!x.firstElementChild.hasChildNodes())x.firstElementChild.innerHTML='<div class="det">'+refDetail(ref)+'</div>';
   row.classList.toggle('open',on);x.hidden=!on;btn.setAttribute('aria-expanded',String(on))});
