@@ -230,7 +230,16 @@ try {
   assert(allFinalPolls.length > finalPolls.length && allFinalPolls.every((p) => p.final), "final across all terms returns only final polls, across every term");
   assert(Number((await page.$eval("#count", (el) => el.textContent)).split(" ")[0].replaceAll(",", "")) === allFinalPolls.length, "the poll count does not include election results");
   assert.equal(await page.$$eval("#list .ref-row", (els) => els.length), electionCount, "final returns every result alongside those polls");
+  await search("Saulwick");
+  await page.evaluate(() => finishTables());
+  const searchedTerms = await page.$$eval("#list .ref-row", (els) => els.map((el) => el.dataset.election));
+  assert(searchedTerms.length > 0 && searchedTerms.length < electionCount, "a text search scopes results to its matching polls' cycles");
+  assert(!["2016", "2019", "2022"].some((term) => searchedTerms.includes(term)), "cycles without a matching poll keep their results out of the table");
+  await search("not a pollster");
+  assert.equal(await page.$$eval("#list .ref-row", (els) => els.length), 0, "a search with no matching polls shows no election rows");
   await search("");
+  await page.evaluate(() => finishTables());
+  assert.equal(await page.$$eval("#list .ref-row", (els) => els.length), electionCount, "clearing the search restores all matching cycle results");
   await page.select("#house", "Saulwick");
   await search("");
   await page.evaluate(() => finishTables());

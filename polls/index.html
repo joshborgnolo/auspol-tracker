@@ -2377,9 +2377,9 @@ function drawList(){
   const tables=[],byFamily=F==='demographics'&&SPLIT==='country',ref=electionRef();
   const refTableFor=(key,e)=>refTable(e,labels,refColCount,`<colgroup><col class="poll-col"><col class="date-col"><col class="sample-col">${labels.map(()=>'<col>').join('')}</colgroup>`,key);
   let refHtml=ref?refTableFor(CYCLE,ref):'';
-  // election results follow the pollster filter, not which rows the text search happens to leave
-  const selectedCycles=new Set(visiblePolls.map(p=>p.cycle).filter(y=>y!=null));
-  const allRefs=CYCLE==='all'&&((F==='primary'&&!consideration)||F==='twopp')?Object.entries(DATA.electionRefs||{}).filter(([key])=>!HOUSE_SEL.size||selectedCycles.has(Number(key))):[],refMonths=new Map();
+  // a result appears only where the filtered table has at least one poll from its cycle
+  const matchedCycles=new Set(rows.map(p=>p.cycle).filter(y=>y!=null));
+  const allRefs=CYCLE==='all'&&((F==='primary'&&!consideration)||F==='twopp')?Object.entries(DATA.electionRefs||{}).filter(([key])=>matchedCycles.has(Number(key))):[],refMonths=new Map();
   for(const [key,e] of allRefs){
     if(columnSort)refHtml+=refTableFor(key,e);
     else{
