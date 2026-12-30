@@ -15,7 +15,7 @@ export function ledgerRows() {
   assert.ok(start > 0 && end > start, "the template keeps the code that reads past terms together");
   const terms = Object.assign({}, ...[...new Set(Object.values(D.cycleSources))].map((f) => JSON.parse(read(f.slice(1)))));
   const at = tpl.indexOf("function cycleSourceYear(");
-  const past = vm.runInNewContext(`const PK=['alp','lnp','onp','grn','oth'],MONF=[],fday=(iso)=>iso;${tpl.slice(at, tpl.indexOf("\n", at))}
+  const past = vm.runInNewContext(`const PK=['alp','lnp','onp','grn','oth'],MONF=[],FINALS=new Set(),fday=(iso)=>iso;${tpl.slice(at, tpl.indexOf("\n", at))}
 ${tpl.slice(start, end)};mapHistory(${JSON.stringify(terms)},"all")`, { console });
   const articles = Object.assign({}, ...Object.values(terms).map((t) => t.articles || {}));
   const rows = [...D.polls, ...D.conf, ...past];

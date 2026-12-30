@@ -34,7 +34,7 @@ const cycleSource = JSON.parse(fs.readFileSync(".build/newtracker/assets/cycle-s
 const html = fs.readFileSync(".build/dawn/template-polls.html", "utf8"), mapper = html.slice(html.indexOf("const WAVE_META="), html.indexOf("const archiveRows="));
 /* Gallup's 1958 and 1963 finals came from Morgan's 1975 papers, not from these packets */
 const FINALS = new Set(["1958-11-16", "1963-11-23"]);
-const rendered = vm.runInNewContext(`const PK=['alp','lnp','onp','grn','oth'],MONF=[],cycleSourceYear=id=>id,fday=iso=>Number(iso.slice(8,10))+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][Number(iso.slice(5,7))-1];${mapper};mapHistory(${JSON.stringify(cycleSource)},'all')`).filter((p) => p.d >= "1956-01-01" && p.d <= "1968-12-31" && !p.ap && !p.conf && !p.dir && !FINALS.has(p.d));
+const rendered = vm.runInNewContext(`const PK=['alp','lnp','onp','grn','oth'],MONF=[],FINALS=new Set(),cycleSourceYear=id=>id,fday=iso=>Number(iso.slice(8,10))+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][Number(iso.slice(5,7))-1];${mapper};mapHistory(${JSON.stringify(cycleSource)},'all')`).filter((p) => p.d >= "1956-01-01" && p.d <= "1968-12-31" && !p.ap && !p.conf && !p.dir && !FINALS.has(p.d));
 assert.equal(rendered.length, 57);
 for (const row of rendered) {
   assert(!(row.links || []).some((l) => /auspoltracker\.com\/(?:data|downloads)\//.test(l.href)), `${row.d}: no link to a scan the site doesn't publish`);
