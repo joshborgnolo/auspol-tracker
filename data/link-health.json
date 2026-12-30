@@ -1,13 +1,13 @@
 {
   "version": 1,
-  "generated": "2026-12-28",
+  "generated": "2026-12-30",
   "links": [
     {
       "url": "https://www.roymorgan.com/findings/9901-federal-voting-intention-june-3-2025",
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.roymorgan.com/findings/9901-federal-voting-intention-june-3-2025",
       "redirects": 0,
@@ -20,7 +20,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.roymorgan.com/findings/9921-federal-voting-intention-june-24-2025",
       "redirects": 0,
@@ -33,7 +33,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.roymorgan.com/findings/9927-federal-voting-intention-june-30-2025",
       "redirects": 0,
@@ -46,7 +46,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.afr.com/politics/federal/youthquake-coalition-deserted-by-younger-voters-20250701-p5mbja",
       "redirects": 0,
@@ -59,7 +59,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.pollbludger.net/wp-content/blogs.dir/6/files/2025/09/RedBridge-report-Shifts-in-Federal-vote-intention-since-the-May-election-Sept-2025.pdf",
       "redirects": 0,
@@ -72,7 +72,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.spectrestrategy.com/blog-3-1/austalian-federal-polling-update-july-2025",
       "redirects": 0,
@@ -86,7 +86,7 @@
         "methodUrl",
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://demosau.com/wp-content/uploads/2025/07/DemosAU-Report-Federal-Voting-Intention-July-05-06-2025.pdf",
       "redirects": 0,
@@ -99,7 +99,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "wall",
       "finalUrl": "https://www.theaustralian.com.au/nation/politics/newspoll-coalition-vote-collapses-as-labor-snags-a-second-honeymoon/news-story/f511fc58eac90093dddcf9f7939231a4",
       "redirects": 0,
@@ -112,7 +112,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://pyxispolling.com/api.php/images/document/20561117/NewspollMethodologyStatement21July2025byPyxis-SImhtUbwZiA4HHfya-ue4g.pdf",
       "redirects": 0,
@@ -126,7 +126,7 @@
         "issues.source",
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.smh.com.au/politics/federal/the-long-climb-disaster-for-coalition-in-new-opinion-poll-as-albanese-builds-on-record-win-20250718-p5mg0x.html",
       "redirects": 0,
@@ -139,7 +139,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.roymorgan.com/findings/9932-federal-voting-intention-july-27-2025",
       "redirects": 0,
@@ -152,7 +152,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://blueprintinstitute.s3.ap-southeast-2.amazonaws.com/Final_YouGov_Blueprint_MRP_report_compressed.pdf",
       "redirects": 0,
@@ -165,7 +165,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.afr.com/politics/federal/voters-baulk-at-expanding-gst-to-fund-tax-cuts-20250804-p5mk99",
       "redirects": 0,
@@ -178,7 +178,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "error",
       "finalUrl": "https://www.theaustralian.com.au/nation/politics/newspoll-voters-more-afraid-of-donald-trump-tariffs-than-xi-jinping-military-threat/news-story/05307ed9415181683badf6257ca144ef",
       "redirects": 0,
@@ -191,7 +191,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://pyxispolling.com/api.php/images/document/20561119/NewspollMethodologyStatement18August2025byPyxis-n2fPGo2gWlz8M1toqdzpmA.pdf",
       "redirects": 0,
@@ -205,7 +205,7 @@
         "issues.source",
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.smh.com.au/politics/federal/albanese-won-94-seats-at-the-election-now-voters-want-to-give-him-even-more-20250815-p5mnb3.html",
       "redirects": 0,
@@ -218,7 +218,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.roymorgan.com/findings/9941-federal-voting-intention-august-25-2025",
       "redirects": 0,
@@ -231,7 +231,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.afr.com/politics/federal/liberal-party-risks-permanent-opposition-without-youth-vote-20250911-p5mueg",
       "redirects": 0,
@@ -244,7 +244,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "error",
       "finalUrl": "https://www.theaustralian.com.au/nation/politics/newspoll-coalition-records-its-worst-ever-primary-vote/news-story/ff6fc647bd2b283d45d28a9b62106b7a",
       "redirects": 0,
@@ -257,7 +257,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://pyxispolling.com/api.php/images/document/20561120/NewspollMethodologyStatement15September2025byPyxis-iUCy8eabqUsqYEW2-5RWeQ.pdf",
       "redirects": 0,
@@ -270,7 +270,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "wall",
       "finalUrl": "https://www.theaustralian.com.au/nation/politics/newspoll-men-young-voters-desert-coalition/news-story/a4900d97e061d1e17f19af7cde5db432",
       "redirects": 0,
@@ -284,7 +284,7 @@
         "issues.source",
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.smh.com.au/politics/federal/as-coalition-slumps-to-new-low-poll-shows-minor-party-reaping-the-benefits-20250914-p5muuu.html",
       "redirects": 0,
@@ -297,7 +297,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.smh.com.au/politics/federal/wealthier-graduates-who-deserted-dutton-warm-to-ley-but-not-to-liberals-20250925-p5my07.html",
       "redirects": 0,
@@ -310,7 +310,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.roymorgan.com/findings/9947-federal-voting-intention-september-21-2025",
       "redirects": 0,
@@ -324,7 +324,7 @@
         "releaseHub",
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://essentialreport.com.au/reports/federal-political-insights",
       "redirects": 0,
@@ -338,7 +338,7 @@
         "releaseUrl",
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://essentialreport.com.au/reports/30-september-2025",
       "redirects": 0,
@@ -351,7 +351,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://essentialreport.com.au/wp-content/uploads/2025/09/Essential-Report-Disclosure-Statement-30_09_25-Full-Questionnaire.pdf",
       "redirects": 0,
@@ -364,7 +364,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "wall",
       "finalUrl": "https://x.com/AnalyseDis/status/1972808459134620007",
       "redirects": 0,
@@ -376,7 +376,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGov_Public_Data_30_Sep_2025.pdf",
       "redirects": 0,
@@ -389,7 +389,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "wall",
       "finalUrl": "https://www.theaustralian.com.au/nation/politics/newspoll-one-nation-surges-as-sussan-leys-net-approval-rating-plunges/news-story/bd1e89d2319827a5bb01ce6eb0888453",
       "redirects": 0,
@@ -402,7 +402,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://pyxispolling.com/api.php/images/document/20561123/NewspollMethodologyStatement6October2025byPyxis-ooVhK16pxDY2gP6j4oH0Gg.pdf",
       "redirects": 0,
@@ -416,7 +416,7 @@
         "methodUrl",
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://6b72024e-077a-44e2-88f5-dc1a0ed81099.usrfiles.com/ugd/b86980_bfa36468f2104c90ba79a9bc66da0ab5.pdf",
       "redirects": 0,
@@ -429,7 +429,7 @@
       "fields": [
         "releaseUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.accent-research.com/projects/federal-political-snapshot---october-2025",
       "redirects": 0,
@@ -443,7 +443,7 @@
         "issues.source",
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.smh.com.au/politics/federal/ley-s-approval-ratings-tank-after-month-of-liberal-chaos-and-disunity-20251011-p5n1sh.html",
       "redirects": 0,
@@ -456,7 +456,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.roymorgan.com/findings/9948-federal-voting-intention-october-2025",
       "redirects": 0,
@@ -469,7 +469,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "wall",
       "finalUrl": "https://www.dailytelegraph.com.au/news/national/immigration-fears-surge-among-aussies-as-one-nation-doubles-support-in-new-poll/news-story/710198b07f75a61a6e0168d1afca4c22",
       "redirects": 0,
@@ -483,7 +483,7 @@
         "releaseUrl",
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://essentialreport.com.au/reports/29-october-2025",
       "redirects": 0,
@@ -496,7 +496,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://essentialreport.com.au/wp-content/uploads/2025/10/Essential-Report-Disclosure-Statement-29_10_25-Full-Questionnaire.pdf",
       "redirects": 0,
@@ -509,7 +509,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "wall",
       "finalUrl": "https://x.com/AnalyseDis/status/1985476608057356648",
       "redirects": 0,
@@ -517,24 +517,11 @@
       "note": "x.com wall"
     },
     {
-      "url": "https://cdn.australiainstitute.org.au/2025/11/18020544/Aus-Institute-Poll-on-US-Oct25-summary-30102025.pdf",
-      "fields": [
-        "releaseUrl"
-      ],
-      "lastChecked": "2026-12-28",
-      "verdict": "ok",
-      "finalUrl": "https://cdn.australiainstitute.org.au/2025/11/18020544/Aus-Institute-Poll-on-US-Oct25-summary-30102025.pdf",
-      "redirects": 0,
-      "status": 206,
-      "note": "",
-      "wayback": "2026-10-18"
-    },
-    {
       "url": "https://www.theaustralian.com.au/nation/politics/newspoll-coalition-hits-historic-low-of-24pc-amid-sussan-leys-struggles/news-story/739877883ee405aeab0fc34c2d7b5218",
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "wall",
       "finalUrl": "https://www.theaustralian.com.au/nation/politics/newspoll-coalition-hits-historic-low-of-24pc-amid-sussan-leys-struggles/news-story/739877883ee405aeab0fc34c2d7b5218",
       "redirects": 0,
@@ -547,7 +534,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://pyxispolling.com/api.php/images/document/20561126/NewspollMethodologyStatement3November2025byPyxis-KSckfRDkzX1SNTWS4MGUQw.pdf",
       "redirects": 0,
@@ -561,7 +548,7 @@
         "issues.source",
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.smh.com.au/politics/federal/voters-don-t-punish-liberals-for-infighting-but-albanese-on-notice-over-rising-costs-poll-20251108-p5n8rz.html",
       "redirects": 0,
@@ -574,7 +561,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://demosau.com/wp-content/uploads/2025/12/DemosAU-OctNov-Federal-MRP-Report-FINAL.pdf",
       "redirects": 0,
@@ -587,7 +574,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://demosau.com/wp-content/uploads/2025/12/DemosAU-OctNov-Federal-MRP-Report-FINAL-1.pdf",
       "redirects": 0,
@@ -600,7 +587,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.afr.com/politics/federal/one-nation-closing-in-on-coalition-as-ley-s-rating-hits-record-low-20251116-p5nfq2",
       "redirects": 0,
@@ -614,7 +601,7 @@
         "issues.source",
         "releaseUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.accent-research.com/projects/afr-redbridge-group-and-accent-research-november-2025-federal-poll",
       "redirects": 0,
@@ -627,7 +614,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://6b72024e-077a-44e2-88f5-dc1a0ed81099.usrfiles.com/ugd/b86980_abdcc3923bde4644b76c7f976a0f0034.pdf",
       "redirects": 0,
@@ -640,7 +627,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.roymorgan.com/findings/9951-federal-voting-intention-november-16-2025",
       "redirects": 0,
@@ -649,11 +636,24 @@
       "wayback": "2026-07-11"
     },
     {
-      "url": "https://www.spectrestrategy.com/blog-3-1/australian-federal-polling-update-november-2025",
+      "url": "https://www.dailytelegraph.com.au/news/nsw/spectre-strategy-poll-shows-respondents-more-concerned-about-immigration-than-climate/news-story/6fe382b1d847963086dd66f2a89e4ea8",
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
+      "verdict": "error",
+      "finalUrl": "https://www.dailytelegraph.com.au/news/nsw/spectre-strategy-poll-shows-respondents-more-concerned-about-immigration-than-climate/news-story/6fe382b1d847963086dd66f2a89e4ea8",
+      "redirects": 0,
+      "status": 403,
+      "note": "http 403",
+      "lastError": "http 403"
+    },
+    {
+      "url": "https://www.spectrestrategy.com/blog-3-1/australian-federal-polling-update-november-2025",
+      "fields": [
+        "releaseUrl"
+      ],
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.spectrestrategy.com/blog-3-1/australian-federal-polling-update-november-2025",
       "redirects": 0,
@@ -666,7 +666,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.climatecouncil.org.au/wp-content/uploads/2025/11/ClimateCouncil_EPA_MRP_Report_201125_national.pdf",
       "redirects": 0,
@@ -679,7 +679,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "wall",
       "finalUrl": "https://www.theaustralian.com.au/nation/politics/newspoll-andrew-hastie-firms-as-liberal-alternative-to-sussan-ley/news-story/ae7d5d377e1f1d49da95f681615eb7db",
       "redirects": 0,
@@ -692,7 +692,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://pyxispolling.com/api.php/images/document/21147953/NewspollMethodologyStatement24November2025byPyxis-Zyh2Ba8QeSnIzyojqPi5rA.pdf",
       "redirects": 0,
@@ -705,7 +705,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "wall",
       "finalUrl": "https://www.theaustralian.com.au/nation/politics/key-groups-shift-from-coalition-to-pauline-hanson-newspoll-finds/news-story/8826bb431e5ebcd98764193fa481603c",
       "redirects": 0,
@@ -718,7 +718,7 @@
       "fields": [
         "tablesUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://origin.theaustralian.com.au/wp-content/uploads/2025/12/Newspoll.pdf",
       "redirects": 0,
@@ -732,7 +732,7 @@
         "releaseUrl",
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://essentialreport.com.au/reports/26-november-2025",
       "redirects": 0,
@@ -745,7 +745,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://essentialreport.com.au/wp-content/uploads/2025/11/Essential-Report-Disclosure-Statement-26_11_25-Full-Questionnaire.pdf",
       "redirects": 0,
@@ -758,7 +758,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.afr.com/politics/federal/one-in-four-male-gen-xers-now-support-one-nation-20251201-p5njot",
       "redirects": 0,
@@ -771,7 +771,7 @@
       "fields": [
         "releaseUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.accent-research.com/projects/australian-financial-review-redbridge-group-and-accent-research-large-sample-federal-poll",
       "redirects": 0,
@@ -784,7 +784,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://6b72024e-077a-44e2-88f5-dc1a0ed81099.usrfiles.com/ugd/b86980_59aef60e2d644fc38ed58658564239b1.pdf",
       "redirects": 0,
@@ -797,7 +797,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://d3nnbamw3dez3b.cloudfront.net/documents/Sky_News_SkyPulsePolling_Council_Methodology_Statement_021225.pdf",
       "redirects": 0,
@@ -811,7 +811,7 @@
         "issues.source",
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.smh.com.au/politics/federal/coalition-vote-crashes-to-record-low-as-housing-anger-fuels-one-nation-surge-poll-20251206-p5nlfd.html",
       "redirects": 0,
@@ -824,7 +824,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.smh.com.au/politics/federal/one-nation-support-surges-with-women-wealthy-city-voters-20260602-p6036c.html",
       "redirects": 0,
@@ -836,7 +836,7 @@
       "fields": [
         "releaseUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://essentialreport.com.au/reports/10-december-2025",
       "redirects": 0,
@@ -849,7 +849,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://essentialreport.com.au/wp-content/uploads/2025/12/Essential-Report-Disclosure-Statement-10_12_25-Full-Questionnaire.pdf",
       "redirects": 0,
@@ -862,7 +862,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.afr.com/politics/federal/labor-loses-skin-over-expenses-scandal-but-keeps-strong-poll-lead-20251214-p5nnhe",
       "redirects": 0,
@@ -876,7 +876,7 @@
         "issues.source",
         "releaseUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.accent-research.com/projects/afr%2C-redbridge-group-and-accent-research-federal-poll",
       "redirects": 0,
@@ -889,7 +889,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://6b72024e-077a-44e2-88f5-dc1a0ed81099.usrfiles.com/ugd/b86980_4df02b5e2ec545b3b4faf83f1d87c7eb.pdf",
       "redirects": 0,
@@ -902,7 +902,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.roymorgan.com/findings/9956-federal-voting-intention-december-14-2025",
       "redirects": 0,
@@ -915,7 +915,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.smh.com.au/politics/federal/albanese-s-approval-rating-plummets-as-social-cohesion-frays-australians-fear-a-rise-in-antisemitism-poll-20251221-p5npad.html",
       "redirects": 0,
@@ -928,7 +928,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://d3nnbamw3dez3b.cloudfront.net/documents/Sky_News23_12_25_Polling_Council_Methodology_Statement_Dec25.pdf",
       "redirects": 0,
@@ -941,7 +941,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.capitalbrief.com/article/one-nation-neck-and-neck-with-coalition-on-primary-vote-new-polling-shows-25e8e4a8-40b3-45bd-8c16-c570e232aa3e/",
       "redirects": 0,
@@ -955,7 +955,7 @@
         "methodUrl",
         "releaseUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://demosau.com/wp-content/uploads/2026/01/DemosAU-Australian-Federal-Poll-Jan-5-6-2026.pdf",
       "redirects": 0,
@@ -968,7 +968,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "wall",
       "finalUrl": "https://www.dailytelegraph.com.au/news%2Fnsw%2Fjoyce-hits-out-at-arrogant-critics-amid-one-nation-polling-surge%2Fnews-story%2F36486978c8ed24f4cb365befa4e03f22",
       "redirects": 0,
@@ -981,7 +981,7 @@
       "fields": [
         "releaseUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.foxhedgehog.com.au/news-den/the-daily-telegraph-national-voter-sentiment-survey",
       "redirects": 0,
@@ -994,7 +994,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "wall",
       "finalUrl": "https://drive.google.com/file/d/14VSwAKi4y0xqvgnHYtm0IP_92OnbNSk9/view",
       "redirects": 0,
@@ -1007,7 +1007,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.roymorgan.com/findings/alp-two-party-lead-is-smallest-since-the-federal-election-following-the-bondi-shooting-alp-52-cf-l-np-48",
       "redirects": 0,
@@ -1020,7 +1020,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "wall",
       "finalUrl": "https://www.theaustralian.com.au/nation/politics/newspoll-pauline-hansons-one-nation-ahead-of-the-coalition-on-primary-votes-for-the-first-time/news-story/4e41476c9a605ada111c0c1f7064db1d",
       "redirects": 0,
@@ -1033,7 +1033,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://pyxispolling.com/api.php/images/document/22677095/NewspollMethodologyStatement19January2026byPyxis-Ql0O1AuArCba2lD9SEC6-A.pdf",
       "redirects": 0,
@@ -1046,7 +1046,7 @@
         "issues.source",
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.smh.com.au/politics/federal/support-for-albanese-plummets-after-muddled-response-to-bondi-attack-20260118-p5nuv8.html",
       "redirects": 0,
@@ -1059,7 +1059,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.roymorgan.com/findings/9967-federal-voting-intention-january-18-2026",
       "redirects": 0,
@@ -1072,7 +1072,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "wall",
       "finalUrl": "https://www.heraldsun.com.au/news/national/one-nation-support-surges-as-new-poll-reveals-voter-fears-over-immigration-and-crime/news-story/6fcdf878561d6d3b09afa88e2b60e267",
       "redirects": 0,
@@ -1085,7 +1085,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.capitalbrief.com/article/pauline-hanson-leads-sussan-ley-as-preferred-pm-as-one-nation-extends-gains-647f3210-a525-4aea-aa0c-f97fb1d226bb/",
       "redirects": 0,
@@ -1099,7 +1099,7 @@
         "methodUrl",
         "releaseUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://demosau.com/wp-content/uploads/2026/01/DemosAU-Federal-Poll-January-2026-FINAL.pdf",
       "redirects": 0,
@@ -1112,7 +1112,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.theguardian.com/australia-news/2026/jan/28/guardian-essential-poll-one-nation-coalition-liberal-national-labor-anthony-albanese-bondi-attack-ntwnfb",
       "redirects": 0,
@@ -1125,7 +1125,7 @@
       "fields": [
         "releaseUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://essentialreport.com.au/reports/28th-january-2026",
       "redirects": 0,
@@ -1138,7 +1138,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://essentialreport.com.au/wp-content/uploads/2026/01/Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf",
       "redirects": 0,
@@ -1151,7 +1151,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.roymorgan.com/findings/federal-voting-intention-late-january-alp-increases-two-party-preferred-lead-as-one-nation-overtakes-the-liberal-party-for-the-first-time-as-coalition-splits",
       "redirects": 0,
@@ -1164,7 +1164,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "wall",
       "finalUrl": "https://www.news24.com.au/nocookies?a=A.flavipes",
       "redirects": 2,
@@ -1179,7 +1179,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://d3nnbamw3dez3b.cloudfront.net/documents/Sky_News_SkyPulse_20_01_26_Polling_Council_Methodology_Statement_Jan26.pdf",
       "redirects": 0,
@@ -1192,7 +1192,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.afr.com/politics/federal/libs-nats-in-freefall-while-hanson-surges-poll-20260201-p5nylo",
       "redirects": 0,
@@ -1206,7 +1206,7 @@
         "issues.source",
         "releaseUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.accent-research.com/projects/afr%2C-redbridge-group-and-accent-research-january-2026-federal-poll",
       "redirects": 0,
@@ -1219,7 +1219,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://6b72024e-077a-44e2-88f5-dc1a0ed81099.usrfiles.com/ugd/b86980_a04c3282929c4378a2f96d0134bfd344.pdf",
       "redirects": 0,
@@ -1232,7 +1232,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.roymorgan.com/findings/9971-federal-voting-intention-february-2-2026",
       "redirects": 0,
@@ -1245,7 +1245,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "wall",
       "finalUrl": "https://www.theaustralian.com.au/nation/politics/newspoll-sussan-leys-liberals-hit-historic-low-and-hand-angus-taylor-a-challenge-trigger/news-story/bbd4bf5615319c1d872a735e4d1646f9",
       "redirects": 0,
@@ -1258,7 +1258,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://pyxispolling.com/api.php/images/document/23197042/NewspollMethodologyStatement9February2026byPyxis-jgvq-njfgtPanNctOUTnLw.pdf",
       "redirects": 0,
@@ -1271,7 +1271,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.roymorgan.com/findings/10103-federal-voting-intention-february-8-2026",
       "redirects": 0,
@@ -1284,7 +1284,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "wall",
       "finalUrl": "https://www.news24.com.au/nocookies?a=A.flavipes",
       "redirects": 2,
@@ -1299,7 +1299,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://d3nnbamw3dez3b.cloudfront.net/documents/Sky_News_SkyPulse_03_02_26_Polling_Council_Methodology_Statement_1.pdf",
       "redirects": 0,
@@ -1312,7 +1312,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://cdn.australiainstitute.org.au/2026/02/18022711/Polling-brief-One-Nation-voters-and-gas-exports-Web.pdf",
       "redirects": 0,
@@ -1325,7 +1325,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://cdn.australiainstitute.org.au/2026/02/18022737/RedBridge-Survey-for-The-Australia-Institute-Long-Disclosure-Statement.pdf",
       "redirects": 0,
@@ -1338,7 +1338,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.roymorgan.com/findings/10113-federal-voting-intention-february-13-2026",
       "redirects": 0,
@@ -1352,7 +1352,7 @@
         "issues.source",
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.smh.com.au/politics/federal/one-nation-hunts-down-the-coalition-but-voters-give-taylor-some-ground-20260215-p5o2eh.html",
       "redirects": 0,
@@ -1365,7 +1365,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.roymorgan.com/findings/10123-federal-voting-intention-february-16-2026",
       "redirects": 0,
@@ -1378,7 +1378,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "wall",
       "finalUrl": "https://www.dailytelegraph.com.au/news%2Fnsw%2Fpoll-reveals-majority-of-australians-think-labor-needs-to-give-parents-more-childcare-choice%2Fnews-story%2F55f6d28f2a7fe8d52464e9d32b82f75f",
       "redirects": 0,
@@ -1391,7 +1391,7 @@
       "fields": [
         "releaseUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.foxhedgehog.com.au/news-den/the-daily-telegraph-february-2026-national-voter-sentiment-survey",
       "redirects": 0,
@@ -1404,7 +1404,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "moved",
       "finalUrl": "https://drive.google.com/file/d/1fu0PaS4wx-IgkQzBYeJwxIWHiL0bENsk/view?usp=drivesdk",
       "redirects": 1,
@@ -1417,7 +1417,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.emrs.com.au/sites/default/files/documents/2026-02/EMRS%20-%20Federal%20Voting%20Intentions%20Report%20-%20February%202026.pdf",
       "redirects": 0,
@@ -1430,7 +1430,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.capitalbrief.com/article/one-nation-closes-in-on-labors-primary-vote-as-its-poll-surge-continues-224ffb9c-517c-4ac9-9bd5-ac3a8ca6b836/",
       "redirects": 0,
@@ -1445,7 +1445,7 @@
         "methodUrl",
         "releaseUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://demosau.com/wp-content/uploads/2026/02/DemosAU-Federal-Poll-Feb-2026.pdf",
       "redirects": 0,
@@ -1458,7 +1458,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.roymorgan.com/findings/10126-federal-voting-intention-february-24-2026",
       "redirects": 0,
@@ -1472,7 +1472,7 @@
         "releaseUrl",
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://essentialreport.com.au/reports/25-february-2026",
       "redirects": 0,
@@ -1485,7 +1485,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://essentialreport.com.au/wp-content/uploads/2026/02/Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf",
       "redirects": 0,
@@ -1498,7 +1498,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "wall",
       "finalUrl": "https://www.news24.com.au/nocookies?a=A.flavipes",
       "redirects": 2,
@@ -1513,7 +1513,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://d3nnbamw3dez3b.cloudfront.net/documents/Sky_News_SkyPulse_25_02_26_Polling_Council_Methodology_Statement.pdf",
       "redirects": 0,
@@ -1526,7 +1526,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "error",
       "finalUrl": "https://www.theaustralian.com.au/nation/politics/newspoll-angus-taylor-closes-the-gap-anthony-albaneses-popularity-plunges-to-new-low-amid-costofliving-crisis/news-story/e9f4b168c545ceb19ac22c74d4808c3b",
       "redirects": 0,
@@ -1539,7 +1539,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://pyxispolling.com/api.php/images/document/23739820/NewspollMethodologyStatement2March2026byPyxis-9A40zTlIA5TflJOBgYdh9g.pdf",
       "redirects": 0,
@@ -1553,7 +1553,7 @@
         "methodUrl",
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://6b72024e-077a-44e2-88f5-dc1a0ed81099.usrfiles.com/ugd/b86980_50fedc6a824243918bd9f1b3552cc5c0.pdf",
       "redirects": 0,
@@ -1567,7 +1567,7 @@
         "issues.source",
         "releaseUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.accent-research.com/projects/afr%2C-redbridge-group-and-accent-research-february-2026-federal-poll",
       "redirects": 0,
@@ -1580,7 +1580,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.roymorgan.com/findings/10148-federal-voting-intention-march-2-2026",
       "redirects": 0,
@@ -1593,7 +1593,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.capitalbrief.com/article/nationals-face-total-wipeout-as-one-nation-leads-with-male-voters-ae82f323-94e9-436a-b6b1-6dc1ec8cab6a/",
       "redirects": 0,
@@ -1607,7 +1607,7 @@
         "methodUrl",
         "releaseUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://demosau.com/wp-content/uploads/2026/03/DemosAU-Federal-MRP-Model-FebMarch-2026-.pdf",
       "redirects": 0,
@@ -1620,7 +1620,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.roymorgan.com/findings/10151-federal-voting-intention-march-10-2026",
       "redirects": 0,
@@ -1633,7 +1633,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "wall",
       "finalUrl": "https://www.news24.com.au/nocookies?a=A.flavipes",
       "redirects": 2,
@@ -1648,7 +1648,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://d3nnbamw3dez3b.cloudfront.net/documents/Sky_News_SkyPulse_11_03_26_Polling_Council_Methodology_Statement_-_Copy.pdf",
       "redirects": 0,
@@ -1662,7 +1662,7 @@
         "issues.source",
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.smh.com.au/politics/federal/one-nation-now-wrenching-votes-from-labor-as-it-overtakes-coalition-20260315-p5oakr.html",
       "redirects": 0,
@@ -1675,7 +1675,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.smh.com.au/politics/federal/labor-loses-dad-vote-to-one-nation-while-women-turn-from-coalition-to-hanson-20261228-p61mji.html",
       "redirects": 0,
@@ -1687,7 +1687,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.roymorgan.com/findings/10161-federal-voting-intention-march-17-2026",
       "redirects": 0,
@@ -1700,7 +1700,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://cdn.australiainstitute.org.au/2026/03/18023552/Aus-Institute-Mar26-poll-summary-20032026-votingintention_GAS.pdf",
       "redirects": 0,
@@ -1713,7 +1713,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://cdn.australiainstitute.org.au/2026/05/18024445/Polling-Gas-tax-LDS-March-2026.pdf",
       "redirects": 0,
@@ -1726,7 +1726,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.accent-research.com/projects/australian-financial-review%2C-redbridge-group-and-accent-research%3A-shifts-in-vote-intention-since-june-2025",
       "redirects": 0,
@@ -1739,7 +1739,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://6b72024e-077a-44e2-88f5-dc1a0ed81099.usrfiles.com/ugd/b86980_93009c71944d4ab1b6ae52afef76e20f.pdf",
       "redirects": 0,
@@ -1752,7 +1752,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.roymorgan.com/findings/10171-federal-voting-intention-march-23-2026",
       "redirects": 0,
@@ -1765,7 +1765,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.theguardian.com/australia-news/2026/mar/25/guardian-essential-poll-only-a-quarter-of-australians-approve-of-us-israel-war-on-iran",
       "redirects": 0,
@@ -1779,7 +1779,7 @@
         "releaseUrl",
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://essentialreport.com.au/reports/25-march-2026",
       "redirects": 0,
@@ -1792,7 +1792,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://essentialreport.com.au/wp-content/uploads/2026/03/Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf",
       "redirects": 0,
@@ -1805,7 +1805,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "wall",
       "finalUrl": "https://www.news24.com.au/nocookies?a=A.flavipes",
       "redirects": 2,
@@ -1820,7 +1820,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://d3nnbamw3dez3b.cloudfront.net/documents/Sky_News_SkyPulse_24_03_26_Polling_Council_Methodology_Statement.pdf",
       "redirects": 0,
@@ -1833,7 +1833,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "wall",
       "finalUrl": "https://www.dailytelegraph.com.au/news%2Fnsw%2Fsupport-for-one-nation-stalls-as-albos-approval-drops-again%2Fnews-story%2Ff6a40ee078fb98772190ef8b8a8188d6",
       "redirects": 0,
@@ -1847,7 +1847,7 @@
       "fields": [
         "releaseUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.foxhedgehog.com.au/news-den/the-daily-telegraph-march-2026-national-voter-sentiment-survey",
       "redirects": 0,
@@ -1860,7 +1860,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "moved",
       "finalUrl": "https://drive.google.com/file/d/1O-fSKAaYISI0RsJLI_hyC16nA_Eh63lD/view?usp=drivesdk",
       "redirects": 1,
@@ -1873,7 +1873,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "wall",
       "finalUrl": "https://www.theaustralian.com.au/nation/politics/newspoll-liberals-up-one-nation-plateaus-as-labor-dips-amid-iran-war-fuel-crisis/news-story/683c727a9e67a4f4fe8640440e44f3b1?amp",
       "redirects": 0,
@@ -1886,7 +1886,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://pyxispolling.com/api.php/images/document/24607993/NewspollMethodologyStatement30March2026byPyxis-AvvyTlYpA6zeoV2P_V_Yhg.pdf",
       "redirects": 0,
@@ -1899,7 +1899,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "wall",
       "finalUrl": "https://www.theaustralian.com.au/nation/politics/newspoll-one-nation-surges-to-lead-labor-and-coalition-in-queensland/news-story/8e578a11d7ab609c38221490203dfc59",
       "redirects": 0,
@@ -1912,7 +1912,7 @@
       "fields": [
         "tablesUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://origin.theaustralian.com.au/wp-content/uploads/2026/04/newspoll5april2026.pdf",
       "redirects": 0,
@@ -1926,7 +1926,7 @@
         "issues.source",
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.afr.com/politics/federal/one-nation-nears-labor-as-coalition-vote-hits-record-low-20260329-p5zjmk",
       "redirects": 0,
@@ -1939,7 +1939,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://freshwaterstrategy.com/2026/04/15/news-australia-freshwater-strategy-march-polling-data/",
       "redirects": 0,
@@ -1952,7 +1952,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.roymorgan.com/findings/10177-federal-voting-intention-march-30-2026",
       "redirects": 0,
@@ -1965,7 +1965,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.roymorgan.com/findings/10178-federal-voting-intention-april-7-2026",
       "redirects": 0,
@@ -1978,7 +1978,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "wall",
       "finalUrl": "https://www.news24.com.au/nocookies?a=A.flavipes",
       "redirects": 2,
@@ -1993,7 +1993,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://d3nnbamw3dez3b.cloudfront.net/documents/Sky_News_SkyPulse_07_04_26_Polling_Council_Methodology_Statement.pdf",
       "redirects": 0,
@@ -2006,7 +2006,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.spectrestrategy.com/blog-3-1/australian-federal-political-update-april-2026",
       "redirects": 0,
@@ -2019,7 +2019,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.roymorgan.com/findings/10187-federal-voting-intention-april-13-2026",
       "redirects": 0,
@@ -2032,7 +2032,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.capitalbrief.com/article/one-nation-draws-level-with-labor-as-voters-blame-immigration-for-housing-crisis-706653c7-d05f-4c10-9a62-5dde8f2a69cc/",
       "redirects": 0,
@@ -2046,7 +2046,7 @@
         "methodUrl",
         "releaseUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://demosau.com/wp-content/uploads/2026/04/DemosAU-Fed-Poll-April-2026.pdf",
       "redirects": 0,
@@ -2059,7 +2059,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "wall",
       "finalUrl": "https://www.theaustralian.com.au/nation/politics/newspoll-one-nation-support-falls-as-voters-resist-new-revenue-measures/news-story/ba583310b812fd590a07d4c5e6812838",
       "redirects": 0,
@@ -2072,7 +2072,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://pyxispolling.com/api.php/images/document/25699945/NewspollMethodologyStatement20April2026byPyxis-PzbvqKXbZDh2br-RrjMCjw.pdf",
       "redirects": 0,
@@ -2086,7 +2086,7 @@
         "issues.source",
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.smh.com.au/politics/federal/voters-return-to-major-parties-as-one-nation-support-dips-20260417-p5zox0.html",
       "redirects": 0,
@@ -2099,7 +2099,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.roymorgan.com/findings/10191-federal-voting-intention-april-20-2026",
       "redirects": 0,
@@ -2112,7 +2112,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "wall",
       "finalUrl": "https://www.news24.com.au/nocookies?a=A.flavipes",
       "redirects": 2,
@@ -2127,7 +2127,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://d3nnbamw3dez3b.cloudfront.net/documents/Sky_News_SkyPulse_14_04_26_Polling_Council_Methodology_Statement.pdf",
       "redirects": 0,
@@ -2140,7 +2140,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.roymorgan.com/findings/10201-federal-voting-intention-april-27-2026",
       "redirects": 0,
@@ -2153,7 +2153,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.theguardian.com/australia-news/2026/apr/28/pauline-hanson-one-nation-leadership-guardian-essential-poll-ntwnfb",
       "redirects": 0,
@@ -2167,7 +2167,7 @@
         "releaseUrl",
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://essentialreport.com.au/reports/29-april-2026",
       "redirects": 0,
@@ -2180,7 +2180,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://essentialreport.com.au/wp-content/uploads/2026/04/Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf",
       "redirects": 0,
@@ -2193,7 +2193,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.afr.com/politics/federal/pm-arrests-popularity-decline-one-nation-plateaus-poll-20260501-p5zsuy",
       "redirects": 0,
@@ -2207,7 +2207,7 @@
         "issues.source",
         "releaseUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.accent-research.com/projects/afr%2C-redbridge-group-and-accent-research-april-2026-federal-poll",
       "redirects": 0,
@@ -2220,7 +2220,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://6b72024e-077a-44e2-88f5-dc1a0ed81099.usrfiles.com/ugd/b86980_61030f1f0f4d4ba49b6c3a10f141c992.pdf",
       "redirects": 0,
@@ -2233,7 +2233,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "wall",
       "finalUrl": "https://www.couriermail.com.au/news/queensland/voters-turn-on-albanese-government-over-key-crises-new-poll-reveals/news-story/23eb5a933e38dc96d1b4d53db8cc7bc6",
       "redirects": 0,
@@ -2246,7 +2246,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.roymorgan.com/findings/10211-federal-voting-intention-may-4-2026",
       "redirects": 0,
@@ -2259,7 +2259,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "wall",
       "finalUrl": "https://www.news24.com.au/nocookies?a=A.flavipes",
       "redirects": 2,
@@ -2274,7 +2274,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://d3nnbamw3dez3b.cloudfront.net/documents/Sky_News_Pulse_May6th2026_Polling_Council_Methodology_Statement.pdf",
       "redirects": 0,
@@ -2287,7 +2287,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.roymorgan.com/findings/10218-federal-voting-intention-may-11-2026",
       "redirects": 0,
@@ -2296,16 +2296,17 @@
       "wayback": "2026-06-14"
     },
     {
-      "url": "https://www.afr.com/politics/federal/labor-s-housing-revamp-fails-to-convince-voters-20260515-p5zaxa",
+      "url": "https://www.afr.com/politics/federal/labor-s-housing-revamp-fails-to-convince-voters-20260515-p5zxaa",
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
-      "verdict": "gone",
-      "finalUrl": "https://www.afr.com/politics/federal/labor-s-housing-revamp-fails-to-convince-voters-20260515-p5zaxa",
+      "lastChecked": "2026-12-30",
+      "verdict": "ok",
+      "finalUrl": "https://www.afr.com/politics/federal/labor-s-housing-revamp-fails-to-convince-voters-20260515-p5zxaa",
       "redirects": 0,
-      "status": 404,
-      "note": "http 404"
+      "status": 206,
+      "note": "",
+      "wayback": "2026-05-19"
     },
     {
       "url": "https://6b72024e-077a-44e2-88f5-dc1a0ed81099.usrfiles.com/ugd/b86980_604e597b92a843e3bef4ee2825c88406.pdf",
@@ -2313,7 +2314,7 @@
         "methodUrl",
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://6b72024e-077a-44e2-88f5-dc1a0ed81099.usrfiles.com/ugd/b86980_604e597b92a843e3bef4ee2825c88406.pdf",
       "redirects": 0,
@@ -2326,7 +2327,7 @@
       "fields": [
         "releaseUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.accent-research.com/projects/a-fragmented-electorate",
       "redirects": 0,
@@ -2339,7 +2340,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.roymorgan.com/findings/10221-federal-voting-post-budget-special-sms-morgan-poll-may-14-2026",
       "redirects": 0,
@@ -2352,7 +2353,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "wall",
       "finalUrl": "https://www.thechronicle.com.au/business/economy/australian-economy/albaneses-budget-a-lead-balloon-as-voter-trust-in-government-collapses/news-story/b0272a6f164f3904c0064360f5bb148d",
       "redirects": 0,
@@ -2366,7 +2367,7 @@
         "issues.source",
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.smh.com.au/politics/federal/labor-s-primary-vote-slumps-after-broken-promise-budget-20260517-p5zxus.html",
       "redirects": 0,
@@ -2379,7 +2380,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.roymorgan.com/findings/10228-federal-voting-intention-may-18-2026",
       "redirects": 0,
@@ -2392,7 +2393,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "wall",
       "finalUrl": "https://www.theaustralian.com.au/nation/politics/newspoll-jim-chalmers-and-anthony-albaneses-budget-flops-with-every-generation-of-voters/news-story/45c8892cc75b73f650c0b6b50405fce9",
       "redirects": 0,
@@ -2405,7 +2406,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://pyxispolling.com/api.php/images/document/25699942/NewspollMethodologyStatement18May2026byPyxis-MVoGot9Vf0GzsNoVDOrvsQ.pdf",
       "redirects": 0,
@@ -2418,7 +2419,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "wall",
       "finalUrl": "https://www.news24.com.au/nocookies?a=A.flavipes",
       "redirects": 2,
@@ -2433,7 +2434,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGov_SkyPulse_19_05_26_APC_Methodology_Statement.pdf",
       "redirects": 0,
@@ -2446,7 +2447,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.capitalbrief.com/article/labors-budget-backlash-begins-as-one-nation-continues-its-rise-f730690e-86cf-4231-8d1f-f6bf23d1d8a0/",
       "redirects": 0,
@@ -2460,7 +2461,7 @@
         "methodUrl",
         "releaseUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://demosau.com/wp-content/uploads/2026/05/DemosAU-Fed-Poll-May-2026-FINAL.pdf",
       "redirects": 0,
@@ -2473,7 +2474,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.roymorgan.com/findings/10231-federal-voting-intention-may-25-2026",
       "redirects": 0,
@@ -2486,7 +2487,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.theguardian.com/australia-news/2026/may/27/guardian-essential-poll-labors-housing-and-tax-changes-fail-to-win-over-voters-as-support-for-one-nation-swells",
       "redirects": 0,
@@ -2499,7 +2500,7 @@
       "fields": [
         "releaseUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://essentialreport.com.au/reports/27-may-2026",
       "redirects": 0,
@@ -2512,7 +2513,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://essentialreport.com.au/wp-content/uploads/2026/06/Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf",
       "redirects": 0,
@@ -2525,7 +2526,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "wall",
       "finalUrl": "https://www.news.com.au/finance/money/tax/no-basis-labor-frontbencher-mark-butler-warns-landlords-over-500-a-year-rent-hikes-linked-to-cgt/news-story/0c74b51fc1b0b5704d9b4a0adf2df699",
       "redirects": 0,
@@ -2539,7 +2540,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "wall",
       "finalUrl": "https://www.dailytelegraph.com.au/news%2Fnsw%2Fpoll-reveals-australians-want-to-give-someone-else-a-go%2Fnews-story%2F822912d3d85418363515e3ea0e062986",
       "redirects": 0,
@@ -2552,7 +2553,7 @@
       "fields": [
         "releaseUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.foxhedgehog.com.au/news-den/the-daily-telegraph-may-2026-national-voter-sentiment-survey",
       "redirects": 0,
@@ -2565,7 +2566,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "moved",
       "finalUrl": "https://drive.google.com/file/d/1AqnfByNKcQKiRDKisB3PzFBivz6PE0Mb/view?usp=drivesdk",
       "redirects": 1,
@@ -2578,7 +2579,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.afr.com/politics/federal/one-nation-surges-ahead-of-labor-as-budget-flops-poll-20260531-p602d9",
       "redirects": 0,
@@ -2592,7 +2593,7 @@
         "issues.source",
         "releaseUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.accent-research.com/projects/afr%2C-redbridge-group-and-accent-research-may-2026-federal-poll",
       "redirects": 0,
@@ -2605,7 +2606,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://6b72024e-077a-44e2-88f5-dc1a0ed81099.usrfiles.com/ugd/b86980_c99eef2ffb4242f3b2d0da6311abf61e.pdf",
       "redirects": 0,
@@ -2618,7 +2619,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.roymorgan.com/findings/10242-federal-voting-intention-june-1-2026",
       "redirects": 0,
@@ -2631,7 +2632,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "wall",
       "finalUrl": "https://www.news24.com.au/nocookies?a=A.flavipes",
       "redirects": 2,
@@ -2646,7 +2647,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://d3nnbamw3dez3b.cloudfront.net/documents/Sky_News_SkyPulse_02_06_26_APC_Methodology_Statement.pdf",
       "redirects": 0,
@@ -2659,7 +2660,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "wall",
       "finalUrl": "https://www.theaustralian.com.au/nation/politics/newspoll-pauline-hansons-one-nation-in-front-of-labor-anthony-albanese-gets-worst-ever-rating/news-story/f4e47be80091b678d835cb9334fc8b0a",
       "redirects": 0,
@@ -2672,7 +2673,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://pyxispolling.com/api.php/images/document/26125276/NewspollMethodologyStatement8June2026byPyxis-65K2gj5PC1afG43d89wtLQ.pdf",
       "redirects": 0,
@@ -2685,7 +2686,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.roymorgan.com/findings/10246-federal-voting-intention-june-9-2026",
       "redirects": 0,
@@ -2699,7 +2700,7 @@
         "issues.source",
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.smh.com.au/politics/federal/hanson-overtakes-albanese-as-preferred-pm-coalition-crashes-to-record-low-20260614-p606lg.html",
       "redirects": 0,
@@ -2711,7 +2712,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.roymorgan.com/findings/10253-federal-voting-intention-june-15-2026",
       "redirects": 0,
@@ -2724,7 +2725,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "wall",
       "finalUrl": "https://www.news24.com.au/nocookies?a=A.flavipes",
       "redirects": 2,
@@ -2739,7 +2740,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGov_SkyPulse_16_06_26_APC_Methodology_Statement.pdf",
       "redirects": 0,
@@ -2752,7 +2753,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://demosau.com/news/one-nation-lead-grows-as-l-np-primary-sinks-to-18/",
       "redirects": 0,
@@ -2765,7 +2766,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://demosau.com/wp-content/uploads/2026/06/Capital-BriefDemosAU-Federal-Poll-June-2026-FINAL.pdf",
       "redirects": 0,
@@ -2778,7 +2779,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.roymorgan.com/findings/10261-federal-voting-intention-june-22-2026",
       "redirects": 0,
@@ -2791,7 +2792,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "wall",
       "finalUrl": "https://www.theaustralian.com.au/nation/politics/newspoll-anthony-albanese-and-labor-bounce-back-after-budget-tax-backflips-take-primary-vote-lead-from-one-nation/news-story/3c57c1c54f74b697324f5b5917e74337",
       "redirects": 0,
@@ -2804,7 +2805,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://pyxispolling.com/api.php/images/document/26605651/NewspollMethodologyStatement29June2026byPyxis-szOLdVanOJFNG1BOiiD1Hw.pdf",
       "redirects": 0,
@@ -2817,7 +2818,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.afr.com/politics/federal/hanson-takes-a-hit-as-labor-claws-back-the-lead-poll-20260628-p60ao9",
       "redirects": 0,
@@ -2831,7 +2832,7 @@
         "issues.source",
         "releaseUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.accent-research.com/projects/afr%2C-redbridge-group-and-accent-research-june-2026-federal-poll",
       "redirects": 0,
@@ -2844,7 +2845,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://6b72024e-077a-44e2-88f5-dc1a0ed81099.usrfiles.com/ugd/b86980_0fe4f080e2cd4654906be0f94268f9b2.pdf",
       "redirects": 0,
@@ -2857,7 +2858,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "wall",
       "finalUrl": "https://www.theaustralian.com.au/nation/politics/labor-and-anthony-albanese-on-the-slide-in-three-states-newspoll-finds/news-story/04a868def1628a7d516955cdd4bb5222",
       "redirects": 0,
@@ -2870,7 +2871,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.roymorgan.com/findings/10266-federal-voting-intention-june-29-2026",
       "redirects": 0,
@@ -2883,7 +2884,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.theguardian.com/australia-news/2026/jun/30/guardian-essential-poll-voters-reject-key-one-nation-policies-as-support-drops",
       "redirects": 0,
@@ -2897,7 +2898,7 @@
         "releaseUrl",
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://essentialreport.com.au/reports/30-june-2026",
       "redirects": 0,
@@ -2910,7 +2911,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://essentialreport.com.au/wp-content/uploads/2026/06/Essential-Report-Disclosure-Statement-Full-Questionnaire-2.pdf",
       "redirects": 0,
@@ -2923,7 +2924,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "wall",
       "finalUrl": "https://www.news24.com.au/nocookies?a=A.flavipes",
       "redirects": 2,
@@ -2938,7 +2939,7 @@
       "fields": [
         "releaseUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://yougov.com/articles/55081-labor-on-track-for-decisive-election-victory-as-coalition-support-hits-record-low",
       "redirects": 0,
@@ -2951,7 +2952,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://d3nnbamw3dez3b.cloudfront.net/documents/Yougov_SkyPulse_02_07_26_APC_Methodology_Statement.pdf",
       "redirects": 0,
@@ -2964,7 +2965,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.roymorgan.com/findings/10276-federal-voting-intention-july-6-2026",
       "redirects": 0,
@@ -2977,7 +2978,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.capitalbrief.com/newsletter/pauline-hansons-agenda-takes-a-hit-in-new-poll-701d8498-f9f1-43f6-ab7c-dd8d236dfa78/",
       "redirects": 0,
@@ -2991,7 +2992,7 @@
         "methodUrl",
         "releaseUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://demosau.com/wp-content/uploads/2026/07/Capital-BriefDemosAU-Federal-Poll-July-2026.pdf",
       "redirects": 0,
@@ -3005,7 +3006,7 @@
         "issues.source",
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.theage.com.au/politics/federal/the-varnish-has-come-off-support-slips-for-hanson-20260712-p60el9.html",
       "redirects": 0,
@@ -3017,7 +3018,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://demosau.com/news/new-mrp-model-points-to-hung-parliament/",
       "redirects": 0,
@@ -3030,7 +3031,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://demosau.com/wp-content/uploads/2026/07/DemosAU-Report-May-July-2026-MRP-Model-.pdf",
       "redirects": 0,
@@ -3043,7 +3044,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.roymorgan.com/findings/10283-federal-voting-intention-july-13-2026",
       "redirects": 0,
@@ -3056,7 +3057,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "wall",
       "finalUrl": "https://www.news24.com.au/nocookies?a=A.flavipes",
       "redirects": 2,
@@ -3071,7 +3072,7 @@
       "fields": [
         "releaseUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://yougov.com/articles/55192-labor-maintains-commanding-lead-over-one-nation-and-coalition-in-latest-yougov-public-data-poll",
       "redirects": 0,
@@ -3084,7 +3085,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGov_SkyPulse_14_07_26_APC_Methodology_Statement.pdf",
       "redirects": 0,
@@ -3097,7 +3098,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "wall",
       "finalUrl": "https://www.theaustralian.com.au/nation/politics/newspoll-pauline-hanson-regains-ground-and-liberals-rise-as-labor-falls-to-equal-lowest-point-since-2022/news-story/da8374ff67e3769478b13867909a1074",
       "redirects": 0,
@@ -3110,7 +3111,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://pyxispolling.com/api.php/images/document/26999641/NewspollMethodologyStatement20July2026byPyxis-UIky81cqYqHOd-HsdsjkDg.pdf",
       "redirects": 0,
@@ -3123,7 +3124,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.roymorgan.com/findings/10291-federal-voting-intention-july-20-2026",
       "redirects": 0,
@@ -3136,7 +3137,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.spectrestrategy.com/blog-3-1/australian-federal-political-update-april-2026-lrxjw",
       "redirects": 0,
@@ -3149,7 +3150,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.roymorgan.com/findings/10293-federal-voting-intention-july-27-2026",
       "redirects": 0,
@@ -3162,7 +3163,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.theguardian.com/australia-news/2026/jul/29/guardian-essential-poll-angus-taylors-approval-rating-crashes-and-one-nation-support-plateaus",
       "redirects": 0,
@@ -3176,7 +3177,7 @@
         "releaseUrl",
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://essentialreport.com.au/reports/28-july-2026",
       "redirects": 0,
@@ -3189,7 +3190,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://essentialreport.com.au/wp-content/uploads/2026/07/Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf",
       "redirects": 0,
@@ -3202,7 +3203,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "wall",
       "finalUrl": "https://www.news24.com.au/nocookies?a=A.flavipes",
       "redirects": 2,
@@ -3217,7 +3218,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://d3nnbamw3dez3b.cloudfront.net/documents/YougovNews24_Pulse_28_07_26_APC_Methodology_Statement.pdf",
       "redirects": 0,
@@ -3230,7 +3231,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.afr.com/politics/federal/arm-wrestle-one-nation-retakes-lead-over-labor-in-latest-poll-20260802-p60kn6",
       "redirects": 0,
@@ -3244,7 +3245,7 @@
         "issues.source",
         "releaseUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.accent-research.com/projects/afr%2C-redbridge-group-and-accent-research-july-2026-federal-poll",
       "redirects": 0,
@@ -3257,7 +3258,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://6b72024e-077a-44e2-88f5-dc1a0ed81099.usrfiles.com/ugd/b86980_e09c2025b9df424e98b0f2737e7ae4ca.pdf",
       "redirects": 0,
@@ -3270,7 +3271,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.roymorgan.com/findings/10341-voting-intentions-by-country-of-birth-september-2026",
       "redirects": 0,
@@ -3283,7 +3284,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.roymorgan.com/findings/10297-federal-voting-intention-august-3-2026",
       "redirects": 0,
@@ -3296,7 +3297,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "wall",
       "finalUrl": "https://www.theaustralian.com.au/nation/politics/newspoll-anthony-albaneses-labor-hits-a-julia-gillardlevel-low-primary-vote-after-winter-break/news-story/ca81774a347a1fd299e48ce0361d1a8a",
       "redirects": 0,
@@ -3309,7 +3310,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://pyxispolling.com/api.php/images/document/27378346/NewspollMethodologyStatement10August2026byPyxis-003bk-owSLhtvzyATwtUuA.pdf",
       "redirects": 0,
@@ -3322,7 +3323,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.roymorgan.com/findings/10307-federal-voting-intention-august-10-2026",
       "redirects": 0,
@@ -3335,7 +3336,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "wall",
       "finalUrl": "https://www.news24.com.au/nocookies?a=A.flavipes",
       "redirects": 2,
@@ -3350,7 +3351,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://d3nnbamw3dez3b.cloudfront.net/documents/News24_Pulse_11_08_26_APC_Methodology_Statement.pdf",
       "redirects": 0,
@@ -3364,7 +3365,7 @@
         "issues.source",
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.smh.com.au/politics/federal/labor-marked-down-on-migration-as-delayed-visa-shake-up-approaches-20260816-p60oq7.html",
       "redirects": 0,
@@ -3376,7 +3377,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.roymorgan.com/findings/10311-federal-voting-intention-august-17-2026",
       "redirects": 0,
@@ -3389,7 +3390,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.emrs.com.au/sites/default/files/documents/EMRS%20State%20and%20Federal%20Voting%20Intentions%20Report%20-%20August%202026%20-%20FINAL.pdf",
       "redirects": 0,
@@ -3402,7 +3403,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.capitalbrief.com/newsletter/hanson-support-plunges-in-new-poll-7ec0e908-55c4-434a-bd91-97190dcf30ff/",
       "redirects": 0,
@@ -3416,7 +3417,7 @@
         "methodUrl",
         "releaseUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://demosau.com/wp-content/uploads/2026/08/Capital-BriefDemosAU-Federal-Poll-August-2026.pdf",
       "redirects": 0,
@@ -3429,7 +3430,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.roymorgan.com/findings/10321-federal-voting-intention-august-24-2026",
       "redirects": 0,
@@ -3442,7 +3443,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "wall",
       "finalUrl": "https://www.news24.com.au/nocookies?a=A.flavipes",
       "redirects": 2,
@@ -3457,7 +3458,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://d3nnbamw3dez3b.cloudfront.net/documents/News24_Pulse_25_08_26_APC_Methodology_Statement.pdf",
       "redirects": 0,
@@ -3470,7 +3471,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "wall",
       "finalUrl": "https://www.theaustralian.com.au/nation/politics/newspoll-one-nation-surges-past-labor-as-anthony-albanese-vows-to-defeat-dishonest-populists/news-story/1d0a82aec5b93c4f219669693f66c02b",
       "redirects": 0,
@@ -3483,7 +3484,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://pyxispolling.com/api.php/images/document/27740193/NewspollMethodologyStatement31August2026byPyxis-A4iDRDxXIuKMFjSr8KuKuw.pdf",
       "redirects": 0,
@@ -3496,7 +3497,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.afr.com/politics/federal/cost-of-living-still-king-for-voters-but-immigration-debt-on-the-rise-20260830-p60srn",
       "redirects": 0,
@@ -3510,7 +3511,7 @@
         "issues.source",
         "releaseUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.accent-research.com/projects/afr-redbridge-group-and-accent-research-august-2026-federal-poll",
       "redirects": 0,
@@ -3523,7 +3524,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://6b72024e-077a-44e2-88f5-dc1a0ed81099.usrfiles.com/ugd/b86980_cab524c6cbb54cdc80cfeed7d9863703.pdf",
       "redirects": 0,
@@ -3536,7 +3537,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.roymorgan.com/findings/10328-federal-voting-intention-august-31-2026",
       "redirects": 0,
@@ -3549,7 +3550,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.theguardian.com/australia-news/2026/sep/02/guardian-essential-poll-one-nation-popularity-slips-albanese-records-lowest-approval-as-prime-minister-ntwnfb",
       "redirects": 0,
@@ -3563,7 +3564,7 @@
         "releaseUrl",
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://essentialreport.com.au/reports/01-september-2026",
       "redirects": 0,
@@ -3576,7 +3577,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://essentialreport.com.au/wp-content/uploads/2026/09/Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf",
       "redirects": 0,
@@ -3589,7 +3590,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.roymorgan.com/findings/10333-federal-voting-intention-september-7-2026",
       "redirects": 0,
@@ -3602,7 +3603,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "wall",
       "finalUrl": "https://www.news24.com.au/nocookies?a=A.flavipes",
       "redirects": 2,
@@ -3617,7 +3618,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://d3nnbamw3dez3b.cloudfront.net/documents/News24_Pulse_08_09_26_APC_Methodology_Statement.pdf",
       "redirects": 0,
@@ -3631,7 +3632,7 @@
         "issues.source",
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.smh.com.au/politics/federal/debt-fears-grip-voters-as-albanese-s-approval-rating-slides-20260913-p60wv8.html",
       "redirects": 0,
@@ -3643,7 +3644,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.roymorgan.com/findings/10343-federal-voting-intention-september-14-2026",
       "redirects": 0,
@@ -3656,7 +3657,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.capitalbrief.com/newsletter/exclusive-poll-voters-back-social-media-reform-fbd908f1-a09e-4d1e-9713-9c8c02dd0d31/",
       "redirects": 0,
@@ -3670,7 +3671,7 @@
         "methodUrl",
         "releaseUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://demosau.com/wp-content/uploads/2026/09/Capital-BriefDemosAU-Federal-Poll-September-2026.pdf",
       "redirects": 0,
@@ -3683,7 +3684,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "wall",
       "finalUrl": "https://www.theaustralian.com.au/nation/politics/newspoll-support-for-labor-anthony-albanese-crashes/news-story/1a430c02f4dea76c3cc8d92e3b83e455",
       "redirects": 0,
@@ -3696,7 +3697,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://pyxispolling.com/api.php/images/document/28195281/NewspollMethodologyStatement21September2026byPyxis-bToKYVD66G-g0e4tmAkQNA.pdf",
       "redirects": 0,
@@ -3709,7 +3710,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "wall",
       "finalUrl": "https://www.theaustralian.com.au/nation/politics/one-nation-supports-rockets-in-queensland-nsw-and-wa-with-hanson-top-pm-choice-up-north/news-story/076a02f293b8834f3dc00dfa73b637b6",
       "redirects": 0,
@@ -3722,7 +3723,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.capitalbrief.com/newsletter/hanson-slips-in-latest-capital-brief-poll-9d5b141e-3f50-4e8b-80e2-c248274752bc/",
       "redirects": 0,
@@ -3735,7 +3736,7 @@
       "fields": [
         "releaseUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://demosau.com/news/new-mega-poll-shows-one-nation-losing-ground/",
       "redirects": 0,
@@ -3748,7 +3749,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://demosau.com/wp-content/uploads/2026/10/DemosAU-Report-Aug-Sept-2026-MRP-Model-1.pdf",
       "redirects": 0,
@@ -3761,7 +3762,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.roymorgan.com/findings/10353-federal-voting-intention-september-21-2026",
       "redirects": 0,
@@ -3774,7 +3775,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "wall",
       "finalUrl": "https://www.news24.com.au/nocookies?a=A.flavipes",
       "redirects": 2,
@@ -3789,7 +3790,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://d3nnbamw3dez3b.cloudfront.net/documents/News24_Pulse_22_09_26_APC_Methodology_Statement.pdf",
       "redirects": 0,
@@ -3802,7 +3803,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.roymorgan.com/findings/10363-federal-voting-intention-september-29-2026",
       "redirects": 0,
@@ -3815,7 +3816,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.theguardian.com/australia-news/2026/sep/29/guardian-essential-poll-coalitions-primary-vote-sinks-to-lowest-ever-as-majority-support-hardline-immigration-ideas",
       "redirects": 0,
@@ -3829,7 +3830,7 @@
         "releaseUrl",
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://essentialreport.com.au/reports/30-september-2026",
       "redirects": 0,
@@ -3842,7 +3843,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://essentialreport.com.au/wp-content/uploads/2026/09/Essential-Report-Disclosure-Statement-Full-Questionnaire-2.pdf",
       "redirects": 0,
@@ -3855,7 +3856,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.afr.com/politics/federal/voters-turn-on-albanese-and-chalmers-as-economic-concerns-bite-20261004-p612n5",
       "redirects": 0,
@@ -3869,7 +3870,7 @@
         "issues.source",
         "releaseUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.accent-research.com/projects/afr-redbridge-group-and-accent-research-september-2026-federal-poll",
       "redirects": 0,
@@ -3882,7 +3883,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://6b72024e-077a-44e2-88f5-dc1a0ed81099.usrfiles.com/ugd/b86980_db6216a1a7594e93b08dbc9ca3c9e51b.pdf",
       "redirects": 0,
@@ -3895,7 +3896,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "wall",
       "finalUrl": "https://www.news24.com.au/nocookies?a=A.flavipes",
       "redirects": 2,
@@ -3910,7 +3911,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://d3nnbamw3dez3b.cloudfront.net/documents/News24_Pulse_06_10_26_APC_Methodology_Statement.pdf",
       "redirects": 0,
@@ -3923,7 +3924,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "wall",
       "finalUrl": "https://www.theaustralian.com.au/nation/politics/terrible-20s-albanese-taylor-and-hanson-all-stuck-below-30-per-cent-primary-vote-in-newspoll/news-story/70c714118c3eb262e222be862e0a1850",
       "redirects": 0,
@@ -3936,7 +3937,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://pyxispolling.com/api.php/images/document/28591766/NewspollMethodologyStatement12October2026byPyxis-9kKHvHQTEmIDHaVKW51xJA.pdf",
       "redirects": 0,
@@ -3950,7 +3951,7 @@
         "issues.source",
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.smh.com.au/politics/federal/voters-cool-on-hanson-as-albanese-wears-the-blame-for-cost-of-living-20261011-p614hp.html",
       "redirects": 0,
@@ -3963,7 +3964,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.roymorgan.com/findings/10366-federal-voting-intention-october-12-2026",
       "redirects": 0,
@@ -3976,7 +3977,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "wall",
       "finalUrl": "https://www.news24.com.au/nocookies?a=A.flavipes",
       "redirects": 2,
@@ -3991,7 +3992,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://d3nnbamw3dez3b.cloudfront.net/documents/News24_Pulse_20_10_26_APC_Methodology_Statement.pdf",
       "redirects": 0,
@@ -4004,7 +4005,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.roymorgan.com/findings/10376-federal-voting-intention-october-26-2026",
       "redirects": 0,
@@ -4017,7 +4018,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.capitalbrief.com/article/coalition-gets-crucial-polling-boost-ahead-of-bruising-week-for-labor-1cdc69fb-9d9a-4995-9640-6f8e3304cb8c/",
       "redirects": 0,
@@ -4030,7 +4031,7 @@
       "fields": [
         "releaseUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://demosau.com/wp-content/uploads/DemosAU/capital-brief-poll-trends-2026.html",
       "redirects": 0,
@@ -4043,7 +4044,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.theguardian.com/australia-news/2026/oct/28/guardian-essential-poll-labor-albanese-one-nation-hanson-coalition-ntwnfb",
       "redirects": 0,
@@ -4058,7 +4059,7 @@
         "releaseUrl",
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://essentialreport.com.au/reports/28-october-2026",
       "redirects": 0,
@@ -4071,7 +4072,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://essentialreport.com.au/wp-content/uploads/2026/10/Essential-Report-Disclosure-Statement-Full-Questionnaire-.pdf",
       "redirects": 0,
@@ -4084,7 +4085,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "wall",
       "finalUrl": "https://www.theaustralian.com.au/nation/politics/newspoll-labor-slumps-as-voters-mark-down-jim-chalmers/news-story/7b4064ac2f0cb1bb1944e6409216eae9",
       "redirects": 0,
@@ -4098,7 +4099,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://pyxispolling.com/api.php/images/document/29057920/NewspollMethodologyStatement2November2026byPyxis-q9y5IgIL6HJD5Ixfy18XkA.pdf",
       "redirects": 0,
@@ -4111,7 +4112,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "wall",
       "finalUrl": "https://www.news24.com.au/nocookies?a=A.flavipes",
       "redirects": 2,
@@ -4126,7 +4127,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://d3nnbamw3dez3b.cloudfront.net/documents/News24_Pulse_03_11_26_APC_Methodology_Statement_1.pdf",
       "redirects": 0,
@@ -4139,7 +4140,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.spectrestrategy.com/blog-3-1/australian-federal-political-update-november-2026-lrxjw-682xb",
       "redirects": 0,
@@ -4152,7 +4153,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.afr.com/politics/federal/blow-for-pm-as-coalition-closes-in-on-labor-20261108-p61cbv",
       "redirects": 0,
@@ -4166,7 +4167,7 @@
         "issues.source",
         "releaseUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.accent-research.com/projects/afr-redbridge-group-and-accent-research-november-2026-federal-poll",
       "redirects": 0,
@@ -4179,7 +4180,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://6b72024e-077a-44e2-88f5-dc1a0ed81099.usrfiles.com/ugd/b86980_ab6caba0abb44d15a1268fde42f282d5.pdf",
       "redirects": 0,
@@ -4193,7 +4194,7 @@
         "issues.source",
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.smh.com.au/politics/federal/only-one-in-five-voters-trust-albanese-now-as-blame-sticks-for-cost-of-living-20261108-p61cbo.html",
       "redirects": 0,
@@ -4205,7 +4206,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.roymorgan.com/findings/10377-federal-voting-intention-november-9-2026",
       "redirects": 0,
@@ -4218,7 +4219,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.emrs.com.au/sites/default/files/documents/EMRS%20-%20Federal%20Voting%20Intentions%20Report%20-%20Nov%202026.pdf",
       "redirects": 0,
@@ -4231,7 +4232,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.roymorgan.com/findings/10387-federal-voting-intention-november-16-2026",
       "redirects": 0,
@@ -4244,7 +4245,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "wall",
       "finalUrl": "https://www.news24.com.au/nocookies?a=A.flavipes",
       "redirects": 2,
@@ -4259,7 +4260,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://d3nnbamw3dez3b.cloudfront.net/documents/News24_Poll_25_APC_Methodology_Statement_03_12_26.pdf",
       "redirects": 0,
@@ -4272,7 +4273,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "error",
       "finalUrl": "https://www.theaustralian.com.au/nation/politics/newspoll-voters-lose-faith-in-anthony-albanese-angus-taylor-now-preferred-prime-minister/news-story/90905fa4caacd9f45e3b8694cf4a197e",
       "redirects": 0,
@@ -4285,7 +4286,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://pyxispolling.com/api.php/images/document/29512003/NewspollMethodologyStatement23November2026byPyxis-WPUE81Z70vMWIidssO-lkw.pdf",
       "redirects": 0,
@@ -4298,7 +4299,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.capitalbrief.com/article/exclusive-albanese-suffers-polling-hit-as-voters-blame-labor-for-the-economy-24fd0409-8d67-45e8-9b09-b7ce23e19ef8/",
       "redirects": 0,
@@ -4310,7 +4311,7 @@
       "fields": [
         "releaseUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://demosau.com/wp-content/uploads/DemosAU/national-poll-nov-2026v2.html",
       "redirects": 0,
@@ -4323,7 +4324,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://demosau.com/wp-content/uploads/2026/11/DemosAU_National_Poll_November_2026_Methodology_Statement.pdf",
       "redirects": 0,
@@ -4336,7 +4337,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.theguardian.com/australia-news/2026/nov/25/guardian-essential-poll-anthony-albaneses-ai-datacentres-labor-one-nation-coalition",
       "redirects": 0,
@@ -4350,7 +4351,7 @@
         "releaseUrl",
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://essentialreport.com.au/reports/25th-november-2026",
       "redirects": 0,
@@ -4363,7 +4364,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://essentialreport.com.au/wp-content/uploads/2026/11/Essential-Report-Disclosure-Statement-Full-Questionnaire-1.pdf",
       "redirects": 0,
@@ -4376,7 +4377,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.roymorgan.com/findings/10401-federal-voting-intention-november-30-2026",
       "redirects": 0,
@@ -4389,7 +4390,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "wall",
       "finalUrl": "https://www.news24.com.au/nocookies?a=A.flavipes",
       "redirects": 2,
@@ -4404,19 +4405,20 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://d3nnbamw3dez3b.cloudfront.net/documents/News24_Poll_26_APC_Methodology_Statement_03_12_26.pdf",
       "redirects": 0,
       "status": 206,
-      "note": ""
+      "note": "",
+      "wayback": "2026-12-30"
     },
     {
       "url": "https://www.capitalbrief.com/article/labor-now-has-0-probability-of-winning-election-majority-after-polling-collapse-39248f14-1def-48c6-8114-582ca6a0630d/",
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.capitalbrief.com/article/labor-now-has-0-probability-of-winning-election-majority-after-polling-collapse-39248f14-1def-48c6-8114-582ca6a0630d/",
       "redirects": 0,
@@ -4428,7 +4430,7 @@
       "fields": [
         "releaseUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://demosau.com/news/latest-demosau-mega-poll-shows-labor-would-lose-government-if-election-held-today/",
       "redirects": 0,
@@ -4441,7 +4443,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://demosau.com/wp-content/uploads/2026/12/DemosAU_Q4_2026_MRP_Methodology.pdf",
       "redirects": 0,
@@ -4455,7 +4457,7 @@
         "issues.source",
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.afr.com/politics/federal/labor-hits-record-low-as-voters-warm-to-angus-taylor-20261206-p61k5l",
       "redirects": 0,
@@ -4468,7 +4470,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.afr.com/politics/federal/labor-could-lose-half-its-seats-poll-20261216-p61m0n",
       "redirects": 0,
@@ -4481,7 +4483,7 @@
       "fields": [
         "releaseUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.accent-research.com/projects/afr-redbridge-group-and-accent-research-federal-vote-intention-mrp",
       "redirects": 0,
@@ -4494,7 +4496,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://6b72024e-077a-44e2-88f5-dc1a0ed81099.usrfiles.com/ugd/b86980_22dddd0076194654a4d06ad4b283e3c8.pdf",
       "redirects": 0,
@@ -4507,7 +4509,7 @@
         "issues.source",
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.smh.com.au/politics/federal/labor-s-primary-vote-crashes-to-its-lowest-point-this-term-20261207-p61k5c.html",
       "redirects": 0,
@@ -4519,7 +4521,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "error",
       "finalUrl": "https://www.theaustralian.com.au/nation/politics/newspoll-anthony-albaneses-labor-hits-record-low-as-coalition-begins-major-comeback/news-story/69e925497ccdb0ac99f8d89446681fa6",
       "redirects": 0,
@@ -4532,7 +4534,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://pyxispolling.com/api.php/images/document/29816170/NewspollMethodologyStatement14December2026byPyxis-cO9j8XRaluGyEynnHdG3_w.pdf",
       "redirects": 0,
@@ -4545,7 +4547,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "error",
       "finalUrl": "https://www.theaustralian.com.au/nation/politics/newspoll-women-youth-and-parttimers-abandon-anthony-albanese-in-new-quarterly-analysis-of-polls/news-story/50656f027ea090ef56540a7fdea0d53b",
       "redirects": 0,
@@ -4558,7 +4560,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.roymorgan.com/findings/10418-federal-voting-intention-december-14-2026",
       "redirects": 0,
@@ -4571,12 +4573,13 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.theguardian.com/australia-news/2026/dec/16/guardian-essential-poll-australians-end-2026-pessimistic",
       "redirects": 0,
       "status": 206,
-      "note": ""
+      "note": "",
+      "wayback": "2026-12-30"
     },
     {
       "url": "https://essentialreport.com.au/reports/december-2026",
@@ -4584,7 +4587,7 @@
         "releaseUrl",
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://essentialreport.com.au/reports/december-2026",
       "redirects": 0,
@@ -4597,7 +4600,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://essentialreport.com.au/wp-content/uploads/2026/12/Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf",
       "redirects": 0,
@@ -4610,7 +4613,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "wall",
       "finalUrl": "https://www.news24.com.au/nocookies?a=A.flavipes",
       "redirects": 2,
@@ -4625,7 +4628,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://d3nnbamw3dez3b.cloudfront.net/documents/News24_Poll_27_APC_Methodology_Statement_15_12_26.pdf",
       "redirects": 0,
@@ -4638,7 +4641,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://essentialreport.com.au/reports/13-may-2025",
       "redirects": 0,
@@ -4651,7 +4654,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.secnewgate.com.au/wp-content/uploads/2025/07/SEC-Newgate-Mood-of-the-Nation-Report-July-2025.pdf",
       "redirects": 0,
@@ -4664,7 +4667,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.secnewgate.com.au/wp-content/uploads/2025/07/NGR-2203003-MOTN-Methodology-Disclosure-Statement-July-2025-1.pdf",
       "redirects": 0,
@@ -4677,7 +4680,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://essentialreport.com.au/reports/30-july-2025",
       "redirects": 0,
@@ -4691,7 +4694,7 @@
         "issues.source",
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://essentialreport.com.au/reports/27-august-2025",
       "redirects": 0,
@@ -4704,7 +4707,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.secnewgate.com.au/wp-content/uploads/2025/09/SEC-Newgate-Mood-of-the-Nation-Report-September-2025.pdf",
       "redirects": 0,
@@ -4717,7 +4720,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.secnewgate.com.au/wp-content/uploads/2025/09/NGR-2203003-MOTN-Methodology-Disclosure-Statement-September-2025.pdf",
       "redirects": 0,
@@ -4730,7 +4733,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.secnewgate.com.au/wp-content/uploads/2025/11/SEC-Newgate-Mood-of-the-Nation-Report-November-2025.pdf",
       "redirects": 0,
@@ -4743,7 +4746,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.secnewgate.com.au/wp-content/uploads/2025/11/NGR-2203003-MOTN-Methodology-Disclosure-Statement-November-2025-F1-1.pdf",
       "redirects": 0,
@@ -4756,7 +4759,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://freshwaterstrategy.com/wp-content/uploads/Data-Tables-News-Australia-Freshwater-Strategy-Federal-Poll-18012679.xlsx",
       "redirects": 0,
@@ -4769,7 +4772,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.secnewgate.com.au/wp-content/uploads/2026/02/SEC-Newgate-Mood-of-the-Nation-Report-February-2026-1.pdf",
       "redirects": 0,
@@ -4782,7 +4785,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.secnewgate.com.au/wp-content/uploads/2026/02/NGR-2203003-MOTN-Methodology-Disclosure-Statement-FEBRUARY-2026.pdf",
       "redirects": 0,
@@ -4795,7 +4798,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://freshwaterstrategy.com/wp-content/uploads/Data-Tables-News-Australia-Freshwater-Strategy-Federal-Poll-300326.xlsx",
       "redirects": 0,
@@ -4808,7 +4811,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://freshwaterstrategy.com/wp-content/uploads/Data-Tables-News-Australia-Freshwater-Strategy-Aus-Polling-300426.xlsx",
       "redirects": 0,
@@ -4821,7 +4824,7 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://freshwaterstrategy.com/wp-content/uploads/Data-Tables-News-Australia-Freshwater-Strategy-Aus-Polling-150526.xlsx",
       "redirects": 0,
@@ -4835,7 +4838,7 @@
         "issues.source",
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.secnewgate.com.au/wp-content/uploads/2026/05/SEC-Newgate-Mood-of-the-Nation-Report-May-2026-1.pdf",
       "redirects": 0,
@@ -4848,7 +4851,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.secnewgate.com.au/wp-content/uploads/2026/05/NGR-2203003-MOTN-Methodology-Disclosure-Statement-May-2026.pdf",
       "redirects": 0,
@@ -4862,7 +4865,7 @@
         "issues.source",
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.secnewgate.com.au/wp-content/uploads/2026/07/SEC-Newgate-Mood-of-the-Nation-Report-July-2026.pdf",
       "redirects": 0,
@@ -4875,7 +4878,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.secnewgate.com.au/wp-content/uploads/2026/07/NGR-2203003-MOTN-Methodology-Disclosure-Statement-July-2026.pdf",
       "redirects": 0,
@@ -4888,12 +4891,13 @@
       "fields": [
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://freshwaterstrategy.com/wp-content/uploads/Data-Tables-GIIA-Freshwater-Strategy-260826.xlsx",
       "redirects": 0,
       "status": 206,
-      "note": ""
+      "note": "",
+      "wayback": "2026-12-30"
     },
     {
       "url": "https://www.secnewgate.com.au/wp-content/uploads/2026/09/SEC-Newgate-Mood-of-the-Nation-September-2026-Report.pdf",
@@ -4901,7 +4905,7 @@
         "issues.source",
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.secnewgate.com.au/wp-content/uploads/2026/09/SEC-Newgate-Mood-of-the-Nation-September-2026-Report.pdf",
       "redirects": 0,
@@ -4914,7 +4918,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.secnewgate.com.au/wp-content/uploads/2026/09/NGR-2203003-MOTN-Methodology-Disclosure-Statement-September-2026.pdf",
       "redirects": 0,
@@ -4928,7 +4932,7 @@
         "issues.source",
         "url"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.secnewgate.com.au/wp-content/uploads/2026/11/SEC-Newgate-Mood-of-the-Nation-Report-Nov-2026-W28.pdf",
       "redirects": 0,
@@ -4941,7 +4945,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.secnewgate.com.au/wp-content/uploads/2026/12/NGR-2203003-MOTN-Methodology-Disclosure-Statement-November-2026.pdf",
       "redirects": 0,
@@ -4954,7 +4958,7 @@
       "fields": [
         "issues.source"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.ipsos.com/sites/default/files/ct/publication/documents/2026-02/AU%20NATIONAL%20IPSOS%20ISSUES%20MONITOR%20-%20JAN-DEC%20REPORTS%202025.pdf",
       "redirects": 0,
@@ -4967,7 +4971,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.ipsos.com/sites/default/files/2026-01/APC%20Methodology%20Disclosure%20Statement%20-%20Issues%20Monitor%20December%202025.pdf",
       "redirects": 0,
@@ -4980,7 +4984,7 @@
       "fields": [
         "issues.source"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.ipsos.com/sites/default/files/ct/publication/documents/2026-02/IM_Nat_Jan26_v2.pdf",
       "redirects": 0,
@@ -4993,7 +4997,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.ipsos.com/sites/default/files/2026-02/APC%20Methodology%20Disclosure%20Statement%20-%20Issues%20Monitor%20January%202026.pdf",
       "redirects": 0,
@@ -5006,7 +5010,7 @@
       "fields": [
         "issues.source"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.ipsos.com/sites/default/files/ct/publication/documents/2026-03/IM_Nat_Feb26_v2_Final.pdf",
       "redirects": 0,
@@ -5019,7 +5023,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.ipsos.com/sites/default/files/2026-03/APC%20Methodology%20Disclosure%20Statement%20-%20Issues%20Monitor%20February%202026.pdf",
       "redirects": 0,
@@ -5032,7 +5036,7 @@
       "fields": [
         "issues.source"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.ipsos.com/sites/default/files/ct/publication/documents/2026-03/IM_Nat_March_26.pdf",
       "redirects": 0,
@@ -5045,7 +5049,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.ipsos.com/sites/default/files/2026-04/APC%20Methodology%20Disclosure%20Statement%20-%20Issues%20Monitor%20March%202026_1.pdf",
       "redirects": 0,
@@ -5058,7 +5062,7 @@
       "fields": [
         "issues.source"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.ipsos.com/sites/default/files/ct/publication/documents/2026-05/IM_Nat_Apr26_v1.pdf",
       "redirects": 0,
@@ -5071,7 +5075,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.ipsos.com/sites/default/files/2026-06/APC%20Methodology%20Disclosure%20Statement%20-%20Issues%20Monitor%20April%202026_0.pdf",
       "redirects": 0,
@@ -5084,7 +5088,7 @@
       "fields": [
         "issues.source"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.ipsos.com/sites/default/files/ct/publication/documents/2026-06/IM_Nat_May26_v2.pdf",
       "redirects": 0,
@@ -5097,7 +5101,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.ipsos.com/sites/default/files/2026-08/APC%20Methodology%20Disclosure%20Statement%20-%20Issues%20Monitor%20May%202026_0.pdf",
       "redirects": 0,
@@ -5110,7 +5114,7 @@
       "fields": [
         "issues.source"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.ipsos.com/sites/default/files/IM_Nat_Jun_26_v4_0.pdf",
       "redirects": 0,
@@ -5123,7 +5127,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.ipsos.com/sites/default/files/2026-08/APC%20Methodology%20Disclosure%20Statement%20-%20Issues%20Monitor%20June%202026.pdf",
       "redirects": 0,
@@ -5136,7 +5140,7 @@
       "fields": [
         "issues.source"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.ipsos.com/sites/default/files/ct/publication/documents/2026-08/IM_Nat_Jul_26_v2.pdf",
       "redirects": 0,
@@ -5149,7 +5153,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.ipsos.com/sites/default/files/2026-08/APC%20Methodology%20Disclosure%20Statement%20-%20Issues%20Monitor%20July%202026_0.pdf",
       "redirects": 0,
@@ -5162,7 +5166,7 @@
       "fields": [
         "issues.source"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.ipsos.com/sites/default/files/ct/publication/documents/2026-09/IM_Nat_Aug_26_v1.pdf",
       "redirects": 0,
@@ -5175,7 +5179,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.ipsos.com/sites/default/files/2026-08/APC%20Methodology%20Disclosure%20Statement%20-%20Issues%20Monitor%20August%202026.pdf",
       "redirects": 0,
@@ -5188,7 +5192,7 @@
       "fields": [
         "issues.source"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.ipsos.com/sites/default/files/IM_Nat_Sep_26_V3.pdf",
       "redirects": 0,
@@ -5201,7 +5205,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.ipsos.com/sites/default/files/2026-10/APC%20Methodology%20Disclosure%20Statement%20-%20Issues%20Monitor%20September%202026_2.pdf",
       "redirects": 0,
@@ -5214,7 +5218,7 @@
       "fields": [
         "issues.source"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.ipsos.com/sites/default/files/ct/publication/documents/2026-11/IM_Nat_Oct_26_v3.pdf",
       "redirects": 0,
@@ -5227,7 +5231,7 @@
       "fields": [
         "methodUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.ipsos.com/sites/default/files/2026-11/APC%20Methodology%20Disclosure%20Statement%20-%20Issues%20Monitor%20October%202026_4.pdf",
       "redirects": 0,
@@ -5240,7 +5244,7 @@
       "fields": [
         "issues.source"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.ipsos.com/sites/default/files/IM_Nat_Nov26_v5.pdf",
       "redirects": 0,
@@ -5253,7 +5257,7 @@
       "fields": [
         "issues.source"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "moved",
       "finalUrl": "https://e.infogram.com/_/PRIwIulL9llfREvxrK8v?src=embed",
       "redirects": 1,
@@ -5266,7 +5270,7 @@
       "fields": [
         "issues.source"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "moved",
       "finalUrl": "https://e.infogram.com/_/S35yUFnaiop6DAuLzJfN?src=embed",
       "redirects": 1,
@@ -5279,7 +5283,7 @@
       "fields": [
         "issues.source"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "moved",
       "finalUrl": "https://e.infogram.com/_/TBlBtAE3k0f4YBE6MIpF?src=embed",
       "redirects": 1,
@@ -5292,7 +5296,7 @@
       "fields": [
         "site"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.theguardian.com/australia-news/essential-poll",
       "redirects": 0,
@@ -5305,7 +5309,7 @@
       "fields": [
         "site"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.roymorgan.com/findings",
       "redirects": 0,
@@ -5318,7 +5322,7 @@
       "fields": [
         "site"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "wall",
       "finalUrl": "https://www.theaustralian.com.au/topics/newspoll?eafs_enabled=false",
       "redirects": 0,
@@ -5332,7 +5336,7 @@
       "fields": [
         "site"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.capitalbrief.com/topic/polling/",
       "redirects": 0,
@@ -5346,7 +5350,7 @@
         "releaseHub",
         "site"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.smh.com.au/national/resolve-political-monitor-20210322-p57cvx.html",
       "redirects": 0,
@@ -5359,7 +5363,7 @@
       "fields": [
         "site"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.afr.com/topic/redbridge-accent-poll-6ikd",
       "redirects": 0,
@@ -5372,7 +5376,7 @@
       "fields": [
         "site"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "wall",
       "finalUrl": "https://www.news24.com.au/nocookies?a=A.flavipes",
       "redirects": 2,
@@ -5387,7 +5391,7 @@
       "fields": [
         "site"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.spectrestrategy.com/blog-3-1",
       "redirects": 0,
@@ -5400,7 +5404,7 @@
       "fields": [
         "site"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.secnewgate.com.au/news-views/?_category=research",
       "redirects": 0,
@@ -5413,7 +5417,7 @@
       "fields": [
         "site"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.ipsos.com/en-au/issuesmonitor",
       "redirects": 0,
@@ -5426,7 +5430,7 @@
       "fields": [
         "vic.sourceUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.theage.com.au/politics/victoria/support-for-daniel-andrews-rises-as-he-marks-3000-days-in-office-20230219-p5clok.html",
       "redirects": 0,
@@ -5439,7 +5443,7 @@
       "fields": [
         "vic.sourceUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.theage.com.au/politics/victoria/labor-holds-lead-over-state-coalition-but-deeming-drama-fails-to-make-dent-20230421-p5d2cc.html",
       "redirects": 0,
@@ -5452,7 +5456,7 @@
       "fields": [
         "vic.sourceUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.roymorgan.com/findings/9218-roy-morgan-survey-on-voting-intention-in-victoria-may-23-2023",
       "redirects": 0,
@@ -5465,7 +5469,7 @@
       "fields": [
         "vic.sourceUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.theage.com.au/politics/victoria/can-t-get-much-lower-pesutto-s-coalition-sinks-to-new-low-in-polls-20230614-p5dgeq.html",
       "redirects": 0,
@@ -5478,7 +5482,7 @@
       "fields": [
         "vic.sourceUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.roymorgan.com/findings/support-for-victorian-government-and-premier-daniel-andrews-plunges-after-cancellation-of-commonwealth-games",
       "redirects": 0,
@@ -5491,7 +5495,7 @@
       "fields": [
         "vic.sourceUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.theage.com.au/politics/victoria/labor-s-lead-stays-strong-but-andrews-personal-popularity-falls-20230816-p5dx0e.html",
       "redirects": 0,
@@ -5504,7 +5508,7 @@
       "fields": [
         "vic.sourceUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://redbridgegroup.com.au/wp-content/uploads/2023/09/Vic-votes-survey-Sept-2023.pdf",
       "redirects": 0,
@@ -5517,7 +5521,7 @@
       "fields": [
         "vic.sourceUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.theage.com.au/politics/victoria/jacinta-allan-maintains-commanding-lead-over-coalition-but-gap-narrows-20231010-p5eb5f.html",
       "redirects": 0,
@@ -5530,7 +5534,7 @@
       "fields": [
         "vic.sourceUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.theage.com.au/politics/victoria/support-for-allan-dips-but-labor-holds-strong-lead-over-coalition-20231208-p5eq38.html",
       "redirects": 0,
@@ -5543,7 +5547,7 @@
       "fields": [
         "vic.sourceUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "wall",
       "finalUrl": "https://www.heraldsun.com.au/news/victoria/liberal-brand-a-very-damaged-product-in-victoria-redbridge-director-tony-barry-says/news-story/d6eac63bd65cf3568dceebb500796ca1",
       "redirects": 0,
@@ -5556,7 +5560,7 @@
       "fields": [
         "vic.sourceUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "wall",
       "finalUrl": "https://www.heraldsun.com.au/news/victoria/coalition-records-best-primary-vote-result-since-june-2021-poll/news-story/a8656e6e9eafd8960765483a9ffb51e8",
       "redirects": 0,
@@ -5570,7 +5574,7 @@
       "fields": [
         "vic.sourceUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.theage.com.au/politics/victoria/slip-in-labor-support-pushes-pesutto-s-team-ahead-for-first-time-in-years-20240327-p5ffl9.html",
       "redirects": 0,
@@ -5583,7 +5587,7 @@
       "fields": [
         "vic.sourceUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.theage.com.au/politics/victoria/labor-s-popularity-plunges-as-voters-demand-government-tackle-debt-20240520-p5jf41.html",
       "redirects": 0,
@@ -5596,7 +5600,7 @@
       "fields": [
         "vic.sourceUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "wall",
       "finalUrl": "https://www.heraldsun.com.au/news/victoria/jacinta-allans-labor-government-would-win-election-polling-shows/news-story/4c411835b5aa4ceba971d50f89df58ef",
       "redirects": 0,
@@ -5609,7 +5613,7 @@
       "fields": [
         "vic.sourceUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.theage.com.au/national/victoria/labor-primary-vote-slumps-under-premier-jacinta-allan-20240717-p5jubs.html",
       "redirects": 0,
@@ -5622,7 +5626,7 @@
       "fields": [
         "vic.sourceUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "wall",
       "finalUrl": "https://www.heraldsun.com.au/news/victoria/victorian-voters-vent-anger-at-allan-govt-in-shock-poll-result/news-story/c397c3fb09084fac8b1e36bc3c3e48a7",
       "redirects": 0,
@@ -5636,7 +5640,7 @@
       "fields": [
         "vic.sourceUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "gone",
       "finalUrl": "https://www.wolfandsmith.com/_files/ugd/78f0d6_e57dc0b5dbeb40beb34102811ab6374f.pdf",
       "redirects": 0,
@@ -5648,7 +5652,7 @@
       "fields": [
         "vic.sourceUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.theage.com.au/politics/victoria/john-pesutto-within-striking-distance-as-state-s-preferred-premier-20240910-p5k9d5.html",
       "redirects": 0,
@@ -5661,7 +5665,7 @@
       "fields": [
         "vic.sourceUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "wall",
       "finalUrl": "https://www.heraldsun.com.au/news/victoria/allan-government-facing-voter-backlash-over-housing-affordability-as-suburban-rail-loop-concerns-mount/news-story/0fafb666e9f1374db1b698464fc16ecd",
       "redirects": 0,
@@ -5674,7 +5678,7 @@
       "fields": [
         "vic.sourceUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "wall",
       "finalUrl": "https://www.heraldsun.com.au/news/victoria/coalition-in-electionwinning-position-after-edging-ahead-of-labor/news-story/f2db9d30cb1d5881258fd12b7568ff43",
       "redirects": 0,
@@ -5688,7 +5692,7 @@
       "fields": [
         "vic.sourceUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.theage.com.au/national/victoria/john-pesutto-chalks-up-a-first-time-victory-over-jacinta-allan-in-latest-resolve-poll-20241111-p5kphq.html",
       "redirects": 0,
@@ -5701,7 +5705,7 @@
       "fields": [
         "vic.sourceUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "wall",
       "finalUrl": "https://www.heraldsun.com.au/news/victoria/cashstrapped-victorians-shift-support-to-coalition-according-to-new-poll/news-story/1462038ab13029839c8b7c69bd546f1f",
       "redirects": 0,
@@ -5714,7 +5718,7 @@
       "fields": [
         "vic.sourceUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "moved",
       "finalUrl": "https://archive.ph/20250123215348/https://www.theage.com.au/politics/victoria/they-ve-turned-off-allan-victorian-labor-vote-plunges-to-historic-low-poll-shows-20250123-p5l6q1.html",
       "redirects": 1,
@@ -5726,7 +5730,7 @@
       "fields": [
         "vic.sourceUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://demosau.com/news/victorian-poll/",
       "redirects": 0,
@@ -5739,7 +5743,7 @@
       "fields": [
         "vic.sourceUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.theage.com.au/politics/victoria/jacinta-allan-s-sinking-popularity-inflicts-brand-damage-on-albanese-s-election-hopes-20250331-p5lnyy.html",
       "redirects": 0,
@@ -5752,7 +5756,7 @@
       "fields": [
         "vic.sourceUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "wall",
       "finalUrl": "https://www.heraldsun.com.au/news/victoria/victorian-premier-jacinta-allan-will-face-pressure-to-quit-if-labor-is-hit-hard-at-federal-election/news-story/ceec79f877c24b80e654fdcc2c073429",
       "redirects": 0,
@@ -5765,7 +5769,7 @@
       "fields": [
         "vic.sourceUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "wall",
       "finalUrl": "https://www.theaustralian.com.au/nation/politics/newspoll-voters-deeply-unhappy-with-jacinta-allan-as-labor-clings-to-lead/news-story/ce029a5783cb5be601f8393e91969759",
       "redirects": 0,
@@ -5778,7 +5782,7 @@
       "fields": [
         "vic.sourceUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "wall",
       "finalUrl": "https://www.heraldsun.com.au/news/victoria/labor-on-track-to-win-historic-fourth-election-in-victoria-coalition-support-falls-to-low-point/news-story/84aa44a2d3ff9eb4f43bc7176ba4ba35",
       "redirects": 0,
@@ -5791,7 +5795,7 @@
       "fields": [
         "vic.sourceUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.theage.com.au/politics/victoria/allan-rises-from-historic-low-eyes-unprecedented-fourth-labor-term-20250818-p5mnuz.html",
       "redirects": 0,
@@ -5804,7 +5808,7 @@
       "fields": [
         "vic.sourceUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://demosau.com/wp-content/uploads/2025/09/DemosAUPremierNational-Release-Victorian-Poll-September-25-1-1.pdf",
       "redirects": 0,
@@ -5817,7 +5821,7 @@
       "fields": [
         "vic.sourceUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "wall",
       "finalUrl": "https://www.heraldsun.com.au/news/victoria/allan-labor-government-extends-lead-on-coalition-in-race-to-polls-as-voters-shift-toward-minor-parties-and-independents/news-story/ca732c4be8447edba6cc8a629714bb6e",
       "redirects": 0,
@@ -5830,7 +5834,7 @@
       "fields": [
         "vic.sourceUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.theage.com.au/politics/victoria/new-poll-delivers-bleak-outlook-for-terminal-battin-leadership-20251013-p5n24f.html",
       "redirects": 0,
@@ -5843,7 +5847,7 @@
       "fields": [
         "vic.sourceUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.afr.com/politics/poll-shows-turnaround-in-support-for-labor-in-victoria-20251016-p5n2xx",
       "redirects": 0,
@@ -5856,7 +5860,7 @@
       "fields": [
         "vic.sourceUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://demosau.com/wp-content/uploads/2025/11/DemosAU-Victoria-Poll-Oct-25.pdf",
       "redirects": 0,
@@ -5869,7 +5873,7 @@
       "fields": [
         "vic.sourceUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://freshwaterstrategy.com/wp-content/uploads/Data-Tables-Herald-Sun-Freshwater-Strategy-Vic-Polling-171125.xlsx",
       "redirects": 0,
@@ -5882,7 +5886,7 @@
       "fields": [
         "vic.sourceUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "wall",
       "finalUrl": "https://www.theaustralian.com.au/nation/politics/newspoll-liberals-take-lead-as-frightened-women-flee-victorian-labor/news-story/61ee349dbcd6dd84811b9d7fa082824d",
       "redirects": 0,
@@ -5895,7 +5899,7 @@
       "fields": [
         "vic.sourceUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://freshwaterstrategy.com/wp-content/uploads/Data-Tables-Herald-Sun-Freshwater-Strategy-Vic-Polling-241125.xlsx",
       "redirects": 0,
@@ -5908,7 +5912,7 @@
       "fields": [
         "vic.sourceUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.theage.com.au/politics/victoria/victoria-enters-election-year-on-political-knife-s-edge-as-opposition-support-surges-20251208-p5nlso.html",
       "redirects": 0,
@@ -5921,7 +5925,7 @@
       "fields": [
         "vic.sourceUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.afr.com/politics/voters-see-vic-politics-as-the-deeply-unpopular-versus-the-untested-20251210-p5nmiw",
       "redirects": 0,
@@ -5934,7 +5938,7 @@
       "fields": [
         "vic.sourceUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://demosau.com/wp-content/uploads/2026/02/DemosAU-Vic-Poll-Feb-2026-1.pdf",
       "redirects": 0,
@@ -5947,7 +5951,7 @@
       "fields": [
         "vic.sourceUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.theage.com.au/politics/victoria/none-of-the-above-poll-reveals-victorian-flight-from-major-parties-20260216-p5o2q9.html",
       "redirects": 0,
@@ -5960,7 +5964,7 @@
       "fields": [
         "vic.sourceUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.roymorgan.com/findings/10133-victorian-state-voting-intention-february-2026",
       "redirects": 0,
@@ -5973,7 +5977,7 @@
       "fields": [
         "vic.sourceUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://freshwaterstrategy.com/wp-content/uploads/Data-Tables-Herald-Sun-Freshwater-Strategy-Vic-Polling-230226.xlsx",
       "redirects": 0,
@@ -5986,7 +5990,7 @@
       "fields": [
         "vic.sourceUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://web.archive.org/web/20260308055403/https://6b72024e-077a-44e2-88f5-dc1a0ed81099.usrfiles.com/ugd/b86980_eb49b08b5fa14e63b41cd68cf9bf10ca.pdf",
       "redirects": 0,
@@ -6000,7 +6004,7 @@
       "fields": [
         "vic.sourceUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://freshwaterstrategy.com/wp-content/uploads/Data-Tables-Herald-Sun-Freshwater-Strategy-Vic-Polling-230326.xlsx",
       "redirects": 0,
@@ -6013,7 +6017,7 @@
       "fields": [
         "vic.sourceUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.theage.com.au/politics/victoria/one-nation-entrenched-as-third-force-as-victorians-adopt-drain-the-swamp-mentality-20260421-p5zps9.html",
       "redirects": 0,
@@ -6026,7 +6030,7 @@
       "fields": [
         "vic.sourceUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.roymorgan.com/findings/10203-victorian-state-voting-intention-april-2026",
       "redirects": 0,
@@ -6039,7 +6043,7 @@
       "fields": [
         "vic.sourceUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.pollbludger.net/2026/06/08/freshwater-strategy-labor-23-coalition-27-one-nation-25-in-victoria/",
       "redirects": 0,
@@ -6052,7 +6056,7 @@
       "fields": [
         "vic.sourceUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://demosau.com/wp-content/uploads/2026/06/DemosAU-Vic-Poll-June-2026.pdf",
       "redirects": 0,
@@ -6065,7 +6069,7 @@
       "fields": [
         "vic.sourceUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.theage.com.au/politics/victoria/end-of-days-labor-s-own-supporters-say-time-s-up-for-allan-government-20260614-p606m1.html",
       "redirects": 0,
@@ -6077,7 +6081,7 @@
       "fields": [
         "vic.sourceUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.afr.com/politics/one-nation-overtakes-labor-liberals-in-victoria-allan-s-rating-dives-20260701-p60bnh",
       "redirects": 0,
@@ -6090,7 +6094,7 @@
       "fields": [
         "vic.sourceUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.theage.com.au/politics/victoria/new-premier-battles-to-keep-seat-as-liberal-treaty-pledge-falls-flat-20260806-p60m2s.html",
       "redirects": 0,
@@ -6102,7 +6106,7 @@
       "fields": [
         "vic.sourceUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.theage.com.au/politics/victoria/even-with-one-nation-support-dropping-state-labor-still-has-reason-to-worry-ahead-of-november-20260713-p60etg.html",
       "redirects": 0,
@@ -6114,7 +6118,7 @@
       "fields": [
         "vic.sourceUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.pollbludger.net/2026/07/14/resolve-strategic-labor-27-coalition-27-one-nation-22-in-victoria/",
       "redirects": 0,
@@ -6127,7 +6131,7 @@
       "fields": [
         "vic.sourceUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "wall",
       "finalUrl": "https://www.theaustralian.com.au/nation/newspoll-shows-victorian-coalition-with-lead-as-jacinta-allan-faces-leadership-challenge/news-story/4ac504abe32030837be16ec669cb9b94",
       "redirects": 0,
@@ -6140,7 +6144,7 @@
       "fields": [
         "vic.sourceUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.accent-research.com/projects/afr%2C-redbridge-group-and-accent-research-august-2026-victorian-state-poll",
       "redirects": 0,
@@ -6153,7 +6157,7 @@
       "fields": [
         "vic.sourceUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://freshwaterstrategy.com/2026/08/04/herald-sun-freshwater-strategy-august-polling-data/",
       "redirects": 0,
@@ -6166,7 +6170,7 @@
       "fields": [
         "vic.sourceUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.roymorgan.com/findings/10303-victorian-state-voting-intention-august-2026",
       "redirects": 0,
@@ -6179,7 +6183,7 @@
       "fields": [
         "vic.sourceUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://demosau.com/news/coalition-holds-election-winning-lead-in-latest-victoria-poll/",
       "redirects": 0,
@@ -6192,7 +6196,7 @@
       "fields": [
         "vic.sourceUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.theage.com.au/politics/victoria/revealed-how-leadership-coup-has-changed-labor-s-electoral-fortunes-20260817-p60p2l.html",
       "redirects": 0,
@@ -6204,7 +6208,7 @@
       "fields": [
         "vic.sourceUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.theage.com.au/politics/victoria/debt-concern-looms-large-for-voters-as-carroll-struggles-to-break-through-20260914-p60x45.html",
       "redirects": 0,
@@ -6216,7 +6220,7 @@
       "fields": [
         "vic.sourceUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.accent-research.com/projects/afr-redbridge-group-and-accent-research-september-2026-victorian-state-poll",
       "redirects": 0,
@@ -6229,7 +6233,7 @@
       "fields": [
         "vic.sourceUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "wall",
       "finalUrl": "https://www.heraldsun.com.au/news/victoria/ben-carrolls-promised-new-direction-failing-to-win-over-victorian-voters/news-story/b67ec2414f9c5867909abd57f6baac15",
       "redirects": 0,
@@ -6242,7 +6246,7 @@
       "fields": [
         "vic.sourceUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "wall",
       "finalUrl": "https://www.heraldsun.com.au/news/victoria/state-election/jess-wilson-extends-lead-as-labors-primary-vote-crashes-to-24-per-cent-in-victoria/news-story/7511ab7a982b91a898db91af9d5a0377",
       "redirects": 0,
@@ -6255,7 +6259,7 @@
       "fields": [
         "vic.sourceUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.afr.com/politics/coalition-firms-for-majority-in-victoria-as-voters-warm-to-wilson-20261011-p6146e",
       "redirects": 0,
@@ -6268,7 +6272,7 @@
       "fields": [
         "vic.sourceUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.roymorgan.com/findings/10373-victorian-state-voting-intention-october-2026",
       "redirects": 0,
@@ -6281,7 +6285,7 @@
       "fields": [
         "vic.sourceUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.theage.com.au/politics/victoria/wilson-is-gaining-economic-traction-as-carroll-s-popularity-takes-a-further-dive-20261012-p614pi.html",
       "redirects": 0,
@@ -6294,7 +6298,7 @@
       "fields": [
         "vic.sourceUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "wall",
       "finalUrl": "https://www.theaustralian.com.au/nation/politics/newspoll-coalition-on-track-to-end-12-years-of-labor-rule-in-victoria/news-story/de80200643073b5304702a952a05b3ec",
       "redirects": 0,
@@ -6307,7 +6311,7 @@
       "fields": [
         "vic.sourceUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.theguardian.com/australia-news/2026/nov/01/is-one-nation-losing-steam-victoria-new-polling-greens-state-election-ntwnfb",
       "redirects": 0,
@@ -6320,7 +6324,7 @@
       "fields": [
         "vic.sourceUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "wall",
       "finalUrl": "https://www.heraldsun.com.au/news/victoria/state-election/lighthouse-tracking-poll-shows-labors-primary-vote-has-fallen-to-22-per-cent/news-story/22ac78198c0126ec49c43c627992970c",
       "redirects": 0,
@@ -6333,7 +6337,7 @@
       "fields": [
         "vic.sourceUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.pollbludger.net/2026/11/09/demosau-labor-18-coalition-33-one-nation-21-in-victoria/",
       "redirects": 0,
@@ -6346,7 +6350,7 @@
       "fields": [
         "vic.sourceUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.theage.com.au/politics/victoria/half-of-victorians-open-to-a-one-nation-coalition-as-carroll-faces-labor-wipeout-20261109-p61cjv.html",
       "redirects": 0,
@@ -6358,7 +6362,7 @@
       "fields": [
         "vic.sourceUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "wall",
       "finalUrl": "https://www.news.com.au/finance/work/leaders/ben-carroll-risks-losing-his-seat-at-victorian-election-as-coalition-extends-primary-vote-lead-in-new-opinion-poll/news-story/f819afaf30e91e884afecb139f65d7b3",
       "redirects": 0,
@@ -6372,7 +6376,7 @@
       "fields": [
         "vic.sourceUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.afr.com/politics/victorian-coalition-position-strengthens-labor-reduced-to-rump-in-new-poll-20261111-p61d0z",
       "redirects": 0,
@@ -6385,7 +6389,7 @@
       "fields": [
         "vic.sourceUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "error",
       "finalUrl": "https://www.onenewsaustralia.com/australian-poll-tracker/",
       "redirects": 0,
@@ -6398,7 +6402,7 @@
       "fields": [
         "vic.sourceUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "wall",
       "finalUrl": "https://www.news24.com.au/nocookies?a=A.flavipes",
       "redirects": 2,
@@ -6413,7 +6417,7 @@
       "fields": [
         "vic.sourceUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.roymorgan.com/findings/10393-victorian-state-voting-intention-november-2026",
       "redirects": 0,
@@ -6426,7 +6430,7 @@
       "fields": [
         "vic.sourceUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.afr.com/politics/victorian-labor-hurtling-towards-historic-electoral-wipeout-20261122-p61fzt",
       "redirects": 0,
@@ -6439,7 +6443,7 @@
       "fields": [
         "vic.sourceUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.pollbludger.net/2026/11/28/victorian-election-late-polling/",
       "redirects": 0,
@@ -6452,7 +6456,7 @@
       "fields": [
         "vic.sourceUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "wall",
       "finalUrl": "https://www.news24.com.au/nocookies?a=A.flavipes",
       "redirects": 2,
@@ -6467,7 +6471,7 @@
       "fields": [
         "vic.sourceUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.pollbludger.net/2026/11/25/resolve-strategic-labor-20-coalition-31-one-nation-25-in-victoria/",
       "redirects": 0,
@@ -6480,7 +6484,7 @@
       "fields": [
         "vic.sourceUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://demosau.com/wp-content/uploads/DemosAU/vic-poll-end-nov-2026.html",
       "redirects": 0,
@@ -6493,7 +6497,7 @@
       "fields": [
         "vic.sourceUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "error",
       "finalUrl": "https://www.theaustralian.com.au/nation/politics/jess-wilson-opens-15point-newspoll-lead-as-victorian-labor-collapses/news-story/b8962613a919752e3d789fd8f1bec001",
       "redirects": 0,
@@ -6506,7 +6510,7 @@
       "fields": [
         "vic.sourceUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.afr.com/politics/coalition-surges-ahead-of-labor-following-vic-leadership-challenge-20260803-p60kvr",
       "redirects": 0,
@@ -6519,7 +6523,7 @@
       "fields": [
         "vic.sourceUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "wall",
       "finalUrl": "https://www.heraldsun.com.au/news/victoria/polling-shows-voters-believe-its-time-for-jacinta-allan-to-go-with-deputy-premier-ben-carroll-the-man-favoured-to-replace-her/news-story/d96f55c76fad1a52cbcf86b825271249",
       "redirects": 0,
@@ -6532,7 +6536,7 @@
       "fields": [
         "vic.sourceUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "wall",
       "finalUrl": "https://www.heraldsun.com.au/news/victoria/jacinta-allan-faces-leadership-crisis-as-new-poll-reveals-catastrophic-slump/news-story/f649d3f7132e57f78d130e4ec834fe15",
       "redirects": 0,
@@ -6545,7 +6549,7 @@
       "fields": [
         "vic.sourceUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "wall",
       "finalUrl": "https://www.heraldsun.com.au/news/victoria/jess-wilson-ahead-as-preferred-premier-amid-rejection-of-jacinta-allans-leadership-new-poll-shows/news-story/3d56d368cce42fcad760055e40a11924",
       "redirects": 0,
@@ -6558,7 +6562,7 @@
       "fields": [
         "vic.sourceUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "wall",
       "finalUrl": "https://www.heraldsun.com.au/news/victoria/poll-finds-jess-wilson-is-well-ahead-of-jacinta-allan-as-preferred-premier/news-story/59f5bf53556338940ee4f72f116a5fc5",
       "redirects": 0,
@@ -6571,7 +6575,7 @@
       "fields": [
         "vic.sourceUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "wall",
       "finalUrl": "https://www.heraldsun.com.au/news/victoria/shock-poll-shows-liberal-leader-brad-battin-in-electionwinning-position-as-he-faces-leadership-challenge-from-jess-wilson/news-story/d79fe45ea91e8a8cce2a360bfdfaf75b",
       "redirects": 0,
@@ -6584,7 +6588,7 @@
       "fields": [
         "vic.sourceUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.theage.com.au/politics/victoria/they-ve-turned-off-allan-victorian-labor-vote-plunges-to-historic-low-poll-shows-20250123-p5l6q1.html",
       "redirects": 0,
@@ -6597,7 +6601,7 @@
       "fields": [
         "vic.sourceUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "wall",
       "finalUrl": "https://www.heraldsun.com.au/news/victoria/freshwater-strategy-poll-shows-that-on-a-twoparty-preferred-basis-the-coalition-remains-in-front-of-labor-52-to-48/news-story/28da81559b3cf762608351667fac5cb3",
       "redirects": 0,
@@ -6610,7 +6614,7 @@
       "fields": [
         "vic.sourceUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://demosau.com/news/coalition-lead-narrows-as-labor-rises-in-latest-victorian-poll/",
       "redirects": 0,
@@ -6623,7 +6627,7 @@
       "fields": [
         "vic.sourceUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "wall",
       "finalUrl": "https://www.heraldsun.com.au/news/victoria/liberal-party-poised-to-reclaim-teal-seats-in-victoria/news-story/83c31e250c24acd3c0536204002c28b3",
       "redirects": 0,
@@ -6636,7 +6640,7 @@
       "fields": [
         "vic.sourceUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "wall",
       "finalUrl": "https://www.heraldsun.com.au/news/victoria/state-election/time-for-a-change-coalition-extends-lead-over-labor-as-premier-ben-carroll-risks-losing-his-seat/news-story/5b54bdde2fb1c75512f1ab7a4a448fc3",
       "redirects": 0,
@@ -6649,7 +6653,7 @@
       "fields": [
         "vic.sourceUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://www.theage.com.au/politics/victoria/four-out-of-five-voters-want-anyone-but-labor-a-once-in-a-century-drubbing-looms-20261125-p61gug.html",
       "redirects": 0,
@@ -6661,7 +6665,7 @@
       "fields": [
         "vic.sourceUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "ok",
       "finalUrl": "https://poltrends.stewartmedia.com.au/victoria.html",
       "redirects": 0,
@@ -6674,7 +6678,7 @@
       "fields": [
         "vic.sourceUrl"
       ],
-      "lastChecked": "2026-12-28",
+      "lastChecked": "2026-12-30",
       "verdict": "moved",
       "finalUrl": "https://login.ezproxy.sl.nsw.gov.au/login?qurl=https://infoweb.newsbank.com%2fexplore%2fdocument%3fp%3dAWGLNB%26docref%3dnews%252F1A4DF6C0516E8E10",
       "redirects": 1,
