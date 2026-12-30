@@ -188,6 +188,14 @@ try {
   await new Promise((r) => setTimeout(r, 400));
   assert.equal(await page.$eval("#q", (el) => el.value), "unknown outlet", "and its button searches for the unknown");
   assert.deepEqual(await page.$$eval("#list tr.poll", (els) => els.map((el) => el.dataset.poll).sort()), unknownOutlet);
+  await page.select("#cycle", "2022");
+  await search("");
+  await page.waitForFunction(() => document.querySelectorAll("#list tr.poll").length > 5 && document.querySelector("#list .ref-row"));
+  const finalPolls = await search("final");
+  assert(finalPolls.length > 0, "final finds a past term's final polls");
+  const taggedFinal = await page.$$eval("#list tr.poll", (els) => els.filter((el) => el.querySelector(".fin")).map((el) => el.dataset.poll).sort());
+  assert.deepEqual(finalPolls, taggedFinal, "every poll returned by final carries the final-poll badge");
+  assert.equal(await page.$$eval("#list .ref-row", (els) => els.length), 1, "the election result stays beside them");
   assert.deepEqual(errors, [], "searching throws nothing");
 } finally {
   await browser.close();
