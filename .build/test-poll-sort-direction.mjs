@@ -44,7 +44,7 @@ try {
     if (e.matches(".apc-era")) return { apc: true };
     if (e.matches(".empty")) return { said: e.textContent };
     const rows = [...e.querySelectorAll("tr.poll")].map((r) => r.dataset.poll);
-    return e.matches(".ref-ledger") ? { result: true } : { month: e.querySelector("h2")?.textContent ?? "", rows };
+    return e.matches(".ref-ledger") ? { result: e.querySelector("h2").textContent } : { month: e.querySelector("h2")?.textContent ?? "", rows };
   }));
   const MONTHS = "January February March April May June July August September October November December".split(" ");
   const at = (m) => { const [a, b] = m.split(" "); return b ? Number(b) * 100 + MONTHS.indexOf(a) + 1 : Number(a) * 100; };
@@ -82,8 +82,13 @@ try {
           assert.ok(months.every((x, i) => !x.month.includes("unknown") || i >= dated.length), `${name}: undated polls are last`);
           if (cycle === "current" && facet !== "confidence") for (const m of dated)
             assert.ok(m.rows.map((k) => dates[k][by]).every((v, i, a) => !i || sign * a[i - 1].localeCompare(v) <= 0), `${name}: ${m.month}'s polls run in order`);
-          const result = list.findIndex((x) => x.result);
-          assert.equal(result, cycle === "2022" && ["primary", "twopp"].includes(facet) ? (sign < 0 ? 0 : list.length - 1) : -1, `${name}: the count is at the end the term closed on`);
+          const result = list.findIndex((x) => x.result), counted = ["primary", "twopp"].includes(facet);
+          /* all terms: every election's result, each among the months it was held between */
+          if (cycle === "all" && counted) {
+            const results = list.filter((x) => x.result), when = list.filter((x) => x.month && !x.month.includes("unknown") || x.result).map((x) => sign * (x.month ? Math.floor(at(x.month) / 100) : Number(x.result.slice(0, 4))));
+            assert.ok(results.length > 30 && results.every((x) => /^\d{4} election result$/.test(x.result)), `${name}: every result names its election`);
+            assert.ok(when.every((y, i) => !i || when[i - 1] <= y), `${name}: each result is in its own year`);
+          } else assert.equal(result, cycle === "2022" && counted ? (sign < 0 ? 0 : list.length - 1) : -1, `${name}: the count is at the end the term closed on`);
           const apc = list.findIndex((x) => x.apc);
           if (apc >= 0) assert.deepEqual([list[apc - 1].month, list[apc + 1].month], sign < 0 ? ["June 2021", "May 2021"] : ["May 2021", "June 2021"], `${name}: the code of conduct is between the months it came between`);
         }
