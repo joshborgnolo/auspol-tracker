@@ -22,7 +22,7 @@ await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
 const browser = await puppeteer.launch({ executablePath: CHROME, headless: "new", args: ["--no-sandbox"] });
 
 async function shapes(page) {
-  return page.$$eval("#list table.ledger", (tables) => tables.map((table) => {
+  return page.$$eval("#list table.ledger:not(.ref-ledger)", (tables) => tables.map((table) => {
     const parties = [...table.querySelectorAll(".headings .measure-head abbr")].map((el) => el.textContent.trim());
     const totalCols = 3 + table.querySelectorAll(".headings .measure-head").length;
     return {
@@ -84,7 +84,7 @@ try {
 
   await page.waitForSelector('#list button[data-sort="party:grn"]');
   await page.click('#list button[data-sort="party:grn"]');
-  await page.waitForFunction(() => document.querySelectorAll("#list table.ledger").length === 1 && document.querySelector('th[aria-sort="descending"] button[data-sort="party:grn"]'));
+  await page.waitForFunction(() => document.querySelectorAll("#list table.ledger:not(.ref-ledger)").length === 1 && document.querySelector('th[aria-sort="descending"] button[data-sort="party:grn"]'));
   const greenValues = await page.$$eval("#list tr.poll", (rows) => rows.map((row) => row.querySelector('td[data-party="GRN"] .number')?.textContent.trim() || null));
   const descending = greenValues.filter((value) => value && value !== "–").map(Number);
   assert.ok(descending.length > 10, "the sorted all-terms table has many Greens readings");
@@ -94,10 +94,10 @@ try {
 
   await sortBy(page, "publication");
   await sortBy(page, "fieldwork");
-  await page.waitForFunction(() => document.querySelectorAll("#list table.ledger").length > 10);
+  await page.waitForFunction(() => document.querySelectorAll("#list table.ledger:not(.ref-ledger)").length > 10);
   for (const width of [390, 320]) {
     await page.setViewport({ width, height: 900 });
-    const gaps = await page.$$eval("#list table.ledger", (tables) => tables.slice(0, 20).flatMap((table) => {
+    const gaps = await page.$$eval("#list table.ledger:not(.ref-ledger)", (tables) => tables.slice(0, 20).flatMap((table) => {
       const heads = [...table.querySelectorAll(".headings .measure-head abbr")].map((el) => el.closest("th").getBoundingClientRect().left);
       const cells = [...table.querySelector("tr.poll").querySelectorAll(":scope > td.value[data-party]")].map((el) => el.getBoundingClientRect().left);
       return heads.map((left, i) => Math.abs(left - cells[i]));
@@ -125,7 +125,7 @@ try {
     await page.goto(`http://127.0.0.1:${server.address().port}/polls/?facet=${facet}`, { waitUntil: "domcontentloaded" });
     await page.waitForFunction(() => document.querySelectorAll("#list tr.poll").length > 0);
     await page.select("#cycle", "all");
-    await page.waitForFunction(() => document.querySelectorAll("#list table.ledger").length > 0 && !document.querySelector("#list").textContent.includes("Loading historical"));
+    await page.waitForFunction(() => document.querySelectorAll("#list table.ledger:not(.ref-ledger)").length > 0 && !document.querySelector("#list").textContent.includes("Loading historical"));
     if (facet !== "seats") {
       await page.select("#house", "Essential");
       await page.waitForFunction(() => {

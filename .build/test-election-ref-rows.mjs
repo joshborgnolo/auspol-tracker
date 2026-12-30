@@ -16,7 +16,7 @@ const cycles = ctx.window.AUSPOL.cycles, source = read(path.join(assets, "cycle-
 const elections = read(path.join(ROOT, "data", "polls.json")).elections, ph = read(path.join(ROOT, "data", "primary-history.json"));
 const turnout = read(path.join(ROOT, "data", "election-turnout.json"));
 const older = read(path.join(ROOT, "data", "election-state-results.json"));
-const refs = electionRefs(source, cycles, ph, turnout, read(path.join(ROOT, "data", "2pp-history.json")), older);
+const refs = electionRefs(source, cycles, ph, turnout, read(path.join(ROOT, "data", "2pp-history.json")), older, elections);
 const years = cycles.map((c) => c.year).sort((a, b) => a - b), current = cycles.find((c) => c.current).year;
 
 /* every past term gets the election that closed it, labelled as the cycle menu labels the term */
@@ -45,6 +45,10 @@ assert.equal(refs[current], undefined, "the current term has no reference row");
 /* 2013 and 2016 carry both elections in their source: the closing one is the row */
 assert.equal(refs[2013].year, 2016);
 assert.equal(refs[2022].date, elections.e2025.date);
+/* the national record fills a named party below primary-history's 4% chart fold, moving its share out of Others */
+assert.equal(refs[2013].p.onp, 1.3, "2016: One Nation's measured national share is not missing");
+assert.equal(refs[2013].p.oth, 11.7, "2016: One Nation's share comes out of Others");
+assert.equal(refs[2013].ledger.house[0].p.onp, 1.3, "2016: the expanded national row agrees with the summary");
 /* a party the term's polls report, split out of Others where the AEC-derived history records it, else named as folded */
 assert.equal(refs[1987].p.dem, Math.round(ph.fed.dem[ph.fed.years.indexOf(1990)] * 10) / 10, "1990: the Democrats from primary-history");
 assert.ok(refs[1955].folded.includes("dlp"), "1958: the compact row folds DLP");
@@ -56,7 +60,7 @@ assert.equal(refs[1963].ledger.house[0].p.dlp, 7.31, "1966: the expanded nationa
 const page = fs.readFileSync(path.join(ROOT, "polls", "index.html"), "utf8");
 assert.match(page, /"electionRefs":\{/, "the polls page carries the reference rows");
 assert.match(page, /const electionRef=\(\)=>CYCLE!=='current'&&CYCLE!=='all'&&\(\(F==='primary'&&!consideration\)\|\|F==='twopp'\)/, "past terms, Primary and 2PP only");
-assert.match(page, /<tr class="ref-row\$\{open\?' can-open':''\}">/, "the row is not a tr.poll, so nothing that reads polls (opening, sorting, tests) takes it for one");
+assert.match(page, /<tr class="ref-row\$\{open\?' can-open':''\}" data-election="\$\{key\}">/, "the row is not a tr.poll, so nothing that reads polls (opening, sorting, tests) takes it for one");
 assert.ok(!/electionRef|ref-row/.test(page.match(/const FACETS=\{[\s\S]*?\n\};/)[0]), "no facet's rows, sort or search read it");
 assert.doesNotMatch(page, /under 4% of that vote/, "the expanded ledger has no obsolete 4% explanatory note");
 assert.match(page, /– means the party did not stand/, "the dash legend explains a party that did not stand");

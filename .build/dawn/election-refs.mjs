@@ -4,15 +4,13 @@
 
    Figures come from the site's own election records only: the term's Election row in the past-cycle
    source (the same rows the page reads its polls from, with the AEC link where the record has one).
-   Those rows fold the Democrats and the DLP, and any party under a few per cent, into Others. Where the
-   term's polls carry a column for such a party, data/primary-history.json (generated from the AEC's counts) splits it out when it
-   records that party's share for that election; where it does not (a share under its 4% fold, or an
-   election before 1972), the column stays empty and the row says Others includes it. Nothing is
-   typed here. The row is drawn by the page alone: it is never a poll, so no sort, filter, lean, house
-   effect or trend reads it. */
+   A named party's share is split out of Others from data/primary-history.json, or from the national
+   elections record when that chart's 4% fold omitted it. The expanded national row carries the same
+   names. Nothing is typed here. The row is drawn by the page alone: it is never a poll, so no sort,
+   filter, lean, house effect or trend reads it. */
 const round1 = (v) => Math.round(v * 10) / 10;
 
-export function electionRefs(cycleSource, cycles, primaryHistory, turnout, tppHistory, stateResults) {
+export function electionRefs(cycleSource, cycles, primaryHistory, turnout, tppHistory, stateResults, elections) {
   const terms = (cycles || []).map((c) => c.year).sort((a, b) => a - b), out = {};
   const ph = primaryHistory?.fed, phAt = (k, year) => {
     const i = ph?.years?.indexOf(year);
@@ -30,11 +28,16 @@ export function electionRefs(cycleSource, cycles, primaryHistory, turnout, tppHi
     const p = { alp: share(e.alp), lnp: share(e.lnp), grn: share(e.grn), onp: share(e.onp), oth: share(e.oth) };
     const folded = [];
     for (const k of ["grn", "onp", "dem", "dlp"]) {
-      if (p[k] != null || !polls.some((r) => r[k] != null)) continue;
-      if (share(e[k]) != null) { p[k] = e[k]; continue; }   // a record that already splits it out
-      const v = phAt(k, close);
+      if (p[k] != null) continue;
+      const v = phAt(k, close) ?? share(elections?.["e" + close]?.[k]);
       if (v != null && p.oth != null && p.oth - v > 0) { p[k] = round1(v); p.oth = round1(p.oth - p[k]); }
-      else folded.push(k);
+      else if (polls.some((r) => r[k] != null)) folded.push(k);
+    }
+    const l = ledger(primaryHistory?.fed, tppHistory?.fed, close, stateResults);
+    if (l?.house) {
+      const nat = l.house[0];
+      for (const k of ["grn", "onp", "dem", "dlp"]) if (nat.p[k] == null && p[k] != null) nat.p[k] = p[k];
+      nat.rest = restOf(nat.p);
     }
     out[open] = {
       date: e.date, year: close, p, folded,
@@ -42,7 +45,7 @@ export function electionRefs(cycleSource, cycles, primaryHistory, turnout, tppHi
       /* the House's informal share, voting population and turnout (data/election-turnout.json); absent, not guessed */
       ...(() => { const t = turnout?.elections?.[String(close)]; return t ? { informal: t.informal ?? null, turnout: t.turnout ?? null } : {}; })(),
       votes: turnout?.votingPopulation?.[String(close)] ?? null,
-      ...(() => { const l = ledger(primaryHistory?.fed, tppHistory?.fed, close, stateResults); return l ? { ledger: l } : {}; })(),
+      ...(l ? { ledger: l } : {}),
       url: /^https:\/\/results\.aec\.gov\.au\//.test(e.url || "") ? e.url : null,
     };
   }
