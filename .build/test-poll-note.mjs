@@ -78,7 +78,12 @@ try {
         : "An implied 2PP reads the poll’s primary votes through the preference flows counted at the election that opened its term, not today’s flows"), at("implied: whose flows"));
       assert(!/An implied figure/.test(implied.full), at("implied: nothing on the published basis"));
       if (id === "all") assert(implied.full.includes("the AES, asked after an election, uses that election’s"), at("the AES's own flows are named"));
-      if (!now) assert.equal(implied.subtitle, "Share preferring either major party, after preferences are distributed according to the preference flows at " + (id === "all" ? "the election that opened each term" : "the last election"), at("subtitle"));
+      if (!now) {
+        const flows = "according to the preference flows at " + (id === "all" ? "the election that opened each term" : "the last election"), head = "Share preferring either major party, after preferences are distributed ";
+        /* the subtitle explains the columns on screen: both, or the implied one alone in a term with nothing published */
+        const both = await page.$eval("#list .tp:not(.ref-ledger)", (t) => !!t.querySelector(".h-alt"));
+        assert.equal(implied.subtitle, both ? `${head}(implied: ${flows}; published: by an earlier election’s flows, respondent-allocated or a mix)` : head + flows, at("subtitle"));
+      }
       /* a term with no published figure on file has no such view (test-published-2pp.mjs) */
       if (id === "1961") { assert(await page.$eval("#basis-toggle", (b) => b.disabled), at("nothing published")); continue; }
       await basis("Published");
