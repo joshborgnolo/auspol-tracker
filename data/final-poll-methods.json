@@ -1251,20 +1251,20 @@
       "year": 1983,
       "firm": "Spectrum",
       "mode": "Telephone",
-      "modeTier": "era",
+      "modeTier": "stated",
       "sampling": null,
       "weighting": null,
       "weightingTier": null,
-      "methodUrl": "https://auspoltracker.com/poll-articles/Polls_SMH_1983-03-04_page-2.pdf",
-      "evidence": "The Herald's 4 March 1983 'How the polls compare' table gives sample size and fieldwork dates but no interview mode, selection design or weighting for Spectrum. Its 27 February party shares are ALP 49, L-NCP 39, Democrats 4 and Others 1, totalling 93 with 7% undecided. The Bulletin's 15 March post-election comparison separately identifies an Australian telephone survey conducted on 2 March, with ALP 52, L-NCP 42, Democrats 5 and Others 1. That differs in its reported date and figures from the Herald's 27 February table, whose sample is 2,000 with 7% undecided. The 2 March telephone description supplies period-only evidence of the mode, not an exact mode assignment or an undecided treatment for the selected 27 February wave. Its different figures are retained as a separate report, not used to transfer a sample or votes between waves.",
+      "methodUrl": "https://nla.gov.au/nla.obj-1604878659",
+      "evidence": "The Bulletin's 15 March 1983 post-election comparison identifies an Australian telephone survey conducted on 2 March, with ALP 52, L-NCP 42, Democrats 5 and Others 1. The Age of 5 March 1983 dates the poll to Wednesday night, 2 March. Neither gives a sample size, selection design or weighting.",
       "sources": [
         {
-          "url": "https://auspoltracker.com/poll-articles/Polls_SMH_1983-03-04_page-2.pdf",
-          "label": "Herald, 4 Mar 1983"
+          "url": "https://www.newspapers.com/image/122129713/",
+          "label": "The Age, 5 Mar 1983"
         },
         {
           "url": "https://nla.gov.au/nla.obj-1604878659",
-          "label": "Bulletin, 15 Mar 1983 (separate 2 Mar Spectrum telephone report)"
+          "label": "Bulletin, 15 Mar 1983 (2 Mar Spectrum telephone poll)"
         }
       ]
     },

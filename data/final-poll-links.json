@@ -868,17 +868,15 @@
     {
       "year": 1983,
       "firm": "Spectrum",
-      "url": "https://auspoltracker.com/poll-articles/Polls_SMH_1983-03-04_page-2.pdf",
-      "title": "Labor moves further ahead as polling day nears — The Sydney Morning Herald, 4 March 1983, page 2",
-      "publisher": "The Sydney Morning Herald (scan hosted here)",
-      "published": "1983-03-04",
-      "fieldStart": "1983-02-27",
-      "fieldEnd": "1983-02-27",
-      "n": 2000,
-      "und": 7,
-      "undecided": "Seven percent undecided is printed as its own line; the shares (Labor 49, Government 39, Democrats 4, others 1) sum to 93 and are not redistributed.",
-      "evidence": "The Herald's 'How the polls compare' table (4 March 1983, page 2, hosted here) gives Spectrum's 27 February wave, a sample of 2,000: Labor 49, Government 39, Democrats 4, others 1, undecided 7. The Herald's 3 March 1983 page 10 ('Latest polls show Labor well ahead', hosted here) reports the same poll: 2,000 voters, published in The Australian, Opposition 49 to Government 39.",
-      "corroboration": "https://www.newspapers.com/image/123937358/"
+      "url": "https://www.newspapers.com/image/122129713/",
+      "title": "Labor remains the poll favorite — The Age, 5 March 1983, page 14",
+      "publisher": "The Age",
+      "published": "1983-03-05",
+      "fieldStart": "1983-03-02",
+      "fieldEnd": "1983-03-02",
+      "undecided": "The Age prints Labor 50 and the Government 40. The Bulletin’s figures (52, 42, 5, and 1) add to 100, so the undecided have been shared out; how isn’t stated.",
+      "evidence": "The Age of 5 March 1983 (page 14): 'The latest Spectrum poll, published in today's Australian, shows a 50 per cent vote for the ALP and 40 per cent for the Government. The poll was taken on Wednesday night.' The Bulletin of 15 March 1983 prints the same telephone poll of 2 March as ALP 52, L-NCP 42, Democrats 5, others 1. No sample is printed. Spectrum's wave of 27 February (2,000 people, 49 to 39) stays on file.",
+      "corroboration": "https://nla.gov.au/nla.obj-1604878659"
     },
     {
       "year": 1980,

@@ -37352,6 +37352,12 @@
       "value": 2000
     },
     {
+      "house": "Spectrum",
+      "end": "1983-03-02",
+      "field": "mode",
+      "value": "Telephone"
+    },
+    {
       "house": "uComms",
       "end": "2019-02-27",
       "field": "sample",

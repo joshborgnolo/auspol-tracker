@@ -537,16 +537,6 @@
       "note": "The published L-CP 47, DLP 6, ALP 47 are the raw shares with the 6% undecided allocated by past vote."
     },
     {
-      "year": 1983,
-      "firm": "Spectrum",
-      "code": "A",
-      "tier": "stated",
-      "source": [
-        "https://auspoltracker.com/poll-articles/Polls_SMH_1983-03-04_page-2.pdf"
-      ],
-      "note": "7% undecided kept in the base."
-    },
-    {
       "year": 1980,
       "firm": "Saulwick",
       "code": "R",

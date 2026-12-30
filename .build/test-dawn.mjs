@@ -2278,23 +2278,21 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   eq(methodOf(2010, "Newspoll").n, 2507, "sources: the original 2010 article's differing sample wording doesn't silently replace main's n");
   ok(run("methodPanel", methodOf(2010, "Newspoll"), 2010).includes("reports 2,500"), "sources: the 2010 sample-wording discrepancy is explicit beside the retained 2,507 sample");
   const bulletin83 = "https://nla.gov.au/nla.obj-1604878659";
-  for (const [firm, n, field, mode] of [["Spectrum", 2000, "27 Feb", "Telephone"], ["McNair Anderson", null, "3–4 Mar", "Telephone"]]) {
+  for (const [firm, n, field, mode] of [["Spectrum", null, "2 Mar", "Telephone"], ["McNair Anderson", null, "3–4 Mar", "Telephone"]]) {
     const r = methodOf(1983, firm);
     eq(r.n, n, `1983 ${firm}: the Bulletin comparison does not replace the dated row's sample`);
     eq(r.mode, mode, `1983 ${firm}: the published mode is not assigned from a different wave`);
-    eq(r.field, field, `1983 ${firm}: the established SMH fieldwork remains intact`);
+    eq(r.field, field, `1983 ${firm}: the newspaper's own fieldwork dates`);
     ok(r.methodLinks.some((q) => q.url === bulletin83 && q.label.includes("15 Mar 1983")) && run("methodPanel", r, 1983).includes(bulletin83), `1983 ${firm}: the Bulletin's post-election comparison reaches its Details panel`);
   }
   const spectrum83 = methodOf(1983, "Spectrum");
   eq(spectrum83.mode, "Telephone", "1983 Spectrum: the Bulletin supports telephone as a mode");
-  eq(spectrum83.modeTier, "era", "1983 Spectrum: the separate 2 March report is period-only, not an exact 27 February mode assignment");
-  eq(spectrum83.n, 2000, "1983 Spectrum: the selected 27 February sample remains 2,000");
-  eq(spectrum83.field, "27 Feb", "1983 Spectrum: the era-only report does not move the final fieldwork date");
+  eq(spectrum83.modeTier, "stated", "1983 Spectrum: the Bulletin calls the 2 March poll a telephone survey");
+  eq(spectrum83.n, null, "1983 Spectrum: no sample is printed for the 2 March poll, and the 27 February one is not borrowed");
+  eq(spectrum83.field, "2 Mar", "1983 Spectrum: the Age dates the last poll to Wednesday night");
   ok(spectrum83.sampling === null && spectrum83.weighting === null, "1983 Spectrum: the later report supplies no selection design or weighting");
-  ok(spectrum83.methodEvidence.includes("conducted on 2 March") && spectrum83.methodEvidence.includes("ALP 52, L-NCP 42"), "1983 Spectrum: the separate dated telephone report and its different figures remain documented");
-  ok(spectrum83.methodEvidence.includes("period-only"), "1983 Spectrum: the evidence expressly limits the mode to era evidence");
+  ok(spectrum83.methodEvidence.includes("conducted on 2 March") && spectrum83.methodEvidence.includes("ALP 52, L-NCP 42"), "1983 Spectrum: the dated telephone report and its figures are documented");
   ok(spectrum83.methodLinks.some((q) => q.url === bulletin83 && q.label.includes("2 Mar Spectrum")), "1983 Spectrum: the Bulletin evidence is explicitly linked in its Details panel");
-  eq(spectrum83.und, 7, "1983 Spectrum: the Herald's seven percent undecided is not overwritten by the separate Bulletin wave report");
   ok(methodOf(1983, "McNair Anderson").methodEvidence.includes("ALP 51, L-NCP 43"), "1983: McNair Anderson's distinct Bulletin primaries are also preserved, not averaged with the SMH figures");
   const smhFile = "Saulwick_SMH_1990-03-24_page-1.pdf", smhUrl = `https://auspoltracker.com/poll-articles/${smhFile}`;
   ok(fs.readFileSync(path.join(ROOT, articlePath(smhFile))).subarray(0, 5).toString("ascii") === "%PDF-", "sources: the recovered 1990 SMH file is a real saved PDF");
@@ -2445,7 +2443,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   eq(fieldOf(1987, "Roy Morgan").v.alp, 46, "fieldwork: Morgan 1987's last-wave ALP figure");
   eq(fieldOf(1987, "Roy Morgan").label, null, "labels: Morgan's own Gallup poll goes by the firm's name");
   ok(!PR.find((c) => c.year === 1983).rows.some((r) => r.firm === "ANOP"), "1983: ANOP polled the capital cities only, so its final is not scored");
-  eq(["Spectrum", "McNair Anderson"].map((f) => { const r = fieldOf(1983, f); return [r.field, r.n, r.v.alp].join("|"); }).join(";"), "27 Feb|2000|49;3–4 Mar||51", "fieldwork: the Herald's 4 March 1983 table adds Spectrum (2,000); its 5 March front page gives McNair Anderson's final 3–4 March telephone wave, no sample printed");
+  eq(["Spectrum", "McNair Anderson"].map((f) => { const r = fieldOf(1983, f); return [r.field, r.n, r.v.alp].join("|"); }).join(";"), "2 Mar||52;3–4 Mar||51", "fieldwork: the Age's 5 March 1983 page dates Spectrum's last poll, whose sample isn't printed; its 5 March front page gives McNair Anderson's final 3–4 March telephone wave, no sample printed");
   eq(["ANOP", "McNair Anderson", "Saulwick"].map((f) => { const r = fieldOf(1977, f); return [r.field, r.v.lnp, r.v.alp].join("|"); }).join(";"), "1–2 Dec|43|42.5;3–4 Dec|46|41;3–7 Dec|47|39.7", "fieldwork: the Age's 1977 round-up adds ANOP, the Gallup Poll (APOP) and the Age Poll");
   const agb96 = fieldOf(1996, "AGB McNair");
   eq([agb96.field, agb96.n, agb96.v.alp, agb96.v.lnp, agb96.tpp.pub[0]].join("|"), "26–29 Feb|3000|39|47|47", "fieldwork: the Herald-AGB McNair 1996 final (SMH 1 Mar, p28) is the 26–29 February wave, nearly 3,000, Labor 39, Coalition 47, 2PP 47");

@@ -262,7 +262,7 @@ assert.equal(rows.filter((r) => r.series === "past cycle" && r.sampled_only).len
 
 // pollsters go by the names the polls page gives them (owner's call, 20 Dec 2026)
 const count = (house) => rows.filter((r) => r.house === house).length;
-assert.deepEqual(["Gallup (Roy Morgan)", "Gallup (McNair Anderson)", "McNair Anderson"].map(count), [155, 76, 3], "the papers' Gallup Poll under each firm, and the three McNair polls no report calls Gallup");
+assert.deepEqual(["Gallup (Roy Morgan)", "Gallup (McNair Anderson)", "McNair Anderson"].map(count), [155, 78, 3], "the papers' Gallup Poll under each firm, and the three McNair polls no report calls Gallup");
 assert.ok(!rows.some((r) => ["Gallup", "Morgan", "Morgan Gallup", "APOP Gallup", "Morgan (second series)", "YouGov-Galaxy"].includes(r.house)), "no stored name is left in the file");
 assert.ok(rows.filter((r) => r.house.startsWith("Gallup (")).every((r) => (r.end < "1973-07-01") === (r.house === "Gallup (Roy Morgan)")), "Gallup changes hands on 1 July 1973");
 assert.equal(rows.find((r) => r.end === "1973-06-15").house, "Roy Morgan", "The Bulletin's first Morgan Gallup Poll is Roy Morgan's");

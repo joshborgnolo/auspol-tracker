@@ -1151,25 +1151,25 @@
       "seen": "telephone polls, Labor four points ahead in both; no party's share given",
       "source": "Australia at the Polls: The National Elections of 1980 and 1983 (American Enterprise Institute, 1983), pp. 162-163",
       "why": "the lead alone",
-      "status": "open: needs The Australian of 6 and 15 October 1980. Canberra Times front and second pages of 6, 7, 8, 15, 16, and 17 October don't carry the figures"
+      "status": "open: needs The Australian of 6 and 15 October 1980. Murray Goot (The Sydney Morning Herald, 30 October 1980, page 7) says it was national and by telephone, and had so many undecided that it was hard to call right or wrong; he gives no figures"
     },
     {
       "year": 1980,
       "house": "ANOP (marginal seats, second wave)",
       "fieldwork": "13-14 Oct 1980",
       "published": "1980-10-17",
-      "seen": "re-interviews by telephone; Labor's lead had grown to 7.5 points nationally, by ANOP's reckoning",
+      "seen": "Two-party Labor 53.5, Liberal-NCP 46.5 in the 15 marginal seats, up 1.5 in two weeks (The Sydney Morning Herald, 17 October 1980, page 1)",
       "source": "Australia at the Polls: The National Elections of 1980 and 1983 (American Enterprise Institute, 1983), pp. 162-163",
-      "why": "the lead alone",
-      "status": "open: needs The Australian Financial Review of 17 October 1980"
+      "why": "no first preferences are printed",
+      "status": "open: first preferences need The Australian Financial Review of 17 October 1980"
     },
     {
       "year": 1983,
       "house": "Spectrum (The Australian), '2 March'",
       "seen": "ALP 52, L-NCP 42, Democrats 5, others 1, dated 2 March by The Bulletin of 15 March 1983 and by Wikipedia after it",
       "source": "https://nla.gov.au/nla.obj-1604878659",
-      "why": "The listed 27 February poll (49/39/4/1, 7 undecided) comes to 53/42/4/1 with the undecided shared out, and The Australian published it about 2 March, so this looks like the same poll",
-      "status": "open: The Age of 5 March 1983 (page 14, ProQuest 2521211801, search extract) says a last Spectrum poll was in The Australian that day, with a figure of 50 per cent, against '51-37' the weekend before. So there was a final poll we don't list; the page gives its figures"
+      "why": "The Age of 5 March 1983 (page 14) dates it to Wednesday night, 2 March, with Labor 50 and the Government 40",
+      "status": "FILED 2026-12-30 as Spectrum's last poll of 1983"
     },
     {
       "year": 1972,
@@ -1221,8 +1221,8 @@
       "house": "Count of the polls taken",
       "seen": "Between the 1974 and 1975 elections: Morgan 32, McNair Anderson 20, ANOP and the Age Poll at least 12 between them. In 1976: McNair Anderson 6, Age Poll 3, ANOP 2. In 1977 before the campaign: McNair Anderson in February and every month but March and July, Age Poll 4, ANOP in February and early October",
       "source": "https://www.aei.org/wp-content/uploads/2018/02/The-Australian-National-Elections-1977.pdf#page=155 (pp. 142-143)",
-      "why": "The Sun-Herald's tables settled McNair Anderson's run: we now list 17 of its 20 for 1974-75. Its table of 21 August 1977 prints five for 1976, all listed. None of ANOP's of 1976 and early 1977 is listed",
-      "status": "open: McNair Anderson for April 1975 (The Sun-Herald, 20 April 1975, page 24) and early November 1975 (16 November 1975, page 4; Labor 44); the minor parties for 4-5 May 1974 (12 May 1974, page 1) and October 1975 (19 October 1975, page 2). ProQuest's Herald and Age carry no ANOP national figure for 1976 or early 1977"
+      "why": "The Sun-Herald's tables settled McNair Anderson's run: we now list 19 of its 20 for 1974-75, every month its tables print. Its table of 21 August 1977 prints five for 1976, all listed. None of ANOP's of 1976 and early 1977 is listed",
+      "status": "open: ANOP of 1976 and early 1977. ProQuest's Herald and Age carry no national figure for it. The book's twentieth McNair Anderson poll of 1974-75 and sixth of 1976 are in none of the paper's tables"
     },
     {
       "year": 1974,

@@ -514,3 +514,7 @@ Quadrant_SundayTelegraph_1998-04-12_page-2.pdf  # a Quadrant poll's report, publ
 Quadrant_AAP_1998-08-15_page-none.pdf  # a Quadrant poll's report, published by the owner's request of 29 December 2026
 Quadrant_AAP_1998-08-30_page-none.pdf  # a Quadrant poll's report, published by the owner's request of 29 December 2026
 Quadrant_AAP_1998-09-26_page-none.pdf  # a Quadrant poll's report, published by the owner's request of 29 December 2026
+McNair-Anderson_Sun-Herald_1974-05-12_page-1.pdf  # a Nielsen or McNair poll's report, published by the owner's request of 27 December 2026
+McNair-Anderson_Sun-Herald_1975-04-20_page-24.pdf  # a Nielsen or McNair poll's report, published by the owner's request of 27 December 2026
+McNair-Anderson_Sun-Herald_1975-10-19_page-2.pdf  # a Nielsen or McNair poll's report, published by the owner's request of 27 December 2026
+McNair-Anderson_Sun-Herald_1975-11-16_page-4.pdf  # a Nielsen or McNair poll's report, published by the owner's request of 27 December 2026
