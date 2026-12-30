@@ -21,6 +21,13 @@
     {"house":"Ipsos","was":"2017-12-02","start":"2017-11-29","end":"2017-12-02","evidence":"SMH 4 Dec 2017: 'from November 29 to December 2'"},
     {"house":"Ipsos","was":"2018-05-12","start":"2018-05-09","end":"2018-05-12","evidence":"The Age 14 May 2018: 'from May 9 to 12'","docref":"news/16BE13FD27096880"},
     {"house":"Ipsos","was":"2018-06-24","start":"2018-06-20","end":"2018-06-23","evidence":"The Age web 25 June 2018: 'from June 20 to 23'","docref":"news/16CC0E7955905708"},
-    {"house":"Ipsos","was":"2018-07-20","start":"2018-07-18","end":"2018-07-21","evidence":"The Age web 23 July 2018: 'from July 18 to 21'","docref":"news/16D549454AC274A0"}
+    {"house":"Ipsos","was":"2018-07-20","start":"2018-07-18","end":"2018-07-21","evidence":"The Age web 23 July 2018: 'from July 18 to 21'","docref":"news/16D549454AC274A0"},
+    {"house":"McNair Anderson","was":"1973-12-15","start":"1973-12-01","end":"1973-12-09","evidence":"SMH, 21 December 1973: 1,917 people, 'over the first two weekends of December'"},
+    {"house":"McNair Anderson","was":"1974-02-15","start":"1974-02-02","end":"1974-02-10","evidence":"The Sun-Herald, 24 February 1974: 1,778 people, 'over the first two weekends of the month'"},
+    {"house":"McNair Anderson","was":"1974-08-15","start":"1974-08-03","end":"1974-08-11","evidence":"The Sun-Herald, 18 August 1974: 1,914 people, 'over the past two weekends'"},
+    {"house":"McNair Anderson","was":"1974-12-15","start":"1974-11-30","end":"1974-12-08","evidence":"The Sun-Herald, 15 December 1974: 'taken on the last two week ends', the second after the Queensland election"},
+    {"house":"Quadrant","was":"1991-12-22","start":"1991-12-20","end":"1991-12-21","evidence":"SMH, 23 December 1991: '1,234 voters in five capital cities, taken on Friday and Saturday'"},
+    {"house":"Saulwick","was":"1974-08-15","start":"1974-08-03","end":"1974-08-04","evidence":"SMH, 17 August 1974: taken 'two weekends ago'"},
+    {"house":"Saulwick","was":"1974-09-15","start":"1974-09-07","end":"1974-09-08","evidence":"The Age, 28 September 1974: 'three weekends ago, nine days before the Federal Budget'"}
   ]
 }
