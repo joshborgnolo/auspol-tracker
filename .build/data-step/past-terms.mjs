@@ -143,6 +143,9 @@ const cycFinalMeta = (p, c) => {
     ...(p.sample == null && n.n != null ? { sample: n.n } : {}),
     ...(p.sampleEff == null && m.sampleEff != null ? { sampleEff: m.sampleEff } : {}),
     ...(p.sampleBase == null && b.code ? { sampleBase: b.code } : {}),
+    ...(p.firm === "Ipsos" && p.und == null && l.und != null ? { und: l.und } : {}),
+    ...(p.firm === "Ipsos" && !p.undBasis && l.und != null && b.code !== "A" ? { undBasis: "decided" } : {}),
+    ...(l.tppMethod ? { tppMethod: l.tppMethod } : {}),
     ...(l.published && !p.published ? { published: l.published } : {}),
     ...(l.url ? { releaseUrl: l.url } : {}),
     ...(m.methodUrl ? { methodUrl: m.methodUrl } : {}),
@@ -458,7 +461,8 @@ for (const c of CYC_META) {
   const mo = (d) => Math.round(monthsSince(d, c.eDate) * 10) / 10;
   const notes = {};
   const polls = (cyclePolls[c.src] || []).map((p) => {
-    const base = cycRowBase(p, c);
+    const finalMeta = cycFinalMeta(p, c), rawBase = cycRowBase(p, c);
+    const base = finalMeta.und != null && rawBase.und == null ? { ...rawBase, und: finalMeta.und } : rawBase;
     const b = CYC_BASES[c.src + "|" + p.firm];
     const firm = cycFirmLabel(p.firm);
     const forcedResolve = cycResolveForcedChoice(p.firm);
@@ -477,7 +481,7 @@ for (const c of CYC_META) {
       ...(p.sample != null ? { sample: p.sample } : {}), ...(p.sampleEff != null ? { sampleEff: p.sampleEff } : {}),
       ...(p.sampleUnreported ? { sampleUnreported: true } : {}),
       ...(p.sampleBase ? { sampleBase: p.sampleBase } : {}), ...(p.published ? { published: p.published } : earlyGallup?.published ? { published: earlyGallup.published } : {}),
-      ...cycHistoryMeta(p), ...cycWaveFacts(p, c), ...cycFinalMeta(p, c), ...cycSampleEvidence(p, c),
+      ...cycHistoryMeta(p), ...cycWaveFacts(p, c), ...finalMeta, ...cycSampleEvidence(p, c),
       ...(forcedResolve ? { sampleBase: "F" } : {}),
       alp: p.alp ?? null, lnp: p.lnp ?? null, grn: p.grn ?? null,
       onp: p.onp ?? null, oth: p.oth ?? null,
@@ -488,7 +492,7 @@ for (const c of CYC_META) {
       ...(p.undBasis ? { undBasis: p.undBasis } : {}),
       ...(() => {
         if (forcedResolve) return { undShown: { v: 0, label: "not allowed" } };
-        const place = cycUndPlace(p, base);
+        const place = cycUndPlace({ ...p, ...finalMeta }, base);
         return place ? { undShown: { v: base.und, label: place } } : {};
       })(),
       ...(p.sourceNote || earlyGallup?.sourceNote ? { sourceNote: [p.sourceNote, earlyGallup?.sourceNote].filter(Boolean).join(" ") } : {}),

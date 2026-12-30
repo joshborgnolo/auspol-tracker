@@ -125,7 +125,8 @@
       "tier": "stated",
       "source": [
         "https://www.ipsos.com/en-au/ipsos-national-poll-report-1 ; https://www.ipsos.com/sites/default/files/2022-05/Ipsos%20-%20TAPC%20Methodology%20Disclosure%20Statement_Poll%20%234_FINAL.pdf"
-      ]
+      ],
+      "note": "The primary base is D+L. The separate 53–47 2PP reallocates the 5% undecided by recalled 2019 vote; that is not a redistribution of the primary shares, so R does not replace D+L."
     },
     {
       "year": 2022,

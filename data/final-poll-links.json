@@ -113,7 +113,8 @@
       "fieldEnd": "2022-05-18",
       "und": 5,
       "corroboration": "https://www.ipsos.com/en-au/ipsos-national-poll-report-1",
-      "evidence": "15–18 May, n=1,996; 5% 'do not know' and are excluded from the primary figures. The report separately reassigns undecided on recalled 2019 vote for its 53% Labor 2PP."
+      "evidence": "15–18 May, n=1,996; 5% 'do not know' and are excluded from the primary figures. The report separately reassigns undecided on recalled 2019 vote for its 53% Labor 2PP.",
+      "tppMethod": "2019-election preference flows, with undecided reallocated on recalled 2019 vote"
     },
     {
       "year": 2022,

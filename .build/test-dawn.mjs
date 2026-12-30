@@ -1251,15 +1251,27 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     ok(ess.filter((q) => q.tpp_alp + q.tpp_lnp < 99.5).length > 100, "past Essential 2PP+ pairs keep their printed figures in the history source");
     ok(ph.includes("t:plus?(p.tppRb?p.tppRb[0]:Math.round(p.tpp_alp/(p.tpp_alp+p.tpp_lnp)*1000)/10)") && ph.includes("tr:[p.tpp_alp,p.tpp_lnp]") && ph.includes("u:p.undShown||null")
       && ess.every((q) => q.undShown && q.undShown.label === "included" && q.undShown.v === q.und), "history rows rebase an Essential 2PP+, carry the printed pair, and read its undecided as included");
-    // Ipsos and Dynata keep their undecided in the base too; the one Ipsos 2PP printed with
+    // Some Ipsos and Dynata rows keep their undecided in; the one Ipsos 2PP printed with
     // the undecided in (2 Apr 2022, 51-42) is rebased like a 2PP+ but not called one
     const ipd = Object.values(cs).flatMap((c) => (c.polls || []).filter((q) => (q.firm === "Ipsos" || q.firm === "Dynata") && q.und != null));
-    ok(ipd.length >= 5 && ipd.every((q) => q.undIn === true && q.undShown?.label === "included"), "past Ipsos and Dynata rows with an undecided share are marked as including it");
+    const ipIncluded = ipd.filter((q) => q.undIn === true);
+    ok(ipIncluded.length >= 5 && ipIncluded.every((q) => q.undShown?.label === "included"), "past Ipsos and Dynata rows that included the undecided keep that treatment");
     /* where each past poll's undecided went (gen-data cycUndPlace and the readings joined from
        data/undecided-history.json, 2026-12-21): what the poll detail says, and the votes chart's
        dots, which rescale only a base that kept them in */
     const at = (y, firm, date) => cs[y].polls.find((q) => q.firm === firm && q.date === date);
     const said = (y, firm, date) => { const u = at(y, firm, date)?.undShown; return u ? `${u.v} ${u.label}${u.leaner ? " after leaner" : ""}` : null; };
+    const ipFinal = (date) => Object.values(cs).flatMap((c) => c.polls || []).find((q) => q.firm === "Ipsos" && q.date === date);
+    const ip22 = ipFinal("2022-05-18");
+    eq(ip22.und, 5, "Ipsos final 2022: the report's 5% undecided is not left unreported");
+    eq(ip22.undBasis, "decided", "Ipsos final 2022: the published primaries exclude the undecided");
+    eq(ip22.sampleBase, "D+L", "Ipsos final 2022: its primary base is decided plus leaners, not R");
+    eq(ip22.tppMethod, "2019-election preference flows, with undecided reallocated on recalled 2019 vote", "Ipsos final 2022: the separate 2PP allocation method is recorded");
+    for (const date of ["2016-06-29", "2019-05-15", "2022-05-18"]) {
+      const u = ipFinal(date)?.undShown;
+      eq(u?.label, "excluded", `Ipsos final ${date.slice(0, 4)}: the published primaries exclude the undecided`);
+      eq(u?.v, date === "2022-05-18" ? 5 : 7, `Ipsos final ${date.slice(0, 4)}: the reported undecided share reaches the row`);
+    }
     for (const [y, firm, date, want, why] of [
       ["1943", "Morgan", "1946-05-15", "15 allocated", "a Gallup estimate, whose undecided Gallup shared out before printing"],
       ["1946", "Morgan", "1947-11-15", "8 allocated", "a printed share beside figures other than its raw intentions"],
