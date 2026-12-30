@@ -32,7 +32,7 @@ assert.deepEqual([...new Set(LATER_LEADERSHIP_WAVES.flatMap((w) => [w.pmPpm, w.o
 const cycleSource = JSON.parse(fs.readFileSync(".build/newtracker/assets/cycle-source.json", "utf8"));
 const dialect = fs.readFileSync(".build/dawn/template-polls.html", "utf8");
 const mapper = dialect.slice(dialect.indexOf("const WAVE_META="), dialect.indexOf("const archiveRows="));
-const rows = vm.runInNewContext(`const PK=['alp','lnp','onp','grn','oth'],MONF=[],FINALS=new Set(),cycleSourceYear=id=>id,fday=iso=>Number(iso.slice(8,10))+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][Number(iso.slice(5,7))-1];${mapper};mapHistory(${JSON.stringify(cycleSource)},'all')`);
+const rows = vm.runInNewContext(`const PK=['alp','lnp','onp','grn','oth'],MONF=[],cycleSourceYear=id=>id,FINALS=new Set(),fday=iso=>Number(iso.slice(8,10))+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][Number(iso.slice(5,7))-1];${mapper};mapHistory(${JSON.stringify(cycleSource)},'all')`);
 const voting = JSON.parse(fs.readFileSync(".build/later-gallup-voting-sources.json", "utf8")).waves;
 const ADDED = new Map(voting.filter((w) => w.ourCopy).map((w) => [w.date, w])); // the Bulletin polls added on 25 December 2026, each with our own copy linked
 assert.equal(ADDED.size, 19);
