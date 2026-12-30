@@ -87,7 +87,7 @@ try {
             const counts = list.filter((x) => x.result).map((x) => sign * Number(x.held));
             assert.ok(counts.length > 30 && rising(counts), `${name}: the counts run in order`);
           } else if (cycle !== "all")
-          assert.equal(result, cycle === "2022" && ["primary", "twopp"].includes(facet) ? (sign < 0 ? 0 : list.length - 1) : -1, `${name}: the count is at the end the term closed on`);
+          assert.equal(result, cycle === "2022" && ["primary", "twopp", "seats"].includes(facet) ? (sign < 0 ? 0 : list.length - 1) : -1, `${name}: the count is at the end the term closed on`);
           const apc = list.findIndex((x) => x.apc);
           if (apc >= 0) assert.deepEqual([list[apc - 1].month, list[apc + 1].month], sign < 0 ? ["June 2021", "May 2021"] : ["May 2021", "June 2021"], `${name}: the code of conduct is between the months it came between`);
         }

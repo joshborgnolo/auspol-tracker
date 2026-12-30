@@ -56,10 +56,12 @@ assert.equal(refs[1954].ledger.sen.find((r) => r.lab === "WA").p.dlp, 3.44, "195
 assert.ok(refs[1963].folded.includes("dlp"), "1966: the compact row folds DLP");
 assert.equal(refs[1963].ledger.house[0].p.dlp, 7.31, "1966: the expanded national House ledger still shows DLP separately");
 
-/* the page draws it only on a past term, only in Primary (not consideration) and 2PP, and never as a poll */
+/* the page draws it only on a past term, only in Primary (not consideration) and 2PP, and in Seats where the term's
+   MRPs give it seats to show (test-past-term-seats.mjs), and never as a poll */
 const page = fs.readFileSync(path.join(ROOT, "polls", "index.html"), "utf8");
 assert.match(page, /"electionRefs":\{/, "the polls page carries the reference rows");
-assert.match(page, /const electionRef=\(\)=>CYCLE!=='current'&&CYCLE!=='all'&&\(\(F==='primary'&&!consideration\)\|\|F==='twopp'\)/, "past terms, Primary and 2PP only");
+assert.match(page, /const refFacet=e=>\(F==='primary'&&!consideration\)\|\|F==='twopp'\|\|\(F==='seats'&&!!e\?\.seats\);/, "Primary, 2PP, and Seats where the row holds seats");
+assert.match(page, /const electionRef=\(\)=>\{const e=CYCLE!=='current'&&CYCLE!=='all'\?[^;]+;return e&&refFacet\(e\)\?e:null\}/, "past terms only");
 assert.match(page, /<tr class="ref-row\$\{open\?' can-open':''\}" data-election="\$\{key\}">/, "the row is not a tr.poll, so nothing that reads polls (opening, sorting, tests) takes it for one");
 assert.ok(!/electionRef|ref-row/.test(page.match(/const FACETS=\{[\s\S]*?\n\};/)[0]), "no facet's rows, sort or search read it");
 assert.doesNotMatch(page, /under 4% of that vote/, "the expanded ledger has no obsolete 4% explanatory note");

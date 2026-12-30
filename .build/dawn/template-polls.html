@@ -1943,7 +1943,9 @@ function apcEraDivider(){
 }
 /* on a past term, the election that closed it, above its polls in the Primary and 2PP facets, or after them where they run oldest first: the site's own
    election record (election-refs.mjs), drawn here alone, so no sort, filter, lean or trend reads it */
-const electionRef=()=>CYCLE!=='current'&&CYCLE!=='all'&&((F==='primary'&&!consideration)||F==='twopp')?(DATA.electionRefs||{})[CYCLE]||null:null;
+/* in Seats, only a term whose MRPs it can be read against: the seats each party won (election-refs.mjs) */
+const refFacet=e=>(F==='primary'&&!consideration)||F==='twopp'||(F==='seats'&&!!e?.seats);
+const electionRef=()=>{const e=CYCLE!=='current'&&CYCLE!=='all'?(DATA.electionRefs||{})[CYCLE]||null:null;return e&&refFacet(e)?e:null};
 const FOLD_NAME={grn:'the Greens',onp:'One Nation',dem:'the Democrats',dlp:'the DLP'};
 function refTable(e,labels,colCount,colgroup,key=CYCLE){
   const date=fdate(e.date),name=e.url?'AEC count':'Official count',open=!!e.ledger,
@@ -1952,8 +1954,14 @@ function refTable(e,labels,colCount,colgroup,key=CYCLE){
     src=open?`<button class="expand" type="button" aria-label="${esc(name+', '+date+(e.ledger.sen?', state and Senate results':', results by state'))}" aria-controls="${detailId}" aria-expanded="false"><span class="chev" aria-hidden="true"></span>${name}</button>`
       :e.url?`<a class="ref-name" href="${esc(e.url)}" target="_blank" rel="noopener">AEC count ↗︎</a>`:'<span class="ref-name">Official count</span>';
   let cells;
-  const parties=F==='primary'?ORDER.filter(k=>e.p[k]!=null):ORDER;
-  if(F==='primary'){
+  const parties=F==='primary'?ORDER.filter(k=>e.p[k]!=null):F==='seats'?ORDER.filter(k=>e.seats.p[k]!=null):ORDER;
+  if(F==='seats'){
+    labels=FACETS.seats.cols(parties);
+    colCount=3+labels.length;
+    colgroup=`<colgroup><col class="poll-col"><col class="date-col"><col class="sample-col">${labels.map(()=>'<col>').join('')}</colgroup>`;
+    cells=parties.map(k=>`<td class="value" data-party="${ABBR[k]}" style="--c:var(--${CV[k]})">${readout(`<b class="number">${e.seats.p[k]}</b>`)}</td>`).join('')
+      +`<td class="basis">${readout(`<span class="basis-short">Won</span><span class="basis-long">Seats won, of ${e.seats.total}</span>`)}</td>`;
+  }else if(F==='primary'){
     labels=FACETS.primary.cols(parties);
     colCount=3+labels.length;
     colgroup=`<colgroup><col class="poll-col"><col class="date-col"><col class="sample-col">${labels.map((_,i)=>i===labels.length-1?'<col class="und-col">':'<col>').join('')}</colgroup>`;
@@ -1982,7 +1990,7 @@ function refTable(e,labels,colCount,colgroup,key=CYCLE){
       cells=`<td class="value tp-c pc">${e.tpp==null?tpNil:tpPair(e.tpp,'lnp',true,true)}</td>`+'<td class="value tp-c"></td>'.repeat(TP.length-1);
     }
   }
-  const heads=labels.map((label,i)=>`<th scope="col" class="measure-head${F==='twopp'?' h-'+TP[i%TP.length]:''}"><span>${esc(F==='primary'&&i===labels.length-1?'Informal':label)}</span>${F==='primary'&&i<parties.length?`<abbr title="${esc(label)}">${ABBR[parties[i]]}</abbr>`:''}</th>`).join('');
+  const heads=labels.map((label,i)=>`<th scope="col" class="measure-head${F==='twopp'?' h-'+TP[i%TP.length]:''}"><span>${esc(F==='primary'&&i===labels.length-1?'Informal':label)}</span>${F==='primary'&&i<parties.length?`<abbr title="${esc(label)}">${ABBR[parties[i]]}</abbr>`:F==='seats'&&i<parties.length?`<abbr title="${esc(NAME[parties[i]])}">${ABBR[parties[i]]}</abbr>`:''}</th>`).join('');
   return `<table class="ledger ref-ledger${F==='twopp'?' tp tp-'+TP.length+(LANES()?' lanes':''):''}" aria-label="${esc('Election result, '+date)}">${colgroup}<thead><tr class="month-title"><th colspan="${colCount}"><h2>${CYCLE==='all'?e.year+' election result':'Election result'}</h2><span>${esc((CYCLE==='all'?'Federal election held ':e.year+' federal election, held ')+(String(e.year)===e.date.slice(0,4)?fday(e.date):date))}</span></th></tr><tr class="headings"><th scope="col">Source</th><th scope="col">Election day</th><th scope="col">Voting population</th>${heads}</tr></thead><tbody><tr class="ref-row${open?' can-open':''}" data-election="${key}"><th scope="row">${src}<span class="short-date">${esc(date)}</span><span class="short-sample">${e.votes==null?'':',&ensp;n '+voters}</span></th><td class="date">${esc(date)}<small>Election day</small></td><td class="sample">${voters}</td>${cells}</tr>${open?`<tr class="extra" id="${detailId}" hidden><td colspan="${colCount}"></td></tr>`:''}</tbody></table>`;
 }
 /* the result row opened: the election's House primaries by state, the Senate's, and the two-party vote by state, in
@@ -2137,7 +2145,7 @@ function drawList(){
   let refHtml=ref?refTableFor(CYCLE,ref):'';
   // a result appears only where the filtered table has at least one poll from its cycle
   const matchedCycles=new Set(rows.map(p=>p.cycle).filter(y=>y!=null));
-  const allRefs=CYCLE==='all'&&((F==='primary'&&!consideration)||F==='twopp')?Object.entries(DATA.electionRefs||{}).filter(([key])=>matchedCycles.has(Number(key))):[],refMonths=new Map();
+  const allRefs=CYCLE==='all'?Object.entries(DATA.electionRefs||{}).filter(([key,e])=>refFacet(e)&&matchedCycles.has(Number(key))):[],refMonths=new Map();
   for(const [key,e] of allRefs){
     if(columnSort)refHtml+=refTableFor(key,e);
     else{

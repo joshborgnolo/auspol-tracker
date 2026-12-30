@@ -9,8 +9,21 @@
    names. Nothing is typed here. The row is drawn by the page alone: it is never a poll, so no sort,
    filter, lean, house effect or trend reads it. */
 const round1 = (v) => Math.round(v * 10) / 10;
+/* the Seats view's result row: only in a term whose polls carry seat estimates (the MRPs of 2019–25), with the
+   seats each party family won, in the families those estimates use (an independent is Others, as the MRPs count
+   them; One Nation only where an estimate gave it a figure). The count is the map's AEC record. */
+const seatsRef = (polls, won) => {
+  const models = polls.filter((p) => p.seats?.p);
+  if (!models.length || !won) return {};
+  const keys = new Set(models.flatMap((p) => Object.keys(p.seats.p).map((k) => (["ind", "ca", "kap"].includes(k) ? "oth" : k))));
+  const p = {};
+  for (const k of ["lnp", "onp", "alp", "grn", "oth"]) if (keys.has(k)) p[k] = won[k] || 0;
+  const rest = Object.entries(won).filter(([k]) => !(k in p)).reduce((a, [, n]) => a + n, 0);
+  if (rest) p.oth = (p.oth || 0) + rest;
+  return { seats: { p, total: Object.values(won).reduce((a, n) => a + n, 0) } };
+};
 
-export function electionRefs(cycleSource, cycles, primaryHistory, turnout, tppHistory, stateResults, elections) {
+export function electionRefs(cycleSource, cycles, primaryHistory, turnout, tppHistory, stateResults, elections, seatsWon) {
   const terms = (cycles || []).map((c) => c.year).sort((a, b) => a - b), out = {};
   const ph = primaryHistory?.fed, phAt = (k, year) => {
     const i = ph?.years?.indexOf(year);
@@ -47,6 +60,7 @@ export function electionRefs(cycleSource, cycles, primaryHistory, turnout, tppHi
       votes: turnout?.votingPopulation?.[String(close)] ?? null,
       ...(l ? { ledger: l } : {}),
       url: /^https:\/\/results\.aec\.gov\.au\//.test(e.url || "") ? e.url : null,
+      ...seatsRef(polls, seatsWon?.(close)),
     };
   }
   return out;

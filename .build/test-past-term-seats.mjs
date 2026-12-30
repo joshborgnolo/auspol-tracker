@@ -43,4 +43,12 @@ const swing = polls.polls.find((p) => p.pollster === "DemosAU" && p.date === "20
 assert.equal(seatsMrp(swing), false, "DemosAU's August 2026 uniform-swing simulation is not labelled MRP");
 for (const p of polls.polls.filter((p) => p.seats && /\(MRP\)$/.test(p.pollster))) assert.equal(seatsMrp(p), true, `${p.pollster} ${p.date} stays MRP`);
 for (const p of [...seated("2019"), ...seated("2022")]) assert.equal(seatsMrp(p), true, `${p.firm} ${p.date} is an MRP`);
-console.log("PASS: past terms' Seats view holds only the eight MRPs of 2019–25, seat-only models count nowhere, and a swing simulation isn't called an MRP");
+/* the Seats view's election row: in the two terms with MRPs alone, the seats each family won (the map's AEC count) */
+const page = fs.readFileSync(path.join(ROOT, "polls/index.html"), "utf8");
+const refs = JSON.parse(page.match(/"electionRefs":(\{.*?\}),"dirQ"/s)?.[1] ?? "null");
+assert.ok(refs, "the polls page carries its election rows");
+assert.deepEqual(refs["2022"].seats, { p: { lnp: 43, alp: 94, grn: 1, oth: 12 }, total: 150 }, "2025 election: L/NP 43, ALP 94, GRN 1, others 12");
+assert.deepEqual(refs["2019"].seats, { p: { lnp: 58, alp: 77, grn: 4, oth: 12 }, total: 151 }, "2022 election: L/NP 58, ALP 77, GRN 4, others 12");
+for (const [term, e] of Object.entries(refs)) if (!["2019", "2022"].includes(term)) assert.equal(e.seats, undefined, `${term}: no seats row without an MRP to read it against`);
+assert.match(template, /refFacet=e=>[^;]*F==='seats'&&!!e\?\.seats/, "the result row joins Seats only where it holds seats");
+console.log("PASS: past terms' Seats view holds only the eight MRPs of 2019–25, seat-only models count nowhere, a swing simulation isn't called an MRP, and the 2022 and 2025 results stand above their MRPs");

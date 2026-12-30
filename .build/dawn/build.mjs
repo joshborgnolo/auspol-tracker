@@ -34,7 +34,7 @@ import { FLOW } from "../newtracker/flows.mjs";
 import { changelogData } from "./changelog-data.mjs";
 import { disagreeData, engine as siteEngine } from "./disagree-data.mjs";
 import { decidedData } from "./decided-data.mjs";
-import { emapData } from "./emap-data.mjs";
+import { emapData, groupOf } from "./emap-data.mjs";
 import { aesTrendsData, aesTrendsMarkup } from "./aes-trends-data.mjs";
 import { resultsData, resultsMarkup, headHtml, CAVEAT } from "./results-data.mjs";
 import { pollsterLabel } from "./poll-heading.mjs";
@@ -414,7 +414,15 @@ menuThemeSwitch(document.getElementById("menu"));})();
       fs.existsSync(path.join(root, "data", "election-turnout.json")) ? JSON.parse(fs.readFileSync(path.join(root, "data", "election-turnout.json"), "utf8")) : null,
       fs.existsSync(path.join(root, "data", "2pp-history.json")) ? JSON.parse(fs.readFileSync(path.join(root, "data", "2pp-history.json"), "utf8")) : null,
       fs.existsSync(path.join(root, "data", "election-state-results.json")) ? JSON.parse(fs.readFileSync(path.join(root, "data", "election-state-results.json"), "utf8")) : null,
-      JSON.parse(fs.readFileSync(path.join(root, "data", "polls.json"), "utf8")).elections);
+      JSON.parse(fs.readFileSync(path.join(root, "data", "polls.json"), "utf8")).elections,
+      /* each federal election's House seats won, by party family, from the map's AEC count (map/data/core-<year>.json) */
+      (year) => {
+        const f = path.join(root, "map", "data", `core-${year}.json`);
+        if (!fs.existsSync(f)) return null;
+        const by = {};
+        for (const [ab, n] of Object.entries(JSON.parse(fs.readFileSync(f, "utf8")).agg.AUS.seats)) { const k = groupOf(ab) === "ind" ? "oth" : groupOf(ab); by[k] = (by[k] || 0) + n; }
+        return by;
+      });
     PD.dirQ = directionQuestions();   // each direction house's question, for an opened poll
     PD.issL = ISSUE_NAMES;   // each issue by the name the site gives it
     /* the releases that asked the public opinion page's questions too: each row's way there */
