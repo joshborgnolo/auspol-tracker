@@ -1200,6 +1200,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   ok(!!r.polls && fs.existsSync(r.polls), "the polls page is built");
   const ph = fs.readFileSync(r.polls, "utf8");
   ok(!/\{\{[A-Za-z]+\}\}/.test(ph), "every polls-page placeholder filled");
+  ok(ph.includes("body:is([data-f=issues],[data-f=leaders]) :is(.poll,.ref-row) .f b{color:color-mix(in srgb,var(--c,var(--ink)) 77%,var(--ink))}"), "Issues and Leaders use Primary and 2PP's party-and-ink colour mix");
   ok(ph.includes("<h1>Federal opinion polls</h1>"), "the polls-page heading survives regeneration");
   ok(ph.includes('<p class="dek"><span id="cycle-for">For the</span> <span class="dek-pick" id="cycle-pick"><select id="cycle" aria-label="Election cycle"></select></span>. <span id="poll-action">Click</span> a poll for details.</p>'), "the polls-page dek, with its inline term filter, survives regeneration");
   ok(ph.includes("@media(max-width:40em){.ctl .search{flex:1 0 100%;max-width:none}.ctl .pick .pl{display:none}}"), "phone search is full-width above the compact pollster and date filters");
