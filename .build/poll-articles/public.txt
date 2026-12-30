@@ -1675,3 +1675,14 @@ AGB-McNair_SMH_1993-01-04_page-1.pdf  # beside its own address: the publisher's 
 AGB-McNair_Age_1992-05-06_page-5.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
 AGB-McNair_Age_1992-09-21_page-3.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
 AGB-McNair_Age_1992-11-02_page-17.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
+Saulwick_Age_1975-12-08_page-1.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
+Saulwick_Age_1975-12-09_page-5.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
+Saulwick_Age_1979-05-12_page-1.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
+Saulwick_Age_1980-04-28_page-1.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
+Saulwick_Age_1981-05-20_page-1.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
+Saulwick_Age_1981-09-09_page-1.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
+Saulwick_Age_1984-11-17_page-3.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
+Saulwick_Age_1984-11-23_page-1.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
+Saulwick_Age_1985-11-05_page-1.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
+Saulwick_SMH_1981-05-20_page-1.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
+Saulwick_SMH_1984-11-16_page-6.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026

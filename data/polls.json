@@ -16536,7 +16536,16 @@
         "sample": 2000,
         "tpp_alp": 45.5,
         "tpp_lnp": 54.5,
-        "tppEra": "1974"
+        "tppEra": "1974",
+        "url": "https://www.proquest.com/docview/2520836684",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_Age_1975-12-09_page-5.pdf",
+            "publisher": "The Age"
+          }
+        ],
+        "dateStart": "1975-11-29"
       },
       {
         "date": "1975-11-30",
@@ -19349,7 +19358,9 @@
         "sample": 2000,
         "tpp_alp": 53,
         "tpp_lnp": 47,
-        "tppEra": "1977"
+        "tppEra": "1977",
+        "url": "https://www.proquest.com/docview/2520784406",
+        "published": "1980-04-28"
       },
       {
         "date": "1980-04-15",
@@ -19929,7 +19940,16 @@
         "tpp_lnp": 45,
         "tpp_alp": 55,
         "tppEra": "1980",
-        "tppPrinted": "The Age, 20 May 1981, page 4"
+        "tppPrinted": "The Age, 20 May 1981, page 4",
+        "url": "https://www.proquest.com/docview/3389384159",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_Age_1981-05-20_page-1.pdf",
+            "publisher": "The Age"
+          }
+        ],
+        "published": "1981-05-20"
       },
       {
         "date": "1981-05-10",
@@ -20042,7 +20062,9 @@
         "sample": 2000,
         "tpp_alp": 60.6,
         "tpp_lnp": 39.4,
-        "tppEra": "1980"
+        "tppEra": "1980",
+        "url": "https://www.proquest.com/docview/2521248597",
+        "published": "1981-09-09"
       },
       {
         "date": "1981-08-29",
@@ -21953,7 +21975,18 @@
         "oth": 1,
         "tpp_alp": 60.1,
         "tpp_lnp": 39.9,
-        "tppEra": "1983"
+        "tppEra": "1983",
+        "url": "https://www.proquest.com/docview/3389432513",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_Age_1984-11-17_page-3.pdf",
+            "publisher": "The Age"
+          }
+        ],
+        "dateStart": "1984-11-03",
+        "published": "1984-11-16",
+        "sample": 2000
       },
       {
         "date": "1984-11-11",
@@ -22014,7 +22047,9 @@
         "tpp_lnp": 42,
         "tpp_alp": 58,
         "tppEra": "1983",
-        "tppPrinted": "The Sydney Morning Herald, 23 November 1984, page 6"
+        "tppPrinted": "The Sydney Morning Herald, 23 November 1984, page 6",
+        "url": "https://www.proquest.com/docview/2564092505",
+        "published": "1984-11-23"
       },
       {
         "date": "1984-11-18",
@@ -73304,7 +73339,8 @@
         "pmNet": -11,
         "oppNet": 14,
         "pmPpm": null,
-        "oppPpm": null
+        "oppPpm": null,
+        "url": "https://www.proquest.com/docview/2520823793"
       },
       {
         "date": "1979-04-28",
@@ -74657,6 +74693,16 @@
         "oppPpm": null
       },
       {
+        "date": "1984-11-11",
+        "firm": "Saulwick",
+        "pmNet": 58,
+        "oppNet": -32,
+        "pmPpm": null,
+        "oppPpm": null,
+        "dateStart": "1984-11-10",
+        "published": "1984-11-17"
+      },
+      {
         "date": "1984-11-18",
         "firm": "Morgan Gallup",
         "pmNet": 43,
@@ -74712,7 +74758,8 @@
         "pmNet": 32,
         "oppNet": 14,
         "pmPpm": null,
-        "oppPpm": null
+        "oppPpm": null,
+        "url": "https://www.proquest.com/docview/2521165661"
       },
       {
         "date": "1985-11-17",
