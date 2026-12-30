@@ -59,11 +59,11 @@ try {
 
     const approval = await pick("approval");
     assert.ok(approval > 0 && approval < all, `${width}px: Approval keeps some polls (${approval} of ${all})`);
-    assert.ok((await figures()).every((r) => /\d/.test(r["PM appr."] || "") || /\d/.test(r["Opp. appr."] || "")), `${width}px: every kept poll has a PM or opposition approval figure`);
+    assert.ok((await figures()).every((r) => Object.entries(r).some(([k, v]) => /^(?!Hanson)\S+ appr\.$/.test(k) && /\d/.test(v))), `${width}px: every kept poll has a PM or opposition approval figure`);
 
     const fav = await pick("fav");
     assert.ok(fav > 0 && fav < all, `${width}px: Favourability keeps some polls (${fav} of ${all})`);
-    assert.ok((await figures()).every((r) => /\d/.test(r["PM fav."] || "") || /\d/.test(r["Opp. fav."] || "")), `${width}px: every kept poll has a PM or opposition favourability figure`);
+    assert.ok((await figures()).every((r) => Object.entries(r).some(([k, v]) => /^(?!Hanson)\S+ fav\.$/.test(k) && /\d/.test(v))), `${width}px: every kept poll has a PM or opposition favourability figure`);
 
     /* with the search: Approval and "Essential" keep Essential's approval polls only (YouGov would also find
        Newspoll, which YouGov runs) */

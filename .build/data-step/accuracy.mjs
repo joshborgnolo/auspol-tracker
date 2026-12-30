@@ -508,6 +508,7 @@ export const CYCLE_DEFS = CYC_META.map((c) => {
   return {
     year: c.year, gov: c.gov, opp: c.opp, pm: c.pm, lead: c.lead, oppLead: c.oppLead, current: !!c.current,
     eDate: c.eDate,
+    ...(c.pmSpl ? { pmSpl: c.pmSpl } : {}), ...(c.oppSpl ? { oppSpl: c.oppSpl } : {}),   // the leaders' handovers, for the polls table's leader names
     ...(endRes ? { endRes } : {}),
     months, primary: prim.vals, tpp: tpp.vals, net: netA, oppnet: oppA,
     oppr: oppr.vals,

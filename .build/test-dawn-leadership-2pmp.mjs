@@ -60,7 +60,7 @@ try {
       assert.match(cells[7].text, /53/);
       assert.ok(cells[7].top > cells[0].top, `${id}: 2PMP sits beneath the three-way PPM`);
       for (const i of [1, 2, 3]) assert.ok(Math.abs(cells[i].top - cells[0].top) <= 1, `${id}: approval ${i} remains on the first row`);
-      for (const [i, label] of [[4, 'PM fav.'], [5, 'Opp. fav.'], [6, 'Hanson fav.']]) {
+      for (const [i, label] of [[4, 'Albanese fav.'], [5, 'Taylor fav.'], [6, 'Hanson fav.']]) {
         assert.ok(cells[i].text.startsWith(label), `${id}: ${label} keeps its fixed second-row position`);
         assert.ok(cells[i].text.includes('fav.'), `${id}: cell ${i} is a favourability figure, not approval or 2PMP`);
         assert.ok(Math.abs(cells[i].top - cells[4].top) <= 1, `${id}: ${label} shares the favourability row`);
@@ -76,7 +76,7 @@ try {
       const r = el.getBoundingClientRect(), i = el.querySelector(".f > i");
       return { label: i ? getComputedStyle(i).display !== "none" && i.textContent.trim() : null, figure: el.querySelector(".f > b")?.textContent.trim(), sub: el.querySelector(".lab")?.textContent.trim() || "", top: r.top, height: r.height };
     }));
-    assert.deepEqual(yg.slice(0, 4).map((c) => c.label), ["preferred PM", "PM appr.", "Opp. appr.", "Hanson appr."], `${width}px: approval cells carry an appr. label on the phone`);
+    assert.deepEqual(yg.slice(0, 4).map((c) => c.label), ["preferred PM", "Albanese appr.", "Taylor appr.", "Hanson appr."], `${width}px: approval cells carry the leader's name and an appr. label on the phone (owner, 31 Dec 2026)`);
     assert.equal(yg[1].figure, "−31", `${width}px: YouGov's PM approval figure shows in-row`);
     assert.equal(yg[2].figure, "−3", `${width}px: YouGov's opposition approval figure shows in-row`);
     for (const i of [1, 2]) {
@@ -135,11 +135,11 @@ try {
       const r = el.getBoundingClientRect();
       return { text: el.textContent.replace(/\s+/g, " ").trim(), top: r.top, left: r.left };
     })));
-    const past = pastRows.find((cells) => cells.length === 5 && cells.every((c) => !c.text.includes("Two-PM preferred")) && cells[4].text.startsWith("Opp. fav."));
-    assert.ok(past, "past-cycle opposition favourability reads Opp. fav.");
-    assert.ok(past[1].text.startsWith("PM appr."), "past-cycle prime-minister approval is abbreviated");
-    assert.ok(past[2].text.startsWith("Opp. appr."), "past-cycle opposition approval is abbreviated");
-    assert.ok(past[3].text.startsWith("PM fav."), "past-cycle PM favourability carries its full stop");
+    const past = pastRows.find((cells) => cells.length === 5 && cells.every((c) => !c.text.includes("Two-PM preferred")) && cells[4].text.startsWith("Dutton fav."));
+    assert.ok(past, "past-cycle opposition favourability names its leader, Dutton fav.");
+    assert.ok(past[1].text.startsWith("Albanese appr."), "past-cycle prime-minister approval names its leader");
+    assert.ok(past[2].text.startsWith("Dutton appr."), "past-cycle opposition approval names its leader");
+    assert.ok(past[3].text.startsWith("Albanese fav."), "past-cycle PM favourability carries its full stop");
     assert.ok(past.every((cell) => !/hanson/i.test(cell.text)), "past-cycle rows have no Hanson column or figure slot");
     assert.ok(Math.abs(past[1].top - past[0].top) <= 1, "past-cycle approvals share the PPM row");
     assert.ok(Math.abs(past[2].top - past[0].top) <= 1, "past-cycle opposition approval shares the PPM row");
@@ -184,7 +184,7 @@ try {
     assert.match(currentDesktop[0].text, /two-PM preferred/, `${width}px: the second contest is labelled two-PM preferred inside the first column`);
     assert.match(currentDesktop[0].text, /47 – 53/, `${width}px: the 47–53 reading stays in the first column`);
     assert.ok(currentDesktop[0].second > currentDesktop[0].top, `${width}px: 2PMP sits beneath the three-way figures`);
-    for (const [index, label] of ["PM appr.", "Opp. appr.", "Hanson appr.", "PM fav.", "Opp. fav.", "Hanson fav."].entries()) {
+    for (const [index, label] of ["Albanese appr.", "Taylor appr.", "Hanson appr.", "Albanese fav.", "Taylor fav.", "Hanson fav."].entries()) {
       assert.ok(currentDesktop[index + 1].text.startsWith(label), `${width}px: ${label} is explicitly named on desktop; got ${currentDesktop[index + 1].text}`);
     }
     const proportions = await page.$eval('tr.poll[data-poll="newspoll-2026-12-10"]', (row) => ({
@@ -198,7 +198,7 @@ try {
     await page.waitForSelector("#cycle option[value=\"2022\"]");
     await page.select("#cycle", "2022");
     await page.waitForFunction(() => document.querySelector("#cycle").value === "2022" && document.querySelectorAll("#list tr.poll").length > 10);
-    await page.waitForFunction(() => [...document.querySelectorAll(".measure-head")].some((el) => /Opp. fav./.test(el.textContent)));
+    await page.waitForFunction(() => [...document.querySelectorAll(".measure-head")].some((el) => /Dutton fav\./.test(el.textContent)));
     const pastNotes = await noteEdges(page);
     assert.ok(pastNotes.length, `${width}px: a past term has notes in its preferred-PM column`);
     assert.deepEqual(pastNotes.filter((n) => n.off > 1), [], `${width}px: a past term's notes end where the figures do`);

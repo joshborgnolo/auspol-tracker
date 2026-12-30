@@ -564,7 +564,7 @@ window.AUSPOL = (function () {
   const publicOpinionByRow = ${steady(oneOffsSource ? oneOffsSource.byRow : null)};
   const cycles = CYCLE_DEFS.map((c) => ({
     year: c.year, gov: c.gov, opp: c.opp, pm: c.pm, lead: c.lead, oppLead: c.oppLead, current: c.current, ...(c.voteModel ? { voteModel: true } : {}),
-    eDate: c.eDate,
+    eDate: c.eDate, ...(c.pmSpl ? { pmSpl: c.pmSpl } : {}), ...(c.oppSpl ? { oppSpl: c.oppSpl } : {}),
     ...(c.endRes ? { endRes: c.endRes } : {}),
     color: PARTIES[c.gov].color, span: c.months[c.months.length - 1],
     base: { tpp: c.tpp[0], primary: c.primary[0], net: c.net[0], oppnet: c.oppnet[0], han: c.han[0],

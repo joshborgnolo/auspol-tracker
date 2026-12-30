@@ -441,7 +441,7 @@ body[data-f=leaders] .other-cell .lab{text-align:right}
 body:is([data-f=primary],[data-f=seats]):not(.intervals-on) :is(.poll,.ref-row) em,body[data-f=demographics]:not(.intervals-on) :is(.poll,.ref-row) em{display:none}
 :is(.poll,.ref-row)>.basis,body:is([data-f=primary],[data-f=seats]) .headings th:last-child{text-align:left;padding-left:14px}
 .ledger .other-cell .f{display:block;white-space:normal;text-align:inherit}
-.other-cell .f>i{display:none}
+.other-cell .f>i{display:none}@media(min-width:64.01em){.other-cell .f.named>i{display:block;margin:0 0 1px;font-size:11.5px;text-align:center}.other-cell .f.named>i .kind{display:none}}
 .other-cell .lab{text-align:left}
 .value .readout,.basis .readout{display:inline-flex;flex-direction:column;align-items:center}
 .readout .fraction{width:auto}
@@ -1252,12 +1252,32 @@ const netOf=(p,k,kind='approval')=>{
   const v=typeof a.net==='number'?a.net:ap.nets?.[slot]??(a.app!=null&&a.dis!=null?a.app-a.dis:null);
   return v==null?null:{v,m:a.app!=null&&a.dis!=null?diffMoe(p,a.app,a.dis):null,fav:kind==='fav'};
 };
+/* (owner, 31 Dec 2026) Each month's leader columns are headed with the names of the leaders its polls rated. The
+   month's table is drawn inside inMonth, which holds LEADER_MONTH to that month's names while it is written: one name
+   to an office heads its columns; an office that changed hands that month keeps its role, and each figure names its
+   leader. In all terms, Hanson's columns come only with a month that rated her */
+const STINTS=()=>(typeof DATA!=='undefined'&&DATA.leaderStints)||{pm:[],opp:[]};
+const ratedOn=p=>{const e=p.d||'',s=p.start||'';if(!s||s>=e)return e;return new Date((Date.parse(s)+Date.parse(e))/2).toISOString().slice(0,10)};
+const officeOf=k=>k==='alb'||k==='pm'?'pm':k==='hanson'?'hanson':'opp';
+const ratedName=(p,k)=>{const office=officeOf(k);if(office==='hanson')return 'Hanson';
+  if(!p.cycle&&office==='opp'&&p.ap?.oppName)return p.ap.oppName;
+  const iso=ratedOn(p);return (STINTS()[office].find(s=>iso>=s.from&&iso<s.to)||{}).person||null};
+let LEADER_MONTH=null;
+function leaderMonth(list){
+  const names={pm:new Set(),opp:new Set()},defs=leaderDefsOf(CYCLE==='current'?LEAD:[...HIST_LEAD,LEAD[2]]);let hanson=false;
+  for(const p of list)for(const [k,,,kind] of defs)if(netOf(p,k,kind)){const office=officeOf(k);if(office==='hanson')hanson=true;else{const n=ratedName(p,k);if(n)names[office].add(n)}}
+  return {hanson,names:{pm:names.pm.size===1?[...names.pm][0]:null,opp:names.opp.size===1?[...names.opp][0]:null,hanson:'Hanson'}};
+}
+const inMonth=(ctx,draw)=>(...args)=>{const was=LEADER_MONTH;LEADER_MONTH=ctx;try{return draw(...args)}finally{LEADER_MONTH=was}};
+const leaderDefsOf=base=>[
+  ...base.map(([k,nm,c])=>[k,nm,c,'approval']),
+  ...base.map(([k,nm,c])=>[k,nm.replace(/ appr\.$/,'')+' fav.',c,'fav']),
+];
 const leaderDefs=p=>{
-  const base=CYCLE==='current'?LEAD:HIST_LEAD;
-  return [
-    ...base.map(([k,nm,c])=>[k,nm,c,'approval']),
-    ...base.map(([k,nm,c])=>[k,nm.replace(/ appr\.$/,'')+' fav.',c,'fav']),
-  ];
+  const base=CYCLE==='current'?LEAD:CYCLE==='all'&&LEADER_MONTH?.hanson?[...HIST_LEAD,LEAD[2]]:HIST_LEAD;
+  /* a past term's PM and opposition leader take their own party's colour, as the preferred-PM figures do */
+  const term=p?.cycle?CYCLE_TERMS.find(t=>t.year===p.cycle):null,ink=(k,c)=>term&&k==='pm'?term.gov||c:term&&k==='opp'?term.opp||c:c;
+  return leaderDefsOf(base).map(([k,nm,c,kind])=>{const who=LEADER_MONTH?.names?.[officeOf(k)];return [k,who?who+(kind==='fav'?' fav.':' appr.'):nm,ink(k,c),kind]});
 };
 const ppmShape=s=>{
   if(!s)return null;
@@ -1380,7 +1400,8 @@ const FACETS={
       const ppmFig=(pp,heading=false,empty=false)=>`<span class="f${empty?' ppm2-empty':''}">${heading?'<i>preferred PM</i>':''}${pp?pp.ks.map((k,i)=>`${i?' – ':''}<b style="--c:var(--${pp.colors[i]})">${num(pp.s[k])}</b>`).join('')+(pp.lab?`<span class="lab">${esc(pp.lab)}</span>`:''):'<b>–</b><span class="lab">not asked</span>'}${!compact.matches&&two&&heading?`<span class="ppm-secondary">${ppmFig(two)}</span>`:''}</span>`;
       const netFigs=kind=>leaderDefs(p).filter(([,,,k])=>k===kind).map(([k,nm,c],i)=>{const n=netOf(p,k,kind),main=`<b style="--c:var(--${c})">${n?sg(n.v):'–'}</b>${n?pm(n.m):''}`,
         cls=kind==='fav'?` rating-fav fav-col-${i+1}`:'';
-        return `<span class="f${cls}"><i>${nm}</i>${compact.matches?main:readout(main)}</span>`});
+        const who=ratedName(p,k),named=!LEADER_MONTH?.names?.[officeOf(k)]&&n&&who;
+        return `<span class="f${cls}${named?' named':''}"><i>${who?esc(who)+'<span class="kind"> '+(kind==='fav'?'fav.':'appr.')+'</span>':nm}</i>${compact.matches?main:readout(main)}</span>`});
       return [ppmFig(ppmOf(p),true),...netFigs('approval'),...netFigs('fav'),...(compact.matches&&hasPpm2()?[(two?ppmFig(two):ppmFig(null,false,true))]:[])];
     },
     hay:p=>leaderDefs(p).map(([k,,,kind])=>{const n=netOf(p,k,kind);return n?n.v:''}).join(' ')},
@@ -2106,7 +2127,7 @@ function drawList(){
   /* oldest first, the polls still on their way go above this term's, so this term's wait for them */
   const visiblePolls=confAll.filter(p=>(!HOUSE_SEL.size||HOUSE_SEL.has(seriesOf(p).name))&&measureAsked(p,measure0));
   const rows=waiting&&forward?[]:searched(visiblePolls,terms);
-  rows.sort(comparePollRows);
+  if(F==='leaders'&&columnSort)inMonth(leaderMonth(rows),()=>rows.sort(comparePollRows))();else rows.sort(comparePollRows);
   const noun=fa.noun||'poll',count=HOUSE_SEL.size||terms.length||measure0!=='all'?rows.length.toLocaleString('en-AU')+' of '+confAll.length.toLocaleString('en-AU'):rows.length.toLocaleString('en-AU');
   if(!waiting)$('#count').textContent=count+' '+noun+(all.length===1?'':'s');
   drawNote(confAll);
@@ -2144,7 +2165,7 @@ function drawList(){
     }
     for(const ym of refMonths.keys())if(!months.has(ym))months.set(ym,[]);
     for(const [ym,list] of [...months].sort(([a],[b])=>(newest?-1:1)*a.localeCompare(b))){
-      const lane=lanes&&(CYCLE!=='all'||list.some(hasOnTpp)),drawn=draw=>laneFor(lane,draw);
+      const lane=lanes&&(CYCLE!=='all'||list.some(hasOnTpp)),ctx=F==='leaders'?leaderMonth(list):null,drawn=draw=>inMonth(ctx,laneFor(lane,draw));
       for(const [key,e] of refMonths.get(ym)||[])tables.push(drawn(refTableFor)(key,e));
       if(!list.length)continue;
       const month=monthLabel(ym),partyColumns=['primary','demographics','seats'].includes(F),

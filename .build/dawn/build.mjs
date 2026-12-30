@@ -398,6 +398,14 @@ menuThemeSwitch(document.getElementById("menu"));})();
       PD.finals.push(hits.at(-1));
     }
     PD.cycleTerms = (mainData.cycles || []).map((c) => ({ year: c.year, current: !!c.current, gov: c.gov, opp: c.opp }));
+    /* who held each office when, from the terms' handovers: the polls table heads each month's leader ratings with the
+       leaders its polls rated (owner, 31 Dec 2026) */
+    const cyc = mainData.cycles || [];
+    PD.leaderStints = Object.fromEntries(["pm", "opp"].map((office) => [office, cyc.flatMap((c, i) => {
+      const next = cyc[i + 1], spl = office === "pm" ? c.pmSpl : c.oppSpl;
+      const names = spl ? spl.names : [office === "pm" ? c.lead : c.oppLead], bounds = [c.eDate, ...(spl ? spl.isos || [spl.iso] : []), next ? next.eDate : "2099-01-01"];
+      return names.map((person, k) => ({ person, from: bounds[k], to: bounds[k + 1] })).filter((x) => x.to > x.from);
+    })]));
     PD.nextElectionYear = ((mainData.cycles || []).find((c) => c.current) || { year: 2025 }).year + 3;
     /* a past term's closing election, pinned above its polls (election-refs.mjs) */
     const phFile = path.join(root, "data", "primary-history.json");   // guarded as gen-data reads it: without it, no party is split out of Others
