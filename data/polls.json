@@ -15181,7 +15181,14 @@
         "tpp_lnp": 53.6,
         "url": "https://auspoltracker.com/data/historical-polls/receipts/Native_1974-02-24_Saulwick.html",
         "sourceId": "historical:1974:1974-02-24:Saulwick",
-        "sourceNote": "Verified native-report excerpts — Saulwick, 1974-02-24, The Canberra Times, 1974-03-09; the displayed national voting intention and the figures quoted by that report. Printed 23-24 February 1974 weekend; major cohorts are allocated, not reconstructed raw shares. Raw undecided: retained OCR prints 7.5 while fresh native-raster readings print 7.3. Raw party shares are not printed and must not be recovered from the allocated percentages. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Verified native-report excerpts — Saulwick, 1974-02-24, The Canberra Times, 1974-03-09; the displayed national voting intention and the figures quoted by that report. Printed 23-24 February 1974 weekend; major cohorts are allocated, not reconstructed raw shares. Raw undecided: retained OCR prints 7.5 while fresh native-raster readings print 7.3. Raw party shares are not printed and must not be recovered from the allocated percentages. Saved evidence and hashes are recorded in data/historical-poll-waves.json.",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_SMH_1974-03-09_page-4.pdf",
+            "publisher": "The Sydney Morning Herald"
+          }
+        ]
       },
       {
         "date": "1974-03-08",
@@ -16705,7 +16712,10 @@
         "sample": 2000,
         "tpp_alp": 45.4,
         "tpp_lnp": 54.6,
-        "tppEra": "1975"
+        "tppEra": "1975",
+        "url": "https://www.proquest.com/docview/2525796912",
+        "dateStart": "1976-04-03",
+        "published": "1976-04-21"
       },
       {
         "date": "1976-04-15",
@@ -18071,7 +18081,8 @@
         "sample": 2000,
         "tpp_alp": 48.7,
         "tpp_lnp": 51.3,
-        "tppEra": "1977"
+        "tppEra": "1977",
+        "url": "https://www.proquest.com/docview/2520919822"
       },
       {
         "date": "1978-03-25",
@@ -18964,7 +18975,10 @@
         "sample": 2000,
         "tpp_alp": 54.7,
         "tpp_lnp": 45.3,
-        "tppEra": "1977"
+        "tppEra": "1977",
+        "url": "https://www.proquest.com/docview/2525616491",
+        "dateStart": "1979-09-15",
+        "published": "1979-10-02"
       },
       {
         "date": "1979-09-22",
@@ -20209,7 +20223,10 @@
         "sample": 2000,
         "tpp_alp": 54.9,
         "tpp_lnp": 45.1,
-        "tppEra": "1980"
+        "tppEra": "1980",
+        "url": "https://www.proquest.com/docview/2526508851",
+        "dateStart": "1982-05-01",
+        "published": "1982-05-14"
       },
       {
         "date": "1982-05-08",
@@ -20345,7 +20362,10 @@
         "sample": 2000,
         "tpp_alp": 53.7,
         "tpp_lnp": 46.3,
-        "tppEra": "1980"
+        "tppEra": "1980",
+        "url": "https://www.proquest.com/docview/2521449200",
+        "dateStart": "1982-08-28",
+        "published": "1982-09-11"
       },
       {
         "date": "1982-09-11",
@@ -21536,7 +21556,9 @@
         "sample": 2000,
         "tpp_alp": 56.8,
         "tpp_lnp": 43.2,
-        "tppEra": "1983"
+        "tppEra": "1983",
+        "url": "https://www.proquest.com/docview/2521134202",
+        "published": "1984-08-11"
       },
       {
         "date": "1984-08-11",
@@ -22162,7 +22184,10 @@
         "sample": 2000,
         "tpp_alp": 53.3,
         "tpp_lnp": 46.7,
-        "tppEra": "1984"
+        "tppEra": "1984",
+        "url": "https://www.proquest.com/docview/2526277856",
+        "dateStart": "1985-03-23",
+        "published": "1985-04-06"
       },
       {
         "date": "1985-04-13",
@@ -22383,7 +22408,10 @@
         "sample": 2000,
         "tpp_alp": 46.2,
         "tpp_lnp": 53.8,
-        "tppEra": "1984"
+        "tppEra": "1984",
+        "url": "https://www.proquest.com/docview/2521256181",
+        "dateStart": "1985-07-20",
+        "published": "1985-08-06"
       },
       {
         "date": "1985-08-03",
@@ -22530,7 +22558,11 @@
         "oth": 2,
         "tpp_alp": 50.3,
         "tpp_lnp": 49.7,
-        "tppEra": "1984"
+        "tppEra": "1984",
+        "url": "https://www.proquest.com/docview/2521332320",
+        "dateStart": "1985-09-21",
+        "published": "1985-10-07",
+        "sample": 2000
       },
       {
         "date": "1985-10-05",
@@ -22880,7 +22912,10 @@
         "sample": 2000,
         "tpp_alp": 54.2,
         "tpp_lnp": 45.8,
-        "tppEra": "1984"
+        "tppEra": "1984",
+        "url": "https://www.proquest.com/docview/2526459746",
+        "dateStart": "1986-03-22",
+        "published": "1986-04-07"
       },
       {
         "date": "1986-04-12",
@@ -23359,7 +23394,9 @@
         "sample": 2000,
         "tpp_alp": 47.5,
         "tpp_lnp": 52.5,
-        "tppEra": "1984"
+        "tppEra": "1984",
+        "url": "https://www.proquest.com/docview/2521293073",
+        "published": "1986-12-06"
       },
       {
         "date": "1986-12-13",
@@ -24388,7 +24425,11 @@
         "oth": 14,
         "tpp_lnp": null,
         "tpp_alp": null,
-        "primaryOnly": true
+        "primaryOnly": true,
+        "url": "https://www.proquest.com/docview/2526725566",
+        "dateStart": "1987-11-04",
+        "published": "1987-11-07",
+        "sample": 1017
       },
       {
         "date": "1987-11-08",
@@ -25656,7 +25697,9 @@
         "sample": 800,
         "tpp_lnp": null,
         "tpp_alp": null,
-        "primaryOnly": true
+        "primaryOnly": true,
+        "url": "https://www.proquest.com/docview/2676321326",
+        "published": "1989-09-01"
       },
       {
         "date": "1989-09-09",
@@ -26969,7 +27012,10 @@
         "tpp_lnp": null,
         "tpp_alp": null,
         "primaryOnly": true,
-        "sourceNote": "Saulwick Herald Poll, 4 and 6 March 1991, 1,000 voters by telephone. SMH 8 Mar 1991 p4 (id 120278001) prints Labor 35, Coalition 49 (Liberal 45, National 4), Democrat 8, other 8; previously filed with Democrat + other lumped as 16."
+        "sourceNote": "Saulwick Herald Poll, 4 and 6 March 1991, 1,000 voters by telephone. SMH 8 Mar 1991 p4 (id 120278001) prints Labor 35, Coalition 49 (Liberal 45, National 4), Democrat 8, other 8; previously filed with Democrat + other lumped as 16.",
+        "url": "https://www.proquest.com/docview/2521898499",
+        "dateStart": "1991-03-04",
+        "published": "1991-03-08"
       },
       {
         "date": "1991-03-09",
@@ -27498,7 +27544,10 @@
         "tpp_lnp": null,
         "tpp_alp": null,
         "primaryOnly": true,
-        "sourceNote": "Saulwick Herald Poll, 22 November 1991, 1,000 voters by telephone. SMH 27 Nov 1991 p4 (id 120292244) prints Labor 30, Coalition 52 (Liberal 48, National 4), Democrat 9, other 9; previously filed with Democrat + other lumped as 18."
+        "sourceNote": "Saulwick Herald Poll, 22 November 1991, 1,000 voters by telephone. SMH 27 Nov 1991 p4 (id 120292244) prints Labor 30, Coalition 52 (Liberal 48, National 4), Democrat 9, other 9; previously filed with Democrat + other lumped as 18.",
+        "url": "https://www.proquest.com/docview/2521848211",
+        "dateStart": "1991-11-22",
+        "published": "1991-11-27"
       },
       {
         "date": "1991-11-24",
@@ -28695,7 +28744,10 @@
             "publisher": "The Age"
           }
         ],
-        "published": "1992-12-07"
+        "published": "1992-12-07",
+        "url": "https://www.proquest.com/docview/3174050620",
+        "dateStart": "1992-12-01",
+        "sample": 1000
       },
       {
         "date": "1992-12-05",
@@ -29127,7 +29179,10 @@
         "onp": null,
         "oth": 9,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "url": "https://www.proquest.com/docview/2527686572",
+        "dateStart": "1993-02-26",
+        "published": "1993-03-01"
       },
       {
         "date": "1993-02-28",
@@ -74356,7 +74411,8 @@
         "oppNet": -33,
         "pmPpm": null,
         "oppPpm": null,
-        "published": "1984-11-13"
+        "published": "1984-11-13",
+        "url": "https://www.proquest.com/docview/3389431432"
       },
       {
         "date": "1984-11-11",
@@ -76737,20 +76793,22 @@
         "oppNet": null
       },
       {
+        "date": "1992-12-02",
+        "firm": "Saulwick",
+        "pmNet": -10,
+        "oppNet": -20,
+        "pmPpm": null,
+        "oppPpm": null,
+        "dateStart": "1992-12-01",
+        "published": "1992-12-08"
+      },
+      {
         "date": "1992-12-06",
         "firm": "Newspoll",
         "pmNet": -24,
         "oppNet": -30,
         "pmPpm": 43,
         "oppPpm": 30
-      },
-      {
-        "date": "1992-12-08",
-        "firm": "Saulwick",
-        "pmNet": -10,
-        "oppNet": -20,
-        "pmPpm": null,
-        "oppPpm": null
       },
       {
         "date": "1992-12-13",
