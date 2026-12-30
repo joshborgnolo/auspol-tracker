@@ -127,7 +127,7 @@ for (const [date, published] of [["1993-03-06", "1993-03-09"], ["1993-03-11", "1
 }
 const marchStart = Object.values(applied.cyclePolls).flat().find(row => row.firm === "AGB McNair" && row.date === "1993-03-06");
 assert.equal(marchStart.dateStart, "1993-03-05", "only the explicitly printed 5–7 March fieldwork span supplies a start");
-assert.equal(marchStart.sample == null, true, "no sample size is printed for that report");
+assert.equal(marchStart.sample, 2000, "that report prints no sample; the SMH of 11 March 1993 does");
 const electionEve = Object.values(applied.cyclePolls).flat().find(row => row.firm === "AGB McNair" && row.date === "1993-03-11");
 assert.equal(electionEve.dateStart == null && electionEve.sample == null, true, "the last report supplies no numerical fieldwork range or sample");
 assert.equal(facts.waves.find(row => row.house === "AGB McNair" && row.end === "1993-03-06" && row.field === "start")?.value, "1993-03-05");
