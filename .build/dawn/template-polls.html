@@ -1442,7 +1442,8 @@ const FACETS={
         return `<td class="value" data-party="${ABBR[k]}" style="--c:var(--${CV[k]})">${readout(`<b class="number">${whole}<span class="fraction">${fraction?'.'+fraction:''}</span></b>${range}`)}</td>`;
       });
       /* a seat count simulated from swings in an ordinary poll is no MRP, and says so */
-      cells.push(seatsMrp(p)?`<td class="basis"><span class="basis-short">MRP</span><span class="basis-long">${rangeOnly?'Modelled midpoint of seats':'Modelled median seats'}</span></td>`:`<td class="basis"><span class="basis-short">Swing</span><span class="basis-long">${rangeOnly?'Midpoint of a uniform-swing simulation':'Uniform-swing simulation'}</span></td>`);
+      const mrp=!p.seats.method||/^MRP\b/.test(p.seats.method);   // as seatsMrp below: the facet reads it here, so the facet stands on its own
+      cells.push(mrp?`<td class="basis"><span class="basis-short">MRP</span><span class="basis-long">${rangeOnly?'Modelled midpoint of seats':'Modelled median seats'}</span></td>`:`<td class="basis"><span class="basis-short">Swing</span><span class="basis-long">${rangeOnly?'Midpoint of a uniform-swing simulation':'Uniform-swing simulation'}</span></td>`);
       return cells;
     },
     hay:p=>Object.entries(p.seats.p).map(([k,s])=>ABBR[k]+' '+(s.est!=null?s.est:s.lo+'–'+s.hi)).join(' ')},
