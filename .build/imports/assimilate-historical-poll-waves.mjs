@@ -69,11 +69,17 @@ const REDATED_PUBLICATION = new Map([
 const ADDED_DETAIL = new Map([
   ["historical:1990:1989-10-09:Saulwick", { dateStart: "1989-10-02" }],
   ["historical:1996:1993-09-01:Saulwick", { sample: 1000 }],
+  ["historical:1984:1984-10-28:Saulwick", { fieldDays: ["1984-10-20", "1984-10-21", "1984-10-27", "1984-10-28"] }],
+  ["historical:1990:1989-09-24:Morgan", { fieldDays: ["1989-09-16", "1989-09-17", "1989-09-23", "1989-09-24"] }],
+  ["historical:1990:1989-10-22:Morgan", { fieldDays: ["1989-10-14", "1989-10-15", "1989-10-21", "1989-10-22"] }],
+  ["historical:1990:1990-01-28:Morgan", { fieldDays: ["1990-01-20", "1990-01-21", "1990-01-27", "1990-01-28"] }],
+  ["historical:1990:1990-02-07:Saulwick", { fieldDays: ["1990-02-05", "1990-02-07"] }],
+  ["historical:1993:1991-12-21:Quadrant", { dateStart: "1991-12-20", sample: 1234, cycleScope: "capital-cities" }],
 ]);
 const detailed = (wave) => {
   const add = ADDED_DETAIL.get(wave.poll.sourceId);
   if (!add) return wave;
-  for (const [key, value] of Object.entries(add)) assert.ok(wave.poll[key] == null || wave.poll[key] === value, `${wave.poll.sourceId}: ${key}`);
+  for (const [key, value] of Object.entries(add)) assert.ok(wave.poll[key] == null || isDeepStrictEqual(wave.poll[key], value), `${wave.poll.sourceId}: ${key}`);
   return { ...wave, poll: { ...wave.poll, ...add } };
 };
 const redated = (wave) => {
@@ -88,13 +94,21 @@ const sha256 = (buf) => createHash("sha256").update(buf).digest("hex");
 const rowKey = (p) => `${p.date}|${p.firm}`;
 export const RE_IDENTIFIED_WAVES = new Map([
   ["historical:1972:1971-08-08:ANOP", "historical:1972:1971-03-07:ANOP"],
+  ["historical:1993:1991-12-22:Quadrant", "historical:1993:1991-12-21:Quadrant"],
 ]);
+const identified = (wave) => {
+  const sourceId = RE_IDENTIFIED_WAVES.get(wave.poll.sourceId);
+  if (!sourceId) return wave;
+  return { ...wave, poll: { ...wave.poll, date: sourceId.split(":")[2], sourceId } };
+};
 
-function addsOnlyVerifiedPublicationMetadata(prior, proposed) {
+function addsOnlyVerifiedMetadata(prior, proposed, sourceId) {
+  const reviewed = ADDED_DETAIL.get(sourceId) || {}, allowed = new Set(["published", "dateStart", ...Object.keys(reviewed)]);
   for (const key of new Set([...Object.keys(prior), ...Object.keys(proposed)])) {
-    if (!["published", "dateStart"].includes(key) && !isDeepStrictEqual(prior[key], proposed[key])) return false;
+    if (!allowed.has(key) && !isDeepStrictEqual(prior[key], proposed[key])) return false;
   }
-  return ["published", "dateStart"].every((key) => prior[key] == null || isDeepStrictEqual(prior[key], proposed[key]));
+  return [...allowed].every((key) => prior[key] == null || isDeepStrictEqual(prior[key], proposed[key]))
+    && Object.entries(reviewed).every(([key, value]) => isDeepStrictEqual(proposed[key], value));
 }
 
 function sameLegacyRowShape(a, b) {
@@ -126,7 +140,7 @@ function withoutOurRows(D) {
 
 export function generateHistoricalManifest(D, { writeNativeProofs = false } = {}) {
   const result = replayHistoricalEvidence(withoutOurRows(D), { writeNativeProofs });
-  const waves = result.assembly.waves.map(completed).map(redated).map(detailed).sort((a, b) => a.poll.date.localeCompare(b.poll.date) || a.poll.firm.localeCompare(b.poll.firm));
+  const waves = result.assembly.waves.map(completed).map(redated).map(identified).map(detailed).sort((a, b) => a.poll.date.localeCompare(b.poll.date) || a.poll.firm.localeCompare(b.poll.firm));
   const keys = new Set();
   for (const wave of waves) {
     const key = `${Number(wave.poll.sourceId.split(":")[1])}|${rowKey(wave.poll)}`;
@@ -188,7 +202,7 @@ export function insertHistoricalManifest(D, manifest) {
           const upgrade = SOURCE_UPGRADES.get(sourceId);
           const reviewedPrior = { ...prior };
           for (const field of upgrade.remove || []) delete reviewedPrior[field];
-          assert.ok(isDeepStrictEqual(reviewedPrior, upgrade.before) || isDeepStrictEqual(reviewedPrior, upgrade.after) || addsOnlyVerifiedPublicationMetadata(prior, p), `${sourceId}: the reviewed source upgrade's prior row differs`);
+          assert.ok(isDeepStrictEqual(reviewedPrior, upgrade.before) || isDeepStrictEqual(reviewedPrior, upgrade.after) || addsOnlyVerifiedMetadata(prior, p, sourceId), `${sourceId}: the reviewed source upgrade's prior row differs`);
           assert.deepStrictEqual(p, upgrade.after, `${sourceId}: the reviewed source upgrade's evidence-derived row differs`);
           corrections.set(rowKey(prior), p);
           sourceCorrections.push(sourceId);
@@ -225,7 +239,7 @@ export function insertHistoricalManifest(D, manifest) {
           }
           continue;
         }
-        if (addsOnlyVerifiedPublicationMetadata(prior, p)) {
+        if (addsOnlyVerifiedMetadata(prior, p, sourceId)) {
           if (isDeepStrictEqual(prior, p)) identical.push(sourceId);
           else {
             corrections.set(rowKey(prior), p);

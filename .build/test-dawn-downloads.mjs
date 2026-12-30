@@ -100,7 +100,7 @@ try {
       assert.ok(s.l >= 15 && s.r <= s.w - 15 && s.t > 0 && s.b < s.h && s.wide <= 0, `${at}: the ${id} sheet sits inside the screen (${JSON.stringify(s)})`);
       assert.ok(s.end > 0 && s.stuck, `${at}: the ${id} sheet scrolls under its own heading`);
       assert.ok(s.rows.every((h) => h >= 44), `${at}: the ${id} rows are thumb-high`);
-      if (id === "archive") assert.equal(s.rows.length, 20, `${at}: nineteen archive files and their zip`);
+      if (id === "archive") assert.equal(s.rows.length, 21, `${at}: twenty archive files and their zip`);
       if (phone && theme === "light") {
         const pull = await pullPage(page, 60);
         assert.ok(!pull.pulled && Math.abs(pull.held) < 0.05, `${at}: a swipe in the ${id} sheet leaves the panel still (${JSON.stringify(pull)})`);
@@ -137,7 +137,7 @@ try {
   const plain = await browser.newPage(); await plain.setJavaScriptEnabled(false);
   await plain.setViewport({ width: 390, height: 786 }); await plain.goto(`${origin}/downloads/`, { waitUntil: "domcontentloaded" });
   const html = await plain.$$eval("#archive a.row, #about .notes li", (els) => els.map((e) => e.getBoundingClientRect().height));
-  assert.ok(html.length === 31 && html.every((h) => h > 0), "without JavaScript every archive link and note shows on the page");
+  assert.ok(html.length === 32 && html.every((h) => h > 0), "without JavaScript every archive link and note shows on the page");
   assert.deepEqual(errors, [], "no browser errors");
   console.log("PASS: Dawn downloads – contact's one panel, thumb-high rows, archives and notes in sheets, every file saves, at 320 to 1440px in both themes");
 } finally {

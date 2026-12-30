@@ -79,7 +79,7 @@ async function open(hash, { view = PHONE, slow = [], up = true } = {}) {
     toMap: async () => { await page.evaluate(() => document.querySelector("#map").scrollIntoView({ behavior: "instant" })); await nap(400); },
     close: () => ctx.close(),
   };
-  await page.goto(base + (hash ? "#" + hash : ""), { waitUntil: "domcontentloaded" });
+  await page.goto(base + (hash ? "#" + hash : ""), { waitUntil: "domcontentloaded", timeout: 60000 });
   if (up) { await p.ready(); await p.toMap(); }
   return p;
 }

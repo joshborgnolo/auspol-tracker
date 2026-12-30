@@ -73,7 +73,7 @@ const renderRow = template.slice(start, end).replace(/^function rowMarkup/, "row
   assert.equal(firms(new Set(["", "Galaxy", "Pyxis"])), "run by Newspoll Market Research to June 2015, by Galaxy to July 2023, then by Pyxis", "every runner gets by in the pollster menu");
 }
 {
-  const start = template.indexOf("    const folded=", template.indexOf("function refTable(")), end = template.indexOf("    cells=", start);
+  const start = template.indexOf("    const castText=", template.indexOf("function refTable(")), end = template.indexOf("    cells=", start);
   const electionNote = vm.runInNewContext(template.slice(start, end) + "\n({ castText, castShort })", {
     e: { folded: [], informal: 5.6, turnout: 90.7, p: {} }, F: "primary", FACETS: { primary: { cols: (p) => p } },
     ORDER: [], FOLD_NAME: {}, esc: String,

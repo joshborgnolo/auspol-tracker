@@ -39,6 +39,7 @@ for (const [end, value] of Object.entries(PUBLISHED)) {
   console.log(`${end}: published ${value}`);
 }
 if (apply) {
+  WF.waves.sort((a, b) => a.house.localeCompare(b.house) || a.end.localeCompare(b.end) || a.field.localeCompare(b.field));
   writeAtomic(`${ART}/addresses.json`, JSON.stringify(Object.fromEntries(Object.entries(A).sort(([a], [b]) => (a < b ? -1 : 1))), null, 1) + "\n");
   writeAtomic("data/polls.json", JSON.stringify(D, null, 2) + "\n");
   writeAtomic("data/poll-wave-facts.json", JSON.stringify(WF, null, 2) + "\n");

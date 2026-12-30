@@ -50,14 +50,19 @@ export function parseDatawrapperTable(text) {
 }
 
 export async function appendDatawrapperTable(allRows, { writeCache = true } = {}) {
-  const res = await fetch(SPEC.dataset);
-  if (!res.ok) throw new Error(`Datawrapper ${SPEC.id}: HTTP ${res.status}`);
-  const raw = await res.text();
+  const input = process.env.ESSENTIAL_DATAWRAPPER_INPUT;
+  let raw;
+  if (input) raw = fs.readFileSync(input, "utf8");
+  else {
+    const res = await fetch(SPEC.dataset);
+    if (!res.ok) throw new Error(`Datawrapper ${SPEC.id}: HTTP ${res.status}`);
+    raw = await res.text();
+  }
   const read = parseDatawrapperTable(raw);
   for (const note of read.notes) console.warn(`NOTE: Datawrapper ${SPEC.id}: ${note}`);
   const cache = path.resolve(".build", "essential-src", `${SPEC.id}.csv`);
   // Preserve the provenance input separately from the derived one-off store.
-  if (writeCache) {
+  if (writeCache && !input) {
     fs.writeFileSync(cache + ".tmp", raw);
     fs.renameSync(cache + ".tmp", cache);
   }

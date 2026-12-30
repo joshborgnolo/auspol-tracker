@@ -101,7 +101,7 @@ assert.match(page, /castText=\[e\.informal!=null\?e\.informal\.toFixed\(1\)\+'% 
 assert.match(page, /castShort=\[e\.informal!=null\?e\.informal\.toFixed\(1\)\+'% informal':'',e\.turnout!=null\?'from '\+e\.turnout\.toFixed\(1\)\+'% turnout':''\]\.filter\(Boolean\)\.join\(', '\)/, "the short note reads x% informal, from y% turnout");
 assert.match(page, /<span class="basis-short">\$\{shortFold\.trimStart\(\)\}<\/span><span class="basis-long">\$\{fold\.trimStart\(\)\}<\/span>/, "each width shows its own note");
 assert.match(page, /F==='primary'&&i===labels\.length-1\?'Informal':label/, "the election-result heading alone renames Undecided to Informal");
-assert.match(page, /esc\('\. Others include '\+folded\.join\(' and '\)\)/, "a later sentence follows a full stop and none ends the note, as the poll rows' notes end");
+assert.match(page, /\(grouped\.length\?'<p>Others include '\+esc\(andList\(grouped\)\)\+'<\/p>':''\)/, "folded parties are named in the opened ledger, not the Informal note");
 for (const r of Object.values(refs)) assert.equal(String(r.year), r.date.slice(0, 4), `${r.year}: held in its labelled year, so the title line gives the day and month alone`);
 assert.match(page, /\(CYCLE==='all'\?'Federal election held ':e\.year\+' federal election, held '\)\+\(String\(e\.year\)===e\.date\.slice\(0,4\)\?fday\(e\.date\):date\)/, "the title line's held date drops a year its label already gives");
 /* the opened row: every past election opens, to each table that a record holds */

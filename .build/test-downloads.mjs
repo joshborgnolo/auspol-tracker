@@ -69,7 +69,7 @@ const displayed = [...source.matchAll(/class="fl">([^<]+)</g)].map((m) => m[1]);
 assert.equal(displayed.length, 27, "six poll files, twenty archive files and the archives' zip show their filenames");
 for (const name of displayed) assert.ok(!name.includes("-"), `displayed filename uses underscores: ${name}`);
 const direct = [...source.matchAll(/<a class="row" href="([^"]+)" download="([^"]+)">.*?class="fl">([^<]+)</g)];
-assert.equal(direct.length, 19, "every archive file has its own link");
+assert.equal(direct.length, 20, "every archive file has its own link");
 for (const [, href, saved, shown] of direct) {
   assert.equal(saved, shown, `direct download keeps its displayed filename: ${shown}`);
   assert.ok(fs.existsSync(path.join(ROOT, href)), `the linked file exists: ${href}`);
@@ -258,7 +258,7 @@ assert.ok(nearTwin, "a past-cycle poll takes fieldwork and sample from its archi
 const JWS_2010 = rows.filter((r) => r.house === "JWS" && r.end === "2010-08-15");
 assert.deepEqual([...JWS_2010].map((r) => r.sampled_only), ["54 marginal seats", "54 marginal seats"], "JWS's marginal seats, 2010");
 assert.equal(rows.find((r) => r.house === "ANOP" && r.end === "1983-02-28").sampled_only, "the capital cities");
-assert.equal(rows.filter((r) => r.series === "past cycle" && r.sampled_only).length, 22);
+assert.equal(rows.filter((r) => r.series === "past cycle" && r.sampled_only).length, 25);
 
 // pollsters go by the names the polls page gives them (owner's call, 20 Dec 2026)
 const count = (house) => rows.filter((r) => r.house === house).length;

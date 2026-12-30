@@ -32643,6 +32643,12 @@
     },
     {
       "house": "ReachTEL",
+      "end": "2017-05-11",
+      "field": "published",
+      "value": "2017-05-12"
+    },
+    {
+      "house": "ReachTEL",
       "end": "2017-06-29",
       "field": "client",
       "value": "Sky News"
@@ -38010,12 +38016,6 @@
       "end": "2025-04-25",
       "field": "weighting",
       "value": "MRP post-stratification on age, gender, education, past vote, country of birth, and location"
-    },
-    {
-      "house": "ReachTEL",
-      "end": "2017-05-11",
-      "field": "published",
-      "value": "2017-05-12"
     }
   ]
 }

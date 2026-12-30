@@ -185,6 +185,7 @@ for (const [firm, was, f] of FACTS) {
   if (f.sample && r.sample == null) r.sample = f.sample;
   sort(rows);
   if (JSON.stringify(r) !== before) log.push(`${firm} ${was}: ${f.start || ""} to ${end}${f.sample ? `, ${f.sample}` : ""}`);
+  if (r.sourceId === `historical:${term}:${was}:${firm}`) r.sourceId = `historical:${term}:${end}:${firm}`;
   if (end === old) continue;
   for (const a of Object.values(D.cycleApproval).flat().filter((a) => a.firm === firm && a.date === old)) { a.date = end; delete a.dateApprox; }
   for (const a of Object.values(D.cycleApproval)) sort(a);

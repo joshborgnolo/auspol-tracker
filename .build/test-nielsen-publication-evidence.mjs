@@ -24,7 +24,8 @@ for (const [text, field, value, proves] of [
   ["Labor's vote also rose by 1 per cent to 42, giving the Coalition a lead on first preferences.", "alp", 42, true],
 ]) assert.equal(Boolean(nielsenPrimaryProof(text, field, value)), proves, text);
 // the admission and the data step write the repo itself: put back what they write when the test ends
-keepFiles(path.join(ROOT, "data"), name => name.endsWith(".json"));
+const admissionOutputs = ["data/polls.json", "data/poll-wave-facts.json", "data/history-polls-2004-2025.json", "data/vote-history-model.json", "data/vote-history-weekly.json"];
+keepFiles(path.join(ROOT, "data"), name => admissionOutputs.includes(`data/${name}`));
 keepFiles(path.join(ROOT, ".build/historical-poll-src/research"), name => name.endsWith(".json"));
 keepFiles(path.join(ROOT, ".build/newtracker/assets"));
 keepFiles(ROOT, name => /^(cycle-source|hist|ghist|groups)(\.[\d-]+)?\.[a-f0-9]+\.json$/.test(name));
@@ -37,11 +38,10 @@ const registeredSources = read(".build/historical-poll-src/research/nielsen-publ
 const held = registeredSources.candidates.filter(c => firstRun.changes.some(change => change.startsWith(`${c.firm} ${c.end}: `) && change.includes("did not accept") && change.endsWith(`from ${c.docref}`)));
 const admitted = 5 + registeredSources.candidates.length - held.length + 2;
 assert.equal(firstRun.nielsenSourceDocuments, admitted);
-for (const file of ["data/polls.json", "data/poll-wave-facts.json", "data/history-polls-2004-2025.json"]) {
-  const before = digest(file);
-  runAdmission();
+const beforeReplay = Object.fromEntries(admissionOutputs.slice(0, 3).map(file => [file, digest(file)]));
+runAdmission();
+for (const [file, before] of Object.entries(beforeReplay))
   assert.equal(digest(file), before, `${file}: second identical admission must be byte-stable`);
-}
 
 const polls = read("data/polls.json");
 const history = read("data/history-polls-2004-2025.json");

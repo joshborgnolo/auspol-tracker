@@ -28,6 +28,7 @@ const TEST_DS = "social_and_economic_inequality";
 const tmp = mkdtempSync(path.join(tmpdir(), "eo-adj-"));
 const envBase = {
   ...process.env,
+  ESSENTIAL_DATAWRAPPER_INPUT: ".build/essential-src/dEGca.csv",
   ESSENTIAL_ONEOFFS_LEDGER: path.join(tmp, "ledger.json"),
   ESSENTIAL_ONEOFFS_OUT: path.join(tmp, "store.json"),
   ESSENTIAL_ONEOFFS_TEST_HIDE: TEST_DS,
@@ -45,8 +46,8 @@ const CASES = path.join(tmp, "cases.json");
 const VERDICT = path.join(tmp, "verdict.json");
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
-// 0 — without the test hook the builder is green as ever (default env)
-let r = run(["--check"], { ...process.env }, 0);
+// 0 — without the test hook the builder is green as ever
+let r = run(["--check"], { ...process.env, ESSENTIAL_DATAWRAPPER_INPUT: envBase.ESSENTIAL_DATAWRAPPER_INPUT }, 0);
 assert.match(r.out, /entries across \d+ waves/);
 
 // 1 — hiding a hand stanza makes its dataset pending: exit 2, case recorded

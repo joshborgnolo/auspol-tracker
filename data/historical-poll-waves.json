@@ -2988,7 +2988,13 @@
         "undBasis": "partial",
         "url": "https://auspoltracker.com/data/historical-polls/receipts/Native_1984-10-28_Saulwick.html",
         "sourceId": "historical:1984:1984-10-28:Saulwick",
-        "sourceNote": "Verified native-report excerpts — Saulwick, 1984-10-28, The Canberra Times, 1984-11-03; the displayed national voting intention and the figures quoted by that report. Combined national poll over 20-21 and 27-28 October 1984; not two separate n=2,000 waves. Allocated and raw Other glyphs remain ambiguous; no Other share is admitted. Incomplete party cohorts remain null; no Other share or residual is inferred from the independently reported undecided share. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Verified native-report excerpts — Saulwick, 1984-10-28, The Canberra Times, 1984-11-03; the displayed national voting intention and the figures quoted by that report. Combined national poll over 20-21 and 27-28 October 1984; not two separate n=2,000 waves. Allocated and raw Other glyphs remain ambiguous; no Other share is admitted. Incomplete party cohorts remain null; no Other share or residual is inferred from the independently reported undecided share. Saved evidence and hashes are recorded in data/historical-poll-waves.json.",
+        "fieldDays": [
+          "1984-10-20",
+          "1984-10-21",
+          "1984-10-27",
+          "1984-10-28"
+        ]
       },
       "evidence": {
         "primary": "trove-The-Canberra-Times-1984-11-03-122526447|1984-10-28|Saulwick",
@@ -3299,7 +3305,13 @@
         },
         "url": "https://trove.nla.gov.au/newspaper/article/122090639",
         "sourceId": "historical:1990:1989-09-24:Morgan",
-        "sourceNote": "Even struggle between parties — Poll Watch, The Canberra Times, 1989-10-07; the displayed national voting intention and the figures quoted by that report. Fieldwork was 16–17 and 23–24 September. The 24 September endpoint is not a continuous nine-day interviewing claim. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Even struggle between parties — Poll Watch, The Canberra Times, 1989-10-07; the displayed national voting intention and the figures quoted by that report. Fieldwork was 16–17 and 23–24 September. The 24 September endpoint is not a continuous nine-day interviewing claim. Saved evidence and hashes are recorded in data/historical-poll-waves.json.",
+        "fieldDays": [
+          "1989-09-16",
+          "1989-09-17",
+          "1989-09-23",
+          "1989-09-24"
+        ]
       },
       "evidence": {
         "primary": "trove-The-Canberra-Times-1989-10-07-122090639",
@@ -3401,7 +3413,13 @@
         },
         "url": "https://trove.nla.gov.au/newspaper/article/120857686",
         "sourceId": "historical:1990:1989-10-22:Morgan",
-        "sourceNote": "Swimming against a tide of unfavourable opinion — Poll Watch, The Canberra Times, 1989-11-04; the displayed national voting intention and the figures quoted by that report. The national poll used 14–15 and 21–22 October, method face-to-face. The separate Queensland and British tables in this article are not national inputs. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Swimming against a tide of unfavourable opinion — Poll Watch, The Canberra Times, 1989-11-04; the displayed national voting intention and the figures quoted by that report. The national poll used 14–15 and 21–22 October, method face-to-face. The separate Queensland and British tables in this article are not national inputs. Saved evidence and hashes are recorded in data/historical-poll-waves.json.",
+        "fieldDays": [
+          "1989-10-14",
+          "1989-10-15",
+          "1989-10-21",
+          "1989-10-22"
+        ]
       },
       "evidence": {
         "primary": "trove-The-Canberra-Times-1989-11-04-120857686",
@@ -3461,7 +3479,13 @@
         "primaryOnly": true,
         "url": "https://auspoltracker.com/data/historical-polls/receipts/Native_1990-01-28_Morgan.html",
         "sourceId": "historical:1990:1990-01-28:Morgan",
-        "sourceNote": "Verified native-report excerpts — Morgan, 1990-01-28, The Canberra Times, 1990-02-07; the displayed national voting intention and the figures quoted by that report. Printed 20-28 January 1990. The companion repeats the same two weekends and 45/42/10 shares. No raw/undecided split or published 2PP is printed. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "Verified native-report excerpts — Morgan, 1990-01-28, The Canberra Times, 1990-02-07; the displayed national voting intention and the figures quoted by that report. Printed 20-28 January 1990. The companion repeats the same two weekends and 45/42/10 shares. No raw/undecided split or published 2PP is printed. Saved evidence and hashes are recorded in data/historical-poll-waves.json.",
+        "fieldDays": [
+          "1990-01-20",
+          "1990-01-21",
+          "1990-01-27",
+          "1990-01-28"
+        ]
       },
       "evidence": {
         "primary": "trove-The-Canberra-Times-1990-02-07-131177045|1990-01-28|Morgan",
@@ -3499,7 +3523,11 @@
         "undBasis": "partial",
         "url": "https://auspoltracker.com/poll-articles/Saulwick_SMH_1990-02-09_page-4.pdf",
         "sourceId": "historical:1990:1990-02-07:Saulwick",
-        "sourceNote": "GOVT AHEAD AGAIN AFTER NINE - MONTHS - SYDNEY MORNING HERALD SAULWICK - POLL, Sydney Morning Herald, 1990-02-09; the displayed national voting intention and the figures quoted by that report. The printed national primaries are ALP 40, Coalition 37, Democrat 13, with 3% who did not give a first preference distributed according to intended party support. The Other share is not printed and incomplete party cohorts remain null; it is not derived by subtraction. Fieldwork 5 and 7 February, n=1,000 by telephone, published 9 February in the Herald. The if-60%-of-preferences passage is hypothetical, not a published 2PP. Incomplete party cohorts remain null; no Other share or residual is inferred from the independently reported undecided share. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "GOVT AHEAD AGAIN AFTER NINE - MONTHS - SYDNEY MORNING HERALD SAULWICK - POLL, Sydney Morning Herald, 1990-02-09; the displayed national voting intention and the figures quoted by that report. The printed national primaries are ALP 40, Coalition 37, Democrat 13, with 3% who did not give a first preference distributed according to intended party support. The Other share is not printed and incomplete party cohorts remain null; it is not derived by subtraction. Fieldwork 5 and 7 February, n=1,000 by telephone, published 9 February in the Herald. The if-60%-of-preferences passage is hypothetical, not a published 2PP. Incomplete party cohorts remain null; no Other share or residual is inferred from the independently reported undecided share. Saved evidence and hashes are recorded in data/historical-poll-waves.json.",
+        "fieldDays": [
+          "1990-02-05",
+          "1990-02-07"
+        ]
       },
       "evidence": {
         "primary": "newsbank-Sydney-Morning-Herald-1990-02-09-news-11BCECE78C807C38",
@@ -3690,7 +3718,7 @@
     },
     {
       "poll": {
-        "date": "1991-12-22",
+        "date": "1991-12-21",
         "firm": "Quadrant",
         "published": "1991-12-22",
         "alp": 41,
@@ -3706,9 +3734,12 @@
           "lnp": 49
         },
         "url": "https://trove.nla.gov.au/newspaper/article/122399448",
-        "sourceId": "historical:1993:1991-12-22:Quadrant",
+        "sourceId": "historical:1993:1991-12-21:Quadrant",
         "sum": 90,
-        "sourceNote": "New Keating ministry 'before the New Year', The Canberra Times, 1991-12-23; the displayed national voting intention and the figures quoted by that report. Only 90% of the vote is assigned to printed party shares; the unprinted remainder is not assigned to Other or undecided. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "New Keating ministry 'before the New Year', The Canberra Times, 1991-12-23; the displayed national voting intention and the figures quoted by that report. Only 90% of the vote is assigned to printed party shares; the unprinted remainder is not assigned to Other or undecided. Saved evidence and hashes are recorded in data/historical-poll-waves.json.",
+        "dateStart": "1991-12-20",
+        "sample": 1234,
+        "cycleScope": "capital-cities"
       },
       "evidence": {
         "primary": "trove-The-Canberra-Times-1991-12-23-122399448",

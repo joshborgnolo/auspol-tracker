@@ -19,13 +19,14 @@ const same = (a, b, tol = 0.051) => a != null && b != null && Math.abs(a - b) <=
 
 /* ---- the polls that need one: as the polls page draws them, with this script's own earlier links left out (a poll's
    votes and its leader ratings share their links there, up to four days apart) ---- */
-const STORE = "data/poll-source-links.json", mine = [];
-for (const s of fs.existsSync(STORE) ? json(STORE).sources : []) for (const id of Object.keys(s.polls)) { const [term, , firm, date] = id.split("|"); mine.push({ of: `${term}|${firm}|${s.url}`, date }); }
+const STORE = "data/poll-source-links.json", mine = [], prior = fs.existsSync(STORE) ? json(STORE).sources : [];
+for (const s of prior) for (const id of Object.keys(s.polls)) { const [term, , firm, date] = id.split("|"); mine.push({ of: `${term}|${firm}|${s.url}`, date }); }
 const isMine = (id, href) => { const [term, , firm, date] = id.split("|"), of = `${term}|${firm}|${href.split("#")[0]}`; return mine.some((x) => x.of === of && days(x.date, date) <= 4); };
-const { rows, linksOf } = ledgerRows(), wants = [];
+const { rows, linksOf } = ledgerRows(), wants = [], liveIds = new Set();
 for (const p of rows) {
   const m = /^(\d{4})\|(?:(leader|dem|issues|confidence|direction)\|)?/.exec(p.k), kind = m?.[2] || "vote";
   const id = m ? `${m[1]}|${kind}|${p.h}|${p.d}` : `now|${p.ap && !p.p ? "leader" : "vote"}|${p.h}|${p.d}`;
+  liveIds.add(id);
   if (kind === "confidence" || linksOf(p).some((l) => isSource(l) && !isMine(id, l.href))) continue;
   if (!m) { // this term's: Morning Consult's are leader ratings alone
     wants.push({ id, kind: p.ap && !p.p ? "leader" : "vote", firm: p.h, date: p.d, r: { ...(p.p || {}), pmNet: p.ap?.nets?.alb } });
@@ -39,7 +40,13 @@ const seen = new Set();
 for (const w of wants) { if (seen.has(w.id)) console.log("two polls of one name:", w.id); seen.add(w.id); }
 
 /* ---- the pages ---- */
-const pages = new Map(), found = new Map();
+const pages = new Map(), found = new Map(), wantedIds = new Set(wants.map((w) => w.id));
+/* Replacement refreshes rows that need a source; a row that already has another
+   source keeps its supplementary links instead of losing them on this rewrite. */
+for (const s of prior) for (const [id, prints] of Object.entries(s.polls)) if (liveIds.has(id) && !wantedIds.has(id)) {
+  if (!pages.has(s.url)) pages.set(s.url, { ...s, polls: {} });
+  pages.get(s.url).polls[id] = prints;
+}
 const file = (w, page, prints, at) => {
   if (found.has(w.id)) return;
   if (!pages.has(page.url)) pages.set(page.url, { ...page, polls: {} });
