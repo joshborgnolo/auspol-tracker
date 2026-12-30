@@ -67,6 +67,13 @@ try {
   assert.ok(cast && cast[1] === 1, "the election's informal vote and turnout take one line: " + cast);
   assert.ok(notes.every(([, n]) => n <= 2), "no undecided note runs past two lines: " + notes.filter(([, n]) => n > 2).join(" | "));
 
+  /* a release that names only its month reads short, with its year only where it isn't the row's (owner, 30 Dec 2026) */
+  const aesDate = (p) => p.$$eval("#list tr.poll", (rows) => rows.filter((r) => /^AES/.test(r.querySelector(".expand").textContent)).map((r) => r.querySelector("td.date small").textContent));
+  assert.deepEqual(await aesDate(page), ["Published Nov"], "the 2025 study reads Published Nov");
+  await choose(page, "2013");
+  assert.deepEqual(await aesDate(page), ["Published Feb 2017"], "the 2016 study, printed the next year, keeps its year");
+  await choose(page, "2022");
+
   /* other facets keep equal columns */
   await choose(page, "2022", "twopp");
   assert.equal(await page.$$eval("#list col.und-col", (c) => c.length), 0, "the 2PP table has no undecided column");

@@ -405,7 +405,7 @@ try {
   await go("/polls/?facet=primary&q=AES", "tr.poll");
   const collapsedAes = await page.$eval("tr.poll", (e) => e.textContent);
   assert.doesNotMatch(collapsedAes, /undefined|NaN/, "month-only publication dates never reach the collapsed row formatter");
-  assert.match(collapsedAes, /Published November 2025/);
+  assert.match(collapsedAes, /post-election studyPublished Nov(?!ember)/);
   assert.doesNotMatch(collapsedAes, /Later printing/);
   assert.match(await page.$eval("tr.poll td.sample", (e) => e.textContent), /1,957eff\. 1,143\.2/);
   const currentPrimary = await openAndRead("tr.poll");
