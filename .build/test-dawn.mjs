@@ -620,8 +620,8 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   ok(!!font, "the site serves the face the page asks for");
   fs.copyFileSync(path.join(ROOT, "assets", "fonts", font), path.join(tmp, "assets", "fonts", font));
   fs.mkdirSync(path.join(tmp, "data"), { recursive: true });
-  fs.copyFileSync(path.join(ROOT, "data", "polls.json"), path.join(tmp, "data", "polls.json"));   // the elections, for the all-terms result rows
   if (fs.existsSync(path.join(ROOT, "data", "np-report.md"))) fs.copyFileSync(path.join(ROOT, "data", "np-report.md"), path.join(tmp, "data", "np-report.md"));
+  fs.copyFileSync(path.join(ROOT, "data", "polls.json"), path.join(tmp, "data", "polls.json"));
   const generated = path.join(tmp, "generated");
   fs.mkdirSync(generated);
   for (const f of fs.readdirSync(A)) if (f !== "site-card.json" && fs.statSync(path.join(A, f)).isFile()) fs.symlinkSync(path.join(A, f), path.join(generated, f));

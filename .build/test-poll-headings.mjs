@@ -22,7 +22,8 @@ try {
   for (const width of [1280, 390]) {
     const page = settled(await browser.newPage());
     await page.setViewport({ width, height: 900 });
-    for (const facet of ["primary", "twopp", "leaders", "direction", "demographics", "seats"]) {
+    /* the 2PP rows carry no annotations: test-dawn-poll-2pp-rows.mjs checks their columns */
+    for (const facet of ["primary", "leaders", "direction", "demographics", "seats"]) {
       await page.goto(`http://127.0.0.1:${server.address().port}/polls/?facet=${facet}`, { waitUntil: "networkidle0" });
       await page.waitForFunction(wanted => document.body.dataset.f === wanted, {}, facet);
       if (["primary", "demographics", "seats"].includes(facet)) await page.$eval("#intervals", el => { if (!el.checked) el.click(); });

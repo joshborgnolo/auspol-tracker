@@ -76,15 +76,14 @@ try {
       return page.$$eval("#list h3", (heads) => heads.filter((h) => h.textContent === "Two-party preferred").map((h) => h.nextElementSibling.textContent));
     };
 
-    /* a term with nothing published says so, and leads to the implied figures */
+    /* a term with nothing published offers no such view, and no column for it */
     await term("1961");
-    await basis("Published");
-    assert.equal(await count(), 0, `${width}px: no poll of 1961–63 shows a published figure`);
-    assert.equal(await page.$eval("#list .empty", (e) => e.textContent), "No published two-party figures are on file for this term. Show implied 2PP", `${width}px: and the page says so`);
-    await page.$eval("#show-implied", (b) => b.click());
-    assert((await name()).startsWith("Implied") && await count() > 0, `${width}px: its button shows them implied`);
-    /* 1975–77 keeps the three that were printed */
+    assert.deepEqual(await page.evaluate(() => [document.querySelector("#basis-toggle").disabled, /Published/.test([...document.querySelectorAll("#list .measure-head")].map((h) => h.textContent).join())]), [true, false], `${width}px: 1961–63 has no published figures to switch to`);
+    assert(await count() > 0, `${width}px: its implied ones show`);
+    /* 1975–77 keeps the three that were printed: alone in the published view, and the only ones filled in the other */
     await term("1975");
+    const filled = () => page.$$eval("#list table:not(.ref-ledger)", (ts) => ts.flatMap((t) => { const c = [...t.querySelectorAll(".measure-head")].findIndex((h) => /Published/.test(h.textContent)); return [...t.querySelectorAll("tr.poll")].filter((r) => r.querySelectorAll("td.tp-c")[c]?.querySelector("b")); }).length);
+    assert.equal(await filled(), printed.filter(({ year }) => year === "1977").length, `${width}px: 1975–77's published column holds the printed ones alone`);
     await basis("Published");
     assert.equal(await count(), printed.filter(({ year }) => year === "1977").length, `${width}px: 1975–77 lists the printed ones alone`);
     for (const said of await opened(3)) assert(/^Implied by the 1975 election flows: .* Published: /.test(said), `${width}px: a printed one gives both: ${said}`);

@@ -588,7 +588,7 @@ try {
   await page.$eval("#tabs button[data-f=twopp]", (b) => b.click());
   await page.waitForFunction(() => document.querySelector("#rival").getClientRects().length > 0);
   assert.equal(await page.$eval("#method-key", (e) => e.textContent), "Share preferring Labor versus the Coalition, after preferences are distributed according to the preference flows at the last election", "the current phone Coalition subtitle names the matchup and last election's flows");
-  assert(await page.$$eval("#list td.value .f > i", (els) => els.every((e) => e.textContent === "lean" || e.textContent === "house")), "no v L/NP or v ON label remains in the figure rows");
+  assert.equal(await page.$$eval("#list tr.poll td.value i", (els) => els.length), 0, "no label is repeated in the figure rows");
   const rivalStyle = await page.$eval("#rival", (b) => ({ text: b.textContent.trim(), name: b.querySelector('[data-rival-name]').textContent, color: getComputedStyle(b).color, radius: getComputedStyle(b).borderRadius, background: getComputedStyle(b).backgroundColor, dot: getComputedStyle(b, "::before").display, glyph: getComputedStyle(b.querySelector('span[aria-hidden]')).display }));
   assert.equal(rivalStyle.name, "the Coalition");
   assert.equal(rivalStyle.color, "rgb(42, 92, 180)", "the phone rival name takes the Coalition colour");
@@ -644,93 +644,15 @@ try {
   assert.equal(await page.$eval("#method-key", (e) => e.textContent), "Share preferring Labor versus its two major rivals, after preferences are distributed (against the Coalition according to the preference flows at the last election; against One Nation according to preference-flow estimates (see votes))", "the wide implied subtitle keeps each rival's own flow basis");
   assert.equal(await page.$eval("#method-key em", (e) => e.textContent), "votes", "the wide implied subtitle retains italic votes");
   assert.equal(await page.$eval("#basis-toggle [data-basis-name]", (e) => e.textContent), "Implied 2PP");
-  assert(await page.$$eval("#list td.value .lab", (els) => els.length > 0 && els.every((e) => {
-    if (!/^published /.test(e.textContent)) return true;
-    const dashes = [...e.closest(".readout.tp-pair").children].filter((x) => x.classList.contains("tp-dash"));
-    const ink = document.createRange();
-    ink.selectNodeContents(e);
-    const gap = dashes[1].getBoundingClientRect().left - ink.getBoundingClientRect().right;
-    return dashes.length === 2 && gap < 0.75 && dashes.every((d) => {
-      const a = dashes[0].getBoundingClientRect(), b = d.getBoundingClientRect();
-      return Math.abs(a.left + a.width / 2 - b.left - b.width / 2) < 0.75;
-    });
-  })), "main and published en dashes line up on the same desktop centre line");
-  const mainSpacing = await page.evaluate(() => {
-    const pair = document.querySelector("#list .tp-pair"), number = pair.querySelector("b.tp-left"), dash = pair.querySelector(":scope > .tp-dash:not(.lab)"), ink = document.createRange();
-    ink.selectNodeContents(number);
-    return { alignment: getComputedStyle(number).textAlign, gap: dash.getBoundingClientRect().left - ink.getBoundingClientRect().right };
-  });
-  assert.equal(mainSpacing.alignment, "right", "the main figure's left number is right-aligned against its dash");
-  assert.equal(mainSpacing.gap, 0, "no space opens between the main figure and its en dash");
-  const prefixPlacement = await page.$eval("#list td.value .lab.tp-left", (el) => {
-    const prefix = el.querySelector(".pub-prefix").getBoundingClientRect(), cell = el.getBoundingClientRect();
-    return Math.abs(prefix.left - cell.left);
-  });
-  assert(prefixPlacement < 0.75, "published remains left-aligned, independently of the centred numeric pair");
-  const abbreviation = await page.evaluate(() => {
-    const el = document.querySelector("#list td.value .lab.tp-left");
-    el.style.width = "60px";
-    el.style.justifySelf = "end";
-    fitPublishedLabels();
-    const shortened = { long: el.querySelector(".pub-long").hidden, short: el.querySelector(".pub-short").hidden };
-    const ink = document.createRange();
-    ink.selectNodeContents(el);
-    const dash = el.closest(".tp-pair").querySelector(":scope > .tp-dash.lab");
-    const gap = dash.getBoundingClientRect().left - ink.getBoundingClientRect().right;
-    el.style.width = "";
-    el.style.justifySelf = "";
-    fitPublishedLabels();
-    return { shortened, gap, restoredLong: !el.querySelector(".pub-long").hidden };
-  });
-  assert(abbreviation.shortened.long && !abbreviation.shortened.short && abbreviation.restoredLong, "published abbreviates on wrap or overlap, never merely a large justified gap");
-  assert.equal(abbreviation.gap, 0, "the abbreviated number stays flush with the en dash");
-  const overlapAbbreviation = await page.evaluate(() => {
-    const el = document.querySelector("#list td.value .lab.tp-left");
-    /* far enough to reach the figure, however wide this row's figure leaves the space before it */
-    const prefix = el.querySelector(".pub-prefix"), words = document.createRange(), figure = document.createRange();
-    words.selectNodeContents(prefix.querySelector(".pub-long"));
-    figure.selectNodeContents(el);
-    figure.setStartAfter(prefix);
-    const room = figure.getBoundingClientRect().left - words.getBoundingClientRect().right;
-    prefix.style.transform = `translateX(${Math.max(0, room) + 10}px)`;
-    fitPublishedLabels();
-    const shortVisible = !el.querySelector(".pub-short").hidden;
-    el.querySelector(".pub-prefix").style.transform = "";
-    fitPublishedLabels();
-    return { shortVisible, restored: !el.querySelector(".pub-long").hidden };
-  });
-  assert(overlapAbbreviation.shortVisible && overlapAbbreviation.restored, "pushing the number into its dash counts as overflow too");
+  /* how the 2PP columns line up is test-dawn-poll-2pp-rows.mjs's to check */
+  const twoppHeads = () => page.$$eval("#list table:not(.ref-ledger) .headings", (rows) => [...rows[0].querySelectorAll(".measure-head")].map((th) => th.textContent));
+  assert.deepEqual(await twoppHeads(), ["Implied", "Published", "Lean", "House lean", "Estimated", "Published", "Lean", "House lean"], "each contest has the implied figure, the published one and the two leans");
   await page.setViewport({ width: 800, height: 850 });
   await page.waitForFunction(() => !document.querySelector(".rival-pick").hidden);
   await page.click("#basis-toggle");
-  assert.equal(await page.$eval("#list tr.poll[data-poll^=yougov] .lab.tp-left .pub-long", (e) => e.textContent), "implied", "published mode labels Coalition implied figures as implied");
-  assert.equal(await page.$eval("#list tr.poll[data-poll^=yougov] .lab.tp-left .pub-short", (e) => e.textContent), "imp.", "implied's overflow abbreviation is imp.");
-  const impliedOverflow = await page.$eval("#list tr.poll[data-poll^=yougov] .lab.tp-left", (el) => {
-    el.style.width = "60px";
-    el.style.justifySelf = "end";
-    fitPublishedLabels();
-    const shortVisible = !el.querySelector(".pub-short").hidden;
-    el.style.width = "";
-    el.style.justifySelf = "";
-    fitPublishedLabels();
-    return { shortVisible, restored: !el.querySelector(".pub-long").hidden };
-  });
-  assert(impliedOverflow.shortVisible && impliedOverflow.restored, "implied uses the same one-space overflow rule");
+  assert.deepEqual(await twoppHeads(), ["Published", "Implied", "Lean", "House lean"], "published mode puts the published figure first and labels Coalition implied figures as implied");
   await page.click("#rival");
-  assert.equal(await page.$eval("#list tr.poll[data-poll^=yougov] .lab.tp-left .pub-long", (e) => e.textContent), "estimated", "One Nation implied figures are labelled estimated");
-  assert.equal(await page.$eval("#list tr.poll[data-poll^=yougov] .lab.tp-left .pub-short", (e) => e.textContent), "est.", "estimated's overflow abbreviation is est.");
-  const estimatedOverflow = await page.$eval("#list tr.poll[data-poll^=yougov] .lab.tp-left", (el) => {
-    el.style.width = "60px";
-    el.style.justifySelf = "end";
-    fitPublishedLabels();
-    const shortVisible = !el.querySelector(".pub-short").hidden;
-    el.style.width = "";
-    el.style.justifySelf = "";
-    fitPublishedLabels();
-    return shortVisible;
-  });
-  assert(estimatedOverflow, "estimated abbreviates to est. on overflow");
-  await page.$eval(".pub-prefix", (el) => { el.style.marginRight = ""; fitPublishedLabels(); });
+  assert.deepEqual(await twoppHeads(), ["Published", "Estimated", "Lean", "House lean"], "One Nation implied figures are labelled estimated");
   await page.click("#rival");
   await page.click("#basis-toggle");
   await page.setViewport({ width: 390, height: 850 });
@@ -1124,7 +1046,7 @@ try {
   assert(!(await page.$eval("#list", (e) => e.textContent)).includes("ACCI"), "roy Morgan business confidence is not relabelled ACCI");
   await page.$eval("#tabs button[data-f=twopp]", (b) => b.click());
   await page.waitForFunction(() => document.querySelector("#list .headings").textContent.includes("Lean") && !document.querySelector("#list").textContent.includes("Loading historical"));
-  assert.equal(await page.$$eval(".poll", (rs) => rs.some((r) => /lean[+−0-9]/.test(r.textContent) && /house[+−0-9]/.test(r.textContent))), true, "historical 2PP rows carry computed lean and house lean, not just dashes");
+  assert.equal(await page.$$eval(".poll", (rs) => rs.some((r) => { const leans = [...r.querySelectorAll("td.ln")]; return leans.length === 2 && leans.every((td) => /^[+−]?\d/.test(td.textContent)); })), true, "historical 2PP rows carry computed lean and house lean, not just dashes");
   await page.select("#cycle", "current");
   await page.waitForFunction(() => document.querySelectorAll("#tabs button").length > 2);
   await page.$eval("#tabs button[data-f=issues]", (b) => b.click());

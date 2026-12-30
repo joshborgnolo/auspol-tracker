@@ -76,17 +76,15 @@ try {
       const implied = await check(at("implied 2PP"), true);
       assert(implied.full.includes(now ? "An implied 2PP is the poll’s primary votes run through the 2025 election’s preference flows or, against One Nation, the site’s own flow estimates."
         : "An implied 2PP reads the poll’s primary votes through the preference flows counted at the election that opened its term, not today’s flows"), at("implied: whose flows"));
-      assert(!/Under a published 2PP/.test(implied.full), at("implied: nothing on the published basis"));
+      assert(!/An implied figure/.test(implied.full), at("implied: nothing on the published basis"));
       if (id === "all") assert(implied.full.includes("the AES, asked after an election, uses that election’s"), at("the AES's own flows are named"));
       if (!now) assert.equal(implied.subtitle, "Share preferring either major party, after preferences are distributed according to the preference flows at " + (id === "all" ? "the election that opened each term" : "the last election"), at("subtitle"));
+      /* a term with no published figure on file has no such view (test-published-2pp.mjs) */
+      if (id === "1961") { assert(await page.$eval("#basis-toggle", (b) => b.disabled), at("nothing published")); continue; }
       await basis("Published");
-      /* a term whose pollsters published none has no row for the note to explain */
-      const none = !await page.$("#list tr.poll"), published = await check(at("published 2PP"), !none);
-      assert.equal(none, id === "1961", at("published: which term has none"));
-      if (!none) {
-        assert(/Under a published 2PP, an implied figure/.test(published.full) && !/An implied 2PP/.test(published.full), at("published: the implied figure is the one beneath"));
-        assert(/lean is/i.test(published.full), at("published: lean is explained"));
-      }
+      const published = await check(at("published 2PP"), true);
+      assert(/An implied figure/.test(published.full) && !/An implied 2PP/.test(published.full), at("published: the implied figure is the one in the next column"));
+      assert(/lean is/i.test(published.full), at("published: lean is explained"));
       await basis("Implied");
       if (id === "2022") assert(implied.letters.includes("R"), "a past term's R shows, and so is explained");
     }
