@@ -742,7 +742,7 @@ try {
   await page.click("#basis-toggle");
   await page.select("#cycle", "all");
   await page.waitForFunction(() => document.body.dataset.f === "twopp" && document.querySelector("#list table:not(.ref-ledger) tr.poll"));
-  assert.equal(await page.$eval("#method-key", (e) => e.textContent), "Share preferring either major party, after preferences are distributed according to the preference flows at the last election", "All uses the historical implied subtitle too");
+  assert.equal(await page.$eval("#method-key", (e) => e.textContent), "Share preferring either major party, after preferences are distributed according to the preference flows at the election that opened each term", "All names the election that opened each term");
   await page.select("#cycle", "current");
   await page.waitForFunction(() => document.querySelector("#cycle-pick .fd-text").textContent === "next federal election" && document.body.dataset.f === "twopp");
   await page.setViewport({ width: 1280, height: 850 });

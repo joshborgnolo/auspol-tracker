@@ -332,6 +332,7 @@ test-allpolls-history.mjs
 test-poll-history-loading.mjs
 test-poll-taps.mjs
 test-pollster-menu-browser.mjs
+test-poll-note.mjs
 test-poll-sort-direction.mjs
 test-aes-archive-row.mjs
 test-aes-answers.mjs

@@ -1638,9 +1638,10 @@ const HIST_FDEK={demographics:'The party-by-party gap between the named subgroup
 /* the sample: the count and what the shares are of, with an effective sample only where the era permits one */
 const facetSample=p=>p.sampleBases?.[F]||{sample:p.n,sampleEff:p.se};
 function sampleMarkup(p){
-  const basis=(F==='twopp'&&p.b2)||p.b,s=facetSample(p);
+  const basis=sampleLetter(p),s=facetSample(p);
   return s.sample?(p.ns||p.sampleApprox?'~':'')+Number(s.sample).toLocaleString('en-AU')+(basis?' '+sampleBase(basis):''):p.sampleUnreported?'Unreported':'–';
 }
+const sampleLetter=p=>(F==='twopp'&&p.b2)||p.b;
 const effTxt=p=>{const s=facetSample(p);return hidePreApcEffective(p)?'':p.ns?'sample unreported':s.sampleEff != null?'eff. '+Number(s.sampleEff).toLocaleString('en-AU'):p.eb==='TBC'?'eff. TBC':p.eb==='missing'?'eff. missing':'eff. unreported'};
 const tabs=$('#tabs'),sel=$('#house'),q=$('#q'),splitSel=$('#split'),offcutSel=$('#offcut'),HOUSE_SEL=new Set();
 offcutSel.innerHTML='<option value="">all offcuts</option>'+OFFCUTS.map(({id,label})=>`<option value="${id}">${esc(label)}</option>`).join('');
@@ -2228,13 +2229,47 @@ function drawControls(){
   $('#measure-plain').hidden=['primary','issues','confidence'].includes(F);
   const methodSubtitle={leaders:'Share preferring leaders as PM, net share approving of the job they’re doing, and net share holding a favourable opinion of them',direction:'Share believing Australia is heading in the right or wrong direction (and the share unsure)',issues:ISSUE_MODE==='priorities'?'Share naming each issue as a priority, on the question-and-response basis published by the pollster':'Share ranking each party as best on key issues, expressed in terms of the winning party’s lead on its runner-up',seats:'Pollster-published multilevel regression and post stratification (MRP) models, using polling data and electorate demographics to estimate voting intentions in every seat',confidence:CONF_MEASURE==='business'?'Businesses’ assessments of their current and expected economic and trading conditions, particularly sales, profitability, and employment, and their consequent willingness to invest, hire, and expand':'Households’ assessments of their current and expected financial circumstances and broader economic conditions, and their consequent willingness to spend',demographics:{age:'Young vs old (points)',gender:'Women vs men (points)',education:'Uni vs school (points)',place:'City vs regional (points)',home:'Renters vs owners (points)',income:'Higher vs lower income (points)'}[SPLIT]||'Between groups (points)'};
   const twoppSubtitle=()=>{
-    if(CYCLE!=='current')return BASIS==='imp'?'Share preferring either major party, after preferences are distributed according to the preference flows at the last election':'Share preferring either major party as published by the pollster, after preferences are distributed – either wholly or partly – according to respondent-allocated preference flows';
+    if(CYCLE!=='current')return BASIS==='imp'?'Share preferring either major party, after preferences are distributed according to the preference flows at '+(CYCLE==='all'?'the election that opened each term':'the last election'):'Share preferring either major party as published by the pollster, after preferences are distributed – either wholly or partly – according to respondent-allocated preference flows';
     if(BASIS==='pub')return LANES()?'Share preferring Labor versus its two major rivals, as published by the pollster, after preferences are distributed wholly or partly (except in the case of YouGov) according to respondent-allocated preference flows':(CONTEST==='on'?'Share preferring Labor versus One Nation, as published by the pollsters, after preferences are distributed according to respondent-allocated preference flows':'Share preferring Labor versus the Coalition, as published by the pollster, after preferences are distributed wholly or partly (except in the case of YouGov) according to respondent-allocated preference flows');
     return LANES()?'Share preferring Labor versus its two major rivals, after preferences are distributed (against the Coalition according to the preference flows at the last election; against One Nation according to preference-flow estimates (see <em>votes</em>))':CONTEST==='on'?'Share preferring Labor versus One Nation, after preferences are distributed according to preference-flow estimates (see <em>votes</em>)':'Share preferring Labor versus the Coalition, after preferences are distributed according to the preference flows at the last election';
   };
   $('#method-key').innerHTML=showingConsideration?'Share of voters who say that they <em>would consider</em> supporting each party':F==='primary'?'Share of lower-house first preferences were an election held now'+(CYCLE==='current'||CYCLE==='all'?'':', and the eventual election result'):F==='twopp'?twoppSubtitle():methodSubtitle[F]||'';
   if(CYCLE!=='current'&&!HISTORY.length&&!historyError)$('#count').textContent='Loading…';
 }
+/* The note under the table explains what the table in view shows: the key to the sample letters its own rows carry, and
+   two-party wording in the 2PP view alone, for the basis showing (owner, 30 Dec 2026). drawList writes it, so it follows
+   the view, the term, the 2PP basis and a past term's polls as they come in. The letters' meanings are the ones
+   polls-vs-results gives them (BASES, results-data.mjs). */
+const SAMPLE_KEY=[['D','D decided','D counts decided voters only'],['D+L','D+L with leaners','D+L decided voters and those leaning'],['A','A all','A every respondent'],
+  ['F','F forced choice','F a forced choice with no undecided option'],['R','R undecided redistributed','R undecided voters redistributed by the pollster']];
+function noteText(rows){
+  const sampled=rows.filter(p=>facetSample(p).sample),held=new Set(sampled.map(sampleLetter)),key=SAMPLE_KEY.filter(([letter])=>held.has(letter)),
+    keyed=i=>key.length?'n is the sample: '+key.map(k=>k[i]).join(', '):sampled.length?'n is the sample':'',
+    tpp=F==='twopp',pub=BASIS==='pub',said=keyed(2);
+  return {short:keyed(1)&&keyed(1)+'.',full:(CYCLE==='current'?[
+    'Primary vote shares are as published. Their 95% credible intervals account for effective sample size, pollster noise and rounding. A change from the same pollster’s last poll is significant when its 95% credible interval excludes zero, treating the two samples as independent. Where fieldwork overlaps, the comparison is left unclassified. Other measures marked ± show approximate 95% sampling uncertainty.',
+    said&&said+'; “eff.” is the house’s published effective sample, or “unreported” when it has not filed one.',
+    tpp&&(pub?'Under a published 2PP, an implied figure is the poll’s primary votes run through the 2025 election’s preference flows, and an estimated one, against One Nation, uses the site’s own flow estimates.'
+      :'An implied 2PP is the poll’s primary votes run through the 2025 election’s preference flows or, against One Nation, the site’s own flow estimates.'),
+    tpp&&'Lean is the poll less the model’s line at its fieldwork, estimated without it.',
+  ]:[
+    'Historical rows keep the fieldwork, samples and source links their record carries.',
+    said&&said+'.',
+    tpp&&(pub?'Under a published 2PP, an implied figure reads':'An implied 2PP reads')+' the poll’s primary votes through the preference flows counted at the election that opened its term, not today’s flows'+(!pub&&rows.some(p=>p.cycle&&p.flowYear)?'; the AES, asked after an election, uses that election’s':'')+'.',
+    tpp&&'A poll’s lean is measured against the other houses polling around it within its term; a house’s lean is measured within that term too, never borrowed from today’s series.',
+    'No consideration option is shown where the record has no consideration figures.',
+  ]).filter(Boolean).join(' ')};
+}
+let noted='';   // the note as last written: a search or a sort that leaves it as it was leaves its button alone too
+function drawNote(rows){
+  const note=$('#note'),{short,full}=noteText(rows),open=note.classList.contains('open'),
+    html=`<span class="nt-ph"><span>${esc(short)} </span><button type="button" aria-expanded="${open}">${open?'Less':'More'}</button></span><span class="nt-wide">${esc(full)}</span>`;
+  if(html!==noted)note.innerHTML=noted=html;
+}
+$('#note').addEventListener('click',e=>{
+  const button=e.target.closest('button');if(!button)return;
+  const open=$('#note').classList.toggle('open');button.setAttribute('aria-expanded',String(open));button.textContent=open?'Less':'More';noted='';
+});
 function drawList(){
   const fa=FACETS[F],all=fa.rows(),terms=searchTerms(q.value),lane=LANES(),measure=$('#measure-plain').textContent;
   const measure0=F==='leaders'?MEASURE:'all',confAll=F==='confidence'?all.filter(p=>confKind(p)===CONF_MEASURE):all;
@@ -2244,6 +2279,7 @@ function drawList(){
   rows.sort(comparePollRows);
   const noun=fa.noun||'poll',count=HOUSE_SEL.size||terms.length||measure0!=='all'?rows.length.toLocaleString('en-AU')+' of '+confAll.length.toLocaleString('en-AU'):rows.length.toLocaleString('en-AU');
   if(!waiting)$('#count').textContent=count+' '+noun+(all.length===1?'':'s');
+  drawNote(confAll);
   const labels=fa.cols(),refColCount=3+labels.length,dateLabel=published?'Published':'Fieldwork';
   const tables=[],byFamily=F==='demographics'&&SPLIT==='country',ref=electionRef();
   const refHtml=ref?refTable(ref,labels,refColCount,`<colgroup><col class="poll-col"><col class="date-col"><col class="sample-col">${labels.map(()=>'<col>').join('')}</colgroup>`):'';
@@ -3071,7 +3107,7 @@ async function chooseCycle(id){
   CYCLE=id;HISTORY=HISTORY_CACHE.get(id)||[];historyError=false;columnSort=null;CONTEST='lnp';consideration=false;ISSUE_MODE='ownership';
   setOrder();
   const rival=$('#rival');rival.dataset.r='lnp';rival.setAttribute('aria-checked','false');
-  cycleSelect.value=id;drawTabs();setCycleNote();respond();
+  cycleSelect.value=id;drawTabs();respond();
   if(CYCLE==='current'||HISTORY.length)return;
   try{
     const rows=mapHistory(await termSources(id),id);HISTORY_CACHE.set(id,rows);
@@ -3185,15 +3221,6 @@ const menus=[cycleFilter,houseFilter,filterSelect({select:offcutSel,label:"Split
    the finger lifts (a scroll cancels the pointer, and leaves the menu open) */
 document.addEventListener('pointerup',e=>{for(const m of menus)if(!m.popup.hidden&&!m.popup.contains(e.target)&&!m.trigger.contains(e.target))m.close(false)});
 fillHouses();render();arrive();started=true;addEventListener('hashchange',arrive);
-const CURRENT_NOTE='Primary vote shares are as published. Their 95% credible intervals account for effective sample size, pollster noise and rounding. A change from the same pollster’s last poll is significant when its 95% credible interval excludes zero, treating the two samples as independent. Where fieldwork overlaps, the comparison is left unclassified. Other measures marked ± show approximate 95% sampling uncertainty. n is the sample: D counts decided voters only, D+L decided voters and those leaning, A every respondent, F a forced choice with no undecided option; “eff.” is the house’s published effective sample, or “unreported” when it has not filed one. The 2PP is each poll’s primary votes run through the 2025 election’s preference flows (against One Nation, the site’s own) unless set to the pollster’s published figure; lean is the poll less the model’s line at its fieldwork, estimated without it.';
-function setCycleNote(){
-  const full=CYCLE==='current'?CURRENT_NOTE:'Historical rows keep the fieldwork, samples and source links their record carries. Historical implied two-party figures read each poll’s primary votes through the preference flows counted at the election that opened its term, not today’s flows. A poll’s lean is measured against the other houses polling around it within its term; a house’s lean is measured within that term too, never borrowed from today’s series. No consideration option is shown where the record has no consideration figures.';
-  const short=CYCLE==='current'?'n is the sample: D decided, D+L with leaners, A all, F forced choice. 2PP uses 2025 preference flows.':'2PP uses the preference flows of the election that opened each term.';
-  const note=$('#note');
-  note.innerHTML=`<span class="nt-ph"><span>${esc(short)} </span><button type="button" aria-expanded="${note.classList.contains('open')}">${note.classList.contains('open')?'Less':'More'}</button></span><span class="nt-wide">${esc(full)}</span>`;
-}
-$('#note').addEventListener('click',e=>{if(!e.target.closest('button'))return;$('#note').classList.toggle('open');setCycleNote();$('#note button').focus()});
-setCycleNote();
 /* the menu */
 const burger=$('#burger'),menu=$('#menu'),nav=$('#nav');
 const setMenu=o=>{clearPageNumber();menu.hidden=!o;burger.setAttribute('aria-expanded',String(o));nav.classList.toggle('open',o);document.documentElement.style.overflow=o?'hidden':''};
