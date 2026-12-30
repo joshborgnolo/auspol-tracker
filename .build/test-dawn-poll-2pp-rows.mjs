@@ -141,9 +141,34 @@ try {
       });
       assert.equal(latestON.length, 8, "all terms: an actual ALP-v-ON reading takes the second four cells");
       assert(latestON.slice(4, 6).some((text) => text !== "–"), "all terms: actual current-term ON figures are present");
+      /* a month with no Labor v One Nation figure has no columns for one (owner, 30 Dec 2026): the One Nation
+         contest starts in June 2025, so May 2025's polls and the 2025 result above them have the Coalition alone */
       const allResult = await page.$eval("#list .ref-row", (row) => [...row.querySelectorAll("td.tp-c")].map((td) => td.textContent));
-      assert.equal(allResult.length, 8, "all terms: the result row aligns with both contests");
-      assert(allResult.slice(4).every((text) => text === "–"), "all terms: no impossible One Nation election result is inferred");
+      assert.equal(allResult.length, 4, "all terms: the 2025 result, in a month with no One Nation figure, has the Coalition contest alone");
+      const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+      const monthsSeen = async (basis) => {
+        const lanes = await page.$$eval("#list table.tp:not(.ref-ledger)", (ts) => ts.map((t) => {
+          const rows = [...t.querySelectorAll("tr.poll")];
+          return { month: t.querySelector(".month-title h2")?.textContent, lanes: t.classList.contains("lanes"), heads: t.querySelectorAll(".measure-head").length,
+            groups: [...t.querySelectorAll(".groups [scope=colgroup]")].map((g) => g.textContent),
+            on: rows.some((r) => [...r.querySelectorAll("td.tp-c")].slice(4).some((td) => td.textContent !== "–")) };
+        }));
+        assert(lanes.length > 100, `all terms, ${basis}: every month's table is in`);
+        for (const t of lanes) {
+          if (t.lanes) assert(t.on && t.heads === 8, `all terms, ${basis}: ${t.month} shows One Nation's columns only with a figure for them`);
+          else assert.deepEqual([t.heads, t.groups], [4, ["Labor v Coalition"]], `all terms, ${basis}: ${t.month} has the Coalition contest alone`);
+          const [m, y] = t.month.split(" "), ym = +y * 12 + MONTHS.indexOf(m);
+          if (ym < 2025 * 12 + 5) assert(!t.lanes, `all terms, ${basis}: ${t.month}, before One Nation's figures, has no columns for them`);
+        }
+        assert(lanes.filter((t) => t.lanes).length >= 12, `all terms, ${basis}: the months with One Nation figures keep both contests`);
+      };
+      await monthsSeen("published");
+      await page.$eval("#basis-toggle", (b) => b.click());
+      await page.waitForFunction(() => document.querySelector("[data-basis-name]").textContent === "Implied 2PP");
+      await page.evaluate(() => finishTables());
+      await monthsSeen("implied");
+      await page.$eval("#basis-toggle", (b) => b.click());
+      await page.waitForFunction(() => document.querySelector("[data-basis-name]").textContent === "Published 2PP");
       await page.select("#cycle", "current");
     }
     assert.deepEqual(errors, [], at("no page errors"));

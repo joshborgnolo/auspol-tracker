@@ -1724,7 +1724,13 @@ const ydKeyOf=c=>c==='lnp'?(BASIS==='imp'?'imp':'lnp'):(BASIS==='imp'?'onimp':'o
 const tpKey=()=>tpKeyOf(CONTEST);
 /* on a wide screen the 2PP facet draws both contests side by side, so nothing needs switching; the compact
    layout keeps one contest at a time behind the Labor v flip */
-const LANES=()=>F==='twopp'&&(CYCLE==='current'||CYCLE==='all')&&!compact.matches;
+const LANES=()=>F==='twopp'&&(CYCLE==='current'||CYCLE==='all')&&!compact.matches&&!oneLane;
+/* in all terms, a month whose polls have no Labor v One Nation figure keeps the Coalition contest alone, so the
+   months before One Nation's figures begin carry no empty columns (owner, 30 Dec 2026). A month's table and rows
+   are drawn inside laneFor, which holds LANES() to that month's answer while they're written */
+let oneLane=false;
+const hasOnTpp=p=>p[tpKeyOf('on')]!=null;
+const laneFor=(on,draw)=>(...args)=>{const was=oneLane;oneLane=!on;try{return draw(...args)}finally{oneLane=was}};
 /* one contest's four cells: the poll's pair on the basis picked, its pair on the other basis, the poll's lean on the line
    at its fieldwork, and its house's lean. The site's own figures always carry a decimal; a published one is as printed */
 const tpLeanInk=(v,c)=>v==null||Math.abs(v)<.05?'var(--ink2)':v>0?'var(--alp)':'var(--'+c+')';
@@ -2391,7 +2397,7 @@ function refTable(e,labels,colCount,colgroup,key=CYCLE){
       cells=`<td class="value tp-c pc">${result}</td>`+('<td class="value tp-c pc alt">'+tpNil+'</td>').repeat(TP.length-1)
         +('<td class="value tp-c pc">'+tpNil+'</td>').repeat(TP.length);
     }else{
-      labels=[tpRival('lnp'),...Array(TP.length-1).fill('')];
+      labels=[tpRival('lnp'),...Array(TP.length-1).fill('')];colCount=3+labels.length;
       colgroup=`<colgroup><col class="poll-col"><col class="date-col"><col class="sample-col">${tpCols(TP.length)}</colgroup>`;
       cells=`<td class="value tp-c pc">${e.tpp==null?tpNil:tpPair(e.tpp,'lnp',true,true)}</td>`+'<td class="value tp-c"></td>'.repeat(TP.length-1);
     }
@@ -2535,7 +2541,7 @@ $('#note').addEventListener('click',e=>{
 });
 function drawList(){
   confReach=null;
-  const fa=FACETS[F],all=fa.rows(),terms=searchTerms(q.value),lane=LANES(),measure=$('#measure-plain').textContent;
+  const fa=FACETS[F],all=fa.rows(),terms=searchTerms(q.value),lanes=LANES(),measure=$('#measure-plain').textContent;
   const measure0=F==='leaders'?MEASURE:'all',confAll=F==='confidence'?all.filter(p=>confKind(p)===CONF_MEASURE):all;
   const waiting=CYCLE!=='current'&&!HISTORY.length&&!historyError,forward=!newest&&!columnSort;
   /* oldest first, the polls still on their way go above this term's, so this term's wait for them */
@@ -2579,11 +2585,12 @@ function drawList(){
     }
     for(const ym of refMonths.keys())if(!months.has(ym))months.set(ym,[]);
     for(const [ym,list] of [...months].sort(([a],[b])=>(newest?-1:1)*a.localeCompare(b))){
-      for(const [key,e] of refMonths.get(ym)||[])tables.push(refTableFor(key,e));
+      const lane=lanes&&(CYCLE!=='all'||list.some(hasOnTpp)),drawn=draw=>laneFor(lane,draw);
+      for(const [key,e] of refMonths.get(ym)||[])tables.push(drawn(refTableFor)(key,e));
       if(!list.length)continue;
       const month=monthLabel(ym),partyColumns=['primary','demographics','seats'].includes(F),
         parties=!partyColumns?ORDER:list.every(p=>!p.cycle)?standing:partyColumnsOf(list),
-        labels=fa.cols(parties),colCount=3+labels.length;
+        labels=drawn(fa.cols)(parties),colCount=3+labels.length;
       /* the table's name for a screen reader: its month or, once a column sorts it, that column */
       let name=columnSort?({pollster:'pollster name',date:published?'publication date':'fieldwork date',sample:'sample size'})[columnSort.key]:month;
       const headers=labels.map((label,i)=>{
@@ -2603,9 +2610,9 @@ function drawList(){
       /* a list sorted by a column is one table, so it goes in by runs of rows, each its own body */
       const runs=[list];
       if(long&&columnSort){runs.length=0;for(let i=0;i<list.length;i+=RUN)runs.push(list.slice(i,i+RUN))}
-      tables.push(()=>`<table class="ledger${tp?' tp tp-'+TP.length:''}${lane?' lanes':''}" style="--partyN:${parties.length}" aria-label="${esc(measure+(columnSort?', sorted'+(name?' by '+name:''):', '+name))}"><colgroup><col class="poll-col"><col class="date-col"><col class="sample-col">${tp?tpCols(labels.length):labels.map((_,i)=>F==='leaders'&&i===0?'<col class="ppm-col">':F==='primary'&&!consideration&&i===labels.length-1?'<col class="und-col">':AXIS_HEAD[F]?`<col class="${i===labels.length-1?'axis-col':'fig-col'}">`:'<col>').join('')}</colgroup><thead>${ym?`<tr class="month-title${tp?' groups':''}"><th colspan="${tp?3:colCount}"><h2>${month}</h2><span>${list.length} ${noun}${list.length===1?'':'s'}</span></th>${contests}</tr>`:tp?`<tr class="groups"><td colspan="3"></td>${contests}</tr>`:''}<tr class="headings">${sortHeader('pollster','pollster name','Pollster')}${sortHeader('date',dateLabel,dateLabel)}${sortHeader('sample','sample size','Sample')}${headers}</tr></thead><tbody>${runs[0].map(p=>rowMarkup(p,colCount,family,parties)).join('')}</tbody></table>`);
+      tables.push(drawn(()=>`<table class="ledger${tp?' tp tp-'+TP.length:''}${lane?' lanes':''}" style="--partyN:${parties.length}" aria-label="${esc(measure+(columnSort?', sorted'+(name?' by '+name:''):', '+name))}"><colgroup><col class="poll-col"><col class="date-col"><col class="sample-col">${tp?tpCols(labels.length):labels.map((_,i)=>F==='leaders'&&i===0?'<col class="ppm-col">':F==='primary'&&!consideration&&i===labels.length-1?'<col class="und-col">':AXIS_HEAD[F]?`<col class="${i===labels.length-1?'axis-col':'fig-col'}">`:'<col>').join('')}</colgroup><thead>${ym?`<tr class="month-title${tp?' groups':''}"><th colspan="${tp?3:colCount}"><h2>${month}</h2><span>${list.length} ${noun}${list.length===1?'':'s'}</span></th>${contests}</tr>`:tp?`<tr class="groups"><td colspan="3"></td>${contests}</tr>`:''}<tr class="headings">${sortHeader('pollster','pollster name','Pollster')}${sortHeader('date',dateLabel,dateLabel)}${sortHeader('sample','sample size','Sample')}${headers}</tr></thead><tbody>${runs[0].map(p=>rowMarkup(p,colCount,family,parties)).join('')}</tbody></table>`));
       tables.at(-1).rows=runs[0].length;
-      for(const run of runs.slice(1)){tables.push(()=>run.map(p=>rowMarkup(p,colCount,family,parties)).join(''));Object.assign(tables.at(-1),{rows:run.length,body:true})}
+      for(const run of runs.slice(1)){tables.push(drawn(()=>run.map(p=>rowMarkup(p,colCount,family,parties)).join('')));Object.assign(tables.at(-1),{rows:run.length,body:true})}
       if(ym===(forward?'2021-05':'2021-06')&&months.has(forward?'2021-06':'2021-05'))tables.push(apcEraDivider());
     }
     if(family)tables.push('</section>');
