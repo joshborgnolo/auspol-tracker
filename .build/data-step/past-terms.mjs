@@ -552,6 +552,7 @@ for (const c of CYC_META) {
         ...(sources?.length ? { sources } : {}),
         ...(r.sourceNote || later?.sourceNote ? { sourceNote: [r.sourceNote, later?.sourceNote].filter(Boolean).join(" ") } : {}),
         ...(r.url ? { url: r.url } : {}),
+        ...(r.cycleScope ? { cycleScope: r.cycleScope, scope: pollScope(r).short, noAgg: true, noAggWhy: pollScope(r).why } : {}),
         // preferred PM travels with the wave that asked it. Nothing charts it
         // for a past cycle yet; it rides out to the download so that when the
         // history is thick enough to plot, the data is already here.

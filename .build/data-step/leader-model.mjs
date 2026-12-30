@@ -9,6 +9,7 @@ import { houseKey as splitHouse } from "../extract-leader-splits.mjs";
 import { fitPrimary, stepOf as pmStep } from "../newtracker/primary-model.mjs";
 import { HOUSE_RENAMES } from "../newtracker/house-renames.mjs";
 import { ROOT, D, JUR, ELECTIONS, ppmAgg as ppm, apprAgg, cycleAppr, metricOf, mx, dx, r1, r2, ELECTION, LATEST_ISO, MONTHS } from "./polls.mjs";
+import { outOfNationalScope } from "../cycle-scope.mjs";
 import { rowN, eraOf, POLL_BY_KEY } from "./averages.mjs";
 import { apprHE, ppmN, leaderMonths, leaderNow, leaderLead } from "./leaders.mjs";
 import { MS_MONTH, CYC_META } from "./cycles.mjs";
@@ -99,6 +100,7 @@ export const LDM = JUR ? null : (() => {
   const stintKey = (role, S) => role + ":" + S.person + ":" + S.from;
   /* past terms: cycleApproval, with the printed splits its sources carry */
   for (const rows of Object.values(cycleAppr)) for (const r of rows) {
+    if (outOfNationalScope(r)) continue;                       // a poll of part of the country moves no figure
     const iso = r.date, firm = HOUSE_RENAMES[r.firm] || r.firm;
     if (iso >= "2025-05-03") continue;                         // this term's rows are D.approval's
     const pmS = at(PM_ST, iso), opS = at(OPP_ST, iso);

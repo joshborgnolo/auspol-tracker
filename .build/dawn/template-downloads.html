@@ -656,14 +656,16 @@ for(const open of $$('[aria-haspopup="dialog"]')){
         });
         Object.keys(P.cycleApproval).sort().forEach(function (y) {
           P.cycleApproval[y].forEach(function (r) {
+            var from = rows.length;
             add("past cycle", y, r.date, r.firm, "net approval", "Prime minister", r.pmNet);
             add("past cycle", y, r.date, r.firm, "net approval", "Opposition leader", r.oppNet);
             add("past cycle", y, r.date, r.firm, "preferred prime minister", "Prime minister", r.pmPpm);
             add("past cycle", y, r.date, r.firm, "preferred prime minister", "Opposition leader", r.oppPpm);
+            if (scopeOf(r)) rows.slice(from).forEach(function (x) { x.sampled_only = scopeOf(r); });
           });
         });
         rows.sort(byDate);
-        return toCSV(["series", "cycle", "date", "house", "measure", "leader", "value", "approve", "disapprove"], rows);
+        return toCSV(["series", "cycle", "date", "house", "measure", "leader", "value", "approve", "disapprove", "sampled_only"], rows);
       });
     } },
     economy: { name: "auspol_economy.csv", build: function () {

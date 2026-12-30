@@ -27,6 +27,12 @@ assert.equal(pollScope({ cycleScope: "selected-seat-25" }).short, "25 marginal s
 assert.equal(pollScope({}), null);
 assert.throws(() => pollScope({ cycleScope: "tasmania" }), /unknown cycleScope/);
 
+/* leader ratings from those waves are marked the same, so no leader figure uses them */
+const sampled = new Map(scoped.map((p) => [`${p.firm} ${p.date}`, p.cycleScope]));
+const rated = Object.values(D.cycleApproval).flat().filter((r) => sampled.has(`${r.firm} ${r.date}`) || r.cycleScope);
+for (const r of rated) assert.equal(r.cycleScope, sampled.get(`${r.firm} ${r.date}`), `${r.firm} ${r.date}: leader ratings carry the poll's scope`);
+assert.equal(rated.length, 2);
+
 /* the finals the page tags are the ones Polls v results scores: none is one of these */
 const page = fs.readFileSync(new URL("../polls/index.html", import.meta.url), "utf8"), finals = JSON.parse(page.match(/"finals":(\["[^\]]*\])/)[1]);
 assert.ok(finals.length > 100);

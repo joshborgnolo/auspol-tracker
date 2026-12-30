@@ -72242,7 +72242,8 @@
         "pmNet": 12,
         "oppNet": 6,
         "pmPpm": null,
-        "oppPpm": null
+        "oppPpm": null,
+        "cycleScope": "capital-cities"
       },
       {
         "date": "1975-04-15",
@@ -75262,7 +75263,8 @@
         "date": "1988-11-06",
         "firm": "Quadrant",
         "pmNet": 21,
-        "oppNet": null
+        "oppNet": null,
+        "cycleScope": "capital-cities"
       },
       {
         "date": "1988-11-15",

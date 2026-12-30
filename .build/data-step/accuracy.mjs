@@ -400,7 +400,7 @@ export const CYCLE_DEFS = CYC_META.map((c) => {
     hanPts = debiasTerm(apprAgg.filter((a) => metricOf(a.firm, "han", a.date) !== "fav").map((a) => leaderPt(a, a.han)));
   } else {
     const ps = (cyclePolls[c.src] || []).filter((p) => !/exit/i.test(p.firm || "") && !outOfNationalScope(p));
-    const as = cycleAppr[c.appr];
+    const as = cycleAppr[c.appr].filter((r) => !outOfNationalScope(r));
     const pollPt = (p, v) => ({ m: monthsSince(p.date, c.eDate), v, iso: p.date, firm: p.firm, t: Date.parse(p.date) });
     primPts = debiasTerm(ps.map((p) => pollPt(p, p[c.gov])));
     tppPts = debiasTerm(ps.map((p) => pollPt(p, cycleTppImp(p, c))));

@@ -792,6 +792,7 @@ function mapHistory(source,cycle){
         ...(p.sources?.length?{sources:p.sources}:{}),...(links.length?{links}:{}),
         ap:{pm:rating(p.pmNet,p.pmSplit),opp:rating(p.oppNet,p.oppSplit)},
         apMetric:p.metric||'approval',
+        ...(p.noAggWhy?{na:p.noAggWhy}:{}),...(p.scope?{sc:p.scope}:{}),
         ppms:p.pmPpm!=null||p.oppPpm!=null?[{s:{PM:p.pmPpm,'Opposition':p.oppPpm}}]:[],
         historyNote:['Leader ratings: '+(p.metric||'approval')+' net. Each number is the term’s own reading.',p.sourceNote].filter(Boolean).join(' '),cycle:cycleYear});
     });

@@ -158,7 +158,8 @@ by their statements; and YouGov's of 30 September 2025, whose statement is filed
   `cyclePolls` with a `cycleScope` (`.build/cycle-scope.mjs`). The polls page and the download say where it
   sampled, in words, and nothing national uses it: no average, trend, house lean, or score. Give it a
   two-party figure only where the pollster printed one, never an implied one, and no `tppEra`. List it
-  whether it is of seats or of cities; don't remove a poll for its scope.
+  whether it is of seats or of cities; don't remove a poll for its scope. Its leader ratings in `cycleApproval` carry the
+  same `cycleScope`, so no leader figure uses them either.
 - Leadership rows must key to **fieldwork end**, matching their poll. An
   unexplained "leadership-only" row in the build output usually means a date has
   drifted off its poll, not that the firm skipped voting intention.
