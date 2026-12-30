@@ -90,7 +90,7 @@ h1{font:400 clamp(28px,7.3vw,46px)/1.06 var(--serif);letter-spacing:-.01em;margi
 .sub a{font-size:15px;color:inherit;text-decoration:none;opacity:.7;padding:4px 0;position:relative}
 .sub a[aria-current]{opacity:1}
 .sub a[aria-current]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1.5px;border-radius:1px;background:currentColor}
-/* the election graphics: this term's (28) and those of the elections from 1969 to 2025, each with its own term only, and only where the heading leaves room.
+/* the election graphics: this term's (28) and those of the elections from 1943 to 2025, each with its own term only, and only where the heading leaves room.
    A past election's term is filed by the year it opened: 2022 for 2025, 2019 for 2022, and so on. It runs from the top of the page
    switch to the foot of the tabs, in the page's ink; in the dark it keeps its ink and stands on a pale tile, since
    turned over the faces would read as negatives */
@@ -122,6 +122,16 @@ h1{font:400 clamp(28px,7.3vw,46px)/1.06 var(--serif);letter-spacing:-.01em;margi
   .e74{--eg:url(../assets/election-74.svg)}
   .e72{--eg:url(../assets/election-72.svg)}
   .e69{--eg:url(../assets/election-69.svg)}
+  .e66{--eg:url(../assets/election-66.svg)}
+  .e63{--eg:url(../assets/election-63.svg)}
+  .e61{--eg:url(../assets/election-61.svg)}
+  .e58{--eg:url(../assets/election-58.svg)}
+  .e55{--eg:url(../assets/election-55.svg)}
+  .e54{--eg:url(../assets/election-54.svg)}
+  .e51{--eg:url(../assets/election-51.svg)}
+  .e49{--eg:url(../assets/election-49.svg)}
+  .e46{--eg:url(../assets/election-46.svg)}
+  .e43{--eg:url(../assets/election-43.svg)}
   .eg-credit{margin:14px 0 0;font-size:12px;line-height:1.45;color:var(--mute)}
   .eg-credit a{color:inherit;text-underline-offset:2px}
   body:is(:not([data-term]),[data-term=current]) :is(.e28,.e28-credit),body[data-term="2022"] :is(.e25,.e25-credit),body[data-term="2019"] :is(.e22,.e22-credit),body[data-term="2016"] :is(.e19,.e19-credit),body[data-term="2013"] :is(.e16,.e16-credit),
@@ -142,7 +152,17 @@ h1{font:400 clamp(28px,7.3vw,46px)/1.06 var(--serif);letter-spacing:-.01em;margi
   body[data-term="1974"] :is(.e75,.e75-credit),
   body[data-term="1972"] :is(.e74,.e74-credit),
   body[data-term="1969"] :is(.e72,.e72-credit),
-  body[data-term="1966"] :is(.e69,.e69-credit){display:block}
+  body[data-term="1966"] :is(.e69,.e69-credit),
+  body[data-term="1963"] :is(.e66,.e66-credit),
+  body[data-term="1961"] :is(.e63,.e63-credit),
+  body[data-term="1958"] :is(.e61,.e61-credit),
+  body[data-term="1955"] :is(.e58,.e58-credit),
+  body[data-term="1954"] :is(.e55,.e55-credit),
+  body[data-term="1951"] :is(.e54,.e54-credit),
+  body[data-term="1949"] :is(.e51,.e51-credit),
+  body[data-term="1946"] :is(.e49,.e49-credit),
+  body[data-term="1943"] :is(.e46,.e46-credit),
+  body[data-term="1940"] :is(.e43,.e43-credit){display:block}
   :root[data-theme=dark] .eg{background:#fbf6f1}
   :root[data-theme=dark] .eg::before{inset:8px}
 }
@@ -684,6 +704,16 @@ body:is([data-f=direction],[data-f=confidence]) .headings .measure-head{display:
       <div class="eg e74" role="img" aria-label="Election 74: Billy Snedden and Gough Whitlam"></div>
       <div class="eg e72" role="img" aria-label="Election 72: William McMahon and Gough Whitlam"></div>
       <div class="eg e69" role="img" aria-label="Election 69: John Gorton and Gough Whitlam"></div>
+      <div class="eg e66" role="img" aria-label="Election 66: Harold Holt and Arthur Calwell"></div>
+      <div class="eg e63" role="img" aria-label="Election 63: Robert Menzies and Arthur Calwell"></div>
+      <div class="eg e61" role="img" aria-label="Election 61: Robert Menzies and Arthur Calwell"></div>
+      <div class="eg e58" role="img" aria-label="Election 58: Robert Menzies and H. V. Evatt"></div>
+      <div class="eg e55" role="img" aria-label="Election 55: Robert Menzies and H. V. Evatt"></div>
+      <div class="eg e54" role="img" aria-label="Election 54: Robert Menzies and H. V. Evatt"></div>
+      <div class="eg e51" role="img" aria-label="Election 51: Robert Menzies and Ben Chifley"></div>
+      <div class="eg e49" role="img" aria-label="Election 49: Robert Menzies and Ben Chifley"></div>
+      <div class="eg e46" role="img" aria-label="Election 46: Robert Menzies and Ben Chifley"></div>
+      <div class="eg e43" role="img" aria-label="Election 43: Arthur Fadden and John Curtin"></div>
     </header>
     <div class="tabs" role="tablist" aria-label="Facet" id="tabs"></div>
     <p class="fdek" id="fdek" hidden></p>
@@ -701,6 +731,16 @@ body:is([data-f=direction],[data-f=confidence]) .headings .measure-head{display:
     <div class="measure-line"><h2 id="measure-plain" hidden></h2><h2 class="fopt" data-for="primary"><button type="button" class="vote-flip" id="vote-mode" title="Switch to voting consideration"><span class="vote-label" id="measure"></span> <span aria-hidden="true">⇄</span></button></h2><h2 class="fopt" data-for="issues"><button type="button" class="vote-flip" id="issue-mode" title="Switch to issue priorities"><span class="vote-label" id="issue-measure">Issue ownership (point lead)</span> <span aria-hidden="true">⇄</span></button></h2><h2 class="fopt" data-for="confidence"><button type="button" class="vote-flip" id="conf-pick" title="Switch to business confidence"><span class="vote-label" id="conf-kind">Consumer confidence (index)</span> <span aria-hidden="true">⇄</span></button></h2><span id="method-key"></span><label class="interval-toggle fopt" data-for="primary demographics"><input id="intervals" type="checkbox">95% credible intervals</label></div>
     <div id="list"></div>
     <p class="note" id="note"></p>
+    <p class="eg-credit e43-credit">Election 43 graphic adapted from photos from the National Library of Australia, of <a href="https://commons.wikimedia.org/wiki/File:Arthur_Fadden_1940.jpg">Arthur Fadden</a> and <a href="https://commons.wikimedia.org/wiki/File:JohnCurtin.jpg">John Curtin</a>.</p>
+    <p class="eg-credit e46-credit">Election 46 graphic adapted from photos from <a href="https://commons.wikimedia.org/wiki/File:Major-General_Ter_Poorten_and_Prime_Minister_Menzies_on_board_TSS_ORANJE_II_(11941426996)_(cropped).jpg">the Australian National Maritime Museum</a> and by <a href="https://commons.wikimedia.org/wiki/File:ChifleyEvatt.jpg">an unknown photographer</a>.</p>
+    <p class="eg-credit e49-credit">Election 49 graphic adapted from photos from <a href="https://commons.wikimedia.org/wiki/File:Portrait_Menzies_1950s.jpg">the National Library of Australia</a> and <a href="https://commons.wikimedia.org/wiki/File:StateLibQld_1_80007_Ben_Chifley.jpg">the State Library of Queensland</a>.</p>
+    <p class="eg-credit e51-credit">Election 51 graphic adapted from photos from <a href="https://commons.wikimedia.org/wiki/File:Robert_Menzies_headshot.jpg">the National Archives of Australia</a> (<a href="https://creativecommons.org/licenses/by/3.0/au/">CC BY 3.0 AU</a>) and <a href="https://commons.wikimedia.org/wiki/File:Benchifley.jpg">the National Library of Australia</a>.</p>
+    <p class="eg-credit e54-credit">Election 54 graphic adapted from photos by <a href="https://commons.wikimedia.org/wiki/File:Aankomst_premier_van_Australie_Rokert_G._Mensius_op_Schiphol,_Bestanddeelnr_906-9800.jpg">Daan Noske, Dutch National Archives</a> and <a href="https://commons.wikimedia.org/wiki/File:Clement_Attlee_and_Doc_Evatt.jpg">W. Brindle, National Archives of Australia</a>.</p>
+    <p class="eg-credit e55-credit">Election 55 graphic adapted from photos by <a href="https://commons.wikimedia.org/wiki/File:Minister-president_van_australie,_Bestanddeelnr_015-0016.jpg">Anefo, Dutch National Archives</a> and <a href="https://commons.wikimedia.org/wiki/File:Herbert_V._Evatt.jpg">Max Dupain</a>.</p>
+    <p class="eg-credit e58-credit">Election 58 graphic adapted from photos by <a href="https://commons.wikimedia.org/wiki/File:(18)_1959_Visit_of_Russian_delegation_to_Canberra_with_PM_Menzies.jpg">the Department of Foreign Affairs and Trade</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) and <a href="https://commons.wikimedia.org/wiki/File:Namatjira_%26_Evatt.jpg">an unknown photographer</a>.</p>
+    <p class="eg-credit e61-credit">Election 61 graphic adapted from photos by <a href="https://commons.wikimedia.org/wiki/File:Robert_Menzies_1960_colour_(cropped).jpg">the Australian News and Information Bureau</a> and from <a href="https://commons.wikimedia.org/wiki/File:Arthur_Calwell_2.jpg">the National Archives of Australia</a>.</p>
+    <p class="eg-credit e63-credit">Election 63 graphic adapted from photos from <a href="https://commons.wikimedia.org/wiki/File:RobertMenzies.jpg">the National Library of Australia</a> and by <a href="https://commons.wikimedia.org/wiki/File:President_John_F._Kennedy_with_Leader_of_the_Australian_Labor_Party,_Arthur_A._Calwell_(03).jpg">Abbie Rowe, White House Photographs</a>.</p>
+    <p class="eg-credit e66-credit">Election 66 graphic adapted from photos by <a href="https://commons.wikimedia.org/wiki/File:Holt-1-7-1966_(cropped).JPEG">Ronald Hall, US Department of Defense</a> and <a href="https://commons.wikimedia.org/wiki/File:Arthur_Calwell_1966.jpg">the Australian News and Information Bureau</a>.</p>
     <p class="eg-credit e69-credit">Election 69 graphic adapted from photos from the National Archives of Australia, of <a href="https://commons.wikimedia.org/wiki/File:John_Gorton_1969.jpg">John Gorton</a> (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>) and <a href="https://commons.wikimedia.org/wiki/File:Lance_Barnard_and_Gough_Whitlam.jpg">Gough Whitlam</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</p>
     <p class="eg-credit e72-credit">Election 72 graphic adapted from photos by the Australian News and Information Bureau, of <a href="https://commons.wikimedia.org/wiki/File:William_McMahon_1972_b%26w.jpg">William McMahon</a> and <a href="https://commons.wikimedia.org/wiki/File:Gough_Whitlam_1972_(2).jpg">Gough Whitlam</a>.</p>
     <p class="eg-credit e74-credit">Election 74 graphic adapted from photos by <a href="https://commons.wikimedia.org/wiki/File:Algemene_verkiezingen_in_Australi%C3%A9._Bill_Snedden,_leider_van_de_oppositie,_spreekt_in_Melbourne_tijdens_zijn_verkiezingscampagne,_Bestanddeelnr_333001_032.tif">Keystone, Dutch National Archives</a> and <a href="https://commons.wikimedia.org/wiki/File:Gough_Whitlam_at_the_Lodge_1974_(cropped).jpg">the Australian Government</a>.</p>
