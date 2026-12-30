@@ -89,6 +89,9 @@ const PAGES = [
   {"file": "AGB-McNair_Age_1992-07-27_page-3.pdf", "dir": "McNair articles", "saved": "July_27,_1992_(Page_3_of_46).pdf", "id": "2521790922", "paper": "The Age", "on": "27 July 1992", "page": 3, "firm": "AGB McNair", "dates": ["1992-07-15"]},
   {"file": "AGB-McNair_Age_1992-12-01_page-10.pdf", "dir": "McNair articles", "saved": "December_1,_1992_(Page_10_of_4.pdf", "id": "2521849953", "paper": "The Age", "on": "1 December 1992", "page": 10, "firm": "AGB McNair", "dates": ["1992-11-18"]},
   {"file": "AGB-McNair_SMH_1993-01-04_page-1.pdf", "dir": "McNair articles", "saved": "January_4,_1993_(Page_1).pdf", "id": "3389458191", "paper": "The Sydney Morning Herald", "on": "4 January 1993", "page": 1, "firm": "AGB McNair", "dates": ["1992-12-19"]},
+  {"file": "AGB-McNair_Age_1992-05-06_page-5.pdf", "dir": "McNair articles", "saved": "May_6,_1992_(Page_5_of_50).pdf", "id": "2521549042", "paper": "The Age", "on": "6 May 1992", "page": 5, "firm": "AGB McNair", "dates": ["1992-04-22"]},
+  {"file": "AGB-McNair_Age_1992-09-21_page-3.pdf", "dir": "McNair articles", "saved": "September_21,_1992_(Page_3_of_.pdf", "id": "2521826252", "paper": "The Age", "on": "21 September 1992", "page": 3, "firm": "AGB McNair", "dates": ["1992-09-09"]},
+  {"file": "AGB-McNair_Age_1992-11-02_page-17.pdf", "dir": "McNair articles", "saved": "November_2,_1992_(Page_17_of_3.pdf", "id": "2521847430", "paper": "The Age", "on": "2 November 1992", "page": 17, "firm": "AGB McNair", "dates": ["1992-10-21"]},
 ];
 /* firm, the date on file, then what the page prints */
 const FACTS = [
