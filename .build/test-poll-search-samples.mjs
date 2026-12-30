@@ -210,6 +210,14 @@ try {
   const electionHeadings = await page.$$eval("#list .ref-ledger", (els) => els.map((el) => ({ term: el.querySelector(".ref-row").dataset.election, title: el.querySelector("h2").textContent, subtitle: el.querySelector(".month-title span").textContent })));
   assert(electionHeadings.every((h) => h.title === `${electionRefs[h.term].year} election result` && /^Federal election held \d/.test(h.subtitle) && !h.subtitle.includes(",")), "all-terms headings name the election and omit the subtitle comma");
   assert(electionHeadings.some((h) => h.term === "2022" && h.title === "2025 election result" && h.subtitle === "Federal election held 3 May"), "the 2025 result is labelled in words, not by the term's opening year");
+  const informal1993 = await page.$$eval("#list .ref-ledger", (els) => {
+    const row = els.map((el) => el.querySelector(`.ref-row[data-election="1990"]`)).find(Boolean);
+    return row ? [row.querySelector(".basis-short").textContent, row.querySelector(".basis-long").textContent] : [];
+  });
+  assert(informal1993.length === 2 && informal1993.every((text) => text.includes("informal") && text.includes("turnout")), "1993 keeps informal and turnout in both display modes");
+  assert(informal1993.every((text) => !text.includes("Democrats") && !text.includes("Others include")), "party composition does not appear as an informal vote");
+  await page.click("#list tr.ref-row[data-election=\"1990\"] .expand");
+  assert(await page.$$eval("#d-ref-1990 th", (els) => els.some((el) => el.textContent === "DEM")), "1993's expanded detail retains the grouped party columns");
   const refOrder = await page.$$eval("#list .ref-row", (els) => els.map((el) => el.dataset.election));
   const chronological = Object.entries(electionRefs).sort((a, b) => a[1].date.localeCompare(b[1].date)).map(([key]) => key);
   assert(refOrder.join() === chronological.join() || refOrder.join() === chronological.slice().reverse().join(), "results keep their chronological order");

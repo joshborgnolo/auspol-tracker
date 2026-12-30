@@ -1744,13 +1744,12 @@ function refTable(e,labels,colCount,colgroup,key=CYCLE){
     labels=FACETS.primary.cols(parties);
     colCount=3+labels.length;
     colgroup=`<colgroup><col class="poll-col"><col class="date-col"><col class="sample-col">${labels.map((_,i)=>i===labels.length-1?'<col class="und-col">':'<col>').join('')}</colgroup>`;
-    const folded=e.folded.filter(k=>ORDER.includes(k)).map(k=>FOLD_NAME[k]),
-      /* the short election note names the figure because its column heading is hidden. Each figure is left off where
-         the record has none; a further sentence follows a full stop and none ends the note, as the poll rows' notes end */
-      castText=[e.informal!=null?e.informal.toFixed(1)+'% informal':'',e.turnout!=null?'from a turnout of '+e.turnout.toFixed(1)+'%':''].filter(Boolean).join(', '),
+    /* the short election note names the figure because its column heading is hidden. Each figure is left off where
+       the record has none; a further sentence follows a full stop and none ends the note, as the poll rows' notes end */
+    const castText=[e.informal!=null?e.informal.toFixed(1)+'% informal':'',e.turnout!=null?'from a turnout of '+e.turnout.toFixed(1)+'%':''].filter(Boolean).join(', '),
       castShort=[e.informal!=null?e.informal.toFixed(1)+'% informal':'',e.turnout!=null?'from '+e.turnout.toFixed(1)+'% turnout':''].filter(Boolean).join(', '),
-      fold=(castText?' <span class="ref-cast">'+esc(castText)+'</span>':'')+(folded.length?esc('. Others include '+folded.join(' and ')):''),
-      shortFold=(castShort?' <span class="ref-cast">'+esc(castShort)+'</span>':'')+(folded.length?esc('. Others include '+folded.join(' and ')):'');
+      fold=castText?' <span class="ref-cast">'+esc(castText)+'</span>':'',
+      shortFold=castShort?' <span class="ref-cast">'+esc(castShort)+'</span>':'';
     cells=parties.map(k=>{
       const v=e.p[k];
       if(v==null)return `<td class="value" data-party="${ABBR[k]}" style="--c:var(--${CV[k]})">${readout('<b class="number" style="--c:var(--mute)">–</b>')}</td>`;
