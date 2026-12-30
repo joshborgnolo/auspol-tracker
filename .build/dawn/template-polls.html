@@ -1794,8 +1794,9 @@ function refDetail(e){
   const from=L.src?`State figures from the Parliamentary Library’s <a href="${esc(L.src.url)}" target="_blank" rel="noopener">Federal election results 1901–2010 ↗︎</a>${L.src.tppAec?', two-party figures from the AEC’s counts':''}, parties grouped as the polls table groups them`
     :'From the AEC’s counts, parties grouped as the polls table groups them';
   const src=`<p>${L.missing?esc(L.missing+'. '):''}${from}${e.url?` · <a href="${esc(e.url)}" target="_blank" rel="noopener">AEC results ↗︎</a>`:''}</p>`;
+  const grouped=(e.folded||[]).map(k=>FOLD_NAME[k]).filter(Boolean);
   const [first,...rest]=sec;
-  return `<h3>${esc(first[1])}</h3>${first[2]}`+rest.map(([,t,h])=>`<details><summary>${esc(t)}</summary><div>${h}</div></details>`).join('')+src;
+  return `<h3>${esc(first[1])}</h3>${first[2]}`+rest.map(([,t,h])=>`<details><summary>${esc(t)}</summary><div>${h}</div></details>`).join('')+(grouped.length?'<p>Others include '+esc(andList(grouped))+'</p>':'')+src;
 }
 function render(){forgetOwed();drawControls();drawList()}
 /* a control tapped: it and the words round it change at once, and the table, which can take a phone a good part of a

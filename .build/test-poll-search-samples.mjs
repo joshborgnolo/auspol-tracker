@@ -218,6 +218,7 @@ try {
   assert(informal1993.every((text) => !text.includes("Democrats") && !text.includes("Others include")), "party composition does not appear as an informal vote");
   await page.click("#list tr.ref-row[data-election=\"1990\"] .expand");
   assert(await page.$$eval("#d-ref-1990 th", (els) => els.some((el) => el.textContent === "DEM")), "1993's expanded detail retains the grouped party columns");
+  assert((await page.$eval("#d-ref-1990", (el) => el.textContent)).includes("Others include the Democrats"), "and names the folded party in the ledger, not the Informal cell");
   const refOrder = await page.$$eval("#list .ref-row", (els) => els.map((el) => el.dataset.election));
   const chronological = Object.entries(electionRefs).sort((a, b) => a[1].date.localeCompare(b[1].date)).map(([key]) => key);
   assert(refOrder.join() === chronological.join() || refOrder.join() === chronological.slice().reverse().join(), "results keep their chronological order");
