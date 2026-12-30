@@ -1904,7 +1904,8 @@ function drawList(){
   const measure0=F==='leaders'?MEASURE:'all',confAll=F==='confidence'?all.filter(p=>confKind(p)===CONF_MEASURE):all;
   const waiting=CYCLE!=='current'&&!HISTORY.length&&!historyError,forward=!newest&&!columnSort;
   /* oldest first, the polls still on their way go above this term's, so this term's wait for them */
-  const rows=waiting&&forward?[]:searched(confAll.filter(p=>(!HOUSE_SEL.size||HOUSE_SEL.has(seriesOf(p).name))&&measureAsked(p,measure0)),terms);
+  const visiblePolls=confAll.filter(p=>(!HOUSE_SEL.size||HOUSE_SEL.has(seriesOf(p).name))&&measureAsked(p,measure0));
+  const rows=waiting&&forward?[]:searched(visiblePolls,terms);
   rows.sort(comparePollRows);
   const noun=fa.noun||'poll',count=HOUSE_SEL.size||terms.length||measure0!=='all'?rows.length.toLocaleString('en-AU')+' of '+confAll.length.toLocaleString('en-AU'):rows.length.toLocaleString('en-AU');
   if(!waiting)$('#count').textContent=count+' '+noun+(all.length===1?'':'s');
@@ -1913,7 +1914,9 @@ function drawList(){
   const tables=[],byFamily=F==='demographics'&&SPLIT==='country',ref=electionRef();
   const refTableFor=(key,e)=>refTable(e,labels,refColCount,`<colgroup><col class="poll-col"><col class="date-col"><col class="sample-col">${labels.map(()=>'<col>').join('')}</colgroup>`,key);
   let refHtml=ref?refTableFor(CYCLE,ref):'';
-  const allRefs=CYCLE==='all'&&((F==='primary'&&!consideration)||F==='twopp')?Object.entries(DATA.electionRefs||{}):[],refMonths=new Map();
+  // election results follow the pollster filter, not which rows the text search happens to leave
+  const selectedCycles=new Set(visiblePolls.map(p=>p.cycle).filter(y=>y!=null));
+  const allRefs=CYCLE==='all'&&((F==='primary'&&!consideration)||F==='twopp')?Object.entries(DATA.electionRefs||{}).filter(([key])=>!HOUSE_SEL.size||selectedCycles.has(Number(key))):[],refMonths=new Map();
   for(const [key,e] of allRefs){
     if(columnSort)refHtml+=refTableFor(key,e);
     else{

@@ -221,6 +221,18 @@ try {
   assert(allFinalPolls.length > finalPolls.length && allFinalPolls.every((p) => p.final), "final across all terms returns only final polls, across every term");
   assert(Number((await page.$eval("#count", (el) => el.textContent)).split(" ")[0].replaceAll(",", "")) === allFinalPolls.length, "the poll count does not include election results");
   assert.equal(await page.$$eval("#list .ref-row", (els) => els.length), electionCount, "final returns every result alongside those polls");
+  await search("");
+  await page.select("#house", "Saulwick");
+  await search("");
+  await page.evaluate(() => finishTables());
+  const saulwickTerms = await page.$$eval("#list .ref-row", (els) => els.map((el) => el.dataset.election));
+  assert(saulwickTerms.length > 0 && saulwickTerms.length < electionCount, "a pollster filter scopes results to terms that pollster worked in");
+  assert(!["2016", "2019", "2022"].some((term) => saulwickTerms.includes(term)), "Saulwick's no-poll terms do not show election results");
+  assert(await page.$$eval("#list tr.poll", (els) => els.length > 0), "Saulwick keeps its own polls in all terms");
+  await page.select("#house", "");
+  await search("");
+  await page.evaluate(() => finishTables());
+  assert.equal(await page.$$eval("#list .ref-row", (els) => els.length), electionCount, "clearing the pollster filter restores every result");
   assert.deepEqual(errors, [], "searching throws nothing");
 } finally {
   await browser.close();
