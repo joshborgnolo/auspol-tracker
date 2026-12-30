@@ -626,6 +626,7 @@ try {
   assert.equal(await page.$eval("#method-key", (e) => e.textContent), "Share preferring Labor versus the Coalition, after preferences are distributed (published: wholly or partly respondent-allocated, except in the case of YouGov; implied: according to the preference flows at the last election)", "the current phone published Coalition subtitle names the pollster and both flow bases");
   assert(await page.$eval("#basis-toggle", (b) => b.textContent.includes("⇄")), "the basis flip keeps its switch glyph");
   await page.setViewport({ width: 1280, height: 850 });
+  await page.waitForFunction(() => /two major rivals/.test(document.querySelector("#method-key").textContent)); // the page redraws after the resize
   assert.equal(await page.$eval("#method-key", (e) => e.textContent), "Share preferring Labor versus its two major rivals, after preferences are distributed (published: wholly or partly respondent-allocated, except in the case of YouGov; implied, against the Coalition: according to the preference flows at the last election; estimated, against One Nation: according to preference-flow estimates, see votes)", "the wide published subtitle names both rivals and respondent-allocated flows");
   await page.setViewport({ width: 390, height: 850 });
   await page.waitForFunction(() => document.querySelector("#rival").getClientRects().length > 0);
