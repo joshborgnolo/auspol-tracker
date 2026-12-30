@@ -22116,7 +22116,15 @@
         "tpp_lnp": 42,
         "tpp_alp": 58,
         "tppEra": "1983",
-        "tppPrinted": "The Age, 28 November 1984, page 3"
+        "tppPrinted": "The Age, 28 November 1984, page 3",
+        "url": "https://www.newspapers.com/image/828721978/",
+        "sources": [
+          {
+            "label": "Newspapers.com page",
+            "url": "https://www.newspapers.com/image/122716123/",
+            "publisher": "The Sydney Morning Herald"
+          }
+        ]
       },
       {
         "date": "1984-11-25",
@@ -22131,7 +22139,8 @@
         "tpp_lnp": null,
         "tpp_alp": null,
         "primaryOnly": true,
-        "sourceNote": "Only Labor and the Coalition are recorded for this poll (together 93%); the other 7% (minor parties and any undecided) is not recorded in the source this row comes from."
+        "sourceNote": "Only Labor and the Coalition are recorded for this poll (together 93%); the other 7% (minor parties and any undecided) is not recorded in the source this row comes from.",
+        "url": "https://www.newspapers.com/image/828721391/"
       },
       {
         "date": "1984-11-29",
@@ -28617,7 +28626,8 @@
         "onp": null,
         "oth": 18,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "url": "https://trove.nla.gov.au/newspaper/article/137176435"
       },
       {
         "date": "1992-08-15",
@@ -30495,7 +30505,8 @@
         "onp": null,
         "oth": 12,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "url": "https://trove.nla.gov.au/newspaper/article/127526534"
       },
       {
         "date": "1993-11-13",
