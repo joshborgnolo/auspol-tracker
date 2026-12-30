@@ -6385,6 +6385,11 @@
      "alp": 52,
      "lnp": 39,
      "dem": 3
+    },
+    "1980|vote|Spectrum|1983-02-27": {
+     "alp": 49,
+     "lnp": 39,
+     "dem": 4
     }
    }
   },
@@ -8070,6 +8075,621 @@
     "2010|vote|Morgan|2011-03-20": {
      "alp": 39.5,
      "lnp": 40
+    }
+   }
+  },
+  {
+   "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F190DC75301B70A88",
+   "publisher": "The Guardian",
+   "read": "the saved article names the pollster and prints both first-preference figures; matched on those and its date of publication",
+   "polls": {
+    "2013|vote|Essential|2016-06-30": {
+     "alp": 34.5,
+     "lnp": 42.5
+    }
+   }
+  },
+  {
+   "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F190DC6DD82988D00",
+   "publisher": "The Guardian",
+   "read": "the saved article names the pollster and prints both first-preference figures; matched on those and its date of publication",
+   "polls": {
+    "2013|vote|Essential|2016-04-24": {
+     "alp": 39,
+     "lnp": 40
+    }
+   }
+  },
+  {
+   "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F13C54473DB765D70",
+   "publisher": "Asia Pulse",
+   "read": "the saved article names the pollster and prints both first-preference figures; matched on those and its date of publication",
+   "polls": {
+    "2010|vote|Essential|2012-01-15": {
+     "alp": 35,
+     "lnp": 48
+    }
+   }
+  },
+  {
+   "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCA7E46D585278",
+   "publisher": "SMH",
+   "read": "the saved article names the pollster and prints both first-preference figures; matched on those and its date of publication",
+   "polls": {
+    "1993|vote|AGB McNair|1995-09-23": {
+     "alp": 37,
+     "lnp": 46
+    }
+   }
+  },
+  {
+   "url": "https://nla.gov.au/nla.news-page13920314",
+   "publisher": "The Canberra Times",
+   "read": "the saved article names the pollster and prints both first-preference figures; matched on those and its date of publication",
+   "polls": {
+    "1977|vote|McNair Anderson|1980-10-17": {
+     "alp": 49,
+     "lnp": 43
+    }
+   }
+  },
+  {
+   "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC0A2613DBF430",
+   "publisher": "The Age",
+   "read": "the saved article names the pollster and prints both first-preference figures; matched on those and its date of publication",
+   "polls": {
+    "1993|vote|AGB McNair|1996-01-28": {
+     "alp": 36,
+     "lnp": 50
+    }
+   }
+  },
+  {
+   "url": "https://trove.nla.gov.au/newspaper/article/126947104",
+   "publisher": "The Canberra Times",
+   "read": "the saved article names the pollster and prints both first-preference figures; matched on those and its date of publication",
+   "polls": {
+    "1990|vote|Morgan|1992-09-26": {
+     "alp": 39,
+     "lnp": 44
+    }
+   }
+  },
+  {
+   "url": "https://trove.nla.gov.au/newspaper/article/132380481",
+   "publisher": "The Canberra Times",
+   "read": "the saved article names the pollster and prints both first-preference figures; matched on those and its date of publication",
+   "polls": {
+    "1990|vote|Morgan|1992-05-09": {
+     "alp": 37,
+     "lnp": 43
+    }
+   }
+  },
+  {
+   "url": "https://trove.nla.gov.au/newspaper/article/120873568",
+   "publisher": "The Canberra Times",
+   "read": "the saved article names the pollster and prints both first-preference figures; matched on those and its date of publication",
+   "polls": {
+    "1987|vote|Morgan|1990-01-13": {
+     "alp": 44,
+     "lnp": 43
+    }
+   }
+  },
+  {
+   "url": "https://trove.nla.gov.au/newspaper/article/282060403",
+   "publisher": "Hanho Times",
+   "read": "the saved article names the pollster and prints both first-preference figures; matched on those and its date of publication",
+   "polls": {
+    "1990|vote|Saulwick|1991-08-15": {
+     "alp": 34,
+     "lnp": 45
+    }
+   }
+  },
+  {
+   "url": "https://trove.nla.gov.au/newspaper/article/110754297",
+   "publisher": "The Canberra Times",
+   "read": "the saved article names the pollster and prints both first-preference figures; matched on those and its date of publication",
+   "polls": {
+    "1972|vote|McNair Anderson|1973-10-15": {
+     "alp": 42,
+     "lnp": 49
+    }
+   }
+  },
+  {
+   "url": "https://trove.nla.gov.au/newspaper/article/127200651",
+   "publisher": "The Canberra Times",
+   "read": "the saved article names the pollster and prints both first-preference figures; matched on those and its date of publication",
+   "polls": {
+    "1990|vote|AGB McNair|1993-03-06": {
+     "alp": 46,
+     "lnp": 46
+    }
+   }
+  },
+  {
+   "url": "https://trove.nla.gov.au/newspaper/article/46767447",
+   "publisher": "The West Australian",
+   "read": "the saved article names the pollster and prints both first-preference figures; matched on those and its date of publication",
+   "polls": {
+    "1940|vote|Morgan|1943-08-20": {
+     "alp": 45,
+     "lnp": 38
+    }
+   }
+  },
+  {
+   "url": "https://trove.nla.gov.au/newspaper/article/279784921",
+   "publisher": "The Sun News-Pictorial",
+   "read": "the saved article names the pollster and prints both first-preference figures; matched on those and its date of publication",
+   "polls": {
+    "1951|vote|Morgan|1954-05-01": {
+     "alp": 50,
+     "lnp": 49
+    }
+   }
+  },
+  {
+   "url": "https://trove.nla.gov.au/newspaper/article/118191748",
+   "publisher": "The Canberra Times",
+   "read": "the saved article names the pollster and prints both first-preference figures; matched on those and its date of publication",
+   "polls": {
+    "1993|vote|Morgan|1994-07-09": {
+     "alp": 41,
+     "lnp": 46.5
+    }
+   }
+  },
+  {
+   "url": "https://trove.nla.gov.au/newspaper/article/126986330",
+   "publisher": "The Canberra Times",
+   "read": "the saved article names the pollster and prints both first-preference figures; matched on those and its date of publication",
+   "polls": {
+    "1993|vote|Morgan|1993-04-24": {
+     "alp": 48,
+     "lnp": 41
+    }
+   }
+  },
+  {
+   "url": "https://trove.nla.gov.au/newspaper/article/122269775",
+   "publisher": "The Canberra Times",
+   "read": "the saved article names the pollster and prints both first-preference figures; matched on those and its date of publication",
+   "polls": {
+    "1987|vote|Morgan|1989-06-03": {
+     "alp": 40,
+     "lnp": 43
+    }
+   }
+  },
+  {
+   "url": "https://trove.nla.gov.au/newspaper/article/122362692",
+   "publisher": "The Canberra Times",
+   "read": "the saved article names the pollster and prints both first-preference figures; matched on those and its date of publication",
+   "polls": {
+    "1990|vote|Morgan|1991-05-04": {
+     "alp": 32,
+     "lnp": 49
+    }
+   }
+  },
+  {
+   "url": "https://trove.nla.gov.au/newspaper/article/266245812",
+   "publisher": "The Daily News",
+   "read": "the saved article names the pollster and prints both first-preference figures; matched on those and its date of publication",
+   "polls": {
+    "1951|vote|Morgan|1954-05-01": {
+     "alp": 50,
+     "lnp": 49
+    }
+   }
+  },
+  {
+   "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1574361BCD06EE30",
+   "publisher": "The Australian",
+   "read": "the saved article names the pollster and prints both first-preference figures; matched on those and its date of publication",
+   "polls": {
+    "2013|vote|Ipsos|2015-08-15": {
+     "alp": 36,
+     "lnp": 38
+    }
+   }
+  },
+  {
+   "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F166D7DDEF8D20540",
+   "publisher": "SMH",
+   "read": "the saved article names the pollster and prints both first-preference figures; matched on those and its date of publication",
+   "polls": {
+    "2016|vote|Ipsos|2017-09-09": {
+     "alp": 34,
+     "lnp": 35
+    }
+   }
+  },
+  {
+   "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1A0080224294ACD0",
+   "publisher": "The Conversation",
+   "read": "the saved article names the pollster and prints both first-preference figures; matched on those and its date of publication",
+   "polls": {
+    "2022|vote|Freshwater Strategy|2025-04-16": {
+     "alp": 32,
+     "lnp": 39
+    }
+   }
+  },
+  {
+   "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1829CB057016FD48",
+   "publisher": "AAP",
+   "read": "the saved article names the pollster and prints both first-preference figures; matched on those and its date of publication",
+   "polls": {
+    "2010|vote|Morgan|2013-08-29": {
+     "alp": 30.5,
+     "lnp": 44
+    }
+   }
+  },
+  {
+   "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F18288809CDF8D3F8",
+   "publisher": "The Conversation",
+   "read": "the saved article names the pollster and prints both first-preference figures; matched on those and its date of publication",
+   "polls": {
+    "2019|vote|Newspoll-YouGov|2021-05-16": {
+     "alp": 36,
+     "lnp": 41
+    }
+   }
+  },
+  {
+   "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1A01513792E1C938",
+   "publisher": "The Conversation",
+   "read": "the saved article names the pollster and prints both first-preference figures; matched on those and its date of publication",
+   "polls": {
+    "2022|vote|Newspoll|2025-04-17": {
+     "alp": 34,
+     "lnp": 35
+    }
+   }
+  },
+  {
+   "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F148209FE998F1B28",
+   "publisher": "The Australian",
+   "read": "the saved article names the pollster and prints both first-preference figures; matched on those and its date of publication",
+   "polls": {
+    "2010|vote|Newspoll|2013-08-11": {
+     "alp": 35,
+     "lnp": 46
+    }
+   }
+  },
+  {
+   "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1315B65E688DA720",
+   "publisher": "The Australian",
+   "read": "the saved article names the pollster and prints both first-preference figures; matched on those and its date of publication",
+   "polls": {
+    "2007|vote|Newspoll|2010-08-01": {
+     "alp": 37,
+     "lnp": 44
+    }
+   }
+  },
+  {
+   "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F15F5D1F28B4D43C8",
+   "publisher": "The Australian",
+   "read": "the saved article names the pollster and prints both first-preference figures; matched on those and its date of publication",
+   "polls": {
+    "2016|vote|Newspoll|2016-09-11": {
+     "alp": 36,
+     "lnp": 41
+    }
+   }
+  },
+  {
+   "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1851FBC036466CA8",
+   "publisher": "The Australian",
+   "read": "the saved article names the pollster and prints both first-preference figures; matched on those and its date of publication",
+   "polls": {
+    "2019|vote|Newspoll-YouGov|2021-09-18": {
+     "alp": 38,
+     "lnp": 37
+    }
+   }
+  },
+  {
+   "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F17EA2F35B299F6D8",
+   "publisher": "The Australian",
+   "read": "the saved article names the pollster and prints both first-preference figures; matched on those and its date of publication",
+   "polls": {
+    "2019|vote|Newspoll-YouGov|2020-11-07": {
+     "alp": 34,
+     "lnp": 43
+    }
+   }
+  },
+  {
+   "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F19A0828926C02E68",
+   "publisher": "The Australian",
+   "read": "the saved article names the pollster and prints both first-preference figures; matched on those and its date of publication",
+   "polls": {
+    "2022|vote|Newspoll|2024-06-28": {
+     "alp": 32,
+     "lnp": 36
+    }
+   }
+  },
+  {
+   "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F165D4F5108411150",
+   "publisher": "The Australian",
+   "read": "the saved article names the pollster and prints both first-preference figures; matched on those and its date of publication",
+   "polls": {
+    "2016|vote|Newspoll|2017-07-23": {
+     "alp": 37,
+     "lnp": 36
+    }
+   }
+  },
+  {
+   "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F157B33F169AFD060",
+   "publisher": "The Australian",
+   "read": "the saved article names the pollster and prints both first-preference figures; matched on those and its date of publication",
+   "polls": {
+    "2013|vote|Newspoll|2015-09-06": {
+     "alp": 39,
+     "lnp": 39
+    }
+   }
+  },
+  {
+   "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F13901AFB49A0F358",
+   "publisher": "The Australian",
+   "read": "the saved article names the pollster and prints both first-preference figures; matched on those and its date of publication",
+   "polls": {
+    "2010|vote|Newspoll|2011-08-07": {
+     "alp": 29,
+     "lnp": 47
+    }
+   }
+  },
+  {
+   "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1827F8801B4A6B70",
+   "publisher": "AAP",
+   "read": "the saved article names the pollster and prints both first-preference figures; matched on those and its date of publication",
+   "polls": {
+    "2016|vote|Newspoll|2017-05-14": {
+     "alp": 36,
+     "lnp": 36
+    }
+   }
+  },
+  {
+   "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F190E58136911E2B0",
+   "publisher": "The Guardian",
+   "read": "the saved article names the pollster and prints both first-preference figures; matched on those and its date of publication",
+   "polls": {
+    "2016|vote|Newspoll|2017-03-19": {
+     "alp": 35,
+     "lnp": 37
+    }
+   }
+  },
+  {
+   "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F15160448C5E71008",
+   "publisher": "The Australian",
+   "read": "the saved article names the pollster and prints both first-preference figures; matched on those and its date of publication",
+   "polls": {
+    "2013|vote|Newspoll|2014-11-02": {
+     "alp": 36,
+     "lnp": 38
+    }
+   }
+  },
+  {
+   "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F13822AC3F24E7E88",
+   "publisher": "The Australian",
+   "read": "the saved article names the pollster and prints both first-preference figures; matched on those and its date of publication",
+   "polls": {
+    "2010|vote|Newspoll|2011-06-26": {
+     "alp": 30,
+     "lnp": 46
+    }
+   }
+  },
+  {
+   "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1911790DE970BFD8",
+   "publisher": "The Australian",
+   "read": "the saved article names the pollster and prints both first-preference figures; matched on those and its date of publication",
+   "polls": {
+    "2022|vote|Newspoll|2023-04-22": {
+     "alp": 38,
+     "lnp": 33
+    }
+   }
+  },
+  {
+   "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1638659D2E688610",
+   "publisher": "The Australian",
+   "read": "the saved article names the pollster and prints both first-preference figures; matched on those and its date of publication",
+   "polls": {
+    "2016|vote|Newspoll|2017-04-02": {
+     "alp": 36,
+     "lnp": 36
+    }
+   }
+  },
+  {
+   "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F183D37C541F868E8",
+   "publisher": "The Australian",
+   "read": "the saved article names the pollster and prints both first-preference figures; matched on those and its date of publication",
+   "polls": {
+    "2019|vote|Newspoll-YouGov|2021-07-17": {
+     "alp": 39,
+     "lnp": 39
+    }
+   }
+  },
+  {
+   "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1A05472FB2408850",
+   "publisher": "The Conversation",
+   "read": "the saved article names the pollster and prints both first-preference figures; matched on those and its date of publication",
+   "polls": {
+    "2022|vote|Newspoll|2025-05-01": {
+     "alp": 33,
+     "lnp": 34
+    }
+   }
+  },
+  {
+   "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F18646AE04E392CA0",
+   "publisher": "The Australian",
+   "read": "the saved article names the pollster and prints both first-preference figures; matched on those and its date of publication",
+   "polls": {
+    "2019|vote|Newspoll-YouGov|2021-11-13": {
+     "alp": 38,
+     "lnp": 37
+    }
+   }
+  },
+  {
+   "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F105A55E2A70847BE",
+   "publisher": "The Age",
+   "read": "the saved article names the pollster and prints both first-preference figures; matched on those and its date of publication",
+   "polls": {
+    "2001|vote|ACNielsen|2004-10-07": {
+     "alp": 37,
+     "lnp": 49
+    }
+   }
+  },
+  {
+   "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F130E926F75549680",
+   "publisher": "The Australian",
+   "read": "the saved article names the pollster and prints both first-preference figures; matched on those and its date of publication",
+   "polls": {
+    "2007|vote|Galaxy|2010-07-11": {
+     "alp": 39,
+     "lnp": 42
+    }
+   }
+  },
+  {
+   "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1533EC872E737AC0",
+   "publisher": "Sunday Territorian",
+   "read": "the saved article names the pollster and prints the Coalition's first-preference figure; matched on that and its date of publication",
+   "polls": {
+    "2013|vote|Galaxy|2015-01-30": {
+     "lnp": 36
+    }
+   }
+  },
+  {
+   "url": "https://nla.gov.au/nla.obj-1607493706",
+   "publisher": "The Bulletin",
+   "read": "the Morgan Gallup report in the National Library's scan; matched on its printed fieldwork dates and both first-preference figures",
+   "polls": {
+    "1983|vote|Morgan|1984-01-28": {
+     "alp": 57,
+     "lnp": 37
+    }
+   }
+  },
+  {
+   "url": "https://nla.gov.au/nla.obj-1607651494",
+   "publisher": "The Bulletin",
+   "read": "the Morgan Gallup report in the National Library's scan; matched on its printed fieldwork dates and both first-preference figures",
+   "polls": {
+    "1983|vote|Morgan|1984-02-25": {
+     "alp": 54,
+     "lnp": 40
+    }
+   }
+  },
+  {
+   "url": "https://nla.gov.au/nla.obj-1609561921",
+   "publisher": "The Bulletin",
+   "read": "the Morgan Gallup report in the National Library's scan; matched on its printed fieldwork dates and both first-preference figures",
+   "polls": {
+    "1983|vote|Morgan|1984-06-02": {
+     "alp": 50,
+     "lnp": 42
+    }
+   }
+  },
+  {
+   "url": "https://nla.gov.au/nla.obj-1639399418",
+   "publisher": "The Bulletin",
+   "read": "the Morgan Gallup report in the National Library's scan; matched on its printed fieldwork dates and both first-preference figures",
+   "polls": {
+    "1983|vote|Morgan|1984-06-16": {
+     "alp": 53,
+     "lnp": 40
+    }
+   }
+  },
+  {
+   "url": "https://nla.gov.au/nla.obj-1706886480",
+   "publisher": "The Bulletin",
+   "read": "the Morgan Gallup report in the National Library's scan; matched on its printed fieldwork dates and both first-preference figures",
+   "polls": {
+    "1983|vote|Morgan|1984-08-11": {
+     "alp": 51,
+     "lnp": 42
+    }
+   }
+  },
+  {
+   "url": "https://nla.gov.au/nla.obj-1707151690",
+   "publisher": "The Bulletin",
+   "read": "the Morgan Gallup report in the National Library's scan; matched on its printed fieldwork dates and both first-preference figures",
+   "polls": {
+    "1983|vote|Morgan|1984-09-08": {
+     "alp": 50,
+     "lnp": 41
+    }
+   }
+  },
+  {
+   "url": "https://nla.gov.au/nla.obj-1707274696",
+   "publisher": "The Bulletin",
+   "read": "the Morgan Gallup report in the National Library's scan; matched on its printed fieldwork dates and both first-preference figures",
+   "polls": {
+    "1983|vote|Morgan|1984-09-23": {
+     "alp": 50,
+     "lnp": 42
+    }
+   }
+  },
+  {
+   "url": "https://nla.gov.au/nla.obj-1707605098",
+   "publisher": "The Bulletin",
+   "read": "the Morgan Gallup report in the National Library's scan; matched on its printed fieldwork dates and both first-preference figures",
+   "polls": {
+    "1983|vote|Morgan|1984-09-30": {
+     "alp": 55,
+     "lnp": 37
+    }
+   }
+  },
+  {
+   "url": "https://nla.gov.au/nla.obj-1707857899",
+   "publisher": "The Bulletin",
+   "read": "the Morgan Gallup report in the National Library's scan; matched on its printed fieldwork dates and both first-preference figures",
+   "polls": {
+    "1983|vote|Morgan|1984-10-14": {
+     "alp": 50,
+     "lnp": 40
+    }
+   }
+  },
+  {
+   "url": "https://nla.gov.au/nla.obj-1712981228",
+   "publisher": "The Bulletin",
+   "read": "the Morgan Gallup report in the National Library's scan; matched on its printed fieldwork dates and both first-preference figures",
+   "polls": {
+    "1983|vote|Morgan|1984-10-28": {
+     "alp": 53,
+     "lnp": 37
     }
    }
   }

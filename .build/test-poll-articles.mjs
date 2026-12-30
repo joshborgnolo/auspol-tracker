@@ -1,11 +1,12 @@
-/* test-poll-articles.mjs – the saved newspaper pages stay out of the published site
-   (.build/poll-articles/README.md): none is filed where the deploy would ship it, each
-   has an address or a stated gap, and the public few are exactly those a page links to. */
+/* test-poll-articles.mjs – the saved newspaper pages (.build/poll-articles/README.md):
+   none is filed where the deploy would ship it by accident, each has an address or a stated
+   gap, every original article is published once, and each published one is linked. */
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
-import { ARTICLES, PUBLIC_DIR, SCAN, SITE, articleAddresses, articleFiles, articleLink, newsBankReceipt, parsePublic, publicArticles } from "./poll-articles.mjs";
+import { ARTICLES, PUBLIC_DIR, SCAN, SITE, articleAddresses, articleFiles, articleLink, newsBankReceipt, parsePublic, publicArticles, unpublishedOriginals, WEB_COPIES, withCopies } from "./poll-articles.mjs";
+import { savedArticlesCsv } from "./article-names.mjs";
 import { NOT_SITE } from "./asset-refs.mjs";
 import { SHIPS } from "./stage-site.mjs";
 
@@ -27,6 +28,11 @@ for (const { name, why } of parsePublic(fs.readFileSync(path.join(ROOT, ARTICLES
   assert.ok(/^[A-Za-z0-9_.-]+$/.test(name), `public.txt: ${name} makes a plain address`);
 }
 
+const again = "run node .build/imports/publish-article-scans.mjs --apply";
+assert.deepEqual(unpublishedOriginals(), [], `every original article is published: ${again}`);
+assert.equal(fs.readFileSync(path.join(ROOT, "data/saved-articles.csv"), "utf8"), savedArticlesCsv(), `the downloads page lists the articles as they are: ${again}`);
+for (const n of fs.readdirSync(path.join(ROOT, WEB_COPIES))) assert.ok(open.has(n), `${WEB_COPIES}/${n} is a lighter copy of a published article`);
+
 /* what the published text links to */
 const linked = new Set(), bad = [];
 for (const f of site) {
@@ -41,11 +47,13 @@ for (const f of site) {
 assert.deepEqual([...new Set(bad)].slice(0, 20), [], "no page or data file links to a scan the site doesn't publish");
 assert.deepEqual([...open].filter((n) => !linked.has(n)), [], "public.txt holds only scans that something published links to");
 
-/* the address a page is given */
-const shut = scans.find((n) => addresses[n] && !open.has(n)), shown = [...open][0];
+/* the address a page is given; a second copy, or a file we made ourselves, keeps the article's own */
+const shut = scans.find((n) => addresses[n] && !open.has(n)), shown = [...open][0], free = [...open].find((n) => n.endsWith(".pdf") && addresses[n] && articleLink(n) === addresses[n]);
 assert.equal(articleLink(`data/${shut}`), addresses[shut]);
 assert.equal(articleLink(files.get(shown)), `${SITE}${PUBLIC_DIR}/${shown}`);
+assert.equal(articleLink(files.get(free)), addresses[free], "an article published beside its address keeps that address");
+assert.deepEqual(withCopies([{ url: addresses[free] }]).map((s) => s.url), [addresses[free], `${SITE}${PUBLIC_DIR}/${free}`], "and our copy goes beside it");
 assert.equal(articleLink("Never_saved.pdf"), null);
 assert.equal(articleLink("data/acnielsen/ACNielsenPoll2010.pdf"), `${SITE}data/acnielsen/ACNielsenPoll2010.pdf`);
 assert.ok(files.has(path.basename(newsBankReceipt("news/11BCF379362E9330"))));
-console.log(`PASS: poll articles – ${scans.length} scans kept off the site, ${open.size} public because nothing else can be opened`);
+console.log(`PASS: poll articles – ${scans.length} files saved, ${open.size} published`);

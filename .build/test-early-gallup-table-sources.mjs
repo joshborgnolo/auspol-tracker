@@ -18,7 +18,9 @@ for (const w of GALLUP_EVIDENCE.waves) {
   for (const key of ["alp", "lnp", "oth"]) assert.equal(canonical[key], w[key], `${w.id}: evidence enrichment leaves ${key} unchanged`);
   const enriched = earlyGallupTableSource(w.cycle, w.firm, w.date);
   assert.equal(enriched.published, GALLUP_EVIDENCE.sources[w.source].published);
-  assert.deepEqual(enriched.sources.map((s) => s.url), [GALLUP_EVIDENCE.sources[w.source].articleUrl,
+  const copy = /^https:\/\/auspoltracker\.com\/poll-articles\/[^/]+\.pdf$/;
+  assert.ok(enriched.sources.filter((s) => copy.test(s.url)).length <= 1, `${w.id}: one copy of ours`);
+  assert.deepEqual(enriched.sources.map((s) => s.url).filter((u) => !copy.test(u)), [GALLUP_EVIDENCE.sources[w.source].articleUrl,
     ...(w.graph ? [`https://auspoltracker.com/poll-articles/APOP-Gallup-${w.graph}-graph.png`] : []), ...(w.also || []).map((id) => `https://trove.nla.gov.au/newspaper/article/${id}`)]);
   if (w.graph) assert.equal(fs.readFileSync(`${GALLUP_DOWNLOAD_DIR}/APOP-Gallup-${w.graph}-graph.png`).subarray(1, 4).toString(), "PNG", `${w.id}: the graph its figures are printed on is on file`);
   assert(enriched.sourceNote.includes(`Evidence: ${GALLUP_EVIDENCE.sources[w.source].title}`));

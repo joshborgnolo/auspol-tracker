@@ -5,11 +5,12 @@
      node .build/stage-site.mjs <dir> --dry-run    say what it would drop
 
    By 25 Dec 2026 newspaper scans had carried the published set to 914 MB of the
-   deploy's 900. They now live in .build/poll-articles/, which never ships, and
+   deploy's 900. They now live in .build/poll-articles/, which never ships whole, and
    this step does four things:
 
-     1. copies in the few scans that are a reader's only source, the ones named in
-        .build/poll-articles/public.txt, as /poll-articles/<file name>;
+     1. copies in the original articles, the ones named in
+        .build/poll-articles/public.txt, as /poll-articles/<file name>: the lighter
+        copy in .build/poll-articles-web/ where a heavy page scan has one;
      2. drops any other scan: a PDF or picture outside the folders in SHIPS is a
         scan filed in the wrong place, and is never published by accident;
      3. drops the receipts and notes under data/historical-polls/ that no published
@@ -26,7 +27,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { ARTICLES, PUBLIC_DIR, SCAN, parsePublic } from "./poll-articles.mjs";
+import { ARTICLES, PUBLIC_DIR, SCAN, WEB_COPIES, parsePublic } from "./poll-articles.mjs";
 
 export const EVIDENCE = /^data\/historical-polls\/.+$/;
 /* the only places a PDF or picture ships from */
@@ -66,14 +67,17 @@ export function mentions(dir, files) {
   return { names, links };
 }
 
-/* the scans that are a reader's only source, from .build into the stage */
+/* the published articles, from .build into the stage */
 export function addPublicArticles(dir, source) {
   const home = path.join(source, ARTICLES), names = parsePublic(fs.readFileSync(path.join(home, "public.txt"), "utf8")).map((r) => r.name);
   const held = new Map(listFiles(home).map((f) => [path.posix.basename(f), path.join(home, f)]));
   const lost = names.filter((n) => !held.has(n));
   if (lost.length) throw new Error(`${ARTICLES}/public.txt names ${lost.length} files that aren't in its folders: ${lost.slice(0, 5).join(", ")}`);
   fs.mkdirSync(path.join(dir, PUBLIC_DIR), { recursive: true });
-  for (const n of names) fs.copyFileSync(held.get(n), path.join(dir, PUBLIC_DIR, n));
+  for (const n of names) {
+    const light = path.join(source, WEB_COPIES, n);
+    fs.copyFileSync(fs.existsSync(light) ? light : held.get(n), path.join(dir, PUBLIC_DIR, n));
+  }
   return names;
 }
 
@@ -109,7 +113,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const mb = (rows) => (rows.reduce((s, r) => s + r.bytes, 0) / 1048576).toFixed(0) + " MB";
   if (!dry) {
     const added = addPublicArticles(dir, source);
-    console.log(`added ${added.length} saved articles that are a reader's only source (${mb(added.map((n) => ({ bytes: fs.statSync(path.join(dir, PUBLIC_DIR, n)).size })))})`);
+    console.log(`added ${added.length} saved articles (${mb(added.map((n) => ({ bytes: fs.statSync(path.join(dir, PUBLIC_DIR, n)).size })))})`);
   }
   const { unlinked, strays, twins } = plan(dir);
   if (!dry) for (const { f } of [...unlinked, ...strays, ...twins]) if (fs.existsSync(path.join(dir, f))) fs.unlinkSync(path.join(dir, f));

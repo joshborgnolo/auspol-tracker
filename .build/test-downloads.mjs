@@ -66,7 +66,7 @@ const expectedNames = {
 };
 for (const [key, name] of Object.entries(expectedNames)) assert.equal(FILES[key].name, name, `${key} uses its underscore filename`);
 const displayed = [...source.matchAll(/class="fl">([^<]+)</g)].map((m) => m[1]);
-assert.equal(displayed.length, 26, "six poll files, nineteen archive files and the archives' zip show their filenames");
+assert.equal(displayed.length, 27, "six poll files, twenty archive files and the archives' zip show their filenames");
 for (const name of displayed) assert.ok(!name.includes("-"), `displayed filename uses underscores: ${name}`);
 const direct = [...source.matchAll(/<a class="row" href="([^"]+)" download="([^"]+)">.*?class="fl">([^<]+)</g)];
 assert.equal(direct.length, 19, "every archive file has its own link");

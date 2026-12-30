@@ -4,7 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { applyHistoricalPublicationDates } from "../historical-publication-dates.mjs";
 import { earlyGallupTableSource } from "../early-gallup-table-sources.mjs";
-import { publicCopy } from "../poll-articles.mjs";
+import { copiesOf, publicCopy, withCopies } from "../poll-articles.mjs";
 import { laterVotingSource } from "../later-voting-sources.mjs";
 import { laterLeadershipSource } from "../later-leadership-sources.mjs";
 import { gapGallupSource } from "../gap-gallup-sources.mjs";
@@ -575,6 +575,22 @@ if (!JUR) {
     for (const sets of Object.values(demographics?.sets || {})) for (const { dots = [] } of Object.values(sets)) for (const dot of dots) {
       const [page] = sourcesFor(term, "dem", dot[2], dot[0]);
       if (page && dot[15] && !dot[15].source) dot[15].source = page.url;
+    }
+    // our copy of each saved article, after the address it stands for (poll-articles/README.md)
+    const direction = cycleSource[term].direction || [];
+    for (const r of [...polls, ...approval, ...direction]) {
+      const cited = [...[r.url, r.releaseUrl].filter((u) => u && copiesOf(u).length && !(r.sources || []).some((x) => x.url === u)).map((url) => ({ url, label: "Source report" })), ...(r.sources || [])];
+      const all = withCopies(cited);
+      if (all.length > cited.length) r.sources = all;
+    }
+    issues.forEach((w, i) => {
+      const links = w.links || [], more = links.flatMap((l) => (l.href ? copiesOf(l.href) : [])).filter((c) => !links.some((l) => l.href === c.url));
+      if (more.length) issues[i] = { ...w, links: [...links, ...more.map(({ url }) => ({ k: "release", href: url }))] };
+    });
+    for (const sets of Object.values(demographics?.sets || {})) for (const { dots = [] } of Object.values(sets)) for (const dot of dots) {
+      const info = dot[15], cited = info?.sources?.length ? info.sources : info?.source && /^https:/.test(info.source) ? [{ label: "Source report", url: info.source }] : [];
+      const all = withCopies(cited);
+      if (all.length > cited.length) info.sources = all;
     }
   }
   let shown = 0;

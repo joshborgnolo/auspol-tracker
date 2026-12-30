@@ -3,6 +3,7 @@
    Both readings are worked out here, as published and with every final poll's primaries put
    through the previous election's flows, so the page only draws them. */
 import { pollsterLabel, GALLUP_NOTE } from "./poll-heading.mjs";
+import { copiesOf } from "../poll-articles.mjs";
 
 /* A final poll's row is named as the polls page names that poll (pollsterLabel), where that differs from the firm
    it is filed under. Roy Morgan's 1998 finals were two polls, by telephone on election day and face to face the
@@ -323,7 +324,11 @@ export function aggregate(D, year, result) {
 }
 
 const key = (s) => String(s).toLowerCase().replace(/[^a-z]/g, "");
-const cleanLink = (v) => typeof v === "string" && /^https?:\/\/\S+$/.test(v.trim()) ? v.trim() : null;
+const cleanLink = (v) => {
+  const at = typeof v === "string" && /^https?:\/\/\S+$/.test(v.trim()) ? v.trim() : null;
+  /* a newspaper page that needs an account to read opens our copy of it */
+  return at && /newspapers\.com|newsbank|proquest/.test(at) ? copiesOf(at)[0]?.url || at : at;
+};
 const FIELD_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 export function fieldworkOf({ fieldStart, fieldEnd } = {}) {
   const date = (iso) => Number(iso.slice(8)) + " " + FIELD_MONTHS[Number(iso.slice(5, 7)) - 1] + " " + iso.slice(0, 4);

@@ -5,7 +5,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseCsv } from "./build-trove-leadership.mjs";
-import { articleAddresses, articleFiles } from "./poll-articles.mjs";
+import { PUBLIC_DIR, SITE, articleAddresses, articleFiles, publicArticles } from "./poll-articles.mjs";
 import { linkKey } from "./shared/ledger-links.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -22,6 +22,7 @@ const PAPERS = {
   "mercury": "The Mercury", "herald": "The Herald", "sun": "The Sun", "sun news-pictorial": "The Sun News-Pictorial", "sunnewspictorial": "The Sun News-Pictorial",
   "west australian": "The West Australian", "westaustralian": "The West Australian", "daily news": "The Daily News", "dailynews": "The Daily News",
   "agepoll": "The Age", "sunday territorian": "Sunday Territorian", "sundayterritorian": "Sunday Territorian", "deutsche press-agentur": "DPA", "dpa": "DPA", "goulburn evening post": "Goulburn Evening Post", "goulburneveningpost": "Goulburn Evening Post", "papua new guinea post-courier": "Papua New Guinea Post-Courier",
+  "tribune": "Tribune", "asiapulse": "Asia Pulse", "illawarramercury": "Illawarra Mercury", "hanho times": "Hanho Times", "tharunka": "Tharunka", "snowy river mail": "Snowy River Mail",
   "queanbeyan age": "The Queanbeyan Age",
   "dubbo liberal and macquarie advocate": "The Dubbo Liberal", "roy morgan research centre": "Roy Morgan’s release",
 };
@@ -80,6 +81,7 @@ export function articleNames() {
   put("newspapers.com/image/123964839", "SMH", "1975-12-06", 5);
   put("trove:282085883", "Queanbeyan Age", "1973-08-22", 3);
   put(linkKey("https://nla.gov.au/nla.obj-1604878659"), "The Bulletin", "1983-03-15");
+  for (const [id, date] of [["1607493706", "1984-02-14"], ["1607651494", "1984-03-13"], ["1609561921", "1984-06-19"], ["1639399418", "1984-07-03"], ["1706886480", "1984-08-28"], ["1707151690", "1984-09-25"], ["1707274696", "1984-10-09"], ["1707605098", "1984-10-16"], ["1707857899", "1984-10-30"], ["1712981228", "1984-11-13"]]) put("nla:nla.obj-" + id, "The Bulletin", date);
   // The Sun-Herald's Gallup Poll reports of 1974–75
   for (const [at, date, page] of [["https://news.google.com/newspapers?id=HPljAAAAIBAJ&sjid=BeUDAAAAIBAJ&pg=544,3924040", "1974-04-14", 2], ["https://news.google.com/newspapers?id=sbEpAAAAIBAJ&sjid=KeUDAAAAIBAJ&pg=640,9627520", "1974-07-28", 25],
     ["https://news.google.com/newspapers?id=mfxjAAAAIBAJ&sjid=ZOYDAAAAIBAJ&pg=480,6364696", "1975-02-23", 2], ["https://news.google.com/newspapers?id=O_xjAAAAIBAJ&sjid=m-YDAAAAIBAJ&pg=736,4200570", "1975-03-16", 2],
@@ -87,6 +89,9 @@ export function articleNames() {
     put(linkKey(at), "The Sun-Herald", date, page);
   for (const [ref, paper, date] of [["11BCB6B68689DFB8", "SMH", "1992-03-24"], ["11BC46C283EB3450", "The Age", "1993-03-09"], ["11BC46B9637AB7C8", "The Age", "1993-03-13"]])
     put("newsbank:news/" + ref, paper, date);
+  put("trove:282060403", "Hanho Times", "1991-08-23"); put("trove:236920782", "Tribune", "1975-11-24", 1); put("trove:230420378", "Tharunka", "1979-05-21", 3); put("trove:283156854", "Snowy River Mail", "1946-08-21", 1);
+  // any other file of ours takes the name of the article it is a copy of
+  for (const [file, at] of Object.entries(addresses)) if (at && !index.has("ours:" + file) && index.has(linkKey(at))) index.set("ours:" + file, index.get(linkKey(at)));
   return index;
 }
 /* the names a set of addresses needs, by linkKey: what the polls page is sent beside a term's polls */
@@ -94,4 +99,13 @@ export function namesFor(hrefs) {
   const all = articleNames(), out = {};
   for (const h of hrefs) { const key = linkKey(h), a = all.get(key); if (a) out[key] = name(a); }
   return out;
+}
+/* data/saved-articles.csv, on the downloads page: every article we publish, with our copy and the address it stands for */
+export function savedArticlesCsv() {
+  const all = articleNames(), cell = (v) => (/[",\n]/.test(v) ? `"${v.replaceAll('"', '""')}"` : v);
+  const rows = [...publicArticles()].filter((file) => /\.pdf$/i.test(file)).map((file) => {
+    const a = all.get("ours:" + file) || {};
+    return [a.date || /\d{4}-\d\d-\d\d/.exec(file)?.[0] || "", a.paper || "", a.page || "", `${SITE}${PUBLIC_DIR}/${file}`, articleAddresses()[file] || ""];
+  }).sort((a, b) => ((a[0] || "9") + a[3] < (b[0] || "9") + b[3] ? -1 : 1));
+  return [["date", "publication", "page", "saved_copy", "original"], ...rows].map((r) => r.map((v) => cell(String(v))).join(",")).join("\n") + "\n";
 }

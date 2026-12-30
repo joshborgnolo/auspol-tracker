@@ -102,6 +102,11 @@ for (const [date, pm, opp, src = NOV75] of APPROVAL) {
   p.tpp_alp = r1(impliedEraAlp2pp(FLOW_ERAS["1980"], p)); p.tpp_lnp = r1(100 - p.tpp_alp);
   const had = rows.findIndex((x) => x.firm === p.firm && x.date === p.date);
   if (had >= 0) rows[had] = p; else { rows.push(p); log.push(`1983 Spectrum 2PP ${p.tpp_alp}`); }
+  // The Age's page prints the two before it as well, and the Herald of 4 March the poll of 27 February
+  for (const [date, sources] of [["1983-02-23", p.sources], ["1983-02-27", [{ label: "The Sydney Morning Herald, 4 March 1983, page 2", url: "https://auspoltracker.com/poll-articles/Polls_SMH_1983-03-04_page-2.pdf" }, ...p.sources]]]) {
+    const r = rows.find((x) => x.firm === "Spectrum" && x.date === date);
+    r.sources = [...(r.sources || []), ...sources.filter((q) => !(r.sources || []).some((y) => y.url === q.url))];
+  }
   rows.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : a.firm === "Election" ? 1 : b.firm === "Election" ? -1 : 0));
   const k = "1983|Spectrum", line = "[1983-03-02] The Age, 5 March 1983, page 14: the latest Spectrum poll, in that day's Australian, was taken on Wednesday night and had the ALP on 50 and the Government on 40. The Bulletin, 15 March 1983, prints it as a telephone survey of 2 March with ALP 52, L-NCP 42, Democrats 5, others 1; 50 and 40 come to that with about 4% undecided shared out. 2PP is implied last-election-flows (FLOW_ERAS[1980]).";
   if (!D.cyclePollBases[k].includes(line)) D.cyclePollBases[k] += ` ${line}`;

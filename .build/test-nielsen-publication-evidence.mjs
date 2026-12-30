@@ -164,7 +164,8 @@ for (const { firm, end, docref, receipt } of registeredSources.candidates) {
   assert(row.sources.some(source => source.url === ours), `${key}: our copy is linked`);
 }
 execFileSync(process.execPath, [".build/newtracker/gen-data.mjs"], { cwd: ROOT, encoding: "utf8", maxBuffer: 16 * 1024 * 1024 });
-const cycleAssets = fs.readdirSync(ROOT).filter(file => /^cycle-source\.1998\.[a-f0-9]+\.json$/.test(file));
+// an earlier build's file stays for a while beside the one the page names
+const page = fs.readFileSync(path.join(ROOT, "polls/index.html"), "utf8"), cycleAssets = fs.readdirSync(ROOT).filter(file => /^cycle-source\.1998\.[a-f0-9]+\.json$/.test(file) && page.includes(file));
 assert.equal(cycleAssets.length, 1, "full cycle-source generation emits the 1998 sidecar");
 const cycleAsset = read(cycleAssets[0]);
 for (const document of printSourceDocs) {

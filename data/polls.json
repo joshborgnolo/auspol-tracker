@@ -20579,7 +20579,13 @@
         "tpp_lnp": null,
         "tpp_alp": null,
         "primaryOnly": true,
-        "sourceNote": "The Age 5 Mar 1983 p14, 'What the polls show' (Spectrum, 23 Feb column): ALP 52, Lib/NP 39, Democrats 3, others 1, don't know 6 (undecided left out, as the 27 Feb row). Fieldwork date as printed in the column head; the table's other Spectrum column (27 Feb 49/39/4/1/7) is the 1983-02-27 row. Hosted page to follow (download queue in poll-leads.json)."
+        "sourceNote": "The Age 5 Mar 1983 p14, 'What the polls show' (Spectrum, 23 Feb column): ALP 52, Lib/NP 39, Democrats 3, others 1, don't know 6 (undecided left out, as the 27 Feb row). Fieldwork date as printed in the column head; the table's other Spectrum column (27 Feb 49/39/4/1/7) is the 1983-02-27 row.",
+        "sources": [
+          {
+            "label": "The Age, 5 March 1983, page 14",
+            "url": "https://www.newspapers.com/image/122129713/"
+          }
+        ]
       },
       {
         "date": "1983-02-27",
@@ -20635,7 +20641,17 @@
         "oth": 1,
         "tpp_lnp": 44.4,
         "tpp_alp": 55.6,
-        "tppEra": "1980"
+        "tppEra": "1980",
+        "sources": [
+          {
+            "label": "The Sydney Morning Herald, 4 March 1983, page 2",
+            "url": "https://auspoltracker.com/poll-articles/Polls_SMH_1983-03-04_page-2.pdf"
+          },
+          {
+            "label": "The Age, 5 March 1983, page 14",
+            "url": "https://www.newspapers.com/image/122129713/"
+          }
+        ]
       },
       {
         "date": "1983-02-28",

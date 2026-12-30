@@ -181,7 +181,7 @@ export function earlyGallupTableSource(cycle, firm, date) {
 export function gallupGraph(id) {
   return articleLink(`APOP-Gallup-${id}-graph.png`);
 }
-/* the article itself, or our copy where that is the only one a reader can open */
+/* the article itself; the build puts our copy beside it */
 export function gallupDownloadPdf(id) {
   return articleLink(`APOP-Gallup-${id}.pdf`) || `https://trove.nla.gov.au/newspaper/article/${id}`;
 }
