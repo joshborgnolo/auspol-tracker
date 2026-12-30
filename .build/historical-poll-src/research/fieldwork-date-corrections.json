@@ -29,6 +29,7 @@
     {"house":"Quadrant","was":"1991-12-22","start":"1991-12-20","end":"1991-12-21","evidence":"SMH, 23 December 1991: '1,234 voters in five capital cities, taken on Friday and Saturday'"},
     {"house":"Saulwick","was":"1974-08-15","start":"1974-08-03","end":"1974-08-04","evidence":"SMH, 17 August 1974: taken 'two weekends ago'"},
     {"house":"Saulwick","was":"1974-09-15","start":"1974-09-07","end":"1974-09-08","evidence":"The Age, 28 September 1974: 'three weekends ago, nine days before the Federal Budget'"},
-    {"house":"Saulwick","was":"1992-12-08","start":"1992-12-01","end":"1992-12-02","evidence":"SMH, 8 December 1992: December 1 and 2, sample 1,000"}
+    {"house":"Saulwick","was":"1992-12-08","start":"1992-12-01","end":"1992-12-02","evidence":"SMH, 8 December 1992: December 1 and 2, sample 1,000"},
+    {"house":"Saulwick","was":"1988-05-04","start":"1988-05-04","end":"1988-05-05","evidence":"The Age, 6 May 1988, About the poll: 4 and 5 May, 1,000 voters"}
   ]
 }

@@ -1644,3 +1644,10 @@ Saulwick_SMH_1993-03-01_page-1.pdf  # beside its own address: the publisher's ow
 ReachTEL_Age_2014-01-28_page-none.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
 ReachTEL_SMH_2014-05-05_page-none.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
 ReachTEL_WeekendAustralian_2017-05-13_page-none.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
+McNair-Anderson_SMH_1977-12-03_page-5.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
+Saulwick_Age_1986-05-05_page-6.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
+Saulwick_Age_1986-08-02_page-3.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
+Saulwick_Age_1986-10-04_page-3.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
+Saulwick_Age_1986-11-01_page-4.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
+Saulwick_Age_1988-05-06_page-4.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
+Spectrum_SMH_1983-02-19_page-6.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026

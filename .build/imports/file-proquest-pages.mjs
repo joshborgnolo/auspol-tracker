@@ -60,6 +60,13 @@ const PAGES = [
   {"file": "Saulwick_Age_1991-11-27_page-16.pdf", "dir": "Saulwick articles", "saved": "November_27,_1991_(Page_16_of_.pdf", "id": "2521848211", "paper": "The Age", "on": "27 November 1991", "page": 16, "firm": "Saulwick", "dates": ["1991-11-23"]},
   {"file": "Saulwick_SMH_1992-12-08_page-4.pdf", "dir": "Saulwick articles", "saved": "December_8,_1992_(Page_4_of_53.pdf", "id": "3174050620", "paper": "The Sydney Morning Herald", "on": "8 December 1992", "page": 4, "firm": "Saulwick", "dates": ["1992-12-02"]},
   {"file": "Saulwick_SMH_1993-03-01_page-1.pdf", "dir": "Saulwick articles", "saved": "March_1,_1993_(Page_1_of_98).pdf", "id": "2527686572", "paper": "The Sydney Morning Herald", "on": "1 March 1993", "page": 1, "firm": "Saulwick", "dates": ["1993-02-27"]},
+  {"file": "McNair-Anderson_SMH_1977-12-03_page-5.pdf", "dir": "McNair articles", "saved": "December_3,_1977_(Page_5).pdf", "id": "3389336570", "paper": "The Sydney Morning Herald", "on": "3 December 1977", "page": 5, "firm": "McNair Anderson", "dates": ["1977-11-27"]},
+  {"file": "Saulwick_Age_1986-05-05_page-6.pdf", "dir": "Saulwick articles", "saved": "May_5,_1986_(Page_6_of_40).pdf", "id": "2521165355", "paper": "The Age", "on": "5 May 1986", "page": 6, "firm": "Saulwick", "dates": ["1986-04-27"]},
+  {"file": "Saulwick_Age_1986-08-02_page-3.pdf", "dir": "Saulwick articles", "saved": "August_2,_1986_(Page_3_of_204).pdf", "id": "2521195700", "paper": "The Age", "on": "2 August 1986", "page": 3, "firm": "Saulwick", "dates": ["1986-07-27"]},
+  {"file": "Saulwick_Age_1986-10-04_page-3.pdf", "dir": "Saulwick articles", "saved": "October_4,_1986_(Page_3_of_230.pdf", "id": "2521243468", "paper": "The Age", "on": "4 October 1986", "page": 3, "firm": "Saulwick", "dates": ["1986-09-28"]},
+  {"file": "Saulwick_Age_1986-11-01_page-4.pdf", "dir": "Saulwick articles", "saved": "November_1,_1986_(Page_4_of_24.pdf", "id": "2521417082", "paper": "The Age", "on": "1 November 1986", "page": 4, "firm": "Saulwick", "dates": ["1986-10-26"]},
+  {"file": "Saulwick_Age_1988-05-06_page-4.pdf", "dir": "Saulwick articles", "saved": "May_6,_1988_(Page_4_of_113).pdf", "id": "2521269272", "paper": "The Age", "on": "6 May 1988", "page": 4, "firm": "Saulwick", "dates": ["1988-05-04"]},
+  {"file": "Spectrum_SMH_1983-02-19_page-6.pdf", "dir": "Spectrum articles", "saved": "February_19,_1983_(Page_6).pdf", "id": "3389405196", "paper": "The Sydney Morning Herald", "on": "19 February 1983", "page": 6, "firm": "Spectrum", "dates": ["1983-02-14", "1983-02-16"]},
 ];
 /* firm, the date on file, then what the page prints */
 const FACTS = [
@@ -95,6 +102,13 @@ const FACTS = [
   ["Saulwick", "1991-11-23", {"start": "1991-11-22", "end": "1991-11-23", "published": "1991-11-27", "evidence": "The Age, 27 November 1991: 22 and 23 November 1991"}],
   ["Saulwick", "1992-12-02", {"start": "1992-12-01", "end": "1992-12-02", "sample": 1000, "evidence": "SMH, 8 December 1992: December 1 and 2, sample 1,000"}],
   ["Saulwick", "1993-02-27", {"start": "1993-02-26", "end": "1993-02-27", "published": "1993-03-01", "evidence": "SMH, 1 March 1993: taken on Friday and Saturday"}],
+  ["McNair Anderson", "1977-11-27", {"end": "1977-11-27", "published": "1977-12-02", "evidence": "SMH, 3 December 1977: the Gallup Poll released yesterday"}],
+  ["Saulwick", "1986-04-27", {"start": "1986-04-19", "end": "1986-04-27", "published": "1986-05-05", "sample": 2000, "evidence": "The Age, 5 May 1986: 2,000 people, the last two weekends of April"}],
+  ["Saulwick", "1986-07-27", {"end": "1986-07-27", "published": "1986-08-02", "sample": 2000, "evidence": "The Age, 2 August 1986: 2,000 voters"}],
+  ["Saulwick", "1986-09-28", {"start": "1986-09-20", "end": "1986-09-28", "published": "1986-10-04", "sample": 2000, "evidence": "The Age, 4 October 1986: 2,000 voters, the last two weekends of September"}],
+  ["Saulwick", "1986-10-26", {"start": "1986-10-18", "end": "1986-10-26", "published": "1986-11-01", "sample": 2000, "evidence": "The Age, 1 November 1986: 2,000 voters, the last two weekends of October"}],
+  ["Saulwick", "1988-05-04", {"start": "1988-05-04", "end": "1988-05-05", "published": "1988-05-06", "sample": 1000, "evidence": "The Age, 6 May 1988, About the poll: 4 and 5 May, 1,000 voters"}],
+  ["Spectrum", "1983-02-16", {"end": "1983-02-16", "published": "1983-02-19", "sample": 1871, "evidence": "SMH, 19 February 1983: the Spectrum survey published in today's Weekend Australian"}],
 ];
 /* a leader-ratings row filed under its publication day, moved to its fieldwork end */
 const LEADERS = [
@@ -145,7 +159,7 @@ for (const [firm, was, f] of FACTS) {
   const k = `${term}|${firm}`;
   if (typeof D.cyclePollBases[k] === "string") D.cyclePollBases[k] = D.cyclePollBases[k].replaceAll(`[${old}]`, `[${end}]`);
   for (const w of WF.waves) if (w.house === firm && w.end === old) w.end = end;
-  const who = firm === "Saulwick" ? /Saulwick|Age Poll|Herald Survey/ : /McNair/;
+  const who = firm === "Saulwick" ? /Saulwick|Age Poll|Herald Survey/ : firm === "Spectrum" ? /Spectrum/ : /McNair/;
   for (const file of CSVS) csv[file] = csv[file].split("\n").map((l) => (l.startsWith(`${old},`) && who.test(l) ? end + l.slice(old.length).replace(",printed-month,", ",printed,") : l)).join("\n");
   const line = JSON.stringify({ house: firm, was: old, start: f.start, end, evidence: f.evidence });
   if (!fixes.includes(line)) fixes = fixes.replace(/\n {2}\]\n\}\s*$/, `,\n    ${line}\n  ]\n}\n`);
