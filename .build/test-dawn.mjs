@@ -621,6 +621,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   fs.copyFileSync(path.join(ROOT, "assets", "fonts", font), path.join(tmp, "assets", "fonts", font));
   fs.mkdirSync(path.join(tmp, "data"), { recursive: true });
   if (fs.existsSync(path.join(ROOT, "data", "np-report.md"))) fs.copyFileSync(path.join(ROOT, "data", "np-report.md"), path.join(tmp, "data", "np-report.md"));
+  fs.copyFileSync(path.join(ROOT, "data", "polls.json"), path.join(tmp, "data", "polls.json"));
   const generated = path.join(tmp, "generated");
   fs.mkdirSync(generated);
   for (const f of fs.readdirSync(A)) if (f !== "site-card.json" && fs.statSync(path.join(A, f)).isFile()) fs.symlinkSync(path.join(A, f), path.join(generated, f));
@@ -1803,6 +1804,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   for (const f of fs.readdirSync(path.join(ROOT, "assets", "fonts"))) if (f.startsWith("commissioner")) fs.writeFileSync(path.join(tmp, "assets", "fonts", f), "");
   fs.mkdirSync(path.join(tmp, "data"));
   fs.copyFileSync(path.join(ROOT, "data", "np-report.md"), path.join(tmp, "data", "np-report.md"));
+  fs.copyFileSync(path.join(ROOT, "data", "polls.json"), path.join(tmp, "data", "polls.json"));
   const built = fs.readFileSync(buildDawn({ root: tmp, assets: A }).leaders, "utf8");
   fs.rmSync(tmp, { recursive: true, force: true });
   ok(!/\{\{[A-Za-z:]+\}\}/.test(built), "every placeholder filled");
@@ -1868,6 +1870,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   for (const f of fs.readdirSync(path.join(ROOT, "assets", "fonts"))) if (f.startsWith("commissioner")) fs.writeFileSync(path.join(tmp, "assets", "fonts", f), "");
   fs.mkdirSync(path.join(tmp, "data"));
   fs.copyFileSync(path.join(ROOT, "data", "np-report.md"), path.join(tmp, "data", "np-report.md"));
+  fs.copyFileSync(path.join(ROOT, "data", "polls.json"), path.join(tmp, "data", "polls.json"));
   const built = fs.readFileSync(buildDawn({ root: tmp, assets: A }).mood, "utf8");
   fs.rmSync(tmp, { recursive: true, force: true });
   ok(!/\{\{[A-Za-z:]+\}\}/.test(built), "mood: every placeholder filled");
@@ -1983,6 +1986,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   for (const f of fs.readdirSync(path.join(ROOT, "assets", "fonts"))) if (f.startsWith("commissioner")) fs.writeFileSync(path.join(tmp, "assets", "fonts", f), "");
   fs.mkdirSync(path.join(tmp, "data"));
   fs.copyFileSync(path.join(ROOT, "data", "np-report.md"), path.join(tmp, "data", "np-report.md"));
+  fs.copyFileSync(path.join(ROOT, "data", "polls.json"), path.join(tmp, "data", "polls.json"));
   const built = fs.readFileSync(buildDawn({ root: tmp, assets: A }).cycles, "utf8");
   fs.rmSync(tmp, { recursive: true, force: true });
   ok(!/\{\{[A-Za-z:]+\}\}/.test(built), "cycles: every placeholder filled");
@@ -2043,6 +2047,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   for (const f of fs.readdirSync(path.join(ROOT, "assets", "fonts"))) if (f.startsWith("commissioner")) fs.writeFileSync(path.join(tmp, "assets", "fonts", f), "");
   fs.mkdirSync(path.join(tmp, "data"));
   fs.copyFileSync(path.join(ROOT, "data", "np-report.md"), path.join(tmp, "data", "np-report.md"));
+  fs.copyFileSync(path.join(ROOT, "data", "polls.json"), path.join(tmp, "data", "polls.json"));
   const built = fs.readFileSync(buildDawn({ root: tmp, assets: A }).disagree, "utf8");
   fs.rmSync(tmp, { recursive: true, force: true });
   ok(!/\{\{[A-Za-z:]+\}\}/.test(built), "disagreement: every placeholder filled");
@@ -2551,6 +2556,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   for (const f of fs.readdirSync(path.join(ROOT, "assets", "fonts"))) if (f.startsWith("commissioner")) fs.writeFileSync(path.join(tmp, "assets", "fonts", f), "");
   fs.mkdirSync(path.join(tmp, "data"));
   fs.copyFileSync(path.join(ROOT, "data", "np-report.md"), path.join(tmp, "data", "np-report.md"));
+  fs.copyFileSync(path.join(ROOT, "data", "polls.json"), path.join(tmp, "data", "polls.json"));
   const built = fs.readFileSync(buildDawn({ root: tmp, assets: A }).results, "utf8");
   fs.rmSync(tmp, { recursive: true, force: true });
   const nameFor = vm.runInNewContext(built.slice(built.indexOf("function pollsterName(r){"), built.indexOf("function primaryTable(){")) + ";pollsterName", { esc: (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]) });
@@ -2681,6 +2687,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   for (const f of fs.readdirSync(path.join(ROOT, "assets", "fonts"))) if (f.startsWith("commissioner")) fs.writeFileSync(path.join(tmp, "assets", "fonts", f), "");
   fs.mkdirSync(path.join(tmp, "data"));
   fs.copyFileSync(path.join(ROOT, "data", "np-report.md"), path.join(tmp, "data", "np-report.md"));
+  fs.copyFileSync(path.join(ROOT, "data", "polls.json"), path.join(tmp, "data", "polls.json"));
   const built = fs.readFileSync(buildDawn({ root: tmp, assets: A }).decided, "utf8");
   fs.rmSync(tmp, { recursive: true, force: true });
   ok(!/\{\{[A-Za-z:]+\}\}/.test(built), "decidedness: every placeholder filled");
@@ -2745,6 +2752,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   for (const f of fs.readdirSync(path.join(ROOT, "assets", "fonts"))) if (f.startsWith("commissioner")) fs.writeFileSync(path.join(tmp, "assets", "fonts", f), "");
   fs.mkdirSync(path.join(tmp, "data"));
   fs.copyFileSync(path.join(ROOT, "data", "np-report.md"), path.join(tmp, "data", "np-report.md"));
+  fs.copyFileSync(path.join(ROOT, "data", "polls.json"), path.join(tmp, "data", "polls.json"));
   const built = fs.readFileSync(buildDawn({ root: tmp, assets: A }).emap, "utf8");
   fs.rmSync(tmp, { recursive: true, force: true });
   ok(!/\{\{[A-Za-z:]+\}\}/.test(built), "electoral map: every placeholder filled");

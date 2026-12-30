@@ -189,7 +189,7 @@ try {
     onlyYear(await type("2012"), 2012);
     for (const flip of ["#sort-dir", "#sort-by", "#sort-dir", "#sort-by"]) {
       await page.$eval(flip, (b) => b.click());
-      assert((await page.$$eval("#list .month-title h2", (hs) => hs.map((h) => Number(h.textContent.slice(-4))))).every((y) => Math.abs(y - 2012) <= 1), `${tab}, ${flip}: still 2012`);
+      assert((await page.$$eval("#list table:not(.ref-ledger) .month-title h2", (hs) => hs.map((h) => Number(h.textContent.slice(-4))))).every((y) => Math.abs(y - 2012) <= 1), `${tab}, ${flip}: still 2012`);
     }
   }
   const view = async (id, wording, query, expected, note, how) => { await pickCycle(id, wording); const got = await type(query, how); assert.equal(got.cycle, expected, `${query} from the ${wording}: ${note}`); return got; };
@@ -223,7 +223,7 @@ try {
   await slow.keyboard.type("1996", { delay: 60 });
   await slow.waitForFunction(() => document.querySelector("#cycle").value === "all" && document.querySelector("#list").textContent.includes("Loading historical polls"));
   await slow.waitForFunction(() => document.querySelectorAll("tr.poll").length > 50);
-  assert((await slow.$$eval("#list .month-title h2", (hs) => hs.map((h) => h.textContent.slice(-4)))).every((y) => y === "1996"), "a year searched while past polls load finds them when they arrive");
+  assert((await slow.$$eval("#list table:not(.ref-ledger) .month-title h2", (hs) => hs.map((h) => h.textContent.slice(-4)))).every((y) => y === "1996"), "a year searched while past polls load finds them when they arrive");
   assert.deepEqual(errors, [], "the Dawn polls page produces no JavaScript errors");
   console.log(`PASS: Dawn year-range search – 2010–13 (${expectedAll2010}, ${expected2010} in its term), 2013 (${expected2013}), multi-term 1985–99 (${expectedMultiTerm}), 2020-5 (${expectedRecentMultiTerm}), and 2004-5 (${expectedOneDigit})`);
 } finally {
