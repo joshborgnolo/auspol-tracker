@@ -695,7 +695,7 @@ try {
     }));
   }, key);
   const resolveCells = await leadershipCells("resolve-2026-10-10");
-  assert.deepEqual(resolveCells.map((c) => c.label), ["PM appr.", "Opp. appr.", "Hanson appr.", "PM fav.", "Opp. fav.", "Hanson fav."], "all net-approval columns precede the separately named favourability columns");
+  assert.deepEqual(resolveCells.map((c) => c.label), ["Albanese appr.", "Taylor appr.", "Hanson appr.", "Albanese fav.", "Taylor fav.", "Hanson fav."], "all net-approval columns precede the separately named favourability columns");
   assert.deepEqual(resolveCells.map((c) => c.value), ["−18", "+7", "+4", "−15", "+8", "0"], "Resolve keeps approval and alternate favourability as separate net series");
   const redbridgeCells = await leadershipCells("redbridge-accent-2026-11-06");
   assert.deepEqual(redbridgeCells.map((c) => c.value), ["–", "–", "–", "−23", "−5", "−14"], "favourability-only waves leave approval blank instead of duplicating favourability");
@@ -873,7 +873,7 @@ try {
       assert.deepEqual(pair.tokens, ["var(--alp)", "var(--lnp)"], "Labor's PM share is red and the Coalition opposition share is blue");
       assert.deepEqual(pair.colours, pair.nets, "both preferred-PM shares use the same party inks as their net ratings");
       const cells = await leadershipCells("2022|leader|Newspoll|2025-05-01|");
-      assert.deepEqual(cells.map((c) => c.label), ["PM appr.", "Opp. appr.", "PM fav.", "Opp. fav."], "historical ratings join the same approval-first office columns");
+      assert.deepEqual(cells.map((c) => c.label), ["Albanese appr.", "Dutton appr.", "Albanese fav.", "Dutton fav."], "historical ratings join the same approval-first office columns");
       assert.deepEqual(cells.map((c) => c.value), ["−10", "−28", "–", "–"], "approval-only history does not invent favourability readings");
     }
     await page.$eval("tr.poll .expand", (b) => b.click());
@@ -1021,12 +1021,12 @@ try {
   await page.$eval("#tabs button[data-f=leaders]", (b) => b.click());
   await page.waitForFunction(() => document.body.dataset.f === "leaders");
   const mixedHistoryCells = await leadershipCells("2022|leader|Newspoll|2025-05-01|");
-  assert.deepEqual(mixedHistoryCells.map((c) => c.label), ["PM appr.", "Opp. appr.", "PM fav.", "Opp. fav."], "the all-elections view keeps approval and favourability in distinct office fields");
+  assert.deepEqual(mixedHistoryCells.map((c) => c.label), ["Albanese appr.", "Dutton appr.", "Albanese fav.", "Dutton fav."], "the all-elections view keeps approval and favourability in distinct office fields");
   assert.deepEqual(mixedHistoryCells.map((c) => c.value), ["−10", "−28", "–", "–"], "historical approvals map to PM and Opposition inside the mixed view");
   assert.equal(mixedHistoryCells.length, 4, "historical rows use the two office fields, without inventing Hanson entries");
-  assert.deepEqual((await leadershipCells("yougov-2026-12-15")).map((c) => c.value), ["−31", "−3", "–", "–"], "current approvals map their alb/taylor stores onto the mixed view's office columns");
-  assert.deepEqual((await leadershipCells("resolve-2026-10-10")).map((c) => c.value), ["−18", "+7", "−15", "+8"], "current alternate favourability follows the same office-column mapping");
-  assert.deepEqual((await leadershipCells("redbridge-accent-2026-11-06")).map((c) => c.value), ["–", "–", "−23", "−5"], "current primary favourability lands in the favourability columns");
+  assert.deepEqual((await leadershipCells("yougov-2026-12-15")).map((c) => c.value), ["−31", "−3", "–", "–", "–", "–"], "current approvals map their alb/taylor stores onto the mixed view's office columns, with Hanson's beside them in a month that rated her");
+  assert.deepEqual((await leadershipCells("resolve-2026-10-10")).map((c) => c.value), ["−18", "+7", "+4", "−15", "+8", "0"], "current alternate favourability follows the same office-column mapping");
+  assert.deepEqual((await leadershipCells("redbridge-accent-2026-11-06")).map((c) => c.value), ["–", "–", "–", "−23", "−5", "−14"], "current primary favourability lands in the favourability columns");
   await page.$eval("#tabs button[data-f=confidence]", (b) => b.click());
   await page.waitForFunction(() => document.body.dataset.f === "confidence");
   await page.select("#cycle", "current");
