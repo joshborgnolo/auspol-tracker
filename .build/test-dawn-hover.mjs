@@ -194,12 +194,10 @@ try {
   assert.deepEqual(await page.evaluate(() => window.__tagFlashes), [], "moving directly between contest tags never draws the chart's vertical guide");
   await page.goto(`http://127.0.0.1:${port}/polls/?facet=twopp`, { waitUntil: "domcontentloaded" });
   await page.waitForSelector("table.lanes .groups th");
-  const titles = await page.$$eval("table.lanes .groups th", (els) => els.map((el) => ({ text: el.textContent, top: getComputedStyle(el).paddingTop, bottom: getComputedStyle(el).borderBottomWidth })));
+  const titles = await page.$$eval("table.lanes .groups th[scope=colgroup]", (els) => els.map((el) => ({ text: el.textContent, rule: getComputedStyle(el, "::after").backgroundColor, height: getComputedStyle(el, "::after").height })));
   assert.ok(titles.length >= 2 && titles.length % 2 === 0, "each month's wide 2PP table has both contest titles");
   assert.deepEqual(titles.slice(0, 2).map((t) => t.text), ["Labor v Coalition", "Labor v One Nation"], "the first pair is the Coalition then One Nation contest");
-  assert.ok(titles.every((t) => t.top === "5px" && t.bottom === "0px"), "the titles shift down by the old 3px border and have no rule beneath them");
-  const rules = await page.$eval("table.lanes .headings", (row) => [...row.children].slice(3).map((el) => [getComputedStyle(el).borderBottomColor, getComputedStyle(el).borderBottomWidth]));
-  assert.deepEqual(rules, Array(3).fill(["rgb(42, 92, 180)", "3px"]).concat(Array(3).fill(["rgb(220, 106, 22)", "3px"])), "Coalition-blue and One-Nation-orange rules now replace the column-header border");
+  assert.deepEqual(titles.slice(0, 2).map((t) => [t.rule, t.height]), [["rgb(42, 92, 180)", "2px"], ["rgb(220, 106, 22)", "2px"]], "a Coalition-blue and a One-Nation-orange rule run under the titles, over their own columns");
   for (const route of ["leadership-ratings", "mood", "vote-switching"]) {
     await page.goto(`http://127.0.0.1:${port}/${route}/`, { waitUntil: "domcontentloaded" });
     await page.waitForFunction(() => {

@@ -80,13 +80,13 @@ try {
   assert.ok(await rows() > 4000);
   assert.ok(await page.evaluate(() => [...document.querySelectorAll(".mo.far")].some((m) => m.textContent.includes("August 1943"))), "the oldest month is in the page, for find to reach");
 
-  /* a far month is drawn, and its 2PP labels fitted, by the time the reader gets there */
+  /* a far month is drawn, its 2PP figures inside their columns, by the time the reader gets there */
   await page.click("#tabs button[data-f=twopp]");
   await whole();
-  await page.evaluate(() => [...document.querySelectorAll(".mo.far")].find((m) => m.querySelector(".lab.tp-left") && m.querySelector("h2").textContent.endsWith("2013")).scrollIntoView());
+  await page.evaluate(() => [...document.querySelectorAll(".mo.far")].find((m) => m.querySelector(".pr.main") && m.querySelector("h2").textContent.endsWith("2013")).scrollIntoView());
   await page.waitForFunction(() => { const box = [...document.querySelectorAll(".mo.far tr.poll")].filter((r) => { const b = r.getBoundingClientRect(); return b.top < innerHeight && b.bottom > 0; }); return box.length > 2 && box.every((r) => r.getBoundingClientRect().height > 30); });
   await new Promise((r) => setTimeout(r, 300));
-  assert.equal(await page.evaluate(() => [...document.querySelectorAll(".lab.tp-left")].filter((l) => { const b = l.getBoundingClientRect(); return b.top < innerHeight && b.bottom > 0 && l.scrollWidth > l.clientWidth + 1 && !l.querySelector(".pub-long")?.hidden; }).length), 0, "labels on screen fit");
+  assert.equal(await page.evaluate(() => [...document.querySelectorAll("#list td.pc")].filter((td) => { const b = td.getBoundingClientRect(); return b.top < innerHeight && b.bottom > 0 && td.scrollWidth > td.clientWidth + 1; }).length), 0, "figures on screen fit");
 
   /* a failed load says so and can be tried again */
   await page.setCacheEnabled(false);

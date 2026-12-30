@@ -75,7 +75,7 @@ try {
     await page.$eval("#tabs button[data-f=twopp]", (b) => b.click());
     await page.waitForFunction(() => document.body.dataset.f === "twopp" && document.querySelector(".ref-ledger"));
     const tp = await page.$$eval(".ref-row > td.value", (cs) => cs.map((c) => c.textContent.replace(/\s+/g, "")));
-    assert.equal(tp[0], `${ref.tpp}–${Math.round((100 - ref.tpp) * 10) / 10}`, `${width}px 2PP: the result's pair`);
+    assert.equal(tp[0], `${ref.tpp.toFixed(1)}–${(100 - ref.tpp).toFixed(1)}`, `${width}px 2PP: the result's pair`);
     assert.ok(tp.slice(1).every((t) => t === ""), `${width}px 2PP: no lean on the result`);
     /* Leaders: none */
     if (await page.$("#tabs button[data-f=leaders]")) {
