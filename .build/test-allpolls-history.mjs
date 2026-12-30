@@ -587,7 +587,7 @@ try {
   await page.setViewport({ width: 390, height: 850 });
   await page.$eval("#tabs button[data-f=twopp]", (b) => b.click());
   await page.waitForFunction(() => document.querySelector("#rival").getClientRects().length > 0);
-  assert.equal(await page.$eval("#method-key", (e) => e.textContent), "Share preferring Labor versus the Coalition, after preferences are distributed according to the preference flows at the last election", "the current phone Coalition subtitle names the matchup and last election's flows");
+  assert.equal(await page.$eval("#method-key", (e) => e.textContent), "Share preferring Labor versus the Coalition, after preferences are distributed (implied: according to the preference flows at the last election; published: wholly or partly respondent-allocated, except in the case of YouGov)", "the current phone Coalition subtitle names the matchup and last election's flows");
   assert.equal(await page.$$eval("#list tr.poll td.value i", (els) => els.length), 0, "no label is repeated in the figure rows");
   const rivalStyle = await page.$eval("#rival", (b) => ({ text: b.textContent.trim(), name: b.querySelector('[data-rival-name]').textContent, color: getComputedStyle(b).color, radius: getComputedStyle(b).borderRadius, background: getComputedStyle(b).backgroundColor, dot: getComputedStyle(b, "::before").display, glyph: getComputedStyle(b.querySelector('span[aria-hidden]')).display }));
   assert.equal(rivalStyle.name, "the Coalition");
@@ -616,18 +616,18 @@ try {
   assert.equal(await page.$eval("#basis-toggle [data-basis-name]", (e) => e.textContent), "Published 2PP");
   assert.equal(await page.$eval("#basis-toggle", (b) => b.getAttribute("aria-checked")), "true");
   assert.equal(await page.$eval("#basis-toggle", (b) => b.textContent.trim()), "Published 2PP ⇄,", "the comma comes after the switch glyph");
-  assert.equal(await page.$eval("#method-key", (e) => e.textContent), "Share preferring Labor versus the Coalition, as published by the pollster, after preferences are distributed wholly or partly (except in the case of YouGov) according to respondent-allocated preference flows", "the current phone published Coalition subtitle names the pollster and both flow bases");
+  assert.equal(await page.$eval("#method-key", (e) => e.textContent), "Share preferring Labor versus the Coalition, after preferences are distributed (published: wholly or partly respondent-allocated, except in the case of YouGov; implied: according to the preference flows at the last election)", "the current phone published Coalition subtitle names the pollster and both flow bases");
   assert(await page.$eval("#basis-toggle", (b) => b.textContent.includes("⇄")), "the basis flip keeps its switch glyph");
   await page.setViewport({ width: 1280, height: 850 });
-  assert.equal(await page.$eval("#method-key", (e) => e.textContent), "Share preferring Labor versus its two major rivals, as published by the pollster, after preferences are distributed wholly or partly (except in the case of YouGov) according to respondent-allocated preference flows", "the wide published subtitle names both rivals and respondent-allocated flows");
+  assert.equal(await page.$eval("#method-key", (e) => e.textContent), "Share preferring Labor versus its two major rivals, after preferences are distributed (published: wholly or partly respondent-allocated, except in the case of YouGov; implied, against the Coalition: according to the preference flows at the last election; estimated, against One Nation: according to preference-flow estimates, see votes)", "the wide published subtitle names both rivals and respondent-allocated flows");
   await page.setViewport({ width: 390, height: 850 });
   await page.waitForFunction(() => document.querySelector("#rival").getClientRects().length > 0);
   await page.click("#rival");
   assert.equal(await page.$eval("#rival [data-rival-name]", (e) => e.textContent), "One Nation");
-  assert.equal(await page.$eval("#method-key", (e) => e.textContent), "Share preferring Labor versus One Nation, as published by the pollsters, after preferences are distributed according to respondent-allocated preference flows", "the current phone published One Nation subtitle names the pollsters and allocated flows");
+  assert.equal(await page.$eval("#method-key", (e) => e.textContent), "Share preferring Labor versus One Nation, after preferences are distributed (published: respondent-allocated; estimated: according to preference-flow estimates, see votes)", "the current phone published One Nation subtitle names the pollsters and allocated flows");
   await page.click("#basis-toggle");
   assert.equal(await page.$eval("#basis-toggle [data-basis-name]", (e) => e.textContent), "Implied 2PP");
-  assert.equal(await page.$eval("#method-key", (e) => e.textContent), "Share preferring Labor versus One Nation, after preferences are distributed according to preference-flow estimates (see votes)", "the current phone One Nation subtitle names the matchup and estimated flows");
+  assert.equal(await page.$eval("#method-key", (e) => e.textContent), "Share preferring Labor versus One Nation, after preferences are distributed (estimated: according to preference-flow estimates, see votes; published: respondent-allocated)", "the current phone One Nation subtitle names the matchup and estimated flows");
   assert.equal(await page.$eval("#method-key em", (e) => e.textContent), "votes", "votes is italicised in the One Nation subtitle");
   assert.equal(await page.$eval("#rival", (b) => getComputedStyle(b).color), "rgb(220, 106, 22)", "the phone rival name follows One Nation's colour");
   assert(await page.$eval("#rival", (b) => b.textContent.includes("Coalition") === false && b.textContent.includes("⇄")), "a contest flip changes only the name, not the switch glyph");
@@ -641,7 +641,7 @@ try {
   assert.equal(await page.$eval("#rival-prefix", (e) => e.textContent), "Labor v", "wide screens keep the short contest prefix");
   assert.equal(await page.$eval("#rival [data-rival-name]", (e) => e.textContent), "Coalition", "wide screens keep Coalition without the article");
   assert(await page.$eval(".rival-pick", (e) => e.hidden), "the wide two-contest layout has no rival switch");
-  assert.equal(await page.$eval("#method-key", (e) => e.textContent), "Share preferring Labor versus its two major rivals, after preferences are distributed (against the Coalition according to the preference flows at the last election; against One Nation according to preference-flow estimates (see votes))", "the wide implied subtitle keeps each rival's own flow basis");
+  assert.equal(await page.$eval("#method-key", (e) => e.textContent), "Share preferring Labor versus its two major rivals, after preferences are distributed (implied, against the Coalition: according to the preference flows at the last election; estimated, against One Nation: according to preference-flow estimates, see votes; published: wholly or partly respondent-allocated, except in the case of YouGov)", "the wide implied subtitle keeps each rival's own flow basis");
   assert.equal(await page.$eval("#method-key em", (e) => e.textContent), "votes", "the wide implied subtitle retains italic votes");
   assert.equal(await page.$eval("#basis-toggle [data-basis-name]", (e) => e.textContent), "Implied 2PP");
   /* how the 2PP columns line up is test-dawn-poll-2pp-rows.mjs's to check */
@@ -658,13 +658,13 @@ try {
   await page.setViewport({ width: 390, height: 850 });
   await page.select("#cycle", "2022");
   await page.waitForFunction(() => document.body.dataset.f === "twopp" && document.querySelector("#list .ref-ledger"));
-  assert.equal(await page.$eval("#method-key", (e) => e.textContent), "Share preferring either major party, after preferences are distributed according to the preference flows at the last election", "the 2025-election implied subtitle names either major party and last-election flows");
+  assert.equal(await page.$eval("#method-key", (e) => e.textContent), "Share preferring either major party, after preferences are distributed (implied: according to the preference flows at the last election; published: by an earlier election’s flows, respondent-allocated or a mix)", "the 2025-election implied subtitle names either major party and last-election flows");
   await page.click("#basis-toggle");
-  assert.equal(await page.$eval("#method-key", (e) => e.textContent), "Share preferring either major party as published by the pollster, after preferences are distributed – either wholly or partly – according to respondent-allocated preference flows", "the 2025-election published subtitle names pollster publication and respondent-allocated flows");
+  assert.equal(await page.$eval("#method-key", (e) => e.textContent), "Share preferring either major party, after preferences are distributed (published: by an earlier election’s flows, respondent-allocated or a mix; implied: according to the preference flows at the last election)", "the 2025-election published subtitle names pollster publication and respondent-allocated flows");
   await page.click("#basis-toggle");
   await page.select("#cycle", "all");
   await page.waitForFunction(() => document.body.dataset.f === "twopp" && document.querySelector("#list table:not(.ref-ledger) tr.poll"));
-  assert.equal(await page.$eval("#method-key", (e) => e.textContent), "Share preferring either major party, after preferences are distributed according to the preference flows at the election that opened each term", "All names the election that opened each term");
+  assert.equal(await page.$eval("#method-key", (e) => e.textContent), "Share preferring either major party, after preferences are distributed (implied: according to the preference flows at the election that opened each term; published: by an earlier election’s flows, respondent-allocated or a mix)", "All names the election that opened each term");
   await page.select("#cycle", "current");
   await page.waitForFunction(() => document.querySelector("#cycle-pick .fd-text").textContent === "next federal election" && document.body.dataset.f === "twopp");
   await page.setViewport({ width: 1280, height: 850 });
