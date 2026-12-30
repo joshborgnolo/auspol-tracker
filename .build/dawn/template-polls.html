@@ -65,12 +65,76 @@ h1{font:400 clamp(28px,7.3vw,46px)/1.06 var(--serif);letter-spacing:-.01em;margi
 .sub a{font-size:15px;color:inherit;text-decoration:none;opacity:.7;padding:4px 0;position:relative}
 .sub a[aria-current]{opacity:1}
 .sub a[aria-current]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1.5px;border-radius:1px;background:currentColor}
-/* the election graphics: this term's (28) and those of the elections from 1943 to 2025, each with its own term only, and only where the heading leaves room.
-   A past election's term is filed by the year it opened: 2022 for 2025, 2019 for 2022, and so on. It runs from the top of the page
+/* the election graphics: this term's (28) and those of the elections from 1943 to 2025, each with its own term only, in the clear space beside the heading on a wide screen and as a tint behind it on a small one.
+   A past election's term is filed by the year it opened: 2022 for 2025, 2019 for 2022, and so on. On a wide screen it runs from the top of the page
    switch to the foot of the tabs, in the page's ink; in the dark it keeps its ink and stands on a pale tile, since
    turned over the faces would read as negatives */
 .hd{position:relative}
 .eg,.eg-credit{display:none}
+.e28{--eg:url(../assets/election-28.svg);--eg-pale:url(../assets/election-28-pale.svg);--eg-year:url(../assets/election-28-year.svg)}
+.e25{--eg:url(../assets/election-25.svg);--eg-pale:url(../assets/election-25-pale.svg);--eg-year:url(../assets/election-25-year.svg)}
+.e22{--eg:url(../assets/election-22.svg);--eg-pale:url(../assets/election-22-pale.svg);--eg-year:url(../assets/election-22-year.svg)}
+.e19{--eg:url(../assets/election-19.svg);--eg-pale:url(../assets/election-19-pale.svg);--eg-year:url(../assets/election-19-year.svg)}
+.e16{--eg:url(../assets/election-16.svg);--eg-pale:url(../assets/election-16-pale.svg);--eg-year:url(../assets/election-16-year.svg)}
+.e13{--eg:url(../assets/election-13.svg);--eg-pale:url(../assets/election-13-pale.svg);--eg-year:url(../assets/election-13-year.svg)}
+.e10{--eg:url(../assets/election-10.svg);--eg-pale:url(../assets/election-10-pale.svg);--eg-year:url(../assets/election-10-year.svg)}
+.e07{--eg:url(../assets/election-07.svg);--eg-pale:url(../assets/election-07-pale.svg);--eg-year:url(../assets/election-07-year.svg)}
+.e04{--eg:url(../assets/election-04.svg);--eg-pale:url(../assets/election-04-pale.svg);--eg-year:url(../assets/election-04-year.svg)}
+.e01{--eg:url(../assets/election-01.svg);--eg-pale:url(../assets/election-01-pale.svg);--eg-year:url(../assets/election-01-year.svg)}
+.e98{--eg:url(../assets/election-98.svg);--eg-pale:url(../assets/election-98-pale.svg);--eg-year:url(../assets/election-98-year.svg)}
+.e96{--eg:url(../assets/election-96.svg);--eg-pale:url(../assets/election-96-pale.svg);--eg-year:url(../assets/election-96-year.svg)}
+.e93{--eg:url(../assets/election-93.svg);--eg-pale:url(../assets/election-93-pale.svg);--eg-year:url(../assets/election-93-year.svg)}
+.e90{--eg:url(../assets/election-90.svg);--eg-pale:url(../assets/election-90-pale.svg);--eg-year:url(../assets/election-90-year.svg)}
+.e87{--eg:url(../assets/election-87.svg);--eg-pale:url(../assets/election-87-pale.svg);--eg-year:url(../assets/election-87-year.svg)}
+.e84{--eg:url(../assets/election-84.svg);--eg-pale:url(../assets/election-84-pale.svg);--eg-year:url(../assets/election-84-year.svg)}
+.e83{--eg:url(../assets/election-83.svg);--eg-pale:url(../assets/election-83-pale.svg);--eg-year:url(../assets/election-83-year.svg)}
+.e80{--eg:url(../assets/election-80.svg);--eg-pale:url(../assets/election-80-pale.svg);--eg-year:url(../assets/election-80-year.svg)}
+.e77{--eg:url(../assets/election-77.svg);--eg-pale:url(../assets/election-77-pale.svg);--eg-year:url(../assets/election-77-year.svg)}
+.e75{--eg:url(../assets/election-75.svg);--eg-pale:url(../assets/election-75-pale.svg);--eg-year:url(../assets/election-75-year.svg)}
+.e74{--eg:url(../assets/election-74.svg);--eg-pale:url(../assets/election-74-pale.svg);--eg-year:url(../assets/election-74-year.svg)}
+.e72{--eg:url(../assets/election-72.svg);--eg-pale:url(../assets/election-72-pale.svg);--eg-year:url(../assets/election-72-year.svg)}
+.e69{--eg:url(../assets/election-69.svg);--eg-pale:url(../assets/election-69-pale.svg);--eg-year:url(../assets/election-69-year.svg)}
+.e66{--eg:url(../assets/election-66.svg);--eg-pale:url(../assets/election-66-pale.svg);--eg-year:url(../assets/election-66-year.svg)}
+.e63{--eg:url(../assets/election-63.svg);--eg-pale:url(../assets/election-63-pale.svg);--eg-year:url(../assets/election-63-year.svg)}
+.e61{--eg:url(../assets/election-61.svg);--eg-pale:url(../assets/election-61-pale.svg);--eg-year:url(../assets/election-61-year.svg)}
+.e58{--eg:url(../assets/election-58.svg);--eg-pale:url(../assets/election-58-pale.svg);--eg-year:url(../assets/election-58-year.svg)}
+.e55{--eg:url(../assets/election-55.svg);--eg-pale:url(../assets/election-55-pale.svg);--eg-year:url(../assets/election-55-year.svg)}
+.e54{--eg:url(../assets/election-54.svg);--eg-pale:url(../assets/election-54-pale.svg);--eg-year:url(../assets/election-54-year.svg)}
+.e51{--eg:url(../assets/election-51.svg);--eg-pale:url(../assets/election-51-pale.svg);--eg-year:url(../assets/election-51-year.svg)}
+.e49{--eg:url(../assets/election-49.svg);--eg-pale:url(../assets/election-49-pale.svg);--eg-year:url(../assets/election-49-year.svg)}
+.e46{--eg:url(../assets/election-46.svg);--eg-pale:url(../assets/election-46-pale.svg);--eg-year:url(../assets/election-46-year.svg)}
+.e43{--eg:url(../assets/election-43.svg);--eg-pale:url(../assets/election-43-pale.svg);--eg-year:url(../assets/election-43-year.svg)}
+.eg-credit{margin:14px 0 0;font-size:12px;line-height:1.45;color:var(--mute)}
+.eg-credit a{color:inherit;text-underline-offset:2px}
+body:is(:not([data-term]),[data-term=current]) :is(.e28,.e28-credit),body[data-term="2022"] :is(.e25,.e25-credit),body[data-term="2019"] :is(.e22,.e22-credit),body[data-term="2016"] :is(.e19,.e19-credit),body[data-term="2013"] :is(.e16,.e16-credit),
+body[data-term="2010"] :is(.e13,.e13-credit),
+body[data-term="2007"] :is(.e10,.e10-credit),
+body[data-term="2004"] :is(.e07,.e07-credit),
+body[data-term="2001"] :is(.e04,.e04-credit),
+body[data-term="1998"] :is(.e01,.e01-credit),
+body[data-term="1996"] :is(.e98,.e98-credit),
+body[data-term="1993"] :is(.e96,.e96-credit),
+body[data-term="1990"] :is(.e93,.e93-credit),
+body[data-term="1987"] :is(.e90,.e90-credit),
+body[data-term="1984"] :is(.e87,.e87-credit),
+body[data-term="1983"] :is(.e84,.e84-credit),
+body[data-term="1980"] :is(.e83,.e83-credit),
+body[data-term="1977"] :is(.e80,.e80-credit),
+body[data-term="1975"] :is(.e77,.e77-credit),
+body[data-term="1974"] :is(.e75,.e75-credit),
+body[data-term="1972"] :is(.e74,.e74-credit),
+body[data-term="1969"] :is(.e72,.e72-credit),
+body[data-term="1966"] :is(.e69,.e69-credit),
+body[data-term="1963"] :is(.e66,.e66-credit),
+body[data-term="1961"] :is(.e63,.e63-credit),
+body[data-term="1958"] :is(.e61,.e61-credit),
+body[data-term="1955"] :is(.e58,.e58-credit),
+body[data-term="1954"] :is(.e55,.e55-credit),
+body[data-term="1951"] :is(.e54,.e54-credit),
+body[data-term="1949"] :is(.e51,.e51-credit),
+body[data-term="1946"] :is(.e49,.e49-credit),
+body[data-term="1943"] :is(.e46,.e46-credit),
+body[data-term="1940"] :is(.e43,.e43-credit){display:block}
 @media(min-width:64.01em){
   .eg{position:absolute;right:0;top:clamp(22px,4vh,44px);bottom:-41px;aspect-ratio:2236/2376;border-radius:4px;forced-color-adjust:none}
   .eg::before{content:"";position:absolute;inset:0;background:#1d1b33;-webkit-mask:var(--eg) center/contain no-repeat;mask:var(--eg) center/contain no-repeat}
@@ -80,70 +144,6 @@ h1{font:400 clamp(28px,7.3vw,46px)/1.06 var(--serif);letter-spacing:-.01em;margi
   .e28 span{left:17.5%}
   .e28 span:nth-child(2){left:49.5%}
   .e28 span:last-child{left:83%}
-  .e28{--eg:url(../assets/election-28.svg)}
-  .e25{--eg:url(../assets/election-25.svg)}
-  .e22{--eg:url(../assets/election-22.svg)}
-  .e19{--eg:url(../assets/election-19.svg)}
-  .e16{--eg:url(../assets/election-16.svg)}
-  .e13{--eg:url(../assets/election-13.svg)}
-  .e10{--eg:url(../assets/election-10.svg)}
-  .e07{--eg:url(../assets/election-07.svg)}
-  .e04{--eg:url(../assets/election-04.svg)}
-  .e01{--eg:url(../assets/election-01.svg)}
-  .e98{--eg:url(../assets/election-98.svg)}
-  .e96{--eg:url(../assets/election-96.svg)}
-  .e93{--eg:url(../assets/election-93.svg)}
-  .e90{--eg:url(../assets/election-90.svg)}
-  .e87{--eg:url(../assets/election-87.svg)}
-  .e84{--eg:url(../assets/election-84.svg)}
-  .e83{--eg:url(../assets/election-83.svg)}
-  .e80{--eg:url(../assets/election-80.svg)}
-  .e77{--eg:url(../assets/election-77.svg)}
-  .e75{--eg:url(../assets/election-75.svg)}
-  .e74{--eg:url(../assets/election-74.svg)}
-  .e72{--eg:url(../assets/election-72.svg)}
-  .e69{--eg:url(../assets/election-69.svg)}
-  .e66{--eg:url(../assets/election-66.svg)}
-  .e63{--eg:url(../assets/election-63.svg)}
-  .e61{--eg:url(../assets/election-61.svg)}
-  .e58{--eg:url(../assets/election-58.svg)}
-  .e55{--eg:url(../assets/election-55.svg)}
-  .e54{--eg:url(../assets/election-54.svg)}
-  .e51{--eg:url(../assets/election-51.svg)}
-  .e49{--eg:url(../assets/election-49.svg)}
-  .e46{--eg:url(../assets/election-46.svg)}
-  .e43{--eg:url(../assets/election-43.svg)}
-  .eg-credit{margin:14px 0 0;font-size:12px;line-height:1.45;color:var(--mute)}
-  .eg-credit a{color:inherit;text-underline-offset:2px}
-  body:is(:not([data-term]),[data-term=current]) :is(.e28,.e28-credit),body[data-term="2022"] :is(.e25,.e25-credit),body[data-term="2019"] :is(.e22,.e22-credit),body[data-term="2016"] :is(.e19,.e19-credit),body[data-term="2013"] :is(.e16,.e16-credit),
-  body[data-term="2010"] :is(.e13,.e13-credit),
-  body[data-term="2007"] :is(.e10,.e10-credit),
-  body[data-term="2004"] :is(.e07,.e07-credit),
-  body[data-term="2001"] :is(.e04,.e04-credit),
-  body[data-term="1998"] :is(.e01,.e01-credit),
-  body[data-term="1996"] :is(.e98,.e98-credit),
-  body[data-term="1993"] :is(.e96,.e96-credit),
-  body[data-term="1990"] :is(.e93,.e93-credit),
-  body[data-term="1987"] :is(.e90,.e90-credit),
-  body[data-term="1984"] :is(.e87,.e87-credit),
-  body[data-term="1983"] :is(.e84,.e84-credit),
-  body[data-term="1980"] :is(.e83,.e83-credit),
-  body[data-term="1977"] :is(.e80,.e80-credit),
-  body[data-term="1975"] :is(.e77,.e77-credit),
-  body[data-term="1974"] :is(.e75,.e75-credit),
-  body[data-term="1972"] :is(.e74,.e74-credit),
-  body[data-term="1969"] :is(.e72,.e72-credit),
-  body[data-term="1966"] :is(.e69,.e69-credit),
-  body[data-term="1963"] :is(.e66,.e66-credit),
-  body[data-term="1961"] :is(.e63,.e63-credit),
-  body[data-term="1958"] :is(.e61,.e61-credit),
-  body[data-term="1955"] :is(.e58,.e58-credit),
-  body[data-term="1954"] :is(.e55,.e55-credit),
-  body[data-term="1951"] :is(.e54,.e54-credit),
-  body[data-term="1949"] :is(.e51,.e51-credit),
-  body[data-term="1946"] :is(.e49,.e49-credit),
-  body[data-term="1943"] :is(.e46,.e46-credit),
-  body[data-term="1940"] :is(.e43,.e43-credit){display:block}
   :root[data-theme=dark] .eg{background:#fbf6f1}
   :root[data-theme=dark] .eg::before{inset:8px}
 }
@@ -151,6 +151,26 @@ h1{font:400 clamp(28px,7.3vw,46px)/1.06 var(--serif);letter-spacing:-.01em;margi
   :root:not([data-theme=light]) .eg{background:#fbf6f1}
   :root:not([data-theme=light]) .eg::before{inset:8px}
 }
+/* small screens: the year and faces without the lettering or frame, cropped out of the same file, in one even tint so that no leader
+   stands out over another. The dark takes the pale drawing, whose faces are light on dark, and a screen under 360px the year alone */
+@media(max-width:64em){
+  /* its own layer, above what follows, so the art can go behind the words and the election menu still opens over the controls */
+  .hd{z-index:5}
+  .eg{position:absolute;z-index:-1;right:0;bottom:0;height:min(162px,100% - 3px);aspect-ratio:2156/1896;pointer-events:none}
+  /* the clip keeps the frame's edge out where the crop falls between pixels */
+  .eg::before{content:"";position:absolute;inset:0;clip-path:inset(1px 1px 0);background:var(--ink);opacity:.16;-webkit-mask:var(--eg) 50% 91.67%/103.71% auto no-repeat;mask:var(--eg) 50% 91.67%/103.71% auto no-repeat}
+  .eg span{display:none}
+  :root[data-theme=dark] .eg::before{-webkit-mask:var(--eg-pale) 0 0/100% 100% no-repeat;mask:var(--eg-pale) 0 0/100% 100% no-repeat}
+}
+@media(max-width:64em) and (prefers-color-scheme:dark){
+  :root:not([data-theme=light]) .eg::before{-webkit-mask:var(--eg-pale) 0 0/100% 100% no-repeat;mask:var(--eg-pale) 0 0/100% 100% no-repeat}
+}
+@media(max-width:359.98px){
+  .eg{bottom:8px;height:113px;aspect-ratio:1.66}
+  :root .hd .eg.eg::before{clip-path:none;opacity:.12;-webkit-mask:var(--eg-year) 100% 100%/contain no-repeat;mask:var(--eg-year) 100% 100%/contain no-repeat}
+  .eg-credit.eg-credit{display:none!important}
+}
+@media(forced-colors:active) and (max-width:64em){.eg.eg{display:none!important}}
 /* facets, search and filters */
 .tabs{display:flex;gap:2px;margin:18px 0 0;padding:3px;border-radius:999px;background:color-mix(in srgb,var(--ink) 7%,transparent);width:max-content;max-width:100%;overflow-x:auto;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
