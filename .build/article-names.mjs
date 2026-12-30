@@ -79,6 +79,11 @@ export function articleNames() {
   // read by eye: polls.json's note on the poll of 30 November 1975, and the AGB McNair rows of 1992–93
   put("newspapers.com/image/123964839", "SMH", "1975-12-06", 5);
   put("trove:282085883", "Queanbeyan Age", "1973-08-22", 3);
+  // The Sun-Herald's Gallup Poll reports of 1974–75
+  for (const [at, date, page] of [["https://news.google.com/newspapers?id=HPljAAAAIBAJ&sjid=BeUDAAAAIBAJ&pg=544,3924040", "1974-04-14", 2], ["https://news.google.com/newspapers?id=sbEpAAAAIBAJ&sjid=KeUDAAAAIBAJ&pg=640,9627520", "1974-07-28", 25],
+    ["https://news.google.com/newspapers?id=mfxjAAAAIBAJ&sjid=ZOYDAAAAIBAJ&pg=480,6364696", "1975-02-23", 2], ["https://news.google.com/newspapers?id=O_xjAAAAIBAJ&sjid=m-YDAAAAIBAJ&pg=736,4200570", "1975-03-16", 2],
+    ["https://news.google.com/newspapers?id=wQRkAAAAIBAJ&sjid=XuYDAAAAIBAJ&pg=512,4906160", "1975-09-21", 2], ["https://www.proquest.com/docview/2525606546", "1974-05-12", 1], ["https://www.proquest.com/docview/2525653391", "1975-10-19", 2]])
+    put(linkKey(at), "The Sun-Herald", date, page);
   for (const [ref, paper, date] of [["11BCB6B68689DFB8", "SMH", "1992-03-24"], ["11BC46C283EB3450", "The Age", "1993-03-09"], ["11BC46B9637AB7C8", "The Age", "1993-03-13"]])
     put("newsbank:news/" + ref, paper, date);
   return index;
