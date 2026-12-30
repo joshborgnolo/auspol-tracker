@@ -2,7 +2,7 @@
 /* Polls of part of the country: marginal seats, the capital cities, or two States. They had been left out, or taken out,
    because they aren't national. Since 30 December 2026 they are listed and say who was sampled, and nothing national uses
    them (../cycle-scope.mjs). ANOP's two 1983 polls and JWS's 2010 one were already filed; this labels them too.
-   Not here: ANOP's October 1980 polls of 15 marginal seats, whose first preferences we haven't found.
+   ANOP's 1980 poll of 15 marginal seats is labelled in bootstrap-gaps-1972-91.mjs.
    Idempotent. node .build/imports/bootstrap-scoped-polls.mjs [--apply] */
 import { readFileSync } from "node:fs";
 import { writeAtomic } from "../atomic-write.mjs";
@@ -98,10 +98,10 @@ for (const r of ROWS) {
 const anop = (date) => D.cyclePolls[1983].find((p) => p.firm === "ANOP" && p.date === date);
 label(anop("1983-02-13"), { dateStart: "1983-02-12", cycleScope: "capital-cities" });
 const last = anop("1983-02-28");
-label(last, { dateStart: "1983-02-27", sample: 1820, tpp_lnp: 45.5, tpp_alp: 54.5, cycleScope: "capital-cities",
+label(last, { dateStart: "1983-02-27", sample: 1820, url: "https://auspoltracker.com/poll-articles/Polls_SMH_1983-03-04_page-2.pdf", tpp_lnp: 45.5, tpp_alp: 54.5, cycleScope: "capital-cities",
   sourceNote: "ANOP’s last poll before the election. The two-party figure is the one ANOP printed. The Sydney Morning Herald gave Labor 56.5." });
 delete last.tppEra;
-base(1983, "ANOP", "1983-02-28", "Since 30 December 2026 the row is marked as capital cities only, and carries ANOP's own printed two-party split, 54.5 to 45.5, instead of an implied one.");
+base(1983, "ANOP", "1983-02-28", "Since 30 December 2026 the row is marked as capital cities only, and carries ANOP's own printed two-party split, 54.5 to 45.5, instead of an implied one. The Bulletin of 15 March 1983 prints this wave as ALP 51.5, L-NCP 42, Democrats 5, Others 1.5; the Herald's 53.5, 40, 5.5, and 1 are kept.");
 
 /* JWS, 2010: already marked; its note was written for us, not for readers */
 const JWS_2010 = "JWS made automated calls to 28,000 people in the 54 seats it judged might change hands, not a national poll. It weighted them by age and gender. The Australian reported it on 19 August 2010.";

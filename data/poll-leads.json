@@ -1142,6 +1142,87 @@
       "source": "https://trove.nla.gov.au/newspaper/article/110671548 (same source as the recovered ANOP reading, but a separate narrative and a different poll series)",
       "why": "These are commentary summaries and possible averages, not a complete contemporaneous wave table with confirmed identity/window/base. They cannot be merged with the separately sourced ANOP wave or with Morgan's different monthly figures. Month and party text is retained here for later wave-specific corroboration rather than repeatedly filing three secondary claims as primary rows.",
       "status": "open"
+    },
+    {
+      "year": 1980,
+      "house": "Spectrum (The Australian)",
+      "fieldwork": "27-28 Sep and 11-12 Oct 1980",
+      "published": "1980-10-06; 1980-10-15",
+      "seen": "telephone polls, Labor four points ahead in both; no party's share given",
+      "source": "Australia at the Polls: The National Elections of 1980 and 1983 (American Enterprise Institute, 1983), pp. 162-163",
+      "why": "the lead alone",
+      "status": "open: needs The Australian of 6 and 15 October 1980. Canberra Times front and second pages of 6, 7, 8, 15, 16, and 17 October don't carry the figures"
+    },
+    {
+      "year": 1980,
+      "house": "ANOP (marginal seats, second wave)",
+      "fieldwork": "13-14 Oct 1980",
+      "published": "1980-10-17",
+      "seen": "re-interviews by telephone; Labor's lead had grown to 7.5 points nationally, by ANOP's reckoning",
+      "source": "Australia at the Polls: The National Elections of 1980 and 1983 (American Enterprise Institute, 1983), pp. 162-163",
+      "why": "the lead alone",
+      "status": "open: needs The Australian Financial Review of 17 October 1980"
+    },
+    {
+      "year": 1983,
+      "house": "Spectrum (The Australian), '2 March'",
+      "seen": "ALP 52, L-NCP 42, Democrats 5, others 1, dated 2 March by The Bulletin of 15 March 1983 and by Wikipedia after it",
+      "source": "https://nla.gov.au/nla.obj-1604878659",
+      "why": "The listed 27 February poll (49/39/4/1, 7 undecided) comes to 53/42/4/1 with the undecided shared out, and The Australian published it about 2 March, so this looks like the same poll",
+      "status": "not filed as a second poll; open: The Australian of 2-4 March 1983 would settle it"
+    },
+    {
+      "year": 1972,
+      "house": "ANOP (marginal seats)",
+      "published": "1972-11-27",
+      "seen": "Labor 50, Government 42 in seats 'considered marginal'",
+      "source": "https://trove.nla.gov.au/newspaper/article/110622452",
+      "why": "the number of seats, sample, and dates are not printed",
+      "status": "open"
+    },
+    {
+      "year": 1977,
+      "house": "ANOP",
+      "fieldwork": "1-8 Oct 1977",
+      "seen": "Labor three points ahead, Democrats 8",
+      "source": "https://www.aei.org/wp-content/uploads/2018/02/The-Australian-National-Elections-1977.pdf#page=176",
+      "why": "no other share given",
+      "status": "open"
+    },
+    {
+      "year": 1993,
+      "house": "Ramis Corporation (Sunday Age)",
+      "published": "1993-02-28",
+      "seen": "Labor 41, Coalition 36, undecided 16",
+      "source": "https://trove.nla.gov.au/newspaper/article/127198931",
+      "why": "the report doesn't say whether it was national or Victorian",
+      "status": "open: needs The Sunday Age of 28 February 1993"
+    },
+    {
+      "year": 1988,
+      "house": "Morgan Gallup",
+      "fieldwork": "Feb 1988",
+      "seen": "ALP 43 (up 2), L-NP 36 (down 3)",
+      "source": "https://trove.nla.gov.au/newspaper/article/101984028",
+      "why": "conflicts with both listed February polls (45/46 and 41/48)",
+      "status": "open: needs The Bulletin of 23 March 1988"
+    },
+    {
+      "year": 1995,
+      "house": "Morgan",
+      "published": "1995-07-24",
+      "seen": "ALP 41 (down 2), Coalition 51 (up 3)",
+      "source": "https://trove.nla.gov.au/newspaper/article/128289260",
+      "why": "conflicts with the listed 22 July poll (40.5/45)",
+      "status": "open: needs The Bulletin of late July 1995"
+    },
+    {
+      "year": "1974-77",
+      "house": "Count of the polls taken",
+      "seen": "Between the 1974 and 1975 elections: Morgan 32, McNair Anderson 20, ANOP and the Age Poll at least 12 between them. In 1976: McNair Anderson 6, Age Poll 3, ANOP 2. In 1977 before the campaign: McNair Anderson in February and every month but March and July, Age Poll 4, ANOP in February and early October",
+      "source": "https://www.aei.org/wp-content/uploads/2018/02/The-Australian-National-Elections-1977.pdf#page=155 (pp. 142-143)",
+      "why": "We list 4 of McNair Anderson's 20 for 1974-75, 5 of its 6 for 1976, and none of ANOP's of 1976 and early 1977. Morgan and the Age Poll are complete",
+      "status": "open: McNair Anderson's were in The Sun News-Pictorial, The Herald, The Sun, and The Sun-Herald; ANOP's in The Australian and The National Times. About 35 unread Trove articles were read on 30 December 2026 and had none of them"
     }
   ]
 }

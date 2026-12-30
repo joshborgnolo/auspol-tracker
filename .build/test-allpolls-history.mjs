@@ -519,7 +519,7 @@ try {
     assert(!(gone in allHouses), `${gone} is merged into its current name on All`);
   assert.match(allHouses["Nielsen"], /^Nielsen \(1975, 1987–2014; McNair Anderson to July 1987, AGB McNair to May 1997, owned by Nielsen from 1994, ACNielsen to August 2007\)$/, "a renamed house shows its years and its former name");
   assert.equal(allHouses["Roy Morgan"], "Roy Morgan (1973–; published as Morgan Gallup to April 1992)", "a currently releasing house has no end year, and Roy Morgan's names its poll's earlier title");
-  assert.equal(allHouses["Saulwick"], "Saulwick (1973–94)", "an inactive house retains its closed range");
+  assert.equal(allHouses["Saulwick"], "Saulwick (1972–94)", "an inactive house retains its closed range");
   assert.match(allHouses["Gallup"], /^Gallup \(1943–8\d; run by Roy Morgan to June 1973, then by McNair Anderson\)$/, "the papers' Gallup Poll is one entry that names both operators without implying a rename");
   assert(!("AGB McNair" in allHouses), "McNair Anderson and AGB McNair sit in the Nielsen entry, as Galaxy does in YouGov Galaxy");
   assert.match(allHouses["YouGov Galaxy"], /^YouGov Galaxy \(2004–19; Galaxy to December 2017, then owned by YouGov\)$/, "Galaxy's own polls name the firm's later owner");

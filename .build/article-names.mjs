@@ -22,6 +22,7 @@ const PAPERS = {
   "mercury": "The Mercury", "herald": "The Herald", "sun": "The Sun", "sun news-pictorial": "The Sun News-Pictorial", "sunnewspictorial": "The Sun News-Pictorial",
   "west australian": "The West Australian", "westaustralian": "The West Australian", "daily news": "The Daily News", "dailynews": "The Daily News",
   "agepoll": "The Age", "sunday territorian": "Sunday Territorian", "sundayterritorian": "Sunday Territorian", "deutsche press-agentur": "DPA", "dpa": "DPA", "goulburn evening post": "Goulburn Evening Post", "goulburneveningpost": "Goulburn Evening Post", "papua new guinea post-courier": "Papua New Guinea Post-Courier",
+  "queanbeyan age": "The Queanbeyan Age",
   "dubbo liberal and macquarie advocate": "The Dubbo Liberal", "roy morgan research centre": "Roy Morgan’s release",
 };
 export function paperName(raw) {
@@ -77,6 +78,7 @@ export function articleNames() {
   for (const [file, of] of copies) if (index.has(of)) index.set("ours:" + file, index.get(of));
   // read by eye: polls.json's note on the poll of 30 November 1975, and the AGB McNair rows of 1992–93
   put("newspapers.com/image/123964839", "SMH", "1975-12-06", 5);
+  put("trove:282085883", "Queanbeyan Age", "1973-08-22", 3);
   for (const [ref, paper, date] of [["11BCB6B68689DFB8", "SMH", "1992-03-24"], ["11BC46C283EB3450", "The Age", "1993-03-09"], ["11BC46B9637AB7C8", "The Age", "1993-03-13"]])
     put("newsbank:news/" + ref, paper, date);
   return index;

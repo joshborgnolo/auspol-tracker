@@ -705,7 +705,7 @@ function mapHistory(source,cycle){
       // A 2PP printed with the undecided kept in the pair (Essential's 2PP+, two Ipsos polls): shown rebased (the house's own rebased pair where it printed one), the printed pair named beside it, as the current term's rows are
       const plus=p.undIn&&p.und!=null&&p.tpp_alp!=null&&p.tpp_lnp!=null&&p.tpp_alp+p.tpp_lnp<99.5;
       rows.push({...sourceMeta(p),k:year+'|'+p.firm+'|'+p.date+'|'+rows.length,h:p.firm,d:p.date,
-        f:p.dateStart?fieldSpan(p.dateStart,p.date):(p.dateApprox==='month'?MONF[Number(p.date.slice(5,7))-1]:p.dateApprox==='final'?(fin?'Day unknown':'Final poll, day unknown'):null),
+        f:p.dateStart?fieldSpan(p.dateStart,p.date):(p.dateApprox==='month'?MONF[Number(p.date.slice(5,7))-1]:p.dateApprox==='final'?'Day unknown':null),
         n:p.sample??null,se:p.sampleEff??null,b:p.sampleBase||null,
         ...(p.sampleUnreported?{sampleUnreported:true}:{}),
         p:{alp:p.alp,lnp:p.lnp,grn:p.grn,onp:p.onp,oth:p.oth,...(p.dem==null?{}:{dem:p.dem}),...(p.dlp==null?{}:{dlp:p.dlp})},

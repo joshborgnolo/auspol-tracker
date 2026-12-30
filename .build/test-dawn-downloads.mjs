@@ -137,7 +137,7 @@ try {
   const plain = await browser.newPage(); await plain.setJavaScriptEnabled(false);
   await plain.setViewport({ width: 390, height: 786 }); await plain.goto(`${origin}/downloads/`, { waitUntil: "domcontentloaded" });
   const html = await plain.$$eval("#archive a.row, #about .notes li", (els) => els.map((e) => e.getBoundingClientRect().height));
-  assert.ok(html.length === 29 && html.every((h) => h > 0), "without JavaScript every archive link and note shows on the page");
+  assert.ok(html.length === 30 && html.every((h) => h > 0), "without JavaScript every archive link and note shows on the page");
   assert.deepEqual(errors, [], "no browser errors");
   console.log("PASS: Dawn downloads – contact's one panel, thumb-high rows, archives and notes in sheets, every file saves, at 320 to 1440px in both themes");
 } finally {

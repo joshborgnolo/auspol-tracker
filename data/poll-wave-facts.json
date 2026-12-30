@@ -4419,9 +4419,39 @@
     },
     {
       "house": "ANOP",
+      "end": "1977-11-16",
+      "field": "client",
+      "value": "The National Times"
+    },
+    {
+      "house": "ANOP",
+      "end": "1977-11-16",
+      "field": "mode",
+      "value": "Telephone"
+    },
+    {
+      "house": "ANOP",
+      "end": "1977-11-23",
+      "field": "client",
+      "value": "The National Times"
+    },
+    {
+      "house": "ANOP",
+      "end": "1977-11-23",
+      "field": "mode",
+      "value": "Telephone"
+    },
+    {
+      "house": "ANOP",
       "end": "1977-12-02",
       "field": "client",
       "value": "The National Times"
+    },
+    {
+      "house": "ANOP",
+      "end": "1980-09-28",
+      "field": "client",
+      "value": "AFR"
     },
     {
       "house": "ANOP",
