@@ -1718,3 +1718,10 @@ Saulwick_SMH_1981-05-20_page-11.pdf  # beside its own address: the publisher's o
 Saulwick_SMH_1981-09-09_page-13.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
 Saulwick_SMH_1981-12-09_page-13.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
 Saulwick_SMH_1984-11-23_page-6.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
+McNair-Anderson_Age_1984-11-29_page-15.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
+McNair-Anderson_SMH_1977-12-12_page-9.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
+Saulwick_Age_1979-12-01_page-10.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
+Saulwick_Age_1985-05-07_page-3.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
+Saulwick_SMH_1985-05-07_page-4.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
+Saulwick_SMH_1985-12-16_page-3.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
+Saulwick_SMH_1986-03-12_page-1.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
