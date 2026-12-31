@@ -317,6 +317,7 @@ test-dawn-election-search.mjs
 test-dawn-poll-samples.mjs
 test-dawn-poll-columns.mjs
 test-dawn-election-tint.mjs
+test-dawn-election-digits.mjs
 test-dawn-poll-finals.mjs
 test-dawn-poll-2pp-rows.mjs
 test-dawn-poll-leader-names.mjs

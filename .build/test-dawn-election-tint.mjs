@@ -21,8 +21,9 @@ const server = http.createServer((req, res) => {
 await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
 const browser = await puppeteer.launch({ executablePath: CHROME, headless: "new", args: ["--no-sandbox"] });
 
-/* terms whose government changed hands before the election: Labor took over from the Coalition in 1941 */
-const CHANGED = { 1943: "alp" };
+/* terms whose government changed hands before the election: Labor took over from the Coalition in 1941,
+   and the Coalition was caretaker from November 1975 (blue by the owner's word, 1 Jan 2027) */
+const CHANGED = { 1943: "alp", 1975: "lnp" };
 
 const rgb = (s) => s.match(/[\d.]+/g).slice(0, 3).map(Number);
 const lum = (c) => c.map((v) => ((v /= 255) <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)).reduce((t, v, i) => t + v * [0.2126, 0.7152, 0.0722][i], 0);
