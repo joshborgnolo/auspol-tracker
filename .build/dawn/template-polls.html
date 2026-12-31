@@ -151,14 +151,14 @@ body[data-term="1940"] :is(.e43,.e43-credit){display:block}
   :root:not([data-theme=light]) .eg{background:#fbf6f1}
   :root:not([data-theme=light]) .eg::before{inset:8px}
 }
-/* small screens: an opaque panel in the incumbent party's colour, with the year and faces knocked out in the page
-   colour. The dark takes the pale drawing, whose faces are light on dark, and a screen under 360px the year alone */
+/* small screens: the year and faces without the lettering or frame, cropped out of the same file, in one even tint so that no leader
+   stands out over another. The dark takes the pale drawing, whose faces are light on dark, and a screen under 360px the year alone */
 @media(max-width:64em){
   /* its own layer, above what follows, so the art can go behind the words and the election menu still opens over the controls */
   .hd{z-index:5}
-  .eg{position:absolute;z-index:-1;right:0;bottom:0;height:min(162px,100% - 3px);aspect-ratio:2156/1896;pointer-events:none;background:var(--eg-party,var(--alp))}
+  .eg{position:absolute;z-index:-1;right:0;bottom:0;height:min(162px,100% - 3px);aspect-ratio:2156/1896;pointer-events:none}
   /* the clip keeps the frame's edge out where the crop falls between pixels */
-  .eg::before{content:"";position:absolute;inset:0;clip-path:inset(1px 1px 0);background:var(--bg);-webkit-mask:var(--eg) 50% 91.67%/103.71% auto no-repeat;mask:var(--eg) 50% 91.67%/103.71% auto no-repeat}
+  .eg::before{content:"";position:absolute;inset:0;clip-path:inset(1px 1px 0);background:var(--ink);opacity:.16;-webkit-mask:var(--eg) 50% 91.67%/103.71% auto no-repeat;mask:var(--eg) 50% 91.67%/103.71% auto no-repeat}
   .eg span{display:none}
   :root[data-theme=dark] .eg::before{-webkit-mask:var(--eg-pale) 0 0/100% 100% no-repeat;mask:var(--eg-pale) 0 0/100% 100% no-repeat}
 }
@@ -167,7 +167,7 @@ body[data-term="1940"] :is(.e43,.e43-credit){display:block}
 }
 @media(max-width:359.98px){
   .eg{bottom:8px;height:113px;aspect-ratio:1.66}
-  :root .hd .eg.eg::before{clip-path:none;-webkit-mask:var(--eg-year) 100% 100%/contain no-repeat;mask:var(--eg-year) 100% 100%/contain no-repeat}
+  :root .hd .eg.eg::before{clip-path:none;opacity:.12;-webkit-mask:var(--eg-year) 100% 100%/contain no-repeat;mask:var(--eg-year) 100% 100%/contain no-repeat}
   .eg-credit.eg-credit{display:none!important}
 }
 @media(forced-colors:active) and (max-width:64em){.eg.eg{display:none!important}}
@@ -1646,8 +1646,6 @@ function hayOf(p){
    up, so "21-25 jun", "21–25 jun" and "21 - 25 jun" all find it (owner's report, 20 Dec 2026). A dash touching
    only one word stays put, so a negative net ("-5") still searches as typed. */
 function searchTerms(v){return v.trim().toLowerCase().replace(/[–—]/g,'-').replace(/\s+-\s+/g,'-').split(/\s+/).filter(Boolean)}
-const ELECTION_COUNT_QUERIES=new Set(['count','counts','election count','election counts','election result','election results','elections']);
-const electionCountSearch=value=>ELECTION_COUNT_QUERIES.has(searchTerms(value).join(' '));
 /* a whole number typed on its own, "1025" or "1,025" as the Sample column prints it, finds the polls whose
    sample or effective sample is exactly that (owner's call, 20 Dec 2026). Grouped with commas it means a
    sample and nothing else, so "1,025" no longer also finds an eff. 11,025; bare, it still reaches the rest
@@ -2161,9 +2159,9 @@ function drawList(){
   const tables=[],byFamily=F==='demographics'&&SPLIT==='country',ref=electionRef();
   const refTableFor=(key,e)=>refTable(e,labels,refColCount,`<colgroup><col class="poll-col"><col class="date-col"><col class="sample-col">${labels.map(()=>'<col>').join('')}</colgroup>`,key);
   let refHtml=ref?refTableFor(CYCLE,ref):'';
-  // ordinarily a result appears only where the filtered table has at least one poll from its cycle
-  const matchedCycles=new Set(rows.map(p=>p.cycle).filter(y=>y!=null)),countsWanted=electionCountSearch(q.value);
-  const allRefs=CYCLE==='all'?Object.entries(DATA.electionRefs||{}).filter(([key,e])=>refFacet(e)&&(countsWanted||matchedCycles.has(Number(key)))):[],refMonths=new Map();
+  // a result appears only where the filtered table has at least one poll from its cycle
+  const matchedCycles=new Set(rows.map(p=>p.cycle).filter(y=>y!=null));
+  const allRefs=CYCLE==='all'?Object.entries(DATA.electionRefs||{}).filter(([key,e])=>refFacet(e)&&matchedCycles.has(Number(key))):[],refMonths=new Map();
   for(const [key,e] of allRefs){
     if(columnSort)refHtml+=refTableFor(key,e);
     else{
@@ -2630,8 +2628,7 @@ $('#rival').addEventListener('click',e=>{
 let qt=0;
 function followSearch(){
   clearTimeout(qt);
-  /* only all terms has election counts when the next election's own term is in view */
-  const cycle=electionCountSearch(q.value)&&CYCLE==='current'?'all':cycleForYearQuery(q.value);
+  const cycle=cycleForYearQuery(q.value);
   if(cycle&&cycle!==CYCLE){cycleSelect.value=cycle;cycleSelect.dispatchEvent(new Event('change',{bubbles:true}))}else respond();
 }
 /* "2010-2" may be on its way to "2010-2013", so a range that would leave the term in view waits for a pause in the typing */
@@ -2650,8 +2647,6 @@ function setOrder(){
 async function chooseCycle(id){
   const token=++historyToken;
   document.body.dataset.term=id;
-  const government=CYCLE_TERMS.find(t=>id==='current'?t.current:String(t.year)===id)?.gov;
-  document.body.style.setProperty('--eg-party','var(--'+(government||'alp')+')');
   CYCLE=id;HISTORY=HISTORY_CACHE.get(id)||[];historyError=false;columnSort=null;CONTEST='lnp';consideration=false;ISSUE_MODE='ownership';
   setOrder();
   const rival=$('#rival');rival.dataset.r='lnp';rival.setAttribute('aria-checked','false');
