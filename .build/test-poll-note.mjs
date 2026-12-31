@@ -79,13 +79,23 @@ try {
       assert(!/An implied figure/.test(implied.full), at("implied: nothing on the published basis"));
       if (id === "all") assert(implied.full.includes("the AES, asked after an election, uses that election’s"), at("the AES's own flows are named"));
       if (!now) {
-        const flows = "according to the preference flows at " + (id === "all" ? "the election that opened each term" : "the last election"), head = "Share preferring either major party, after preferences are distributed ";
+        const flows = "according to the preference flows at " + (id === "all" ? "the election that opened each term" : "the last election"), head = (who = "either major party") => `Share preferring ${who}, after preferences are distributed `;
         /* the subtitle explains the columns on screen: both, or the implied one alone in a term with nothing published.
            All terms on a wide screen has the Labor v One Nation columns too (owner, 30 Dec 2026), and says how those are worked out */
         const both = await page.$eval("#list .tp:not(.ref-ledger)", (t) => !!t.querySelector(".h-alt")), contests = !!(await page.$("#list .tp.lanes"));
         assert.equal(contests, id === "all" && !phone, at("which contests show"));
         const own = contests ? `implied, against the Coalition: ${flows}; estimated, against One Nation: according to preference-flow estimates, see votes` : `implied: ${flows}`;
-        assert.equal(implied.subtitle, both ? `${head}(${own}; published: by an earlier election’s flows, respondent-allocated or a mix)` : head + flows, at("subtitle"));
+        const theirs = "published: by an earlier election’s flows, respondent-allocated or a mix";
+        /* it names One Nation from the first month whose table has the columns, which each basis starts at its own time */
+        const who = async () => contests ? `Labor versus the Coalition and, since ${await page.$$eval("#list .tp.lanes:not(.ref-ledger) .month-title h2, #list .tp.lanes:not(.ref-ledger) h2", (hs) => hs.at(-1).textContent)}, One Nation` : undefined;
+        assert.equal(implied.subtitle, both ? `${head(await who())}(${own}; ${theirs})` : head() + flows, at("subtitle"));
+        if (contests) {
+          await basis("Published");
+          await page.waitForFunction(() => !document.querySelector("#list").hasAttribute("aria-busy"));
+          assert.equal((await read()).subtitle, `${head(await who())}(${theirs}; ${own})`, at("subtitle, published first"));
+          assert(/since June 2025, One Nation/.test(implied.subtitle), at("One Nation's estimates start in June 2025"));
+          await basis("Implied");
+        }
       }
       /* a term with no published figure on file has no such view (test-published-2pp.mjs) */
       if (id === "1961") { assert(await page.$eval("#basis-toggle", (b) => b.disabled), at("nothing published")); continue; }
