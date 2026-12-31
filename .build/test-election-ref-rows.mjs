@@ -99,8 +99,8 @@ for (const [y, divs] of Object.entries(read(path.join(ROOT, "data", "division-re
 assert.equal(turnout.votingPopulation["2025"], 16409748, "2025: voting population is the tally room's national count");
 assert.equal(turnout.elections["2025"].turnout, Math.round(10000 * 16409748 / 18091591) / 100, "2025: turnout is the tally room's votes over enrolment");
 assert.equal(turnout.elections["2025"].informal, Math.round(1000 * 919512 / 16409748) / 10, "2025: informal is the tally room's");
-assert.match(page, /castText=\[e\.informal!=null\?e\.informal\.toFixed\(1\)\+'% informal':'',e\.turnout!=null\?'from a turnout of '\+e\.turnout\.toFixed\(1\)\+'%':''\]\.filter\(Boolean\)\.join\(', '\)/, "the desktop note reads x% informal, from a turnout of y%");
-assert.match(page, /castShort=\[e\.informal!=null\?e\.informal\.toFixed\(1\)\+'% informal':'',e\.turnout!=null\?'from '\+e\.turnout\.toFixed\(1\)\+'% turnout':''\]\.filter\(Boolean\)\.join\(', '\)/, "the short note reads x% informal, from y% turnout");
+assert.match(page, /castText=\[e\.informal!=null\?e\.informal\.toFixed\(1\)\+'%':'',e\.turnout!=null\?'from a turnout of '\+e\.turnout\.toFixed\(1\)\+'%':''\]\.filter\(Boolean\)\.join\(', '\)/, "each note reads x%, from a turnout of y%");
+assert.match(page, /castShort=castText/, "both widths use the same election note");
 assert.match(page, /<span class="basis-short">\$\{shortFold\.trimStart\(\)\}<\/span><span class="basis-long">\$\{fold\.trimStart\(\)\}<\/span>/, "each width shows its own note");
 assert.match(page, /F==='primary'&&i===labels\.length-1\?'Informal':label/, "the election-result heading alone renames Undecided to Informal");
 assert.match(page, /\(grouped\.length\?'<p>Others include '\+esc\(andList\(grouped\)\)\+'<\/p>':''\)/, "folded parties are named in the opened ledger, not the Informal note");

@@ -62,9 +62,9 @@ try {
     const lines = new Function("return " + src)();
     return els.map((el) => [el.textContent, lines(el)]);
   }, lines.toString());
-  const aes = notes.find(([t]) => t === "Informal- and non-voting share unreported, excluded"), cast = notes.find(([t]) => /^5\.6% informal, from 90\.7% turnout$/.test(t));
+  const aes = notes.find(([t]) => t === "Informal- and non-voting share unreported, excluded"), cast = notes.find(([t]) => /^5\.6%, from a turnout of 90\.7%$/.test(t));
   assert.ok(aes && aes[1] <= 2, "the AES note keeps its words and takes two lines at most: " + aes);
-  assert.ok(cast && cast[1] === 1, "the election's informal vote and turnout take one line: " + cast);
+  assert.ok(cast && cast[1] === 1, "the election's informal share and turnout take one line: " + cast);
   assert.ok(notes.every(([, n]) => n <= 2), "no undecided note runs past two lines: " + notes.filter(([, n]) => n > 2).join(" | "));
 
   /* a release that names only its month reads short, with its year only where it isn't the row's (owner, 30 Dec 2026) */
