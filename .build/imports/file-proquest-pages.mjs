@@ -112,7 +112,17 @@ const PAGES = [
   {"file": "McNair-Anderson_Sun-Herald_1985-11-17_page-22.pdf", "dir": "McNair articles", "saved": "November_17,_1985_(Page_22_of_.pdf", "id": "2526293207", "paper": "The Sun-Herald", "on": "17 November 1985", "page": 22, "firm": "McNair Anderson", "dates": ["1985-11-10"]},
   {"file": "Saulwick_Age_1986-09-06_page-3.pdf", "dir": "Saulwick articles", "saved": "September_6,_1986_(Page_3_of_1.pdf", "id": "2521396093", "paper": "The Age", "on": "6 September 1986", "page": 3, "firm": "Saulwick", "dates": ["1986-08-31"]},
   {"file": "AGB-McNair_Age_1992-11-16_page-3.pdf", "dir": "McNair articles", "saved": "November_16,_1992_(Page_3_of_4.pdf", "id": "2521631819", "paper": "The Age", "on": "16 November 1992", "page": 3, "firm": "AGB McNair", "dates": ["1992-11-04"]},
-  {"file": "Saulwick_Age_1994-10-29_page-3.pdf", "dir": "Saulwick articles", "saved": "October_29,_1994_(Page_3_of_26.pdf", "id": "2521974478", "paper": "The Age", "on": "29 October 1994", "page": 3, "firm": "Saulwick", "dates": ["1994-10-26"]}
+  {"file": "Saulwick_Age_1994-10-29_page-3.pdf", "dir": "Saulwick articles", "saved": "October_29,_1994_(Page_3_of_26.pdf", "id": "2521974478", "paper": "The Age", "on": "29 October 1994", "page": 3, "firm": "Saulwick", "dates": ["1994-10-26"]},
+  {"file": "Saulwick_Age_1980-04-28_page-3.pdf", "dir": "Saulwick articles", "saved": "April_28,_1980_(Page_3_of_38).pdf", "id": "2520784420", "paper": "The Age", "on": "28 April 1980", "page": 3, "firm": "Saulwick", "dates": ["1980-04-13"]},
+  {"file": "Saulwick_SMH_1980-04-28_page-1.pdf", "dir": "Saulwick articles", "saved": "April_28,_1980_(Page_1_of_29).pdf", "id": "2525910144", "paper": "The Sydney Morning Herald", "on": "28 April 1980", "page": 1, "firm": "Saulwick", "dates": ["1980-04-13"]},
+  {"file": "Saulwick_SMH_1980-04-28_page-8.pdf", "dir": "Saulwick articles", "saved": "April_28,_1980_(Page_8_of_29).pdf", "id": "2525910368", "paper": "The Sydney Morning Herald", "on": "28 April 1980", "page": 8, "firm": "Saulwick", "dates": ["1980-04-13"]},
+  {"file": "Saulwick_Age_1981-05-20_page-4.pdf", "dir": "Saulwick articles", "saved": "May_20,_1981_(Page_4_of_62).pdf", "id": "2521202288", "paper": "The Age", "on": "20 May 1981", "page": 4, "firm": "Saulwick", "dates": ["1981-05-03"]},
+  {"file": "Saulwick_SMH_1981-05-20_page-11.pdf", "dir": "Saulwick articles", "saved": "May_20,_1981_(Page_11).pdf", "id": "3389384134", "paper": "The Sydney Morning Herald", "on": "20 May 1981", "page": 11, "firm": "Saulwick", "dates": ["1981-05-03"]},
+  {"file": "Saulwick_Age_1981-09-09_page-18.pdf", "dir": "Saulwick articles", "saved": "September_9,_1981_(Page_18_of_.pdf", "id": "2521248504", "paper": "The Age", "on": "9 September 1981", "page": 18, "firm": "Saulwick", "dates": ["1981-08-23"]},
+  {"file": "Saulwick_SMH_1981-09-09_page-13.pdf", "dir": "Saulwick articles", "saved": "September_9,_1981_(Page_13_of_.pdf", "id": "2526141545", "paper": "The Sydney Morning Herald", "on": "9 September 1981", "page": 13, "firm": "Saulwick", "dates": ["1981-08-23"]},
+  {"file": "Saulwick_SMH_1981-12-09_page-13.pdf", "dir": "Saulwick articles", "saved": "December_9,_1981_(Page_13_of_4.pdf", "id": "2526351103", "paper": "The Sydney Morning Herald", "on": "9 December 1981", "page": 13, "firm": "Saulwick", "dates": ["1981-11-22"]},
+  {"file": "Saulwick_Age_1981-12-09_page-4.pdf", "dir": "Saulwick articles", "saved": "December_9,_1981_(Page_4_of_68.pdf", "id": "2521331541", "paper": "The Age", "on": "9 December 1981", "page": 4, "firm": "Saulwick", "dates": ["1981-11-22"]},
+  {"file": "Saulwick_SMH_1984-11-23_page-6.pdf", "dir": "Saulwick articles", "saved": "November_23,_1984_(Page_6).pdf", "id": "3389433756", "paper": "The Sydney Morning Herald", "on": "23 November 1984", "page": 6, "firm": "Saulwick", "dates": ["1984-11-18"]}
 ];
 /* firm, the date on file, then what the page prints */
 const FACTS = [
@@ -163,13 +173,13 @@ const FACTS = [
   ["Saulwick", "1984-11-29", {"start": "1984-11-28", "end": "1984-11-29", "published": "1984-12-01", "evidence": "SMH, 1 December 1984: by telephone on Wednesday and Thursday"}],
   ["ACNielsen", "1998-02-01", {"published": "1998-02-10", "sample": 2059, "evidence": "SMH, 10 February 1998: 2,059 people, January 30 to February 1"}],
   ["Saulwick", "1975-11-30", { start: "1975-11-29", end: "1975-11-30", evidence: "The Age, 9 December 1975: 2,000 people, the weekend of November 29-30" }],
-  ["Saulwick", "1980-04-13", { end: "1980-04-13", published: "1980-04-28", evidence: "The Age, 28 April 1980: front page report of the AGE POLL" }],
-  ["Saulwick", "1981-05-03", { end: "1981-05-03", published: "1981-05-20", evidence: "The Age and SMH, 20 May 1981: front page reports" }],
-  ["Saulwick", "1981-08-23", { end: "1981-08-23", published: "1981-09-09", evidence: "The Age, 9 September 1981: front page report of the AGE POLL" }],
+  ["Saulwick", "1980-04-13", { start: "1980-04-12", end: "1980-04-13", published: "1980-04-28", sample: 2000, evidence: "The Age p3 and SMH, 28 April 1980: 2,000 people, the weekend of April 12-13" }],
+  ["Saulwick", "1981-05-03", { start: "1981-05-02", end: "1981-05-03", published: "1981-05-20", sample: 2000, evidence: "SMH, 20 May 1981, p11: 2,000 people, the weekend of May 2-3" }],
+  ["Saulwick", "1981-08-23", { start: "1981-08-22", end: "1981-08-23", published: "1981-09-09", sample: 2000, evidence: "The Age, 9 September 1981, p18: 2,000 people, the weekend of 22-23 August" }],
   ["Saulwick", "1984-11-11", { start: "1984-11-03", end: "1984-11-11", published: "1984-11-16", sample: 2000, evidence: "SMH, 16 November 1984: 2,000 voters, the first two weekends of November" }],
-  ["Saulwick", "1984-11-18", { end: "1984-11-18", published: "1984-11-23", evidence: "The Age, 23 November 1984: front page report of the AGE POLL" }],
+  ["Saulwick", "1984-11-18", { start: "1984-11-16", end: "1984-11-18", published: "1984-11-23", sample: 2000, evidence: "SMH, 23 November 1984, p6: 2,000 voters, 16-18 November" }],
   ["Saulwick", "1974-12-08", { start: "1974-12-07", end: "1974-12-08", published: "1974-12-16", evidence: "The Age, 16 December 1974: 2,000 people on the weekend of December 7-8" }],
-  ["Saulwick", "1981-11-22", { end: "1981-11-22", published: "1981-12-09", evidence: "SMH, 9 December 1981: front page summary of the Herald Survey" }],
+  ["Saulwick", "1981-11-22", { start: "1981-11-21", end: "1981-11-22", published: "1981-12-09", sample: 2000, evidence: "SMH p13 and The Age p4, 9 December 1981: 2,000 people, the weekend of November 21-22" }],
   ["Saulwick", "1984-09-23", { start: "1984-09-14", end: "1984-09-23", published: "1984-10-06", sample: 2000, evidence: "The Age, 6 October 1984: 2,000 people, the weekends of 14-16 and 21-23 September" }],
   ["Saulwick", "1985-08-31", { end: "1985-08-31", published: "1985-09-10", evidence: "The Age, 10 September 1985: the last two weekends of August" }],
   ["Saulwick", "1985-10-27", { start: "1985-10-19", end: "1985-10-27", published: "1985-11-04", evidence: "SMH, 4 November 1985: the last two weekends of October" }],

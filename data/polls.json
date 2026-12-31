@@ -19600,7 +19600,25 @@
         "tpp_lnp": 47,
         "tppEra": "1977",
         "url": "https://www.proquest.com/docview/2520784406",
-        "published": "1980-04-28"
+        "published": "1980-04-28",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_Age_1980-04-28_page-3.pdf",
+            "publisher": "The Age"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_SMH_1980-04-28_page-1.pdf",
+            "publisher": "The Sydney Morning Herald"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_SMH_1980-04-28_page-8.pdf",
+            "publisher": "The Sydney Morning Herald"
+          }
+        ],
+        "dateStart": "1980-04-12"
       },
       {
         "date": "1980-04-15",
@@ -20187,9 +20205,20 @@
             "label": "Self-hosted article PDF",
             "url": "https://auspoltracker.com/poll-articles/Saulwick_Age_1981-05-20_page-1.pdf",
             "publisher": "The Age"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_Age_1981-05-20_page-4.pdf",
+            "publisher": "The Age"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_SMH_1981-05-20_page-11.pdf",
+            "publisher": "The Sydney Morning Herald"
           }
         ],
-        "published": "1981-05-20"
+        "published": "1981-05-20",
+        "dateStart": "1981-05-02"
       },
       {
         "date": "1981-05-10",
@@ -20304,7 +20333,20 @@
         "tpp_lnp": 39.4,
         "tppEra": "1980",
         "url": "https://www.proquest.com/docview/2521248597",
-        "published": "1981-09-09"
+        "published": "1981-09-09",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_Age_1981-09-09_page-18.pdf",
+            "publisher": "The Age"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_SMH_1981-09-09_page-13.pdf",
+            "publisher": "The Sydney Morning Herald"
+          }
+        ],
+        "dateStart": "1981-08-22"
       },
       {
         "date": "1981-08-29",
@@ -20427,7 +20469,21 @@
         "tpp_lnp": 43.7,
         "tppEra": "1980",
         "url": "https://www.proquest.com/docview/2526348724",
-        "published": "1981-12-09"
+        "published": "1981-12-09",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_SMH_1981-12-09_page-13.pdf",
+            "publisher": "The Sydney Morning Herald"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_Age_1981-12-09_page-4.pdf",
+            "publisher": "The Age"
+          }
+        ],
+        "dateStart": "1981-11-21",
+        "sample": 2000
       },
       {
         "date": "1981-12-05",
@@ -22294,7 +22350,15 @@
         "tppEra": "1983",
         "tppPrinted": "The Sydney Morning Herald, 23 November 1984, page 6",
         "url": "https://www.proquest.com/docview/2564092505",
-        "published": "1984-11-23"
+        "published": "1984-11-23",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_SMH_1984-11-23_page-6.pdf",
+            "publisher": "The Sydney Morning Herald"
+          }
+        ],
+        "dateStart": "1984-11-16"
       },
       {
         "date": "1984-11-18",
