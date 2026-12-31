@@ -43,25 +43,28 @@ try {
     await page.waitForFunction((want) => document.body.dataset.term === want, {}, id);
     return page.evaluate(() => {
       const art = [...document.querySelectorAll(".eg")].find((el) => getComputedStyle(el).display !== "none"), style = getComputedStyle(art, "::before");
-      return { className: art.className, colour: style.backgroundColor, opacity: style.opacity, party: document.body.style.getPropertyValue("--eg-party"), mask: style.maskImage };
+      return { className: art.className, panel: getComputedStyle(art).backgroundColor, elementOpacity: getComputedStyle(art).opacity, cutout: style.backgroundColor, page: getComputedStyle(document.body).backgroundColor, opacity: style.opacity, party: document.body.style.getPropertyValue("--eg-party"), mask: style.maskImage };
     });
   }
   for (const [id, want] of expected) {
     const got = await readArt(id), party = want.gov || "alp";
     assert.ok(got.className.includes(want.art), `${id}: its own election graphic is displayed`);
-    assert.equal(got.colour, colours[party], `${id}: the phone art is ${party}, the term's governing party`);
-    assert.equal(got.opacity, "1", `${id}: the phone art is fully opaque`);
+    assert.equal(got.panel, colours[party], `${id}: the opaque phone panel is ${party}, the term's governing party`);
+    assert.equal(got.cutout, got.page, `${id}: the year and faces are knocked out in the page colour`);
+    assert.equal(got.elementOpacity, "1", `${id}: the party-coloured panel is fully opaque`);
+    assert.equal(got.opacity, "1", `${id}: the cutout artwork is fully opaque`);
     assert.equal(got.party, `var(--${party})`, `${id}: the colour follows cycleTerms.gov`);
   }
-  console.log(`PASS: ${expected.size} election graphics use their own governing party, fully opaque on phones`);
+  console.log(`PASS: ${expected.size} election graphics are opaque panels in their own governing party's colour`);
 
   await page.select("#cycle", "current");
   await page.setViewport({ width: 320, height: 720 });
-  const year = await page.evaluate(() => { const style = getComputedStyle(document.querySelector(".e28"), "::before"); return { colour: style.backgroundColor, opacity: style.opacity, mask: style.maskImage }; });
-  assert.equal(year.colour, colours[expected.get("current").gov || "alp"], "the year-only art keeps the governing party's colour");
-  assert.equal(year.opacity, "1", "the year-only art is fully opaque");
+  const year = await page.evaluate(() => { const el = document.querySelector(".e28"), style = getComputedStyle(el, "::before"); return { panel: getComputedStyle(el).backgroundColor, cutout: style.backgroundColor, page: getComputedStyle(document.body).backgroundColor, opacity: getComputedStyle(el).opacity, mask: style.maskImage }; });
+  assert.equal(year.panel, colours[expected.get("current").gov || "alp"], "the year-only panel keeps the governing party's colour");
+  assert.equal(year.cutout, year.page, "the year is knocked out in the page colour");
+  assert.equal(year.opacity, "1", "the year-only panel is fully opaque");
   assert.ok(year.mask.includes("election-28-year.svg"), "the narrowest phone still uses the year-only crop");
-  console.log("PASS: the sub-360px election year is opaque in the same party colour");
+  console.log("PASS: the sub-360px election year is cut out of the same opaque party panel");
 
   await page.setViewport({ width: 1280, height: 900 });
   const desktop = await page.evaluate(() => { const style = getComputedStyle(document.querySelector(".e28"), "::before"); return { colour: style.backgroundColor, opacity: style.opacity }; });

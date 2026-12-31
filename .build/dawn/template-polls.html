@@ -151,14 +151,14 @@ body[data-term="1940"] :is(.e43,.e43-credit){display:block}
   :root:not([data-theme=light]) .eg{background:#fbf6f1}
   :root:not([data-theme=light]) .eg::before{inset:8px}
 }
-/* small screens: the year and faces without the lettering or frame, cropped out of the same file, opaque in the incumbent
-   party's colour. The dark takes the pale drawing, whose faces are light on dark, and a screen under 360px the year alone */
+/* small screens: an opaque panel in the incumbent party's colour, with the year and faces knocked out in the page
+   colour. The dark takes the pale drawing, whose faces are light on dark, and a screen under 360px the year alone */
 @media(max-width:64em){
   /* its own layer, above what follows, so the art can go behind the words and the election menu still opens over the controls */
   .hd{z-index:5}
-  .eg{position:absolute;z-index:-1;right:0;bottom:0;height:min(162px,100% - 3px);aspect-ratio:2156/1896;pointer-events:none}
+  .eg{position:absolute;z-index:-1;right:0;bottom:0;height:min(162px,100% - 3px);aspect-ratio:2156/1896;pointer-events:none;background:var(--eg-party,var(--alp))}
   /* the clip keeps the frame's edge out where the crop falls between pixels */
-  .eg::before{content:"";position:absolute;inset:0;clip-path:inset(1px 1px 0);background:var(--eg-party,var(--alp));-webkit-mask:var(--eg) 50% 91.67%/103.71% auto no-repeat;mask:var(--eg) 50% 91.67%/103.71% auto no-repeat}
+  .eg::before{content:"";position:absolute;inset:0;clip-path:inset(1px 1px 0);background:var(--bg);-webkit-mask:var(--eg) 50% 91.67%/103.71% auto no-repeat;mask:var(--eg) 50% 91.67%/103.71% auto no-repeat}
   .eg span{display:none}
   :root[data-theme=dark] .eg::before{-webkit-mask:var(--eg-pale) 0 0/100% 100% no-repeat;mask:var(--eg-pale) 0 0/100% 100% no-repeat}
 }
