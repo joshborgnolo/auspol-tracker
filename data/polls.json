@@ -19036,7 +19036,16 @@
         "sample": 2000,
         "tpp_alp": 51.8,
         "tpp_lnp": 48.2,
-        "tppEra": "1977"
+        "tppEra": "1977",
+        "url": "https://www.proquest.com/docview/2520843318",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_SMH_1979-05-11_page-2.pdf",
+            "publisher": "The Sydney Morning Herald"
+          }
+        ],
+        "published": "1979-05-11"
       },
       {
         "date": "1979-04-28",
@@ -23332,7 +23341,9 @@
         "tpp_alp": 54.2,
         "tpp_lnp": 45.8,
         "tppEra": "1984",
-        "dateStart": "1986-02-22"
+        "dateStart": "1986-02-22",
+        "url": "https://www.proquest.com/docview/2526839335",
+        "published": "1986-03-10"
       },
       {
         "date": "1986-03-15",

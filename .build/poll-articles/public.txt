@@ -1725,3 +1725,6 @@ Saulwick_Age_1985-05-07_page-3.pdf  # beside its own address: the publisher's ow
 Saulwick_SMH_1985-05-07_page-4.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
 Saulwick_SMH_1985-12-16_page-3.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
 Saulwick_SMH_1986-03-12_page-1.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
+Saulwick_Age_1979-05-11_page-4.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
+Saulwick_SMH_1979-05-11_page-2.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
+Saulwick_SMH_1986-03-10_page-5.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
