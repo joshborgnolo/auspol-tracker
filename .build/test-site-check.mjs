@@ -29,12 +29,13 @@
    ==================================================================== */
 
 import { createServer } from "node:http";
-import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { execFile, execFileSync } from "node:child_process";
 import { promisify } from "node:util";
 import { fileURLToPath } from "node:url";
+import { pointAtScans } from "./stage-site.mjs";
 
 const execFileP = promisify(execFile);
 const SCRIPT = fileURLToPath(new URL("./check-site.mjs", import.meta.url));
@@ -173,6 +174,25 @@ const close = (server, ...dirs) => server.close(() => dirs.forEach((d) => rmSync
     `expected ${expectedOff}, got ${r.status?.firstDiffAt}`);
   ok("index mismatch: file named", r.status?.file === "index.html");
   close(server, root);
+}
+
+/* --- the deploy points our article links at the articles' own site (stage-site.mjs, 30 Dec 2026): the same page,
+       until a link names another article or anything else moves ----------- */
+{
+  const ours = "https://auspoltracker.com/poll-articles/Polls_Age_1977-10-08_page-1.pdf";
+  const page = `<!doctype html><html><body>é <a href="${ours}">scan</a><script>const a=${JSON.stringify(ours).replaceAll("/", "\\/")}</script></body></html>`;
+  const stage = mkdtempSync(join(tmpdir(), "site-check-stage-"));
+  writeFileSync(join(stage, "page.html"), page);
+  const links = pointAtScans(stage, new Set(["Polls_Age_1977-10-08_page-1.pdf"])), served = readFileSync(join(stage, "page.html"), "utf8");
+  ok("article links: the deploy's own step changed both", links === 2 && !served.includes("poll-articles"), served);
+  for (const [name, live, code] of [["pointed at the articles' site", served, 0], ["another article", served.replace("page-1.pdf\"", "page-2.pdf\""), 2], ["other text", served.replace(">scan<", ">scam<"), 2]]) {
+    const { server, url } = await serve(wholeSite({ "archives/house/index.html": Buffer.from(live) }));
+    const root = rootWith({ "archives/house/index.html": page });
+    const r = await run(url, root, { SITE_CHECK_GRACE_MS: "1800" });
+    ok(`article links, ${name}: exit ${code}`, r.code === code, r.stdout + r.stderr);
+    close(server, root);
+  }
+  rmSync(stage, { recursive: true, force: true });
 }
 
 /* --- secondary-file mismatch: class 2, index itself clean -------------- */

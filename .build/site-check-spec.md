@@ -47,6 +47,9 @@ Do NOT re-derive expected values (poll counts, the "Updated" date) from
 mirror-drift this repo has just spent effort deleting. The committed
 `index.html` IS the expected value; compare hashes.
 
+One exception (31 Dec 2026): the deploy points links to our saved articles at the
+articles' own site, so either address of one article counts as the same bytes.
+
 ## Trigger
 
 Two entry points, for two different failures:

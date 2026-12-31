@@ -14,6 +14,10 @@
    gen-data and recreate the mirror-drift this repo just finished
    deleting). Compare hashes; extract asset URLs; GET them.
 
+   One difference is the deploy's own: it points links to our saved articles
+   at the articles' site (stage-site.mjs, since 30 Dec 2026), so those two
+   addresses of one article count as the same bytes, and nothing else does.
+
    Exit classes (coverage-doctor.mjs conventions, not check-coverage's):
 
      0  deployed bytes == committed bytes for every served file (the root
@@ -71,6 +75,7 @@ import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { SCANS } from "./shared/ledger-links.mjs";
 
 /* fileURLToPath, not URL.pathname: the working copy's path carries a space */
 const ROOT = process.env.SITE_CHECK_ROOT ||
@@ -148,6 +153,12 @@ function firstDiff(a, b) {
   for (let i = 0; i < n; i++) if (a[i] !== b[i]) return i;
   return a.length === b.length ? null : n;
 }
+
+/* a page with its article links as the repo writes them, plain or with a script's escaped slashes */
+const OURS = "https://auspoltracker.com/poll-articles/", escaped = (s) => s.replaceAll("/", "\\/");
+const asWritten = (buf) => buf.includes("auspol-tracker-articles")
+  ? Buffer.from(buf.toString("latin1").replaceAll(SCANS, OURS).replaceAll(escaped(SCANS), escaped(OURS)), "latin1") : buf;
+const samePage = (live, local) => live.equals(local) || asWritten(live).equals(asWritten(local));
 
 class FetchFail extends Error {}
 
@@ -249,7 +260,7 @@ async function main() {
     for (const f of [...pending]) {
       let got;
       try { got = await fetchBuf(f); } catch (e) { got = { status: 0, buf: null, err: e.message }; }
-      if (got.status === 200 && got.buf && got.buf.equals(locals[f])) {
+      if (got.status === 200 && got.buf && samePage(got.buf, locals[f])) {
         lives[f] = got.buf;
         pending.delete(f);
         console.log(`site-check: ${f} ok (${got.buf.length} bytes, attempt ${attempt})`);
@@ -263,14 +274,14 @@ async function main() {
           console.log(`site-check: ${f}: no usable response after grace (${got.err || `http ${got.status}`})`);
           emit(2, { file: f, reason: `no usable response (${got.err || `http ${got.status}`})` });
         }
-        const off = firstDiff(locals[f], got.buf);
+        const off = firstDiff(asWritten(locals[f]), asWritten(got.buf));
         console.log(`site-check: ${f}: MISMATCH after ${GRACE_MS / 1000}s grace — ` +
           `local ${locals[f].length}b (sha ${sha256(locals[f]).slice(0, 12)}) vs ` +
           `live ${got.buf.length}b (sha ${sha256(got.buf).slice(0, 12)}), first diff at byte ${off}`);
         emit(2, { file: f, reason: "content mismatch after grace", firstDiffAt: off });
       }
       if (got.buf) {
-        const off = firstDiff(locals[f], got.buf);
+        const off = firstDiff(asWritten(locals[f]), asWritten(got.buf));
         console.log(`site-check: ${f}: mismatch (first diff at byte ${off}; local ${locals[f].length}b vs live ${got.buf.length}b) — inside grace, retrying`);
       } else {
         console.log(`site-check: ${f}: fetch failed (${got.err || `http ${got.status}`}) — inside grace, retrying`);
