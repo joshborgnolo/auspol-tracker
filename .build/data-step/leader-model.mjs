@@ -56,8 +56,8 @@ export const LDM = JUR ? null : (() => {
   // A leadership-only release can postdate the newest voting-intention row.
   const t1 = DAYn([...apprAgg, ...ppm].reduce((m, r) => r.date > m ? r.date : m, LATEST_ISO));
   const ELEC_DAYS = Object.values(ELECTIONS).map((e) => e && e.date).filter(Boolean).map(DAYn);
-  const PARTY_OF = { Whitlam: "alp", Hayden: "alp", Hawke: "alp", Keating: "alp", Beazley: "alp", Crean: "alp", Latham: "alp", Rudd: "alp", Gillard: "alp", Shorten: "alp", Albanese: "alp",
-    Gorton: "lnp", McMahon: "lnp", Snedden: "lnp", Fraser: "lnp", Peacock: "lnp", Howard: "lnp", Hewson: "lnp", Downer: "lnp", Nelson: "lnp", Turnbull: "lnp", Abbott: "lnp", Morrison: "lnp", Dutton: "lnp", Ley: "lnp", Taylor: "lnp", Hanson: "onp" };
+  const PARTY_OF = { Curtin: "alp", Chifley: "alp", Evatt: "alp", Calwell: "alp", Whitlam: "alp", Hayden: "alp", Hawke: "alp", Keating: "alp", Beazley: "alp", Crean: "alp", Latham: "alp", Rudd: "alp", Gillard: "alp", Shorten: "alp", Albanese: "alp",
+    Menzies: "lnp", Fadden: "lnp", Holt: "lnp", McEwen: "lnp", Gorton: "lnp", McMahon: "lnp", Snedden: "lnp", Fraser: "lnp", Peacock: "lnp", Howard: "lnp", Hewson: "lnp", Downer: "lnp", Nelson: "lnp", Turnbull: "lnp", Abbott: "lnp", Morrison: "lnp", Dutton: "lnp", Ley: "lnp", Taylor: "lnp", Hanson: "onp" };
   /* each office's holders from CYC_META's handovers: [{ person, from, to }] */
   const stintsOf = (office) => {
     const raw = [];

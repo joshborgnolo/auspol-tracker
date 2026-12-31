@@ -9,7 +9,7 @@ import { publicArticles } from "./poll-articles.mjs";
 import { NOT_A_WAVE, MOVED, FILLED } from "./bulletin-gallup-corrections.mjs";
 
 assert.equal(LATER_VOTING_COUNT, 88);
-assert.equal(LATER_LEADERSHIP_WAVES.length, 292);
+assert.equal(LATER_LEADERSHIP_WAVES.length, 294);
 let nonNullNets = 0;
 const sourceIds = new Set();
 const sourceHashes = JSON.parse(fs.readFileSync("data/later-gallup-source-hashes.json", "utf8"));
@@ -22,12 +22,12 @@ for (const w of LATER_LEADERSHIP_WAVES) {
     assert(output.sources.some((s) => s.url === role.url));
     assert(output.sources.every((s) => !s.url.startsWith("https://auspoltracker.com/")), `${w.date}: our own scan is not published, so it is not linked`);
     assert(output.sourceNote.includes(role.publisher));
-  } else sourceIds.add(w.pm?.articleId || w.opp?.articleId);
+  } else if (w.pm || w.opp) sourceIds.add(w.pm?.articleId || w.opp?.articleId);
 }
-assert.equal(nonNullNets, 569);
+assert.equal(nonNullNets, 570);
 assert.equal(LATER_LEADERSHIP_WAVES.filter((w) => w.pm?.relation === "conflict" || w.opp?.relation === "conflict").length, 8);
 assert.equal(LATER_LEADERSHIP_WAVES.filter((w) => w.pm && w.opp && w.pm.published !== w.opp.published).length, 79);
-assert.deepEqual([...new Set(LATER_LEADERSHIP_WAVES.flatMap((w) => [w.pmPpm, w.oppPpm]))], [null]);
+assert.deepEqual(LATER_LEADERSHIP_WAVES.filter((w) => w.pmPpm != null || w.oppPpm != null).map((w) => [w.date, w.pmPpm, w.oppPpm, w.ppm?.articleId]), [["1953-05-03", 52, 34, "48292266"]], "one preferred-PM pair, linked to its report");
 
 const cycleSource = JSON.parse(fs.readFileSync(".build/newtracker/assets/cycle-source.json", "utf8"));
 const dialect = fs.readFileSync(".build/dawn/template-polls.html", "utf8");
@@ -141,4 +141,4 @@ for (const a of ratings) for (const b of ratings) if (a.role === b.role && a.fig
 // the figures are in Morgan's saved table, The Canberra Times's of 3 July 1972 or, for April 1971, read on the live scan (see the row's evidence).
 const EMPTY_CAPTURES = ["1971-04-25", "1971-06-27", "1971-08-29", "1971-09-26", "1972-11-05"];
 for (const w of voting) if (/^sun-herald/.test(w.source.articleId)) assert(EMPTY_CAPTURES.includes(w.source.articleId.slice(11)), `${w.date}: a new Sun-Herald page needs a capture that shows it`);
-console.log(`PASS: 88 later voting rows and 292 Gallup leadership rows, 569 nets, ${read} of them found on the saved Bulletin page; every row linked to NLA or Trove`);
+console.log(`PASS: 88 later voting rows and 294 Gallup leadership rows, 570 nets, ${read} of them found on the saved Bulletin page; every row linked to NLA or Trove`);

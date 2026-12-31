@@ -622,11 +622,13 @@ if (!JUR && LDM && leaderModel) {
     }
     const ppmHistory = leaderModel.ppm.filter((s) => s.contest === "pm-opp").map((s) => ({ pm: s.pm, opp: s.opp, pmParty: s.pmParty, oppParty: s.oppParty,
       m: s.m.filter((m) => m[0] < dx(ELECTION.date)).map((m) => [m[0], r1(50 + m[1] / 2), r1(50 + m[2] / 2), r1(50 + m[3] / 2)]) })).filter((s) => s.m.length);
+    /* "All" opens at the first preferred-PM line: a reading with no neighbour would open it on decades of nothing */
+    const ppmFirstX = Math.min(...ppmHistory.flatMap((s) => s.m.filter((p, i) => [s.m[i - 1], s.m[i + 1]].some((q) => q && Math.abs(q[0] - p[0]) <= 0.52)).map((p) => p[0])));
     writeAtomic(DAWN_LEAD_ASSET, steady({
       v: 1, asOf: isoD(t1), latestPoll: latestPollOf(newest),
       election: { date: ELECTION.date }, weeks: weeks.map(isoD), series: series.map((s) => s.out), rank,
       polls, history, people: people.map(({ key, ...p }) => p), past: past.sort(byDay), firstX: Math.floor(firstX * 100) / 100,
-      ppm: { series: pairs, polls: ppmPolls, history: ppmHistory, past: ppmPast.sort(byDay), firstX: Math.floor(Math.min(...ppmHistory.map((s) => s.m[0][0])) * 100) / 100 },
+      ppm: { series: pairs, polls: ppmPolls, history: ppmHistory, past: ppmPast.sort(byDay), firstX: Math.floor(ppmFirstX * 100) / 100 },
       fav: { series: favSeries, polls: favPolls, history: favHistory, past: favPast.sort(byDay), firstX: Math.floor(favFirstX * 100) / 100 },
       terms: CYCLE_DEFS.filter((c) => c.eDate).map((c) => ({ year: c.year, gov: c.gov, pm: c.pm || "", e: c.eDate, ...(c.current ? { current: 1 } : {}) }))
         .sort((a, b) => (a.e < b.e ? -1 : 1)),

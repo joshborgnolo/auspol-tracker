@@ -72507,7 +72507,24 @@
     "1943": [],
     "1946": [],
     "1949": [],
-    "1951": [],
+    "1951": [
+      {
+        "date": "1953-01-08",
+        "firm": "APOP Gallup",
+        "pmNet": 10,
+        "oppNet": null,
+        "pmPpm": null,
+        "oppPpm": null
+      },
+      {
+        "date": "1953-05-03",
+        "firm": "APOP Gallup",
+        "pmNet": null,
+        "oppNet": null,
+        "pmPpm": 52,
+        "oppPpm": 34
+      }
+    ],
     "1954": [],
     "1955": [],
     "1958": [],

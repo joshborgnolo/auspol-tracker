@@ -108,7 +108,7 @@ other,undecided,mode) + appended `dlp,pollster,date_basis,note,article_id,url`.
 ## Leadership mining (second file pair, begun 73780ff, 2026-09-04)
 
 The same corpus yields leadership readings: `data/trove-leader-approval.csv`
-(753 rows, 1941–1995) and `data/trove-preferred-pm.csv` (155 waves), begun
+(754 rows, 1941–1995) and `data/trove-preferred-pm.csv` (155 waves), begun
 from `.matilda/probe/trove-leadership-gen.py` from a hand-QA'd block dump
 (`.matilda/probe/trove-approval-qa.txt`, produced by `trove-approval-dump.py`
 — keyword-window dump over the on-disk OCR texts: approval/rating/"done a

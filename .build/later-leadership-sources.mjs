@@ -9,6 +9,7 @@ const records = (file) => {
   return rows.map((cells) => Object.fromEntries(header.map((k, i) => [k, cells[i]])));
 };
 const trove = records("data/trove-leader-approval.csv");
+const preferred = records("data/trove-preferred-pm.csv");
 const bulletin = records("data/bulletin-leader-approval.csv");
 const articleRows = parseCsv(fs.readFileSync("data/trove-poll-articles.csv", "utf8"));
 const articles = new Map(articleRows.slice(1).map((r) => [r[0], {
@@ -45,15 +46,23 @@ function sourceFor(row, field) {
     evidence: { quote: match.note, check: { approve: +match.approve, disapprove: +match.disapprove, ...(match.undecided !== "" ? { undecided: +match.undecided } : {}) } } };
 }
 
+/* a survey that printed only a preferred-PM pair has no rating to source, so the pair's report is linked */
+function ppmSourceFor(row) {
+  if (row.pmPpm == null || row.pmNet != null || row.oppNet != null) return null;
+  const matches = preferred.filter((r) => r.date === row.date && r.pollster === row.firm && +r.share_pm === row.pmPpm && +r.share_opposition === row.oppPpm);
+  assert.equal(matches.length, 1, `${row.cycle}|${row.date}|${row.firm}: preferred-PM source`);
+  return sourceId(matches[0]);
+}
+
 const seen = new Set();
 export const LATER_LEADERSHIP_WAVES = Object.entries(approvals).flatMap(([cycle, rows]) => rows.filter((row) => ["APOP Gallup", "Morgan Gallup"].includes(row.firm) && row.date >= "1942-01-01" && row.date <= "1985-12-31").map((sourceRow) => {
   const row = { ...sourceRow, cycle }, key = `${cycle}|${row.date}|${row.firm}`;
   assert(!seen.has(key), `${key}: duplicate leadership target`); seen.add(key);
   const pm = sourceFor(row, "pmNet"), opp = sourceFor(row, "oppNet");
-  return { ...row, pmPpm: row.pmPpm ?? null, oppPpm: row.oppPpm ?? null, pm, opp };
+  return { ...row, pmPpm: row.pmPpm ?? null, oppPpm: row.oppPpm ?? null, pm, opp, ppm: ppmSourceFor(row) };
 }));
-assert.equal(LATER_LEADERSHIP_WAVES.length, 292);
-assert.equal(LATER_LEADERSHIP_WAVES.filter((w) => w.firm === "APOP Gallup").length, 3);
+assert.equal(LATER_LEADERSHIP_WAVES.length, 294);
+assert.equal(LATER_LEADERSHIP_WAVES.filter((w) => w.firm === "APOP Gallup").length, 5);
 assert.equal(LATER_LEADERSHIP_WAVES.filter((w) => w.firm === "Morgan Gallup").length, 289);
 
 const outputSource = (source) => ({
@@ -68,8 +77,8 @@ export function laterLeadershipSource(cycle, firm, date, pmNet, oppNet) {
   assert.equal(w.pmNet ?? null, pmNet ?? null); assert.equal(w.oppNet ?? null, oppNet ?? null);
   const pm = w.pm && outputSource(w.pm), opp = w.opp && outputSource(w.opp);
   const same = pm && opp && pm.articleId === opp.articleId;
-  const sources = same ? [pm] : [pm, opp].filter(Boolean);
-  const published = same || !opp || !pm || pm.published === opp.published ? (pm || opp).published : null;
+  const sources = w.ppm ? [w.ppm] : same ? [pm] : [pm, opp].filter(Boolean);
+  const published = w.ppm ? w.ppm.published : same || !opp || !pm || pm.published === opp.published ? (pm || opp).published : null;
   const conflicts = [...new Set([w.pm?.relation, w.opp?.relation].filter((r) => r === "conflict"))];
   const note = [
     conflicts.length ? "The paper's tables do not all agree on this reading: this is the figure most of them give, or the first printed." : null,

@@ -2,8 +2,8 @@
   "schema": 1,
   "scope": "Source-verified Trove leadership import only; no polls.json or cycleApproval writes.",
   "counts": {
-    "accepted": 774,
-    "acceptedApproval": 632,
+    "accepted": 775,
+    "acceptedApproval": 633,
     "acceptedPreferredPm": 142,
     "unchanged": 132,
     "unchangedApproval": 120,

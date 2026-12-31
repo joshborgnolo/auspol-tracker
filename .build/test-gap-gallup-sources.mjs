@@ -45,13 +45,13 @@ const readRows = (file) => {
   return rows.map((cells) => Object.fromEntries(header.map((key, i) => [key, cells[i]])));
 };
 assert.equal(readRows("data/trove-primary-vote.csv").length, 112);
-assert.equal(readRows("data/trove-leader-approval.csv").length, 753);
+assert.equal(readRows("data/trove-leader-approval.csv").length, 754);
 assert.equal(readRows("data/trove-preferred-pm.csv").length, 155);
 for (const [file, count] of [["data/trove-primary-vote.csv", 3], ["data/trove-leader-approval.csv", 0], ["data/trove-preferred-pm.csv", 0]]) {
   assert.equal(readRows(file).filter((r) => r.date >= "1956-01-01" && r.date <= "1968-12-31").length, count);
 }
 const skill = fs.readFileSync(".matilda/skills/auto-skill-auspol-trove-vi-mining/SKILL.md", "utf8");
-assert(skill.includes("112 rows, 1943–1995") && skill.includes("753 rows, 1941–1995") && skill.includes("155 waves, incumbent-first"));
+assert(skill.includes("112 rows, 1943–1995") && skill.includes("754 rows, 1941–1995") && skill.includes("155 waves, incumbent-first"));
 assert(skill.includes("509 poll articles across 1956–68 (mean 39.2/yr)") && skill.includes("57 1956–68 voting-intention rows"));
 assert(!skill.includes("51 rows, 1943–1985") && !skill.includes("(120 rows, 1942–1985)"));
 console.log("PASS: 57 gap rows, 17 exact source packets, 3 Trove votes/0 leadership; current skill counts and 1956–68 source limits pinned");

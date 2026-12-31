@@ -8,8 +8,8 @@ import { writeJsonAtomic } from "./atomic-write.mjs";
 import { buildLeadership, parseCsv, cycleExclusionKey } from "./build-trove-leadership.mjs";
 
 const OUT = "data/polls.json";
-const TERMS = ["1940", "1987", "1990", "1993", "1996"];
-const ELECTIONS = ["1940-09-21", "1943-08-21", "1984-12-01", "1987-07-11", "1990-03-24", "1993-03-13", "1996-03-02", "1998-10-03"];
+const TERMS = ["1940", "1951", "1987", "1990", "1993", "1996"];
+const ELECTIONS = ["1940-09-21", "1943-08-21", "1951-04-28", "1954-05-29", "1984-12-01", "1987-07-11", "1990-03-24", "1993-03-13", "1996-03-02", "1998-10-03"];
 const KEYS = ["pmNet", "oppNet", "pmPpm", "oppPpm"];
 const termOf = (date) => {
   for (let i = 0; i < ELECTIONS.length - 1; i++) if (date >= ELECTIONS[i] && date < ELECTIONS[i + 1]) return ELECTIONS[i].slice(0, 4);

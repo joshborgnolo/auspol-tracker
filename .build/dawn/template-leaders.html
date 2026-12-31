@@ -228,6 +228,8 @@ const POLLS_HREF='../polls/';
 const LONG=12;
 const net=v=>sgn(v).replace(/\.0$/,'');
 const lineW=long=>long?1.4:2.5;
+/* a reading with no neighbour to draw a line to is a ring; a near window has the printed dot instead */
+const lone=(S,ys,p,color)=>{ys.push(p.y);S.rings.push({x:p.x,y:p.y,color,r:2.5})};
 const offersComponent=(M,mode)=>{
   if(mode==='net')return true;
   const [a,b]=winRange(WIN),inside=x=>x>=a-1e-6&&x<=b+1e-6;
@@ -284,7 +286,7 @@ function ratingScene(M,narrow,W=600){
       if(!all.length||all[all.length-1].x<a-.05||all[0].x>b+.05)continue;
       /* split where nobody asked for half a year */
       const runs=[[]];all.forEach((p,i)=>{if(i&&p.x-all[i-1].x>.52)runs.push([]);runs[runs.length-1].push(p)});
-      for(const r of runs){if(r.length<2)continue;
+      for(const r of runs){if(r.length<2){if(!dots&&r.length&&!r[0].join)lone(S,rawYs,r[0],col);continue}
         rawYs.push(...r.flatMap(p=>[p.y-p.ci,p.y+p.ci]));
         const fit=sm?smoothRun(r.map(p=>p.join?{...p,count:1}:p),sm,mode==='net'?-Infinity:0):r;
         past.push({color:col,pts:fit,w:long?1.3:2.25,thin:long,smooth:!!sm});
@@ -504,7 +506,7 @@ function ppmScene(narrow,W=600){
       sides(h).forEach(([who,party,f])=>{
         const col=COLOR(party),all=h.m.map(m=>({x:m[0],y:f(m[1]),lo:Math.min(f(m[2]),f(m[3])),hi:Math.max(f(m[2]),f(m[3]))})).map(p=>({...p,ci:(p.hi-p.lo)/2}));
         const runs=[[]];all.forEach((p,i)=>{if(i&&p.x-all[i-1].x>.52)runs.push([]);runs[runs.length-1].push(p)});
-        for(const r of runs){if(r.length<2)continue;
+        for(const r of runs){if(r.length<2){if(!dots&&r.length)lone(S,rawYs,r[0],col);continue}
           rawYs.push(...r.flatMap(p=>[p.lo,p.hi]));
           const fit=sm?smoothRun(r,sm):r;
           past.push({color:col,pts:fit,w:long?1.2:2.25,thin:long,smooth:!!sm});

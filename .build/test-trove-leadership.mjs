@@ -305,7 +305,7 @@ function acceptedSource(articleId, date, leader, measure = "job-rating") {
   ok(row, `expected accepted source row ${articleId}/${date}/${leader}/${measure}`);
   return row;
 }
-equal(built.report.counts.accepted, 774, "768 established raw leadership inputs plus four B approval rows and two B preferred-PM rows");
+equal(built.report.counts.accepted, 775, "768 established raw leadership inputs plus four B approval rows, two B preferred-PM rows and the April 1969 Whitlam recollection");
 equal(built.report.completeJobRatingsForMainReview.length, 133, "133 complete all-voter approve/disapprove records reach main review; new approve-only and attribute readings stay out");
 equal(built.report.preferredPmForMainReview.length, 121, "B adds 2 raw PPM rows but both remain explicitly excluded from cycle main review by cycleEligible:false");
 ok(!built.report.preferredPmForMainReview.some(row => ["126956855", "127200349"].includes(row.article_id)), "both complete B PPM pairs stay raw, never main-review aggregate entries");

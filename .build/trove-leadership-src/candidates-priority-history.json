@@ -424,6 +424,43 @@
         { "leader": "arthur_calwell", "base": "own-party voters (Labor)", "approve": 35 },
         { "leader": "eddie_ward", "base": "own-party voters (Labor)", "approve": 24 }
       ]
+    },
+    {
+      "id": "gallup-1969-apr-whitlam-approval",
+      "articleId": "110679543",
+      "publicationDate": "1971-09-29",
+      "quotes": {
+        "main": "More than two years ago, in April 1969, Mr Whitlam was ap-proved of by 54 per cent of all voters.",
+        "approvalContext": "By October in that year, just before the elections, this approval was felt by just over two in five, and it stayed at about that level thereafter."
+      },
+      "evidence": [
+        "main",
+        "approvalContext"
+      ],
+      "defaults": {
+        "type": "approval",
+        "date": "1969-04-15",
+        "leader": "gough_whitlam",
+        "role": "opposition",
+        "measure": "job-rating",
+        "base": "all",
+        "approve": 54,
+        "pollster": "Gallup",
+        "date_basis": "printed-month",
+        "baseAnchor": [
+          "of all voters"
+        ],
+        "measureAnchor": [
+          "ap-proved"
+        ],
+        "dateAnchor": [
+          "April 1969"
+        ],
+        "note": "Don Aitkin, writing in September 1971, recalls Gallup approval of Whitlam among all voters in April 1969. No disapproval, undecided, sample or interview dates are printed, so it gives no net rating."
+      },
+      "rows": [
+        {}
+      ]
     }
   ]
 }
