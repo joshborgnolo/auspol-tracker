@@ -1708,3 +1708,13 @@ Saulwick_Age_1972-07-01_page-5.pdf  # beside its own address: the publisher's ow
 Saulwick_Age_1973-06-16_page-1.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
 Saulwick_SMH_1971-06-12_page-2.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
 Saulwick_SMH_1972-03-11_page-7.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
+Saulwick_Age_1980-04-28_page-3.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
+Saulwick_Age_1981-05-20_page-4.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
+Saulwick_Age_1981-09-09_page-18.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
+Saulwick_Age_1981-12-09_page-4.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
+Saulwick_SMH_1980-04-28_page-1.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
+Saulwick_SMH_1980-04-28_page-8.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
+Saulwick_SMH_1981-05-20_page-11.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
+Saulwick_SMH_1981-09-09_page-13.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
+Saulwick_SMH_1981-12-09_page-13.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
+Saulwick_SMH_1984-11-23_page-6.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
