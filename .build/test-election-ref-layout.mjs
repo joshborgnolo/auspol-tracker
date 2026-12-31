@@ -138,6 +138,38 @@ try {
     }
     await page.close();
   }
+  /* a result with fewer parties than its term's polls still fills a phone's width, in as many columns as it has parties
+     and under its own headings, and lines up with any month below it that has as many (owner, 1 Jan 2027) */
+  {
+    const page = settled(await browser.newPage());
+    page.on("pageerror", (e) => errors.push(String(e)));
+    await page.setViewport({ width: 390, height: 844 });
+    for (const [facet, term, least] of [["primary", "1987", 1], ["primary", "1972", 1], ["primary", "1998", 1], ["primary", "all", 25], ["seats", "2022", 1], ["seats", "all", 2]]) {
+      await page.goto(`http://127.0.0.1:${server.address().port}/polls/?facet=${facet}`, { waitUntil: "domcontentloaded" });
+      await page.waitForFunction(() => document.querySelectorAll("#list tr.poll").length > 5);
+      await page.select("#cycle", term);
+      await page.waitForFunction((least) => document.querySelectorAll("#list .ref-ledger").length >= least && !document.querySelector("#list").textContent.includes("Loading "), { timeout: 60000 }, least);
+      for (const width of [430, 390, 375, 320]) {
+        await page.setViewport({ width, height: 844 });
+        const rows = await page.evaluate(() => {
+          for (const el of document.querySelectorAll("#list .shut, #list .far")) el.classList.remove("shut", "far");
+          const edges = (el) => { const r = el.getBoundingClientRect(); return [r.left, r.right]; };
+          const shown = (els) => [...els].filter((el) => el.getClientRects().length).map(edges);
+          const months = [...document.querySelectorAll("#list table:not(.ref-ledger)")].slice(0, 12).map((t) => shown(t.querySelector("tr.poll").querySelectorAll(":scope > td.value")));
+          return [...document.querySelectorAll("#list .ref-ledger")].map((t) => ({ year: t.querySelector(".ref-row").dataset.election, row: edges(t.querySelector(".ref-row")),
+            heads: shown(t.querySelectorAll(".measure-head")), cells: shown(t.querySelectorAll(".ref-row > td.value")), months }));
+        });
+        const near = (a, b) => a.length === b.length && a.every((x, i) => Math.abs(x[0] - b[i][0]) < 1 && Math.abs(x[1] - b[i][1]) < 1);
+        for (const r of rows) {
+          const where = `${width}px ${facet} ${term}, the ${r.year} term's result`;
+          assert.ok(Math.abs(r.cells[0][0] - r.row[0]) < 1 && Math.abs(r.cells.at(-1)[1] - r.row[1]) < 1, `${where} runs the row's whole width: ${JSON.stringify(r.cells)} in ${r.row}`);
+          assert.ok(near(r.heads, r.cells), `${where} has each figure under its heading`);
+          for (const m of r.months) if (m.length === r.cells.length) assert.ok(near(m, r.cells), `${where} shares the columns of a month with as many parties`);
+        }
+      }
+    }
+    await page.close();
+  }
   assert.deepEqual(errors, [], "no page errors");
   console.log("PASS: the election row heads past terms' Primary and 2PP lists, in the polls' columns at 1280px and 390px");
 } finally {
