@@ -59,7 +59,7 @@ try {
   assert.deepEqual(t.heads.slice(4, 7), ["Albanese fav.", "Taylor fav.", "Hanson fav."], "and the favourability columns too");
   assert(t.rows.every((r) => r.every((c) => !c.label)), "a named heading leaves its figures unlabelled on a wide screen");
   t = await month(page, "February 2026");
-  assert.deepEqual(t.heads.slice(1, 3), ["Albanese appr.", "Opp. appr."], "February 2026: Ley gave way to Taylor, so the opposition columns keep the role");
+  assert.deepEqual(t.heads.slice(1, 3), ["Albanese appr.", "Ley/Taylor appr."], "February 2026: Ley gave way to Taylor, so the opposition columns are headed by both, Ley first");
   const oppNames = new Set(t.rows.map((r) => r[1]).filter((c) => c.value !== "–").map((c) => c.label));
   assert.deepEqual([...oppNames].sort(), ["Ley", "Taylor"], "and each opposition figure names its leader");
   t = await month(page, "June 2025");
@@ -69,10 +69,17 @@ try {
 
   ({ page, errors } = await open(1280, "2013"));
   t = await month(page, "September 2015");
-  assert.deepEqual(t.heads.slice(1, 3), ["PM appr.", "Shorten appr."], "September 2015: Abbott gave way to Turnbull, so the PM's columns keep the role");
+  assert.deepEqual(t.heads.slice(1, 3), ["Abbott/Turnbull appr.", "Shorten appr."], "September 2015: Abbott gave way to Turnbull, so the PM's columns are headed by both");
   const pm = t.rows.map((r) => r[0]).filter((c) => c.value !== "–");
   assert.deepEqual([...new Set(pm.map((c) => c.label))].sort(), ["Abbott", "Turnbull"], "and each PM figure names its leader");
   assert(t.rows.every((r) => r[0].ink.includes("--lnp") && r[1].ink.includes("--alp")), "a Coalition PM's ratings, dashes included, are in Coalition blue and a Labor leader's in Labor red");
+  await page.close();
+
+  ({ page, errors } = await open(1280, "2010"));
+  t = await month(page, "June 2013");
+  assert.deepEqual(t.heads.slice(1), ["Gillard/Rudd appr.", "Abbott appr.", "Gillard/Rudd fav.", "Abbott fav."], "June 2013: Gillard gave way to Rudd, so no heading reads PM appr.");
+  assert.deepEqual([...new Set(t.rows.map((r) => r[0]).filter((c) => c.value !== "–").map((c) => c.label))].sort(), ["Gillard", "Rudd"], "and each PM figure names its leader");
+  assert.deepEqual(errors, [], "2010 term: no page errors");
   await page.close();
 
   ({ page, errors } = await open(1280, "all"));
@@ -92,7 +99,7 @@ try {
   for (const want of ["Albanese appr.", "Ley appr.", "Taylor appr.", "Hanson appr."]) assert(labels.has(want), `phone: a figure is labelled ${want}`);
   assert.deepEqual(errors, [], "phone: no page errors");
   await page.close();
-  console.log("PASS: leader columns are headed by name, keep the role where an office changed hands that month, take each term's party colours, and show Hanson in all terms only where she was rated");
+  console.log("PASS: leader columns are headed by name, name both leaders where an office changed hands that month, take each term's party colours, and show Hanson in all terms only where she was rated");
 } finally {
   await browser.close();
   server.close();

@@ -1717,8 +1717,8 @@ const netOf=(p,k,kind='approval')=>{
 };
 /* (owner, 31 Dec 2026) Each month's leader columns are headed with the names of the leaders its polls rated. The
    month's table is drawn inside inMonth, which holds LEADER_MONTH to that month's names while it is written: one name
-   to an office heads its columns; an office that changed hands that month keeps its role, and each figure names its
-   leader. In all terms, Hanson's columns come only with a month that rated her */
+   to an office heads its columns; an office that changed hands that month is headed by both names, earlier first,
+   and each figure names its leader (owner, 31 Dec: June 2013 should not read "PM appr."). In all terms, Hanson's columns come only with a month that rated her */
 const STINTS=()=>(typeof DATA!=='undefined'&&DATA.leaderStints)||{pm:[],opp:[]};
 const ratedOn=p=>{const e=p.d||'',s=p.start||'';if(!s||s>=e)return e;return new Date((Date.parse(s)+Date.parse(e))/2).toISOString().slice(0,10)};
 const officeOf=k=>k==='alb'||k==='pm'?'pm':k==='hanson'?'hanson':'opp';
@@ -1731,7 +1731,10 @@ function leaderMonth(list){
   for(const p of list)for(const [k,,,kind] of defs)if(netOf(p,k,kind)){const office=officeOf(k);if(office==='hanson')hanson=true;else{const n=ratedName(p,k);if(n)names[office].add(n)}}
   /* an office no poll rated that month is headed by whoever held it when the month's polls were taken */
   for(const office of ['pm','opp'])if(!names[office].size)for(const p of list){const n=ratedName(p,office==='pm'?'pm':'opp');if(n)names[office].add(n)}
-  return {hanson,names:{pm:names.pm.size===1?[...names.pm][0]:null,opp:names.opp.size===1?[...names.opp][0]:null,hanson:'Hanson'}};
+  /* an office that changed hands is headed by both names, the earlier leader first ("Gillard/Rudd appr.") */
+  const first=n=>Math.min(...list.flatMap(p=>['pm','opp'].filter(o=>ratedName(p,o)===n).map(()=>Date.parse(ratedOn(p))||Infinity)));
+  const both=set=>[...set].sort((a,b)=>first(a)-first(b)).join('/');
+  return {hanson,names:{pm:names.pm.size===1?[...names.pm][0]:null,opp:names.opp.size===1?[...names.opp][0]:null,hanson:'Hanson'},heads:{pm:both(names.pm),opp:both(names.opp),hanson:'Hanson'}};
 }
 const inMonth=(ctx,draw)=>(...args)=>{const was=LEADER_MONTH;LEADER_MONTH=ctx;try{return draw(...args)}finally{LEADER_MONTH=was}};
 const leaderDefsOf=base=>[
@@ -1742,7 +1745,7 @@ const leaderDefs=p=>{
   const base=CYCLE==='current'?LEAD:CYCLE==='all'&&LEADER_MONTH?.hanson?[...HIST_LEAD,LEAD[2]]:HIST_LEAD;
   /* a past term's PM and opposition leader take their own party's colour, as the preferred-PM figures do */
   const term=p?.cycle?CYCLE_TERMS.find(t=>t.year===p.cycle):null,ink=(k,c)=>term&&k==='pm'?term.gov||c:term&&k==='opp'?term.opp||c:c;
-  return leaderDefsOf(base).map(([k,nm,c,kind])=>{const who=LEADER_MONTH?.names?.[officeOf(k)];return [k,who?who+(kind==='fav'?' fav.':' appr.'):nm,ink(k,c),kind]});
+  return leaderDefsOf(base).map(([k,nm,c,kind])=>{const who=LEADER_MONTH?.heads?.[officeOf(k)];return [k,who?who+(kind==='fav'?' fav.':' appr.'):nm,ink(k,c),kind]});
 };
 const ppmShape=s=>{
   if(!s)return null;
