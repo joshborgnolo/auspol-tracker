@@ -71,6 +71,34 @@ try {
   await page.waitForFunction(() => document.querySelectorAll("#list tr.poll").length > 10);
   await page.select("#cycle", "all");
   await page.waitForFunction(() => [...document.querySelectorAll(".month-title h2")].some((el) => Number(el.textContent.slice(-4)) < 2000));
+
+  /* Others is what is left over, so it is the last party in every term, after the Democrats and the DLP: in the polls'
+     tables, the election results' and an opened result (owner, 1 Jan 2027) */
+  await page.waitForFunction(() => [...document.querySelectorAll(".month-title h2")].some((el) => /194\d$/.test(el.textContent)));
+  const orders = await page.$$eval("#list table.ledger", (tables) => tables.map((table) => ({
+    month: table.querySelector(".month-title h2").textContent, result: table.classList.contains("ref-ledger"),
+    parties: [...table.querySelectorAll(".headings .measure-head abbr")].map((el) => el.textContent.trim()),
+    rows: [...table.querySelectorAll("tr.poll, tr.ref-row")].map((row) => [...row.querySelectorAll(":scope > td[data-party]")].map((td) => td.dataset.party)),
+  })));
+  assert.ok(orders.length > 500 && orders.filter((t) => t.result).length > 25, `every term's months and results are in (${orders.length})`);
+  for (const t of orders) {
+    const at = (k) => t.parties.indexOf(k), small = ["DEM", "DLP"].filter((k) => at(k) >= 0), tail = [...small, ...(at("OTH") >= 0 ? ["OTH"] : [])];
+    assert.deepEqual(t.parties.slice(t.parties.length - tail.length), tail, `${t.month}: Others is last, just after the Democrats and the DLP: ${t.parties}`);
+    for (const row of t.rows) assert.deepEqual(row, t.parties, `${t.month}: each figure is under its own party`);
+  }
+  for (const k of ["DEM", "DLP"]) assert.ok(orders.some((t) => t.parties.includes(k) && t.parties.includes("OTH")), `some months carry both ${k} and Others`);
+  await page.select("#cycle", "1987");
+  await page.waitForFunction(() => document.querySelector('#list tr.ref-row[data-election="1987"] td[data-party="DEM"]'));
+  const count1990 = await page.$$eval("#list tr.ref-row td[data-party]", (cells) => cells.map((td) => [td.dataset.party, Number(td.textContent)]));
+  assert.deepEqual(count1990.map(([k]) => k), ["L/NP", "ALP", "DEM", "OTH"], "1990's result ends with Others");
+  assert.ok(Math.abs(count1990.reduce((sum, [, v]) => sum + v, 0) - 100) < 0.25, `1990's result counts the Democrats once: ${JSON.stringify(count1990)}`);
+  await page.click("#list tr.ref-row .expand");
+  await page.waitForSelector("#d-ref table.tb");
+  for (const heads of await page.$$eval("#d-ref table.tb", (tables) => tables.map((t) => [...t.querySelectorAll("thead th")].map((th) => th.textContent))))
+    if (heads.includes("OTH")) assert.equal(heads.at(-1), "OTH", `1990's opened result: ${heads}`);
+  console.log(`PASS: Others is the last party in all ${orders.length} tables, and 1990's Democrats are counted once`);
+  await page.select("#cycle", "all");
+  await page.waitForFunction(() => [...document.querySelectorAll(".month-title h2")].some((el) => Number(el.textContent.slice(-4)) < 2000));
   await page.select("#house", "Essential");
   await page.waitForFunction(() => {
     const rows = [...document.querySelectorAll("#list tr.poll")];

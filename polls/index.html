@@ -2509,8 +2509,7 @@ function refOthers(rows,named){
   return inside.length?'Others include '+andList(inside.map(o=>o.party+' ('+(o.at.Aust!=null?f1(o.at.Aust)+'% nationally':andList(Object.entries(o.at).map(([s,v])=>f1(v)+'% in '+(REF_PLACE[s]||s))))+')')):'';
 }
 function refShares(rows,named,note){
-  const present=ORDER.filter(k=>k==='oth'?rows.some(r=>r.rest!=null):rows.some(r=>r.p[k]!=null)),
-    cols=present.filter(k=>k!=='oth').concat(present.includes('oth')?['oth']:[]);let gap=false;
+  const cols=ORDER.filter(k=>k==='oth'?rows.some(r=>r.rest!=null):rows.some(r=>r.p[k]!=null));let gap=false;
   const body=rows.map(r=>`<tr><td>${esc(r.lab)}</td>${cols.map(k=>{
     let v=k==='oth'?r.rest+Object.entries(r.p).filter(([j])=>!ORDER.includes(j)).reduce((a,[,x])=>a+x,0):r.p[k];
     if(v==null){gap=true;return '<td>–</td>'}
@@ -3459,9 +3458,10 @@ q.addEventListener('keydown',e=>{if(e.key!=='Enter'||e.isComposing)return;follow
 offcutSel.addEventListener('change',respond);
 splitSel.addEventListener('change',()=>{SPLIT=splitSel.value;refillSplitOptions();respond()});
 $('#basis-toggle').addEventListener('click',()=>{BASIS_PICKED=BASIS==='imp'?'pub':'imp';respond()});
-/* the parties the table has columns for: a past term's own, and this term's until those polls are in */
+/* the parties the table has columns for: a past term's own, and this term's until those polls are in. Others is what is
+   left over, so it comes last, after the Democrats and the DLP (owner, 1 Jan 2027) */
 function setOrder(){
-  ORDER=CYCLE==='current'||!HISTORY.length?ORDER0.slice():ORDER0.concat(['dem','dlp']).filter(k=>HISTORY.some(p=>p.p?.[k]!=null));
+  ORDER=CYCLE==='current'||!HISTORY.length?ORDER0.slice():ORDER0.filter(k=>k!=='oth').concat(['dem','dlp','oth']).filter(k=>HISTORY.some(p=>p.p?.[k]!=null));
 }
 async function chooseCycle(id){
   const token=++historyToken;
