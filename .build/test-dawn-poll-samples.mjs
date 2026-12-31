@@ -34,6 +34,12 @@ const renderRow = template.slice(start, end).replace(/^function rowMarkup/, "row
   const own = { h: "Roy Morgan", d: "2026-12-13", c: "Self-published", n: 2714 };
   assert.ok(html({ ...own, k: "rm", nc: 1 }).includes("<small>No client</small></th>"), "Roy Morgan's own poll reads No client");
   assert.ok(html({ ...own, k: "rmp", nc: 1, na: "x" }).includes('Outside aggregate<span class="flag-client"> · No client</span></span></th>'), "a flagged row takes no extra line");
+  // a poll of part of the country says where under its sample size, and under the name on a phone (Josh, 31 Dec 2026)
+  const part = (sc) => html({ h: "Saulwick", d: "1971-06-02", k: "p" + sc, c: "SMH/Age", n: 1000, na: "x", sc });
+  assert.ok(part("Sydney and Melbourne only").includes('<span class="flag flag-ph">Sydney and Melbourne only</span><small>SMH/Age</small></th>'), "the phone's line, then the client");
+  for (const [sc, where] of [["Sydney and Melbourne only", "Sydney and Melbourne"], ["Capital cities and Newcastle only", "Cap. cities and Newcastle"], ["25 marginal seats only", "25 marginal seats"], ["Capital cities only", "Capital cities"]])
+    assert.ok(part(sc).includes(`<small class="where">${where}</small></td>`), `${sc} under the sample size`);
+  assert.ok(!html({ h: "Morgan", d: "1974-04-05", k: "nat", n: 2000 }).includes("where"), "a national poll adds no place");
   assert.ok(html({ h: "New House", d: "2026-12-13", k: "nh", nc: 0, n: 1000 }).includes("<small>Client not stated</small></th>"), "an unrecorded client this term reads Client not stated");
   assert.ok(!/client/i.test(html({ ...own, k: "old" }).replace(/data-\S+/g, "")), "a past poll nobody has checked says nothing");
   assert.ok(html({ h: "DemosAU (MRP)", d: "2026-03-03", k: "mrp", o: "Capital Brief", nc: 1, na: "x" }).includes('<span class="flag-client"> · No client, in Capital Brief</span>'), "an outlet that published a no-client poll follows it");

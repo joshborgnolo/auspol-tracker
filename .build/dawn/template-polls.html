@@ -423,7 +423,8 @@ body:is([data-f=issues],[data-f=leaders]) :is(.poll,.ref-row) .f b{color:color-m
 .expand[aria-expanded=true] .chev{transform:rotate(45deg)}
 :is(.poll,.ref-row) small{display:block;color:var(--mute);font-size:12px;margin-top:3px}
 :is(.poll,.ref-row) th small{padding-left:16px}
-.flag{display:block;color:var(--ink2);font-size:11.5px;padding-left:16px}
+.flag{display:block;color:var(--ink2);font-size:11.5px;padding-left:16px}.flag-ph{display:none}
+.sample .where{white-space:nowrap;margin-left:-56px}
 .sample,.value{text-align:right}.sample,.date,.basis{font-size:13px;color:var(--ink2)}
 :is(.poll,.ref-row) .number{white-space:nowrap;color:color-mix(in srgb,var(--c) 77%,var(--ink));font-size:16px;font-weight:600}
 .fraction{display:inline-block;width:1.45ch;text-align:left}
@@ -493,7 +494,7 @@ body[data-f=issues] .headings th:nth-child(n+4),body[data-f=issues] .other-cell{
 :is(.poll,.ref-row){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,7rem),1fr));gap:5px 10px;padding:8px 0;border-bottom:1px solid var(--rule)}
 :is(.poll,.ref-row)>th,:is(.poll,.ref-row)>td{border:0;padding:0}
 :is(.poll,.ref-row)>th{grid-column:1/-1}:is(.poll,.ref-row) th small,.flag-client,:is(.poll,.ref-row) .sample,:is(.poll,.ref-row) .date{display:none}
-.short-date{display:inline;color:var(--mute);font-size:12.5px;margin-left:10px;white-space:nowrap}.fin-ph{display:inline-block}
+.short-date{display:inline;color:var(--mute);font-size:12.5px;margin-left:10px;white-space:nowrap}.fin-ph{display:inline-block}.flag-ph{display:block}
 .short-sample{display:inline;font-size:12px;color:var(--mute);margin-left:0;white-space:nowrap}
 :is(.poll,.ref-row) .other-cell{text-align:left}
 .other-cell .f>i{display:block;margin:0;white-space:normal}
@@ -1924,7 +1925,11 @@ function seatChart(p){
 const finalTag=cls=>`<span class="fin${cls?' '+cls:''}" title="This pollster’s last poll before the election" aria-hidden="true">Final</span>`;
 function rowMarkup(p,colCount,family,parties){
   const id=esc((family?family.id+'-':'')+p.k),key=esc(p.k),house=esc(nameOf(p)),dates=dateCells(p),sample=sampleMarkup(p),sampleNow=facetSample(p);
-  const flag=p.sc?esc(p.sc):/Tasmanian voters only/i.test(p.na||'')?'Tasmania only':p.h==='AES'&&p.na?'Recalled formal House first preferences, outside aggregate':p.na?'Outside aggregate':'';
+  /* where a poll of part of the country sampled goes under its sample size; a phone has no sample column, so there it sits
+     under the name (Josh, 31 Dec 2026). It keeps to one line, running left into the date column's empty end, so the longest is shortened */
+  const only=p.sc?esc(p.sc):/Tasmanian voters only/i.test(p.na||'')?'Tasmania only':'',
+    where=only.replace(/ only$/,'').replace(/^Capital cities and /,'Cap. cities and ');
+  const flag=only?'':p.h==='AES'&&p.na?'Recalled formal House first preferences, outside aggregate':p.na?'Outside aggregate':'';
   /* the client; for Newspoll the firm that ran the wave (owner's call, 20 Dec 2026: one brand, its firm by row). How a
      poll was taken, while Roy Morgan ran telephone and face-to-face polls side by side, goes with the sample: under the
      pollster's name it read as the client (Josh, 29 Dec 2026) */
@@ -1944,7 +1949,7 @@ function rowMarkup(p,colCount,family,parties){
     eff=effLine||mode?`<small>${[effLine,esc(mode)].filter(Boolean).join(' · ')}</small>`:'';
   const shortEff=hidePreApcEffective(p)?'':sampleNow.sampleEff != null?' (eff. '+Number(sampleNow.sampleEff).toLocaleString('en-AU')+')':p.eb==='TBC'||p.eb==='missing'?' (eff. '+p.eb+')':'';
   const shortSample=[(sampleNow.sample?'n '+sample+(p.ns?' (sample unreported)':''):p.sampleUnreported?'Unreported':'')+shortEff,esc(mode)].map(t=>t.trimStart()).filter(Boolean).join(',&ensp;');
-  return `<tr class="poll" id="p-${id}" data-poll="${key}"><th scope="row"><button class="expand" type="button" aria-label="${house}, ${esc(dates.mobile)}${mode?', '+esc(mode):''}${p.fin?', final poll':''}, details" aria-controls="d-${id}" aria-expanded="false"><span class="chev" aria-hidden="true"></span>${house.replace(/\([^)]*\)$/,'<span class="firm">$&</span>')}</button>${p.fin?finalTag('fin-ph'):''}<span class="short-date">${esc(dates.mobile)}</span><span class="short-sample">${shortSample?',&ensp;'+shortSample:''}</span>${flag?'<span class="flag">'+flag+(lack&&!client?'<span class="flag-client"> · '+lack+'</span>':'')+'</span>':''}${clientTag}</th><td class="date">${esc(dates.main)}${p.fin?finalTag(''):''}<small>${esc(dates.sub)}</small></td><td class="sample">${sample}${eff}</td>${resultCells(p,parties)}</tr>
+  return `<tr class="poll" id="p-${id}" data-poll="${key}"><th scope="row"><button class="expand" type="button" aria-label="${house}, ${esc(dates.mobile)}${mode?', '+esc(mode):''}${p.fin?', final poll':''}, details" aria-controls="d-${id}" aria-expanded="false"><span class="chev" aria-hidden="true"></span>${house.replace(/\([^)]*\)$/,'<span class="firm">$&</span>')}</button>${p.fin?finalTag('fin-ph'):''}<span class="short-date">${esc(dates.mobile)}</span><span class="short-sample">${shortSample?',&ensp;'+shortSample:''}</span>${flag?'<span class="flag">'+flag+(lack&&!client?'<span class="flag-client"> · '+lack+'</span>':'')+'</span>':''}${only?'<span class="flag flag-ph">'+only+'</span>':''}${clientTag}</th><td class="date">${esc(dates.main)}${p.fin?finalTag(''):''}<small>${esc(dates.sub)}</small></td><td class="sample">${sample}${eff}${where?'<small class="where">'+where+'</small>':''}</td>${resultCells(p,parties)}</tr>
     <tr class="extra" id="d-${id}" hidden><td colspan="${colCount}"><div class="det"></div></td></tr>`;
 }
 function apcEraDivider(){

@@ -45,7 +45,8 @@ out, filed only where that isn't the client. A paper can publish a poll it never
 | and no client recorded | "On the Nine Network" | "published on the Nine Network, client not stated" |
 
 A missing outlet is never mentioned. The table's words show on big screens only, under the pollster's name; a row with a flag
-("Tasmania only") takes "No client" on the flag's line, so that no row grows.
+("Outside aggregate") takes "No client" on the flag's line, so that no row grows. Where a poll of part of the country sampled
+("25 marginal seats") goes under its sample size, or under the name on a phone, which has no sample column.
 
 On `/polls/`, "unknown client" finds the `null` rows and "no client" the `"—"` ones. "Unknown outlet" finds a poll with no
 `publisher` whose client isn't an outlet or isn't recorded; "null outlet" finds every poll with no `publisher`. The other
