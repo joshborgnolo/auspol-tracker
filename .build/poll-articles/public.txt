@@ -1858,3 +1858,5 @@ Saulwick_SMH_1994-04-04_page-4.pdf  # beside its own address: the publisher's ow
 Saulwick_SMH_1994-12-03_page-1_scan.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
 Spectrum_Age_1983-02-28_page-3.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
 Spectrum_SMH_1984-11-30_page-1.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
+Saulwick_Age_1987-03-28_page-1.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
+Saulwick_Age_1987-04-01_page-1.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026

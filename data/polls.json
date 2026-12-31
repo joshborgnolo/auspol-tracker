@@ -24387,6 +24387,32 @@
         "sourceNote": "COALITION A WINNER, POLL SHOWS, Sydney Morning Herald, 1987-03-28; the displayed national voting intention and the figures quoted by that report. The respondents were not offered named party choices. The article does not state a sampling mode, an undecided share or a published 2PP. Any displayed 2PP is the standard opening-election-flows model, not a published figure. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       {
+        "date": "1987-03-22",
+        "dateStart": "1987-03-21",
+        "firm": "Saulwick",
+        "published": "1987-03-28",
+        "lnp": 49,
+        "alp": 43,
+        "grn": null,
+        "onp": null,
+        "dem": 3,
+        "dlp": null,
+        "oth": 5,
+        "sample": 2000,
+        "tpp_lnp": 52.9,
+        "tpp_alp": 47.1,
+        "tppEra": "1984",
+        "sourceNote": "The Age Poll of 2,000 voters in all States, taken by Spectrum Research before Andrew Peacock left the front bench. The Coalition is 41 for the Liberals and 8 for the Nationals. The other 5 includes 3 for Sir Joh Bjelke-Petersen. On 1 April The Age gave a reading for 20–22 March in the mainland capitals only: Labor 45, Coalition 48.",
+        "url": "https://www.proquest.com/docview/2521182351",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_Age_1987-04-01_page-1.pdf",
+            "publisher": "The Age"
+          }
+        ]
+      },
+      {
         "date": "1987-03-29",
         "firm": "Newspoll",
         "lnp": 43,
@@ -24421,7 +24447,9 @@
             "publisher": "The Sydney Morning Herald"
           }
         ],
-        "published": "1987-04-04"
+        "published": "1987-04-04",
+        "sourceNote": "On 1 April 1987 The Age gave a reading for 27–29 March in the mainland capitals only: Labor 45, Coalition 44.",
+        "url": "https://www.proquest.com/docview/2521153394"
       },
       {
         "date": "1987-04-04",
