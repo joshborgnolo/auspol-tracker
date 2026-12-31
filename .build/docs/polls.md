@@ -163,6 +163,8 @@ by their statements; and YouGov's of 30 September 2025, whose statement is filed
 - Leadership rows must key to **fieldwork end**, matching their poll. An
   unexplained "leadership-only" row in the build output usually means a date has
   drifted off its poll, not that the firm skipped voting intention.
+  A past term's poll moved to new dates takes its keys in `data/poll-source-links.json` with it, or it loses the
+  sources filed there (`test-poll-source-links.mjs` names the first one left behind).
 - **Per-wave MRP overlap override.** `includeAgg: true` admits a particular
   MRP to the aggregates even when its fieldwork contains its house's regular
   waves. It is a deliberate editorial exception (the December 2026

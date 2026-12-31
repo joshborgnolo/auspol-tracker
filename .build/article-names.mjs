@@ -79,6 +79,7 @@ export function articleNames() {
   for (const [file, of] of copies) if (index.has(of)) index.set("ours:" + file, index.get(of));
   // read by eye: polls.json's note on the poll of 30 November 1975, and the AGB McNair rows of 1992–93
   put("newspapers.com/image/123964839", "SMH", "1975-12-06", 5);
+  put("trove:126928866", "The Canberra Times", "1992-06-15"); // that poll's own publication day; the page isn't on record
   put("trove:282085883", "Queanbeyan Age", "1973-08-22", 3);
   put(linkKey("https://nla.gov.au/nla.obj-1604878659"), "The Bulletin", "1983-03-15");
   for (const [id, date] of [["1607493706", "1984-02-14"], ["1607651494", "1984-03-13"], ["1609561921", "1984-06-19"], ["1639399418", "1984-07-03"], ["1706886480", "1984-08-28"], ["1707151690", "1984-09-25"], ["1707274696", "1984-10-09"], ["1707605098", "1984-10-16"], ["1707857899", "1984-10-30"], ["1712981228", "1984-11-13"]]) put("nla:nla.obj-" + id, "The Bulletin", date);

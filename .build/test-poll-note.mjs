@@ -80,9 +80,12 @@ try {
       if (id === "all") assert(implied.full.includes("the AES, asked after an election, uses that election’s"), at("the AES's own flows are named"));
       if (!now) {
         const flows = "according to the preference flows at " + (id === "all" ? "the election that opened each term" : "the last election"), head = "Share preferring either major party, after preferences are distributed ";
-        /* the subtitle explains the columns on screen: both, or the implied one alone in a term with nothing published */
-        const both = await page.$eval("#list .tp:not(.ref-ledger)", (t) => !!t.querySelector(".h-alt"));
-        assert.equal(implied.subtitle, both ? `${head}(implied: ${flows}; published: by an earlier election’s flows, respondent-allocated or a mix)` : head + flows, at("subtitle"));
+        /* the subtitle explains the columns on screen: both, or the implied one alone in a term with nothing published.
+           All terms on a wide screen has the Labor v One Nation columns too (owner, 30 Dec 2026), and says how those are worked out */
+        const both = await page.$eval("#list .tp:not(.ref-ledger)", (t) => !!t.querySelector(".h-alt")), contests = !!(await page.$("#list .tp.lanes"));
+        assert.equal(contests, id === "all" && !phone, at("which contests show"));
+        const own = contests ? `implied, against the Coalition: ${flows}; estimated, against One Nation: according to preference-flow estimates, see votes` : `implied: ${flows}`;
+        assert.equal(implied.subtitle, both ? `${head}(${own}; published: by an earlier election’s flows, respondent-allocated or a mix)` : head + flows, at("subtitle"));
       }
       /* a term with no published figure on file has no such view (test-published-2pp.mjs) */
       if (id === "1961") { assert(await page.$eval("#basis-toggle", (b) => b.disabled), at("nothing published")); continue; }
