@@ -15033,6 +15033,16 @@
             "label": "Self-hosted article PDF",
             "url": "https://auspoltracker.com/poll-articles/McNair-Anderson_Sun-Herald_1973-10-21_page-4.pdf",
             "publisher": "Sun-Herald"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/McNair-Anderson_Sun-Herald_1973-07-29_page-2.pdf",
+            "publisher": "The Sun-Herald"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/McNair-Anderson_SMH_1973-07-30_page-10.pdf",
+            "publisher": "The Sydney Morning Herald"
           }
         ]
       },
@@ -15150,7 +15160,14 @@
         "tpp_alp": 49.1,
         "tppEra": "1972",
         "url": "https://auspoltracker.com/poll-articles/McNair-Anderson_Sun-Herald_1973-10-21_page-4.pdf",
-        "sourceNote": "The Gallup Poll for September 1973, from The Sun-Herald. Others include the Australia Party, on 4%."
+        "sourceNote": "The Gallup Poll for September 1973, from The Sun-Herald. Others include the Australia Party, on 4%.",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/McNair-Anderson_SMH_1973-10-22_page-12.pdf",
+            "publisher": "The Sydney Morning Herald"
+          }
+        ]
       },
       {
         "date": "1973-09-25",
@@ -15199,6 +15216,11 @@
             "label": "Self-hosted article PDF",
             "url": "https://auspoltracker.com/poll-articles/McNair-Anderson_Sun-Herald_1973-10-21_page-4.pdf",
             "publisher": "Sun-Herald"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/McNair-Anderson_SMH_1973-10-22_page-12.pdf",
+            "publisher": "The Sydney Morning Herald"
           }
         ]
       },
@@ -15582,6 +15604,11 @@
             "label": "Self-hosted article PDF",
             "url": "https://auspoltracker.com/poll-articles/McNair-Anderson_Sun-Herald_1974-05-12_page-1.pdf",
             "publisher": "Sun-Herald"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/McNair-Anderson_SMH_1974-05-13_page-11.pdf",
+            "publisher": "The Sydney Morning Herald"
           }
         ],
         "sourceNote": "The Gallup Poll for May 1974, from The Sun-Herald. Others include the Australia Party, on 3%."
@@ -15732,7 +15759,14 @@
         "tpp_alp": 51,
         "tppEra": "1974",
         "url": "https://news.google.com/newspapers?id=sbEpAAAAIBAJ&sjid=KeUDAAAAIBAJ&pg=640,9627520",
-        "sourceNote": "The Gallup Poll for July 1974, from The Sun-Herald. Others include the Australia Party, on 3.6%."
+        "sourceNote": "The Gallup Poll for July 1974, from The Sun-Herald. Others include the Australia Party, on 3.6%.",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/McNair-Anderson_Sun-Herald_1974-07-28_page-25.pdf",
+            "publisher": "The Sun-Herald"
+          }
+        ]
       },
       {
         "date": "1974-07-15",
@@ -15787,6 +15821,11 @@
           {
             "label": "Self-hosted article PDF",
             "url": "https://auspoltracker.com/poll-articles/McNair-Anderson_Sun-Herald_1974-08-18_page-2.pdf",
+            "publisher": "The Sun-Herald"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/McNair-Anderson_Sun-Herald_1974-08-18_page-1.pdf",
             "publisher": "The Sun-Herald"
           }
         ],
@@ -16463,6 +16502,11 @@
           {
             "label": "Self-hosted article PDF",
             "url": "https://auspoltracker.com/poll-articles/McNair-Anderson_Sun-Herald_1975-08-17_page-15.pdf",
+            "publisher": "The Sun-Herald"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/McNair-Anderson_Sun-Herald_1975-08-17_page-29.pdf",
             "publisher": "The Sun-Herald"
           }
         ]
@@ -17567,7 +17611,8 @@
             "url": "https://auspoltracker.com/poll-articles/McNair-Anderson_Sun-Herald_1977-08-21_page-42.pdf",
             "publisher": "Sun-Herald"
           }
-        ]
+        ],
+        "url": "https://www.proquest.com/docview/2526038590"
       },
       {
         "date": "1977-02-19",
@@ -18276,7 +18321,8 @@
         "tpp_lnp": 50.4,
         "tpp_alp": 49.6,
         "tppEra": "1975",
-        "sample": 1410
+        "sample": 1410,
+        "url": "https://www.proquest.com/docview/2676189057"
       },
       {
         "date": "1977-12-04",
@@ -18655,7 +18701,8 @@
             "url": "https://auspoltracker.com/poll-articles/McNair-Anderson_Sun-Herald_1980-09-21_page-2.pdf",
             "publisher": "Sun-Herald"
           }
-        ]
+        ],
+        "url": "https://www.proquest.com/docview/2525759227"
       },
       {
         "date": "1978-08-19",
@@ -19819,7 +19866,8 @@
             "url": "https://auspoltracker.com/poll-articles/McNair-Anderson_Sun-Herald_1980-09-21_page-2.pdf",
             "publisher": "Sun-Herald"
           }
-        ]
+        ],
+        "url": "https://www.proquest.com/docview/2525824795"
       },
       {
         "date": "1980-06-21",
@@ -19973,7 +20021,8 @@
           }
         ],
         "published": "1980-09-21",
-        "dateStart": "1980-09-06"
+        "dateStart": "1980-09-06",
+        "url": "https://www.proquest.com/docview/2525828985"
       },
       {
         "date": "1980-09-21",
@@ -21111,7 +21160,8 @@
         ],
         "published": "1983-02-17",
         "sample": 1096,
-        "dateStart": "1983-02-12"
+        "dateStart": "1983-02-12",
+        "url": "https://www.proquest.com/docview/3389406047"
       },
       {
         "date": "1983-02-13",
@@ -21185,6 +21235,11 @@
             "label": "Self-hosted article PDF",
             "url": "https://auspoltracker.com/poll-articles/Spectrum_SMH_1983-02-19_page-6.pdf",
             "publisher": "The Sydney Morning Herald"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Spectrum_Sun-Herald_1983-02-20_page-2.pdf",
+            "publisher": "The Sun-Herald"
           }
         ],
         "published": "1983-02-19"
@@ -21245,7 +21300,10 @@
             "label": "The Age, 5 March 1983, page 14",
             "url": "https://www.newspapers.com/image/122129713/"
           }
-        ]
+        ],
+        "url": "https://www.proquest.com/docview/2521249888",
+        "dateStart": "1983-02-23",
+        "published": "1983-02-26"
       },
       {
         "date": "1983-02-27",
@@ -21350,9 +21408,15 @@
           {
             "label": "The Age, 5 March 1983, page 14",
             "url": "https://www.newspapers.com/image/122129713/"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Spectrum_Age_1983-03-05_page-14.pdf",
+            "publisher": "The Age"
           }
         ],
-        "sourceNote": "Spectrum’s last poll before the election, by telephone on the Wednesday night, for The Australian. These are The Bulletin’s figures, which add to 100. The Age gave Labor 50 and the Government 40, before undecided voters were shared out."
+        "sourceNote": "Spectrum’s last poll before the election, by telephone on the Wednesday night, for The Australian. These are The Bulletin’s figures, which add to 100. The Age gave Labor 50 and the Government 40, before undecided voters were shared out.",
+        "dateStart": "1983-03-02"
       },
       {
         "date": "1983-03-03",
@@ -22034,7 +22098,15 @@
         "tpp_lnp": 43.2,
         "tppEra": "1983",
         "url": "https://www.proquest.com/docview/2521134202",
-        "published": "1984-08-11"
+        "published": "1984-08-11",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_Age_1984-08-11_page-3.pdf",
+            "publisher": "The Age"
+          }
+        ],
+        "dateStart": "1984-07-21"
       },
       {
         "date": "1984-08-11",
@@ -22306,6 +22378,11 @@
             "label": "Self-hosted article PDF",
             "url": "https://auspoltracker.com/poll-articles/trove-The-Canberra-Times-1984-11-03-122526447.pdf",
             "publisher": "The Canberra Times"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_Age_1984-11-02_page-10.pdf",
+            "publisher": "The Age"
           }
         ],
         "fieldDays": [
@@ -22329,7 +22406,16 @@
         "tpp_lnp": 43.4,
         "tppEra": "1983",
         "sourceNote": "The recorded shares sum to 93%; the other 7% (undecided, or parties not listed) is not recorded in the source this row comes from.",
-        "url": "https://www.proquest.com/docview/2521146584"
+        "url": "https://www.proquest.com/docview/2521146584",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Spectrum_Age_1984-11-08_page-18.pdf",
+            "publisher": "The Age"
+          }
+        ],
+        "dateStart": "1984-11-03",
+        "published": "1984-11-07"
       },
       {
         "date": "1984-11-04",
@@ -22509,7 +22595,14 @@
         "tppEra": "1983",
         "sourceNote": "The Canberra Times of 29 November 1984 prints Labor 54, coalition 38 and Democrats 6. Others (2) is the remainder.",
         "url": "https://www.proquest.com/docview/2564093522",
-        "published": "1984-11-28"
+        "published": "1984-11-28",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Spectrum_SMH_1984-11-30_page-1.pdf",
+            "publisher": "The Sydney Morning Herald"
+          }
+        ]
       },
       {
         "date": "1984-11-25",
@@ -22532,8 +22625,19 @@
             "label": "Newspapers.com page",
             "url": "https://www.newspapers.com/image/122716123/",
             "publisher": "The Sydney Morning Herald"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_Age_1984-11-30_page-1.pdf",
+            "publisher": "The Age"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Spectrum_SMH_1984-11-30_page-1.pdf",
+            "publisher": "The Sydney Morning Herald"
           }
-        ]
+        ],
+        "dateStart": "1984-11-24"
       },
       {
         "date": "1984-11-25",
@@ -22549,7 +22653,20 @@
         "tpp_alp": null,
         "primaryOnly": true,
         "sourceNote": "Only Labor and the Coalition are recorded for this poll (together 93%); the other 7% (minor parties and any undecided) is not recorded in the source this row comes from.",
-        "url": "https://www.newspapers.com/image/828721391/"
+        "url": "https://www.newspapers.com/image/828721391/",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Spectrum_Age_1984-12-01_page-1.pdf",
+            "publisher": "The Age"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Spectrum_SMH_1984-11-30_page-1.pdf",
+            "publisher": "The Sydney Morning Herald"
+          }
+        ],
+        "dateStart": "1984-11-24"
       },
       {
         "date": "1984-11-29",
@@ -24525,7 +24642,9 @@
         "sample": 600,
         "und": 19,
         "cycleScope": "nsw-vic",
-        "sourceNote": "The Herald Survey telephoned 600 voters in New South Wales and Victoria about the Liberals’ tax policy. The Coalition is 32 for the Liberals and 4 for the Nationals. The 19% undecided were left in."
+        "sourceNote": "The Herald Survey telephoned 600 voters in New South Wales and Victoria about the Liberals’ tax policy. The Coalition is 32 for the Liberals and 4 for the Nationals. The 19% undecided were left in.",
+        "url": "https://www.proquest.com/docview/2521217900",
+        "dateStart": "1987-06-11"
       },
       {
         "date": "1987-06-14",
@@ -24575,7 +24694,9 @@
             "publisher": "The Sydney Morning Herald"
           }
         ],
-        "published": "1987-06-18"
+        "published": "1987-06-18",
+        "url": "https://www.proquest.com/docview/2521129203",
+        "dateStart": "1987-06-17"
       },
       {
         "date": "1987-06-21",
@@ -24624,8 +24745,15 @@
             "label": "Self-hosted article PDF",
             "url": "https://auspoltracker.com/poll-articles/Saulwick_SMH_1987-07-02_page-1.pdf",
             "publisher": "The Sydney Morning Herald"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_Age_1987-06-25_page-1.pdf",
+            "publisher": "The Age"
           }
-        ]
+        ],
+        "url": "https://www.proquest.com/docview/2521169513",
+        "dateStart": "1987-06-24"
       },
       {
         "date": "1987-06-28",
@@ -24796,7 +24924,9 @@
             "publisher": "The Sydney Morning Herald"
           }
         ],
-        "published": "1987-07-09"
+        "published": "1987-07-09",
+        "url": "https://www.proquest.com/docview/2521315548",
+        "dateStart": "1987-07-08"
       },
       {
         "date": "1987-07-09",
@@ -24875,7 +25005,9 @@
           }
         ],
         "published": "1987-07-11",
-        "sample": 1586
+        "sample": 1586,
+        "url": "https://www.proquest.com/docview/2521199406",
+        "dateStart": "1987-07-10"
       },
       {
         "date": "1987-07-11",
@@ -25747,7 +25879,10 @@
             "publisher": "The Sydney Morning Herald"
           }
         ],
-        "cycleScope": "capital-cities"
+        "cycleScope": "capital-cities",
+        "url": "https://www.proquest.com/docview/2526433006",
+        "dateStart": "1988-11-05",
+        "sample": 1247
       },
       {
         "date": "1988-11-19",
@@ -25792,7 +25927,8 @@
             "publisher": "The Sydney Morning Herald"
           }
         ],
-        "published": "1988-12-02"
+        "published": "1988-12-02",
+        "url": "https://www.proquest.com/docview/2526401431"
       },
       {
         "date": "1988-12-03",
@@ -26561,7 +26697,8 @@
             "publisher": "The Sydney Morning Herald"
           }
         ],
-        "published": "1989-11-03"
+        "published": "1989-11-03",
+        "url": "https://www.proquest.com/docview/2521139190"
       },
       {
         "date": "1989-11-04",
@@ -26764,6 +26901,11 @@
             "label": "Self-hosted article PDF",
             "url": "https://auspoltracker.com/poll-articles/trove-The-Canberra-Times-1990-02-21-131180529.pdf",
             "publisher": "The Canberra Times"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/AGB-McNair_Age_1990-02-23_page-15.pdf",
+            "publisher": "The Age"
           }
         ]
       },
@@ -26877,6 +27019,11 @@
             "label": "Self-hosted article PDF",
             "url": "https://auspoltracker.com/poll-articles/Saulwick_SMH_1990-03-12_page-7.pdf",
             "publisher": "The Sydney Morning Herald"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_SMH_1990-03-12_page-7_scan.pdf",
+            "publisher": "The Sydney Morning Herald"
           }
         ],
         "published": "1990-03-12",
@@ -26964,6 +27111,11 @@
             "label": "Self-hosted article PDF",
             "url": "https://auspoltracker.com/poll-articles/AGB-McNair_SMH_1990-03-26_page-31.pdf",
             "publisher": "Sydney Morning Herald, The (Australia)"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/AGB-McNair_SMH_1990-03-26_page-33.pdf",
+            "publisher": "The Sydney Morning Herald"
           }
         ],
         "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCEC8309A15500",
@@ -27027,7 +27179,9 @@
             "publisher": "The Sydney Morning Herald"
           }
         ],
-        "published": "1990-03-24"
+        "published": "1990-03-24",
+        "url": "https://www.proquest.com/docview/2523258499",
+        "dateStart": "1990-03-23"
       },
       {
         "date": "1990-03-24",
@@ -27340,7 +27494,9 @@
             "publisher": "The Sydney Morning Herald"
           }
         ],
-        "published": "1990-08-25"
+        "published": "1990-08-25",
+        "url": "https://www.proquest.com/docview/2521242908",
+        "dateStart": "1990-08-22"
       },
       {
         "date": "1990-08-25",
@@ -27386,7 +27542,8 @@
             "publisher": "The Sydney Morning Herald"
           }
         ],
-        "published": "1990-09-07"
+        "published": "1990-09-07",
+        "url": "https://www.proquest.com/docview/2521400126"
       },
       {
         "date": "1990-09-08",
@@ -27497,9 +27654,15 @@
             "label": "Self-hosted article PDF",
             "url": "https://auspoltracker.com/poll-articles/Saulwick_SMH_1990-11-02_page-2.pdf",
             "publisher": "The Sydney Morning Herald"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_Age_1990-11-02_page-1.pdf",
+            "publisher": "The Age"
           }
         ],
-        "published": "1990-11-02"
+        "published": "1990-11-02",
+        "url": "https://www.proquest.com/docview/2523210258"
       },
       {
         "date": "1990-11-03",
@@ -27923,7 +28086,8 @@
             "publisher": "The Age"
           }
         ],
-        "published": "1991-06-24"
+        "published": "1991-06-24",
+        "url": "https://www.proquest.com/docview/2521545007"
       },
       {
         "date": "1991-06-29",
@@ -27977,9 +28141,15 @@
             "label": "Self-hosted article PDF",
             "url": "https://auspoltracker.com/poll-articles/Saulwick_SMH_1991-07-22_page-2.pdf",
             "publisher": "The Sydney Morning Herald"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_Age_1991-07-22_page-16.pdf",
+            "publisher": "The Age"
           }
         ],
-        "published": "1991-07-22"
+        "published": "1991-07-22",
+        "url": "https://www.proquest.com/docview/2527430664"
       },
       {
         "date": "1991-07-27",
@@ -28093,7 +28263,8 @@
             "publisher": "The Sydney Morning Herald"
           }
         ],
-        "published": "1991-09-16"
+        "published": "1991-09-16",
+        "dateStart": "1991-09-11"
       },
       {
         "date": "1991-09-21",
@@ -28550,6 +28721,11 @@
             "label": "NewsBank record",
             "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCB6B68689DFB8",
             "publisher": "Sydney Morning Herald, The (Australia)"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/AGB-McNair_Age_1992-03-24_page-3.pdf",
+            "publisher": "The Age"
           }
         ],
         "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCB6B68689DFB8",
@@ -28632,6 +28808,16 @@
             "label": "Self-hosted article PDF",
             "url": "https://auspoltracker.com/poll-articles/Saulwick_Age_1992-04-06_page-1.pdf",
             "publisher": "The Age"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_Age_1992-04-07_page-1.pdf",
+            "publisher": "The Age"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_SMH_1992-04-07_page-1.pdf",
+            "publisher": "The Sydney Morning Herald"
           }
         ],
         "published": "1992-04-06",
@@ -28904,7 +29090,14 @@
         "oth": 20,
         "tpp_lnp": null,
         "tpp_alp": null,
-        "url": "https://www.proquest.com/docview/2521681623"
+        "url": "https://www.proquest.com/docview/2521681623",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/AGB-McNair_SMH_1992-06-29_page-1.pdf",
+            "publisher": "The Sydney Morning Herald"
+          }
+        ]
       },
       {
         "date": "1992-06-20",
@@ -28970,7 +29163,8 @@
             "publisher": "The Age"
           }
         ],
-        "published": "1992-07-06"
+        "published": "1992-07-06",
+        "url": "https://www.proquest.com/docview/2521681901"
       },
       {
         "date": "1992-07-04",
@@ -29187,7 +29381,8 @@
             "publisher": "The Sydney Morning Herald"
           }
         ],
-        "published": "1992-09-07"
+        "published": "1992-09-07",
+        "url": "https://www.proquest.com/docview/2527619140"
       },
       {
         "date": "1992-09-06",
@@ -29373,7 +29568,8 @@
             "publisher": "The Sydney Morning Herald"
           }
         ],
-        "published": "1992-11-02"
+        "published": "1992-11-02",
+        "url": "https://www.proquest.com/docview/3174017158"
       },
       {
         "date": "1992-11-04",
@@ -29535,7 +29731,14 @@
         "oth": 13,
         "tpp_lnp": null,
         "tpp_alp": null,
-        "url": "https://www.proquest.com/docview/3389458191"
+        "url": "https://www.proquest.com/docview/3389458191",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/AGB-McNair_Age_1993-01-19_page-4_scan.pdf",
+            "publisher": "The Age"
+          }
+        ]
       },
       {
         "date": "1992-12-20",
@@ -29568,7 +29771,9 @@
             "url": "https://auspoltracker.com/poll-articles/Saulwick_SMH_1993-01-04_page-1.pdf",
             "publisher": "The Sydney Morning Herald"
           }
-        ]
+        ],
+        "url": "https://www.proquest.com/docview/3174012065",
+        "dateStart": "1992-12-21"
       },
       {
         "date": "1992-12-23",
@@ -29601,6 +29806,11 @@
             "label": "Self-hosted article PDF",
             "url": "https://auspoltracker.com/poll-articles/AGB-McNair_AFR_1993-01-19_page-1.pdf",
             "publisher": "Australian Financial Review, The (Australia)"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/AGB-McNair_Age_1993-01-19_page-4_scan.pdf",
+            "publisher": "The Age"
           }
         ],
         "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F18BD5083A2EBBA50",
@@ -29823,7 +30033,9 @@
             "publisher": "The Sydney Morning Herald"
           }
         ],
-        "published": "1993-02-12"
+        "published": "1993-02-12",
+        "url": "https://www.proquest.com/docview/2521984816",
+        "dateStart": "1993-02-10"
       },
       {
         "date": "1993-02-13",
@@ -30059,7 +30271,9 @@
           }
         ],
         "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC46B9637AB7C8",
-        "sourceNote": "Last poll puts Labor in lead, Age, The (Melbourne, Australia), 1993-03-13; a contemporary McNair report retained as a protected NewsBank text rendition retained privately for verification; redistribution of that PDF is not permitted."
+        "sourceNote": "Last poll puts Labor in lead, Age, The (Melbourne, Australia), 1993-03-13; a contemporary McNair report retained as a protected NewsBank text rendition retained privately for verification; redistribution of that PDF is not permitted.",
+        "url": "https://www.proquest.com/docview/2521744961",
+        "dateStart": "1993-03-10"
       },
       {
         "date": "1993-03-11",
@@ -30431,7 +30645,8 @@
             "publisher": "The Sydney Morning Herald"
           }
         ],
-        "published": "1993-06-07"
+        "published": "1993-06-07",
+        "url": "https://www.proquest.com/docview/2521950024"
       },
       {
         "date": "1993-06-05",
@@ -30525,7 +30740,8 @@
             "publisher": "The Sydney Morning Herald"
           }
         ],
-        "published": "1993-07-05"
+        "published": "1993-07-05",
+        "url": "https://www.proquest.com/docview/2521682579"
       },
       {
         "date": "1993-07-03",
@@ -30650,6 +30866,11 @@
             "label": "Self-hosted article PDF",
             "url": "https://auspoltracker.com/poll-articles/AGB-McNair_Age_1993-08-18_page-8.pdf",
             "publisher": "Age, The (Melbourne, Australia)"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/AGB-McNair_SMH_1993-08-18_page-2.pdf",
+            "publisher": "The Sydney Morning Herald"
           }
         ],
         "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC457D5F2893E8",
@@ -30875,6 +31096,11 @@
             "label": "Self-hosted article PDF",
             "url": "https://auspoltracker.com/poll-articles/AGB-McNair_SMH_1993-09-29_page-2.pdf",
             "publisher": "The Sydney Morning Herald"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/AGB-McNair_Age_1993-09-29_page-5_scan.pdf",
+            "publisher": "The Age"
           }
         ],
         "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC452B50254148",
@@ -30967,7 +31193,8 @@
             "publisher": "The Age"
           }
         ],
-        "published": "1993-11-01"
+        "published": "1993-11-01",
+        "url": "https://www.proquest.com/docview/2521742511"
       },
       {
         "date": "1993-10-30",
@@ -31069,7 +31296,8 @@
             "publisher": "The Sydney Morning Herald"
           }
         ],
-        "published": "1993-12-06"
+        "published": "1993-12-06",
+        "url": "https://www.proquest.com/docview/2521557655"
       },
       {
         "date": "1993-12-05",
@@ -31135,6 +31363,16 @@
             "label": "Self-hosted article PDF",
             "url": "https://auspoltracker.com/poll-articles/AGB-McNair_SMH_1994-01-17_page-3.pdf",
             "publisher": "Sydney Morning Herald, The (Australia)"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/AGB-McNair_Age_1994-01-17_page-3.pdf",
+            "publisher": "The Age"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/AGB-McNair_SMH_1994-01-17_page-3_scan.pdf",
+            "publisher": "The Sydney Morning Herald"
           }
         ],
         "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCAD6EA0B82CC8",
@@ -31171,6 +31409,21 @@
             "label": "Self-hosted article PDF",
             "url": "https://auspoltracker.com/poll-articles/AGB-McNair_Age_1994-01-31_page-1.pdf",
             "publisher": "Age, The (Melbourne, Australia)"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/AGB-McNair_SMH_1994-01-31_page-2.pdf",
+            "publisher": "The Sydney Morning Herald"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/AGB-McNair_Age_1994-01-31_page-1_scan.pdf",
+            "publisher": "The Age"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/AGB-McNair_Age_1994-01-31_page-6.pdf",
+            "publisher": "The Age"
           }
         ],
         "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11C72A53DDBED288",
@@ -31692,7 +31945,8 @@
           }
         ],
         "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCAC5A5FD2F900",
-        "sourceNote": "DOWNER'S STILL ON HONEYMOON, POLLS SHOW, Sydney Morning Herald, The (Australia), 1994-06-20; a contemporary McNair report retained as a NewsBank full-text document."
+        "sourceNote": "DOWNER'S STILL ON HONEYMOON, POLLS SHOW, Sydney Morning Herald, The (Australia), 1994-06-20; a contemporary McNair report retained as a NewsBank full-text document.",
+        "url": "https://www.proquest.com/docview/2527398710"
       },
       {
         "date": "1994-06-11",
@@ -31952,6 +32206,11 @@
             "label": "Self-hosted article PDF",
             "url": "https://auspoltracker.com/poll-articles/AGB-McNair_Age_1994-08-29_page-1.pdf",
             "publisher": "Age, The (Melbourne, Australia)"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/AGB-McNair_SMH_1994-08-29_page-1.pdf",
+            "publisher": "The Sydney Morning Herald"
           }
         ],
         "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11C728785EC9FD10",
@@ -32004,6 +32263,11 @@
             "label": "Self-hosted article PDF",
             "url": "https://auspoltracker.com/poll-articles/AGB-McNair_SMH_1994-09-12_page-2_scan.pdf",
             "publisher": "The Sydney Morning Herald"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/AGB-McNair_Age_1994-09-12_page-5.pdf",
+            "publisher": "The Age"
           }
         ],
         "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCABBF342B87A0",
@@ -32189,6 +32453,11 @@
             "label": "Self-hosted article PDF",
             "url": "https://auspoltracker.com/poll-articles/AGB-McNair_Age_1994-10-24_page-1.pdf",
             "publisher": "Age, The (Melbourne, Australia)"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/AGB-McNair_Age_1994-10-24_page-1_scan.pdf",
+            "publisher": "The Age"
           }
         ],
         "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11C728034A9AE3B8",
@@ -32480,11 +32749,17 @@
             "label": "Self-hosted article PDF",
             "url": "https://auspoltracker.com/poll-articles/AGB-McNair_SMH_1995-01-30_page-1.pdf",
             "publisher": "Sydney Morning Herald, The (Australia)"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/AGB-McNair_Age_1995-01-30_page-1.pdf",
+            "publisher": "The Age"
           }
         ],
         "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCA9C03888DEB0",
         "sourceNote": "Howard to beat PM, poll - finds, Sydney Morning Herald, The (Australia), 1995-01-30; the paper's report of its AGB McNair poll, retained as a NewsBank record.",
-        "published": "1995-01-30"
+        "published": "1995-01-30",
+        "dateStart": "1995-01-27"
       },
       {
         "date": "1995-01-28",
@@ -32539,12 +32814,17 @@
             "label": "Self-hosted article PDF",
             "url": "https://auspoltracker.com/poll-articles/AGB-McNair_Age_1995-02-14_page-1.pdf",
             "publisher": "Age, The (Melbourne, Australia)"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/AGB-McNair_Age_1995-02-14_page-1_scan.pdf",
+            "publisher": "The Age"
           }
         ],
         "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC0E6B20887DC0",
         "sourceNote": "Poll- Howard streaks away, Age, The (Melbourne, Australia), 1995-02-14; the paper's report of its AGB McNair poll, retained as a NewsBank record.",
         "published": "1995-02-14",
-        "dateStart": "1995-02-11"
+        "dateStart": "1995-02-10"
       },
       {
         "date": "1995-02-12",
@@ -32569,7 +32849,7 @@
         "tpp_alp": 44.5
       },
       {
-        "date": "1995-02-25",
+        "date": "1995-02-26",
         "firm": "AGB McNair",
         "lnp": 50,
         "alp": 36,
@@ -32592,7 +32872,8 @@
         ],
         "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC0E52B3040730",
         "sourceNote": "Howard rides wave of support, Age, The (Melbourne, Australia), 1995-02-28; the paper's report of its AGB McNair poll, retained as a NewsBank record.",
-        "published": "1995-02-28"
+        "published": "1995-02-28",
+        "dateStart": "1995-02-24"
       },
       {
         "date": "1995-02-26",
@@ -32617,7 +32898,7 @@
         "tpp_alp": 45
       },
       {
-        "date": "1995-03-11",
+        "date": "1995-03-12",
         "firm": "AGB McNair",
         "lnp": 50,
         "alp": 35,
@@ -32640,7 +32921,10 @@
           }
         ],
         "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCA966C6B57010",
-        "sourceNote": "Howard soars: He's now Mr - 57%, Sydney Morning Herald, The (Australia), 1995-03-16; a contemporary McNair report retained as a NewsBank full-text document."
+        "sourceNote": "Howard soars: He's now Mr - 57%, Sydney Morning Herald, The (Australia), 1995-03-16; a contemporary McNair report retained as a NewsBank full-text document.",
+        "url": "https://www.proquest.com/docview/2521688699",
+        "dateStart": "1995-03-10",
+        "sample": 2084
       },
       {
         "date": "1995-03-12",
@@ -32815,6 +33099,17 @@
       },
       {
         "date": "1995-05-06",
+        "firm": "Morgan",
+        "lnp": 46.5,
+        "alp": 40,
+        "grn": 4,
+        "onp": null,
+        "oth": 9.5,
+        "tpp_lnp": 53.5,
+        "tpp_alp": 46.5
+      },
+      {
+        "date": "1995-05-07",
         "firm": "AGB McNair",
         "lnp": 46,
         "alp": 39,
@@ -32833,23 +33128,18 @@
             "label": "Self-hosted article PDF",
             "url": "https://auspoltracker.com/poll-articles/AGB-McNair_SMH_1995-05-09_page-2.pdf",
             "publisher": "Sydney Morning Herald, The (Australia)"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/AGB-McNair_SMH_1995-05-09_page-2_scan.pdf",
+            "publisher": "The Sydney Morning Herald"
           }
         ],
         "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCA8FCD8DAA008",
         "sourceNote": "Howard fortunes fade dramatically in NSW, Sydney Morning Herald, The (Australia), 1995-05-09; the paper's report of its AGB McNair poll, retained as a NewsBank record.",
         "published": "1995-05-09",
-        "sample": 2060
-      },
-      {
-        "date": "1995-05-06",
-        "firm": "Morgan",
-        "lnp": 46.5,
-        "alp": 40,
-        "grn": 4,
-        "onp": null,
-        "oth": 9.5,
-        "tpp_lnp": 53.5,
-        "tpp_alp": 46.5
+        "sample": 2060,
+        "dateStart": "1995-05-05"
       },
       {
         "date": "1995-05-07",
@@ -32874,7 +33164,7 @@
         "tpp_alp": 48.5
       },
       {
-        "date": "1995-05-20",
+        "date": "1995-05-21",
         "firm": "AGB McNair",
         "lnp": 47,
         "alp": 39,
@@ -32898,7 +33188,8 @@
         "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCA8DF1F5817F8",
         "sourceNote": "Snap poll off agenda as Labor fails to measure up, Sydney Morning Herald, The (Australia), 1995-05-23; the paper's report of its AGB McNair poll, retained as a NewsBank record.",
         "published": "1995-05-23",
-        "sample": 2054
+        "sample": 2054,
+        "dateStart": "1995-05-19"
       },
       {
         "date": "1995-05-21",
@@ -32923,7 +33214,7 @@
         "tpp_alp": 49
       },
       {
-        "date": "1995-06-03",
+        "date": "1995-06-04",
         "firm": "AGB McNair",
         "lnp": 50,
         "alp": 36,
@@ -32942,11 +33233,17 @@
             "label": "Self-hosted article PDF",
             "url": "https://auspoltracker.com/poll-articles/AGB-McNair_Age_1995-06-06_page-2.pdf",
             "publisher": "Age, The (Melbourne, Australia)"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/AGB-McNair_Age_1995-06-06_page-2_scan.pdf",
+            "publisher": "The Age"
           }
         ],
         "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC0DA682C657A8",
         "sourceNote": "Coalition lead on rise - poll, Age, The (Melbourne, Australia), 1995-06-06; the paper's report of its AGB McNair poll, retained as a NewsBank record.",
-        "published": "1995-06-06"
+        "published": "1995-06-06",
+        "dateStart": "1995-06-02"
       },
       {
         "date": "1995-06-04",
@@ -32971,7 +33268,7 @@
         "tpp_alp": 47
       },
       {
-        "date": "1995-06-17",
+        "date": "1995-06-18",
         "firm": "AGB McNair",
         "lnp": 48,
         "alp": 38,
@@ -32994,7 +33291,8 @@
         ],
         "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC0D8F6965CB28",
         "sourceNote": "ALP gains on coalition, Age, The (Melbourne, Australia), 1995-06-20; the paper's report of its AGB McNair poll, retained as a NewsBank record.",
-        "published": "1995-06-20"
+        "published": "1995-06-20",
+        "dateStart": "1995-06-16"
       },
       {
         "date": "1995-06-18",
@@ -33019,7 +33317,7 @@
         "tpp_alp": 46
       },
       {
-        "date": "1995-07-01",
+        "date": "1995-07-02",
         "firm": "AGB McNair",
         "lnp": 44,
         "alp": 40,
@@ -33042,7 +33340,9 @@
           }
         ],
         "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCA88A00304B48",
-        "sourceNote": "Huge revival sees Labor closing on Libs - HERALD AGB McNAIR, Sydney Morning Herald, The (Australia), 1995-07-04; a contemporary McNair report retained as a NewsBank full-text document."
+        "sourceNote": "Huge revival sees Labor closing on Libs - HERALD AGB McNAIR, Sydney Morning Herald, The (Australia), 1995-07-04; a contemporary McNair report retained as a NewsBank full-text document.",
+        "url": "https://www.proquest.com/docview/2521998050",
+        "dateStart": "1995-06-30"
       },
       {
         "date": "1995-07-02",
@@ -33067,7 +33367,7 @@
         "tpp_alp": 47.5
       },
       {
-        "date": "1995-07-15",
+        "date": "1995-07-16",
         "firm": "AGB McNair",
         "lnp": 47,
         "alp": 38,
@@ -33086,11 +33386,18 @@
             "label": "Self-hosted article PDF",
             "url": "https://auspoltracker.com/poll-articles/AGB-McNair_Age_1995-07-18_page-2.pdf",
             "publisher": "Age, The (Melbourne, Australia)"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/AGB-McNair_Age_1995-07-18_page-2_scan.pdf",
+            "publisher": "The Age"
           }
         ],
         "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC0D50214EEAA0",
         "sourceNote": "Federal ALP support sags in Queensland, Age, The (Melbourne, Australia), 1995-07-18; the paper's report of its AGB McNair poll, retained as a NewsBank record.",
-        "published": "1995-07-18"
+        "published": "1995-07-18",
+        "dateStart": "1995-07-14",
+        "sample": 2062
       },
       {
         "date": "1995-07-16",
@@ -33211,7 +33518,7 @@
         "tpp_alp": 48
       },
       {
-        "date": "1995-08-26",
+        "date": "1995-08-27",
         "firm": "AGB McNair",
         "lnp": 46,
         "alp": 38,
@@ -33230,6 +33537,11 @@
             "label": "Self-hosted article PDF",
             "url": "https://auspoltracker.com/poll-articles/AGB-McNair_Age_1995-08-29_page-4.pdf",
             "publisher": "Age, The (Melbourne, Australia)"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/AGB-McNair_SMH_1995-08-29_page-1.pdf",
+            "publisher": "The Sydney Morning Herald"
           }
         ],
         "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC0D040C11D418",
@@ -33309,7 +33621,7 @@
         "sourceNote": "NewsBank, 23 Sep 1995 (AAP dateline 24 Sep), The Bulletin: 1st-preference ALP 39.5, Coalition 44, Democrats 5.5, Greens 5, independents 6; reported two-party ALP 48 / Coalition 52. Fieldwork weekends 9–10 and 16–17 Sep, n=2,816 nationwide. Existing 13 Sep midrange key is retained; it is not asserted to be the fieldwork end. Publication/display and fieldwork dates are different. Mode and undecided treatment are not stated in this receipt."
       },
       {
-        "date": "1995-09-23",
+        "date": "1995-09-24",
         "firm": "AGB McNair",
         "lnp": 46,
         "alp": 37,
@@ -33328,11 +33640,18 @@
             "label": "Self-hosted article PDF",
             "url": "https://auspoltracker.com/poll-articles/AGB-McNair_Age_1995-09-26_page-5.pdf",
             "publisher": "Age, The (Melbourne, Australia)"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/AGB-McNair_SMH_1995-09-26_page-2.pdf",
+            "publisher": "The Sydney Morning Herald"
           }
         ],
         "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC0CD25F24CF10",
         "sourceNote": "Poll boost for Labor buoys election hopes, Age, The (Melbourne, Australia), 1995-09-26; the paper's report of its AGB McNair poll, retained as a NewsBank record.",
-        "published": "1995-09-26"
+        "published": "1995-09-26",
+        "dateStart": "1995-09-22",
+        "sample": 2056
       },
       {
         "date": "1995-09-24",
@@ -33357,7 +33676,7 @@
         "tpp_alp": 48
       },
       {
-        "date": "1995-10-07",
+        "date": "1995-10-08",
         "firm": "AGB McNair",
         "lnp": 51,
         "alp": 35,
@@ -33376,12 +33695,18 @@
             "label": "Self-hosted article PDF",
             "url": "https://auspoltracker.com/poll-articles/AGB-McNair_SMH_1995-10-10_page-1.pdf",
             "publisher": "Sydney Morning Herald, The (Australia)"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/AGB-McNair_Age_1995-10-10_page-3.pdf",
+            "publisher": "The Age"
           }
         ],
         "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCA7C8B3FFE7A8",
         "sourceNote": "Keating dons his hard hat as the voters rumble, Sydney Morning Herald, The (Australia), 1995-10-10; the paper's report of its AGB McNair poll, retained as a NewsBank record.",
         "published": "1995-10-10",
-        "sample": 2053
+        "sample": 2053,
+        "dateStart": "1995-10-06"
       },
       {
         "date": "1995-10-08",
@@ -33406,7 +33731,7 @@
         "tpp_alp": 45
       },
       {
-        "date": "1995-10-21",
+        "date": "1995-10-22",
         "firm": "AGB McNair",
         "lnp": 47,
         "alp": 37,
@@ -33425,11 +33750,23 @@
             "label": "Self-hosted article PDF",
             "url": "https://auspoltracker.com/poll-articles/AGB-McNair_SMH_1995-10-24_page-6.pdf",
             "publisher": "Sydney Morning Herald, The (Australia)"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/AGB-McNair_Age_1995-10-24_page-7.pdf",
+            "publisher": "The Age"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/AGB-McNair_SMH_1995-10-24_page-6_scan.pdf",
+            "publisher": "The Sydney Morning Herald"
           }
         ],
         "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCA7AB92B5E6D8",
         "sourceNote": "Libs fear Labor blitz on industrial laws, Sydney Morning Herald, The (Australia), 1995-10-24; the paper's report of its AGB McNair poll, retained as a NewsBank record.",
-        "published": "1995-10-24"
+        "published": "1995-10-24",
+        "dateStart": "1995-10-20",
+        "sample": 2051
       },
       {
         "date": "1995-10-22",
@@ -33502,7 +33839,7 @@
         "tpp_alp": null
       },
       {
-        "date": "1995-11-18",
+        "date": "1995-11-19",
         "firm": "AGB McNair",
         "lnp": 46,
         "alp": 38,
@@ -33526,7 +33863,10 @@
             "publisher": "Sydney Morning Herald, The (Australia)"
           }
         ],
-        "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCA771AA5FBB88"
+        "releaseUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCA771AA5FBB88",
+        "url": "https://www.proquest.com/docview/2526886780",
+        "dateStart": "1995-11-17",
+        "sample": 2062
       },
       {
         "date": "1995-11-19",
@@ -72874,7 +73214,8 @@
         "oppNet": null,
         "pmPpm": null,
         "oppPpm": null,
-        "dateApprox": "month"
+        "dateApprox": "month",
+        "url": "https://www.proquest.com/docview/2525890717"
       },
       {
         "date": "1974-10-15",
@@ -75317,7 +75658,8 @@
         "pmNet": 58,
         "oppNet": -35,
         "pmPpm": null,
-        "oppPpm": null
+        "oppPpm": null,
+        "url": "https://www.proquest.com/docview/2521416226"
       },
       {
         "date": "1984-11-04",
@@ -75598,7 +75940,8 @@
         "pmNet": 8,
         "oppNet": -34,
         "pmPpm": null,
-        "oppPpm": null
+        "oppPpm": null,
+        "url": "https://www.proquest.com/docview/2521233832"
       },
       {
         "date": "1987-03-01",
@@ -76929,7 +77272,8 @@
         "pmNet": -8,
         "oppNet": 1,
         "pmPpm": null,
-        "oppPpm": null
+        "oppPpm": null,
+        "url": "https://www.proquest.com/docview/2526922211"
       },
       {
         "date": "1991-09-29",
@@ -77107,7 +77451,8 @@
         "pmNet": -20,
         "oppNet": 25,
         "pmPpm": null,
-        "oppPpm": null
+        "oppPpm": null,
+        "url": "https://www.proquest.com/docview/2521984164"
       },
       {
         "date": "1992-02-02",
@@ -77181,7 +77526,9 @@
         "date": "1992-03-11",
         "firm": "AGB McNair",
         "pmNet": -18,
-        "oppNet": null
+        "oppNet": null,
+        "pmPpm": 36,
+        "oppPpm": 34
       },
       {
         "date": "1992-03-14",
@@ -77677,7 +78024,8 @@
         "pmNet": -12,
         "oppNet": -11,
         "pmPpm": null,
-        "oppPpm": null
+        "oppPpm": null,
+        "url": "https://www.proquest.com/docview/2521742133"
       },
       {
         "date": "1992-11-04",
@@ -77999,7 +78347,8 @@
         "pmNet": -7,
         "oppNet": -25,
         "pmPpm": null,
-        "oppPpm": null
+        "oppPpm": null,
+        "url": "https://www.proquest.com/docview/2521903692"
       },
       {
         "date": "1993-05-02",
@@ -78059,7 +78408,8 @@
         "pmNet": -17,
         "oppNet": -22,
         "pmPpm": null,
-        "oppPpm": null
+        "oppPpm": null,
+        "url": "https://www.proquest.com/docview/2521558731"
       },
       {
         "date": "1993-06-06",
@@ -78401,7 +78751,9 @@
         "date": "1994-01-05",
         "firm": "AGB McNair",
         "pmNet": -22,
-        "oppNet": null
+        "oppNet": null,
+        "pmPpm": 35,
+        "oppPpm": 31
       },
       {
         "date": "1994-01-15",
@@ -78459,7 +78811,10 @@
         "date": "1994-02-16",
         "firm": "AGB McNair",
         "pmNet": -19,
-        "oppNet": null
+        "oppNet": null,
+        "pmPpm": 37,
+        "oppPpm": 26,
+        "url": "https://www.proquest.com/docview/3389757474"
       },
       {
         "date": "1994-02-27",
@@ -78535,7 +78890,8 @@
         "oppNet": -27,
         "pmPpm": null,
         "oppPpm": null,
-        "sourceNote": "SMH 4 Apr 1994 p4: Keating approval 28, disapproval 36 (net -8, earlier stored -7); Hewson 17 and 44 (fieldwork 29-30 Mar 1994)."
+        "sourceNote": "SMH 4 Apr 1994 p4: Keating approval 28, disapproval 36 (net -8, earlier stored -7); Hewson 17 and 44 (fieldwork 29-30 Mar 1994).",
+        "url": "https://www.proquest.com/docview/2527431969"
       },
       {
         "date": "1994-04-04",
@@ -78755,7 +79111,9 @@
         "date": "1994-08-17",
         "firm": "AGB McNair",
         "pmNet": -14,
-        "oppNet": null
+        "oppNet": null,
+        "pmPpm": 39,
+        "oppPpm": 36
       },
       {
         "date": "1994-08-21",
@@ -78769,7 +79127,9 @@
         "date": "1994-08-31",
         "firm": "AGB McNair",
         "pmNet": -9,
-        "oppNet": null
+        "oppNet": null,
+        "pmPpm": 41,
+        "oppPpm": 30
       },
       {
         "date": "1994-09-02",
@@ -78853,7 +79213,8 @@
         "date": "1994-10-15",
         "firm": "AGB McNair",
         "pmNet": -8,
-        "oppNet": null
+        "oppNet": null,
+        "url": "https://www.proquest.com/docview/2527588027"
       },
       {
         "date": "1994-10-23",
@@ -78928,7 +79289,8 @@
         "oppNet": -40,
         "pmPpm": 52,
         "oppPpm": 24,
-        "sourceNote": "Age Poll of 29–30 Nov 1994 (n 1,000, telephone), Age 3 Dec 1994 p6: Keating approval 31, disapproval 31; Downer 12 and 52; preferred prime minister Keating 52, Downer 24, don't know 24."
+        "sourceNote": "Age Poll of 29–30 Nov 1994 (n 1,000, telephone), Age 3 Dec 1994 p6: Keating approval 31, disapproval 31; Downer 12 and 52; preferred prime minister Keating 52, Downer 24, don't know 24.",
+        "url": "https://www.proquest.com/docview/2526904087"
       },
       {
         "date": "1994-12-04",
@@ -78991,7 +79353,7 @@
         "oppPpm": 41
       },
       {
-        "date": "1995-02-25",
+        "date": "1995-02-26",
         "firm": "AGB McNair",
         "pmNet": -21,
         "oppNet": null
@@ -79005,13 +79367,13 @@
         "oppPpm": 41
       },
       {
-        "date": "1995-03-11",
+        "date": "1995-03-12",
         "firm": "AGB McNair",
         "pmNet": -21,
         "oppNet": null,
         "pmPpm": 37,
         "oppPpm": 49,
-        "sourceNote": "NewsBank retained report: Howard soars: He's now Mr - 57%; Sydney Morning Herald, The (Australia), March 16, 1995; https://auspoltracker.com/poll-articles/AGB-McNair_SMH_1995-03-16_page-4.pdf. Published preferred-PM pair, not approval. The filing key is the existing historical wave key, not an inferred fieldwork end."
+        "sourceNote": "NewsBank retained report: Howard soars: He's now Mr - 57%; Sydney Morning Herald, The (Australia), March 16, 1995; https://auspoltracker.com/poll-articles/AGB-McNair_SMH_1995-03-16_page-4.pdf. Published preferred-PM pair, not approval."
       },
       {
         "date": "1995-03-12",
@@ -79072,7 +79434,7 @@
         "oppPpm": 46
       },
       {
-        "date": "1995-05-06",
+        "date": "1995-05-07",
         "firm": "AGB McNair",
         "pmNet": -14,
         "oppNet": null
@@ -79086,7 +79448,7 @@
         "oppPpm": 39
       },
       {
-        "date": "1995-05-20",
+        "date": "1995-05-21",
         "firm": "AGB McNair",
         "pmNet": -15,
         "oppNet": null
@@ -79100,7 +79462,7 @@
         "oppPpm": 44
       },
       {
-        "date": "1995-06-03",
+        "date": "1995-06-04",
         "firm": "AGB McNair",
         "pmNet": -21,
         "oppNet": null
@@ -79122,10 +79484,11 @@
         "oppPpm": 43
       },
       {
-        "date": "1995-06-17",
+        "date": "1995-06-18",
         "firm": "AGB McNair",
         "pmNet": -18,
-        "oppNet": null
+        "oppNet": null,
+        "url": "https://www.proquest.com/docview/2521688602"
       },
       {
         "date": "1995-06-18",
@@ -79136,13 +79499,13 @@
         "oppPpm": 41
       },
       {
-        "date": "1995-07-01",
+        "date": "1995-07-02",
         "firm": "AGB McNair",
         "pmNet": -13,
         "oppNet": null,
         "pmPpm": 41,
         "oppPpm": 45,
-        "sourceNote": "NewsBank retained report: Huge revival sees Labor closing on Libs - HERALD AGB McNAIR; Sydney Morning Herald, The (Australia), July 4, 1995; https://auspoltracker.com/poll-articles/AGB-McNair_SMH_1995-07-04_page-1.pdf. Published preferred-PM pair, not approval. The filing key is the existing historical wave key, not an inferred fieldwork end."
+        "sourceNote": "NewsBank retained report: Huge revival sees Labor closing on Libs - HERALD AGB McNAIR; Sydney Morning Herald, The (Australia), July 4, 1995; https://auspoltracker.com/poll-articles/AGB-McNair_SMH_1995-07-04_page-1.pdf. Published preferred-PM pair, not approval."
       },
       {
         "date": "1995-07-02",
@@ -79161,7 +79524,7 @@
         "oppPpm": 45
       },
       {
-        "date": "1995-07-15",
+        "date": "1995-07-16",
         "firm": "AGB McNair",
         "pmNet": -20,
         "oppNet": null
@@ -79217,7 +79580,7 @@
         "oppPpm": 47
       },
       {
-        "date": "1995-08-26",
+        "date": "1995-08-27",
         "firm": "AGB McNair",
         "pmNet": -21,
         "oppNet": null
@@ -79282,7 +79645,7 @@
         "sourceNote": "NewsBank retained report: FED: POLL COULD FUEL PRE-XMAS POLL TALK; Australian Associated Press (Australia), September 23, 1995; https://auspoltracker.com/poll-articles/Morgan_AAP_1995-09-23_page-none.pdf. Published preferred-PM pair, not approval. NewsBank displayDate September 23; article dateline CANBERRA, Sept 24 AAP"
       },
       {
-        "date": "1995-09-23",
+        "date": "1995-09-24",
         "firm": "AGB McNair",
         "pmNet": -19,
         "oppNet": null
@@ -79304,7 +79667,7 @@
         "oppPpm": 45
       },
       {
-        "date": "1995-10-07",
+        "date": "1995-10-08",
         "firm": "AGB McNair",
         "pmNet": -23,
         "oppNet": null
@@ -79318,7 +79681,7 @@
         "oppPpm": 39
       },
       {
-        "date": "1995-10-21",
+        "date": "1995-10-22",
         "firm": "AGB McNair",
         "pmNet": -17,
         "oppNet": null
@@ -79354,13 +79717,13 @@
         "oppPpm": 42
       },
       {
-        "date": "1995-11-18",
+        "date": "1995-11-19",
         "firm": "AGB McNair",
         "pmNet": -15,
         "oppNet": null,
         "pmPpm": 44,
         "oppPpm": 43,
-        "sourceNote": "NewsBank retained report: Paul overtakes John in PM stakes for first time; Sydney Morning Herald, The (Australia), November 21, 1995; https://auspoltracker.com/poll-articles/AGB-McNair_SMH_1995-11-21_page-2.pdf. Published preferred-PM pair, not approval. The filing key is the existing historical wave key, not an inferred fieldwork end."
+        "sourceNote": "NewsBank retained report: Paul overtakes John in PM stakes for first time; Sydney Morning Herald, The (Australia), November 21, 1995; https://auspoltracker.com/poll-articles/AGB-McNair_SMH_1995-11-21_page-2.pdf. Published preferred-PM pair, not approval."
       },
       {
         "date": "1995-11-26",

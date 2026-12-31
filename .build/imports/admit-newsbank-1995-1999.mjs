@@ -113,7 +113,7 @@ const agb95 = [
   { date: "1995-08-12", n: 2056, pm: 42, opp: 45, start: "1995-08-11", published: "1995-08-16", source: R.aug16, nQuote: "Sample size: 2,056", fieldQuote: "August 11-13", pmQuote: "45 per cent of voters would prefer to have Mr Howard as Prime Minister, and 42 per cent prefer Mr Keating", modeQuote: "Method: Phone" },
   { date: "1995-09-09", n: 2052, pm: 39, opp: 48, start: "1995-09-08", published: "1995-09-12", source: R.sep95, nQuote: "Sample size: 2,052", fieldQuote: "Date: September 8-10", pmQuote: "one point to 48 per cent, while Mr Keating remains unchanged on 39 per cent", modeQuote: "Method: Telephone" },
   { date: "1995-09-23", n: 2056, start: "1995-09-22", published: "1995-09-27", source: R.lawrence, narrative: R.sep26, nQuote: "Sample size: 2,056", fieldQuote: "Date: September 22-24", modeQuote: "Method: Telephone", metadataOnly: true },
-  { date: "1995-11-18", n: 2062, pm: 44, opp: 43, start: "1995-11-17", published: "1995-11-21", source: R.nov95, nQuote: "Sample: 2,062", fieldQuote: "Date: November 17-19", pmQuote: "Mr Keating is preferred by 44 per cent of voters, while Mr Howard is the choice of 43 per cent", modeQuote: "Method: Telephone", commitment: true },
+  { date: "1995-11-19", n: 2062, pm: 44, opp: 43, start: "1995-11-17", published: "1995-11-21", source: R.nov95, nQuote: "Sample: 2,062", fieldQuote: "Date: November 17-19", pmQuote: "Mr Keating is preferred by 44 per cent of voters, while Mr Howard is the choice of 43 per cent", modeQuote: "Method: Telephone", commitment: true },
 ];
 const preferred = [];
 for (const w of agb95) {
@@ -318,8 +318,8 @@ export function applyNewsBank1995to1999({ apply = APPLY } = {}) {
       const record = {
         id: "agb-mcnair-1995-11-18-party-commitment",
         house: "AGB McNair", question: "Commitment to a party, using the article's uncommitted and weakly committed wording",
-        date: "1995-11-18", published: "1995-11-21", surveyDateLabel: "17–19 November 1995",
-        dateBasis: "The existing canonical wave key is 1995-11-18; the source's 17–19 November label is retained without deriving or widening its fieldwork end.",
+        date: "1995-11-19", published: "1995-11-21", surveyDateLabel: "17–19 November 1995",
+        dateBasis: "The article's 17–19 November label dates the fieldwork, so the wave is filed by its last day. The id keeps the day it was first filed by.",
         sample: 2062, mode: "telephone", publisher: receipt.source,
         sourceReceipt: receiptPath(R.nov95), url: hosted(R.nov95),
         allVoters: { uncommitted: 7, weaklyCommitted: 31 },

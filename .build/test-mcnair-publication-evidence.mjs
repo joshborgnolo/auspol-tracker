@@ -22,7 +22,7 @@ assert.equal(dry.sourceDocuments, 18);
 assert.equal(dry.applied, false);
 assert.equal(dry.admitted.length, 18);
 assert(dry.admitted.some(row => row.date === "1992-03-11" && row.published === "1992-03-24" && row.mode === "newsbank"));
-assert(dry.admitted.some(row => row.date === "1995-07-01" && row.published === "1995-07-04"));
+assert(dry.admitted.some(row => row.date === "1995-07-02" && row.published === "1995-07-04"));
 assert(dry.admitted.some(row => row.date === "1994-06-08" && row.published === "1994-06-20"));
 assert(dry.admitted.some(row => row.date === "1996-01-28" && row.published === "1996-01-29"));
 assert(dry.admitted.some(row => row.date === "1996-02-04" && row.published === "1996-02-05" && row.mode === "newspapers"));
@@ -37,7 +37,7 @@ assert(dry.admitted.some(row => row.date === "1993-03-11" && row.published === "
 assert.equal(dry.admitted.filter(row => row.mode === "newsbank").length, 12);
 assert.equal(dry.admitted.filter(row => row.mode === "newspapers").length, 2);
 assert.equal(dry.admitted.filter(row => row.mode === "trove").length, 4);
-assert(dry.held.some(row => row.startsWith("1995-09-23") && row.includes("1995-09-27")));
+assert(dry.held.some(row => row.startsWith("1995-09-24") && row.includes("1995-09-27")));
 assert(!dry.admitted.some(row => row.date === "1996-02-27"), "separate 26–27 February overnight figures must not take the cumulative 29 February source");
 const byWave = new Map(dry.admitted.map(row => [row.date, row]));
 const bottomOfTerm = Object.entries(canonicalBefore.cyclePolls).flatMap(([cycle, rows]) => rows.filter(row => row.firm === "AGB McNair" && byWave.has(row.date)).map(row => [row, cycle]));
@@ -97,13 +97,13 @@ for (const row of Object.values(applied.cyclePolls).flat().filter(row => row.fir
     assert.equal(row.sources.find(link => link.label === "Newspapers.com page").url, document.source.sourceUrl);
   }
   assert.equal(new Set(row.sources.map(link => link.url)).size, row.sources.length, `${row.date}: the original record, and our copy only where it is public; no duplicate links`);
-  if (expected.id === "news/11BCB6B68689DFB8") assert.equal(row.sources.length, 1, `${row.date}: a protected document is cited by its record alone`);
+  if (expected.id === "news/11BCB6B68689DFB8") assert.equal(row.sources.filter(link => link.publisher === "Sydney Morning Herald, The (Australia)").length, 1, `${row.date}: a protected document is cited by its record alone, though another paper's page may sit beside it`);
   assert(row.sources.every(link => /^https:\/\//.test(link.url) && !/undefined|hitDocref|val-base-0|session|cookie|token/.test(link.url)));
   assert(row.sourceNote && !row.sourceNote.includes("undefined"));
   const factPublished = facts.waves.find(f => f.house === "AGB McNair" && f.end === row.date && f.field === "published");
   assert.equal(factPublished?.value, expected.published);
 }
-const novemberNote = Object.values(applied.cyclePolls).flat().find(row => row.firm === "AGB McNair" && row.date === "1995-11-18").sourceNote;
+const novemberNote = Object.values(applied.cyclePolls).flat().find(row => row.firm === "AGB McNair" && row.date === "1995-11-19").sourceNote;
 assert(novemberNote.includes("31% weakly committed"), "preserve the existing commitment qualification");
 assert(novemberNote.includes("news/11BCA771AA5FBB88") === false, "the note is prose, not a token-carrying URL");
 const januaryNote = Object.values(applied.cyclePolls).flat().find(row => row.firm === "AGB McNair" && row.date === "1996-01-28").sourceNote;
@@ -112,7 +112,7 @@ assert.equal(run(ROOT, ["--apply"]).admitted.length, 18);
 const firstHash = sha(fs.readFileSync(path.join(ROOT, "data/polls.json")));
 run(ROOT, ["--apply"]);
 assert.equal(sha(fs.readFileSync(path.join(ROOT, "data/polls.json"))), firstHash, "repeat admission is byte-stable");
-const preservedConflict = factsBefore.waves.find(w => w.house === "AGB McNair" && w.end === "1995-09-23" && w.field === "published")?.value;
+const preservedConflict = factsBefore.waves.find(w => w.house === "AGB McNair" && w.end === "1995-09-24" && w.field === "published")?.value;
 assert.equal(preservedConflict, "1995-09-27", "existing validated publication metadata stays untouched");
 for (const [field, value] of [["published", "1993-04-17"], ["start", "1993-03-26"], ["sample", 2078], ["mode", "Face-to-face"]]) {
   assert.equal(facts.waves.find(f => f.house === "AGB McNair" && f.end === "1993-04-05" && f.field === field)?.value, value, `April 1993 ${field} must come from its printed report`);
@@ -129,7 +129,8 @@ const marchStart = Object.values(applied.cyclePolls).flat().find(row => row.firm
 assert.equal(marchStart.dateStart, "1993-03-05", "only the explicitly printed 5–7 March fieldwork span supplies a start");
 assert.equal(marchStart.sample, 2000, "that report prints no sample; the SMH of 11 March 1993 does");
 const electionEve = Object.values(applied.cyclePolls).flat().find(row => row.firm === "AGB McNair" && row.date === "1993-03-11");
-assert.equal(electionEve.dateStart == null && electionEve.sample == null, true, "the last report supplies no numerical fieldwork range or sample");
+assert.equal(electionEve.dateStart, "1993-03-10", "the fieldwork start comes from a later newspaper page, not the last report");
+assert.equal(electionEve.sample == null, true, "no report supplies a sample");
 assert.equal(facts.waves.find(row => row.house === "AGB McNair" && row.end === "1993-03-06" && row.field === "start")?.value, "1993-03-05");
 assert.equal(Object.values(applied.cyclePolls).flat().find(r => r.firm === "AGB McNair" && r.date === "1992-05-06").sample, 1264, "May 1992 sample is printed in the retained report");
 const negativeRoot = path.join(ROOT, ".matilda", "mcnair-negative-fixture");
@@ -160,8 +161,10 @@ try {
   assert.equal(run(citationOnlyRoot, ["--apply"]).admitted.length, 18);
   const record = JSON.parse(fs.readFileSync(path.join(citationOnlyRoot, "data/polls.json"), "utf8")).cyclePolls["1993"].find(row => row.firm === "AGB McNair" && row.date === "1992-03-11");
   assert.equal(record.published, "1992-03-24");
-  assert.equal(record.sources.length, 1);
-  assert.equal(record.sources[0].label, "NewsBank record");
+  // the Herald's record stands alone for its article; The Age's page on the same wave sits beside it
+  const herald = record.sources.filter(link => link.publisher === "Sydney Morning Herald, The (Australia)");
+  assert.equal(herald.length, 1);
+  assert.equal(herald[0].label, "NewsBank record");
   const ledgerSource = JSON.parse(fs.readFileSync(path.join(citationOnlyRoot, ledgerPath), "utf8")).candidates.find(row => row.date === "1992-03-11").source;
   assert.equal(ledgerSource.pdf, null);
   assert.equal(ledgerSource.receipt, null);

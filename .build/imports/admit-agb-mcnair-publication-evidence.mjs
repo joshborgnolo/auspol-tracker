@@ -15,25 +15,25 @@ const sha = file => createHash("sha256").update(fs.readFileSync(file)).digest("h
 const serialise = value => JSON.stringify(value, null, 2) + "\n";
 const CANONICAL = {
   "1994-06-08": "Polls_SMH_1994-06-20_page-3.pdf",
-  "1995-03-11": "AGB-McNair_SMH_1995-03-16_page-4.pdf",
-  "1995-07-01": "AGB-McNair_SMH_1995-07-04_page-1.pdf",
+  "1995-03-12": "AGB-McNair_SMH_1995-03-16_page-4.pdf",
+  "1995-07-02": "AGB-McNair_SMH_1995-07-04_page-1.pdf",
   "1995-07-29": "AGB-McNair_SMH_1995-08-01_page-4.pdf",
   "1995-08-12": "AGB-McNair_SMH_1995-08-16_page-2.pdf",
   "1995-09-09": "AGB-McNair_SMH_1995-09-12_page-2.pdf",
-  "1995-09-23": "AGB-McNair_SMH_1995-09-26_page-1.pdf",
-  "1995-11-18": "AGB-McNair_SMH_1995-11-21_page-2.pdf",
+  "1995-09-24": "AGB-McNair_SMH_1995-09-26_page-1.pdf",
+  "1995-11-19": "AGB-McNair_SMH_1995-11-21_page-2.pdf",
   "1996-01-28": "AGB-McNair_SMH_1996-01-29_page-1.pdf",
   "1996-02-29": "AGB-McNair_SMH_1996-03-01_page-27.pdf",
 };
 const QUOTES = {
   "1994-06-08": "An AGB McNair poll, conducted over the first two weeks of this month",
-  "1995-03-11": "Despite Mr McLachlan's resignation on Friday",
-  "1995-07-01": "impacted on the national vote",
+  "1995-03-12": "Despite Mr McLachlan's resignation on Friday",
+  "1995-07-02": "impacted on the national vote",
   "1995-07-29": "It shows support for the Coalition has jumped four points",
   "1995-08-12": "It shows that voters place the Coalition eight percentage points",
   "1995-09-09": "Support for the Coalition has jumped two points in a fortnight",
-  "1995-09-23": "The national figures in the poll conducted last weekend",
-  "1995-11-18": "say they intend voting Labor, while 46 per cent",
+  "1995-09-24": "The national figures in the poll conducted last weekend",
+  "1995-11-19": "say they intend voting Labor, while 46 per cent",
   "1996-01-28": "The nationwide Herald-McNair poll taken at the weekend",
   "1996-02-29": "Support for Labor dropped two points in only a few days",
   "1993-03-06": "The ALP support was up one point to 46 per cent, while the coalition had fallen one point, to be also on 46 per cent.",
@@ -115,7 +115,7 @@ export function primaryVoteProof(text, row, date, proofAnchor = QUOTES[date]) {
   const sentence = date === "1996-02-29" ? sentences.slice(Math.max(0, anchor - 1), anchor + 1).join(" ") : sentences[anchor];
   for (const [party, value] of [["ALP|Labor|Keating", row.alp], ["Coalition|Liberal and National", row.lnp]]) {
     if (row.alp == null && party.startsWith("ALP") || row.lnp == null && party.startsWith("Coalition")) continue;
-    const values = date === "1995-11-18" && value === 38 ? "(?:38|Thirty- eight)" : value;
+    const values = date === "1995-11-19" && value === 38 ? "(?:38|Thirty- eight)" : value;
     const afterParty = new RegExp(`\\b(?:${party})\\b[^.!?;\\n]{0,130}?(?:${values})(?!\\d)(?!\\.\\d)`, "i");
     const beforeParty = new RegExp(`(?:${values})(?!\\d)(?!\\.\\d)[^.!?;\\n]{0,90}?\\b(?:${party})\\b`, "i");
     assert(afterParty.test(sentence) || beforeParty.test(sentence), `${date}: printed ${party}=${value} does not match the retained national-wave sentence: ${sentence}`);

@@ -7,7 +7,7 @@ import { readFileSync, readdirSync } from "node:fs";
 
 const D = JSON.parse(readFileSync("data/polls.json", "utf8"));
 const past = Object.values(D.cyclePolls).flat();
-const agbSoft = past.find((p) => p.firm === "AGB McNair" && p.date === "1995-11-18");
+const agbSoft = past.find((p) => p.firm === "AGB McNair" && p.date === "1995-11-19");
 assert.equal(agbSoft.soft, 31, "AGB McNair's question-specific weak-commitment figure is retained");
 assert.equal(agbSoft.und, undefined, "the different uncommitted question is not a primary-share residue");
 assert(agbSoft.sourceNote.includes("question-specific und/soft measures"), "its distinct wording stays recorded");

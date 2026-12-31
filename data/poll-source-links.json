@@ -548,7 +548,7 @@
      "pmNet": -16,
      "at": "p1995-02-11-agb-mcnair"
     },
-    "1993|leader|AGB McNair|1995-02-25": {
+    "1993|leader|AGB McNair|1995-02-26": {
      "pmNet": -21,
      "at": "p1995-02-25-agb-mcnair"
     },
@@ -564,35 +564,35 @@
      "pmNet": -21,
      "at": "p1995-04-22-agb-mcnair"
     },
-    "1993|leader|AGB McNair|1995-05-06": {
+    "1993|leader|AGB McNair|1995-05-07": {
      "pmNet": -14,
      "at": "p1995-05-06-agb-mcnair"
     },
-    "1993|leader|AGB McNair|1995-05-20": {
+    "1993|leader|AGB McNair|1995-05-21": {
      "pmNet": -15,
      "at": "p1995-05-20-agb-mcnair"
     },
-    "1993|leader|AGB McNair|1995-06-03": {
+    "1993|leader|AGB McNair|1995-06-04": {
      "pmNet": -21,
      "at": "p1995-06-03-agb-mcnair"
     },
-    "1993|leader|AGB McNair|1995-06-17": {
+    "1993|leader|AGB McNair|1995-06-18": {
      "pmNet": -18,
      "at": "p1995-06-17-agb-mcnair"
     },
-    "1993|leader|AGB McNair|1995-07-15": {
+    "1993|leader|AGB McNair|1995-07-16": {
      "pmNet": -20,
      "at": "p1995-07-15-agb-mcnair"
     },
-    "1993|leader|AGB McNair|1995-08-26": {
+    "1993|leader|AGB McNair|1995-08-27": {
      "pmNet": -21,
      "at": "p1995-08-26-agb-mcnair"
     },
-    "1993|leader|AGB McNair|1995-10-07": {
+    "1993|leader|AGB McNair|1995-10-08": {
      "pmNet": -23,
      "at": "p1995-10-07-agb-mcnair"
     },
-    "1993|leader|AGB McNair|1995-10-21": {
+    "1993|leader|AGB McNair|1995-10-22": {
      "pmNet": -17,
      "at": "p1995-10-21-agb-mcnair"
     },
@@ -785,7 +785,7 @@
      "lnp": 47,
      "at": "p1995-02-11-agb-mcnair"
     },
-    "1993|vote|AGB McNair|1995-02-25": {
+    "1993|vote|AGB McNair|1995-02-26": {
      "alp": 36,
      "lnp": 50,
      "at": "p1995-02-25-agb-mcnair"
@@ -805,42 +805,42 @@
      "lnp": 49,
      "at": "p1995-04-22-agb-mcnair"
     },
-    "1993|vote|AGB McNair|1995-05-06": {
+    "1993|vote|AGB McNair|1995-05-07": {
      "alp": 39,
      "lnp": 46,
      "at": "p1995-05-06-agb-mcnair"
     },
-    "1993|vote|AGB McNair|1995-05-20": {
+    "1993|vote|AGB McNair|1995-05-21": {
      "alp": 39,
      "lnp": 47,
      "at": "p1995-05-20-agb-mcnair"
     },
-    "1993|vote|AGB McNair|1995-06-03": {
+    "1993|vote|AGB McNair|1995-06-04": {
      "alp": 36,
      "lnp": 50,
      "at": "p1995-06-03-agb-mcnair"
     },
-    "1993|vote|AGB McNair|1995-06-17": {
+    "1993|vote|AGB McNair|1995-06-18": {
      "alp": 38,
      "lnp": 48,
      "at": "p1995-06-17-agb-mcnair"
     },
-    "1993|vote|AGB McNair|1995-07-15": {
+    "1993|vote|AGB McNair|1995-07-16": {
      "alp": 38,
      "lnp": 47,
      "at": "p1995-07-15-agb-mcnair"
     },
-    "1993|vote|AGB McNair|1995-08-26": {
+    "1993|vote|AGB McNair|1995-08-27": {
      "alp": 38,
      "lnp": 46,
      "at": "p1995-08-26-agb-mcnair"
     },
-    "1993|vote|AGB McNair|1995-10-07": {
+    "1993|vote|AGB McNair|1995-10-08": {
      "alp": 35,
      "lnp": 51,
      "at": "p1995-10-07-agb-mcnair"
     },
-    "1993|vote|AGB McNair|1995-10-21": {
+    "1993|vote|AGB McNair|1995-10-22": {
      "alp": 37,
      "lnp": 47,
      "at": "p1995-10-21-agb-mcnair"
@@ -4005,7 +4005,7 @@
    "publisher": "SMH",
    "read": "the saved article names the pollster and prints both first-preference figures; matched on those and its date of publication",
    "polls": {
-    "1993|vote|AGB McNair|1995-09-23": {
+    "1993|vote|AGB McNair|1995-09-24": {
      "alp": 37,
      "lnp": 46
     }

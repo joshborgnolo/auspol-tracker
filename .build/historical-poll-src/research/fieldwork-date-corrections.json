@@ -41,6 +41,19 @@
     {"house":"McNair Anderson","was":"1975-06-15","start":"1975-05-31","end":"1975-06-08","evidence":"The Sun-Herald, 15 June 1975, p2: 1,910 electors over the past two weekends, the second 7-8 June"},
     {"house":"McNair Anderson","was":"1975-07-15","start":"1975-07-05","end":"1975-07-13","evidence":"The Sun-Herald, 20 July 1975, p2: the weekends of 5-6 and 12-13 July, 1,985 people"},
     {"house":"McNair Anderson","was":"1975-11-27","start":"1975-11-22","end":"1975-11-23","evidence":"SMH, 28 November 1975, p10: published in the Sun yesterday, taken last weekend, 1,027 people"},
-    {"house":"Saulwick","was":"1976-06-15","start":"1976-06-26","end":"1976-06-27","evidence":"SMH, 8 July 1976, p2: the weekend of June 26-27, 2,000 people"}
+    {"house":"Saulwick","was":"1976-06-15","start":"1976-06-26","end":"1976-06-27","evidence":"SMH, 8 July 1976, p2: the weekend of June 26-27, 2,000 people"},
+    {"house":"AGB McNair","was":"1995-02-25","start":"1995-02-24","end":"1995-02-26","evidence":"The Age, 16 March 1995, p4: AgePoll chart, 24-26 February"},
+    {"house":"AGB McNair","was":"1995-03-11","start":"1995-03-10","end":"1995-03-12","evidence":"The Age, 16 March 1995, p4: 10-12 March, 2,084"},
+    {"house":"AGB McNair","was":"1995-05-06","start":"1995-05-05","end":"1995-05-07","evidence":"The Age, 18 July 1995, p2: the AgePoll chart dates each wave, 5-7 May"},
+    {"house":"AGB McNair","was":"1995-05-20","start":"1995-05-19","end":"1995-05-21","evidence":"The Age, 18 July 1995, p2: the AgePoll chart dates each wave, 19-21 May"},
+    {"house":"AGB McNair","was":"1995-06-03","start":"1995-06-02","end":"1995-06-04","evidence":"The Age, 18 July 1995, p2: the AgePoll chart dates each wave, 2-4 June"},
+    {"house":"AGB McNair","was":"1995-06-17","start":"1995-06-16","end":"1995-06-18","evidence":"The Age, 18 July 1995, p2: the AgePoll chart dates each wave, 16-18 June"},
+    {"house":"AGB McNair","was":"1995-07-01","start":"1995-06-30","end":"1995-07-02","evidence":"The Age, 18 July 1995, p2: the AgePoll chart dates each wave, 30 June-2 July"},
+    {"house":"AGB McNair","was":"1995-07-15","start":"1995-07-14","end":"1995-07-16","evidence":"The Age, 18 July 1995, p2: 14-16 July, 2,062"},
+    {"house":"AGB McNair","was":"1995-08-26","end":"1995-08-27","evidence":"SMH, 29 August 1995: conducted last weekend; the chart runs to 27 August"},
+    {"house":"AGB McNair","was":"1995-09-23","start":"1995-09-22","end":"1995-09-24","evidence":"SMH, 26 September 1995, p2: September 22-24, 2,056"},
+    {"house":"AGB McNair","was":"1995-10-07","start":"1995-10-06","end":"1995-10-08","evidence":"The Age, 24 October 1995: AgePoll table, 6-8 October"},
+    {"house":"AGB McNair","was":"1995-10-21","start":"1995-10-20","end":"1995-10-22","evidence":"The Age, 24 October 1995: the weekend of 20-22 October, 2,051"},
+    {"house":"AGB McNair","was":"1995-11-18","start":"1995-11-17","end":"1995-11-19","evidence":"SMH, 21 November 1995: November 17-19, 2,062"}
   ]
 }
