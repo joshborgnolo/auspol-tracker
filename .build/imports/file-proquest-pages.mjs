@@ -134,7 +134,13 @@ const PAGES = [
   {"file": "Saulwick_SMH_1979-05-11_page-2.pdf", "dir": "Saulwick articles", "saved": "May_11,_1979_(Page_2_of_26).pdf", "id": "2525665667", "paper": "The Sydney Morning Herald", "on": "11 May 1979", "page": 2, "firm": "Saulwick", "dates": ["1979-04-22"]},
   {"file": "Saulwick_SMH_1986-03-10_page-5.pdf", "dir": "Saulwick articles", "saved": "March_10,_1986_(Page_5_of_73).pdf", "id": "2526839335", "paper": "The Sydney Morning Herald", "on": "10 March 1986", "page": 5, "firm": "Saulwick", "dates": ["1986-03-02"]},
   {"file": "Saulwick_Age_1979-05-11_page-1.pdf", "dir": "Saulwick articles", "saved": "May_11,_1979_(Page_1_of_39).pdf", "id": "2520843180", "paper": "The Age", "on": "11 May 1979", "page": 1, "firm": "Saulwick", "dates": ["1979-04-22"]},
-  {"file": "Saulwick_SMH_1979-05-11_page-1.pdf", "dir": "Saulwick articles", "saved": "May_11,_1979_(Page_1_of_26).pdf", "id": "2525665656", "paper": "The Sydney Morning Herald", "on": "11 May 1979", "page": 1, "firm": "Saulwick", "dates": ["1979-04-22"]}
+  {"file": "Saulwick_SMH_1979-05-11_page-1.pdf", "dir": "Saulwick articles", "saved": "May_11,_1979_(Page_1_of_26).pdf", "id": "2525665656", "paper": "The Sydney Morning Herald", "on": "11 May 1979", "page": 1, "firm": "Saulwick", "dates": ["1979-04-22"]},
+  {"file": "Saulwick_Age_1986-12-06_page-4.pdf", "dir": "Saulwick articles", "saved": "December_6,_1986_(Page_4_of_22.pdf", "id": "2521293086", "paper": "The Age", "on": "6 December 1986", "page": 4, "firm": "Saulwick", "dates": ["1986-11-30"]},
+  {"file": "Saulwick_SMH_1986-12-06_page-2.pdf", "dir": "Saulwick articles", "saved": "December_6,_1986_(Page_2_of_23.pdf", "id": "2526304848", "paper": "The Sydney Morning Herald", "on": "6 December 1986", "page": 2, "firm": "Saulwick", "dates": ["1986-11-30"]},
+  {"file": "Saulwick_SMH_1989-09-01_page-2.pdf", "dir": "Saulwick articles", "saved": "September_1,_1989_(Page_2_of_7.pdf", "id": "2526233452", "paper": "The Sydney Morning Herald", "on": "1 September 1989", "page": 2, "firm": "Saulwick", "dates": ["1989-08-30"]},
+  {"file": "McNair-Anderson_Sun-Herald_1980-10-12_page-2.pdf", "dir": "McNair articles", "saved": "October_12,_1980_(Page_2_of_17.pdf", "id": "2525871910", "paper": "The Sun-Herald", "on": "12 October 1980", "page": 2, "firm": "McNair Anderson", "dates": ["1980-10-05"]},
+  {"file": "Saulwick_Age_1985-11-04_page-3.pdf", "dir": "Saulwick articles", "saved": "November_4,_1985_(Page_3_of_42.pdf", "id": "2521231887", "paper": "The Age", "on": "4 November 1985", "page": 3, "firm": "Saulwick", "dates": ["1985-10-27"]},
+  {"file": "Saulwick_Age_1984-11-23_page-15.pdf", "dir": "Saulwick articles", "saved": "November_23,_1984_(Page_15_of_.pdf", "id": "2564092702", "paper": "The Age", "on": "23 November 1984", "page": 15, "firm": "Saulwick", "dates": ["1984-11-18"]}
 ];
 /* firm, the date on file, then what the page prints */
 const FACTS = [
@@ -163,9 +169,9 @@ const FACTS = [
   ["Saulwick", "1985-07-28", {"start": "1985-07-20", "end": "1985-07-28", "published": "1985-08-06", "evidence": "The Age, 6 August 1985: the last two weekends of July"}],
   ["Saulwick", "1985-09-29", {"start": "1985-09-21", "end": "1985-09-29", "published": "1985-10-07", "sample": 2000, "evidence": "The Age, 7 October 1985: 2,000 people, the last two weekends of September"}],
   ["Saulwick", "1986-03-30", {"start": "1986-03-22", "end": "1986-03-30", "published": "1986-04-07", "evidence": "SMH, 7 April 1986: the last two weekends of March"}],
-  ["Saulwick", "1986-11-30", {"end": "1986-11-30", "published": "1986-12-06", "evidence": "The Age, 6 December 1986: front page report of the AGE POLL"}],
+  ["Saulwick", "1986-11-30", {"start": "1986-11-22", "end": "1986-11-30", "published": "1986-12-06", "sample": 2000, "evidence": "SMH, 6 December 1986, p2: the last two weekends in November, 2,000 voters"}],
   ["Saulwick", "1987-11-05", {"start": "1987-11-04", "end": "1987-11-05", "published": "1987-11-07", "sample": 1017, "evidence": "SMH, 7 November 1987: 1,017 people by telephone on Wednesday and Thursday evenings"}],
-  ["Saulwick", "1989-08-30", {"end": "1989-08-30", "published": "1989-09-01", "evidence": "The Age, 1 September 1989: front page report of the Age Poll"}],
+  ["Saulwick", "1989-08-30", {"start": "1989-08-28", "end": "1989-08-30", "published": "1989-09-01", "sample": 800, "days": ["1989-08-28", "1989-08-30"], "evidence": "SMH, 1 September 1989, p2, About the poll: August 28 and 30, 800 voters"}],
   ["Saulwick", "1991-03-06", {"start": "1991-03-04", "end": "1991-03-06", "published": "1991-03-08", "evidence": "The Age, 8 March 1991, About the poll: March 1991, from the 4th"}],
   ["Saulwick", "1991-11-23", {"start": "1991-11-22", "end": "1991-11-23", "published": "1991-11-27", "evidence": "The Age, 27 November 1991: 22 and 23 November 1991"}],
   ["Saulwick", "1992-12-02", {"start": "1992-12-01", "end": "1992-12-02", "sample": 1000, "evidence": "SMH, 8 December 1992: December 1 and 2, sample 1,000"}],
@@ -194,7 +200,7 @@ const FACTS = [
   ["Saulwick", "1981-11-22", { start: "1981-11-21", end: "1981-11-22", published: "1981-12-09", sample: 2000, evidence: "SMH p13 and The Age p4, 9 December 1981: 2,000 people, the weekend of November 21-22" }],
   ["Saulwick", "1984-09-23", { start: "1984-09-14", end: "1984-09-23", published: "1984-10-06", sample: 2000, evidence: "The Age, 6 October 1984: 2,000 people, the weekends of 14-16 and 21-23 September" }],
   ["Saulwick", "1985-08-31", { end: "1985-08-31", published: "1985-09-10", evidence: "The Age, 10 September 1985: the last two weekends of August" }],
-  ["Saulwick", "1985-10-27", { start: "1985-10-19", end: "1985-10-27", published: "1985-11-04", evidence: "SMH, 4 November 1985: the last two weekends of October" }],
+  ["Saulwick", "1985-10-27", {"start": "1985-10-19", "end": "1985-10-27", "published": "1985-11-04", "sample": 2000, "evidence": "The Age, 4 November 1985, p3: the last two weekends of October, 2,000 voters"}],
   ["McNair Anderson", "1985-11-10", { start: "1985-11-02", end: "1985-11-10", published: "1985-11-17", evidence: "The Sun-Herald, 17 November 1985: the Gallup Poll, held over the past two weekends" }],
   ["Saulwick", "1986-08-31", { start: "1986-08-23", end: "1986-08-31", published: "1986-09-06", sample: 2000, evidence: "The Age, 6 September 1986: 2,000 voters, the weekends of 23-24 and 30-31 August" }],
   ["Saulwick", "1994-10-26", { start: "1994-10-25", end: "1994-10-26", published: "1994-10-29", evidence: "The Age, 29 October 1994: conducted on Tuesday and Wednesday" }],
@@ -268,6 +274,7 @@ for (const [firm, was, f] of FACTS) {
   if (f.start) { r.dateStart = f.start; delete r.dateApprox; }
   if (f.published) r.published = f.published;
   if (f.sample && r.sample == null) r.sample = f.sample;
+  if (f.days) r.fieldDays = f.days;
   sort(rows);
   if (JSON.stringify(r) !== before) log.push(`${firm} ${was}: ${f.start || ""} to ${end}${f.sample ? `, ${f.sample}` : ""}`);
   if (r.sourceId === `historical:${term}:${was}:${firm}`) r.sourceId = `historical:${term}:${end}:${firm}`;

@@ -20006,7 +20006,8 @@
         "tpp_lnp": 47,
         "tpp_alp": 53,
         "tppEra": "1977",
-        "tppPrinted": "The Canberra Times, 11 October 1980, page 1"
+        "tppPrinted": "The Canberra Times, 11 October 1980, page 1",
+        "url": "https://www.proquest.com/docview/2525871910"
       },
       {
         "date": "1980-10-05",
@@ -22381,6 +22382,11 @@
             "label": "Self-hosted article PDF",
             "url": "https://auspoltracker.com/poll-articles/Saulwick_SMH_1984-11-23_page-6.pdf",
             "publisher": "The Sydney Morning Herald"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_Age_1984-11-23_page-15.pdf",
+            "publisher": "The Age"
           }
         ],
         "dateStart": "1984-11-16"
@@ -23097,7 +23103,15 @@
         "tppEra": "1984",
         "url": "https://www.proquest.com/docview/2526212802",
         "dateStart": "1985-10-19",
-        "published": "1985-11-04"
+        "published": "1985-11-04",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_Age_1985-11-04_page-3.pdf",
+            "publisher": "The Age"
+          }
+        ],
+        "sample": 2000
       },
       {
         "date": "1985-11-02",
@@ -23937,7 +23951,20 @@
         "tpp_lnp": 52.5,
         "tppEra": "1984",
         "url": "https://www.proquest.com/docview/2521293073",
-        "published": "1986-12-06"
+        "published": "1986-12-06",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_Age_1986-12-06_page-4.pdf",
+            "publisher": "The Age"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_SMH_1986-12-06_page-2.pdf",
+            "publisher": "The Sydney Morning Herald"
+          }
+        ],
+        "dateStart": "1986-11-22"
       },
       {
         "date": "1986-12-13",
@@ -26244,7 +26271,19 @@
         "tpp_alp": null,
         "primaryOnly": true,
         "url": "https://www.proquest.com/docview/2676321326",
-        "published": "1989-09-01"
+        "published": "1989-09-01",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_SMH_1989-09-01_page-2.pdf",
+            "publisher": "The Sydney Morning Herald"
+          }
+        ],
+        "dateStart": "1989-08-28",
+        "fieldDays": [
+          "1989-08-28",
+          "1989-08-30"
+        ]
       },
       {
         "date": "1989-09-09",
