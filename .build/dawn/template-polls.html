@@ -1646,6 +1646,8 @@ function hayOf(p){
    up, so "21-25 jun", "21–25 jun" and "21 - 25 jun" all find it (owner's report, 20 Dec 2026). A dash touching
    only one word stays put, so a negative net ("-5") still searches as typed. */
 function searchTerms(v){return v.trim().toLowerCase().replace(/[–—]/g,'-').replace(/\s+-\s+/g,'-').split(/\s+/).filter(Boolean)}
+const ELECTION_COUNT_QUERIES=new Set(['count','counts','election count','election counts','election result','election results','elections']);
+const electionCountSearch=value=>ELECTION_COUNT_QUERIES.has(searchTerms(value).join(' '));
 /* a whole number typed on its own, "1025" or "1,025" as the Sample column prints it, finds the polls whose
    sample or effective sample is exactly that (owner's call, 20 Dec 2026). Grouped with commas it means a
    sample and nothing else, so "1,025" no longer also finds an eff. 11,025; bare, it still reaches the rest
@@ -2159,9 +2161,9 @@ function drawList(){
   const tables=[],byFamily=F==='demographics'&&SPLIT==='country',ref=electionRef();
   const refTableFor=(key,e)=>refTable(e,labels,refColCount,`<colgroup><col class="poll-col"><col class="date-col"><col class="sample-col">${labels.map(()=>'<col>').join('')}</colgroup>`,key);
   let refHtml=ref?refTableFor(CYCLE,ref):'';
-  // a result appears only where the filtered table has at least one poll from its cycle
-  const matchedCycles=new Set(rows.map(p=>p.cycle).filter(y=>y!=null));
-  const allRefs=CYCLE==='all'?Object.entries(DATA.electionRefs||{}).filter(([key,e])=>refFacet(e)&&matchedCycles.has(Number(key))):[],refMonths=new Map();
+  // ordinarily a result appears only where the filtered table has at least one poll from its cycle
+  const matchedCycles=new Set(rows.map(p=>p.cycle).filter(y=>y!=null)),countsWanted=electionCountSearch(q.value);
+  const allRefs=CYCLE==='all'?Object.entries(DATA.electionRefs||{}).filter(([key,e])=>refFacet(e)&&(countsWanted||matchedCycles.has(Number(key)))):[],refMonths=new Map();
   for(const [key,e] of allRefs){
     if(columnSort)refHtml+=refTableFor(key,e);
     else{
@@ -2628,7 +2630,8 @@ $('#rival').addEventListener('click',e=>{
 let qt=0;
 function followSearch(){
   clearTimeout(qt);
-  const cycle=cycleForYearQuery(q.value);
+  /* only all terms has election counts when the next election's own term is in view */
+  const cycle=electionCountSearch(q.value)&&CYCLE==='current'?'all':cycleForYearQuery(q.value);
   if(cycle&&cycle!==CYCLE){cycleSelect.value=cycle;cycleSelect.dispatchEvent(new Event('change',{bubbles:true}))}else respond();
 }
 /* "2010-2" may be on its way to "2010-2013", so a range that would leave the term in view waits for a pause in the typing */

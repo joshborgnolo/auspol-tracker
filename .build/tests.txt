@@ -312,6 +312,7 @@ test-dawn-final-return.mjs
 
 [pages]  # the other live pages
 test-dawn-poll-year-search.mjs
+test-dawn-election-search.mjs
 test-dawn-poll-samples.mjs
 test-dawn-poll-columns.mjs
 test-dawn-election-art.mjs
