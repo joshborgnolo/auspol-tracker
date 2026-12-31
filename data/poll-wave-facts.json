@@ -4544,6 +4544,12 @@
       "value": "The Bulletin"
     },
     {
+      "house": "CT Group",
+      "end": "2023-06-12",
+      "field": "publisher",
+      "value": "The Australian"
+    },
+    {
       "house": "DemosAU",
       "end": "2024-11-21",
       "field": "client",
@@ -13587,7 +13593,25 @@
     },
     {
       "house": "Ipsos",
+      "end": "2025-04-12",
+      "field": "client",
+      "value": "Daily Mail"
+    },
+    {
+      "house": "Ipsos",
+      "end": "2025-04-19",
+      "field": "client",
+      "value": "Daily Mail"
+    },
+    {
+      "house": "Ipsos",
       "end": "2025-05-01",
+      "field": "client",
+      "value": "Daily Mail"
+    },
+    {
+      "house": "Ipsos",
+      "end": "2025-05-02",
       "field": "client",
       "value": "Daily Mail"
     },
@@ -31785,6 +31809,12 @@
     },
     {
       "house": "Quadrant",
+      "end": "1995-08-27",
+      "field": "client",
+      "value": "Herald Sun"
+    },
+    {
+      "house": "Quadrant",
       "end": "1995-11-20",
       "field": "client",
       "value": "Herald Sun"
@@ -38154,36 +38184,6 @@
       "end": "2025-04-29",
       "field": "weighting",
       "value": "MRP post-stratification on age, gender, education, past vote, country of birth, and location"
-    },
-    {
-      "house": "Quadrant",
-      "end": "1995-08-27",
-      "field": "client",
-      "value": "Herald Sun"
-    },
-    {
-      "house": "Ipsos",
-      "end": "2025-04-12",
-      "field": "client",
-      "value": "Daily Mail"
-    },
-    {
-      "house": "Ipsos",
-      "end": "2025-04-19",
-      "field": "client",
-      "value": "Daily Mail"
-    },
-    {
-      "house": "CT Group",
-      "end": "2023-06-12",
-      "field": "publisher",
-      "value": "The Australian"
-    },
-    {
-      "house": "Ipsos",
-      "end": "2025-05-02",
-      "field": "client",
-      "value": "Daily Mail"
     }
   ]
 }
