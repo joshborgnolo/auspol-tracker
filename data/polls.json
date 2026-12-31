@@ -13998,6 +13998,34 @@
         "sourceNote": "Taken over the weekend of 6–7 March 1971, just before McMahon replaced Gorton as prime minister."
       },
       {
+        "date": "1971-03-09",
+        "firm": "Saulwick",
+        "dateStart": "1971-03-03",
+        "published": "1971-04-12",
+        "lnp": 37.2,
+        "alp": 51.3,
+        "grn": null,
+        "onp": null,
+        "dem": null,
+        "dlp": 8.6,
+        "oth": 2.9,
+        "tpp_lnp": null,
+        "tpp_alp": null,
+        "primaryOnly": true,
+        "sample": 1000,
+        "raw": {
+          "alp": 47.9,
+          "lnp": 34.7,
+          "dlp": 8,
+          "oth": 2.7
+        },
+        "und": 6.7,
+        "undBasis": "raw",
+        "cycleScope": "sydney-melbourne",
+        "url": "https://www.proquest.com/docview/2520868750",
+        "sourceNote": "The Australian Sales Research Bureau interviewed 1,000 people in 46 seats in and around Sydney and Melbourne for The Age. The voting shares are the 1969 results in those seats, moved by how many of each party’s voters said they would switch. The 6.7% who didn’t know were shared out. The Liberal vote is shown as the Coalition’s: the report names no Country Party vote in the two cities. It was taken the week before William McMahon became Prime Minister on 10 March, so the days are approximate."
+      },
+      {
         "date": "1971-03-14",
         "firm": "Morgan",
         "lnp": 47,
@@ -14037,6 +14065,41 @@
           "dlp": 8,
           "oth": 3
         }
+      },
+      {
+        "date": "1971-06-02",
+        "firm": "Saulwick",
+        "dateStart": "1971-05-29",
+        "published": "1971-06-12",
+        "lnp": 42.5,
+        "alp": 48,
+        "grn": null,
+        "onp": null,
+        "dem": null,
+        "dlp": 4.8,
+        "oth": 4.7,
+        "tpp_lnp": null,
+        "tpp_alp": null,
+        "primaryOnly": true,
+        "sample": 1000,
+        "raw": {
+          "alp": 44.8,
+          "lnp": 39.7,
+          "dlp": 4.5,
+          "oth": 4.4
+        },
+        "und": 6.6,
+        "undBasis": "raw",
+        "cycleScope": "sydney-melbourne",
+        "url": "https://www.proquest.com/docview/2525761071",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_Age_1971-06-12_page-2.pdf",
+            "publisher": "The Age"
+          }
+        ],
+        "sourceNote": "The Australian Sales Research Bureau interviewed 1,000 people in 46 seats in and around Sydney and Melbourne for The Age and The Sydney Morning Herald. The 6.6% who didn’t know were shared out. The Liberal vote is shown as the Coalition’s: the report names no Country Party vote in the two cities. The report says only the last days of May and the first days of June, so the days are approximate."
       },
       {
         "date": "1971-06-15",
@@ -14101,6 +14164,41 @@
         "sourceNote": "1,102 electors, 14–15 August 1971. Gallup reported this weekend and the one before as two polls."
       },
       {
+        "date": "1971-08-29",
+        "firm": "Saulwick",
+        "dateStart": "1971-08-28",
+        "published": "1971-09-11",
+        "lnp": 37.3,
+        "alp": 52.4,
+        "grn": null,
+        "onp": null,
+        "dem": null,
+        "dlp": 6.4,
+        "oth": 3.9,
+        "tpp_lnp": null,
+        "tpp_alp": null,
+        "primaryOnly": true,
+        "sample": 1000,
+        "raw": {
+          "alp": 48.6,
+          "lnp": 34.4,
+          "dlp": 5.9,
+          "oth": 3.6
+        },
+        "und": 7.5,
+        "undBasis": "raw",
+        "cycleScope": "sydney-melbourne",
+        "url": "https://www.proquest.com/docview/2676116632",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_Age_1971-09-11_page-2.pdf",
+            "publisher": "The Age"
+          }
+        ],
+        "sourceNote": "The Australian Sales Research Bureau interviewed 1,000 people in 50 seats in and around Sydney and Melbourne for The Age. The 7.5% who didn’t know were shared out. The Liberal vote is shown as the Coalition’s: the report names no Country Party vote in the two cities. The weekend is counted back from the report."
+      },
+      {
         "date": "1971-09-11",
         "firm": "Morgan",
         "lnp": 45,
@@ -14152,6 +14250,41 @@
         }
       },
       {
+        "date": "1971-11-28",
+        "firm": "Saulwick",
+        "dateApprox": "month",
+        "published": "1971-12-04",
+        "lnp": 40.3,
+        "alp": 51.5,
+        "grn": null,
+        "onp": null,
+        "dem": null,
+        "dlp": 4.9,
+        "oth": 3.3,
+        "tpp_lnp": null,
+        "tpp_alp": null,
+        "primaryOnly": true,
+        "sample": 1000,
+        "raw": {
+          "alp": 46.4,
+          "lnp": 36.3,
+          "dlp": 4.4,
+          "oth": 3
+        },
+        "und": 9.9,
+        "undBasis": "raw",
+        "cycleScope": "sydney-melbourne",
+        "url": "https://www.proquest.com/docview/2520857451",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_Age_1971-12-04_page-8.pdf",
+            "publisher": "The Age"
+          }
+        ],
+        "sourceNote": "The Australian Sales Research Bureau interviewed 1,000 people in 50 seats in and around Sydney and Melbourne for The Age. The 9.9% who didn’t know were shared out. The Liberal vote is shown as the Coalition’s: the report names no Country Party vote in the two cities. The report says only that it was taken in the past fortnight; later reports say the end of November."
+      },
+      {
         "date": "1972-02-12",
         "firm": "Morgan",
         "lnp": 40,
@@ -14175,6 +14308,41 @@
           "dlp": 7,
           "oth": 4
         }
+      },
+      {
+        "date": "1972-03-05",
+        "firm": "Saulwick",
+        "dateStart": "1972-03-04",
+        "published": "1972-03-11",
+        "lnp": 34.8,
+        "alp": 53.7,
+        "grn": null,
+        "onp": null,
+        "dem": null,
+        "dlp": 6.5,
+        "oth": 5,
+        "tpp_lnp": null,
+        "tpp_alp": null,
+        "primaryOnly": true,
+        "sample": 1000,
+        "raw": {
+          "alp": 48.7,
+          "lnp": 31.5,
+          "dlp": 6,
+          "oth": 4.5
+        },
+        "und": 9.3,
+        "undBasis": "raw",
+        "cycleScope": "sydney-melbourne",
+        "url": "https://www.proquest.com/docview/2676004601",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_SMH_1972-03-11_page-7.pdf",
+            "publisher": "The Sydney Morning Herald"
+          }
+        ],
+        "sourceNote": "The Australian Sales Research Bureau interviewed 1,000 people in 50 seats in and around Sydney and Melbourne for The Age and The Sydney Morning Herald. The 9.3% who didn’t know were shared out. The Liberal vote is shown as the Coalition’s: the report names no Country Party vote in the two cities. The weekend is counted back from the report, which says last weekend, though its tables say February."
       },
       {
         "date": "1972-04-08",
@@ -14240,6 +14408,41 @@
           "dlp": 7,
           "oth": 5
         }
+      },
+      {
+        "date": "1972-06-18",
+        "firm": "Saulwick",
+        "dateStart": "1972-06-17",
+        "published": "1972-07-01",
+        "lnp": 32.7,
+        "alp": 56.1,
+        "grn": null,
+        "onp": null,
+        "dem": null,
+        "dlp": 4.9,
+        "oth": 6.3,
+        "tpp_lnp": null,
+        "tpp_alp": null,
+        "primaryOnly": true,
+        "sample": 1000,
+        "raw": {
+          "alp": 51.7,
+          "lnp": 30.2,
+          "dlp": 4.5,
+          "oth": 5.8
+        },
+        "und": 7.8,
+        "undBasis": "raw",
+        "cycleScope": "sydney-melbourne",
+        "url": "https://www.proquest.com/docview/2520940642",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_Age_1972-07-01_page-5.pdf",
+            "publisher": "The Age"
+          }
+        ],
+        "sourceNote": "The Australian Sales Research Bureau interviewed 1,000 people in 50 seats in and around Sydney and Melbourne for The Age. The 7.8% who didn’t know were shared out. The Liberal vote is shown as the Coalition’s: the report names no Country Party vote in the two cities. The weekend is counted back from the report."
       },
       {
         "date": "1972-07-09",
@@ -14690,6 +14893,40 @@
           "dlp": 4,
           "oth": 8
         }
+      },
+      {
+        "date": "1973-06-03",
+        "firm": "Saulwick",
+        "dateStart": "1973-06-02",
+        "published": "1973-06-16",
+        "lnp": 45.4,
+        "alp": 47.4,
+        "grn": null,
+        "onp": null,
+        "dem": null,
+        "dlp": 3.6,
+        "oth": 3.6,
+        "tpp_lnp": 50,
+        "tpp_alp": 50,
+        "tppEra": "1972",
+        "sample": 2000,
+        "raw": {
+          "alp": 45.1,
+          "lnp": 43.2,
+          "dlp": 3.4,
+          "oth": 3.3
+        },
+        "und": 5,
+        "undBasis": "raw",
+        "url": "https://trove.nla.gov.au/newspaper/article/110714790",
+        "sourceNote": "The Age Poll interviewed 2,000 people in 80 electorates across Australia. The 5% who didn’t know were shared out. Others is 2.6 for the Australia Party and 1.0 for everyone else. The Canberra Times gave the Coalition 45.5 in its text and 45.4 in its table; The Age gave 45.4.",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_Age_1973-06-16_page-1.pdf",
+            "publisher": "The Age"
+          }
+        ]
       },
       {
         "date": "1973-06-05",
@@ -72112,18 +72349,18 @@
     ],
     "1972": [
       {
-        "date": "1973-06-15",
-        "firm": "Morgan Gallup",
-        "pmNet": 13,
-        "oppNet": 7,
+        "date": "1973-06-03",
+        "firm": "Saulwick",
+        "pmNet": 23,
+        "oppNet": 1,
         "pmPpm": null,
         "oppPpm": null
       },
       {
         "date": "1973-06-15",
-        "firm": "Saulwick",
-        "pmNet": 23,
-        "oppNet": 1,
+        "firm": "Morgan Gallup",
+        "pmNet": 13,
+        "oppNet": 7,
         "pmPpm": null,
         "oppPpm": null
       },
@@ -72144,18 +72381,18 @@
         "oppPpm": null
       },
       {
-        "date": "1973-09-15",
-        "firm": "Morgan Gallup",
-        "pmNet": 12,
-        "oppNet": -10,
+        "date": "1973-09-09",
+        "firm": "Saulwick",
+        "pmNet": 13,
+        "oppNet": -12,
         "pmPpm": null,
         "oppPpm": null
       },
       {
         "date": "1973-09-15",
-        "firm": "Saulwick",
-        "pmNet": 13,
-        "oppNet": -12,
+        "firm": "Morgan Gallup",
+        "pmNet": 12,
+        "oppNet": -10,
         "pmPpm": null,
         "oppPpm": null
       },
@@ -72201,7 +72438,7 @@
         "oppPpm": null
       },
       {
-        "date": "1974-02-15",
+        "date": "1974-02-24",
         "firm": "Saulwick",
         "pmNet": 8,
         "oppNet": -12,
@@ -90435,8 +90672,8 @@
     "1972|ANOP": "[1972-11-30] Table 8-2 of Australia at the Polls: The National Elections of 1975 (American Enterprise Institute, 1977), page 221. The book gives each poll's error in whole points against a rounded result, from the pollsters' press releases; the poll is the result plus the error. This one is L-NCP 43, ALP 49, DLP 5, Other 3. No fieldwork date, sample, or undecided share is given. 2PP is implied last-election-flows (FLOW_ERAS[1969]). [1972-09-15] The Canberra Times, 12 September 1972, page 2 (Trove 102003633): ANOP had Labor on 52% of 'the voting populace' and the Liberal-Country Party on 40%, published at the end of the week before. No day, sample, or other party is printed. [1972-10-15] The Canberra Times, 14 November 1972, page 2 (Trove 110620248): at the end of October ANOP had Labor on 50, and all three pollsters had the Government around 42. It discusses State breakdowns, so the poll was national. ANOP's later poll of marginal seats, reported on 27 November (Trove 110622452), also had 50 and 42; it is a different poll and is not listed, because the report doesn't say how many seats.",
     "1974|ANOP": "[1974-05-16] Table 8-2 of Australia at the Polls: The National Elections of 1975 (American Enterprise Institute, 1977), page 221. The book gives each poll's error in whole points against a rounded result, from the pollsters' press releases; the poll is the result plus the error. This one is L-NCP 44, ALP 51, DLP 1, Other 4. No fieldwork date, sample, or undecided share is given. 2PP is implied last-election-flows (FLOW_ERAS[1972]). [1973-07-15] The Queanbeyan Age, 22 August 1973, page 3 (Trove 282085883): Labor 51, the Opposition 43, in 'the most recent A.N.O.P. poll'. The Bulletin of 1 September 1973 places it in late July and calls it national first preferences for the House.",
     "1974|McNair Anderson": "[1974-05-16] Table 8-2 of Australia at the Polls: The National Elections of 1975 (American Enterprise Institute, 1977), page 221. The book gives each poll's error in whole points against a rounded result, from the pollsters' press releases; the poll is the result plus the error. This one is L-NCP 43, ALP 52, DLP 1, Other 4. No fieldwork date, sample, or undecided share is given. The Papua New Guinea Post-Courier of 17 May 1974 (Trove 250552639) prints an unnamed final poll of Labor 52, Liberal-Country 46, DLP 1 and Australia Party 3. That adds to 102, so its 46 is probably a misprint of this poll's 43; it is not used. 2PP is implied last-election-flows (FLOW_ERAS[1972]). [1973-08-15] The Sun-Herald, 21 October 1973, page 4, table of 1973's Gallup Polls: ALP 47, L-CP 44, DLP 4, Australia Party 4, others 1. 2PP is implied last-election-flows (FLOW_ERAS[1972]). [1973-09-15] The Sun-Herald, 21 October 1973, page 4, table of 1973's Gallup Polls: ALP 46, L-CP 46, DLP 3, Australia Party 4, others 1. 2PP is implied last-election-flows (FLOW_ERAS[1972]). [1973-11-15] The Sun-Herald, 14 April 1974, page 2, table of Gallup Polls since April 1973: ALP 44, L-CP 46, DLP 4, Australia Party 5, others 1. 2PP is implied last-election-flows (FLOW_ERAS[1972]). [1973-12-09] The Sun-Herald, 14 April 1974, page 2, table of Gallup Polls since April 1973: ALP 44, L-CP 48, DLP 4, Australia Party 4, others 0. The Sydney Morning Herald of 21 December 1973 (page 10) prints the same figures. 2PP is implied last-election-flows (FLOW_ERAS[1972]). [1974-02-10] The Sun-Herald, 14 April 1974, page 2, table of Gallup Polls since April 1973: ALP 44, L-CP 46, DLP 4, Australia Party 5, others 1. 2PP is implied last-election-flows (FLOW_ERAS[1972]). [1974-03-15] The Sun-Herald, 14 April 1974, page 2, table of Gallup Polls since April 1973: ALP 44, L-CP 46, DLP 4, Australia Party 5, others 1. 2PP is implied last-election-flows (FLOW_ERAS[1972]). [1974-05-05] The Sun-Herald, 12 May 1974, page 1: 2,020 people aged 18 and over in every electorate but the Northern Territory, on 'the first weekend in May'; ALP 49, Lib-CP 45, DLP 1, Australia Party 3, others 2. 2PP is implied last-election-flows (FLOW_ERAS[1972]).",
-    "1972|Saulwick": "[1972-10-29] The Canberra Times, 4 November 1972 (Trove 110618796): 28-29 October, 2,500 voters in 25 marginal electorates; as answered L-CP 40.4, ALP 50.0, DLP 3.7, others 2.3, don't know 3.6; allocated 41.9, 51.9, 3.8, 2.4. [1972-11-26] The Canberra Times, 30 November 1972 (Trove 110623074 and 110623133): 25-26 November, 2,500 voters; as answered L-CP 39.5, ALP 48.0, DLP 4.7, others 3.2, don't know 4.6; allocated 41.4, 50.3, 5.0, 3.3. The Herald Survey of 29 November (SMH, 2 December 1972) is this poll with about 250 re-interviews, so it is not filed again. Table 8-2 of Australia at the Polls (1977) lists it as ASRB, marginal seats.",
-    "1974|Saulwick": "[1974-04-28] The Canberra Times, 4 May 1974 (Trove 110776633, dates in 110776937), and The Age, 4 May 1974, page 1: L-CP 46.7, ALP 44.7, DLP 4.1, Australia Party 3.8. [1974-05-12] The Canberra Times, 16 May 1974 (Trove 110778506), and The Age, 16 May 1974, page 1: as answered L-CP 40.6, ALP 50.5, DLP 2.6, Australia Party 2.0, others 1.0, don't know 3.3; allocated 42.0, 52.2, 2.7, 2.1, 1.0. A second Canberra Times report (Trove 110778573) misprints Labor as 53.2. The errors in Table 8-2 of Australia at the Polls (1977) imply 43.1 and 51.3 for this poll; the newspapers' figures are kept.",
+    "1972|Saulwick": "[1971-03-09] The Age, 12 April 1971, page 6: the week before Mr McMahon became Prime Minister (10 March 1971); 1,000 people, 20 electorates in Melbourne and 26 in Sydney; tables 2 and 3. The shares apply the sample's attrition rates to the 1969 results in the 46 seats. As answered: Liberal 34.7, ALP 47.9, DLP 8, others 2.7, don't know 6.7. [1971-06-02] The Sydney Morning Herald and The Age, 12 June 1971, page 2: 1,000 people, 20 electorates in Melbourne and 26 in Sydney, the last days of May and the first days of June. As answered: Liberal 39.7, ALP 44.8, DLP 4.5, others 4.4, don't know 6.6. [1971-08-29] The Age, 11 September 1971, pages 1 and 2: two weekends ago, headed August in its table; 1,000 people, 23 electorates in Melbourne and 27 around Sydney. As answered: Liberal 34.4, ALP 48.6, DLP 5.9, others 3.6, don't know 7.5. [1971-11-28] The Age, 4 December 1971, pages 1 and 8: in the past fortnight, headed November in its table; the end of November in The Age, 11 March 1972; 1,000 people aged 18 and over, 23 electorates in Melbourne and 27 around Sydney. As answered: Liberal 36.3, ALP 46.4, DLP 4.4, others 3, don't know 9.9. [1972-03-05] The Age, 11 March 1972, page 1, and The Sydney Morning Herald, same day, page 7: last weekend, though the tables are headed February; 1,000 people aged 18 and over, 23 electorates in and around Melbourne and 27 in and around Sydney. As answered: Liberal 31.5, ALP 48.7, DLP 6, others 4.5, don't know 9.3. [1972-06-18] The Age, 1 July 1972, pages 1 and 5: the weekend before last, headed June in its table; 1,000 people aged 18 and over, 23 electorates in and around Melbourne and 27 in and around Sydney. The Age, 9 September 1972, says this was the last poll of the two cities alone. As answered: Liberal 30.2, ALP 51.7, DLP 4.5, others 5.8, don't know 7.8. [1972-10-29] The Canberra Times, 4 November 1972 (Trove 110618796): 28-29 October, 2,500 voters in 25 marginal electorates; as answered L-CP 40.4, ALP 50.0, DLP 3.7, others 2.3, don't know 3.6; allocated 41.9, 51.9, 3.8, 2.4. [1972-11-26] The Canberra Times, 30 November 1972 (Trove 110623074 and 110623133): 25-26 November, 2,500 voters; as answered L-CP 39.5, ALP 48.0, DLP 4.7, others 3.2, don't know 4.6; allocated 41.4, 50.3, 5.0, 3.3. The Herald Survey of 29 November (SMH, 2 December 1972) is this poll with about 250 re-interviews, so it is not filed again. Table 8-2 of Australia at the Polls (1977) lists it as ASRB, marginal seats.",
+    "1974|Saulwick": "[1973-06-03] The Age, 16 June 1973, page 1 (ProQuest 2676127879), and The Canberra Times, same day, page 1 (Trove 110714790): 2-3 June, two thousand people in 80 metropolitan and non-metropolitan electorates; as answered ALP 45.1, L-CP 43.2, DLP 3.4, Australia Party 2.4, others 0.9, don't know 5.0; allocated 47.4, 45.4 (45.5 in The Canberra Times's text), 3.6, 2.6, 1.0. 2PP is implied last-election-flows (FLOW_ERAS[1972]). [1974-04-28] The Canberra Times, 4 May 1974 (Trove 110776633, dates in 110776937), and The Age, 4 May 1974, page 1: L-CP 46.7, ALP 44.7, DLP 4.1, Australia Party 3.8. [1974-05-12] The Canberra Times, 16 May 1974 (Trove 110778506), and The Age, 16 May 1974, page 1: as answered L-CP 40.6, ALP 50.5, DLP 2.6, Australia Party 2.0, others 1.0, don't know 3.3; allocated 42.0, 52.2, 2.7, 2.1, 1.0. A second Canberra Times report (Trove 110778573) misprints Labor as 53.2. The errors in Table 8-2 of Australia at the Polls (1977) imply 43.1 and 51.3 for this poll; the newspapers' figures are kept.",
     "1975|ANOP": "[1975-12-11] Table 8-2 of Australia at the Polls: The National Elections of 1975 (American Enterprise Institute, 1977), page 221, note b: capital cities only. The book gives each poll's error in whole points against a rounded result; the poll is the result plus the error: L-NCP 52, ALP 43, DLP 1, Other 4.",
     "2013|JWS": "[2013-01-17] Shares and end date from an earlier archive of ours (data/history-polls-2004-2025.json before cf6d4590b); Poll Bludger, 29 January 2013, describes the poll. JWS's own PDF is gone. [2013-03-27] Shares from an earlier archive of ours (data/history-polls-2004-2025.json before cf6d4590b), which dated the poll 25 March; Poll Bludger, 28 March 2013. JWS's own PDF is gone.",
     "2025|RedBridge/Accent": "[2025-02-11] Accent Research and RedBridge, Key Seat Campaign Track, wave 1 report, for News Corp Australia: online, 20 marginal seats, leaners asked and the undecided excluded. Shares for every wave, with One Nation apart from the others, are in figure 5 of the wave 6 report. The two-party figure is the pollsters' own. Tables that pool two waves are not used. [2025-02-25] Accent Research and RedBridge, Key Seat Campaign Track, wave 2 report, for News Corp Australia: online, 20 marginal seats, leaners asked and the undecided excluded. Shares for every wave, with One Nation apart from the others, are in figure 5 of the wave 6 report. The two-party figure is the pollsters' own. Tables that pool two waves are not used. [2025-04-09] Accent Research and RedBridge, Key Seat Campaign Track, wave 3 report, for News Corp Australia: online, 20 marginal seats, leaners asked and the undecided excluded. Shares for every wave, with One Nation apart from the others, are in figure 5 of the wave 6 report. The two-party figure is the pollsters' own. Tables that pool two waves are not used. [2025-04-15] Accent Research and RedBridge, Key Seat Campaign Track, wave 4 report, for News Corp Australia: online, 20 marginal seats, leaners asked and the undecided excluded. Shares for every wave, with One Nation apart from the others, are in figure 5 of the wave 6 report. The two-party figure is the pollsters' own. Tables that pool two waves are not used. [2025-04-22] Accent Research and RedBridge, Key Seat Campaign Track, wave 5 report, for News Corp Australia: online, 20 marginal seats, leaners asked and the undecided excluded. Shares for every wave, with One Nation apart from the others, are in figure 5 of the wave 6 report. The two-party figure is the pollsters' own. Tables that pool two waves are not used. [2025-04-30] Accent Research and RedBridge, Key Seat Campaign Track, wave 6 report, for News Corp Australia: online, 20 marginal seats, leaners asked and the undecided excluded. Shares for every wave, with One Nation apart from the others, are in figure 5 of the wave 6 report. The two-party figure is the pollsters' own. Tables that pool two waves are not used.",

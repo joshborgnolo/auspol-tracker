@@ -10,6 +10,7 @@ export function pollScope(p) {
     "capital-cities": ["Capital cities only", "the capital cities"],
     "capital-cities-newcastle": ["Capital cities and Newcastle only", "the capital cities and Newcastle"],
     "nsw-vic": ["NSW and Victoria only", "New South Wales and Victoria"],
+    "sydney-melbourne": ["Sydney and Melbourne only", "Sydney and Melbourne"],
   };
   const [short, where] = seats ? [`${seats[1]} marginal seats only`, `${seats[1]} marginal seats`] : places[scope] || [];
   if (!short) throw new Error(`cycle-scope: unknown cycleScope "${scope}"`);

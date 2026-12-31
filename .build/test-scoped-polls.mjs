@@ -9,7 +9,7 @@ const D = read("data/polls.json"), S = read(".build/newtracker/assets/cycle-sour
 const scoped = Object.entries(D.cyclePolls).flatMap(([year, rows]) => rows.filter((p) => p.cycleScope).map((p) => ({ year, ...p })));
 const listed = Object.values(S).flatMap((t) => t.polls || []);
 
-assert.equal(scoped.length, 25, "18 filed on 30 December 2026, ANOP's of 1980 and two of 1983, JWS's of 2010, and three of Quadrant's capital-city polls");
+assert.equal(scoped.length, 31, "18 filed on 30 December 2026, ANOP's of 1980 and two of 1983, JWS's of 2010, and three of Quadrant's capital-city polls, and ASRB's first six, of Sydney and Melbourne");
 for (const p of scoped) {
   const where = `${p.year} ${p.firm} ${p.date}`, row = listed.find((r) => r.firm === p.firm && r.date === p.date && r.cycleScope);
   assert.ok(outOfNationalScope(p), where);

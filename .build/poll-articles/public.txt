@@ -1696,3 +1696,15 @@ Saulwick_Age_1994-10-29_page-3.pdf  # beside its own address: the publisher's ow
 Saulwick_SMH_1981-12-09_page-1.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
 Saulwick_SMH_1984-10-06_page-6.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
 Saulwick_SMH_1985-11-04_page-1.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
+Saulwick_Age_1971-04-12_page-6.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
+Saulwick_Age_1971-06-12_page-2.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
+Saulwick_Age_1971-09-11_page-1.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
+Saulwick_Age_1971-09-11_page-2.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
+Saulwick_Age_1971-12-04_page-1.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
+Saulwick_Age_1971-12-04_page-8.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
+Saulwick_Age_1972-03-11_page-1.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
+Saulwick_Age_1972-07-01_page-1.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
+Saulwick_Age_1972-07-01_page-5.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
+Saulwick_Age_1973-06-16_page-1.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
+Saulwick_SMH_1971-06-12_page-2.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
+Saulwick_SMH_1972-03-11_page-7.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026

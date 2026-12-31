@@ -31,6 +31,9 @@ const out = stamp => {
      spelling the row is stored under. The Sydney Morning Herald ran its "Herald/ACNielsen poll" on
      13 August 2007 and its "Herald/Nielsen poll" from the next, on 10 September 2007. YouGov bought Galaxy on 11 December 2017 and
      ran it as YouGov Galaxy (YouGov's stock exchange notice). With no date, each goes by its later name.
+   - The Age Poll was run by the Australian Sales Research Bureau (ASRB) to its poll of 25-26 October 1975, and by Irving
+     Saulwick and Associates from the next, on 29-30 November (The Age, 9 December 1975, page 5) (owner's call, 31 Dec
+     2026). With no date it goes by the later name.
    - AGB McNair keeps the name its polls were printed under. So do the polls of May 1996 to May 1997, stored as
      ACNielsen after Nielsen's own yearly tables (owner's call, 27 Dec 2026): the Herald and The Age printed them as
      AGB McNair to 28 May 1997, and as AC Nielsen-McNair from August.
@@ -51,6 +54,7 @@ export function pollsterLabel(house, date, start) {
   }
   if (house === "Morgan (second series)") return "Roy Morgan";
   if (house === "McNair Anderson") return !day || ["1975-11-27", "1987-07-01", "1987-07-09"].includes(day) ? house : "Gallup (McNair Anderson)";
+  if (house === "Saulwick") return day && day < "1975-11-15" ? "ASRB" : house;
   if (/^(AC)?Nielsen$/.test(house)) return day && day < "1997-06-01" ? "AGB McNair" : day && day < "2007-09-01" ? "ACNielsen" : "Nielsen";
   if (/^(YouGov-)?Galaxy$/.test(house)) return day && day < "2017-12-11" ? "Galaxy" : "YouGov Galaxy";
   return house;

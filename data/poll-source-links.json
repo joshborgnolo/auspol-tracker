@@ -7494,7 +7494,7 @@
    "page": 3,
    "read": "Read by eye for data/newspapers-leader-ratings.csv",
    "polls": {
-    "1972|leader|Saulwick|1974-02-15": {
+    "1972|leader|Saulwick|1974-02-24": {
      "pmNet": 8,
      "oppNet": -12
     }
@@ -7533,7 +7533,7 @@
    "page": 3,
    "read": "Read by eye for data/newspapers-leader-ratings.csv",
    "polls": {
-    "1972|leader|Saulwick|1973-06-15": {
+    "1972|leader|Saulwick|1973-06-03": {
      "pmNet": 23,
      "oppNet": 1
     }
@@ -7546,7 +7546,7 @@
    "page": 3,
    "read": "Read by eye for data/newspapers-leader-ratings.csv",
    "polls": {
-    "1972|leader|Saulwick|1973-09-15": {
+    "1972|leader|Saulwick|1973-09-09": {
      "pmNet": 13,
      "oppNet": -12
     }

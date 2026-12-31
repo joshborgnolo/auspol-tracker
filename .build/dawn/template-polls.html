@@ -1526,6 +1526,8 @@ refillSplitOptions();smallSplit.addEventListener('change',refillSplitOptions);
    - McNair Anderson, AGB McNair and Nielsen are one line, so one entry, as YouGov Galaxy takes in Galaxy (owner's
      call, 27 Dec 2026). AGB took 60% of McNair Anderson in 1980, and Nielsen bought AGB McNair in 1994 (AFR, 2 May
      1994). The papers printed AGB McNair to May 1997, the polls filed as ACNielsen from May 1996 among them.
+   - The Age Poll: the Australian Sales Research Bureau ran it to October 1975, then Irving Saulwick and Associates.
+     Saulwick was a partner in the first firm, so one entry (owner's call, 31 Dec 2026).
    - RedBridge's own polls and its polls with Accent Research are one house (the current term already merges
      them). POLIS@ANU is the ANU's own poll.
    - uComms is not ReachTEL renamed: a separate company that used ReachTEL's technology. Both stay their own.
@@ -1541,6 +1543,7 @@ const SERIES=[
   {name:'Dynata exit poll',of:['Dynata Exit']},
   {name:'Nielsen',of:['McNair Anderson','AGB McNair','ACNielsen','Nielsen'],
     was:[['McNair Anderson','July 1987'],['AGB McNair','May 1997, owned by Nielsen from 1994'],['ACNielsen','August 2007']]},
+  {name:'Saulwick',of:['Saulwick'],was:['ASRB','October 1975']},
   {name:'RedBridge/Accent',of:['RedBridge Group','RedBridge','Redbridge','RedBridge/Accent'],was:['RedBridge Group','February–March 2025']},
   {name:'Resolve',of:['Resolve Strategic','Resolve']},
   {name:'Freshwater',of:['Freshwater Strategy','Freshwater']},
@@ -1635,7 +1638,7 @@ function hayOf(p){
   const dates=[fieldDate(p),p.pub].filter(Boolean).map(date=>[date,monthLabel(date.slice(0,7)),date.length>=10?fdate(date):''].join(' '));
   const series=seriesOf(p);
   /* a renamed house's other names find it; a brand's (Newspoll's) firm names find only the waves that firm ran */
-  return [nameOf(p),printedAs(p),...[p.h,series.name,...(series.brand?[]:series.of)].filter(h=>!/Gallup|second series/.test(h)),runBy(p)||'',p.c||'',p.o||'',p.fin?'final poll':'',p.nc===1?'no client':p.c==null?'client not stated':'',p.sc||'',p.f||'',...dates,effTxt(p),p.seats&&p.seats.p?'seats seat projection mrp':'',FACETS[F].hay(p)].join(' ').toLowerCase().replace(/[–—]/g,'-');
+  return [nameOf(p),nameOf(p)==='ASRB'?'australian sales research bureau':'',printedAs(p),...[p.h,series.name,...(series.brand?[]:series.of)].filter(h=>!/Gallup|second series/.test(h)),runBy(p)||'',p.c||'',p.o||'',p.fin?'final poll':'',p.nc===1?'no client':p.c==null?'client not stated':'',p.sc||'',p.f||'',...dates,effTxt(p),p.seats&&p.seats.p?'seats seat projection mrp':'',FACETS[F].hay(p)].join(' ').toLowerCase().replace(/[–—]/g,'-');
 }
 /* the query, split into terms. The table prints a fieldwork range with an en dash ("21–25 Jun") and readers type
    a hyphen: every dash in the haystack and the query reads as a hyphen, and a dash with spaces on both sides closes

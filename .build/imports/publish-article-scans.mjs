@@ -7,6 +7,8 @@
      node .build/imports/publish-article-scans.mjs --apply    do it (needs Ghostscript for the lighter copies)
 
    With --apply it also sends the new files to the scans site (send-articles.mjs).
+   Lighter copies are tried for the files it has just added; --all tries every heavy scan without one again, which takes
+   many minutes, as most of those have been tried and came out no lighter.
    Safe to run again after a scan is added: it only adds what is missing. */
 import fs from "node:fs";
 import path from "node:path";
@@ -26,7 +28,7 @@ const pictures = `<</GrayImageDict <</QFactor 0.9 /Blend 1 /HSamples [1 1 1 1] /
 const names = [...new Set([...parsePublic(fs.readFileSync(publicFile, "utf8")).map((r) => r.name), ...added])];
 /* Trove's own PDFs are drawn as line art, which gains nothing here and takes Ghostscript minutes */
 const photographed = (n) => { const b = fs.readFileSync(files.get(n)); return b.includes("DCTDecode") && !b.includes("PDFBox") && !b.includes("National Library of Australia"); };
-const heavy = names.filter((n) => n.endsWith(".pdf") && fs.statSync(files.get(n)).size >= HEAVY && !fs.existsSync(path.join(WEB_COPIES, n)) && photographed(n));
+const heavy = (process.argv.includes("--all") ? names : added).filter((n) => n.endsWith(".pdf") && fs.statSync(files.get(n)).size >= HEAVY && !fs.existsSync(path.join(WEB_COPIES, n)) && photographed(n));
 let saved = 0, made = 0;
 const slow = [];
 if (APPLY) {
