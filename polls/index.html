@@ -176,23 +176,28 @@ body[data-term="1940"] :is(.e43,.e43-credit){display:block}
   :root:not([data-theme=light]) .eg{background:#fbf6f1}
   :root:not([data-theme=light]) .eg::before{inset:8px}
 }
-/* small screens: the year and faces without the lettering or frame, cropped out of the same file, in one even tint so that no leader
-   stands out over another. The dark takes the pale drawing, whose faces are light on dark, and a screen under 360px the year alone */
+/* small screens: the year and faces without the lettering or frame, cropped out of the same file, in one even see-through tint so that no
+   leader stands out over another: the colour of the party in government going into that election (owner, 31 Dec 2026), Labor unless
+   listed. 43 is Labor's, who took office in 1941; 75 too, whose elected government was dismissed a month before the vote. The tints
+   are set to stand out from the page as much as the 16% of ink they replaced, which takes more of a party's colour. The dark takes the pale drawing, whose faces are light on dark, and a screen under 360px the year alone */
 @media(max-width:64em){
   /* its own layer, above what follows, so the art can go behind the words and the election menu still opens over the controls */
   .hd{z-index:5}
-  .eg{position:absolute;z-index:-1;right:0;bottom:0;height:min(162px,100% - 3px);aspect-ratio:2156/1896;pointer-events:none}
+  .eg{--eg-party:var(--alp);--eg-tint:.22;position:absolute;z-index:-1;right:0;bottom:0;height:min(162px,100% - 3px);aspect-ratio:2156/1896;pointer-events:none}
   /* the clip keeps the frame's edge out where the crop falls between pixels */
-  .eg::before{content:"";position:absolute;inset:0;clip-path:inset(1px 1px 0);background:var(--ink);opacity:.16;-webkit-mask:var(--eg) 50% 91.67%/103.71% auto no-repeat;mask:var(--eg) 50% 91.67%/103.71% auto no-repeat}
+  .eg::before{content:"";position:absolute;inset:0;clip-path:inset(1px 1px 0);background:var(--eg-party);opacity:var(--eg-tint);-webkit-mask:var(--eg) 50% 91.67%/103.71% auto no-repeat;mask:var(--eg) 50% 91.67%/103.71% auto no-repeat}
+  .eg:is(.e51,.e54,.e55,.e58,.e61,.e63,.e66,.e69,.e72,.e77,.e80,.e83,.e98,.e01,.e04,.e07,.e16,.e19,.e22){--eg-party:var(--lnp)}
   .eg span{display:none}
+  :root[data-theme=dark] .eg{--eg-tint:.28}
   :root[data-theme=dark] .eg::before{-webkit-mask:var(--eg-pale) 0 0/100% 100% no-repeat;mask:var(--eg-pale) 0 0/100% 100% no-repeat}
 }
 @media(max-width:64em) and (prefers-color-scheme:dark){
+  :root:not([data-theme=light]) .eg{--eg-tint:.28}
   :root:not([data-theme=light]) .eg::before{-webkit-mask:var(--eg-pale) 0 0/100% 100% no-repeat;mask:var(--eg-pale) 0 0/100% 100% no-repeat}
 }
 @media(max-width:359.98px){
   .eg{bottom:8px;height:113px;aspect-ratio:1.66}
-  :root .hd .eg.eg::before{clip-path:none;opacity:.12;-webkit-mask:var(--eg-year) 100% 100%/contain no-repeat;mask:var(--eg-year) 100% 100%/contain no-repeat}
+  :root .hd .eg.eg::before{clip-path:none;opacity:calc(var(--eg-tint)*.75);-webkit-mask:var(--eg-year) 100% 100%/contain no-repeat;mask:var(--eg-year) 100% 100%/contain no-repeat}
   .eg-credit.eg-credit{display:none!important}
 }
 @media(forced-colors:active) and (max-width:64em){.eg.eg{display:none!important}}
