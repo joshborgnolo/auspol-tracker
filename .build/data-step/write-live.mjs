@@ -335,6 +335,7 @@ if (!JUR && PRIMM && TPM) {
       if (q.client) o.c = q.client;
       if (q.outlet) o.o = q.outlet;   // who published it, where that is not the client
       if (q.noClient != null) o.nc = q.noClient ? 1 : 0;   // no client, or none recorded: this term's voting polls alone say
+      if (q.pollster === "Morning Consult") o.nc = 1;   // its leader ratings come from its own daily survey (the primer in data/poll-eras.json)
       if (q.published) o.pub = q.published;
       if (q.publisherPerson) o.pubBy = q.publisherPerson;
       if (q.sample != null) o.n = q.sample;

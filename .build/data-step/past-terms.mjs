@@ -584,6 +584,8 @@ for (const c of CYC_META) {
         pmNet: r.pmNet ?? null, oppNet: r.oppNet ?? null,
         ...(pmSplit ? { pmSplit } : {}), ...(oppSplit ? { oppSplit } : {}),
         metric: r.metric || metricOf(r.firm, "alb"),
+        /* who it was for, by the same rules as a vote. The page uses this only where no vote poll of the same days says */
+        ...(({ client, outlet, noClient }) => ({ ...(client ? { client } : {}), ...(outlet ? { outlet } : {}), ...(noClient ? { noClient } : {}) }))(cycleClient({ ...r, firm: /Gallup$/.test(r.firm) ? "Morgan" : r.firm }, c)),
         ...(r.published || later?.published ? { published: r.published || later.published } : {}),
         ...(sources?.length ? { sources } : {}),
         ...(r.sourceNote || later?.sourceNote ? { sourceNote: [r.sourceNote, later?.sourceNote].filter(Boolean).join(" ") } : {}),

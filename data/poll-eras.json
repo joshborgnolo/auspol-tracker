@@ -1610,6 +1610,16 @@
    "value": "AFR",
    "source": "https://freshwaterstrategy.com/2022/12/19/afr-freshwater-strategy-federal-polling/",
    "field": "client"
+  },
+  {
+   "field": "client",
+   "houses": [
+    "Morning Consult"
+   ],
+   "from": "2020-01-01",
+   "to": "2025-05-31",
+   "value": "—",
+   "source": "https://pro-assets.morningconsult.com/wp-uploads/2023/10/MCPI_MethodologyPrimer_Global.pdf"
   }
  ]
 }

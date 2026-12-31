@@ -959,6 +959,7 @@ function mapHistory(source,cycle){
         links=[...(meta?.links||[]),...[p.url,...(p.sources||[]).map(s=>s.url)].map(href=>({k:'leaders',href}))]
           .filter((l,j,a)=>l.href&&a.findIndex(x=>x.href===l.href)===j);
       rows.push({...meta,
+        ...(meta&&(meta.c||meta.o||meta.nc)?{}:{c:p.client||null,...(p.outlet?{o:p.outlet}:{}),...(p.noClient?{nc:1}:{})}),
         k:year+'|leader|'+p.firm+'|'+p.date+'|'+i,
         h:p.firm,d:p.date,f:p.periodLabel||(p.dateApprox==='month'?MONF[Number(p.date.slice(5,7))-1]:null),n:p.n||null,
         pub:p.published??meta?.pub??null,

@@ -524,7 +524,7 @@ try {
   const allHouses = await page.$$eval("#house option", (os) => Object.fromEntries(os.map((o) => [o.value, o.textContent])));
   for (const gone of ["Morgan", "Roy Morgan (second series)", "ACNielsen", "McNair Anderson", "Galaxy", "Resolve Strategic", "Freshwater Strategy", "RedBridge Group", "Newspoll-YouGov"])
     assert(!(gone in allHouses), `${gone} is merged into its current name on All`);
-  assert.match(allHouses["Nielsen"], /^Nielsen \(1975, 1987–2014; McNair Anderson to July 1987, AGB McNair to May 1997, owned by Nielsen from 1994, ACNielsen to August 2007\)$/, "a renamed house shows its years and its former name");
+  assert.match(allHouses["Nielsen"], /^Nielsen \(1987–2014; McNair Anderson to July 1987, AGB McNair to May 1997, owned by Nielsen from 1994, ACNielsen to August 2007\)$/, "a renamed house shows its years and its former name");
   assert.equal(allHouses["Roy Morgan"], "Roy Morgan (1973–; published as Morgan Gallup to April 1992)", "a currently releasing house has no end year, and Roy Morgan's names its poll's earlier title");
   assert.equal(allHouses["Saulwick"], "Saulwick (1971–94; ASRB to October 1975)", "an inactive house retains its closed range and names the firm that ran it first");
   assert.match(allHouses["Gallup"], /^Gallup \(1943–8\d; run by Roy Morgan to June 1973, then by McNair Anderson\)$/, "the papers' Gallup Poll is one entry that names both operators without implying a rename");
@@ -535,7 +535,7 @@ try {
   assert.match(allHouses["Newspoll"], /^Newspoll \(1985–\d*; run by Newspoll Market Research to June 2015, by Galaxy and YouGov to July 2023, then by Pyxis\)$/, "the Newspoll entry names the firms that ran it without implying a rename");
   assert(allHouses["YouGov"] && allHouses["uComms"] && allHouses["ReachTEL"], "YouGov's own polls, uComms and ReachTEL stay their own entries");
   assert(allHouses["Ipsos (Fairfax)"] && allHouses["Ipsos (online and phone)"], "Fairfax's telephone Ipsos and the later mixed-mode polls are separate entries");
-  for (const [house, closed] of [["Newspoll", /^Newspoll \(1985–\d*\)$/], ["Nielsen", /^Nielsen \(1975, 1987–2014\)$/]]) {
+  for (const [house, closed] of [["Newspoll", /^Newspoll \(1985–\d*\)$/], ["Nielsen", /^Nielsen \(1987–2014\)$/]]) {
     await page.select("#house", house);
     assert.match(await page.$eval("#house", (s) => s.closest(".pick").querySelector(".fd-text").textContent), closed, `${house}'s closed filter keeps the years but not the firm description`);
     await page.$eval("#house", (s) => s.closest(".pick").querySelector(".fd-trigger").click());

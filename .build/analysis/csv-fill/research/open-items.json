@@ -256,6 +256,46 @@
    "value": "Sunday Telegraph",
    "source": "https://auspoltracker.com/poll-articles/Quadrant_SundayTelegraph_2001-05-27_page-4.pdf",
    "quote": "According to The Sunday Telegraph/Quadrant national poll"
+  },
+  {
+   "house": "Ipsos",
+   "end": "2025-04-12",
+   "field": "client",
+   "value": "Daily Mail",
+   "source": "https://www.ipsos.com/en-au/2025_poll_CostofLiving",
+   "quote": "Daily Mail Ipsos National Poll 1 Report"
+  },
+  {
+   "house": "Ipsos",
+   "end": "2025-04-19",
+   "field": "client",
+   "value": "Daily Mail",
+   "source": "https://www.ipsos.com/en-au/daily-mail-ipsos-national-poll-2-report",
+   "quote": "Daily Mail Ipsos National Poll 2 Report"
+  },
+  {
+   "house": "CT Group",
+   "end": "2023-06-12",
+   "field": "publisher",
+   "value": "The Australian",
+   "source": "https://www.pollbludger.net/2023/07/16/weekend-miscellany-china-polling-voice-polling-and-the-future-of-morrison-open-thread/",
+   "quote": "The Australian reports C|T Group polling that finds 42% rating Anthony Albanese positively"
+  },
+  {
+   "house": "Quadrant",
+   "end": "1995-08-27",
+   "field": "client",
+   "value": "Herald Sun",
+   "source": "https://auspoltracker.com/poll-articles/Quadrant_AAP_1995-08-28_page-none.pdf",
+   "quote": "according to a Quadrant poll commissioned by the Herald Sun newspaper"
+  },
+  {
+   "house": "Ipsos",
+   "end": "2025-05-02",
+   "field": "client",
+   "value": "Daily Mail",
+   "source": "https://www.ipsos.com/en-au/daily-mail-ipsos-national-poll-3-report",
+   "quote": "Daily Mail Ipsos National Poll 3 Report"
   }
  ],
  "conflicts": [],

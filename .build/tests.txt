@@ -109,6 +109,7 @@ test-historical-poll-waves.mjs
 test-poll-coupling.mjs
 test-2005-2010-admissions.mjs
 test-scoped-polls.mjs
+test-leader-clients.mjs
 test-acnielsen-2010-methods.mjs
 test-newspoll-pooled-evidence.mjs
 

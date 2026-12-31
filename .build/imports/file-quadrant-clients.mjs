@@ -75,12 +75,12 @@ if (!find(2001, "2001-05-27")) D.cyclePolls[2001].push({ date: "2001-05-27", fir
 for (const y of [1996, 1998, 2001]) D.cyclePolls[y].sort(byDate);
 
 /* leaders */
-const rating = (r, year = 1996) => { const list = D.cycleApproval[year]; if (!list.some((x) => x.firm === "Quadrant" && x.date === r.date)) { list.push(r); list.sort(byDate); } };
+const rating = (r, year = 1993) => { const list = D.cycleApproval[year]; if (!list.some((x) => x.firm === "Quadrant" && x.date === r.date)) { list.push(r); list.sort(byDate); } };
 rating({ date: "1995-08-27", dateStart: "1995-08-24", firm: "Quadrant", pmNet: -22, oppNet: 8, cycleScope: "capital-cities",
   sourceNote: `${pdf("aug95")}: Keating 35 approve, 57 disapprove; Howard 50 approve, 42 disapprove. 1,219 people in the five mainland capitals.` });
 rating({ date: "1995-12-11", firm: "Quadrant", pmNet: null, oppNet: null, pmPpm: 48, oppPpm: 42, sourceNote: `${pdf("dec95")}: preferred Prime Minister, Keating 48, Howard 42.` });
 
-rating({ date: "2001-05-27", firm: "Quadrant", pmNet: null, oppNet: null, pmPpm: 44, oppPpm: 56, sourceNote: `${pdf("aap01")}: preferred Prime Minister, Beazley 56, Howard 44.` }, 2001);
+rating({ date: "2001-05-27", firm: "Quadrant", pmNet: null, oppNet: null, pmPpm: 44, oppPpm: 56, sourceNote: `${pdf("aap01")}: preferred Prime Minister, Beazley 56, Howard 44.` }, 1998);
 
 /* who each was for, or who published it */
 const fact = (end, field, value, k, quote) => {

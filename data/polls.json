@@ -79174,6 +79174,15 @@
         "oppPpm": 43
       },
       {
+        "date": "1995-08-27",
+        "dateStart": "1995-08-24",
+        "firm": "Quadrant",
+        "pmNet": -22,
+        "oppNet": 8,
+        "cycleScope": "capital-cities",
+        "sourceNote": "https://auspoltracker.com/poll-articles/Quadrant_AAP_1995-08-28_page-none.pdf: Keating 35 approve, 57 disapprove; Howard 50 approve, 42 disapprove. 1,219 people in the five mainland capitals."
+      },
+      {
         "date": "1995-08-28",
         "firm": "Morgan Gallup",
         "pmNet": null,
@@ -79205,6 +79214,15 @@
         "oppNet": null,
         "pmPpm": 41,
         "oppPpm": 46
+      },
+      {
+        "date": "1995-09-13",
+        "firm": "Morgan",
+        "pmNet": null,
+        "oppNet": null,
+        "pmPpm": 35,
+        "oppPpm": 48,
+        "sourceNote": "NewsBank retained report: FED: POLL COULD FUEL PRE-XMAS POLL TALK; Australian Associated Press (Australia), September 23, 1995; https://auspoltracker.com/poll-articles/Morgan_AAP_1995-09-23_page-none.pdf. Published preferred-PM pair, not approval. NewsBank displayDate September 23; article dateline CANBERRA, Sept 24 AAP"
       },
       {
         "date": "1995-09-23",
@@ -79304,6 +79322,15 @@
         "oppPpm": 38
       },
       {
+        "date": "1995-12-11",
+        "firm": "Quadrant",
+        "pmNet": null,
+        "oppNet": null,
+        "pmPpm": 48,
+        "oppPpm": 42,
+        "sourceNote": "https://auspoltracker.com/poll-articles/Quadrant_AAP_1995-12-10_page-none.pdf: preferred Prime Minister, Keating 48, Howard 42."
+      },
+      {
         "date": "1995-12-17",
         "firm": "Newspoll",
         "pmNet": -21,
@@ -79318,6 +79345,15 @@
         "oppNet": 2,
         "pmPpm": 39,
         "oppPpm": 39
+      },
+      {
+        "date": "1996-01-27",
+        "firm": "Quadrant",
+        "pmNet": null,
+        "oppNet": null,
+        "pmPpm": 47,
+        "oppPpm": 48,
+        "sourceNote": "NewsBank retained report: FED: THREE POLLS SHOW ALP TRAILING BADLY; Australian Associated Press (Australia), January 28, 1996; https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F182FB3F6A5ABD450. Published preferred-PM pair, not approval. The filing key is the existing historical wave key, not an inferred fieldwork end. Conflict: AAP reports Thursday–Saturday, whereas the existing Friday start is 1996-01-26; do not overwrite from inference. AAP has ALP 43 / Coalition 46 on primary, contrary to SMH Pollwatch's 41 / 48 retained in cyclePolls."
       },
       {
         "date": "1996-01-28",
@@ -79424,42 +79460,6 @@
       }
     ],
     "1996": [
-      {
-        "date": "1995-08-27",
-        "dateStart": "1995-08-24",
-        "firm": "Quadrant",
-        "pmNet": -22,
-        "oppNet": 8,
-        "cycleScope": "capital-cities",
-        "sourceNote": "https://auspoltracker.com/poll-articles/Quadrant_AAP_1995-08-28_page-none.pdf: Keating 35 approve, 57 disapprove; Howard 50 approve, 42 disapprove. 1,219 people in the five mainland capitals."
-      },
-      {
-        "date": "1995-09-13",
-        "firm": "Morgan",
-        "pmNet": null,
-        "oppNet": null,
-        "pmPpm": 35,
-        "oppPpm": 48,
-        "sourceNote": "NewsBank retained report: FED: POLL COULD FUEL PRE-XMAS POLL TALK; Australian Associated Press (Australia), September 23, 1995; https://auspoltracker.com/poll-articles/Morgan_AAP_1995-09-23_page-none.pdf. Published preferred-PM pair, not approval. NewsBank displayDate September 23; article dateline CANBERRA, Sept 24 AAP"
-      },
-      {
-        "date": "1995-12-11",
-        "firm": "Quadrant",
-        "pmNet": null,
-        "oppNet": null,
-        "pmPpm": 48,
-        "oppPpm": 42,
-        "sourceNote": "https://auspoltracker.com/poll-articles/Quadrant_AAP_1995-12-10_page-none.pdf: preferred Prime Minister, Keating 48, Howard 42."
-      },
-      {
-        "date": "1996-01-27",
-        "firm": "Quadrant",
-        "pmNet": null,
-        "oppNet": null,
-        "pmPpm": 47,
-        "oppPpm": 48,
-        "sourceNote": "NewsBank retained report: FED: THREE POLLS SHOW ALP TRAILING BADLY; Australian Associated Press (Australia), January 28, 1996; https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F182FB3F6A5ABD450. Published preferred-PM pair, not approval. The filing key is the existing historical wave key, not an inferred fieldwork end. Conflict: AAP reports Thursday–Saturday, whereas the existing Friday start is 1996-01-26; do not overwrite from inference. AAP has ALP 43 / Coalition 46 on primary, contrary to SMH Pollwatch's 41 / 48 retained in cyclePolls."
-      },
       {
         "date": "1996-03-31",
         "firm": "Newspoll",
@@ -80913,6 +80913,15 @@
         "oppPpm": 39
       },
       {
+        "date": "2001-05-27",
+        "firm": "Quadrant",
+        "pmNet": null,
+        "oppNet": null,
+        "pmPpm": 44,
+        "oppPpm": 56,
+        "sourceNote": "https://auspoltracker.com/poll-articles/Quadrant_AAP_2001-05-26_page-none.pdf: preferred Prime Minister, Beazley 56, Howard 44."
+      },
+      {
         "date": "2001-06-03",
         "firm": "Newspoll",
         "pmNet": -21,
@@ -81098,15 +81107,6 @@
       }
     ],
     "2001": [
-      {
-        "date": "2001-05-27",
-        "firm": "Quadrant",
-        "pmNet": null,
-        "oppNet": null,
-        "pmPpm": 44,
-        "oppPpm": 56,
-        "sourceNote": "https://auspoltracker.com/poll-articles/Quadrant_AAP_2001-05-26_page-none.pdf: preferred Prime Minister, Beazley 56, Howard 44."
-      },
       {
         "date": "2001-12-16",
         "firm": "Newspoll",
@@ -84856,7 +84856,7 @@
         "oppPpm": 40
       },
       {
-        "date": "2013-05-02",
+        "date": "2013-05-03",
         "firm": "ReachTEL",
         "pmNet": null,
         "oppNet": null,

@@ -68,7 +68,7 @@ for (const p of POLLS) {
   shown.delete(slug(p));
   assert.ok(!/^self|associat/i.test(p.client || ""), `${slug(p)}: a statement's wording is not a client's name`);
 }
-assert.ok(![...shown.values()].some((q) => q.nc != null), "direction-only and issues-only polls claim nothing about a client");
+assert.ok(![...shown.values()].some((q) => q.nc != null && q.h !== "Morning Consult"), "direction-only and issues-only polls claim nothing about a client; Morning Consult asks for itself");
 /* past terms: "No client" where a source shows there was none, nothing where none settles it */
 {
   const past = Object.values(json(".build/newtracker/assets/cycle-source.json")).flatMap((c) => c.polls).filter((p) => p.firm !== "Election");

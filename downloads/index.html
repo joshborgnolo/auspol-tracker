@@ -1251,7 +1251,7 @@ for(const open of $$('[aria-haspopup="dialog"]')){
     return !gallup ? "Roy Morgan" : day ? "Gallup (McNair Anderson)" : house;
   }
   if (house === "Morgan (second series)") return "Roy Morgan";
-  if (house === "McNair Anderson") return !day || ["1975-11-27", "1987-07-01", "1987-07-09"].includes(day) ? house : "Gallup (McNair Anderson)";
+  if (house === "McNair Anderson") return !day || ["1987-07-01", "1987-07-09"].includes(day) ? house : "Gallup (McNair Anderson)";
   if (house === "Saulwick") return day && day < "1975-11-15" ? "ASRB" : house;
   if (/^(AC)?Nielsen$/.test(house)) return day && day < "1997-06-01" ? "AGB McNair" : day && day < "2007-09-01" ? "ACNielsen" : "Nielsen";
   if (/^(YouGov-)?Galaxy$/.test(house)) return day && day < "2017-12-11" ? "Galaxy" : "YouGov Galaxy";
