@@ -316,6 +316,7 @@ test-dawn-poll-year-search.mjs
 test-dawn-election-search.mjs
 test-dawn-poll-samples.mjs
 test-dawn-poll-columns.mjs
+test-dawn-poll-heading-centres.mjs
 test-dawn-election-tint.mjs
 test-dawn-election-digits.mjs
 test-dawn-poll-finals.mjs

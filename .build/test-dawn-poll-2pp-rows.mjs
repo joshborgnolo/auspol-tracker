@@ -29,7 +29,7 @@ const browser = await puppeteer.launch({ executablePath: CHROME, headless: true,
 const measure = () => {
   const ink = (el) => { const r = document.createRange(); r.selectNodeContents(el); const b = r.getBoundingClientRect(); return { left: b.left, right: b.right, mid: (b.left + b.right) / 2 }; };
   return [...document.querySelectorAll("#list table.tp:not(.ref-ledger)")].slice(0, 4).map((t) => ({
-    heads: [...t.querySelectorAll(".measure-head")].map((th) => ({ text: th.innerText.replace(/[▾▴]/, "").trim(), ...ink(th.querySelector("button > span")), end: ink(th.querySelector("button")).right })),
+    heads: [...t.querySelectorAll(".measure-head")].map((th) => ({ text: th.innerText.replace(/[▾▴]/, "").trim(), ...ink(th.querySelector("button > span")), end: ink(th.querySelector("button > span")).right })),
     groups: [...t.querySelectorAll(".groups [scope=colgroup]")].filter((g) => g.getClientRects().length).map((g) => ({ text: g.textContent, left: ink(g).left, right: g.getBoundingClientRect().right })),
     rows: [...t.querySelectorAll("tr.poll")].filter((tr) => tr.getClientRects().length).map((tr) => ({ key: tr.dataset.poll, height: tr.getBoundingClientRect().height, cells: [...tr.querySelectorAll("td.tp-c")].map((td) => {
       const box = td.getBoundingClientRect(), i = ink(td), [a, b] = td.querySelectorAll(".pr b"), dash = td.querySelector(".tp-dash");

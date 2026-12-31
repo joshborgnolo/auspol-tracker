@@ -409,7 +409,8 @@ body:is([data-f=issues],[data-f=leaders]) :is(.poll,.ref-row) .f b{color:color-m
 .headings button{all:unset;cursor:pointer;color:inherit;font:inherit;text-align:inherit;white-space:nowrap}
 .headings button:hover{text-decoration:underline;text-underline-offset:3px}
 .headings button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
-.headings button .sort-arr{font-size:10px;margin-left:3px}
+/* out of the line, so a heading stays over its figures whether or not its column is the one sorted */
+.headings button .sort-arr{position:absolute;font-size:10px;margin-left:3px}
 .headings th:nth-child(-n+2),.basis{text-align:left}
 .headings th:first-child{padding-left:0}
 @media(min-width:64em){body[data-f=leaders] .ledger .sample-col{width:9%}
@@ -433,11 +434,18 @@ body:is([data-f=issues],[data-f=leaders]) :is(.poll,.ref-row) .f b{color:color-m
 .sample,.value{text-align:right}.sample,.date,.basis{font-size:13px;color:var(--ink2)}
 :is(.poll,.ref-row) .number{white-space:nowrap;color:color-mix(in srgb,var(--c) 77%,var(--ink));font-size:16px;font-weight:600}
 .fraction{display:inline-block;width:1.45ch;text-align:left}
-body:is([data-f=primary],[data-f=seats]) .measure-head:not(:last-child){padding-right:calc(6px + 1.45ch)}
 .value em,.basis em{white-space:nowrap;display:block;font:400 11.5px/1.3 var(--sans);color:var(--mute);margin-top:3px;text-align:left}
 .basis-short em,.basis-long em{display:inline;margin:0}
 body:is([data-f=primary],[data-f=seats]) :is(.poll,.ref-row)>td.value,body:is([data-f=primary],[data-f=seats]) :is(.poll,.ref-row)>td.value em{text-align:center}
 body[data-f=demographics] :is(.poll,.ref-row)>td.value{text-align:center}
+/* a heading sits as its column does: centred over centred figures, and level with the start of the last column's words
+   (owner, 1 Jan 2027). Preferred PM's figures are set right, so its heading stays right too */
+body:is([data-f=primary],[data-f=seats],[data-f=demographics]) .headings .measure-head:not(:last-child),body[data-f=leaders] .headings .measure-head~.measure-head{text-align:center}
+/* six parties and a last column leave too little room for "Democrats" on a small laptop, so that table's heads are the phone's codes */
+@media(min-width:64.01em) and (max-width:74em){body[data-f=primary] .headings:has(>:nth-child(10))>.measure-head:not(:last-child) abbr{display:inline;text-decoration:none}body[data-f=primary] .headings:has(>:nth-child(10))>.measure-head:not(:last-child)>span,body[data-f=primary] .headings:has(>:nth-child(10))>.measure-head:not(:last-child)>button>span:not(.sort-arr){display:none}}
+/* "Albanese appr." is wider than its column on a small laptop, where every rating's heading takes two lines */
+body[data-f=leaders] .headings .measure-head~.measure-head{padding-left:2px;padding-right:2px}body[data-f=leaders] .headings .measure-head~.measure-head button{white-space:normal}
+@media(max-width:74em){body[data-f=leaders] .headings .measure-head~.measure-head button{display:inline-block;width:min-content}}
 @media(min-width:64.01em){
 body[data-f=leaders] :is(.poll,.ref-row)>td.value:has(>span.f>.readout){text-align:center}
 body[data-f=leaders] :is(.poll,.ref-row)>td.value .readout>em{text-align:center}
@@ -445,20 +453,18 @@ body[data-f=leaders] :is(.poll,.ref-row)>td.value .readout>em{text-align:center}
 body[data-f=leaders] .other-cell .lab{text-align:right}
 }
 body:is([data-f=primary],[data-f=seats]):not(.intervals-on) :is(.poll,.ref-row) em,body[data-f=demographics]:not(.intervals-on) :is(.poll,.ref-row) em{display:none}
-:is(.poll,.ref-row)>.basis,body:is([data-f=primary],[data-f=seats]) .headings th:last-child{text-align:left;padding-left:14px}
+body:is([data-f=primary],[data-f=seats],[data-f=demographics]) :is(:is(.poll,.ref-row)>.basis,.headings th:last-child){text-align:left;padding-left:0}
 .ledger .other-cell .f{display:block;white-space:normal;text-align:inherit}
 .other-cell .f>i{display:none}@media(min-width:64.01em){.other-cell .f.named>i{display:block;margin:0 0 1px;font-size:11.5px;text-align:center}.other-cell .f.named>i .kind{display:none}}
 .other-cell .lab{text-align:left}
 .value .readout,.basis .readout{display:inline-flex;flex-direction:column;align-items:center}
 .readout .fraction{width:auto}
 .value .readout em,.basis .readout em{margin-left:0;margin-right:0}
-body:is([data-f=primary],[data-f=seats],[data-f=demographics]) :is(.poll,.ref-row)>.basis{padding-left:0}
 .ledger .bar{min-width:0}
 /* Direction and Confidence: figures centred under their heads as in the other views, then a bar marked at its middle,
    50% or a neutral 100, which its head labels */
 .fig-col{width:9%}
 body:is([data-f=direction],[data-f=confidence]) :is(.poll>td.value,.poll>td.value em,.headings .measure-head){text-align:center}
-body:is([data-f=direction],[data-f=confidence]) .headings .sort-arr{position:absolute}
 .ledger .poll>.axis,.ledger .headings .axis-head{padding-left:18px;padding-right:0}
 .axis-bar{position:relative;display:flex;height:8px;margin-top:7px;background:var(--rule)}
 .axis-bar i{height:100%}
@@ -515,7 +521,7 @@ body[data-f=leaders] :is(.poll,.ref-row)>td:has(> .ppm2-empty){display:none}
 body:is([data-f=primary],[data-f=seats]) :is(.poll,.ref-row),body:is([data-f=primary],[data-f=seats]) .headings{display:grid;grid-template-columns:repeat(var(--partyN,5),minmax(0,1fr));column-gap:6px}
 body:is([data-f=primary],[data-f=seats]) .headings,body[data-f=demographics] .headings{border-bottom:1px solid var(--rule2)}
 body:is([data-f=primary],[data-f=seats]) .headings th{display:none}
-body:is([data-f=primary],[data-f=seats]) .headings .measure-head:not(:last-child),body[data-f=demographics] .headings .measure-head:not(:last-child){display:block;text-align:right;padding:3px 1.45ch 5px 0;border:0}
+body:is([data-f=primary],[data-f=seats]) .headings .measure-head:not(:last-child),body[data-f=demographics] .headings .measure-head:not(:last-child){display:block;padding:3px 0 5px;border:0}
 /* Demographics' heads are the party codes already, so the code that stands in for a long name is left out there */
 body:not([data-f=demographics]) .measure-head abbr{display:inline;text-decoration:none}body:is([data-f=primary],[data-f=seats]) .headings .measure-head>span,body:is([data-f=primary],[data-f=seats]) .headings .measure-head>button>span:not(.sort-arr){display:none}
 :is(.poll,.ref-row)>.basis{grid-column:1/-1;text-align:left;padding:0;color:var(--mute);font-size:12px}
