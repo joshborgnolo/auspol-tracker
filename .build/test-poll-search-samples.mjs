@@ -214,7 +214,7 @@ try {
     const row = els.map((el) => el.querySelector(`.ref-row[data-election="1990"]`)).find(Boolean);
     return row ? [row.querySelector(".basis-short").textContent, row.querySelector(".basis-long").textContent] : [];
   });
-  assert(informal1993.length === 2 && informal1993.every((text) => text.includes("informal") && text.includes("turnout")), "1993 keeps informal and turnout in both display modes");
+  assert(informal1993.length === 2 && informal1993.every((text) => /^\s*\d+\.\d%/.test(text) && text.includes("turnout")) && informal1993[1].includes("informal"), "1993 gives the informal share and turnout in both display modes, named where the column's heading is out of view");
   assert(informal1993.every((text) => !text.includes("Democrats") && !text.includes("Others include")), "party composition does not appear as an informal vote");
   await page.click("#list tr.ref-row[data-election=\"1990\"] .expand");
   assert(await page.$$eval("#d-ref-1990 th", (els) => els.some((el) => el.textContent === "DEM")), "1993's expanded detail retains the grouped party columns");
