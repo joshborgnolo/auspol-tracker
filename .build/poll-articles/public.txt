@@ -1686,3 +1686,13 @@ Saulwick_Age_1984-11-23_page-1.pdf  # beside its own address: the publisher's ow
 Saulwick_Age_1985-11-05_page-1.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
 Saulwick_SMH_1981-05-20_page-1.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
 Saulwick_SMH_1984-11-16_page-6.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
+AGB-McNair_Age_1992-11-16_page-3.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
+McNair-Anderson_Sun-Herald_1985-11-17_page-22.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
+Saulwick_Age_1974-12-16_page-1.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
+Saulwick_Age_1984-10-06_page-5.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
+Saulwick_Age_1985-09-10_page-5.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
+Saulwick_Age_1986-09-06_page-3.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
+Saulwick_Age_1994-10-29_page-3.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
+Saulwick_SMH_1981-12-09_page-1.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
+Saulwick_SMH_1984-10-06_page-6.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
+Saulwick_SMH_1985-11-04_page-1.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026

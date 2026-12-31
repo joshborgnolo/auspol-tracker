@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Newspaper pages the owner saved from ProQuest by hand on 30 December 2026: McNair Anderson, AGB McNair,
+/* Newspaper pages the owner saved from ProQuest by hand on 30 and 31 December 2026: McNair Anderson, AGB McNair,
    Saulwick (The Age Poll and Herald Survey), Quadrant, and Spectrum. Files each page, links it from the polls it
    reports, and takes from it the fieldwork days, sample, and publication day it prints. No vote figure changes.
      node .build/imports/file-proquest-pages.mjs [--apply] */
@@ -102,7 +102,17 @@ const PAGES = [
   {"file": "Saulwick_Age_1975-12-08_page-1.pdf", "dir": "Saulwick articles", "saved": "December_8,_1975_(Page_1_of_29.pdf", "id": "2520836684", "paper": "The Age", "on": "8 December 1975", "page": 1, "firm": "Saulwick", "dates": ["1975-11-30"]},
   {"file": "Saulwick_Age_1975-12-09_page-5.pdf", "dir": "Saulwick articles", "saved": "December_9,_1975_(Page_5_of_46.pdf", "id": "2520803055", "paper": "The Age", "on": "9 December 1975", "page": 5, "firm": "Saulwick", "dates": ["1975-11-30"]},
   {"file": "Saulwick_Age_1979-05-12_page-1.pdf", "dir": "Saulwick articles", "saved": "May_12,_1979_(Page_1_of_149).pdf", "id": "2520823793", "paper": "The Age", "on": "12 May 1979", "page": 1, "firm": "Saulwick", "dates": ["1979-04-22"], "ratings": true},
-  {"file": "Saulwick_Age_1985-11-05_page-1.pdf", "dir": "Saulwick articles", "saved": "November_5,_1985_(Page_1_of_48.pdf", "id": "2521165661", "paper": "The Age", "on": "5 November 1985", "page": 1, "firm": "Saulwick", "dates": ["1985-10-27"], "ratings": true}
+  {"file": "Saulwick_Age_1985-11-05_page-1.pdf", "dir": "Saulwick articles", "saved": "November_5,_1985_(Page_1_of_48.pdf", "id": "2521165661", "paper": "The Age", "on": "5 November 1985", "page": 1, "firm": "Saulwick", "dates": ["1985-10-27"], "ratings": true},
+  {"file": "Saulwick_Age_1974-12-16_page-1.pdf", "dir": "Saulwick articles", "saved": "December_16,_1974_(Page_1_of_2.pdf", "id": "2520875709", "paper": "The Age", "on": "16 December 1974", "page": 1, "firm": "Saulwick", "dates": ["1974-12-08"]},
+  {"file": "Saulwick_SMH_1981-12-09_page-1.pdf", "dir": "Saulwick articles", "saved": "December_9,_1981_(Page_1_of_48.pdf", "id": "2526348724", "paper": "The Sydney Morning Herald", "on": "9 December 1981", "page": 1, "firm": "Saulwick", "dates": ["1981-11-22"]},
+  {"file": "Saulwick_Age_1984-10-06_page-5.pdf", "dir": "Saulwick articles", "saved": "October_6,_1984_(Page_5_of_191.pdf", "id": "2521242305", "paper": "The Age", "on": "6 October 1984", "page": 5, "firm": "Saulwick", "dates": ["1984-09-23"]},
+  {"file": "Saulwick_SMH_1984-10-06_page-6.pdf", "dir": "Saulwick articles", "saved": "October_6,_1984_(Page_6).pdf", "id": "3389426549", "paper": "The Sydney Morning Herald", "on": "6 October 1984", "page": 6, "firm": "Saulwick", "dates": ["1984-09-23"]},
+  {"file": "Saulwick_Age_1985-09-10_page-5.pdf", "dir": "Saulwick articles", "saved": "September_10,_1985_(Page_5_of_.pdf", "id": "2521282020", "paper": "The Age", "on": "10 September 1985", "page": 5, "firm": "Saulwick", "dates": ["1985-08-31"]},
+  {"file": "Saulwick_SMH_1985-11-04_page-1.pdf", "dir": "Saulwick articles", "saved": "November_4,_1985_(Page_1_of_61.pdf", "id": "2526212802", "paper": "The Sydney Morning Herald", "on": "4 November 1985", "page": 1, "firm": "Saulwick", "dates": ["1985-10-27"]},
+  {"file": "McNair-Anderson_Sun-Herald_1985-11-17_page-22.pdf", "dir": "McNair articles", "saved": "November_17,_1985_(Page_22_of_.pdf", "id": "2526293207", "paper": "The Sun-Herald", "on": "17 November 1985", "page": 22, "firm": "McNair Anderson", "dates": ["1985-11-10"]},
+  {"file": "Saulwick_Age_1986-09-06_page-3.pdf", "dir": "Saulwick articles", "saved": "September_6,_1986_(Page_3_of_1.pdf", "id": "2521396093", "paper": "The Age", "on": "6 September 1986", "page": 3, "firm": "Saulwick", "dates": ["1986-08-31"]},
+  {"file": "AGB-McNair_Age_1992-11-16_page-3.pdf", "dir": "McNair articles", "saved": "November_16,_1992_(Page_3_of_4.pdf", "id": "2521631819", "paper": "The Age", "on": "16 November 1992", "page": 3, "firm": "AGB McNair", "dates": ["1992-11-04"]},
+  {"file": "Saulwick_Age_1994-10-29_page-3.pdf", "dir": "Saulwick articles", "saved": "October_29,_1994_(Page_3_of_26.pdf", "id": "2521974478", "paper": "The Age", "on": "29 October 1994", "page": 3, "firm": "Saulwick", "dates": ["1994-10-26"]}
 ];
 /* firm, the date on file, then what the page prints */
 const FACTS = [
@@ -158,6 +168,14 @@ const FACTS = [
   ["Saulwick", "1981-08-23", { end: "1981-08-23", published: "1981-09-09", evidence: "The Age, 9 September 1981: front page report of the AGE POLL" }],
   ["Saulwick", "1984-11-11", { start: "1984-11-03", end: "1984-11-11", published: "1984-11-16", sample: 2000, evidence: "SMH, 16 November 1984: 2,000 voters, the first two weekends of November" }],
   ["Saulwick", "1984-11-18", { end: "1984-11-18", published: "1984-11-23", evidence: "The Age, 23 November 1984: front page report of the AGE POLL" }],
+  ["Saulwick", "1974-12-08", { start: "1974-12-07", end: "1974-12-08", published: "1974-12-16", evidence: "The Age, 16 December 1974: 2,000 people on the weekend of December 7-8" }],
+  ["Saulwick", "1981-11-22", { end: "1981-11-22", published: "1981-12-09", evidence: "SMH, 9 December 1981: front page summary of the Herald Survey" }],
+  ["Saulwick", "1984-09-23", { start: "1984-09-14", end: "1984-09-23", published: "1984-10-06", sample: 2000, evidence: "The Age, 6 October 1984: 2,000 people, the weekends of 14-16 and 21-23 September" }],
+  ["Saulwick", "1985-08-31", { end: "1985-08-31", published: "1985-09-10", evidence: "The Age, 10 September 1985: the last two weekends of August" }],
+  ["Saulwick", "1985-10-27", { start: "1985-10-19", end: "1985-10-27", published: "1985-11-04", evidence: "SMH, 4 November 1985: the last two weekends of October" }],
+  ["McNair Anderson", "1985-11-10", { start: "1985-11-02", end: "1985-11-10", published: "1985-11-17", evidence: "The Sun-Herald, 17 November 1985: the Gallup Poll, held over the past two weekends" }],
+  ["Saulwick", "1986-08-31", { start: "1986-08-23", end: "1986-08-31", published: "1986-09-06", sample: 2000, evidence: "The Age, 6 September 1986: 2,000 voters, the weekends of 23-24 and 30-31 August" }],
+  ["Saulwick", "1994-10-26", { start: "1994-10-25", end: "1994-10-26", published: "1994-10-29", evidence: "The Age, 29 October 1994: conducted on Tuesday and Wednesday" }],
 ];
 /* a leader-ratings row filed under its publication day, moved to its fieldwork end */
 const LEADERS = [
@@ -184,6 +202,13 @@ const sort = (rows) => rows.sort((a, b) => (a.date < b.date ? -1 : a.date > b.da
     if (csv[f].includes(`\n${date},${who},`)) continue;
     csv[f] += `${date},${who},${role},performance-rating-5pt,${a},${d},${u},all voters,1000,Age Poll (Saulwick),printed,"Rating of performance, 10-11 Nov 1984: ${five}. approve = very good + good, disapprove = poor + very poor, undecided column = fair; not the approve/disapprove question the Morgan and Newspoll rows ask. The Age 17 Nov 1984 p3 (Tim Colebatch, 'Hawke is 4 per cent more popular, says poll'), 'How they rate' table, 1,000 voters",2564092940,https://www.proquest.com/docview/2564092940\n`;
   }
+}
+
+/* The Age, 16 November 1992, quotes that week's Bulletin poll on the preferred prime minister too */
+{
+  const r = D.cycleApproval["1990"].find((a) => a.firm === "AGB McNair" && a.date === "1992-11-04"), f = "data/newspapers-preferred-pm.csv";
+  if (r && r.pmPpm == null) { r.pmPpm = 38; r.oppPpm = 31; log.push("AGB McNair 1992-11-04: preferred PM 38/31"); }
+  if (!csv[f].includes("\n1992-11-04,paul_keating,")) csv[f] += `1992-11-04,paul_keating,john_hewson,38,31,,AGB McNair,historical midrange wave key,"The Age 16 Nov 1992 p3 (Michelle Grattan, 'Polls show Labor in winning position'), quoting that week's Bulletin poll. Preferred PM pair only; no approval or uncommitted figure inferred.",2521631819,https://www.proquest.com/docview/2521631819\n`;
 }
 
 /* links first, by the date on file */

@@ -15750,7 +15750,10 @@
         "sample": 2000,
         "tpp_alp": 44.6,
         "tpp_lnp": 55.4,
-        "tppEra": "1974"
+        "tppEra": "1974",
+        "url": "https://www.proquest.com/docview/2520875709",
+        "dateStart": "1974-12-07",
+        "published": "1974-12-16"
       },
       {
         "date": "1974-12-08",
@@ -20185,7 +20188,9 @@
         "oth": 1.5,
         "tpp_alp": 56.3,
         "tpp_lnp": 43.7,
-        "tppEra": "1980"
+        "tppEra": "1980",
+        "url": "https://www.proquest.com/docview/2526348724",
+        "published": "1981-12-09"
       },
       {
         "date": "1981-12-05",
@@ -21784,7 +21789,17 @@
         "sample": 2000,
         "tpp_alp": 59.5,
         "tpp_lnp": 40.5,
-        "tppEra": "1983"
+        "tppEra": "1983",
+        "url": "https://www.proquest.com/docview/2521242305",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_SMH_1984-10-06_page-6.pdf",
+            "publisher": "The Sydney Morning Herald"
+          }
+        ],
+        "dateStart": "1984-09-14",
+        "published": "1984-10-06"
       },
       {
         "date": "1984-09-30",
@@ -22620,7 +22635,9 @@
         "sample": 2000,
         "tpp_alp": 51.7,
         "tpp_lnp": 48.3,
-        "tppEra": "1984"
+        "tppEra": "1984",
+        "url": "https://www.proquest.com/docview/2521282020",
+        "published": "1985-09-10"
       },
       {
         "date": "1985-09-08",
@@ -22739,7 +22756,10 @@
         "oth": 2,
         "tpp_alp": 52.3,
         "tpp_lnp": 47.7,
-        "tppEra": "1984"
+        "tppEra": "1984",
+        "url": "https://www.proquest.com/docview/2526212802",
+        "dateStart": "1985-10-19",
+        "published": "1985-11-04"
       },
       {
         "date": "1985-11-02",
@@ -22768,7 +22788,10 @@
         "oth": 2,
         "tpp_alp": 52.3,
         "tpp_lnp": 47.7,
-        "tppEra": "1984"
+        "tppEra": "1984",
+        "url": "https://www.proquest.com/docview/2526293207",
+        "dateStart": "1985-11-02",
+        "published": "1985-11-17"
       },
       {
         "date": "1985-11-16",
@@ -23364,7 +23387,10 @@
         "sample": 2000,
         "tpp_alp": 50.2,
         "tpp_lnp": 49.8,
-        "tppEra": "1984"
+        "tppEra": "1984",
+        "url": "https://www.proquest.com/docview/2521396093",
+        "dateStart": "1986-08-23",
+        "published": "1986-09-06"
       },
       {
         "date": "1986-09-03",
@@ -28899,7 +28925,8 @@
         "onp": null,
         "oth": 16,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "url": "https://www.proquest.com/docview/2521631819"
       },
       {
         "date": "1992-11-07",
@@ -31764,7 +31791,10 @@
         "sample": 1000,
         "tpp_lnp": 51,
         "tpp_alp": 49,
-        "sourceNote": "Saulwick Age Poll, 25-26 Oct 1994, Age 29 Oct 1994 p3 (id 123007146): Labor 39, Coalition 42, Democrats 7, Independents 8, Other 4 (text: Democrats up one to 7, independents down two to 8); 2PP 51/49 Coalition. Group table is on p4 (id 123007159)."
+        "sourceNote": "Saulwick Age Poll, 25-26 Oct 1994, Age 29 Oct 1994 p3 (id 123007146): Labor 39, Coalition 42, Democrats 7, Independents 8, Other 4 (text: Democrats up one to 7, independents down two to 8); 2PP 51/49 Coalition. Group table is on p4 (id 123007159).",
+        "url": "https://www.proquest.com/docview/2521974478",
+        "dateStart": "1994-10-25",
+        "published": "1994-10-29"
       },
       {
         "date": "1994-11-05",
@@ -77094,7 +77124,9 @@
         "date": "1992-11-04",
         "firm": "AGB McNair",
         "pmNet": -18,
-        "oppNet": null
+        "oppNet": null,
+        "pmPpm": 38,
+        "oppPpm": 31
       },
       {
         "date": "1992-11-08",
