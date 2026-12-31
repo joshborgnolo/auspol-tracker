@@ -31768,14 +31768,38 @@
     {
       "house": "Quadrant",
       "end": "1993-01-18",
+      "field": "published",
+      "value": "1993-01-18"
+    },
+    {
+      "house": "Quadrant",
+      "end": "1993-01-18",
+      "field": "publisher",
+      "value": "Herald Sun"
+    },
+    {
+      "house": "Quadrant",
+      "end": "1993-02-07",
+      "field": "publisher",
+      "value": "Herald Sun"
+    },
+    {
+      "house": "Quadrant",
+      "end": "1995-11-20",
       "field": "client",
       "value": "Herald Sun"
     },
     {
       "house": "Quadrant",
-      "end": "1993-01-18",
-      "field": "published",
-      "value": "1993-01-18"
+      "end": "1995-12-11",
+      "field": "client",
+      "value": "Herald Sun"
+    },
+    {
+      "house": "Quadrant",
+      "end": "1996-01-27",
+      "field": "client",
+      "value": "Daily Telegraph"
     },
     {
       "house": "Quadrant",
@@ -31818,6 +31842,12 @@
       "end": "1997-10-17",
       "field": "published",
       "value": "1997-10-19"
+    },
+    {
+      "house": "Quadrant",
+      "end": "1997-12-04",
+      "field": "client",
+      "value": "Sunday Telegraph"
     },
     {
       "house": "Quadrant",
@@ -31938,6 +31968,12 @@
       "end": "1998-10-01",
       "field": "client",
       "value": "Courier-Mail"
+    },
+    {
+      "house": "Quadrant",
+      "end": "2001-05-27",
+      "field": "client",
+      "value": "Sunday Telegraph"
     },
     {
       "house": "ReachTEL",

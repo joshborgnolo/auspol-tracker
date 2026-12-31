@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Quadrant articles/Quadrant_SundayTelegraph_2001-05-27_page-4.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/0FD32A53228D98DC",
+  "title": "Howard's Budget alienates middle Australia - Exclusive national poll",
+  "published": "May 27, 2001",
+  "source": "Sunday Telegraph (Sydney, Australia)",
+  "page": "4",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FD32A53228D98DC",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "e5ed178687f335f404cf95cd84f52fb8a60985336d6b21bf7633eca2e9d67f56",
+  "pdfSha256": "e5ed178687f335f404cf95cd84f52fb8a60985336d6b21bf7633eca2e9d67f56",
+  "bodyTextFile": ".build/poll-articles/Quadrant articles/Quadrant_SundayTelegraph_2001-05-27_page-4.txt",
+  "bodyTextSha256": "4947636d2d1a8e96079efd1c3f2e029110266e4933b7fa970fa63d7c0d1d1f12"
+}

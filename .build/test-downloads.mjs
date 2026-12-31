@@ -258,11 +258,11 @@ assert.ok(nearTwin, "a past-cycle poll takes fieldwork and sample from its archi
 const JWS_2010 = rows.filter((r) => r.house === "JWS" && r.end === "2010-08-15");
 assert.deepEqual([...JWS_2010].map((r) => r.sampled_only), ["54 marginal seats", "54 marginal seats"], "JWS's marginal seats, 2010");
 assert.equal(rows.find((r) => r.house === "ANOP" && r.end === "1983-02-28").sampled_only, "the capital cities");
-assert.equal(rows.filter((r) => r.series === "past cycle" && r.sampled_only).length, 31);
+assert.equal(rows.filter((r) => r.series === "past cycle" && r.sampled_only).length, 33);
 
 // pollsters go by the names the polls page gives them (owner's call, 20 Dec 2026)
 const count = (house) => rows.filter((r) => r.house === house).length;
-assert.deepEqual(["Gallup (Roy Morgan)", "Gallup (McNair Anderson)", "McNair Anderson"].map(count), [155, 78, 3], "the papers' Gallup Poll under each firm, and the three McNair polls no report calls Gallup");
+assert.deepEqual(["Gallup (Roy Morgan)", "Gallup (McNair Anderson)", "McNair Anderson"].map(count), [155, 79, 2], "the papers' Gallup Poll under each firm, and the two McNair polls no report calls Gallup");
 assert.ok(!rows.some((r) => ["Gallup", "Morgan", "Morgan Gallup", "APOP Gallup", "Morgan (second series)", "YouGov-Galaxy"].includes(r.house)), "no stored name is left in the file");
 assert.ok(rows.filter((r) => r.house.startsWith("Gallup (")).every((r) => (r.end < "1973-07-01") === (r.house === "Gallup (Roy Morgan)")), "Gallup changes hands on 1 July 1973");
 assert.equal(rows.find((r) => r.end === "1973-06-15").house, "Roy Morgan", "The Bulletin's first Morgan Gallup Poll is Roy Morgan's");

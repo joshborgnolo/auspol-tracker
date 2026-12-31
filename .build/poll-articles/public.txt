@@ -1746,3 +1746,13 @@ McNair-Anderson_Sun-Herald_1975-06-15_page-2.pdf  # beside its own address: the 
 McNair-Anderson_Sun-Herald_1975-07-20_page-2.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
 McNair-Anderson_Sun-Herald_1978-10-22_page-24.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
 McNair-Anderson_Sun-Herald_1980-07-20_page-5.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
+Quadrant_AAP_1995-08-28_page-none.pdf  # a report of Quadrant's polls, published by the owner's request of 30 December 2026
+Quadrant_AAP_1995-11-19_page-none.pdf  # a report of Quadrant's polls, published by the owner's request of 30 December 2026
+Quadrant_AAP_1995-12-10_page-none.pdf  # a report of Quadrant's polls, published by the owner's request of 30 December 2026
+Quadrant_SMH_1997-12-08_page-14.pdf  # a report of Quadrant's polls, published by the owner's request of 30 December 2026
+Quadrant_AAP_1997-12-07_page-none.pdf  # a report of Quadrant's polls, published by the owner's request of 30 December 2026
+Quadrant_SMH_1996-02-03_page-13.pdf  # a report of Quadrant's polls, published by the owner's request of 30 December 2026
+Quadrant_AFR_1993-02-01_page-5.pdf  # a report of Quadrant's polls, published by the owner's request of 30 December 2026
+Quadrant_AAP_2001-05-26_page-none.pdf  # a report of Quadrant's polls, published by the owner's request of 30 December 2026
+Quadrant_SundayTelegraph_2001-05-27_page-4.pdf  # a report of Quadrant's polls, published by the owner's request of 30 December 2026
+Quadrant_AFR_1993-02-19_page-19.pdf  # a report of Quadrant's polls, published by the owner's request of 30 December 2026

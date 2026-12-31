@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Quadrant articles/Quadrant_SMH_1996-02-03_page-13.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCA5876E3014D8",
+  "title": "First polls are glum reading for Labor - ELECTION '96",
+  "published": "February 3, 1996",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "13",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCA5876E3014D8",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "5ce62d5a707b5f3ade7911147c7fe66e1e45f7e2ce1dac7d390cd0f0ec92fd6e",
+  "pdfSha256": "5ce62d5a707b5f3ade7911147c7fe66e1e45f7e2ce1dac7d390cd0f0ec92fd6e",
+  "bodyTextFile": ".build/poll-articles/Quadrant articles/Quadrant_SMH_1996-02-03_page-13.txt",
+  "bodyTextSha256": "fa2e12bb78793c5f9c15eb63ab2e145d0650f3824addb0536a5c968cae8b132c"
+}

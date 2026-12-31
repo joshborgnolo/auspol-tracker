@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Quadrant articles/Quadrant_AAP_1995-12-10_page-none.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/18300E51781C26A8",
+  "title": "VIC: POLLS SHOW GOOD COALITION LEAD, BUT KEATING P",
+  "published": "December 10, 1995",
+  "source": "Australian Associated Press (Australia)",
+  "page": null,
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F18300E51781C26A8",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "cbdd1739bcbbfe31fd8790dcab397902db7bf2f6cc4919f3b5c58d560983d6f8",
+  "pdfSha256": "cbdd1739bcbbfe31fd8790dcab397902db7bf2f6cc4919f3b5c58d560983d6f8",
+  "bodyTextFile": ".build/poll-articles/Quadrant articles/Quadrant_AAP_1995-12-10_page-none.txt",
+  "bodyTextSha256": "812cd18733d08668562dbe4ee543a8219998926743e0305c76c8421b9bc70082"
+}

@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Quadrant articles/Quadrant_AFR_1993-02-19_page-19.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/18BD508719959368",
+  "title": "HOLES IN THE EARLY POLLS - ASSESSING VOTER INTENTIONS",
+  "published": "February 19, 1993",
+  "source": "Australian Financial Review, The (Australia)",
+  "page": "19",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F18BD508719959368",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "e95951435f7104b78e3d106b8a66abf0bf937802009cb5eb0735db234f99bf72",
+  "pdfSha256": "e95951435f7104b78e3d106b8a66abf0bf937802009cb5eb0735db234f99bf72",
+  "bodyTextFile": ".build/poll-articles/Quadrant articles/Quadrant_AFR_1993-02-19_page-19.txt",
+  "bodyTextSha256": "2f10bedbce09f747721f8f4a78ac6d6c3fc31f9996367afc04fbbaa1f3ba5c36"
+}

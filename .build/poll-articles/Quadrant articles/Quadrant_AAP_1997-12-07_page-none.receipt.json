@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Quadrant articles/Quadrant_AAP_1997-12-07_page-none.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/182FAB4FF01DB408",
+  "title": "FED: POLITICIANS PLAY DOWN OPINION POLLS",
+  "published": "December 7, 1997",
+  "source": "Australian Associated Press (Australia)",
+  "page": null,
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F182FAB4FF01DB408",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "1d775b23a1b706f6bfb755d4da07e47a14d064f795486c02f85a14438428e133",
+  "pdfSha256": "1d775b23a1b706f6bfb755d4da07e47a14d064f795486c02f85a14438428e133",
+  "bodyTextFile": ".build/poll-articles/Quadrant articles/Quadrant_AAP_1997-12-07_page-none.txt",
+  "bodyTextSha256": "7dfe28e47f9c050d3e503ac9e46f66f7208bec3ff88b8fb47993319499fc49e9"
+}

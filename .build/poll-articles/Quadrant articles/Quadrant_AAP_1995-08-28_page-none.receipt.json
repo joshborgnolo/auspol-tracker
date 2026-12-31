@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Quadrant articles/Quadrant_AAP_1995-08-28_page-none.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/182FD2326FD83EC8",
+  "title": "VIC: QUADRANT POLL GIVES COALITION COMMANDING LEAD",
+  "published": "August 28, 1995",
+  "source": "Australian Associated Press (Australia)",
+  "page": null,
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F182FD2326FD83EC8",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "2b6267fddc6688503219c78cb09c4f78c6843414f05aee62d876807ad1c7ccde",
+  "pdfSha256": "2b6267fddc6688503219c78cb09c4f78c6843414f05aee62d876807ad1c7ccde",
+  "bodyTextFile": ".build/poll-articles/Quadrant articles/Quadrant_AAP_1995-08-28_page-none.txt",
+  "bodyTextSha256": "07a2f8f9b173d389b1137a99692b75ca2594f5e0d2c1125e00a23ce5b7f6a0fc"
+}

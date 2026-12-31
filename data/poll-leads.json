@@ -1233,6 +1233,16 @@
       "source": "https://news.google.com/newspapers?id=HPljAAAAIBAJ&sjid=BeUDAAAAIBAJ&pg=544,3924040",
       "why": "It asked how people would vote for the Senate, not the House",
       "status": "settled: not listed as House voting intention"
+    },
+    {
+      "year": 1996,
+      "house": "Quadrant, 1995",
+      "fieldwork": "24-27 August and October 1995",
+      "published": "1995-08-29",
+      "seen": "August: 2PP Coalition 53, Labor 47, 1,219 people in five mainland capitals; no first preferences printed. October: only the changes to November (Labor up one to 45, Coalition down one to 44, 2PP unchanged at 51/49). July: Howard approval 52, Keating 36.",
+      "source": "https://auspoltracker.com/poll-articles/Quadrant_AAP_1995-08-28_page-none.pdf",
+      "why": "The Herald Sun ran the poll about monthly in 1995, and the reports read give no first preferences for August and no report of October's or July's",
+      "status": "open: the Herald Sun's own pages are not in NewsBank for 1995"
     }
   ]
 }

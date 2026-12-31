@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Quadrant articles/Quadrant_AFR_1993-02-01_page-5.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/18BD508AC0450FB0",
+  "title": "LATEST POLL PUTS ALP AHEAD -BUT RESULTS ARE MIXED",
+  "published": "February 1, 1993",
+  "source": "Australian Financial Review, The (Australia)",
+  "page": "5",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F18BD508AC0450FB0",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "b2a0b4a3b9d0e9de4a006898331821f8617c706b2665eb682fb16ddb0b500b90",
+  "pdfSha256": "b2a0b4a3b9d0e9de4a006898331821f8617c706b2665eb682fb16ddb0b500b90",
+  "bodyTextFile": ".build/poll-articles/Quadrant articles/Quadrant_AFR_1993-02-01_page-5.txt",
+  "bodyTextSha256": "ff46aeb15c2acf1b1ad0b5e9656b6f392c66d7ec6859302a5ece347254a5a3a2"
+}

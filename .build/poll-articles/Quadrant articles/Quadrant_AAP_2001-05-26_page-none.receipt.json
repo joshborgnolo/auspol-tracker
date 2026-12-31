@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Quadrant articles/Quadrant_AAP_2001-05-26_page-none.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/182E7B5003246D98",
+  "title": "Fed: Beazley surges over Howard in latest poll: re",
+  "published": "May 26, 2001",
+  "source": "Australian Associated Press (Australia)",
+  "page": null,
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F182E7B5003246D98",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "162385ec7d1e4bf058cb74788aec5c4a42358081ea8a7cddcf11a8bac4a9965e",
+  "pdfSha256": "162385ec7d1e4bf058cb74788aec5c4a42358081ea8a7cddcf11a8bac4a9965e",
+  "bodyTextFile": ".build/poll-articles/Quadrant articles/Quadrant_AAP_2001-05-26_page-none.txt",
+  "bodyTextSha256": "323e61a9e2bf7f7ec36302164f7754028eb7507f80de112f0155d90b745d670a"
+}

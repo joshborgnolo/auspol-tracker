@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Quadrant articles/Quadrant_SMH_1997-12-08_page-14.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BC9F74C1C0BEE8",
+  "title": "Govt's mid- term blues",
+  "published": "December 8, 1997",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "page": "14",
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC9F74C1C0BEE8",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "598674a43b3dfe65e11c1c20b6a40494643460fc7d7a8ad3313cc1aec7300c74",
+  "pdfSha256": "598674a43b3dfe65e11c1c20b6a40494643460fc7d7a8ad3313cc1aec7300c74",
+  "bodyTextFile": ".build/poll-articles/Quadrant articles/Quadrant_SMH_1997-12-08_page-14.txt",
+  "bodyTextSha256": "c79847e214b739aa8f2621de1f48d2d3b75968b94bb6b15fec8d2cda1d71584d"
+}

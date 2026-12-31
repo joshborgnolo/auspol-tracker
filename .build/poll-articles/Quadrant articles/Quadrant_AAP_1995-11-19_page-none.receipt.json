@@ -1,0 +1,16 @@
+{
+  "pdf": ".build/poll-articles/Quadrant articles/Quadrant_AAP_1995-11-19_page-none.pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/182FF89DCFD28598",
+  "title": "VIC: GOVERNMENT REGAINS LEAD OVER OPPOSITION, POLL",
+  "published": "November 19, 1995",
+  "source": "Australian Associated Press (Australia)",
+  "page": null,
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F182FF89DCFD28598",
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "captureSha256": "8c2dce8ed67ecf38c0cb44a0db4bd9d5522e7affb13668aa419a1ba77e839357",
+  "pdfSha256": "8c2dce8ed67ecf38c0cb44a0db4bd9d5522e7affb13668aa419a1ba77e839357",
+  "bodyTextFile": ".build/poll-articles/Quadrant articles/Quadrant_AAP_1995-11-19_page-none.txt",
+  "bodyTextSha256": "779aa1963678aaed379faaff2af4bab563c6ddca320f3a46b793c8d7c2f1cf92"
+}
