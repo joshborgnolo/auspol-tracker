@@ -19043,9 +19043,20 @@
             "label": "Self-hosted article PDF",
             "url": "https://auspoltracker.com/poll-articles/Saulwick_SMH_1979-05-11_page-2.pdf",
             "publisher": "The Sydney Morning Herald"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_Age_1979-05-11_page-1.pdf",
+            "publisher": "The Age"
+          },
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Saulwick_SMH_1979-05-11_page-1.pdf",
+            "publisher": "The Sydney Morning Herald"
           }
         ],
-        "published": "1979-05-11"
+        "published": "1979-05-11",
+        "dateStart": "1979-04-21"
       },
       {
         "date": "1979-04-28",

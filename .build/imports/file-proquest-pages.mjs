@@ -132,7 +132,9 @@ const PAGES = [
   {"file": "McNair-Anderson_Age_1984-11-29_page-15.pdf", "dir": "McNair articles", "saved": "November_29,_1984_(Page_15_of_.pdf", "id": "2564093522", "paper": "The Age", "on": "29 November 1984", "page": 15, "firm": "McNair Anderson", "dates": ["1984-11-25"]},
   {"file": "Saulwick_Age_1979-05-11_page-4.pdf", "dir": "Saulwick articles", "saved": "May_11,_1979_(Page_4_of_39).pdf", "id": "2520843318", "paper": "The Age", "on": "11 May 1979", "page": 4, "firm": "Saulwick", "dates": ["1979-04-22"]},
   {"file": "Saulwick_SMH_1979-05-11_page-2.pdf", "dir": "Saulwick articles", "saved": "May_11,_1979_(Page_2_of_26).pdf", "id": "2525665667", "paper": "The Sydney Morning Herald", "on": "11 May 1979", "page": 2, "firm": "Saulwick", "dates": ["1979-04-22"]},
-  {"file": "Saulwick_SMH_1986-03-10_page-5.pdf", "dir": "Saulwick articles", "saved": "March_10,_1986_(Page_5_of_73).pdf", "id": "2526839335", "paper": "The Sydney Morning Herald", "on": "10 March 1986", "page": 5, "firm": "Saulwick", "dates": ["1986-03-02"]}
+  {"file": "Saulwick_SMH_1986-03-10_page-5.pdf", "dir": "Saulwick articles", "saved": "March_10,_1986_(Page_5_of_73).pdf", "id": "2526839335", "paper": "The Sydney Morning Herald", "on": "10 March 1986", "page": 5, "firm": "Saulwick", "dates": ["1986-03-02"]},
+  {"file": "Saulwick_Age_1979-05-11_page-1.pdf", "dir": "Saulwick articles", "saved": "May_11,_1979_(Page_1_of_39).pdf", "id": "2520843180", "paper": "The Age", "on": "11 May 1979", "page": 1, "firm": "Saulwick", "dates": ["1979-04-22"]},
+  {"file": "Saulwick_SMH_1979-05-11_page-1.pdf", "dir": "Saulwick articles", "saved": "May_11,_1979_(Page_1_of_26).pdf", "id": "2525665656", "paper": "The Sydney Morning Herald", "on": "11 May 1979", "page": 1, "firm": "Saulwick", "dates": ["1979-04-22"]}
 ];
 /* firm, the date on file, then what the page prints */
 const FACTS = [
@@ -202,7 +204,7 @@ const FACTS = [
   ["Saulwick", "1986-02-28", { start: "1986-02-22", end: "1986-03-02", published: "1986-03-10", sample: 2000, evidence: "SMH, 12 March 1986: the last weekend of February and the first weekend of March" }],
   ["McNair Anderson", "1977-12-04", { end: "1977-12-04", published: "1977-12-09", evidence: "SMH, 12 December 1977: the Gallup Poll published in The Sun on Friday" }],
   ["McNair Anderson", "1984-11-25", { end: "1984-11-25", published: "1984-11-28", evidence: "The Age, 29 November 1984: three polls published yesterday, the Melbourne Sun Gallup among them" }],
-  ["Saulwick", "1979-04-22", { end: "1979-04-22", published: "1979-05-11", sample: 2000, evidence: "The Age and SMH, 11 May 1979: the April Age Poll and Herald Survey, 2,000 people" }],
+  ["Saulwick", "1979-04-22", { start: "1979-04-21", end: "1979-04-22", published: "1979-05-11", sample: 2000, evidence: "The Age and SMH, 11 May 1979, page 1: 2,000 people, the weekend of April 21-22" }],
 ];
 /* a leader-ratings row filed under its publication day, moved to its fieldwork end */
 const LEADERS = [
