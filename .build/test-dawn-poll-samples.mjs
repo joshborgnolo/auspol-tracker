@@ -85,7 +85,7 @@ const renderRow = template.slice(start, end).replace(/^function rowMarkup/, "row
     ORDER: [], FOLD_NAME: {}, esc: String,
   });
   assert.equal(electionNote.castShort, "5.6%, from a turnout of 90.7%", "the compact election note gives the share, then turnout");
-  assert.equal(electionNote.castText, "5.6%, from a turnout of 90.7%", "the phone election note uses the same wording");
+  assert.equal(electionNote.castText, "5.6% informal, from a turnout of 90.7%", "the phone election note retains the word informal");
 }
 const D = JSON.parse(fs.readFileSync(path.join(ROOT, ".build/newtracker/assets/dawn-polls.json"), "utf8"));
 const byKey = Object.fromEntries(D.polls.map((p) => [p.k, p]));
@@ -167,7 +167,7 @@ try {
     short: el.querySelector(".basis-short").textContent.trim(), long: el.querySelector(".basis-long").textContent.trim(),
     shortDisplay: getComputedStyle(el.querySelector(".basis-short")).display, longDisplay: getComputedStyle(el.querySelector(".basis-long")).display,
   }));
-  assert.deepEqual(desktopElectionNote, { short: "5.6%, from a turnout of 90.7%", long: "5.6%, from a turnout of 90.7%", shortDisplay: "block", longDisplay: "none" }, "the rendered desktop row gives the informal share, then turnout");
+  assert.deepEqual(desktopElectionNote, { short: "5.6%, from a turnout of 90.7%", long: "5.6% informal, from a turnout of 90.7%", shortDisplay: "block", longDisplay: "none" }, "the desktop omits informal from its note while the phone wording retains it");
   assert.equal(await page.$eval(".ref-ledger .headings th:nth-child(3)", (el) => el.textContent), "Voting population", "the desktop election cell is Voting population, not Sample");
   assert.equal(await page.$eval(".ref-ledger .ref-row td.sample", (el) => el.textContent.trim()), "16,409,748", "the desktop row prints the exact votes cast");
   await page.setViewport({ width: 320, height: 900 });

@@ -2002,8 +2002,8 @@ function refTable(e,labels,colCount,colgroup,key=CYCLE){
     colCount=3+labels.length;
     colgroup=`<colgroup><col class="poll-col"><col class="date-col"><col class="sample-col">${labels.map((_,i)=>i===labels.length-1?'<col class="und-col">':'<col>').join('')}</colgroup>`;
     /* Each figure is left off where the record has none; a further sentence follows a full stop and none ends the note, as the poll rows' notes end */
-    const castText=[e.informal!=null?e.informal.toFixed(1)+'%':'',e.turnout!=null?'from a turnout of '+e.turnout.toFixed(1)+'%':''].filter(Boolean).join(', '),
-      castShort=castText,
+    const castText=[e.informal!=null?e.informal.toFixed(1)+'% informal':'',e.turnout!=null?'from a turnout of '+e.turnout.toFixed(1)+'%':''].filter(Boolean).join(', '),
+      castShort=[e.informal!=null?e.informal.toFixed(1)+'%':'',e.turnout!=null?'from a turnout of '+e.turnout.toFixed(1)+'%':''].filter(Boolean).join(', '),
       fold=castText?' <span class="ref-cast">'+esc(castText)+'</span>':'',
       shortFold=castShort?' <span class="ref-cast">'+esc(castShort)+'</span>':'';
     cells=parties.map(k=>{

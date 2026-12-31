@@ -436,7 +436,7 @@ try {
   await dawnCycle("2013", "primary");
   const electionBasis = await page.$$eval(".ref-ledger .basis > .readout > span", (spans) => spans.map((span) => ({ text: span.textContent, visible: getComputedStyle(span).display !== "none" })));
   assert.equal(electionBasis.filter((span) => span.visible).length, 1, "one election basis label is visible at phone width");
-  assert.match(electionBasis.find((span) => span.visible).text, /^\d+\.\d%, from a turnout of /, "the phone-visible election basis gives the informal share and turnout, without undecided wording");
+  assert.match(electionBasis.find((span) => span.visible).text, /^\d+\.\d% informal, from a turnout of /, "the phone-visible election basis names the informal share and turnout, not undecided voters");
   await page.setViewport({ width: 800, height: 600 });
   assert.match(await page.$eval("tr.poll td.sample", (e) => e.textContent), /2,501eff\. 1,811/);
   await dawnCycle("2013", "twopp");
