@@ -64,6 +64,142 @@
    "value": "Melbourne Sun",
    "source": "data/polls.json cyclePollBases 1987|McNair Anderson",
    "note": "SMH, 6 Jul 1987, p13, as noted with the poll."
+  },
+  {
+   "house": "Spectrum",
+   "end": "1987-03-22",
+   "field": "client",
+   "value": "SMH",
+   "source": "https://auspoltracker.com/poll-articles/Spectrum_SMH_1987-03-28_page-2.pdf",
+   "quote": "This Herald Survey was conducted by Spectrum Research"
+  },
+  {
+   "house": "Spectrum",
+   "end": "1984-11-04",
+   "field": "publisher",
+   "value": "The Australian",
+   "source": "The Canberra Times, 9 November 1984, page 2",
+   "quote": "Spectrum's poll in The Australian of 7 November"
+  },
+  {
+   "house": "Spectrum",
+   "end": "1984-11-11",
+   "field": "publisher",
+   "value": "The Australian",
+   "source": "https://auspoltracker.com/poll-articles/Spectrum_Age_1984-11-15_page-1.pdf",
+   "quote": "A Spectrum poll in the 'Australian' taken last weekend"
+  },
+  {
+   "house": "Spectrum",
+   "end": "1984-11-18",
+   "field": "publisher",
+   "value": "The Australian",
+   "source": "https://auspoltracker.com/poll-articles/Spectrum_Age_1984-11-21_page-1.pdf",
+   "quote": "the Spectrum poll, published in Tuesday's 'Australian'"
+  },
+  {
+   "house": "Quadrant",
+   "end": "1991-12-21",
+   "field": "publisher",
+   "value": "Sunday Mail",
+   "source": "https://trove.nla.gov.au/newspaper/article/122399448",
+   "quote": "The Quadrant Research Services poll published in the Brisbane Sunday Mail"
+  },
+  {
+   "house": "Quadrant",
+   "end": "1996-01-27",
+   "field": "publisher",
+   "value": "Herald Sun",
+   "source": "https://auspoltracker.com/poll-articles/Quadrant_AAP_1996-01-28_page-none.pdf",
+   "quote": "a Quadrant poll published in the Herald Sun newspaper today"
+  },
+  {
+   "house": "Quadrant",
+   "end": "1998-10-01",
+   "field": "client",
+   "value": "Courier-Mail",
+   "source": "https://auspoltracker.com/poll-articles/Quadrant_CourierMail_1998-10-01_page-1.pdf",
+   "quote": "The Quadrant poll, exclusive to The Courier-Mail"
+  },
+  {
+   "house": "Morgan",
+   "end": "1998-07-26",
+   "field": "publisher",
+   "value": "Bloomberg",
+   "source": "https://web.archive.org/web/2000id_/http://www.roymorgan.com:80/polls/1998/3110/index.html",
+   "quote": "Released To All Media and On THE BLOOMBERG Service, July 31, 1998"
+  },
+  {
+   "house": "Morgan",
+   "end": "1998-08-16",
+   "field": "publisher",
+   "value": "AFR",
+   "source": "https://web.archive.org/web/2000id_/http://www.roymorgan.com:80/polls/1998/3114/index.html",
+   "quote": "Released By The Australian Financial Review and On THE BLOOMBERG Service, August 21, 1998"
+  },
+  {
+   "house": "Morgan",
+   "end": "1998-09-06",
+   "field": "publisher",
+   "value": "Bloomberg",
+   "source": "https://web.archive.org/web/2000id_/http://www.roymorgan.com:80/polls/1998/3122/index.html",
+   "quote": "Released To All Media And On THE BLOOMBERG Service, September 11, 1998"
+  },
+  {
+   "house": "Morgan",
+   "end": "1998-09-13",
+   "field": "publisher",
+   "value": "Bloomberg",
+   "source": "https://web.archive.org/web/2000id_/http://www.roymorgan.com:80/polls/1998/3125/index.html",
+   "quote": "Released To All Media And On THE BLOOMBERG Service, September 18, 1998"
+  },
+  {
+   "house": "Lonergan",
+   "end": "2013-08-17",
+   "field": "client",
+   "value": "The Guardian",
+   "source": "https://www.theguardian.com/world/2013/aug/19/guardian-lonergan-poll-gives-slight-hope-to-labor",
+   "quote": "The Guardian Lonergan poll"
+  },
+  {
+   "house": "uComms",
+   "end": "2019-02-27",
+   "field": "client",
+   "value": "Greenpeace",
+   "source": "https://www.pollbludger.net/2019/03/07/bludgertrack-53-2-47-8-labor-still/",
+   "quote": "conducted by uComms/ReachTEL for Greenpeace"
+  },
+  {
+   "house": "Galaxy",
+   "end": "2019-03-28",
+   "field": "client",
+   "value": "News Corp",
+   "source": "https://insidestory.org.au/who-controls-opinion-polling-in-australia/",
+   "quote": "Since 2013, all News Ltd's metropolitan mastheads have used (YouGov) Galaxy; The Conversation's poll wrap calls it a poll for the News Ltd tabloids"
+  },
+  {
+   "house": "YouGov Galaxy Exit",
+   "end": "2019-05-18",
+   "field": "client",
+   "value": "Nine News",
+   "source": "https://www.pedestrian.tv/news/2019-federal-election-exit-poll/",
+   "quote": "Nine's exit poll"
+  },
+  {
+   "house": "Wolf & Smith",
+   "end": "2024-08-29",
+   "field": "publisher",
+   "value": "Daily Telegraph",
+   "source": "https://www.dailytelegraph.com.au/news/national/federal-election/labor-vote-crashing-shock-poll-result-for-anthony-albanese/news-story/a9a5e79547dd6f4238be0d30c6ca76b3",
+   "quote": "Reported 8 September 2024; whether it had a client isn't stated"
+  },
+  {
+   "house": "Spectre Strategy",
+   "end": "2025-04-28",
+   "field": "client",
+   "value": "—",
+   "source": "https://www.spectrestrategy.com/blog-3-1/auselectionvoteforecast",
+   "quote": "Released on Spectre's own site by its managing director; names no client"
   }
  ],
  "conflicts": [],

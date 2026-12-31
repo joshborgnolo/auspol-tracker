@@ -197,7 +197,7 @@ assert.equal(agb.f, "17–22 Apr");
 assert.equal(agb.c, "The Bulletin", "AGB McNair's documented client is retained without a modern/default publisher fallback");
 const nielsen = primaries.find((p) => p.h === "ACNielsen");
 assert.equal(nielsen?.c, "SMH/Age", "the documented period-specific Fairfax client is retained");
-const unsupported = primaries.find((p) => p.h === "ANOP" && p.d === "1974-05-05");
+const unsupported = primaries.find((p) => p.h === "ANOP" && p.d === "1975-12-11");
 assert.equal(unsupported?.c ?? null, null, "a citation venue alone cannot become a default client");
 
 const noFieldEnd = Object.entries(meta.CYC_FINAL_META).flatMap(([src, firms]) => Object.entries(firms).map(([firm, facts]) => ({ src, firm, ...facts })))

@@ -1461,7 +1461,7 @@
     "Newspoll",
     "Newspoll-YouGov"
    ],
-   "from": "1987-01-01",
+   "from": "1985-01-01",
    "to": "2025-05-31",
    "value": "The Australian",
    "source": "Goot, 'Who controls opinion polling in Australia?', Inside Story, 2019 (News set Newspoll up, and The Australian published it); the APC statements for the polls since July 2025 name The Australian as the client",
@@ -1469,12 +1469,92 @@
   },
   {
    "houses": [
+    "Spectrum"
+   ],
+   "from": "1983-02-01",
+   "to": "1983-03-05",
+   "value": "The Australian",
+   "source": "The Sydney Morning Herald, 12 February 1983, page 2: \"The Australian's Spectrum poll\". The 1984 reports say only that The Australian published Spectrum's polls, so those have no client here",
+   "field": "client"
+  },
+  {
+   "houses": [
+    "ANOP"
+   ],
+   "from": "1971-01-01",
+   "to": "1974-12-31",
+   "value": "The Australian",
+   "source": "Goot, 'Who controls opinion polling in Australia?', Inside Story, 2019: News Limited set ANOP up, it polled for The Australian from 1971 to 1974, and the tie ended by the close of 1974 (https://insidestory.org.au/who-controls-opinion-polling-in-australia/)",
+   "field": "client"
+  },
+  {
+   "houses": [
+    "Morgan"
+   ],
+   "from": "1941-09-01",
+   "to": "1945-12-31",
+   "value": "Herald and Weekly Times group",
+   "source": "Goot, Inside Story, 2019: Roy Morgan's Australian Public Opinion Polls was owned by a group of newspapers from its start in 1941 (https://insidestory.org.au/who-controls-opinion-polling-in-australia/); https://adb.anu.edu.au/biography/morgan-roy-edward-15763/text26951",
+   "field": "client"
+  },
+  {
+   "houses": [
+    "Galaxy"
+   ],
+   "from": "2004-07-01",
+   "to": "2004-08-10",
+   "value": "Daily Telegraph",
+   "source": "https://www.pollbludger.net/2004/08/11/a-galaxy-far-far-away/",
+   "field": "client"
+  },
+  {
+   "houses": [
+    "Saulwick"
+   ],
+   "from": "1971-01-01",
+   "to": "1971-04-30",
+   "value": "The Age",
+   "source": "The Age, 12 April 1971, page 6: the Age Poll, by ASRB with the University of Melbourne. No other paper is known to have run this poll",
+   "field": "client"
+  },
+  {
+   "houses": [
+    "Saulwick"
+   ],
+   "from": "1971-05-01",
+   "to": "1972-08-31",
+   "value": "SMH/Age",
+   "source": "Each paper says the ASRB poll is conducted for it: The Age, 12 June 1971, page 2, and 1 July 1972, page 5; The Sydney Morning Herald, 12 June 1971, page 2, and 11 March 1972, page 7",
+   "field": "client"
+  },
+  {
+   "houses": [
+    "Saulwick"
+   ],
+   "from": "1972-09-01",
+   "to": "1974-07-31",
+   "value": "SMH/Age/Canberra Times",
+   "source": "The Canberra Times: \"commissioned by the Age, the Sydney Morning Herald, and The Canberra Times\", 4 November 1972 (https://trove.nla.gov.au/newspaper/article/110618796); \"conducted for\" the same three to 20 July 1974 (https://trove.nla.gov.au/newspaper/article/110720227)",
+   "field": "client"
+  },
+  {
+   "houses": [
+    "Saulwick"
+   ],
+   "from": "1974-08-01",
+   "to": "1976-12-31",
+   "value": "SMH/Age",
+   "source": "The Sydney Morning Herald, 19 October 1974, page 1: \"conducted for The Sydney Morning Herald and The Age\"; The Age, 9 December 1975, page 5, and The Sydney Morning Herald, 2 October 1976, page 5",
+   "field": "client"
+  },
+  {
+   "houses": [
     "Saulwick"
    ],
    "from": "1977-01-01",
-   "to": "1993-12-31",
+   "to": "1994-12-31",
    "value": "SMH/Age",
-   "source": "The Age and Sydney Morning Herald reports cited in data/final-poll-links.json",
+   "source": "The Age and Sydney Morning Herald reports cited in data/final-poll-links.json; the arrangement ended in 1994 (https://insidestory.org.au/who-controls-opinion-polling-in-australia/)",
    "field": "client"
   },
   {
