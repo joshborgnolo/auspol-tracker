@@ -314,9 +314,20 @@ if (!JUR && PRIMM && TPM) {
       return effPool.some((o) => o.pollster === q.pollster && o.released < q.released && Date.parse(o.released) >= Date.parse(q.released) - 90 * 86400000
         && (typeof o.undIn === "number" || typeof o.undecidedLeaner === "number" || typeof o.undecided === "number"));
     };
+    const pooledUnd = (q) => {
+      if (q.pollster !== "Newspoll (pooled)" || q.mid == null || !q.sample) return null;
+      const start = new Date(2 * q.mid - Date.parse(q.released)).toISOString().slice(0, 10);
+      const cons = D.polls.filter((p) => p.pollster === "Newspoll" && p.date >= start && p.date <= q.released);
+      const n = cons.reduce((sum, p) => sum + (p.sample || 0), 0);
+      if (!cons.length || n !== q.sample || cons.some((p) => p.sample == null || p.undecidedLeaner == null)) return null;
+      const v = cons.reduce((sum, p) => sum + p.sample * p.undecidedLeaner, 0) / n;
+      return { v, or: [Math.round(v - 0.5), Math.round(v + 0.5)], inferred: true, label: "excluded" };
+    };
     const undCell = (q) => {
       const base = baseOf(q, "primary");
       if (base === "F") return { v: 0, label: "not allowed" };
+      const inferred = pooledUnd(q);
+      if (inferred) return inferred;
       const v = typeof q.undIn === "number" ? q.undIn : q.undecidedLeaner != null ? q.undecidedLeaner : q.undecidedBasis === "soft" ? null : q.undecided;
       if (v == null) return undPending(q) ? { label: "TBC" } : ["DemosAU (MRP)", "Newspoll (pooled)"].includes(q.pollster) && base === "D+L" ? { v: null, label: "excluded" } : null;
       const inc = base === "A" || typeof q.undIn === "number";

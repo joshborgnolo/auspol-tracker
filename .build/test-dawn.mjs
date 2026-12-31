@@ -1221,7 +1221,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   new vm.Script(pollScript[1]);
   ok(ph.includes("primary:'Voting intention (%)'") && ph.includes("const measure=showingConsideration?'Voting consideration (%)':F==='demographics'?'Demographic gaps':F==='issues'?issueTitle:facetTitle[F]"), "the primary facet names voting intention and voting consideration beside the independent issue measures");
   ok(ph.includes("$('#method-key').innerHTML=showingConsideration?'Share of voters who say that they <em>would consider</em> supporting each party':F==='primary'?'Share of lower-house first preferences were an election held now'+(CYCLE==='current'||CYCLE==='all'?'':', and the eventual election result'):"), "the primary subtitles distinguish first preferences with an italic would-consider phrase; a past term adds its election result (owner, 20 Dec 2026)");
-  const undecidedFor = vm.runInNewContext(ph.slice(ph.indexOf("function undecided(p){"), ph.indexOf("function resultCells(p")) + ";undecided", { num: String });
+  const undecidedFor = vm.runInNewContext(ph.slice(ph.indexOf("function undecidedShare(p){"), ph.indexOf("function resultCells(p")) + ";undecided", { num: String });
   eq(undecidedFor({ h: "Resolve", b: "F", u: { v: 0, label: "not allowed" } }), "0%, forced choice", "Resolve shows its forced-choice zero");
   eq(undecidedFor({ h: "Resolve (pooled)", b: "F", u: { v: 0, label: "not allowed" } }), "0%, forced choice", "Resolve's quarterly subseries shows its forced-choice zero");
   eq(undecidedFor({ h: "Another house", b: "F", u: { v: 0, label: "not allowed" } }), "Forced choice", "the Resolve wording change does not leak to other houses");
@@ -1231,9 +1231,14 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   eq(undecidedFor({ u: { v: null, label: "excluded" } }), "Share unreported, excluded", "a known basis whose share is unreported uses a comma");
   eq(undecidedFor({ u: { v: 5, label: "included" } }), "5%, included", "a known included share takes a comma before its basis");
   eq(undecidedFor({ u: { v: 6.5, label: "excluded" } }), "6.5%, excluded", "a known excluded share takes a comma before its basis");
-  ok(ph.includes("esc(undecided(p)).replace('%','%'+_ci)"), "the undecided interval goes after the share and before its comma");
+  const undIntervalFor = vm.runInNewContext(ph.slice(ph.indexOf("function undecidedShare(p){"), ph.indexOf("function resultCells(p")) + ";undecidedWithInterval", { num: String });
+  const inferredFixture = { b: "D+L", u: { v: 4.7462260301917585, or: [4, 5], inferred: true, label: "excluded" } };
+  eq(undecidedFor(inferredFixture), "4% or 5% (inferred), excluded", "an inferred whole-share range names both possible published figures");
+  eq(undIntervalFor(inferredFixture, "3.9–5.7"), "4% or 5% (3.9–5.7%), excluded", "the interval replaces the compact label's inference note, after both possible figures");
+  eq(undIntervalFor(inferredFixture, "3.9–5.7", true), "4% or 5% undecided (3.9–5.7%), excluded after leaner", "the phone label takes the same interval form");
+  ok(ph.includes("html.replace(' ('+range+'%)',' <em>('+range+'%)</em>')"), "the undecided interval keeps the markup the intervals toggle controls");
   eq(undecidedFor({ u: { label: "TBC" } }), "TBC", "a pending undecided value says TBC");
-  const phraseFor = vm.runInNewContext(ph.slice(ph.indexOf("function undecidedPhrase(p){"), ph.indexOf("function resultCells(p")) + ";undecidedPhrase", { num: String });
+  const phraseFor = vm.runInNewContext(ph.slice(ph.indexOf("function undecidedShare(p){"), ph.indexOf("function resultCells(p")) + ";undecidedPhrase", { num: String });
   eq(phraseFor({ h: "AES" }), "Informal- and non-voting share unreported, excluded", "AES names the unreported shares excluded from its formal-vote base");
   eq(phraseFor({ u: { v: 6.5, label: "excluded" } }), "6.5% undecided excluded", "phones: an excluded share reads as one phrase");
   eq(phraseFor({ b: "D+L", u: { v: 5, label: "excluded" } }), "5% undecided excluded after leaner", "phones: a leaner question is named");
@@ -1310,9 +1315,19 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   eq(undecidedFor(PL.find((q) => q.k === "yougov-2026-10-20")), "Share unreported, excluded", "the YouGov row's compact cell names its decided-only basis");
   eq(phraseFor(PL.find((q) => q.k === "yougov-2026-10-20")), "Undecided excluded, share unreported", "a YouGov row whose statement prints no share names its decided-only basis");
   eq(phraseFor(PL.find((q) => q.k === "yougov-2026-12-15")), "9% undecided excluded", "a YouGov row whose statement prints the share shows it, excluded");
-  const pooled = PL.filter((q) => q.h === "Newspoll (pooled)");
-  ok(pooled.length > 0 && pooled.every((q) => q.u?.v === null && q.u.label === "excluded"), "Newspoll pooled rows inherit the ordinary waves' undecided treatment even without a published pooled share");
-  eq(undecidedFor(pooled[0]), "Share unreported, excluded", "Newspoll pooled undecided cell names its treatment beside the unreported share");
+  const pooled = PL.filter((q) => q.h === "Newspoll (pooled)"), rawPolls = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "polls.json"), "utf8")).polls;
+  ok(pooled.length > 0 && pooled.every((q) => q.u?.inferred && q.u.label === "excluded" && q.u.or?.length === 2), "every Newspoll quarterly has an inferred exclusion and its two whole-share bounds");
+  for (const q of pooled) {
+    const cons = rawPolls.filter((p) => p.pollster === "Newspoll" && p.date >= q.fieldStart && p.date <= q.d), n = cons.reduce((sum, p) => sum + p.sample, 0), v = cons.reduce((sum, p) => sum + p.sample * p.undecidedLeaner, 0) / n;
+    eq(n, q.n, `${q.d}: the quarterly sample is the sum of its component waves`);
+    near(q.u.v, v, 1e-8, `${q.d}: the inferred exclusion is sample-weighted from every component wave, to the payload's precision`);
+    eq(q.u.or.join(), [Math.round(v - 0.5), Math.round(v + 0.5)].join(), `${q.d}: whole-share bounds include the component figures' rounding`);
+    eq(undecidedFor(q), `${q.u.or[0]}% or ${q.u.or[1]}% (inferred), excluded`, `${q.d}: the compact inferred label`);
+  }
+  const lastPooled = pooled.find((q) => q.d === "2026-12-10"), lastCi = credibleBounds(sharePosterior(lastPooled.u.v, lastPooled.se, 1, 1)).map((v) => Math.round(v * 10) / 10).join("–");
+  eq(lastCi, "3.9–5.7", "the latest quarterly's 95% interval uses its inferred point and pooled effective sample");
+  eq(undIntervalFor(lastPooled, lastCi), "4% or 5% (3.9–5.7%), excluded", "the latest quarterly's interval-toggle label");
+  eq(phraseFor(lastPooled), "4% or 5% undecided (inferred), excluded after leaner", "the latest quarterly's phone label without intervals");
   const resolveRows = PL.filter((q) => /^Resolve(?: \(pooled\))?$/.test(q.h));
   ok(resolveRows.length > 0 && resolveRows.every((q) => q.b === "F" && q.u?.v === 0 && q.u.label === "not allowed" && undecidedFor(q) === "0%, forced choice"), "every current Resolve and Resolve pooled row uses forced choice");
   const keys = new Set(PL.map((q) => q.k));

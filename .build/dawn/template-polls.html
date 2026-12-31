@@ -1751,13 +1751,17 @@ const searched=(rows,terms)=>{
   const {tests,rest}=readQuery(terms);
   return rows.filter(p=>tests.every(test=>test(p))&&rest.every(term=>termHit(term,p,()=>hayOf(p))));
 };
+function undecidedShare(p){
+  const u=p.u;
+  if(u?.inferred&&u.or?.length===2){const [lo,hi]=u.or;return lo===hi?lo+'% (inferred)':lo+'% or '+hi+'% (inferred)'}
+  return u.v==null?'Share unreported':num(u.v)+'%';
+}
 function undecided(p){
   if(p.h==='AES')return 'Informal- and non-voting share unreported, excluded';
   if(p.u?.label==='TBC')return 'TBC';
   if(p.u?.label==='not allowed'||p.b==='F')return /^Resolve(?: \(|$)/.test(p.h||'')?'0%, forced choice':'Forced choice';
   if(!p.u)return p.b==='D'?'Share unreported, excluded':'Unreported';
-  const share=p.u.v==null?'Share unreported':num(p.u.v)+'%';
-  return share+', '+p.u.label;
+  return undecidedShare(p)+', '+p.u.label;
 }
 /* the same, read on its own (phones, where no column heading names it, and the opened poll) */
 function undecidedPhrase(p){
@@ -1767,7 +1771,14 @@ function undecidedPhrase(p){
   if(!p.u)return p.b==='D'?'Undecided excluded, share unreported':'Undecided share unreported';
   const how=p.u.label==='allocated'?'allocated to the parties':p.u.label+(p.u.label==='excluded'&&(p.u.leaner||p.b==='D+L')?' after leaner':'');
   if(p.u.v==null)return 'Undecided '+how+', share unreported';
-  return num(p.u.v)+'% undecided '+how+(p.u.label==='included'&&p.u.v>0?' (primaries sum to only ~'+num(Math.round((100-p.u.v)*10)/10)+'%)':'');
+  const inferred=p.u.inferred&&p.u.or?.length===2,share=undecidedShare(p);
+  return (inferred?share.replace(' (inferred)',''):share)+' undecided'+(inferred?' (inferred),':'')+' '+how+(p.u.label==='included'&&p.u.v>0?' (primaries sum to only ~'+num(Math.round((100-p.u.v)*10)/10)+'%)':'');
+}
+function undecidedWithInterval(p,range,phrase=false){
+  const text=phrase?undecidedPhrase(p):undecided(p),ci=range?' ('+range+'%)':'';
+  if(!ci)return text;
+  if(p.u?.inferred)return text.replace(' (inferred)',ci);
+  return phrase?text.replace(' undecided ',' undecided'+ci+' '):text.replace('%','%'+ci);
 }
 function resultCells(p,parties=ORDER){
   if(F==='primary'){
@@ -1779,8 +1790,11 @@ function resultCells(p,parties=ORDER){
     });
     if(consideration)cells.push('<td class="basis">'+esc(tier?tier[1]:'Voting intention')+'</td>');
     else {
-      const range=p.u?.label==='not allowed'?'':intervalText(p,p.u?.v,true),_ci=range?` <em>(${range}%)</em>`:'';
-      cells.push(`<td class="basis">${readout(`<span class="basis-short">${esc(undecided(p)).replace('%','%'+_ci)}</span><span class="basis-long">${esc(undecidedPhrase(p)).replace(' undecided ',' undecided'+_ci+' ')}</span>`)}</td>`);
+      const range=p.u?.label==='not allowed'?'':intervalText(p,p.u?.v,true),undHtml=text=>{
+        const html=esc(text);
+        return range?html.replace(' ('+range+'%)',' <em>('+range+'%)</em>'):html;
+      };
+      cells.push(`<td class="basis">${readout(`<span class="basis-short">${undHtml(undecidedWithInterval(p,range))}</span><span class="basis-long">${undHtml(undecidedWithInterval(p,range,true))}</span>`)}</td>`);
     }
     return cells.join('');
   }
