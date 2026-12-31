@@ -140,7 +140,18 @@ const PAGES = [
   {"file": "Saulwick_SMH_1989-09-01_page-2.pdf", "dir": "Saulwick articles", "saved": "September_1,_1989_(Page_2_of_7.pdf", "id": "2526233452", "paper": "The Sydney Morning Herald", "on": "1 September 1989", "page": 2, "firm": "Saulwick", "dates": ["1989-08-30"]},
   {"file": "McNair-Anderson_Sun-Herald_1980-10-12_page-2.pdf", "dir": "McNair articles", "saved": "October_12,_1980_(Page_2_of_17.pdf", "id": "2525871910", "paper": "The Sun-Herald", "on": "12 October 1980", "page": 2, "firm": "McNair Anderson", "dates": ["1980-10-05"]},
   {"file": "Saulwick_Age_1985-11-04_page-3.pdf", "dir": "Saulwick articles", "saved": "November_4,_1985_(Page_3_of_42.pdf", "id": "2521231887", "paper": "The Age", "on": "4 November 1985", "page": 3, "firm": "Saulwick", "dates": ["1985-10-27"]},
-  {"file": "Saulwick_Age_1984-11-23_page-15.pdf", "dir": "Saulwick articles", "saved": "November_23,_1984_(Page_15_of_.pdf", "id": "2564092702", "paper": "The Age", "on": "23 November 1984", "page": 15, "firm": "Saulwick", "dates": ["1984-11-18"]}
+  {"file": "Saulwick_Age_1984-11-23_page-15.pdf", "dir": "Saulwick articles", "saved": "November_23,_1984_(Page_15_of_.pdf", "id": "2564092702", "paper": "The Age", "on": "23 November 1984", "page": 15, "firm": "Saulwick", "dates": ["1984-11-18"]},
+  {"file": "McNair-Anderson_Sun-Herald_1975-06-15_page-2.pdf", "dir": "McNair articles", "saved": "June_15,_1975_(Page_2_of_86).pdf", "id": "2525855180", "paper": "The Sun-Herald", "on": "15 June 1975", "page": 2, "firm": "McNair Anderson", "dates": ["1975-06-15"]},
+  {"file": "McNair-Anderson_Sun-Herald_1975-07-20_page-2.pdf", "dir": "McNair articles", "saved": "July_19,_1975_(Page_119_of_211.pdf", "id": "2525740604", "paper": "The Sun-Herald", "on": "20 July 1975", "page": 2, "firm": "McNair Anderson", "dates": ["1975-07-15"]},
+  {"file": "McNair-Anderson_SMH_1975-11-28_page-10.pdf", "dir": "McNair articles", "saved": "November_28,_1975_(Page_10_of_.pdf", "id": "2525870494", "paper": "The Sydney Morning Herald", "on": "28 November 1975", "page": 10, "firm": "McNair Anderson", "dates": ["1975-11-27"]},
+  {"file": "McNair-Anderson_SMH_1977-06-25_page-4.pdf", "dir": "McNair articles", "saved": "June_25,_1977_(Page_4_of_108).pdf", "id": "2525663952", "paper": "The Sydney Morning Herald", "on": "25 June 1977", "page": 4, "firm": "McNair Anderson", "dates": ["1977-06-12"]},
+  {"file": "McNair-Anderson_Sun-Herald_1978-10-22_page-24.pdf", "dir": "McNair articles", "saved": "October_22,_1978_(Page_23_of_1.pdf", "id": "2525791160", "paper": "The Sun-Herald", "on": "22 October 1978", "page": 24, "firm": "McNair Anderson", "dates": ["1978-10-15"]},
+  {"file": "McNair-Anderson_SMH_1979-04-21_page-2.pdf", "dir": "McNair articles", "saved": "April_21,_1979_(Page_2_of_120).pdf", "id": "2525673351", "paper": "The Sydney Morning Herald", "on": "21 April 1979", "page": 2, "firm": "McNair Anderson", "dates": ["1979-04-15"]},
+  {"file": "McNair-Anderson_SMH_1979-08-18_page-1.pdf", "dir": "McNair articles", "saved": "August_18,_1979_(Page_1_of_112.pdf", "id": "2525791685", "paper": "The Sydney Morning Herald", "on": "18 August 1979", "page": 1, "firm": "McNair Anderson", "dates": ["1979-08-12"]},
+  {"file": "McNair-Anderson_SMH_1979-10-23_page-10.pdf", "dir": "McNair articles", "saved": "October_23,_1979_(Page_10_of_3.pdf", "id": "2525901764", "paper": "The Sydney Morning Herald", "on": "23 October 1979", "page": 10, "firm": "McNair Anderson", "dates": ["1979-10-14"]},
+  {"file": "McNair-Anderson_SMH_1980-05-21_page-3.pdf", "dir": "McNair articles", "saved": "May_21,_1980_(Page_3_of_51).pdf", "id": "2525903954", "paper": "The Sydney Morning Herald", "on": "21 May 1980", "page": 3, "firm": "McNair Anderson", "dates": ["1980-05-11"]},
+  {"file": "McNair-Anderson_SMH_1980-05-22_page-9.pdf", "dir": "McNair articles", "saved": "May_22,_1980_(Page_9_of_30).pdf", "id": "2525784948", "paper": "The Sydney Morning Herald", "on": "22 May 1980", "page": 9, "firm": "McNair Anderson", "dates": ["1980-05-11"]},
+  {"file": "McNair-Anderson_Sun-Herald_1980-07-20_page-5.pdf", "dir": "McNair articles", "saved": "July_20,_1980_(Page_5_of_128).pdf", "id": "2525791812", "paper": "The Sun-Herald", "on": "20 July 1980", "page": 5, "firm": "McNair Anderson", "dates": ["1980-07-13"]}
 ];
 /* firm, the date on file, then what the page prints */
 const FACTS = [
@@ -211,6 +222,16 @@ const FACTS = [
   ["McNair Anderson", "1977-12-04", { end: "1977-12-04", published: "1977-12-09", evidence: "SMH, 12 December 1977: the Gallup Poll published in The Sun on Friday" }],
   ["McNair Anderson", "1984-11-25", { end: "1984-11-25", published: "1984-11-28", evidence: "The Age, 29 November 1984: three polls published yesterday, the Melbourne Sun Gallup among them" }],
   ["Saulwick", "1979-04-22", { start: "1979-04-21", end: "1979-04-22", published: "1979-05-11", sample: 2000, evidence: "The Age and SMH, 11 May 1979, page 1: 2,000 people, the weekend of April 21-22" }],
+  ["McNair Anderson", "1975-06-15", {"start": "1975-05-31", "end": "1975-06-08", "published": "1975-06-15", "sample": 1910, "evidence": "The Sun-Herald, 15 June 1975, p2: 1,910 electors over the past two weekends, the second 7-8 June"}],
+  ["McNair Anderson", "1975-07-15", {"start": "1975-07-05", "end": "1975-07-13", "published": "1975-07-20", "sample": 1985, "evidence": "The Sun-Herald, 20 July 1975, p2: the weekends of 5-6 and 12-13 July, 1,985 people"}],
+  ["McNair Anderson", "1975-11-27", {"start": "1975-11-22", "end": "1975-11-23", "published": "1975-11-27", "sample": 1027, "evidence": "SMH, 28 November 1975, p10: published in the Sun yesterday, taken last weekend, 1,027 people"}],
+  ["McNair Anderson", "1977-06-12", {"start": "1977-06-04", "end": "1977-06-12", "sample": 2035, "evidence": "SMH, 25 June 1977, p4: the first two weekends of June, 2,035 people"}],
+  ["McNair Anderson", "1978-10-15", {"start": "1978-10-07", "end": "1978-10-15", "published": "1978-10-22", "sample": 1983, "evidence": "The Sun-Herald, 22 October 1978, p24: the first two weekends of October, 1,983 people"}],
+  ["McNair Anderson", "1979-04-15", {"end": "1979-04-15", "published": "1979-04-21", "evidence": "SMH, 21 April 1979, p2: the Gallup Poll report"}],
+  ["McNair Anderson", "1979-08-12", {"start": "1979-08-04", "end": "1979-08-12", "published": "1979-08-18", "sample": 1941, "evidence": "SMH, 18 August 1979, p1: last weekend and the previous weekend, 1,941 people"}],
+  ["McNair Anderson", "1979-10-14", {"start": "1979-10-06", "end": "1979-10-14", "published": "1979-10-23", "sample": 1923, "evidence": "SMH, 23 October 1979, p10: the first two weekends of October, 1,923 people"}],
+  ["McNair Anderson", "1980-05-11", {"start": "1980-05-03", "end": "1980-05-11", "published": "1980-05-21", "sample": 1933, "evidence": "SMH, 21 May 1980, p3: the first and second weekends of May, 1,933 people"}],
+  ["McNair Anderson", "1980-07-13", {"end": "1980-07-13", "published": "1980-07-20", "evidence": "The Sun-Herald, 20 July 1980, p5: the Gallup Poll report"}]
 ];
 /* a leader-ratings row filed under its publication day, moved to its fieldwork end */
 const LEADERS = [

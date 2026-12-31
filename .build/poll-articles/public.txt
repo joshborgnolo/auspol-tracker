@@ -1736,3 +1736,13 @@ Saulwick_Age_1985-11-04_page-3.pdf  # beside its own address: the publisher's ow
 Saulwick_Age_1986-12-06_page-4.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
 Saulwick_SMH_1986-12-06_page-2.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
 Saulwick_SMH_1989-09-01_page-2.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
+McNair-Anderson_SMH_1975-11-28_page-10.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
+McNair-Anderson_SMH_1977-06-25_page-4.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
+McNair-Anderson_SMH_1979-04-21_page-2.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
+McNair-Anderson_SMH_1979-08-18_page-1.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
+McNair-Anderson_SMH_1979-10-23_page-10.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
+McNair-Anderson_SMH_1980-05-21_page-3.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
+McNair-Anderson_Sun-Herald_1975-06-15_page-2.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
+McNair-Anderson_Sun-Herald_1975-07-20_page-2.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
+McNair-Anderson_Sun-Herald_1978-10-22_page-24.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
+McNair-Anderson_Sun-Herald_1980-07-20_page-5.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
