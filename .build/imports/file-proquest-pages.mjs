@@ -151,7 +151,16 @@ const PAGES = [
   {"file": "McNair-Anderson_SMH_1979-10-23_page-10.pdf", "dir": "McNair articles", "saved": "October_23,_1979_(Page_10_of_3.pdf", "id": "2525901764", "paper": "The Sydney Morning Herald", "on": "23 October 1979", "page": 10, "firm": "McNair Anderson", "dates": ["1979-10-14"]},
   {"file": "McNair-Anderson_SMH_1980-05-21_page-3.pdf", "dir": "McNair articles", "saved": "May_21,_1980_(Page_3_of_51).pdf", "id": "2525903954", "paper": "The Sydney Morning Herald", "on": "21 May 1980", "page": 3, "firm": "McNair Anderson", "dates": ["1980-05-11"]},
   {"file": "McNair-Anderson_SMH_1980-05-22_page-9.pdf", "dir": "McNair articles", "saved": "May_22,_1980_(Page_9_of_30).pdf", "id": "2525784948", "paper": "The Sydney Morning Herald", "on": "22 May 1980", "page": 9, "firm": "McNair Anderson", "dates": ["1980-05-11"]},
-  {"file": "McNair-Anderson_Sun-Herald_1980-07-20_page-5.pdf", "dir": "McNair articles", "saved": "July_20,_1980_(Page_5_of_128).pdf", "id": "2525791812", "paper": "The Sun-Herald", "on": "20 July 1980", "page": 5, "firm": "McNair Anderson", "dates": ["1980-07-13"]}
+  {"file": "McNair-Anderson_Sun-Herald_1980-07-20_page-5.pdf", "dir": "McNair articles", "saved": "July_20,_1980_(Page_5_of_128).pdf", "id": "2525791812", "paper": "The Sun-Herald", "on": "20 July 1980", "page": 5, "firm": "McNair Anderson", "dates": ["1980-07-13"]},
+  {"file": "Saulwick_Age_1985-06-03_page-3.pdf", "dir": "Saulwick articles", "saved": "June_3,_1985_(Page_3_of_44).pdf", "id": "2521127707", "paper": "The Age", "on": "3 June 1985", "page": 3, "firm": "Saulwick", "dates": ["1985-05-26"]},
+  {"file": "Saulwick_SMH_1985-06-03_page-4.pdf", "dir": "Saulwick articles", "saved": "June_3,_1985_(Page_4_of_63).pdf", "id": "2526739222", "paper": "The Sydney Morning Herald", "on": "3 June 1985", "page": 4, "firm": "Saulwick", "dates": ["1985-05-26"]},
+  {"file": "Saulwick_Age_1985-07-08_page-3.pdf", "dir": "Saulwick articles", "saved": "July_8,_1985_(Page_3_of_34).pdf", "id": "2521165459", "paper": "The Age", "on": "8 July 1985", "page": 3, "firm": "Saulwick", "dates": ["1985-06-30"]},
+  {"file": "Saulwick_Age_1975-07-05_page-1.pdf", "dir": "Saulwick articles", "saved": "July_5,_1975_(Page_1_of_114).pdf", "id": "2520813926", "paper": "The Age", "on": "5 July 1975", "page": 1, "firm": "Saulwick", "dates": ["1975-06-21"]},
+  {"file": "Saulwick_Age_1975-07-05_page-10.pdf", "dir": "Saulwick articles", "saved": "July_5,_1975_(Page_10_of_114).pdf", "id": "2520814004", "paper": "The Age", "on": "5 July 1975", "page": 10, "firm": "Saulwick", "dates": ["1975-06-21"]},
+  {"file": "Saulwick_SMH_1976-07-08_page-2.pdf", "dir": "Saulwick articles", "saved": "July_8,_1976_(Page_2_of_26).pdf", "id": "2775774879", "paper": "The Sydney Morning Herald", "on": "8 July 1976", "page": 2, "firm": "Saulwick", "dates": ["1976-06-15"]},
+  {"file": "Saulwick_SMH_1974-07-20_page-5.pdf", "dir": "Saulwick articles", "saved": "July_20,_1974_(Page_5_of_128).pdf", "id": "2525855324", "paper": "The Sydney Morning Herald", "on": "20 July 1974", "page": 5, "firm": "Saulwick", "dates": ["1974-07-07"]},
+  {"file": "Saulwick_SMH_1980-10-17_page-1.pdf", "dir": "Saulwick articles", "saved": "October_17,_1980_(Page_1_of_39.pdf", "id": "2525786718", "paper": "The Sydney Morning Herald", "on": "17 October 1980", "page": 1, "firm": "Saulwick", "dates": ["1980-10-12"]},
+  {"file": "Saulwick_Age_1986-07-05_page-5.pdf", "dir": "Saulwick articles", "saved": "July_5,_1986_(Page_5_of_206).pdf", "id": "2521083324", "paper": "The Age", "on": "5 July 1986", "page": 5, "firm": "Saulwick", "dates": ["1986-06-29"]}
 ];
 /* firm, the date on file, then what the page prints */
 const FACTS = [
@@ -189,7 +198,7 @@ const FACTS = [
   ["Saulwick", "1993-02-27", {"start": "1993-02-26", "end": "1993-02-27", "published": "1993-03-01", "evidence": "SMH, 1 March 1993: taken on Friday and Saturday"}],
   ["McNair Anderson", "1977-11-27", {"end": "1977-11-27", "published": "1977-12-02", "evidence": "SMH, 3 December 1977: the Gallup Poll released yesterday"}],
   ["Saulwick", "1986-04-27", {"start": "1986-04-19", "end": "1986-04-27", "published": "1986-05-05", "sample": 2000, "evidence": "The Age, 5 May 1986: 2,000 people, the last two weekends of April"}],
-  ["Saulwick", "1986-07-27", {"end": "1986-07-27", "published": "1986-08-02", "sample": 2000, "evidence": "The Age, 2 August 1986: 2,000 voters"}],
+  ["Saulwick", "1986-07-27", {"start": "1986-07-19", "end": "1986-07-27", "published": "1986-08-02", "sample": 2000, "evidence": "The Age, 2 August 1986, p3: the last two weekends of July, 2,000 voters"}],
   ["Saulwick", "1986-09-28", {"start": "1986-09-20", "end": "1986-09-28", "published": "1986-10-04", "sample": 2000, "evidence": "The Age, 4 October 1986: 2,000 voters, the last two weekends of September"}],
   ["Saulwick", "1986-10-26", {"start": "1986-10-18", "end": "1986-10-26", "published": "1986-11-01", "sample": 2000, "evidence": "The Age, 1 November 1986: 2,000 voters, the last two weekends of October"}],
   ["Saulwick", "1988-05-04", {"start": "1988-05-04", "end": "1988-05-05", "published": "1988-05-06", "sample": 1000, "evidence": "The Age, 6 May 1988, About the poll: 4 and 5 May, 1,000 voters"}],
@@ -231,7 +240,13 @@ const FACTS = [
   ["McNair Anderson", "1979-08-12", {"start": "1979-08-04", "end": "1979-08-12", "published": "1979-08-18", "sample": 1941, "evidence": "SMH, 18 August 1979, p1: last weekend and the previous weekend, 1,941 people"}],
   ["McNair Anderson", "1979-10-14", {"start": "1979-10-06", "end": "1979-10-14", "published": "1979-10-23", "sample": 1923, "evidence": "SMH, 23 October 1979, p10: the first two weekends of October, 1,923 people"}],
   ["McNair Anderson", "1980-05-11", {"start": "1980-05-03", "end": "1980-05-11", "published": "1980-05-21", "sample": 1933, "evidence": "SMH, 21 May 1980, p3: the first and second weekends of May, 1,933 people"}],
-  ["McNair Anderson", "1980-07-13", {"end": "1980-07-13", "published": "1980-07-20", "evidence": "The Sun-Herald, 20 July 1980, p5: the Gallup Poll report"}]
+  ["McNair Anderson", "1980-07-13", {"end": "1980-07-13", "published": "1980-07-20", "evidence": "The Sun-Herald, 20 July 1980, p5: the Gallup Poll report"}],
+  ["Saulwick", "1985-05-26", {"start": "1985-05-18", "end": "1985-05-26", "published": "1985-06-03", "sample": 2000, "evidence": "The Age, 3 June 1985, p3: the weekends of 18-19 and 25-26 May, about 2,000 voters"}],
+  ["Saulwick", "1985-06-30", {"start": "1985-06-22", "end": "1985-06-30", "published": "1985-07-08", "sample": 2000, "evidence": "The Age, 8 July 1985, p3: the weekends of 22-23 and 29-30 June, 2,000 voters"}],
+  ["Saulwick", "1975-06-21", {"start": "1975-06-20", "end": "1975-06-21", "published": "1975-07-05", "sample": 2000, "evidence": "The Age, 5 July 1975, p1: conducted on June 20-21, 2,000 voters"}],
+  ["Saulwick", "1976-06-15", {"start": "1976-06-26", "end": "1976-06-27", "published": "1976-07-08", "sample": 2000, "evidence": "SMH, 8 July 1976, p2: the weekend of June 26-27, 2,000 people"}],
+  ["Saulwick", "1974-07-07", {"start": "1974-07-06", "end": "1974-07-07", "published": "1974-07-20", "sample": 2000, "evidence": "SMH, 20 July 1974, p5: the weekend of July 6-7, 2,000 voters"}],
+  ["Saulwick", "1986-06-29", {"start": "1986-06-21", "end": "1986-06-29", "published": "1986-07-05", "sample": 2000, "evidence": "The Age, 5 July 1986, p5: the last two weekends of June, 2,000 voters"}]
 ];
 /* a leader-ratings row filed under its publication day, moved to its fieldwork end */
 const LEADERS = [
@@ -326,6 +341,7 @@ console.log(log.join("\n") || "nothing to do");
 if (apply) {
   writeAtomic(`${ART}/addresses.json`, JSON.stringify(Object.fromEntries(Object.entries(A).sort(([a], [b]) => (a < b ? -1 : 1))), null, 1) + "\n");
   writeAtomic("data/polls.json", JSON.stringify(D, null, 2) + "\n");
+  WF.waves.sort((a, b) => a.house.localeCompare(b.house) || a.end.localeCompare(b.end) || a.field.localeCompare(b.field));
   writeAtomic("data/poll-wave-facts.json", JSON.stringify(WF, null, 2) + "\n");
   for (const file of CSVS) writeAtomic(file, csv[file]);
   JSON.parse(fixes);
