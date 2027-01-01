@@ -167,8 +167,7 @@ try {
   await page.$eval(october2004, (row) => row.querySelector(".expand").click());
   await page.waitForFunction((selector) => !document.querySelector(selector).nextElementSibling.hidden, {}, october2004);
   const historyNote = await page.$eval(october2004, (row) => row.nextElementSibling.textContent);
-  assert.match(historyNote, /Printed fieldwork window: 2004-10-01–2004-10-03\./);
-  assert.doesNotMatch(historyNote, /just as much chance|\bnull\b/, "the opened ledger carries the clean source note");
+  assert.doesNotMatch(historyNote, /just as much chance|\bnull\b|Printed fieldwork window|NewsBank record/, "the opened ledger carries none of our working notes");
   await page.select("#cycle", "2022");
   await page.waitForFunction(() => document.querySelector(".ref-ledger .ref-row td.sample")?.textContent.trim() === "16,409,748");
   await page.waitForSelector(".ref-ledger .basis-short");

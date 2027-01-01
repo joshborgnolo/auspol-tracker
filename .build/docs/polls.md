@@ -141,6 +141,20 @@ by their statements; and YouGov's of 30 September 2025, whose statement is filed
   "(NewsBank, library sign-in)"). A page that backs only part of the poll says which first ("Direction figures: …",
   "Who commissioned it: …"). Newspaper pages get their paper, date and page from `.build/article-names.mjs`.
   A new site needs a line in the first file; `test-ledger-links.mjs` fails until it has one.
+- **Which link is the original, and what the others add** (Josh, 1 January 2027). The same file decides it. The original is
+  the earliest report, within 45 days, in a paper that published that pollster then, or the pollster's own release where
+  it published its own; it comes first. Every other link opens with what it is: "Also published", "Pollster's own
+  figures", "Also reported", "Summary", "Later report", "Table of past polls", "Compiled later". Copies of one article
+  share its line. Who published whom, and when, is the column `papers` of `data/pollster-sources.csv`, spelt as the links
+  spell it ("SMH"; `self` for the pollster); `papers_said` is how a sentence names them when the original isn't linked.
+  A page that prints only part of a poll says which part, in `data/poll-link-parts.json`.
+- **What an opened past poll says in words** is `data/poll-notes.json`, for readers: `figures` stands beside the figures it
+  explains (how the undecided were treated, what others holds), `source` under "Sources and fieldwork". The `sourceNote` on
+  a record is the researchers' working note and is never shown, so write a reader's note too where a reader needs one.
+  Say "No newspaper report of this poll has been found, so its figures are unconfirmed." only where that is true.
+- **A past poll's publication day** is the day it was first published, never the day of a later table.
+  `.build/poll-ledger.mjs` takes it from the original's date and drops one over 45 days on. `test-poll-ledger.mjs`
+  holds all of this.
 - **Provisional rows.** When a house's own extractor has not landed a wave
   within 18 hours of it appearing on Poll Bludger's poll-data feed, the
   fallback agent (`.build/extract-pollbludger.mjs`) files it into

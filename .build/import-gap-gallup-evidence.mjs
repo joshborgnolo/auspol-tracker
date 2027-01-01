@@ -10,7 +10,7 @@ import { GAP_WAVES } from "./gap-gallup-sources.mjs";
 import { GALLUP_DOWNLOAD_DIR } from "./early-gallup-table-sources.mjs";
 
 const FETCH = process.argv.includes("--fetch"), ONLY = new Set(process.argv.filter((x) => x.startsWith("sun-herald-") || x === "106948605" || x === "roymorgan-vote60_72"));
-const sources = new Map(GAP_WAVES.map((w) => [w.source.articleId, w.source]));
+const sources = new Map(GAP_WAVES.filter((w) => w.source).map((w) => [w.source.articleId, w.source]));
 const sha256 = (file) => createHash("sha256").update(fs.readFileSync(file)).digest("hex");
 const provenance = {}, failures = [];
 const extraPages = {
