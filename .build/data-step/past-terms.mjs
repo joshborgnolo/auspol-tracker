@@ -565,8 +565,8 @@ for (const c of CYC_META) {
       const rows = [];
       for (const w of ISSUE_SOURCE_HISTORY.waves.filter((wave) => issueCycleFor(wave, CYC_META) === c.year)) {
         if (w.family !== "aes") { rows.push(w); continue; }
-        /* Each AES native wave joins the cycle of the election it studies.
-           Dawn and legacy All dedupe the same shared studyKey, not transport keys. */
+        /* Each AES native wave joins the cycle of the election it studies, and is
+           filed nowhere else (issue-waves.mjs), so All holds each study once. */
         const aes = AES_ARCHIVE_ROWS.get(w.period.year);
         if (aes) rows.push({ ...w, ...aes });
       }

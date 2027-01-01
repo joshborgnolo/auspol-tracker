@@ -359,16 +359,9 @@ export const issuesOnlyPolls = (() => {
       iss: ISS_BY.get(w.date + "|" + w.pollster),
     };
   });
-  /* The current-election AES shares one supplemental record across Issues
-     and Demographics. Earlier elections ride cycleSource instead, so All
-     contains this study once. No recalled votes enter a pool or trend fit. */
-  if (!JUR) {
-    const aes = AES_ARCHIVE_ROWS.get(2025);
-    if (aes) {
-      const ym = ymOf(aes.released);
-      rows.push({ ...aes, ym, x: mx(ym) + (dayOf(aes.released) - 15) / 365, day: dayOf(aes.released) });
-    }
-  }
+  /* No AES here. Each study, 2025's included, is filed in the term that its
+     election closed (past-terms.mjs, cycleSource), so this term never lists a
+     study of the vote that opened it, or that vote's result beside it. */
   return rows.sort((a, b) => a.x - b.x || a.released.localeCompare(b.released));
 })();
 

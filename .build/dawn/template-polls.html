@@ -1089,14 +1089,7 @@ const archiveRows=()=>{
   if(CYCLE!=='all')return HISTORY;
   if(allRowsOf===HISTORY)return allRows;
   allRowsOf=HISTORY;
-  const seenStudies=new Set(POLLS.map(p=>p.studyKey).filter(Boolean));
-  /* Current and cycle transports differ; the study/year identity is canonical. */
-  return allRows=POLLS.concat(HISTORY.filter(p=>{
-    if(!p.studyKey)return true;
-    if(seenStudies.has(p.studyKey))return false;
-    seenStudies.add(p.studyKey);
-    return true;
-  }));
+  return allRows=POLLS.concat(HISTORY);
 };
 
 /* ---------- each figure's ± at 95%: the site's rules (rd-allpolls.jsx) ----------
@@ -2208,12 +2201,7 @@ function drawList(){
   if(!waiting)$('#count').textContent=count+' '+noun+(all.length===1?'':'s');
   drawNote(confAll);
   const labels=fa.cols(),refColCount=3+labels.length,dateLabel=published?'Published':'Fieldwork';
-  let ref=electionRef(),refKey=CYCLE;
-  if(!ref&&CYCLE==='current'&&refFacet()){
-    const found=Object.entries(DATA.electionRefs||{}).find(([,e])=>rows.some(p=>p.h==='AES'&&Number(p.period?.year)===Number(e.year)));
-    if(found)[refKey,ref]=found;
-  }
-  const tables=[],byFamily=F==='demographics'&&SPLIT==='country';
+  const tables=[],byFamily=F==='demographics'&&SPLIT==='country',ref=electionRef();   // null in this term: no election has closed it
   const refTableFor=(key,e)=>{
     const studies=rows.filter(p=>p.h==='AES'&&Number(p.period?.year)===Number(e.year));
     let html=refTable(e,labels,refColCount,`<colgroup><col class="poll-col"><col class="date-col"><col class="sample-col">${labels.map(()=>'<col>').join('')}</colgroup>`,key);
@@ -2221,7 +2209,7 @@ function drawList(){
     const parties=F==='primary'?ORDER.filter(k=>e.p[k]!=null):ORDER,colCount=3+FACETS[F].cols(parties).length;
     return html.replace('</tbody>',studies.map(p=>rowMarkup(p,colCount,null,parties)).join('')+'</tbody>');
   };
-  let refHtml=ref?refTableFor(refKey,ref):'';
+  let refHtml=ref?refTableFor(CYCLE,ref):'';
   // ordinarily a result appears only where the filtered table has at least one poll from its cycle
   const matchedCycles=new Set(rows.map(p=>p.cycle).filter(y=>y!=null)),countsWanted=electionCountSearch(q.value),
     matchedStudies=new Set(rows.filter(p=>p.h==='AES').map(p=>Number(p.period?.year)));

@@ -106,7 +106,7 @@ try {
       await basis(want);
       const lone = terms[id].polls.filter((p) => p.firm !== "Election" && (want === "Implied" ? p.imp_alp != null && p.yd?.imp && p.yd.imp.v == null : p.tpp_alp != null && p.yd?.lnp && p.yd.lnp.v == null)).length;
       assert(lone > 0, `${id}, ${want}: there are such polls`);
-      const read = () => page.$$eval("#list tr.poll", (rs) => rs.map((r) => { const t = r.closest("table"), at = (name) => [...t.querySelectorAll(".measure-head")].findIndex((h) => h.querySelector("button > span").textContent.trim() === name), c = r.querySelectorAll("td.tp-c"); return [c[at("Lean")].textContent, c[at("House lean")].textContent]; }));
+      const read = () => page.$$eval("#list table:not(.ref-ledger) tr.poll", (rs) => rs.map((r) => { const t = r.closest("table"), at = (name) => [...t.querySelectorAll(".measure-head")].findIndex((h) => h.querySelector("button > span").textContent.trim() === name), c = r.querySelectorAll("td.tp-c"); return [c[at("Lean")].textContent, c[at("House lean")].textContent]; }));
       const got = await read(), figure = (s) => s === "–" ? null : Number(s.replace("−", "-"));
       assert(got.every(([lean]) => figure(lean) == null || Math.abs(figure(lean)) < 15), `${width}px, ${id}, ${want}: no lean is a two-party figure: ${got.map(([l]) => l).filter((l) => Math.abs(figure(l)) >= 15)}`);
       assert.equal(got.filter(([lean, house]) => lean === "–" && house !== "–").length, lone, `${width}px, ${id}, ${want}: each such poll has a dash, and its house's lean`);

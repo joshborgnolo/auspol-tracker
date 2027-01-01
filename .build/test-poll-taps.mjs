@@ -95,9 +95,9 @@ try {
   /* a list sorted by a column is still one table, whole and in order */
   await tap('#list button[data-sort="party:alp"]', "document.querySelector('#list').getAttribute('aria-busy')", "sorted by Labor");
   const sorted = () => page.evaluate(() => {
-    const tables = [...document.querySelectorAll("#list .ledger")].filter((t) => t.querySelector("tr.poll"));
+    const tables = [...document.querySelectorAll("#list .ledger:not(.ref-ledger)")].filter((t) => t.querySelector("tr.poll"));   // an election study is with its election's count
     const col = [...tables[0].querySelectorAll(".measure-head")].findIndex((h) => h.querySelector("[data-sort='party:alp']"));
-    return { tables: tables.length, alp: [...document.querySelectorAll("tr.poll")].map((r) => parseFloat(r.querySelectorAll("td.value")[col].querySelector(".number").textContent)).filter((v) => !Number.isNaN(v)) };
+    return { tables: tables.length, alp: tables.flatMap((t) => [...t.querySelectorAll("tr.poll")]).map((r) => parseFloat(r.querySelectorAll("td.value")[col].querySelector(".number").textContent)).filter((v) => !Number.isNaN(v)) };
   });
   const highestFirst = (got, least, when) => {
     assert.equal(got.tables, 1, `${when}: one table`);
