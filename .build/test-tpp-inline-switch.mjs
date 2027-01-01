@@ -83,7 +83,7 @@ try {
     assert.equal(s.visibleSwitches, 1, "the phone has exactly one visible opponent switch");
     assert.equal(s.type, "button", "the inline switch is a native button");
     assert.deepEqual([s.role, s.checked], [null, null], "three contests are no on-off switch");
-    assert.equal(s.aria, `Against ${expected === "lnp" ? "the " : ""}${rivalName}. Switch to ${next}`, "the accessible action names the contest it goes to");
+    assert.equal(s.aria, `${rivalName}. Switch to ${next}`, "the accessible action names the contest it goes to");
     assert.equal(s.name, rivalName, "the stable child span names the current opponent");
     assert.equal(s.buttonText, `${rivalName} ⇄`, "the visible name is followed by the site's switch glyph");
     assert.ok(s.glyphHidden, "the decorative switch glyph stays out of the accessible name");
@@ -141,11 +141,11 @@ try {
     return { coal: S.lnp + S.alp * F.alp + S.grn * F.grn + S.oth * F.oth, head: text("#flow-margin-head"), dek: text("#flow-dek"), note: text("#flow-note"), caption: text("#flow-table caption"),
       figures: [...document.querySelectorAll("#flow-svg .big2")].map((e) => e.textContent), aria: document.querySelector("#flow-margin-head .rival-toggle").getAttribute("aria-label"), wide: document.documentElement.scrollWidth > innerWidth };
   });
-  assert.equal(ln.head, `Coalition is ${marginOf(ln.coal)} against One Nation ⇄`, "the summary turns to the Coalition and One Nation");
+  assert.equal(ln.head, `The Coalition is ${marginOf(ln.coal)} against One Nation ⇄`, "the summary turns to the Coalition and One Nation");
   assert.deepEqual(ln.figures, [one(ln.coal) + "%", one(100 - ln.coal) + "%"], "the big figures are the Coalition's and One Nation's");
   assert.equal(ln.dek, "% of the vote received by the Coalition versus One Nation after preferences are distributed under preference-flow assumptions");
   assert.equal(ln.caption, "Preference flows, Coalition v One Nation, points of the vote");
-  assert.equal(ln.aria, "Against One Nation. Switch to Labor v Coalition");
+  assert.equal(ln.aria, "One Nation. Switch to Labor v Coalition");
   assert.ok(/the Coalition|One Nation/.test(ln.note) && !/Labor/.test(ln.note), `the line beneath is about these two: ${ln.note}`);
   assert.equal(ln.wide, false, "and it fits the phone");
   assert.deepEqual(await chart(), chartBefore, "the trend chart, its tag and its source stay with Labor v One Nation");
@@ -234,6 +234,20 @@ try {
   afterPanel.forEach((height, i) => assert.ok(height >= beforePanel[i] - 0.1, `the flow panel does not compress desktop Sankey ${i + 1}`));
   afterTops.forEach((top, i) => assert.ok(Math.abs(top - beforeTops[i]) < 0.1, `desktop Sankey ${i + 1} does not move vertically when the dialog opens`));
   await page.click("#flow-pop-done");
+  /* the longest summary shrinks to keep its one line, so the switch never moves the diagram */
+  for (const width of [360, 375, 390]) {
+    await page.setViewport({ width, height: 844 });
+    await page.goto(`http://127.0.0.1:${port}/`, { waitUntil: "domcontentloaded" });
+    await page.waitForSelector("#flow-margin-head .rival-toggle");
+    await page.evaluate(() => document.fonts.ready);
+    const tops = [];
+    for (let i = 0; i < 3; i++) {
+      await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+      tops.push(await page.evaluate(() => document.querySelector("#flow-fig").offsetTop));
+      await page.click("#flow-margin-head .rival-toggle");
+    }
+    assert.ok(Math.max(...tops) - Math.min(...tops) <= 1, `${width}px: the diagram stays put through all three contests: ${tops}`);
+  }
   assert.deepEqual(errors, [], "no page errors during phone/desktop opponent switches and redraws");
   console.log(`PASS: phone inline Coalition ⇄ / One Nation ⇄ switch drives the model lead, Sankey, 2PP and keys; desktop keeps three static headings (Coalition ${coalition.margin}, One Nation ${oneNation.margin})`);
 } finally {

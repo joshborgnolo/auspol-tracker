@@ -2326,8 +2326,13 @@ function sankey(con=FCON,fig=$('#flow-fig'),svg=$('#flow-svg')){
     const lead=lab-50;
     header.hidden=false;
     const margin=Math.abs(lead)<.05?'even':`<span data-margin style="color:var(--${lead>0?A:B})">${(lead>0?'+':'')+f1(lead)}</span>`;
-    header.innerHTML=`<span data-party="${A}" style="color:var(--${A})">${FNAME[A]}</span> is ${margin} against ${B==='lnp'?'the ':''}<button type="button" class="rival-toggle" aria-label="Against ${theName(B)}. Switch to ${conName(nextCon(con))}" data-r="${B}" data-con="${con}"><span data-party="${B}" data-rival-name>${FNAME[B]}</span> <span aria-hidden="true">⇄</span></button>`;
+    header.innerHTML=`<span data-party="${A}" style="color:var(--${A})">${A==='lnp'?'The ':''}${FNAME[A]}</span> is ${margin} against ${B==='lnp'?'the ':''}<button type="button" class="rival-toggle" aria-label="${FNAME[B]}. Switch to ${conName(nextCon(con))}" data-r="${B}" data-con="${con}"><span data-party="${B}" data-rival-name>${FNAME[B]}</span> <span aria-hidden="true">⇄</span></button>`;
     header.style.color='var(--mute)';
+    /* one line, so the switch doesn't move the diagram: a little smaller where it must be, and two lines only where that would be too small */
+    const hs=header.style;hs.fontSize=hs.lineHeight=hs.marginBlock='';hs.whiteSpace='nowrap';
+    const was=getComputedStyle(header),full=parseFloat(was.fontSize),tall=was.height,top=was.marginTop,foot=was.marginBottom,over=()=>header.scrollWidth>header.clientWidth;
+    let size=full;while(over()&&(size-=.25)>=15.25)hs.fontSize=size+'px';
+    if(over())hs.fontSize=hs.whiteSpace='';else if(size<full){hs.lineHeight=tall;hs.marginBlock=top+' '+foot}
   }
   svg.setAttribute('aria-label',`Sankey diagram: after preferences, ${FNAME[A]} ${f1(lab)}%, ${FNAME[B]} ${f1(100-lab)}%.`);
   const paths=$$('.rb',svg);
