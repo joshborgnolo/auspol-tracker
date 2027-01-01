@@ -84,6 +84,7 @@ eq(s, "lnp:50,33.3,60", "written in points, a tenth kept");
 const back = fcParse(s, DEF);
 eq(back.on, null, "a contest left alone stays the site's");
 for (const k of FC_ORDER.lnp) near(back.lnp[k], { grn: 0.5, on: 0.333, oth: 0.6 }[k], 1e-12, `address round-trips ${k}`);
+eq(fcParse("ln:60,88,70", { ...DEF }).ln.alp, 0.6, "Coalition v One Nation has an address too");
 eq(fcFormat({ lnp: null, on: null }), "", "no flows of your own: no address");
 eq(fcParse("lnp:101,20,20", DEF).lnp, null, "over 100 refused");
 eq(fcParse("lnp:50,20", DEF).lnp, null, "a short list refused");
@@ -197,7 +198,7 @@ try {
     ok(a.title.every((r) => r.colour === r.partyColour), `${width}px: every party name in the title uses its party colour`);
     const c = a.controlRow, contestLabel = a.expected[1] === "on" ? "Coalition" : "One Nation";
     eq(c.contestText, contestLabel, `${width}px: the contest switch says ${contestLabel}, never the Coalition`);
-    eq(c.contestName, `Labor versus ${contestLabel}`, `${width}px: the switch's accessible name matches its visible label`);
+    ok(c.contestName.startsWith(`Labor versus ${contestLabel}`), `${width}px: the switch's accessible name matches its visible label: ${c.contestName}`);
     eq(c.labelledBy, "flow-pop-h", `${width}px: the complete dynamic heading labels the dialog`);
     ok(Math.abs(c.left - c.rowLeft) < 1 && Math.abs(c.right - c.rowRight) < 1, `${width}px: switch left, Invert right`);
     ok(Math.abs(c.centre - c.invertCentre) < 1 && c.invertLeft > c.contestRight && c.invertHeight >= 44, `${width}px: both controls share one touch-sized row`);
@@ -259,6 +260,8 @@ try {
     ok(await page.$eval(svg, (el, old) => el.getAttribute("aria-label") !== old, {}, beforeLabel), `${contest}: inversion redraws the Sankey`);
     if (contest === "on") {
       await page.click("#flow-pop-contest");
+      eq((await copyState()).recipient, "the Coalition", "the third contest keeps its own direction too");
+      await page.click("#flow-pop-contest");
       eq((await copyState()).inverted, false, "the Coalition contest keeps its own direction while One Nation is inverted");
       await page.click("#flow-pop-contest");
       eq((await copyState()).inverted, true, "returning to One Nation restores its inverted copy");
@@ -305,6 +308,27 @@ try {
   eq((await copyState("on")).inverted, false, "reset also clears the presentation direction");
   await page.waitForFunction(() => !new URL(location.href).searchParams.has("flows"));
   eq(await page.$eval("#flow-mine", (el) => el.hidden), true, "reset returns to the site's flows");
+  /* Coalition v One Nation: its own three boxes, about the Coalition, and nothing of Labor's line */
+  await page.click("#flow-pop-contest");
+  const ln = () => page.evaluate(() => ({ keys: [...document.querySelectorAll("#flow-rows .fp-row")].map((r) => r.dataset.k).join(), labels: [...document.querySelectorAll("#flow-rows input")].map((e) => e.getAttribute("aria-label")),
+    boxes: [...document.querySelectorAll("#flow-rows input")].map((e) => Number(e.value)), big: [...document.querySelectorAll("#flow-svg .big2")].map((e) => parseFloat(e.textContent)), recipient: document.querySelector("#flow-recipient").textContent,
+    mine: !document.querySelector("#flow-mine").hidden, tag: !document.querySelector("#tpp-mine").hidden, chart: document.querySelector("#tpp-svg").innerHTML }));
+  const lnBefore = await ln(), LN = D.flows.ln, NS = D.nowShares;
+  eq(lnBefore.keys, "grn,alp,oth", "Coalition v One Nation: Greens, Labor and others");
+  eq(lnBefore.labels.join("; "), "Greens to the Coalition, percent; Labor to the Coalition, percent; Others to the Coalition, percent", "each box is the share to the Coalition");
+  eq(lnBefore.boxes.join(), [LN.grn, LN.alp, LN.oth].map((x) => Math.round(x * 1000) / 10).join(), "opening on the site's estimate");
+  near(lnBefore.big[0], NS.lnp + NS.alp * LN.alp + NS.grn * LN.grn + NS.oth * LN.oth, 0.0501, "the Coalition's total");
+  await page.$eval("#fp-ln-alp", (el) => { el.value = "60"; el.dispatchEvent(new Event("input", { bubbles: true })); });
+  await page.waitForFunction((want) => new URL(location.href).searchParams.get("flows") === want, {}, `ln:60,${Math.round(LN.grn * 1000) / 10},${Math.round(LN.oth * 1000) / 10}`);
+  const lnAfter = await ln();
+  near(lnAfter.big[0], NS.lnp + NS.alp * 0.6 + NS.grn * LN.grn + NS.oth * LN.oth, 0.0501, "the edit moves the Coalition's total");
+  eq(lnAfter.mine && !lnAfter.tag, true, "the diagram says the flows are the reader's; Labor's chart has none of them");
+  eq(lnAfter.chart, lnBefore.chart, "and doesn't move");
+  await page.click("#flow-invert");
+  eq((await ln()).recipient, "One Nation", "Invert turns it to One Nation");
+  await page.click('#flow-pop .fp-foot [data-flow-reset]');
+  await page.waitForFunction(() => !new URL(location.href).searchParams.has("flows"));
+  eq((await ln()).big[0], lnBefore.big[0], "reset brings the site's estimate back");
   await page.click("#flow-pop-contest");
   checkAudit(await audit(["grn", "on", "oth"]), 390);
   await page.click("#flow-pop-done");

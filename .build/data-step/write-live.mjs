@@ -4,7 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { writeAtomic } from "../atomic-write.mjs";
 import { FLOW_3CNR, FP_ON, FP_ON_BAND } from "../newtracker/flows.mjs";
-import { flowPresets } from "../newtracker/flow-presets.mjs";
+import { coalitionOnpFlows, flowPresets } from "../newtracker/flow-presets.mjs";
 import { steady } from "../steady-json.mjs";
 import { pollsterLabel } from "../dawn/poll-heading.mjs";
 import { fitDirection, mean as dmean, quant as dquant } from "../newtracker/direction-model.mjs";
@@ -223,6 +223,8 @@ if (!JUR && PRIMM && TPM) {
         btFeed: extAgg.bt ? extAgg.bt.feed : null, kbSite: extAgg.bonham ? extAgg.bonham.site : null,
       },
       flows: { lnp: { grn: FLOW.grn, onp: FLOW.onp, oth: FLOW.oth }, on: { lnp: FP_ON.lnp, grn: FP_ON.grn, oth: FP_ON.oth }, onBand: FP_ON_BAND, cnr: FLOW_3CNR,
+        /* Coalition v One Nation, shares to the Coalition: in the flow diagram alone */
+        ln: coalitionOnpFlows(ROOT).f, lnBand: coalitionOnpFlows(ROOT).band,
         /* the state elections the panel can fill its boxes with */
         presets: flowPresets(ROOT) },
       /* today's shares unrounded, so the flow diagram's totals are the

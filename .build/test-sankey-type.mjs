@@ -51,9 +51,9 @@ try {
           })),
         }));
       });
-      assert.deepEqual(headings.map((h) => h.text), ["Labor v Coalition", "Labor v One Nation"], "the desktop carries both Sankey headings");
+      assert.deepEqual(headings.map((h) => h.text), ["Labor v Coalition", "Labor v One Nation", "Coalition v One Nation"], "the desktop carries all three Sankey headings");
       checks++;
-      assert.deepEqual(headings.map((h) => h.parties.map((p) => [p.text, p.party])), [[["Labor", "alp"], ["Coalition", "lnp"]], [["Labor", "alp"], ["One Nation", "on"]]], "every party name is separately marked up with its party");
+      assert.deepEqual(headings.map((h) => h.parties.map((p) => [p.text, p.party])), [[["Labor", "alp"], ["Coalition", "lnp"]], [["Labor", "alp"], ["One Nation", "on"]], [["Coalition", "lnp"], ["One Nation", "on"]]], "every party name is separately marked up with its party");
       checks++;
       for (const heading of headings) for (const part of heading.parties) {
         assert.equal(part.colour, part.expected, `${heading.text}: ${part.text} uses its party colour`);

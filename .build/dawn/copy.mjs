@@ -129,26 +129,42 @@ export function verdicts(D) {
     on: mk(D.tpp.on.v[L], Math.hypot(D.tpp.on.cs[L], D.tpp.on.cf[L]), "onp"),
   };
 }
-const RIVAL = { lnp: "the Coalition", on: "One Nation" };
+/* each contest's two parties: keys in nowShares, then their names. 'ln' is
+   drawn in the flow diagram alone. */
+const SIDES = {
+  lnp: ["alp", "lnp", "Labor", "the Coalition"], on: ["alp", "onp", "Labor", "One Nation"], ln: ["lnp", "onp", "the Coalition", "One Nation"],
+};
+/* three contests share the section, so its name is none of theirs: 2PP is Labor
+   v the Coalition, and 2CP the last two candidates in one seat (Josh, 2 Jan 2027) */
 export function flowsHead(D) {
-  return "Two-party preferred";
+  return "After preferences";
+}
+/* Coalition v One Nation's margin on its lead, as verdicts() has the other two:
+   the model's sampling error in the five shares and the flows' own range, in
+   quadrature, twice the interval read to a tenth */
+export function lnMargin(D) {
+  const F = D.flows.ln, B = D.flows.lnBand, C = D.tpp.cov[D.tpp.cov.length - 1], f = D.parties.map((p) => (p === "lnp" ? 1 : F[p] || 0));
+  let s = 0, q = 0;
+  for (let a = 0; a < f.length; a++) for (let b = a; b < f.length; b++) s += (a === b ? 1 : 2) * f[a] * f[b] * C[q++];
+  const cf = ["alp", "grn", "oth"].reduce((t, k) => t + B[k] * D.nowShares[k], 0);
+  return Math.round(20 * (Math.round(10 * Math.hypot(1.96 * Math.sqrt(s), cf)) / 10)) / 10;
 }
 
 /* the line under the flow diagram, per contest: how preferences move the
-   gap from first preferences; "inside the ±x margin" when the two-party
-   lead does not clear it. shares: today's unrounded primaries. */
+   gap from first preferences; "inside the ±x margin" when the lead after them
+   does not clear it. shares: today's unrounded primaries. */
 export function flowNote(D, c, two) {
   /* both gaps from the figures as printed, so they add up on the page */
-  const sh = D.nowShares, riv = c === "lnp" ? "lnp" : "onp", V = verdicts(D)[c], R = (v) => Math.round(v * 10) / 10;
-  const one = R(sh.alp) - R(sh[riv]), lead2 = R(two) - R(100 - two);
-  const name = RIVAL[c], m = V.margin.toFixed(1), inside = Math.abs(lead2) <= V.margin;
-  const r = (v) => f1(Math.abs(v));
+  const sh = D.nowShares, [a, b, A, B] = SIDES[c], R = (v) => Math.round(v * 10) / 10;
+  const one = R(sh[a]) - R(sh[b]), lead2 = R(two) - R(100 - two);
+  const margin = c === "ln" ? lnMargin(D) : verdicts(D)[c].margin, inside = Math.abs(lead2) <= margin;
+  const r = (v) => f1(Math.abs(v)), of = (n) => n + "’s";
   let s;
-  if (one >= 0 && lead2 >= 0) s = "Preferences " + (lead2 >= one ? "widen" : "narrow") + " Labor’s lead over " + name + " from " + r(one) + " points on first preferences to " + r(lead2);
-  else if (one < 0 && lead2 < 0) s = "Preferences " + (-lead2 >= -one ? "widen" : "narrow") + " " + (c === "lnp" ? "the Coalition’s" : "One Nation’s") + " lead over Labor from " + r(one) + " points on first preferences to " + r(lead2);
-  else if (one < 0) s = "Preferences turn Labor’s " + r(one) + "-point deficit against " + name + " on first preferences into a " + r(lead2) + "-point lead";
-  else s = "Preferences turn Labor’s " + r(one) + "-point lead over " + name + " on first preferences into a " + r(lead2) + "-point deficit";
-  return s + (inside ? ", inside the ±" + m + " margin." : ".");
+  if (one >= 0 && lead2 >= 0) s = "Preferences " + (lead2 >= one ? "widen" : "narrow") + " " + of(A) + " lead over " + B + " from " + r(one) + " points on first preferences to " + r(lead2);
+  else if (one < 0 && lead2 < 0) s = "Preferences " + (-lead2 >= -one ? "widen" : "narrow") + " " + of(B) + " lead over " + A + " from " + r(one) + " points on first preferences to " + r(lead2);
+  else if (one < 0) s = "Preferences turn " + of(A) + " " + r(one) + "-point deficit against " + B + " on first preferences into a " + r(lead2) + "-point lead";
+  else s = "Preferences turn " + of(A) + " " + r(one) + "-point lead over " + B + " on first preferences into a " + r(lead2) + "-point deficit";
+  return s + (inside ? ", inside the ±" + margin.toFixed(1) + " margin." : ".");
 }
 
 /* the leadership ratings page (assets/dawn-leaders.json). Today's leaders are

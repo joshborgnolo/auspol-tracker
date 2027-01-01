@@ -15,12 +15,14 @@
    (D.flows.cnr) stays in the Coalition contest whatever the flows.
 
    Contest keys: 'lnp' (Labor v Coalition: Greens, One Nation, others to
-   Labor) and 'on' (Labor v One Nation: Coalition, Greens, others).
-   Flows are shares of each bucket reaching Labor, 0–1. */
-const FC_ORDER = { lnp: ["grn", "on", "oth"], on: ["lnp", "grn", "oth"] };
+   Labor), 'on' (Labor v One Nation: Coalition, Greens, others) and 'ln'
+   (Coalition v One Nation: Labor, Greens, others to the Coalition), which the
+   flow diagram alone draws. Flows are shares of each bucket reaching the
+   contest's first party, 0–1. */
+const FC_ORDER = { lnp: ["grn", "on", "oth"], on: ["lnp", "grn", "oth"], ln: ["alp", "grn", "oth"] };
 const FC_PRIM = { lnp: "lnp", grn: "grn", on: "onp", oth: "oth" };
 function fcDefaults(FL) {
-  return { lnp: { grn: FL.lnp.grn, on: FL.lnp.onp, oth: FL.lnp.oth }, on: { lnp: FL.on.lnp, grn: FL.on.grn, oth: FL.on.oth } };
+  return { lnp: { grn: FL.lnp.grn, on: FL.lnp.onp, oth: FL.lnp.oth }, on: { lnp: FL.on.lnp, grn: FL.on.grn, oth: FL.on.oth }, ...(FL.ln ? { ln: { ...FL.ln } } : {}) };
 }
 /* null when every flow is the default to the tenth of a point the address keeps */
 function fcClean(c, mine, def) {
@@ -40,11 +42,11 @@ function fcPresetNote(c, presets) {
   const list = (presets && presets[c]) || [], on = list.filter((s) => s.f);
   const how = (s, first) => s.state + (first ? " is estimated" : "") + " from " + s.seats + (first ? " seats, " : ", ") +
     (s.err ? "give or take " + [...new Set(s.err)].join(" to ") + " points" : "too few for a margin");
-  const out = c === "on" ? ["No federal election has counted this pair."] : [];
+  const out = c === "on" ? ["No federal election has counted this pair."] : c === "ln" ? ["In 2025 only Maranoa counted this pair."] : [];
   if (on.length) out.push(on.map((s, i) => how(s, !i)).join("; ") + ".");
   for (const s of list.filter((x) => !x.f)) {
     const k = s.finals.length;
-    out.push((k === 0 ? "No " + s.adj + " seat" : k === 1 ? "Only one " + s.adj + " seat, " + s.finals[0] + "," : "Only " + k + " " + s.adj + " seats") + " finished this way.");
+    out.push((k === 0 ? "No " + s.adj + " seat" : k === 1 ? "Only one " + s.adj + " seat, " + s.finals[0] + "," : "Only " + (k < 10 ? ["two", "three", "four", "five", "six", "seven", "eight", "nine"][k - 2] : k) + " " + s.adj + " seats") + " finished this way.");
   }
   return out.join(" ");
 }
@@ -77,16 +79,16 @@ function fcPoll(D, p, c, mine) {
   for (const k of FC_ORDER[c]) v += (mine[k] - d[k]) * (p.p[D.parties.indexOf(FC_PRIM[k])] || 0) * 100 / sum;
   return v;
 }
-/* the address: flows=lnp:88.2,25.5,54.6|on:27,91,55 (points, the order of FC_ORDER) */
+/* the address: flows=lnp:88.2,25.5,54.6|on:27,91,55|ln:85,88,70 (points, the order of FC_ORDER) */
 function fcFormat(mine) {
   const r = (x) => String(Math.round(x * 1000) / 10);
-  return ["lnp", "on"].filter((c) => mine[c]).map((c) => c + ":" + FC_ORDER[c].map((k) => r(mine[c][k])).join(",")).join("|");
+  return ["lnp", "on", "ln"].filter((c) => mine[c]).map((c) => c + ":" + FC_ORDER[c].map((k) => r(mine[c][k])).join(",")).join("|");
 }
 function fcParse(s, def) {
-  const out = { lnp: null, on: null };
+  const out = { lnp: null, on: null, ln: null };
   if (!s) return out;
   for (const part of String(s).split("|")) {
-    const m = part.match(/^(lnp|on):([\d.]+),([\d.]+),([\d.]+)$/);
+    const m = part.match(/^(lnp|on|ln):([\d.]+),([\d.]+),([\d.]+)$/);
     if (!m) continue;
     const vals = m.slice(2).map(Number);
     if (vals.some((v) => !Number.isFinite(v) || v < 0 || v > 100)) continue;

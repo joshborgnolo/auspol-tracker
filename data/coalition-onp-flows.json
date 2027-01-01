@@ -1,0 +1,365 @@
+{
+ "_about": "The share of each group's ballots that reached the Coalition rather than One Nation in state seats that finished that way, estimated from the published distributions of preferences by .build/estimate-coal-onp-flows.py (its notes say how). est is used; err is its largest miss on federal seats the AEC counted (by_year: every seat where the Coalition met a non-Labor finalist; by_seat: those that ended Coalition v One Nation). same: Labor v Coalition flows from this fit, to hold beside state-flows-est.csv.",
+ "elections": {
+  "vic-2026": {
+   "seats": 20,
+   "alp": {
+    "model": 81.27,
+    "replay": 85.06,
+    "est": 83.16,
+    "ballots": 110564
+   },
+   "grn": {
+    "model": 88.16,
+    "replay": 85.55,
+    "est": 86.86,
+    "ballots": 89873
+   },
+   "oth": {
+    "model": 74.95,
+    "replay": 72.66,
+    "est": 73.8,
+    "ballots": 77936
+   }
+  },
+  "sa-2026": {
+   "seats": 4,
+   "alp": {
+    "model": 63.52,
+    "replay": 69.3,
+    "est": 66.41,
+    "ballots": 12843
+   },
+   "grn": {
+    "model": 76.88,
+    "replay": 64.59,
+    "est": 70.74,
+    "ballots": 3332
+   },
+   "oth": {
+    "model": 66.24,
+    "replay": 64.6,
+    "est": 65.42,
+    "ballots": 16768
+   }
+  }
+ },
+ "err": {
+  "alp": 4.1,
+  "grn": 5.06,
+  "oth": 5.2
+ },
+ "by_year": {
+  "1996": {
+   "seats": 2,
+   "alp": {
+    "model": 6.64,
+    "replay": 6.64,
+    "est": 6.64,
+    "counted": 5.62,
+    "ballots": 34850
+   },
+   "grn": {
+    "model": 11.14,
+    "replay": 15.99,
+    "est": 13.56,
+    "counted": 15.63,
+    "ballots": 5465
+   }
+  },
+  "1998": {
+   "seats": 2,
+   "alp": {
+    "model": 40.94,
+    "replay": 40.94,
+    "est": 40.94,
+    "counted": 40.54,
+    "ballots": 35529
+   },
+   "grn": {
+    "model": 65.67,
+    "replay": 66.08,
+    "est": 65.87,
+    "counted": 67.07,
+    "ballots": 1230
+   },
+   "oth": {
+    "model": 67.22,
+    "replay": 68.8,
+    "est": 68.01,
+    "counted": 63.94,
+    "ballots": 3403
+   }
+  },
+  "2001": {
+   "seats": 3,
+   "alp": {
+    "model": 14.06,
+    "replay": 14.06,
+    "est": 14.06,
+    "counted": 12.59,
+    "ballots": 33613
+   },
+   "grn": {
+    "model": 12.08,
+    "replay": 16.52,
+    "est": 14.3,
+    "counted": 17.47,
+    "ballots": 5883
+   }
+  },
+  "2007": {
+   "seats": 1,
+   "alp": {
+    "model": 15.56,
+    "replay": 15.56,
+    "est": 15.56,
+    "counted": 13.71,
+    "ballots": 8368
+   },
+   "grn": {
+    "model": 14.08,
+    "replay": 14.65,
+    "est": 14.36,
+    "counted": 17.39,
+    "ballots": 2892
+   }
+  },
+  "2010": {
+   "seats": 3,
+   "alp": {
+    "model": 18.38,
+    "replay": 18.38,
+    "est": 18.38,
+    "counted": 17.1,
+    "ballots": 35386
+   },
+   "grn": {
+    "model": 18.54,
+    "replay": 19.35,
+    "est": 18.95,
+    "counted": 21.32,
+    "ballots": 10566
+   }
+  },
+  "2013": {
+   "seats": 4,
+   "alp": {
+    "model": 17.79,
+    "replay": 21.48,
+    "est": 19.64,
+    "counted": 17.55,
+    "ballots": 50406
+   },
+   "grn": {
+    "model": 26.35,
+    "replay": 22.92,
+    "est": 24.63,
+    "counted": 26.22,
+    "ballots": 16998
+   }
+  },
+  "2016": {
+   "seats": 11,
+   "alp": {
+    "model": 23.24,
+    "replay": 25.97,
+    "est": 24.6,
+    "counted": 23.92,
+    "ballots": 158543
+   },
+   "grn": {
+    "model": 29.77,
+    "replay": 26.07,
+    "est": 27.92,
+    "counted": 25.04,
+    "ballots": 33526
+   },
+   "oth": {
+    "model": 39.03,
+    "replay": 36.47,
+    "est": 37.75,
+    "counted": 39.24,
+    "ballots": 41882
+   }
+  },
+  "2019": {
+   "seats": 11,
+   "alp": {
+    "model": 24.77,
+    "replay": 27.71,
+    "est": 26.24,
+    "counted": 25.51,
+    "ballots": 149780
+   },
+   "grn": {
+    "model": 27.64,
+    "replay": 24.8,
+    "est": 26.22,
+    "counted": 25.29,
+    "ballots": 50129
+   },
+   "oth": {
+    "model": 31.74,
+    "replay": 30.6,
+    "est": 31.17,
+    "counted": 31.62,
+    "ballots": 30880
+   }
+  },
+  "2022": {
+   "seats": 19,
+   "alp": {
+    "model": 19.81,
+    "replay": 22.41,
+    "est": 21.11,
+    "counted": 20.14,
+    "ballots": 303353
+   },
+   "grn": {
+    "model": 21.91,
+    "replay": 19.46,
+    "est": 20.68,
+    "counted": 17.21,
+    "ballots": 112524
+   },
+   "oth": {
+    "model": 47.72,
+    "replay": 50.02,
+    "est": 48.87,
+    "counted": 54.07,
+    "ballots": 15316
+   }
+  },
+  "2025": {
+   "seats": 17,
+   "alp": {
+    "model": 22.99,
+    "replay": 26.29,
+    "est": 24.64,
+    "counted": 24.75,
+    "ballots": 276108
+   },
+   "grn": {
+    "model": 22.99,
+    "replay": 19.88,
+    "est": 21.44,
+    "counted": 16.38,
+    "ballots": 105667
+   },
+   "oth": {
+    "model": 45.62,
+    "replay": 42.83,
+    "est": 44.23,
+    "counted": 42.86,
+    "ballots": 19141
+   }
+  }
+ },
+ "by_seat": {
+  "Blair 1998": {
+   "alp": {
+    "model": 73.76,
+    "replay": 73.76,
+    "est": 73.76,
+    "counted": 74.45,
+    "ballots": 17239
+   },
+   "grn": {
+    "model": 65.67,
+    "replay": 66.08,
+    "est": 65.87,
+    "counted": 67.07,
+    "ballots": 1230
+   },
+   "oth": {
+    "model": 67.22,
+    "replay": 68.8,
+    "est": 68.01,
+    "counted": 63.94,
+    "ballots": 3403
+   }
+  },
+  "Maranoa 2016": {
+   "alp": {
+    "model": 44.92,
+    "replay": 53.88,
+    "est": 49.4,
+    "counted": 50.28,
+    "ballots": 16456
+   },
+   "grn": {
+    "model": 71.12,
+    "replay": 50.74,
+    "est": 60.93,
+    "counted": 64.66,
+    "ballots": 3056
+   },
+   "oth": {
+    "model": 53.43,
+    "replay": 45.06,
+    "est": 49.25,
+    "counted": 46.71,
+    "ballots": 10193
+   }
+  },
+  "Maranoa 2019": {
+   "alp": {
+    "model": 60.9,
+    "replay": 66.99,
+    "est": 63.94,
+    "counted": 65.02,
+    "ballots": 14427
+   },
+   "grn": {
+    "model": 75.0,
+    "replay": 58.11,
+    "est": 66.55,
+    "counted": 70.41,
+    "ballots": 3177
+   },
+   "oth": {
+    "model": 42.74,
+    "replay": 39.19,
+    "est": 40.96,
+    "counted": 38.08,
+    "ballots": 9642
+   }
+  },
+  "Maranoa 2025": {
+   "alp": {
+    "model": 48.65,
+    "replay": 58.91,
+    "est": 53.78,
+    "counted": 57.88,
+    "ballots": 15675
+   },
+   "grn": {
+    "model": 73.81,
+    "replay": 55.21,
+    "est": 64.51,
+    "counted": 64.75,
+    "ballots": 5032
+   },
+   "oth": {
+    "model": 39.87,
+    "replay": 34.7,
+    "est": 37.28,
+    "counted": 32.26,
+    "ballots": 13015
+   }
+  }
+ },
+ "same": {
+  "vic-2026": {
+   "grn": 82.37,
+   "onp": 12.47,
+   "oth": 48.06
+  },
+  "sa-2026": {
+   "grn": 87.62,
+   "onp": 28.14,
+   "oth": 55.41
+  }
+ }
+}

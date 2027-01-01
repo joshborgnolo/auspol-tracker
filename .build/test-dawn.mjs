@@ -593,7 +593,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   const set = (lnp, on) => { const D = clone(); const i = D.tpp.imp.v.length - 1; D.tpp.imp.v[i] = lnp[0]; D.tpp.imp.ci[i] = lnp[1]; D.tpp.on.v[i] = on[0]; D.tpp.on.cs[i] = on[1]; D.tpp.on.cf[i] = 0; return D; };
   const L_ = [54, 1], T_ = [50.5, 1.4], R_ = [46, 1];
   const cases = [[L_, L_], [T_, T_], [R_, R_], [L_, T_], [T_, L_], [L_, R_], [R_, L_], [R_, T_], [T_, R_]];
-  for (const [a, b] of cases) eq(flowsHead(set(a, b)), "Two-party preferred", "flows heading " + JSON.stringify([a, b]));
+  for (const [a, b] of cases) eq(flowsHead(set(a, b)), "After preferences", "flows heading " + JSON.stringify([a, b]));
   ok(verdicts(set(T_, T_)).lnp.margin === 2.8, "the margin as the site prints it: twice the interval");
 }
 /* the note under the diagram */
@@ -1180,12 +1180,11 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   ok(html.includes(".now-title-row .hero-voters .fd-text{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.35}") && html.includes(".fd-text{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.35}"), "a closed menu's clipped title is tall enough for descenders");
   ok(html.includes('<optgroup label="Overall"><option value="">all voters</option></optgroup>'), "all voters sits under Overall");
   ok(html.includes('summaryShort:()=>') && html.includes('short = (cfg.summaryShort ? cfg.summaryShort(shown) : o.short) || "";'), "a closed menu that overflows its line shows the short form");
-  ok(html.includes('<span data-party="alp" style="color:var(--alp)">Labor</span>') && html.includes('against ${RIV===\'lnp\'?\'the \':\'\'}<button type="button" class="rival-toggle"') && html.includes('data-rival-name>${FNAME[RIV]}</span> <span aria-hidden="true">⇄</span></button>'), "the Sankey margin preserves 'the Coalition' and puts the rival name and switch glyph on its inline button");
-  ok(html.includes('role="switch" aria-checked="${RIV===\'on\'}" aria-label="Switch to ${RIV===\'lnp\'?\'One Nation\':\'Coalition\'}" data-r="${RIV}"'), "the inline opponent button carries the current checked state and the other rival in its accessible label");
-  ok(html.includes("document.addEventListener('click',e=>{const toggle=e.target.closest('#flow-margin-head .rival-toggle');if(toggle)setRiv(RIV==='lnp'?'on':'lnp')});") && !html.includes("$$('.rival-toggle').forEach(toggle=>toggle.addEventListener('click'"), "one delegated click handler reaches the dynamically redrawn phone switch through the shared setRiv transition");
-  ok(html.includes("const name=toggle.querySelector('[data-rival-name]');if(name)name.textContent=FNAME[r]"), "later opponent updates replace only the stable name span, preserving the switch glyph");
-  ok(html.includes("const header=fig.id==='flow-fig'?$('#flow-margin-head'):null"), "the two desktop Sankeys keep their static figure headings, with no duplicate opponent controls");
-  ok(html.includes("color:var(--${lead>0?'alp':RIV})") && html.includes("header.style.color='var(--mute)'"), "the signed lead follows the winner, with the other connecting words neutral");
+  ok(html.includes('<span data-party="${A}" style="color:var(--${A})">${FNAME[A]}</span>') && html.includes('against ${B===\'lnp\'?\'the \':\'\'}<button type="button" class="rival-toggle"') && html.includes('data-rival-name>${FNAME[B]}</span> <span aria-hidden="true">⇄</span></button>'), "the Sankey margin preserves 'the Coalition' and puts the rival name and switch glyph on its inline button");
+  ok(html.includes('aria-label="Against ${theName(B)}. Switch to ${conName(nextCon(con))}" data-r="${B}" data-con="${con}"') && html.includes("const CONS=['lnp','on','ln'],nextCon="), "the inline opponent button steps through three contests, and its label names this one's rival and the next contest");
+  ok(html.includes("document.addEventListener('click',e=>{const toggle=e.target.closest('#flow-margin-head .rival-toggle');if(toggle)setCon(nextCon(FCON))});") && !html.includes("$$('.rival-toggle').forEach(toggle=>toggle.addEventListener('click'"), "one delegated click handler reaches the dynamically redrawn phone switch");
+  ok(html.includes("const header=fig.id==='flow-fig'?$('#flow-margin-head'):null"), "the three desktop Sankeys keep their static figure headings, with no duplicate opponent controls");
+  ok(html.includes("color:var(--${lead>0?A:B})") && html.includes("header.style.color='var(--mute)'"), "the signed lead follows the winner, with the other connecting words neutral");
   ok(indexed(html), "the front page: indexed under its own address");
   ok(/const STARS=\[/.test(html), "the sky's stars");
   ok(!/\.hero\{[^}]*cursor:pointer/.test(html), "the non-clickable sun and hero do not show a pointer cursor");

@@ -55,6 +55,7 @@ Never edit a page the build writes: the next build replaces it.
 | Confidence, vote switching, economy | `confidence.json`, `vote-switching.json`, `macro.json` | `.build/confidence.mjs`, `vote-switching.mjs`, `macro.mjs` |
 | Past terms | `historical-poll-waves.json`, `history-polls-2004-2025.json`, `trove-*`, `newspapers-*`, `newspoll-*` | the one-off imports |
 | Election results and preference flows | `2pp-history.json`, `primary-history.json`, `division-results.json`, `*-flows*.json` | `.build/aec-*.py`, `.build/extract-division-results.mjs` |
+| Coalition v One Nation flows, state seats (estimated) | `coalition-onp-flows.json` | `.build/estimate-coal-onp-flows.py`, by hand |
 | State and Senate results before 2004, and One Nation's share at any size since, for the polls table's election row | `election-state-results.json` | `.build/election-state-results.mjs`, from the counts in `.build/election-state-src/` and the AEC files in `.build/aec-flow-src/fpv/` |
 | First preferences by seat type, for the election row under Demographics by place | `place-results.json` | `.build/extract-place-results.py`, from the counts `aec-primary-history.py` reads |
 | Who won each federal election since 1943, in words on the polls table's election row, with its sources | `election-winners.json` | By hand, after each election |

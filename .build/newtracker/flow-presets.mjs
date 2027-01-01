@@ -20,9 +20,14 @@
    (write_sa), which leaves a district's share right and a sum over districts
    wrong: 53.1 v the Coalition, where each ballot counted once gives 55.4.
    "oth" in both files used here is independents and every other minor party,
-   as in the site's Others. */
+   as in the site's Others.
+
+   Coalition v One Nation ("ln"): shares reaching the COALITION. Data:
+     data/coalition-onp-flows.json (estimate-coal-onp-flows.py), the state seats
+     that finished that way. Victoria 2026 had twenty; SA 2026's four are too few. */
 import fs from "node:fs";
 import path from "node:path";
+import { counted, demosOver, midway } from "../model2/levels.mjs";
 
 export const FLOW_PRESET_STATES = Object.freeze([
   { key: "sa26", jur: "sa", year: 2026, button: "SA 2026", state: "SA", adj: "South Australian", of: "South Australia’s 2026" },
@@ -38,7 +43,8 @@ export function flowPresets(root) {
   const [head, ...lines] = read("data/state-flows-est.csv").trim().split(/\r?\n/).map((l) => l.split(","));
   const est = lines.map((l) => Object.fromEntries(head.map((h, i) => [h, l[i]])));
   const contests = JSON.parse(read("data/state-flows-backtest.json")).contests || {};
-  const out = { lnp: [], on: [] };
+  const out = { lnp: [], on: [], ln: [] }, CO = JSON.parse(read("data/coalition-onp-flows.json"));
+  const mapOf = (jur, year) => JSON.parse(read(`.build/map/${jur}${year % 100}/data-${jur}${year % 100}.json`));
   for (const { key, jur, year, button, state, adj, of } of FLOW_PRESET_STATES) {
     const name = { key, button, state, adj, of };
     const row = (party) => {
@@ -52,11 +58,37 @@ export function flowPresets(root) {
     const c = contests[`${jur}-${year}-alp-onp`];
     if (c) out.on.push({ ...name, f: { lnp: tenth(c.model.lib / 100), grn: tenth(c.model.grn / 100), oth: tenth(c.model.oth / 100) },
       seats: c.seats, err: errSpan([c.err90.lib, c.err90.grn, c.err90.oth]) });
-    else out.on.push({ ...name, f: null, finals: labOnFinals(JSON.parse(read(`.build/map/${jur}${year % 100}/data-${jur}${year % 100}.json`))) });
+    else out.on.push({ ...name, f: null, finals: finalsOf(mapOf(jur, year), "alp,onp") });
+    const v = CO.elections[`${jur}-${year}`];
+    out.ln.push(v.seats >= LN_MIN ? { ...name, f: { alp: tenth(v.alp.est / 100), grn: tenth(v.grn.est / 100), oth: tenth(v.oth.est / 100) },
+      seats: v.seats, err: errSpan([CO.err.alp, CO.err.grn, CO.err.oth]) } : { ...name, f: null, finals: finalsOf(mapOf(jur, year), "lnp,onp") });
   }
   return out;
 }
+/* under ten seats a state's count is its own districts, not its voters */
+const LN_MIN = 10;
 
-/* the districts whose final two were Labor and One Nation, from the map's record of the count */
-export const labOnFinals = (map) => map.divs
-  .filter((d) => (d.tcp || []).map(([i]) => d.c[i][3]).sort().join() === "alp,onp").map((d) => d.n);
+/* The site's own Coalition v One Nation flows, for a contest no election has
+   counted nationally (Maranoa alone finished that way in 2025). Each group's
+   level is midway, in log-odds and to the nearest point, between DemosAU's
+   newest answers and Victoria's November 2026 count: the rule, and for Labor
+   and the Greens the very figures, the /model2/ page uses (model2/run.mjs
+   TARGETS), so the two can't part. Others take the same rule on the estimate
+   of that count in data/coalition-onp-flows.json.
+   band: how far the furthest of the readings behind a level sits from it, plus
+   the estimate's largest miss on counted federal seats. A range, not a
+   sampling interval, as FP_ON_BAND is. */
+export function coalitionOnpFlows(root) {
+  const CO = JSON.parse(fs.readFileSync(path.join(root, "data/coalition-onp-flows.json"), "utf8")), vic = CO.elections["vic-2026"], CT = counted();
+  const f = {}, band = {};
+  for (const k of ["alp", "grn", "oth"]) {
+    const demos = demosOver(k).at(-1).v, est = vic[k].est / 100, count = CT[k] ? CT[k].at(-1).v : est;
+    f[k] = midway(demos, count);
+    band[k] = Math.round(100 * (Math.max(...[demos, est, count].map((v) => Math.abs(v - f[k]))) + CO.err[k] / 100)) / 100;
+  }
+  return { f, band };
+}
+
+/* the districts whose final two were this pair of parties, from the map's record of the count */
+export const finalsOf = (map, pair) => map.divs
+  .filter((d) => (d.tcp || []).map(([i]) => d.c[i][3]).sort().join() === pair).map((d) => d.n);
