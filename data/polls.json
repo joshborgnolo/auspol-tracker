@@ -12816,8 +12816,17 @@
         "tpp_alp": 48.3,
         "tppEra": "1955",
         "dateStart": "1958-11-15",
+        "published": "1958-11-20",
+        "raw": {
+          "alp": 43,
+          "lnp": 43,
+          "dlp": 6,
+          "oth": 1
+        },
+        "und": 7,
+        "undBasis": "raw",
         "url": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14050755/19751202-1.pdf",
-        "sourceNote": "Gallup’s final poll, taken the weekend before the election: Liberal-Country 46, Labor 46, DLP 7, others 1, from Roy Morgan’s own record of its election polls. The weekend is counted back from that record and The Canberra Times of 2 December 1972, which say final polls were taken about a week before voting."
+        "sourceNote": "Gallup’s final poll, taken over the weekend of 15–16 November 1958. The Sun-Herald of 16 November said it was then being taken, for The Sun to publish on Thursday. As answered: Liberal-Country 43, Labor 43, DLP 6, others 1, undecided 7, from a table of Gallup’s campaign polls in a published account of the election. With the undecided shared out: Liberal-Country 46, Labor 46, DLP 7, others 1, as in that account and Roy Morgan’s own record of its election polls."
       },
       {
         "date": "1958-11-22",
