@@ -12803,6 +12803,35 @@
         "sourceNote": "Taken over the weekend of 1–2 November 1958, three weeks before the election. As answered: Liberal-Country 43, Labor 40, DLP 7, others 1, undecided 9; Gallup gave the undecided to the party each said they voted for last time."
       },
       {
+        "date": "1958-11-09",
+        "firm": "Morgan",
+        "dateStart": "1958-11-08",
+        "published": "1958-11-16",
+        "lnp": 45,
+        "alp": 47,
+        "grn": null,
+        "onp": null,
+        "dem": null,
+        "dlp": 7,
+        "oth": 1,
+        "tpp_lnp": null,
+        "tpp_alp": null,
+        "primaryOnly": true,
+        "sample": 532,
+        "raw": {
+          "alp": 42,
+          "lnp": 39,
+          "dlp": 6,
+          "oth": 1
+        },
+        "und": 12,
+        "undBasis": "raw",
+        "cycleScope": "selected-seat-18",
+        "seatCount": 18,
+        "url": "https://news.google.com/newspapers?id=8HdWAAAAIBAJ&sjid=9uQDAAAAIBAJ&pg=704,4441372",
+        "sourceNote": "The Gallup Poll asked 532 electors in 18 marginal seats, all in the capital cities. As answered: Labor 42, Liberal 39, DLP 6, others 1, undecided 12. With the undecided shared out: Labor 47, Liberal 45, DLP 7, others 1."
+      },
+      {
         "date": "1958-11-16",
         "firm": "Morgan",
         "lnp": 46,
