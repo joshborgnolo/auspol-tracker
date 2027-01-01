@@ -12855,6 +12855,14 @@
         "und": 7,
         "undBasis": "raw",
         "url": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14050755/19751202-1.pdf",
+        "sources": [
+          {
+            "label": "Self-hosted article PDF",
+            "url": "https://auspoltracker.com/poll-articles/Gallup_Sun-Herald_1958-11-16_page-1.pdf",
+            "publisher": "The Sun-Herald",
+            "role": "sample"
+          }
+        ],
         "sourceNote": "Gallup’s final poll, taken over the weekend of 15–16 November 1958. The Sun-Herald of 16 November said it was then being taken, for The Sun to publish on Thursday. As answered: Liberal-Country 43, Labor 43, DLP 6, others 1, undecided 7, from a table of Gallup’s campaign polls in a published account of the election. With the undecided shared out: Liberal-Country 46, Labor 46, DLP 7, others 1, as in that account and Roy Morgan’s own record of its election polls."
       },
       {
