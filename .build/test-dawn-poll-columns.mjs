@@ -97,6 +97,12 @@ try {
   for (const heads of await page.$$eval("#d-ref table.tb", (tables) => tables.map((t) => [...t.querySelectorAll("thead th")].map((th) => th.textContent))))
     if (heads.includes("OTH")) assert.equal(heads.at(-1), "OTH", `1990's opened result: ${heads}`);
   console.log(`PASS: Others is the last party in all ${orders.length} tables, and 1990's Democrats are counted once`);
+  await page.select("#cycle", "1980");
+  await page.waitForSelector('#list tr.ref-row[data-election="1980"] :is(.expand,.ref-name)');
+  assert.match(await page.$eval("#list tr.ref-row :is(.expand,.ref-name)", (el) => el.textContent), /^Official count/, "1983 is an official count, not an AEC anachronism");
+  await page.select("#cycle", "2004");
+  await page.waitForSelector('#list tr.ref-row[data-election="2004"] :is(.expand,.ref-name)');
+  assert.equal(await page.$eval("#list tr.ref-row :is(.expand,.ref-name)", (el) => el.textContent), "AEC count", "2007 is an AEC count even without an AEC results link");
   await page.select("#cycle", "all");
   await page.waitForFunction(() => [...document.querySelectorAll(".month-title h2")].some((el) => Number(el.textContent.slice(-4)) < 2000));
   await page.select("#house", "Essential");

@@ -2011,11 +2011,11 @@ const refFacet=e=>(F==='primary'&&!consideration)||F==='twopp'||(F==='seats'&&!!
 const electionRef=()=>{const e=CYCLE!=='current'&&CYCLE!=='all'?(DATA.electionRefs||{})[CYCLE]||null:null;return e&&refFacet(e)?e:null};
 const FOLD_NAME={grn:'the Greens',onp:'One Nation',dem:'the Democrats',dlp:'the DLP'};
 function refTable(e,labels,colCount,colgroup,key=CYCLE){
-  const date=fdate(e.date),name=e.url?'AEC count':'Official count',open=!!e.ledger,
+  const date=fdate(e.date),name=e.year>=1984?'AEC count':'Official count',open=!!e.ledger,
     detailId=key===CYCLE?'d-ref':'d-ref-'+key,
     voters=e.votes==null?'–':Number(e.votes).toLocaleString('en-AU'),
     src=open?`<button class="expand" type="button" aria-label="${esc(name+', '+date+(e.ledger.sen?', state and Senate results':', results by state'))}" aria-controls="${detailId}" aria-expanded="false"><span class="chev" aria-hidden="true"></span>${name}</button>`
-      :e.url?`<a class="ref-name" href="${esc(e.url)}" target="_blank" rel="noopener">AEC count ↗︎</a>`:'<span class="ref-name">Official count</span>';
+      :e.url?`<a class="ref-name" href="${esc(e.url)}" target="_blank" rel="noopener">${name} ↗︎</a>`:`<span class="ref-name">${name}</span>`;
   let cells;
   const parties=F==='primary'?ORDER.filter(k=>e.p[k]!=null):F==='seats'?ORDER.filter(k=>e.seats.p[k]!=null):ORDER;
   if(F==='seats'){
