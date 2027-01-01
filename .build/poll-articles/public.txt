@@ -1860,3 +1860,7 @@ Spectrum_Age_1983-02-28_page-3.pdf  # beside its own address: the publisher's ow
 Spectrum_SMH_1984-11-30_page-1.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
 Saulwick_Age_1987-03-28_page-1.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
 Saulwick_Age_1987-04-01_page-1.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
+Gallup_Sun-Herald_1954-11-14_page-12.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
+Gallup_Sun-Herald_1955-01-16_page-19.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
+Gallup_Sun-Herald_1955-03-20_page-25.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
+Gallup_Sun-Herald_1958-08-31_page-13.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026

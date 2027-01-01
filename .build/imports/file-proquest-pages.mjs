@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* Newspaper pages the owner saved from ProQuest by hand from 30 December 2026 to 1 January 2027: McNair Anderson, AGB McNair,
-   Saulwick (The Age Poll and Herald Survey), Quadrant, and Spectrum. Files each page, links it from the polls it
+   Saulwick (The Age Poll and Herald Survey), Quadrant, Spectrum, and the Gallup Poll. Files each page, links it from the polls it
    reports, and takes from it the fieldwork days, sample, and publication day it prints. No vote figure changes.
      node .build/imports/file-proquest-pages.mjs [--apply] */
 import { copyFileSync, existsSync, mkdirSync, readFileSync } from "node:fs";
@@ -9,6 +9,10 @@ import { writeAtomic } from "../atomic-write.mjs";
 
 const apply = process.argv.includes("--apply"), ART = ".build/poll-articles";
 const PAGES = [
+  {"file": "Gallup_Sun-Herald_1954-11-14_page-12.pdf", "dir": "Morgan Gallup articles", "saved": "November_14,_1954_(Page_12_of_.pdf", "id": "2525049034", "paper": "The Sun-Herald", "on": "14 November 1954", "page": 12, "firm": "Morgan", "dates": ["1954-10-15"]},
+  {"file": "Gallup_Sun-Herald_1955-01-16_page-19.pdf", "dir": "Morgan Gallup articles", "saved": "January_16,_1955_(Page_19_of_6.pdf", "id": "2525123284", "paper": "The Sun-Herald", "on": "16 January 1955", "page": 19, "firm": "Morgan", "dates": ["1954-12-15"]},
+  {"file": "Gallup_Sun-Herald_1955-03-20_page-25.pdf", "dir": "Morgan Gallup articles", "saved": "March_20,_1955_(Page_25_of_79).pdf", "id": "2524952244", "paper": "The Sun-Herald", "on": "20 March 1955", "page": 25, "firm": "Morgan", "dates": ["1955-02-15"]},
+  {"file": "Gallup_Sun-Herald_1958-08-31_page-13.pdf", "dir": "Morgan Gallup articles", "saved": "August_31,_1958_(Page_13_of_11.pdf", "id": "2524983448", "paper": "The Sun-Herald", "on": "31 August 1958", "page": 13, "firm": "Morgan", "dates": ["1958-08-15"]},
   {"file": "AGB-McNair_SMH_1992-03-24_page-1.pdf", "dir": "McNair articles", "saved": "March_24,_1992_(Page_1_of_47).pdf", "id": "2527586585", "paper": "The Sydney Morning Herald", "on": "24 March 1992", "page": 1, "firm": "AGB McNair", "dates": ["1992-03-11"]},
   {"file": "AGB-McNair_SMH_1993-03-11_page-1.pdf", "dir": "McNair articles", "saved": "March_11,_1993_(Page_1_of_89).pdf", "id": "2527561725", "paper": "The Sydney Morning Herald", "on": "11 March 1993", "page": 1, "firm": "AGB McNair", "dates": ["1993-03-06"]},
   {"file": "AGB-McNair_SMH_1993-09-29_page-2.pdf", "dir": "McNair articles", "saved": "September_29,_1993_(Page_2_of_.pdf", "id": "2527686874", "paper": "The Sydney Morning Herald", "on": "29 September 1993", "page": 2, "firm": "AGB McNair", "dates": ["1993-09-29"]},

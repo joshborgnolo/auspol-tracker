@@ -12351,7 +12351,17 @@
         "tpp_lnp": 53,
         "tpp_alp": 47,
         "tppEra": "1954",
-        "dateApprox": "month"
+        "dateApprox": "month",
+        "published": "1954-11-14",
+        "raw": {
+          "alp": 43,
+          "lnp": 50,
+          "oth": 0
+        },
+        "und": 7,
+        "undBasis": "raw",
+        "sourceNote": "October 1954, as reported in The Sun-Herald. As answered: Liberal-Country 50, Labor 43, undecided 7; Gallup shared out the undecided.",
+        "url": "https://www.proquest.com/docview/2525049034"
       },
       {
         "date": "1954-12-15",
@@ -12366,7 +12376,17 @@
         "tpp_lnp": 53.8,
         "tpp_alp": 46.2,
         "tppEra": "1954",
-        "dateApprox": "month"
+        "dateApprox": "month",
+        "published": "1955-01-16",
+        "raw": {
+          "alp": 41,
+          "lnp": 48,
+          "oth": 1
+        },
+        "und": 10,
+        "undBasis": "raw",
+        "sourceNote": "December 1954, as reported in The Sun-Herald. As answered: Liberal-Country 48, Labor 41, independents 1, undecided 10; Gallup shared out the undecided.",
+        "url": "https://www.proquest.com/docview/2525123284"
       },
       {
         "firm": "Morgan",
@@ -12381,7 +12401,17 @@
         "tppEra": "1954",
         "tpp_alp": 44,
         "tpp_lnp": 56,
-        "dateApprox": "month"
+        "dateApprox": "month",
+        "published": "1955-03-20",
+        "raw": {
+          "alp": 40,
+          "lnp": 50,
+          "oth": 0
+        },
+        "und": 10,
+        "undBasis": "raw",
+        "sourceNote": "Before the Labor conference at Hobart, as reported in The Sun-Herald. As answered: Liberal-Country 50, Labor 40, undecided 10; Gallup shared out the undecided.",
+        "url": "https://www.proquest.com/docview/2524952244"
       },
       {
         "date": "1955-04-15",
@@ -12713,7 +12743,9 @@
         },
         "und": 14,
         "undBasis": "raw",
-        "sourceNote": "August 1958, soon after the Budget, from the table in The Sun-Herald’s report of the October poll. As answered: Liberal-Country 43, Labor 35, DLP 7, others 1, undecided 14; Gallup gave the undecided to the party each said they voted for last time."
+        "sourceNote": "August 1958, soon after the Budget, from the table in The Sun-Herald’s report of the October poll. As answered: Liberal-Country 43, Labor 35, DLP 7, others 1, undecided 14; Gallup gave the undecided to the party each said they voted for last time.",
+        "published": "1958-08-31",
+        "url": "https://www.proquest.com/docview/2524983448"
       },
       {
         "date": "1958-10-15",
