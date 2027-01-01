@@ -1,0 +1,237 @@
+                                                                        Ground Floor, 2-12 Mountain Street
+                                                                                         Ultimo NSW 2007
+                                                                                          +61 2 9406 5800
+                                                                                            au.yougov.com
+
+Publication date: September 2nd 2025
+
+ Short Methodology Statement
+ Research company                  YouGov Galaxy Pty Ltd
+
+ Client commissioning the          Blueprint Institute
+ research
+
+ Fieldwork dates                   10th July – 24th July 2025
+
+ Mode of data collection           Online recruited from research panel (100%)
+
+ Target population                 Australians eligible to vote
+
+ Sample size                       5,007
+
+ Australian Polling Council        Yes
+ compliant
+
+ URL of Long Methodology           https://au.yougov.com/results/apc
+ statement
+
+ Is voting intention published?    No
+
+
+ Long Methodology Statement
+
+ Effective sample size after       2,922
+ weighting applied
+
+ Margin of error associated with   ±1.4
+ effective sample size
+
+ Quotas and weighting              Not applicable for Bayesian MRP models – credible intervals for
+                                   national vote shares range between
+
+ Weighting method used             Bayesian post-stratification estimation
+
+ Full question text, responses     Below for published questions
+ categories and randomisation
+
+ Source of online sample           Selected from previously recruited online panels of research
+                                   participants using quotas based on weighting frame and past vote.
+
+ Positioning of voting intention   After demographics
+ questions in questionnaire?
+
+ How were undecided voters         Voters were given an option to select “don’t know”
+ handled?
+
+ 2PP calculation method            Not applicable to survey
+
+
+
+
+                                                          YouGov Galaxy Pty Ltd. I ABN: 81 108 247 767
+YouGov Galaxy Pty Ltd. I ABN: 81 108 247 767
+Full Question Text of Published Questions
+
+
+          Q1             Q1. In the 2025 Federal election that took place on May 3rd       Ask eligible
+                                                                                           voters
+                         2025, how did you vote?
+                         Here are the choices that were on the ballot in your local
+                         electorate Which one did you vote for as your first preference?
+                         Single select, Ballot order
+                         Party totals are a NET of candidate selections by each
+                         party
+                    1.   Labor
+
+                    2.   Coalition
+
+                    3.   Greens
+
+                    4.   Pauline Hanson’s One Nation
+
+                    5.   Independent
+
+                    6.   Other
+
+                    7.   Did not vote                                                      Fixed,
+                                                                                           exclusive
+
+          Q2             Q2. Regardless of when you voted (before or on election           Ask eligible
+                         day)... When did you decide which way you were going to           voters
+                         vote for your first preference?
+                         Single select
+                    1.   Before March 2025
+                    2.   Between March and April
+                    3.   About one month before election day
+                    4.   About two weeks before election day
+                    5.   About one week before election day
+                    6.   I decided on election day (May 3rd) or day I voted early
+                    7.   Don’t know                                                        Fixed
+
+          Q3             Who would you currently consider voting for as your first         Ask eligible
+                         preference, if you had to vote tomorrow for the House of          voters
+                         Representatives (Lower House)?
+
+                         Please choose all parties/candidates who you realistically
+                         would consider voting for
+                         Multiple select, randomise
+                    1.   Labor
+                    2.   The Liberal/National Coalition (LNP)
+                    3.   The Greens
+                    4.   One Nation
+                    5.   Independent
+                    6.   Another Party (please specify)                                    Fixed
+                                                                                           Open text box
+
+          Q4             If you had to vote tomorrow, and these were the choices on        Ask eligible
+                         the ballot in your local electorate, how would you vote?          voters
+
+
+
+
+                                                           YouGov Galaxy Pty Ltd. I ABN: 81 108 247 767
+               Select all options in order of your preference
+               Rank
+               DISPLAY LIST OF PARTIES THAT RAN IN RELEVANT
+               ELECTORATE DURING THE 2025 FEDERAL ELECTION
+               Don’t know                                                         Fixed,
+                                                                                  exclusive
+
+ Q5            Have you ever voted for The Liberal-National Coalition (LNP) Ask eligible
+               in any previous federal elections?                           voters
+               Single select
+          1.   Yes
+          2.   No
+
+Q6             Do you agree or disagree with the following statements:            Ask eligible
+                                                                                  voters
+               Dynamic grid, row randomise, column reverse
+         Rows
+          1. The Liberal-National Coalition is aligned with my personal
+               values and priorities.
+          2. The Liberal-National Coalition is in touch with modern
+               Australia.
+          3. The Liberal-National Coalition need to present a more
+               comprehensive and credible policy platform before I’d
+               consider voting for them at the next election.
+      Columns
+            1.
+          1. Agree
+          2. Disagree
+          3. Unsure                                                               Fixed
+
+Q7             Do you agree or disagree with the following: I would only       Ask eligible
+               consider a party ready to govern if they have credible policies voters
+               to address climate change and its impacts.
+               Single select, reverse
+          1.   Agree
+          2.   Disagree
+          3.   Unsure                                                          Fixed
+
+
+Q8             Do you feel that the priorities of the Liberal-National Coalition Ask eligible
+               (LNP) align with your own priorities in the following policy      voters
+               areas?
+               Grid, column reverse
+         Rows
+          1. Managing the economy to improve living standards
+          2. Protecting Australia’s interests in international affairs and
+              national security
+          3. Responding effectively to climate change and its impacts
+          4. Building more infrastructure like roads and hospitals
+          5. Managing Australia’s shift to a mix of renewable energy and
+              storage sources like solar, wind, batteries and hydro-
+              electricity.
+          6. Improving access to affordable housing
+      Columns
+
+
+
+
+                                                  YouGov Galaxy Pty Ltd. I ABN: 81 108 247 767
+      1.   Yes
+      2.   No
+      3.   Unsure                                                            Fixed
+
+Q9         The Liberals and Nationals are currently debating whether to Ask eligible
+           keep or drop their commitment to reducing emissions to net voters
+           zero by 2050 — a policy designed to address climate change.
+           Do you think they should:
+           Single select, reverse
+      1.   Keep the emissions reduction target
+      2.   Drop the emissions reductions target
+      3.   Unsure/ I don’t know                                         Fixed
+
+Q11        What statement best reflects your thoughts about the Liberal- Ask eligible
+           National Coalition's (LNP) approach to climate change?        voters
+           Single select, reverse
+      1.   The Coalition is serious about effectively addressing climate
+           change and its impacts
+      2.   The Coalition is not serious about addressing climate change
+           and its impacts
+      3.   I am not sure what to think or does not impact my thinking    Fixed
+
+Q12        Who do you trust MOST to inform you when it comes to              Ask eligible
+           climate change?                                                   voters
+
+          Please select only one option
+          Single select, randomise
+      1. Farmers
+      2. Scientists
+      3. Businesses
+      4. Environment groups
+      5. Community groups
+      6. Politicians
+      7. Friends and family
+      8. Think tanks
+      9. None of these                                                       Fixed
+      10. Unsure                                                             Fixed
+
+Q10        On 27 June of this year, the new opposition spokesman for  Ask eligible
+           Energy and Emissions Reduction, said Australia's renewable voters
+           energy target was "trashing our economy".
+
+           Based on this statement, how does the Coalition’s (LNP)
+           approach to renewables affect your confidence in voting for
+           the Liberal-National Coalition?
+           Single select, randomise
+      1.   More confident to vote for them
+      2.   Less confident to vote for them
+      3.   It has no impact on my vote                                       Fixed
+      4.   Unsure                                                            Fixed
+
+
+
+
+                                             YouGov Galaxy Pty Ltd. I ABN: 81 108 247 767
+

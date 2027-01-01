@@ -357,7 +357,7 @@ export function validate(D) {
     //      the automated houses. Only those houses have a source to link.
     if (p.methodUrl != null && (typeof p.methodUrl !== "string" || !/^https:\/\/.+\..+\//.test(p.methodUrl)))
       fail("method-url", `methodUrl = ${JSON.stringify(p.methodUrl)}`);
-    if (p.methodUrl != null && !["YouGov", "Newspoll", "Newspoll (pooled)", "RedBridge/Accent", "RedBridge/Accent (MRP)", "Redbridge", "DemosAU", "DemosAU (MRP)", "Essential", "Fox & Hedgehog"].includes(p.pollster))
+    if (p.methodUrl != null && !["YouGov", "YouGov (MRP)", "Newspoll", "Newspoll (pooled)", "RedBridge/Accent", "RedBridge/Accent (MRP)", "Redbridge", "DemosAU", "DemosAU (MRP)", "Essential", "Fox & Hedgehog"].includes(p.pollster))
       fail("method-url", `methodUrl on a row for ${p.pollster}`);
     //      A statement goes only on the poll it describes: where its text is
     //      on file, its fieldwork and sample must be this row's.

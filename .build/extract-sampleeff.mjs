@@ -268,7 +268,7 @@ const YG_LISTING = "https://yougov.com/about/methodology/australian-polling-coun
 function ygSeries(title) {
   if (/sky/i.test(title)) return "sky";
   if (/news24/i.test(title)) return "news24";
-  if (/mrp/i.test(title)) return "mrp";
+  if (/mrp|climate\s+council\s+epbc/i.test(title)) return "mrp";
   return "publicdata";
 }
 /* Statement date from the link text: "News24 Pulse 25th Aug 2026",
@@ -312,11 +312,11 @@ async function legYouGov(needDates) {
   while ((lm = linkRe.exec(html))) {
     const href = lm[1];
     const title = lm[2].replace(/<[^>]+>/g, "").trim();
-    if (!/news24|sky\s*news|skypulse|public\s*data/i.test(title)) continue;
+    if (!/news24|sky\s*news|skypulse|public\s*data|blueprint|climate\s*council/i.test(title)) continue;
     if (/state poll|queensland|victoria|south australia|dunkley/i.test(title)) continue;
     const when = ygStatementDate(title, href);
-    if (!when) { console.log("  warn: no date parsed from YouGov link: " + title.slice(0, 60)); continue; }
-    if (!needDates.some((d) => Math.abs(ddays(d, when)) <= 14)) continue;
+    if (!when && ygSeries(title) !== "mrp") { console.log("  warn: no date parsed from YouGov link: " + title.slice(0, 60)); continue; }
+    if (when && !needDates.some((d) => Math.abs(ddays(d, when)) <= 14)) continue;
     const slug = "yougov-" + href.split("/").pop().replace(/[^A-Za-z0-9]+/g, "_").slice(0, 60);
     let rec = null;
     try {
@@ -888,6 +888,10 @@ for (const p of D.polls) {
     ? [...new Set(records
         .filter((r) => r.pollster === "YouGov" && statementFits(r, p) && r.series === rowSeries(p))
         .map((r) => r.href))]
+    : p.pollster === "YouGov (MRP)"
+    ? [...new Set(records
+        .filter((r) => r.pollster === p.pollster && statementFits(r, p))
+        .map((r) => r.href))]
     : p.pollster === "Newspoll"
     ? [...new Set(npLinks
         .filter((l) => !l.state && statementFits(l, p) && Math.abs(ddays(l.when, (p.published || p.date).slice(0, 10))) <= 7)
@@ -1025,6 +1029,8 @@ samplePools.Essential = essSamplePool;
 const samples = [];
 for (const p of tailOff ? [] : D.polls) {
   if (!NEED_HOUSES.includes(p.pollster)) continue;
+  // An MRP statement's full survey n need not equal the row's voting-intention base after exclusions.
+  if (p.pollster === "YouGov (MRP)") continue;
   let cands;
   if (p.pollster.startsWith("YouGov")) {
     if (typeof p.methodUrl !== "string") continue;

@@ -1,0 +1,178 @@
+                                                                        Ground Floor, 2-12 Mountain Street
+                                                                                         Ultimo NSW 2007
+                                                                                          +61 2 9406 5800
+                                                                                            au.yougov.com
+
+Publication date: 21st November 2025
+
+
+ Short Methodology Statement
+
+ Research company                  YouGov Galaxy Pty Ltd
+
+ Client commissioning the          Climate Council
+ research
+
+ Fieldwork dates                   12th November – 17th November 2025
+
+ Mode of data collection           Online recruited from research panel (100%)
+
+ Target population                 Australians eligible to vote
+
+ Sample size                       3783
+
+ Australian Polling Council        Yes
+ compliant
+
+ URL of Long Methodology           https://au.yougov.com/results/apc
+ statement
+
+ Is voting intention published?    Yes
+
+
+
+ Long Methodology Statement
+
+ Effective sample size after       2550
+ weighting applied
+
+ Margin of error associated with   ±1.59
+ effective sample size
+
+ Quotas and weighting – general    Age, Gender, Education, AEC region, household income, 2025
+                                   Federal Election vote and 2023 Voice Referendum vote.
+
+ Weighting method used -           Rim weighting.
+ general
+
+ Quotas and weighting – MRP        Not applicable for Bayesian MRP models – credible intervals for
+                                   national vote shares range between.
+
+ Weighting method used - MRP       Bayesian post-stratification estimation.
+
+ Full question text, responses     Below for published questions
+ categories and randomisation
+
+ Source of online sample           Selected from previously recruited online panels of research
+                                   participants using quotas based on weighting frame and past vote.
+
+ Positioning of voting intention   After demographics
+ questions in questionnaire?
+
+
+
+
+                                                          YouGov Galaxy Pty Ltd. I ABN: 81 108 247 767
+How were undecided voters   Voters were given an option to select “don’t know”
+handled?
+
+2PP calculation method      NA
+
+
+
+
+                                               YouGov Galaxy Pty Ltd. I ABN: 81 108 247 767
+Full Question Text of Published Questions
+
+
+         Q3           Do you agree or disagree with this statement:                       Ask eligible
+                                                                                          voters
+                      Australia’s national environment law should protect our
+                      environment from the impacts of climate change.
+                      Single select, reverse
+                 1.   Strongly agree
+                 2.   Agree
+                 3.   Neutral/undecided/unsure
+                 4.   Disagree
+                 5.   Strongly disagree
+
+
+         Q4           Do you agree or disagree with this statement:                       Ask eligible
+                                                                                          voters
+                      Australia’s national environment law should consider the
+                      impacts of climate change when assessing fossil fuel
+                      projects.
+                      Single select, reverse
+                 1.   Strongly agree
+                 2.   Agree
+                 3.   Neutral/undecided/unsure
+                 4.   Disagree
+                 5.   Strongly disagree
+
+         Q5           Do you agree or disagree with this statement:                       Ask eligible
+                                                                                          voters
+                      A credible environment law would not allow companies to
+                      expand coal and gas projects that increase climate
+                      pollution.
+                      Single select, reverse
+                 1.   Strongly agree
+                 2.   Agree
+                 3.   Neutral/undecided/unsure
+                 4.   Disagree
+                 5.   Strongly disagree
+
+         Q6           Do you agree or disagree with this statement:                       Ask eligible
+                                                                                          voters
+                      Coal and gas projects should not be fast-tracked under our
+                      national environment law.
+                      Single select, reverse
+                 1.   Strongly agree
+                 2.   Agree
+                 3.   Neutral/undecided/unsure
+                 4.   Disagree
+                 5.   Strongly disagree
+
+         Q7           Do you agree or disagree with this statement:                       Ask eligible
+                                                                                          voters
+                      The federal government should retain the power to prevent
+                      coal and gas mines from harming water resources rather
+
+
+
+
+                                                           YouGov Galaxy Pty Ltd. I ABN: 81 108 247 767
+           than handing such decisions over to state or territory
+           governments.
+           Single select, reverse
+      1.   Strongly agree
+      2.   Agree
+      3.   Neutral/undecided/unsure
+      4.   Disagree
+      5.   Strongly disagree
+
+Q8         If the proposed environment law undermined Australia’s ability to Ask eligible
+           reach our climate targets, would you be:                          voters
+
+           Please select one option only
+           Single select, reverse
+      1.   Extremely concerned
+      2.   Concerned
+      3.   Neutral/undecided/unsure
+      4.   Unconcerned
+      5.   Extremely unconcerned
+
+Q9         If the Prime Minister decides not to include climate change in the Ask eligible
+           environment laws, what is closest to your view of that decision? voters
+
+
+           Single select, reverse
+      1.   Right decision
+      2.   Wrong decision
+
+Q10        Are you more or less likely to vote for Labor if the Albanese        Ask eligible
+           Labor Government doesn’t address climate change in our new           voters
+           national environment law?
+
+
+           Single select, reverse (1-4)
+      1.   Much more likely
+      2.   More likely
+      3.   Less likely
+      4.   Much less likely
+      5.   Unchanged                                                            Fixed
+
+
+
+
+                                                 YouGov Galaxy Pty Ltd. I ABN: 81 108 247 767
+

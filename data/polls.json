@@ -1890,6 +1890,7 @@
       "pollster": "YouGov (MRP)",
       "client": "Blueprint Institute",
       "sample": 5007,
+      "sampleEff": 2922,
       "alp": null,
       "lnp": null,
       "grn": null,
@@ -1907,7 +1908,8 @@
         "oth": 4
       },
       "consBasis": "Would consider",
-      "url": "https://blueprintinstitute.s3.ap-southeast-2.amazonaws.com/Final_YouGov_Blueprint_MRP_report_compressed.pdf"
+      "url": "https://blueprintinstitute.s3.ap-southeast-2.amazonaws.com/Final_YouGov_Blueprint_MRP_report_compressed.pdf",
+      "methodUrl": "https://d3nnbamw3dez3b.cloudfront.net/documents/BluePrintInstitute_Jul25poll_051125_methodology_statement_mrp.pdf"
     },
     {
       "date": "2025-07-30",
@@ -2560,6 +2562,7 @@
       "pollster": "YouGov (MRP)",
       "client": "Climate Council",
       "sample": 3530,
+      "sampleEff": 2550,
       "alp": 34,
       "lnp": 26,
       "grn": 12,
@@ -2576,7 +2579,8 @@
         "oth": 16
       },
       "consBasis": "Would consider",
-      "url": "https://www.climatecouncil.org.au/wp-content/uploads/2025/11/ClimateCouncil_EPA_MRP_Report_201125_national.pdf"
+      "url": "https://www.climatecouncil.org.au/wp-content/uploads/2025/11/ClimateCouncil_EPA_MRP_Report_201125_national.pdf",
+      "methodUrl": "https://d3nnbamw3dez3b.cloudfront.net/documents/ClimateCouncil_EPBC_Polling_Council_Methodology_Statement_Nov25.pdf"
     },
     {
       "date": "2025-11-20",

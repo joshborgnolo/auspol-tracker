@@ -89,6 +89,15 @@ const renderRow = template.slice(start, end).replace(/^function rowMarkup/, "row
 }
 const D = JSON.parse(fs.readFileSync(path.join(ROOT, ".build/newtracker/assets/dawn-polls.json"), "utf8"));
 const byKey = Object.fromEntries(D.polls.map((p) => [p.k, p]));
+for (const [key, sample, sampleEff, statement] of [
+  ["yougov-mrp-2025-07-29", 5007, 2922, "BluePrintInstitute_Jul25poll_051125_methodology_statement_mrp.pdf"],
+  ["yougov-mrp-2025-11-17", 3530, 2550, "ClimateCouncil_EPBC_Polling_Council_Methodology_Statement_Nov25.pdf"],
+]) {
+  const row = byKey[key];
+  assert.equal(row.n, sample, `${key}: the reported voting-intention base stays unchanged`);
+  assert.equal(row.se, sampleEff, `${key}: its commissioned statement's effective sample is shown`);
+  assert.ok(row.links.some((l) => l.href.endsWith(statement)), `${key}: its commissioned APC statement is linked`);
+}
 const CHROME = process.env.CHROME || ["/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/usr/bin/google-chrome-stable", "/usr/bin/google-chrome"].find((p) => fs.existsSync(p));
 if (!CHROME) throw new Error("No Chrome executable found; set CHROME for the phone-sample regression");
 const MIME = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".woff2": "font/woff2" };
