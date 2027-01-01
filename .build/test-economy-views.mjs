@@ -162,6 +162,22 @@ try {
       assert.ok(await page.$eval(`#${legend.id}-reads`, el => getComputedStyle(el).flexWrap === 'wrap'));
       checks += 4;
     }
+    /* growth's average is of the years from 1946, and its dashed line covers those years alone */
+    const avgLine = () => page.evaluate(() => {
+      const at = (el, k) => +el.getAttribute(k), dashed = document.querySelector('#population-svg line[stroke="var(--rule2)"][stroke-dasharray="3 3"]'), grid = document.querySelector('#population-svg line[stroke="var(--rule)"]');
+      return { left: at(grid, 'x1'), right: at(grid, 'x2'), from: dashed && at(dashed, 'x1'), to: dashed && at(dashed, 'x2') };
+    });
+    /* the view of everything runs from the first year to the last forecast */
+    const whole = await page.evaluate(() => { const x = JSON.parse(document.querySelector('#dawn-data').textContent).population.lanes.flatMap(L => L.line.map(p => p[0])); return { start: Math.floor(Math.min(...x)), end: Math.max(...x) + .02 }; }), drawn = await avgLine();
+    const share = (drawn.from - drawn.left) / (drawn.right - 4 - drawn.left), due = (1946 - whole.start) / (whole.end - whole.start);
+    assert.ok(Math.abs(share - due) < .01, `population: the average starts at 1946 at ${width}: ${share} of the way across, not ${due}`);
+    assert.equal(drawn.to, drawn.right);
+    await page.click('#population [data-w="10"]');
+    assert.equal((await avgLine()).from, (await avgLine()).left, 'population: a window after 1946 has its average all the way across');
+    for (let i = 0; i < 9; i++) await page.click('#population [data-win] .step[data-d="-1"]');
+    assert.equal((await avgLine()).from, null, 'population: a window before 1946 has no average drawn');
+    await page.click('#population [data-w="all"]');
+    checks += 4;
     await page.click('#population [data-w="6"]');
     const chartIds = legends.map(({ id }) => id);
     const sixMonths = await page.evaluate((ids) => ({
