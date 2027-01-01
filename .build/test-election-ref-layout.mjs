@@ -33,7 +33,7 @@ try {
     const ref = await page.evaluate(() => JSON.parse(document.querySelector("#polls-data").textContent).electionRefs["2022"]);
     assert.equal(ref.year, 2025, "the 2025 view's row is the 2025 election");
     assert.equal(await page.$eval("#list", (l) => l.firstElementChild.classList.contains("ref-ledger")), true, `${width}px: the row heads the list`);
-    assert.equal(await page.$eval(".ref-ledger .month-title span", (e) => e.textContent), "2025 federal election, held 3 May", `${width}px: the title line gives the year once`);
+    assert.equal(await page.$eval(".ref-ledger .month-title span", (e) => e.textContent), "2025 federal election: Labor re-elected", `${width}px: the title line says who won`);
     assert.equal(await page.$eval(".ref-ledger .headings .measure-head:last-child > span", (e) => e.textContent), "Informal", `${width}px: the election-result column is renamed`);
     assert.match(await page.$eval("#list table:not(.ref-ledger) .headings .measure-head:last-child", (e) => e.textContent), /Undecided/, `${width}px: ordinary polls keep their Undecided heading`);
     /* Primary: each figure in its party's column, as the first poll below it */
@@ -157,6 +157,59 @@ try {
         assert.ok(Math.abs(t.values.reduce((a, v) => a + Number(v), 0) - 100) < 0.16, `${t.year}: the figures make 100 (${t.values})`);
         /* 1943's sources differ on the Coalition, as its opened row says */
         if (t.year !== "1943") t.heads.forEach((h, i) => assert.ok(Math.abs(Number(t.opened[h]) - Number(t.values[i])) < 0.11, `${t.year} ${h}: ${t.values[i]} in the row, ${t.opened[h]} opened`));
+      }
+    }
+    await page.close();
+  }
+  /* who won, in words beside the heading, in every term and every view with a result (owner, 1 Jan 2027): one line at any
+     width, beside the heading everywhere but the longest, 2010's, on the narrowest phones, and no taller than a month's
+     heading; the party's name readable in its colour in both themes, and the table's own name saying it too */
+  {
+    const page = settled(await browser.newPage());
+    page.on("pageerror", (e) => errors.push(String(e)));
+    await page.setViewport({ width: 390, height: 844 });
+    await page.goto(`http://127.0.0.1:${server.address().port}/polls/`, { waitUntil: "domcontentloaded" });
+    await page.waitForFunction(() => document.querySelectorAll("#list tr.poll").length > 5);
+    const terms = await page.$$eval("#cycle option", (o) => o.map((x) => x.value).filter((v) => /^\d{4}$/.test(v)));
+    for (const facet of ["primary", "twopp", "seats"]) for (const term of facet === "seats" ? ["2022", "all"] : [...terms, "all"]) {
+      await page.select("#cycle", term);
+      await page.waitForFunction((f) => document.querySelector(`#tabs button[data-f=${f}]`), {}, facet);
+      await page.$eval(`#tabs button[data-f=${facet}]`, (b) => b.click());
+      const least = term !== "all" ? 1 : facet === "seats" ? 2 : terms.length;
+      await page.waitForFunction((t, f, n) => document.body.dataset.term === t && document.body.dataset.f === f && document.querySelectorAll("#list .ref-ledger").length >= n && !document.querySelector("#list").textContent.includes("Loading "), { timeout: 60000 }, term, facet, least);
+      for (const width of [320, 375, 430, 820, 1280]) {
+        await page.setViewport({ width, height: 844 });
+        const seen = await page.evaluate(() => {
+          for (const el of document.querySelectorAll("#list .shut, #list .far")) el.classList.remove("shut", "far");
+          const refs = JSON.parse(document.querySelector("#polls-data").textContent).electionRefs, month = document.querySelector("#list table:not(.ref-ledger) .month-title")?.getBoundingClientRect().height;
+          return [...document.querySelectorAll("#list .ref-ledger")].map((t) => {
+            const r = refs[t.querySelector(".ref-row").dataset.election], h = t.querySelector("h2").getBoundingClientRect(), span = t.querySelector(".month-title span"), s = span.getBoundingClientRect();
+            return { year: r.year, want: { alp: "Labor", lnp: "Coalition" }[r.won.k] + " " + r.won.how, text: span.innerText, label: t.getAttribute("aria-label"), beside: s.top < h.bottom - 2, lines: span.querySelector("b").getClientRects().length,
+              lineH: s.height, right: s.right, tall: t.querySelector(".month-title").getBoundingClientRect().height, month };
+          });
+        });
+        for (const r of seen) {
+          const where = `${width}px ${facet} ${term}, ${r.year}`, year = term === "all" ? "" : width < 449 ? `${r.year}: ` : `${r.year} federal election: `;
+          assert.equal(r.text, year + r.want, `${where}: says who won`);
+          assert.ok(r.label.includes(`${r.year}, ${r.want}`), `${where}: so does the table's name (${r.label})`);
+          assert.ok(r.lineH < 24 && r.right <= width, `${where}: on one line, on the screen`);
+          assert.ok(r.beside || (r.year === 2010 && width < 375), `${where}: beside the heading`);
+          if (r.beside && r.month) assert.ok(Math.abs(r.tall - r.month) < 3, `${where}: as tall as a month's heading (${r.tall} v ${r.month})`);
+        }
+      }
+    }
+    for (const theme of ["light", "dark"]) {
+      await page.emulateMediaFeatures([{ name: "prefers-color-scheme", value: theme }]);
+      for (const term of ["1996", "2022"]) {
+        await page.select("#cycle", term);
+        await page.waitForFunction((t) => document.body.dataset.term === t && document.querySelector("#list .ref-ledger"), {}, term);
+        const ratio = await page.$eval(".ref-ledger .month-title b", (b) => {
+          const cv = document.createElement("canvas").getContext("2d");
+          const light = (c) => { cv.fillStyle = c; cv.fillRect(0, 0, 1, 1); const [r, g, b] = [...cv.getImageData(0, 0, 1, 1).data].map((v) => (v / 255 <= 0.03928 ? v / 3294.6 : ((v / 255 + 0.055) / 1.055) ** 2.4)); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+          const [x, y] = [light(getComputedStyle(b).color), light(getComputedStyle(document.body).backgroundColor)].sort((a, b) => b - a);
+          return (x + 0.05) / (y + 0.05);
+        });
+        assert.ok(ratio >= 4.5, `${theme} ${term}: the winner's name is readable in its colour (${ratio.toFixed(2)}:1)`);
       }
     }
     await page.close();

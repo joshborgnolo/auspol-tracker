@@ -26,6 +26,11 @@ const seatsRef = (polls, won) => {
   return { seats: { p, total: Object.values(won).reduce((a, n) => a + n, 0) } };
 };
 
+/* who won, in words beside the row's heading (owner, 1 Jan 2027): the figures can't say, since five winners lost the
+   two-party vote. Re-elected is a winner already governing on polling day; the Coalition of December 1975 had been
+   sworn in a month earlier as a caretaker, so it was elected. The record and its sources: data/election-winners.json */
+export const wonRef = (w) => (w ? { k: w.winner, how: (w.governing.party === w.winner && !w.governing.caretaker ? "re-elected" : "elected") + (w.minority ? " in minority" : "") } : null);
+
 /* the small parties a term's table has columns for: the page makes one for a figure in any of the term's rows, the
    election study's and the quarterly releases' included (setOrder, template-polls.html) */
 export const polledSmall = (src) => {
@@ -33,7 +38,7 @@ export const polledSmall = (src) => {
   return SMALL.filter((k) => rows.some((r) => r[k] != null));
 };
 
-export function electionRefs(cycleSource, cycles, primaryHistory, turnout, tppHistory, stateResults, elections, seatsWon) {
+export function electionRefs(cycleSource, cycles, primaryHistory, turnout, tppHistory, stateResults, elections, seatsWon, winners) {
   const terms = (cycles || []).map((c) => c.year).sort((a, b) => a - b), out = {};
   const ph = primaryHistory?.fed, phAt = (k, year) => {
     const i = ph?.years?.indexOf(year);
@@ -66,6 +71,7 @@ export function electionRefs(cycleSource, cycles, primaryHistory, turnout, tppHi
     out[open] = {
       date: e.date, year: close, p, folded,
       tpp: e.tpp_alp ?? null,
+      won: wonRef(winners?.elections?.[String(close)]),
       /* the House's informal share, voting population and turnout (data/election-turnout.json); absent, not guessed */
       ...(() => { const t = turnout?.elections?.[String(close)]; return t ? { informal: t.informal ?? null, turnout: t.turnout ?? null } : {}; })(),
       votes: turnout?.votingPopulation?.[String(close)] ?? null,

@@ -490,6 +490,12 @@ body:is([data-f=direction],[data-f=confidence]) :is(.poll>td.value,.poll>td.valu
 .ref-ledger .ref-row.can-open,.ref-ledger .ref-row.can-open:hover{cursor:pointer}
 .ref-ledger .ref-row>th,.ref-ledger .ref-row>td{border-bottom:2px solid var(--rule2)}
 .ref-ledger .ref-row>th{padding-left:8px}
+/* who won, in words (owner, 1 Jan 2027). A phone leaves out "federal election", so that it sits beside the heading; where it
+   still can't, it drops whole to a line of its own */
+.ref-ledger .month-title span{display:inline-block}.ref-ledger .month-title i{font-style:normal}
+@media(max-width:64em){.ref-ledger .month-title th{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:10px}.ref-ledger .month-title :is(h2,span){margin:0}}
+@media(max-width:28em){.ref-ledger .month-title i{display:none}}
+.ref-ledger .month-title b{font-weight:600;color:color-mix(in srgb,var(--c) 77%,var(--ink))}
 .ref-name{font:600 15px/1.35 var(--sans);color:var(--ink)}
 a.ref-name{text-decoration:underline;text-decoration-color:var(--rule2);text-underline-offset:3px}
 .ref-ledger .ref-row th small{padding-left:0}
@@ -2051,7 +2057,7 @@ function refTable(e,labels,colCount,colgroup,key=CYCLE){
   /* like a month's table, the result's phone grid is as many columns as it has parties: with the term's count, a party
      the result has no figure for left a blank column at the right (owner, 1 Jan 2027) */
   const heads=labels.map((label,i)=>`<th scope="col" class="measure-head${F==='twopp'?' h-'+TP[i%TP.length]:''}"><span>${esc(F==='primary'&&i===labels.length-1?'Informal':label)}</span>${F==='primary'&&i<parties.length?`<abbr title="${esc(label)}">${ABBR[parties[i]]}</abbr>`:F==='seats'&&i<parties.length?`<abbr title="${esc(NAME[parties[i]])}">${ABBR[parties[i]]}</abbr>`:''}</th>`).join('');
-  return `<table class="ledger ref-ledger${F==='twopp'?' tp tp-'+TP.length+(LANES()?' lanes':''):''}" style="--partyN:${parties.length}" aria-label="${esc('Election result, '+date+tpSaid())}">${colgroup}<thead><tr class="month-title"><th colspan="${colCount}"><h2>${CYCLE==='all'?e.year+' election result':'Election result'}</h2><span>${esc((CYCLE==='all'?'Federal election held ':e.year+' federal election, held ')+(String(e.year)===e.date.slice(0,4)?fday(e.date):date))}</span></th></tr><tr class="headings"><th scope="col">Source</th><th scope="col">Election day</th><th scope="col">Voting population</th>${heads}</tr></thead><tbody><tr class="ref-row${open?' can-open':''}" data-election="${key}"><th scope="row">${src}<span class="short-date">${esc(date)}</span><span class="short-sample">${e.votes==null?'':',&ensp;n '+voters}</span></th><td class="date">${esc(date)}<small>Election day</small></td><td class="sample">${voters}</td>${cells}</tr>${open?`<tr class="extra" id="${detailId}" hidden><td colspan="${colCount}"></td></tr>`:''}</tbody></table>`;
+  return `<table class="ledger ref-ledger${F==='twopp'?' tp tp-'+TP.length+(LANES()?' lanes':''):''}" style="--partyN:${parties.length}" aria-label="${esc('Election result, '+date+', '+NAME[e.won.k]+' '+e.won.how+tpSaid())}">${colgroup}<thead><tr class="month-title"><th colspan="${colCount}"><h2>${CYCLE==='all'?e.year+' election result':'Election result'}</h2><span>${CYCLE==='all'?'':e.year+'<i> federal election</i>: '}<b style="--c:var(--${CV[e.won.k]})">${NAME[e.won.k]}</b> ${e.won.how}</span></th></tr><tr class="headings"><th scope="col">Source</th><th scope="col">Election day</th><th scope="col">Voting population</th>${heads}</tr></thead><tbody><tr class="ref-row${open?' can-open':''}" data-election="${key}"><th scope="row">${src}<span class="short-date">${esc(date)}</span><span class="short-sample">${e.votes==null?'':',&ensp;n '+voters}</span></th><td class="date">${esc(date)}<small>Election day</small></td><td class="sample">${voters}</td>${cells}</tr>${open?`<tr class="extra" id="${detailId}" hidden><td colspan="${colCount}"></td></tr>`:''}</tbody></table>`;
 }
 /* the result row opened: the election's House primaries by state, the Senate's, and the two-party vote by state, in
    the polls' party columns. Every named party keeps its share; only unclassified parties sit in Others. The open
