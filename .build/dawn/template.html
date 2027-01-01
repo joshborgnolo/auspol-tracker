@@ -493,6 +493,11 @@ svg .gv{font-size:11.5px;font-weight:500;stroke-width:3px}
 @media (prefers-reduced-motion:reduce){.logo,.mark .mk,.mk>span{animation:none}}
 /*{{FILTERSCSS}}*/
 /*@end css*/
+/* the site's flows and the state elections', one tap to fill the three boxes */
+.fp-sets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:2px}
+.fp-sets button{min-width:0;min-height:44px;padding:4px 6px;border:1px solid var(--rule2);border-radius:12px;background:none;color:var(--ink2);font:500 13px/1.2 var(--sans);text-wrap:balance;cursor:pointer}
+.fp-sets button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--ink)}
+.fp-sets button:disabled{border-style:dashed;color:var(--mute);opacity:.7;cursor:default}
 /* the corner note: how far off the election is and what polls that far out have said about results
    (horizon-copy.js). Large screens only, in the sky right of the figures, top-aligned with the title */
 .hz{display:none}
@@ -622,6 +627,7 @@ svg .gv{font-size:11.5px;font-weight:500;stroke-width:3px}
       <div class="flow-pop" id="flow-pop" role="dialog" aria-labelledby="flow-pop-h" hidden>
         <div class="fp-top"><h3 id="flow-pop-h">Share of preferences from <span id="flow-pop-sources">the <span data-party="grn">Greens</span>, <span data-party="on">One Nation</span>, and <span data-party="oth">others</span></span> reaching <span id="flow-recipient" data-party="alp">Labor</span> versus <span id="flow-other" data-party="lnp">the Coalition</span></h3><button type="button" class="fp-x" id="flow-pop-x" aria-label="Close">×</button></div>
         <div class="fp-contest-row"><button type="button" class="fp-contest" id="flow-pop-contest" role="switch" aria-checked="false" aria-label="Labor versus Coalition" data-r="lnp"><span data-flow-contest-name>Coalition</span> <span aria-hidden="true">⇄</span></button><button type="button" class="fp-invert" id="flow-invert">Invert flows</button></div>
+        <div class="fp-sets" id="flow-presets" role="group" aria-label="Fill with the flows of">{{FLOWPRESETS}}</div>
         <p class="flow-mine" id="flow-mine" hidden>Using your assumptions · <button type="button" data-flow-reset>Reset</button></p>
         <div id="flow-rows"></div>
         <p class="fp-note" id="flow-pop-note"></p>
@@ -1553,6 +1559,11 @@ const TPP=DATA.tpp,EXT=DATA.ext;
 const FDEF=fcDefaults(DATA.flows);
 let MINE=(()=>{try{return fcParse(new URLSearchParams(location.search).get('flows'),FDEF)}catch(e){return {lnp:null,on:null}}})();
 const EDITED={lnp:!!MINE.lnp,on:!!MINE.on},mineEdited=c=>EDITED[c]&&MINE[c];
+/* the preset a contest's flows are ('site', a state's key, or null for the reader's own), and whose
+   the charts say they are: a state's by name, otherwise "your" */
+const FPRE=DATA.flows.presets,presetOf=c=>fcPreset(c,MINE[c],FDEF,FPRE),stateOf=c=>FPRE[c].find(s=>s.key===presetOf(c));
+const whose=(cs=['lnp','on'])=>{const e=cs.filter(mineEdited).map(stateOf);return e.length&&e.every(x=>x&&x.key===e[0].key)?e[0]:null};
+const ofWhom=cs=>{const s=whose(cs);return s?s.of:'your'};
 const hasTppRival=()=>{
   const [a,b]=winRange(WIN,'');
   return b>CUR.a&&Array.isArray(TPP.on?.v)&&GX.some((x,i)=>i>0&&x>=a&&x<=b&&Number.isFinite(TPP.on.v[i-1]));
@@ -2032,9 +2043,9 @@ const reachesNow=grp=>winRange(WIN,grp)[1]>CUR.a+1e-3;
 const dotsOn=grp=>{const [a,b]=winRange(WIN,grp);return b-a<=4.6};
 const tppSrc=()=>{
   const c=hasTppRival()?RIV:'lnp',cur=inCur(WIN,''),wk=reachesNow('')?' This term is weekly.':'';
-  $('#tpp-src').textContent=(cur?(mineEdited(c)?'Dots are polls and the line is the model’s weekly estimate, both run through your preference flows; the band is the model’s sampling error alone.'+(c==='lnp'?' The ring is the 2025 count.':''):c==='lnp'?'Dots are polls, each one’s primary votes run through the 2025 election’s preference flows; the line is the model’s weekly estimate with its 95% band. The ring is the 2025 count.'
+  $('#tpp-src').textContent=(cur?(mineEdited(c)?'Dots are polls and the line is the model’s weekly estimate, both run through '+ofWhom([c])+' preference flows; the band is the model’s sampling error alone.'+(c==='lnp'?' The ring is the 2025 count.':''):c==='lnp'?'Dots are polls, each one’s primary votes run through the 2025 election’s preference flows; the line is the model’s weekly estimate with its 95% band. The ring is the 2025 count.'
     :'Dots are polls, each one’s primary votes run through the site’s flows for Labor against One Nation (no election has counted that pair); the band adds the doubt about those flows to the model’s.')
-    :(MEASURED?'Past terms are the polls’ own '+(SMOOTH?'figures smoothed across months':'monthly figures')+', Labor against the Coalition, before the election adjustment; the rings are the results.':'Past terms are '+(SMOOTH?'smoothed across months':'monthly')+', Labor against the Coalition, drawn through the election results at both ends.')+wk+(reachesNow('')&&mineEdited('lnp')?' This term runs through your preference flows.':''))+(dotsOn('')?' Tap a dot for its poll.':'');
+    :(MEASURED?'Past terms are the polls’ own '+(SMOOTH?'figures smoothed across months':'monthly figures')+', Labor against the Coalition, before the election adjustment; the rings are the results.':'Past terms are '+(SMOOTH?'smoothed across months':'monthly')+', Labor against the Coalition, drawn through the election results at both ends.')+wk+(reachesNow('')&&mineEdited('lnp')?' This term runs through '+ofWhom(['lnp'])+' preference flows.':''))+(dotsOn('')?' Tap a dot for its poll.':'');
 };
 /* a group's past window: the dots (each poll's reading of the group), or why there are none. Lines the
    model draws with no poll cut behind them say so, in the words the data allows: no poll in the term
@@ -2250,7 +2261,7 @@ function table(el,label,cols,rowOf){
   el.innerHTML=`<caption>${label}</caption><tr><th>Week of</th>${cols.map(c=>`<th>${c}</th>`).join('')}</tr>`+idx.map(i=>`<tr><td>${fdate(G[i])}</td>${rowOf(i).map(v=>`<td>${f1(v)}</td>`).join('')}</tr>`).join('');
 }
 table($('#votes-table'),'Estimated first-preference vote, %',PK.map(k=>NAME[k]),i=>PK.map(k=>EST[k][i].m));
-const tppTable=()=>table($('#tpp-table'),'Labor’s two-party-preferred vote, %'+((mineEdited('lnp')||mineEdited('on'))?', under your preference flows':''),['v Coalition','v One Nation'],i=>[tppMain('lnp',i).v,tppMain('on',i).v]);
+const tppTable=()=>table($('#tpp-table'),'Labor’s two-party-preferred vote, %'+((mineEdited('lnp')||mineEdited('on'))?', under '+ofWhom()+' preference flows':''),['v Coalition','v One Nation'],i=>[tppMain('lnp',i).v,tppMain('on',i).v]);
 tppTable();
 
 /* ---------- section 4: preference flows (share of each party's preferences reaching Labor) ---------- */
@@ -2269,7 +2280,7 @@ const labNow=r=>['alp','lnp','on','grn','oth'].reduce((s,k)=>s+PV[k]*toLab(k,FLO
 function flowNote(){
   if(!mineEdited(RIV)){$('#flow-note').textContent=NOTES[RIV];fitChartNote($('#flow-note'));return}
   const lab=labNow(RIV);
-  $('#flow-note').textContent=`Under your flows, Labor finishes on ${f1(lab)}% to ${f1(100-lab)}% against ${rivName(RIV)}.`;
+  $('#flow-note').textContent=`Under ${ofWhom([RIV])} flows, Labor finishes on ${f1(lab)}% to ${f1(100-lab)}% against ${rivName(RIV)}.`;
   fitChartNote($('#flow-note'));
 }
 /*@shared spread*/
@@ -2361,7 +2372,7 @@ document.addEventListener('click',e=>{
   sankeyClears.forEach((clear,svg)=>{if(!svg.contains(e.target))clear()});
 });
 /* where a phone has no room for each party's share to Labor on the drawing, the note under it names them */
-const flowSrc=()=>{$('#flow-src').textContent='Primary votes are the model’s estimates at '+fdate(DATA.asOf)+(mineEdited(RIV)?'; the preference flows are yours.':'; Coalition flows are counted at the 2025 election, One Nation flows are the site’s estimate.')+' Tap or hover over a flow to see its size.';fitChartNote($('#flow-src'))};
+const flowSrc=()=>{$('#flow-src').textContent='Primary votes are the model’s estimates at '+fdate(DATA.asOf)+(mineEdited(RIV)?(stateOf(RIV)?'; the preference flows are this site’s estimates from '+stateOf(RIV).of+' election.':'; the preference flows are yours.'):'; Coalition flows are counted at the 2025 election, One Nation flows are the site’s estimate.')+' Tap or hover over a flow to see its size.';fitChartNote($('#flow-src'))};
 function drawFlows(){
   const wide=matchMedia('(min-width:900px)').matches;
   $('#flow-dek-t').textContent='% of the vote received by Labor versus '+(RIV==='lnp'?'the ':'')+FNAME[RIV]+' after preferences are distributed under';
@@ -2395,7 +2406,20 @@ function flowsChanged(userEdit=false){
   if(!fpRAF)fpRAF=requestAnimationFrame(()=>{fpRAF=0;drawFlows();tpp.clear();tpp.draw();tppSrc();tppTable();paintMine()});
   clearTimeout(fpURL);fpURL=setTimeout(()=>{const u=new URL(location.href),f=fcFormat(MINE);if(f)u.searchParams.set('flows',f);else u.searchParams.delete('flows');history.replaceState(history.state,'',u)},250);
 }
-function paintMine(){const any=!!(mineEdited('lnp')||mineEdited('on'));$('#flow-mine').hidden=!any;$('#tpp-mine').hidden=!any}
+function paintMine(){
+  const ed=['lnp','on'].filter(mineEdited),s=whose();
+  /* in the panel the pressed preset already says whose they are */
+  $('#flow-mine').hidden=!ed.some(c=>!stateOf(c));
+  $('#tpp-mine').hidden=!ed.length;$('#tpp-mine').firstChild.textContent=(s?s.button:'Custom')+' flows · ';
+}
+/* the presets: which one the boxes hold, and the states this contest has no flows for */
+function paintPresets(){
+  const now=presetOf(RIV);
+  $$('#flow-presets button').forEach(b=>{const k=b.dataset.preset,s=FPRE[RIV].find(x=>x.key===k);
+    if(k==='site')b.textContent=RIV==='lnp'?'2025 election':'Site’s estimate';
+    b.disabled=k!=='site'&&!(s&&s.f);b.setAttribute('aria-pressed',String(k===now));
+    if(b.disabled)b.setAttribute('aria-describedby','flow-pop-note');else b.removeAttribute('aria-describedby')});
+}
 function flowPanel(){
   if(fpPop.hidden)return;
   const c=RIV,F=FLOWS[c],label=c==='lnp'?'the Coalition':'One Nation',switchLabel=c==='lnp'?'Coalition':'One Nation',inverted=INVERT[c],recipient=inverted?label:'Labor',button=$('#flow-pop-contest');
@@ -2411,14 +2435,22 @@ function flowPanel(){
     :'the <span data-party="grn">Greens</span>, the <span data-party="lnp">Coalition</span>, and <span data-party="oth">others</span>';
   fpRows.innerHTML=PANEL_ORDER[c].map(k=>{const v=pct(F[k]),id='fp-'+c+'-'+k;
     return `<div class="fp-row" data-k="${k}" data-party="${k}"><span class="fp-n"><input type="number" id="${id}" min="0" max="100" step="0.1" inputmode="decimal" value="${v}" aria-label="${FP_LAB[k]} to ${recipient}, percent"><span aria-hidden="true">%</span></span><label for="${id}">${FP_LAB[k]}</label><span class="fp-def">${fpDef(c,k,inverted)}</span></div>`}).join('');
-  $('#flow-pop-note').textContent=(inverted?'Against Labor: where ':'Against '+label+': where ')+(c==='lnp'?'the Greens’, One Nation’s and others’ preferences end up.':'the Greens’, the Coalition’s and others’ preferences end up. No federal election has counted this pair.');
+  $('#flow-pop-note').textContent=fcPresetNote(c,FPRE);
+  paintPresets();
 }
 fpRows.addEventListener('input',e=>{
   const row=e.target.closest('.fp-row');if(!row)return;
   let v=parseFloat(e.target.value);if(!Number.isFinite(v))return;v=Math.max(0,Math.min(100,v));
   const k=row.dataset.k,c=RIV;
   MINE[c]=fcClean(c,{...FLOWS[c],[k]:v/100},FDEF);
-  flowsChanged(true);
+  flowsChanged(true);paintPresets();
+});
+/* a preset is its election's flows as they ran, so it turns Invert off */
+$('#flow-presets').addEventListener('click',e=>{
+  const b=e.target.closest('[data-preset]');if(!b||b.disabled)return;
+  const c=RIV,s=FPRE[c].find(x=>x.key===b.dataset.preset);
+  INVERT[c]=false;MINE[c]=s?fcClean(c,{...s.f},FDEF):null;EDITED[c]=!!MINE[c];
+  flowsChanged();flowPanel();
 });
 function openFlows(){const dek=$('#flow-dek');fpPop.style.top=dek.offsetTop+'px';fpPop.style.marginTop='0';fpPop.hidden=false;dek.style.visibility='hidden';fpBtn.setAttribute('aria-expanded','true');flowPanel();const r=fpRows.querySelector('input[type=number]');if(r)r.focus({preventScroll:true})}
 function closeFlows(back){if(fpPop.hidden)return;fpPop.hidden=true;fpPop.style.top='';fpPop.style.marginTop='';$('#flow-dek').style.visibility='';fpBtn.setAttribute('aria-expanded','false');if(fpPop.contains(document.activeElement))document.activeElement.blur();if(back)fpBtn.focus({preventScroll:true})}

@@ -364,6 +364,8 @@ menuThemeSwitch(document.getElementById("menu"));})();
   html = html.replace("/*{{POLLMETA}}*/", () => fs.readFileSync(path.join(HERE, "poll-meta.mjs"), "utf8").replaceAll("export function", "function"));
   html = html.replace("/*{{FILTERSCSS}}*/", () => filterStyle);
   html = html.replace("/*{{FILTERSJS}}*/", () => "const filterSelect=(()=>{" + filterScript + "return filterSelect;})();");
+  html = html.replace("{{FLOWPRESETS}}", () => [{ key: "site", button: "2025 election" }, ...D.flows.presets.lnp]
+    .map((x) => `<button type="button" data-preset="${x.key}" aria-pressed="${x.key === "site"}">${esc(x.button)}</button>`).join(""));
   html = html.replace("{{FLOWNOTES}}", () => steady(notes).replace(/</g, "\\u003c"));
   const past = pastEvents();
   html = html.replace("{{PASTEVENTS}}", () => steady(past).replace(/</g, "\\u003c"));

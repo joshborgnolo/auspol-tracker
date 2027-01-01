@@ -209,7 +209,6 @@ try {
     recipient: document.querySelector("#flow-recipient").textContent,
     inverted: document.querySelector("#flow-recipient").textContent !== "Labor",
     title: document.querySelector("#flow-pop-h").textContent.replace(/\s+/g, " ").trim(),
-    note: document.querySelector("#flow-pop-note").textContent,
     labels: [...document.querySelectorAll("#flow-rows input[type=number]")].map((el) => el.getAttribute("aria-label")),
     defaults: [...document.querySelectorAll("#flow-rows .fp-def")].map((el) => el.textContent),
   }));
@@ -232,7 +231,6 @@ try {
       const sources = contest === "lnp" ? "the Greens, One Nation, and others" : "the Greens, the Coalition, and others";
       eq(s.inverted, inverted, `${contest}: direction state follows Invert`);
       eq(s.title, `Share of preferences from ${sources} reaching ${recipient} versus ${opponent}`, `${contest}: the heading reverses its recipient and opponent`);
-      ok(s.note.startsWith(`Against ${opponent}: where`), `${contest}: the note follows the reversed “Against …” opponent`);
       eq(s.recipient, recipient, `${contest}: the coloured recipient follows the direction`);
       for (const [i, k] of order.entries()) {
         eq(s.labels[i], `${nameOf[k]} to ${recipient}, percent`, `${contest}: ${k} is labelled to ${recipient}`);
@@ -289,7 +287,7 @@ try {
   eq(await page.$eval("#flow-mine", (el) => el.hidden), false, "editing a big digit marks the flows as mine");
   await page.click("#flow-pop-contest");
   checkAudit(await audit(["grn", "lnp", "oth"]), 1280);
-  ok((await page.$eval("#flow-pop-note", (el) => el.textContent)).endsWith("No federal election has counted this pair."), "the One Nation note specifies no federal election");
+  ok((await page.$eval("#flow-pop-note", (el) => el.textContent)).startsWith("No federal election has counted this pair."), "the One Nation note specifies no federal election");
   await page.$eval("#fp-on-lnp", (el) => { el.focus(); el.value = ""; });
   await page.keyboard.type("44.4");
   await page.waitForFunction(() => new URL(location.href).searchParams.get("flows")?.includes("on:44.4"));

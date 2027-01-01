@@ -229,6 +229,7 @@ test-state-results.mjs
 test-results-misses.mjs
 test-results-audit.mjs
 test-flow-custom.mjs
+test-flow-presets.mjs
 test-sankey-type.mjs
 analysis/seat-model/test-booth-demo-1996.mjs
 analysis/seat-model/test-booth-demo-2001-frame.mjs

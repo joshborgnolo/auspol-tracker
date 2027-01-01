@@ -27,6 +27,27 @@ function fcClean(c, mine, def) {
   if (!mine) return null;
   return FC_ORDER[c].every((k) => Math.abs(mine[k] - def[c][k]) <= 5e-4 + 1e-9) ? null : mine;
 }
+/* which preset the flows in use are: 'site' for the site's own, a state's key
+   (D.flows.presets, newtracker/flow-presets.mjs), or null for the reader's.
+   Read from the figures, so a typed or shared set that equals a preset is it */
+function fcPreset(c, mine, def, presets) {
+  if (!fcClean(c, mine, def)) return "site";
+  const hit = ((presets && presets[c]) || []).find((s) => s.f && FC_ORDER[c].every((k) => Math.abs(mine[k] - s.f[k]) <= 5e-4 + 1e-9));
+  return hit ? hit.key : null;
+}
+/* the panel's line on where the state figures come from */
+function fcPresetNote(c, presets) {
+  const list = (presets && presets[c]) || [], on = list.filter((s) => s.f);
+  const how = (s, first) => s.state + (first ? " is estimated" : "") + " from " + s.seats + (first ? " seats, " : ", ") +
+    (s.err ? "give or take " + [...new Set(s.err)].join(" to ") + " points" : "too few for a margin");
+  const out = c === "on" ? ["No federal election has counted this pair."] : [];
+  if (on.length) out.push(on.map((s, i) => how(s, !i)).join("; ") + ".");
+  for (const s of list.filter((x) => !x.f)) {
+    const k = s.finals.length;
+    out.push((k === 0 ? "No " + s.adj + " seat" : k === 1 ? "Only one " + s.adj + " seat, " + s.finals[0] + "," : "Only " + k + " " + s.adj + " seats") + " finished this way.");
+  }
+  return out.join(" ");
+}
 function fcSampling(D, c, mine, i) {
   const C = D.tpp.cov && D.tpp.cov[i - 1];
   if (!C) return c === "lnp" ? D.tpp.imp.ci[i - 1] : D.tpp.on.cs[i - 1];
