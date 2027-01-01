@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* The polls page's election graphic on a small screen: a see-through tint in the colour of the party in
    government going into that election, no stronger than the 16% of ink it replaced. Each leader's surname sits under the
-   face, in the gap above the tabs, from 360px up (owner, 1 Jan 2027). */
+   face with a "v" between, on a small screen in the gap above the tabs, from 360px up (owner, 1 Jan 2027). */
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import http from "node:http";
@@ -20,7 +20,8 @@ const server = http.createServer((req, res) => {
   fs.createReadStream(absolute).pipe(res);
 });
 await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
-const browser = await puppeteer.launch({ executablePath: CHROME, headless: "new", args: ["--no-sandbox"] });
+/* unhinted, so that letters keep their true widths, as on a phone: hinting on Linux rounds each to a whole pixel */
+const browser = await puppeteer.launch({ executablePath: CHROME, headless: "new", args: ["--no-sandbox", "--font-render-hinting=none"] });
 
 /* terms whose government changed hands before the election: Labor took over from the Coalition in 1941,
    and the Coalition was caretaker from November 1975 (blue by the owner's word, 1 Jan 2027) */
@@ -75,12 +76,13 @@ try {
     const words = document.createRange(), probe = document.createElement("i"); words.selectNodeContents(document.querySelector(".dek"));
     document.body.append(probe); probe.style.color = "var(--mute)"; const mute = getComputedStyle(probe).color; probe.style.color = "var(--bg)"; const ground = getComputedStyle(probe).color; probe.remove();
     return { label: el.getAttribute("aria-label"), art: box(el), tabs: box(document.querySelector(".tabs")), intro: [...words.getClientRects()].map(({ left, right, top, bottom }) => ({ left, right, top, bottom })), mute, ground, width: document.documentElement.clientWidth,
-      names: [...el.querySelectorAll("span")].filter((s) => s.getClientRects().length).map((s) => ({ text: s.textContent, colour: getComputedStyle(s).color, size: parseFloat(getComputedStyle(s).fontSize), ...box(s) })) };
+      names: [...el.querySelectorAll("span")].filter((s) => s.getClientRects().length).map((s) => ({ text: s.textContent, colour: getComputedStyle(s).color, size: parseFloat(getComputedStyle(s).fontSize), ...box(s) })),
+      vs: [...el.querySelectorAll("i")].filter((s) => s.getClientRects().length).map((s) => { const r = document.createRange(); r.selectNodeContents(s.firstChild); return { text: s.textContent, colour: getComputedStyle(s).color, size: parseFloat(getComputedStyle(s).fontSize), ...box(r) }; }) };
   }, id);
   const apart = (a, b) => a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top;
   for (const theme of ["light", "dark"]) {
     await page.evaluate((t) => { document.documentElement.dataset.theme = t; return document.fonts.ready; }, theme);
-    for (const width of [360, 375, 390, 430, 820, 1024]) {
+    for (const width of [360, 375, 390, 430, 820, 1024, 1025, 1280, 1920]) {
       await page.setViewport({ width, height: 844 });
       for (const { id, art } of elections) {
         const got = await names(id), at = `${art} at ${width}px, ${theme}`, leaders = got.label.replace(/^.*?: /, "").split(/, | and /).map((n) => n.split(" ").at(-1));
@@ -88,19 +90,27 @@ try {
         got.names.forEach((n, i) => {
           assert.ok(n.size >= 10 && n.colour === got.mute && contrast(rgb(n.colour), rgb(got.ground)) >= 4.5, `${at}: ${n.text} can be read (${n.size}px, ${n.colour})`);
           assert.ok(n.left >= 0 && n.right <= got.width, `${at}: ${n.text} is not cut off`);
-          assert.ok(n.top >= got.art.bottom && n.bottom <= got.tabs.top, `${at}: ${n.text} is between the drawing and the tabs`);
+          assert.ok(n.top >= got.art.bottom && (n.bottom <= got.tabs.top || apart(n, got.tabs)), `${at}: ${n.text} is under the drawing, clear of the tabs`);
           assert.ok(got.intro.every((r) => apart(n, r)), `${at}: ${n.text} is clear of the intro`);
           if (i) assert.ok(n.left - got.names[i - 1].right >= 6, `${at}: ${n.text} is clear of ${got.names[i - 1].text}`);
           /* under its own face: the middle of its share of the drawing, give or take */
           const share = (got.art.right - got.art.left) / leaders.length, off = (n.left + n.right) / 2 - got.art.left - share * (i + 0.5);
           assert.ok(Math.abs(off) <= share * 0.12, `${at}: ${n.text} is under the face, not ${Math.round(off)}px off`);
         });
+        assert.deepEqual(got.vs.map((v) => v.text), leaders.slice(1).map(() => "v"), `${at}: a "v" between each pair of names`);
+        got.vs.forEach((v, i) => {
+          const room = leaders.length > 2 ? 3 : 8, before = v.left - got.names[i].right, after = got.names[i + 1].left - v.right;
+          assert.ok(before >= room && after >= room, `${at}: the "v" after ${got.names[i].text} stands apart (${before.toFixed(1)}px, ${after.toFixed(1)}px)`);
+          assert.ok(Math.abs(before - after) <= 1.5, `${at}: the "v" after ${got.names[i].text} is halfway (${before.toFixed(1)}px, ${after.toFixed(1)}px)`);
+          assert.ok(v.colour === got.names[i].colour && v.size === got.names[i].size && Math.abs(v.top + v.bottom - got.names[i].top - got.names[i].bottom) <= 2, `${at}: the "v" is set as the names are`);
+        });
       }
     }
     await page.setViewport({ width: 340, height: 844 });
-    assert.deepEqual((await names("current")).names, [], `no names under 360px, where the year is alone, ${theme}`);
+    const narrow = await names("current");
+    assert.deepEqual([...narrow.names, ...narrow.vs], [], `no names under 360px, where the year is alone, ${theme}`);
   }
-  console.log("PASS: every leader is named under the face on small screens, clear of everything around");
+  console.log("PASS: every leader is named under the face with a v between, clear of everything around");
 
   /* a phone that is dark by its own setting, not the page's switch, takes the dark tint too */
   await page.setViewport({ width: 390, height: 844 });

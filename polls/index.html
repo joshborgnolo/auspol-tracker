@@ -96,6 +96,19 @@ h1{font:400 clamp(28px,7.3vw,46px)/1.06 var(--serif);letter-spacing:-.01em;margi
    turned over the faces would read as negatives */
 .hd{position:relative}
 .eg,.eg-credit{display:none}
+/* each leader's surname, centred under the face (--a, --b, --c: the middle of each), and a "v" between (owner, 1 Jan 2027). The v's box
+   runs from the middle of one name to the middle of the next and holds half of each, unseen, at half size: so the v is
+   halfway between the names however long they are */
+.eg{--a:24.5%;--b:74.8%}
+.eg.e28{--a:17.5%;--b:49.5%;--c:83%}
+.eg :is(span,i){position:absolute;top:calc(100% + 5px);font-size:11.5px;font-style:normal;line-height:12px;white-space:nowrap;color:var(--mute)}
+.eg span{left:var(--a);transform:translateX(-50%)}
+.eg span:nth-of-type(2){left:var(--b)}
+.eg span:nth-of-type(3){left:var(--c)}
+.eg i{left:var(--a);right:calc(100% - var(--b));display:flex;justify-content:space-between}
+.eg i:nth-of-type(2){left:var(--b);right:calc(100% - var(--c))}
+.eg i::before,.eg i::after{content:attr(data-l);font-size:.5em;visibility:hidden}
+.eg i::after{content:attr(data-r)}
 .e28{--eg:url(../assets/election-28.svg);--eg-pale:url(../assets/election-28-pale.svg);--eg-year:url(../assets/election-28-year.svg)}
 .e25{--eg:url(../assets/election-25.svg);--eg-pale:url(../assets/election-25-pale.svg);--eg-year:url(../assets/election-25-year.svg)}
 .e22{--eg:url(../assets/election-22.svg);--eg-pale:url(../assets/election-22-pale.svg);--eg-year:url(../assets/election-22-year.svg)}
@@ -163,12 +176,8 @@ body[data-term="1940"] :is(.e43,.e43-credit){display:block}
 @media(min-width:64.01em){
   .eg{position:absolute;right:0;top:clamp(22px,4vh,44px);bottom:-41px;aspect-ratio:2236/2376;border-radius:4px;forced-color-adjust:none}
   .eg::before{content:"";position:absolute;inset:0;background:#1d1b33;-webkit-mask:var(--eg) center/contain no-repeat;mask:var(--eg) center/contain no-repeat}
-  /* each leader's surname, centred under the face */
-  .eg span{position:absolute;top:calc(100% + 5px);left:24.5%;transform:translateX(-50%);font-size:11.5px;line-height:12px;white-space:nowrap;color:var(--mute)}
-  .eg span:last-child{left:74.8%}
-  .e28 span{left:17.5%}
-  .e28 span:nth-child(2){left:49.5%}
-  .e28 span:last-child{left:83%}
+  /* three names and two v's: the small screens' size, or the v's run into the names */
+  .e28 :is(span,i){font-size:10.5px}
   :root[data-theme=dark] .eg{background:#fbf6f1}
   :root[data-theme=dark] .eg::before{inset:8px}
 }
@@ -187,12 +196,10 @@ body[data-term="1940"] :is(.e43,.e43-credit){display:block}
   /* the clip keeps the frame's edge out where the crop falls between pixels */
   .eg::before{content:"";position:absolute;inset:0;clip-path:inset(1px 1px 0);background:var(--eg-party);opacity:var(--eg-tint);-webkit-mask:var(--eg) 50% 91.67%/103.71% auto no-repeat;mask:var(--eg) 50% 91.67%/103.71% auto no-repeat}
   .eg:is(.e51,.e54,.e55,.e58,.e61,.e63,.e66,.e69,.e72,.e75,.e77,.e80,.e83,.e98,.e01,.e04,.e07,.e16,.e19,.e22){--eg-party:var(--lnp)}
-  /* each leader's surname, centred under the face in the gap above the tabs, in plain grey: the tint is too faint to read */
-  .eg span{position:absolute;top:calc(100% + 3px);left:23.6%;transform:translateX(-50%);font-size:10.5px;line-height:12px;white-space:nowrap;color:var(--mute)}
-  .eg span:last-child{left:75.7%}
-  .e28 span{left:16.3%}
-  .e28 span:nth-child(2){left:49.5%}
-  .e28 span:last-child{left:84.2%}
+  /* the surnames fit the gap above the tabs, in plain grey: the tint is too faint to read */
+  .eg{--a:23.6%;--b:75.7%}
+  .eg.e28{--a:16.3%;--b:49.5%;--c:84.2%}
+  .eg :is(span,i){top:calc(100% + 3px);font-size:10.5px}
   :root[data-theme=dark] .eg{--eg-tint:.28}
   :root[data-theme=dark] .eg::before{-webkit-mask:var(--eg-pale) 0 0/100% 100% no-repeat;mask:var(--eg-pale) 0 0/100% 100% no-repeat}
 }
@@ -203,7 +210,7 @@ body[data-term="1940"] :is(.e43,.e43-credit){display:block}
 @media(max-width:359.98px){
   .eg{bottom:8px;height:113px;aspect-ratio:1.66}
   :root .hd .eg.eg::before{clip-path:none;opacity:calc(var(--eg-tint)*.75);-webkit-mask:var(--eg-year) 100% 100%/contain no-repeat;mask:var(--eg-year) 100% 100%/contain no-repeat}
-  .eg span,.eg-credit.eg-credit{display:none!important}
+  .eg :is(span,i),.eg-credit.eg-credit{display:none!important}
 }
 @media(forced-colors:active) and (max-width:64em){.eg.eg{display:none!important}}
 /* facets, search and filters */
@@ -724,39 +731,39 @@ body:is([data-f=direction],[data-f=confidence]) .headings .measure-head{display:
       <nav class="sub" aria-label="Polls"><a href="./" aria-current="page">All polls</a><a href="../next/">Next expected</a></nav>
       <h1>Federal opinion polls</h1>
       <p class="dek"><span id="cycle-for">For the</span> <span class="dek-pick" id="cycle-pick"><select id="cycle" aria-label="Election cycle"></select></span>. <span id="poll-action">Click</span> a poll for details.</p>
-      <div class="eg e28" role="img" aria-label="Election 28: Angus Taylor, Anthony Albanese and Pauline Hanson"><span>Taylor</span><span>Albanese</span><span>Hanson</span></div>
-      <div class="eg e25" role="img" aria-label="Election 25: Peter Dutton and Anthony Albanese"><span>Dutton</span><span>Albanese</span></div>
-      <div class="eg e22" role="img" aria-label="Election 22: Scott Morrison and Anthony Albanese"><span>Morrison</span><span>Albanese</span></div>
-      <div class="eg e19" role="img" aria-label="Election 19: Scott Morrison and Bill Shorten"><span>Morrison</span><span>Shorten</span></div>
-      <div class="eg e16" role="img" aria-label="Election 16: Malcolm Turnbull and Bill Shorten"><span>Turnbull</span><span>Shorten</span></div>
-      <div class="eg e13" role="img" aria-label="Election 13: Tony Abbott and Kevin Rudd"><span>Abbott</span><span>Rudd</span></div>
-      <div class="eg e10" role="img" aria-label="Election 10: Tony Abbott and Julia Gillard"><span>Abbott</span><span>Gillard</span></div>
-      <div class="eg e07" role="img" aria-label="Election 07: John Howard and Kevin Rudd"><span>Howard</span><span>Rudd</span></div>
-      <div class="eg e04" role="img" aria-label="Election 04: John Howard and Mark Latham"><span>Howard</span><span>Latham</span></div>
-      <div class="eg e01" role="img" aria-label="Election 01: John Howard and Kim Beazley"><span>Howard</span><span>Beazley</span></div>
-      <div class="eg e98" role="img" aria-label="Election 98: John Howard and Kim Beazley"><span>Howard</span><span>Beazley</span></div>
-      <div class="eg e96" role="img" aria-label="Election 96: John Howard and Paul Keating"><span>Howard</span><span>Keating</span></div>
-      <div class="eg e93" role="img" aria-label="Election 93: John Hewson and Paul Keating"><span>Hewson</span><span>Keating</span></div>
-      <div class="eg e90" role="img" aria-label="Election 90: Andrew Peacock and Bob Hawke"><span>Peacock</span><span>Hawke</span></div>
-      <div class="eg e87" role="img" aria-label="Election 87: John Howard and Bob Hawke"><span>Howard</span><span>Hawke</span></div>
-      <div class="eg e84" role="img" aria-label="Election 84: Andrew Peacock and Bob Hawke"><span>Peacock</span><span>Hawke</span></div>
-      <div class="eg e83" role="img" aria-label="Election 83: Malcolm Fraser and Bob Hawke"><span>Fraser</span><span>Hawke</span></div>
-      <div class="eg e80" role="img" aria-label="Election 80: Malcolm Fraser and Bill Hayden"><span>Fraser</span><span>Hayden</span></div>
-      <div class="eg e77" role="img" aria-label="Election 77: Malcolm Fraser and Gough Whitlam"><span>Fraser</span><span>Whitlam</span></div>
-      <div class="eg e75" role="img" aria-label="Election 75: Malcolm Fraser and Gough Whitlam"><span>Fraser</span><span>Whitlam</span></div>
-      <div class="eg e74" role="img" aria-label="Election 74: Billy Snedden and Gough Whitlam"><span>Snedden</span><span>Whitlam</span></div>
-      <div class="eg e72" role="img" aria-label="Election 72: William McMahon and Gough Whitlam"><span>McMahon</span><span>Whitlam</span></div>
-      <div class="eg e69" role="img" aria-label="Election 69: John Gorton and Gough Whitlam"><span>Gorton</span><span>Whitlam</span></div>
-      <div class="eg e66" role="img" aria-label="Election 66: Harold Holt and Arthur Calwell"><span>Holt</span><span>Calwell</span></div>
-      <div class="eg e63" role="img" aria-label="Election 63: Robert Menzies and Arthur Calwell"><span>Menzies</span><span>Calwell</span></div>
-      <div class="eg e61" role="img" aria-label="Election 61: Robert Menzies and Arthur Calwell"><span>Menzies</span><span>Calwell</span></div>
-      <div class="eg e58" role="img" aria-label="Election 58: Robert Menzies and H. V. Evatt"><span>Menzies</span><span>Evatt</span></div>
-      <div class="eg e55" role="img" aria-label="Election 55: Robert Menzies and H. V. Evatt"><span>Menzies</span><span>Evatt</span></div>
-      <div class="eg e54" role="img" aria-label="Election 54: Robert Menzies and H. V. Evatt"><span>Menzies</span><span>Evatt</span></div>
-      <div class="eg e51" role="img" aria-label="Election 51: Robert Menzies and Ben Chifley"><span>Menzies</span><span>Chifley</span></div>
-      <div class="eg e49" role="img" aria-label="Election 49: Robert Menzies and Ben Chifley"><span>Menzies</span><span>Chifley</span></div>
-      <div class="eg e46" role="img" aria-label="Election 46: Robert Menzies and Ben Chifley"><span>Menzies</span><span>Chifley</span></div>
-      <div class="eg e43" role="img" aria-label="Election 43: Arthur Fadden and John Curtin"><span>Fadden</span><span>Curtin</span></div>
+      <div class="eg e28" role="img" aria-label="Election 28: Angus Taylor, Anthony Albanese and Pauline Hanson"><span>Taylor</span><i data-l="Taylor" data-r="Albanese">v</i><span>Albanese</span><i data-l="Albanese" data-r="Hanson">v</i><span>Hanson</span></div>
+      <div class="eg e25" role="img" aria-label="Election 25: Peter Dutton and Anthony Albanese"><span>Dutton</span><i data-l="Dutton" data-r="Albanese">v</i><span>Albanese</span></div>
+      <div class="eg e22" role="img" aria-label="Election 22: Scott Morrison and Anthony Albanese"><span>Morrison</span><i data-l="Morrison" data-r="Albanese">v</i><span>Albanese</span></div>
+      <div class="eg e19" role="img" aria-label="Election 19: Scott Morrison and Bill Shorten"><span>Morrison</span><i data-l="Morrison" data-r="Shorten">v</i><span>Shorten</span></div>
+      <div class="eg e16" role="img" aria-label="Election 16: Malcolm Turnbull and Bill Shorten"><span>Turnbull</span><i data-l="Turnbull" data-r="Shorten">v</i><span>Shorten</span></div>
+      <div class="eg e13" role="img" aria-label="Election 13: Tony Abbott and Kevin Rudd"><span>Abbott</span><i data-l="Abbott" data-r="Rudd">v</i><span>Rudd</span></div>
+      <div class="eg e10" role="img" aria-label="Election 10: Tony Abbott and Julia Gillard"><span>Abbott</span><i data-l="Abbott" data-r="Gillard">v</i><span>Gillard</span></div>
+      <div class="eg e07" role="img" aria-label="Election 07: John Howard and Kevin Rudd"><span>Howard</span><i data-l="Howard" data-r="Rudd">v</i><span>Rudd</span></div>
+      <div class="eg e04" role="img" aria-label="Election 04: John Howard and Mark Latham"><span>Howard</span><i data-l="Howard" data-r="Latham">v</i><span>Latham</span></div>
+      <div class="eg e01" role="img" aria-label="Election 01: John Howard and Kim Beazley"><span>Howard</span><i data-l="Howard" data-r="Beazley">v</i><span>Beazley</span></div>
+      <div class="eg e98" role="img" aria-label="Election 98: John Howard and Kim Beazley"><span>Howard</span><i data-l="Howard" data-r="Beazley">v</i><span>Beazley</span></div>
+      <div class="eg e96" role="img" aria-label="Election 96: John Howard and Paul Keating"><span>Howard</span><i data-l="Howard" data-r="Keating">v</i><span>Keating</span></div>
+      <div class="eg e93" role="img" aria-label="Election 93: John Hewson and Paul Keating"><span>Hewson</span><i data-l="Hewson" data-r="Keating">v</i><span>Keating</span></div>
+      <div class="eg e90" role="img" aria-label="Election 90: Andrew Peacock and Bob Hawke"><span>Peacock</span><i data-l="Peacock" data-r="Hawke">v</i><span>Hawke</span></div>
+      <div class="eg e87" role="img" aria-label="Election 87: John Howard and Bob Hawke"><span>Howard</span><i data-l="Howard" data-r="Hawke">v</i><span>Hawke</span></div>
+      <div class="eg e84" role="img" aria-label="Election 84: Andrew Peacock and Bob Hawke"><span>Peacock</span><i data-l="Peacock" data-r="Hawke">v</i><span>Hawke</span></div>
+      <div class="eg e83" role="img" aria-label="Election 83: Malcolm Fraser and Bob Hawke"><span>Fraser</span><i data-l="Fraser" data-r="Hawke">v</i><span>Hawke</span></div>
+      <div class="eg e80" role="img" aria-label="Election 80: Malcolm Fraser and Bill Hayden"><span>Fraser</span><i data-l="Fraser" data-r="Hayden">v</i><span>Hayden</span></div>
+      <div class="eg e77" role="img" aria-label="Election 77: Malcolm Fraser and Gough Whitlam"><span>Fraser</span><i data-l="Fraser" data-r="Whitlam">v</i><span>Whitlam</span></div>
+      <div class="eg e75" role="img" aria-label="Election 75: Malcolm Fraser and Gough Whitlam"><span>Fraser</span><i data-l="Fraser" data-r="Whitlam">v</i><span>Whitlam</span></div>
+      <div class="eg e74" role="img" aria-label="Election 74: Billy Snedden and Gough Whitlam"><span>Snedden</span><i data-l="Snedden" data-r="Whitlam">v</i><span>Whitlam</span></div>
+      <div class="eg e72" role="img" aria-label="Election 72: William McMahon and Gough Whitlam"><span>McMahon</span><i data-l="McMahon" data-r="Whitlam">v</i><span>Whitlam</span></div>
+      <div class="eg e69" role="img" aria-label="Election 69: John Gorton and Gough Whitlam"><span>Gorton</span><i data-l="Gorton" data-r="Whitlam">v</i><span>Whitlam</span></div>
+      <div class="eg e66" role="img" aria-label="Election 66: Harold Holt and Arthur Calwell"><span>Holt</span><i data-l="Holt" data-r="Calwell">v</i><span>Calwell</span></div>
+      <div class="eg e63" role="img" aria-label="Election 63: Robert Menzies and Arthur Calwell"><span>Menzies</span><i data-l="Menzies" data-r="Calwell">v</i><span>Calwell</span></div>
+      <div class="eg e61" role="img" aria-label="Election 61: Robert Menzies and Arthur Calwell"><span>Menzies</span><i data-l="Menzies" data-r="Calwell">v</i><span>Calwell</span></div>
+      <div class="eg e58" role="img" aria-label="Election 58: Robert Menzies and H. V. Evatt"><span>Menzies</span><i data-l="Menzies" data-r="Evatt">v</i><span>Evatt</span></div>
+      <div class="eg e55" role="img" aria-label="Election 55: Robert Menzies and H. V. Evatt"><span>Menzies</span><i data-l="Menzies" data-r="Evatt">v</i><span>Evatt</span></div>
+      <div class="eg e54" role="img" aria-label="Election 54: Robert Menzies and H. V. Evatt"><span>Menzies</span><i data-l="Menzies" data-r="Evatt">v</i><span>Evatt</span></div>
+      <div class="eg e51" role="img" aria-label="Election 51: Robert Menzies and Ben Chifley"><span>Menzies</span><i data-l="Menzies" data-r="Chifley">v</i><span>Chifley</span></div>
+      <div class="eg e49" role="img" aria-label="Election 49: Robert Menzies and Ben Chifley"><span>Menzies</span><i data-l="Menzies" data-r="Chifley">v</i><span>Chifley</span></div>
+      <div class="eg e46" role="img" aria-label="Election 46: Robert Menzies and Ben Chifley"><span>Menzies</span><i data-l="Menzies" data-r="Chifley">v</i><span>Chifley</span></div>
+      <div class="eg e43" role="img" aria-label="Election 43: Arthur Fadden and John Curtin"><span>Fadden</span><i data-l="Fadden" data-r="Curtin">v</i><span>Curtin</span></div>
     </header>
     <div class="tabs" role="tablist" aria-label="Facet" id="tabs"></div>
     <p class="fdek" id="fdek" hidden></p>
