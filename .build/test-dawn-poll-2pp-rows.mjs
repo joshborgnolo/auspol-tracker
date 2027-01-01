@@ -1,6 +1,8 @@
 // The polls table's 2PP rows (owner's pick, 30 Dec 2026): in each contest the implied and the published figure have a
 // column each, then the lean and the house lean. Every heading sits over its own figures, the dashes of a column's pairs
-// share one line, the leader is in bold and the leans aren't, and every column sorts by what it shows.
+// share one line, the leader is in bold and the leans aren't, and every column sorts by what it shows. A contest is named
+// above its columns only where the list has two, this term and all terms; a past term has one, so nothing names it there
+// but the table's own name, for a screen reader (owner, 1 Jan 2027).
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import http from "node:http";
@@ -29,6 +31,7 @@ const browser = await puppeteer.launch({ executablePath: CHROME, headless: true,
 const measure = () => {
   const ink = (el) => { const r = document.createRange(); r.selectNodeContents(el); const b = r.getBoundingClientRect(); return { left: b.left, right: b.right, mid: (b.left + b.right) / 2 }; };
   return [...document.querySelectorAll("#list table.tp:not(.ref-ledger)")].slice(0, 4).map((t) => ({
+    label: t.getAttribute("aria-label"), headRows: t.tHead.rows.length, titled: !!t.querySelector(".month-title"), marks: t.querySelectorAll(".groups").length,
     heads: [...t.querySelectorAll(".measure-head")].map((th) => ({ text: th.innerText.replace(/[▾▴]/, "").trim(), ...ink(th.querySelector("button > span")), end: ink(th.querySelector("button > span")).right })),
     groups: [...t.querySelectorAll(".groups [scope=colgroup]")].filter((g) => g.getClientRects().length).map((g) => ({ text: g.textContent, left: ink(g).left, right: g.getBoundingClientRect().right })),
     rows: [...t.querySelectorAll("tr.poll")].filter((tr) => tr.getClientRects().length).map((tr) => ({ key: tr.dataset.poll, height: tr.getBoundingClientRect().height, cells: [...tr.querySelectorAll("td.tp-c")].map((td) => {
@@ -38,12 +41,15 @@ const measure = () => {
     }) })),
   }));
 };
-function check(tables, { where, wide, contests, own }) {
+function check(tables, { where, wide, contests, own, past = false }) {
   assert(tables.length > 0 && tables.some((t) => t.rows.length > 1), `${where}: there are rows to check`);
   for (const t of tables) {
     const implied = (c) => c === "Labor v One Nation" ? "Estimated" : "Implied";
     assert.deepEqual(t.heads.map((h) => h.text), contests.flatMap((c) => own ? [implied(c), "Published", "Lean", "House lean"] : ["Published", implied(c), "Lean", "House lean"]), `${where}: the headings`);
-    if (wide) {
+    if (past) {
+      assert.deepEqual([t.groups.length, t.marks, t.headRows], [0, 0, t.titled ? 2 : 1], `${where}: the only contest isn't named above the columns, nor is a row left empty for it`);
+      assert(t.label.includes(contests[0]), `${where}: the table's name says which parties the pairs are for: ${t.label}`);
+    } else if (wide) {
       assert.deepEqual(t.groups.map((g) => g.text), contests, `${where}: each contest is named`);
       t.groups.forEach((g, i) => assert(g.left <= t.heads[i * 4].left && g.right >= t.heads[i * 4 + 3].right, `${where}: ${g.text} is over its own four columns`));
     } else assert.equal(t.groups.length, 0, `${where}: the switch names the contest on a phone`);
@@ -111,7 +117,23 @@ try {
     /* a past term has one contest, and its election's result the same pair */
     await page.select("#cycle", "2022");
     await page.waitForFunction(() => document.querySelector("#list .ref-ledger") && document.querySelector("#list table:not(.ref-ledger) tr.poll"));
-    check(await page.evaluate(measure), { where: at("2022–25"), wide, contests: BOTH.slice(0, 1), own: true });
+    const pastTerm = async (name) => {
+      const where = at(name), past = { wide, contests: BOTH.slice(0, 1), own: true, past: true };
+      check(await page.evaluate(measure), { ...past, where });
+      const ref = await page.$eval("#list .ref-ledger", (t) => ({ text: t.textContent, label: t.getAttribute("aria-label"), head: t.querySelector(".measure-head").textContent }));
+      assert(!ref.text.includes("Labor v") && ref.head === "2PP" && ref.label.endsWith(BOTH[0]), `${where}: the election's pair is headed 2PP: ${JSON.stringify([ref.head, ref.label])}`);
+      await page.evaluate(() => document.querySelector("#list [data-sort=m0]").click());
+      const sorted = await page.evaluate(measure);
+      assert(sorted.length === 1 && !sorted[0].titled, `${where}: sorted, the polls are one table`);
+      check(sorted, { ...past, where: where + ", sorted" });
+      await page.$eval("#sort-by", (b) => { b.click(); b.click(); });
+    };
+    await pastTerm("2022–25");
+    await page.select("#cycle", "1998");
+    await page.waitForFunction(() => document.querySelector("#list .ref-ledger")?.textContent.includes("2001") && document.querySelectorAll("#list table:not(.ref-ledger) tr.poll").length > 20);
+    await pastTerm("1998–2001");
+    await page.select("#cycle", "2022");
+    await page.waitForFunction(() => document.querySelector("#list .ref-ledger")?.textContent.includes("2025") && document.querySelector("#list table:not(.ref-ledger) tr.poll"));
     const result = await page.$eval("#list .ref-row", (r) => [...r.querySelectorAll("td.tp-c")].map((td) => td.textContent));
     assert(/^\d+\.\d–\d+\.\d$/.test(result[0]) && result.slice(1).every((t) => t === ""), at("the election's own pair, with no published figure or lean"));
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), at("nothing runs off the side"));
@@ -123,8 +145,9 @@ try {
     await page.select("#cycle", "2019");
     await page.waitForFunction(() => document.querySelector("#basis-toggle").disabled && document.querySelectorAll("#list table:not(.ref-ledger) tr.poll").length > 20);
     const bare = await page.evaluate(() => ({ heads: [...document.querySelectorAll("#list table:not(.ref-ledger)")].map((t) => [...t.querySelectorAll(".measure-head")].map((h) => h.textContent.trim()).join()), cells: [...document.querySelectorAll("#list tr.poll")].slice(0, 30).map((r) => r.querySelectorAll("td.tp-c").length),
-      ref: document.querySelectorAll("#list .ref-row td.tp-c").length, name: document.querySelector("[data-basis-name]").textContent, off: document.querySelector("#basis-toggle").disabled, wide: document.documentElement.scrollWidth <= innerWidth }));
+      ref: document.querySelectorAll("#list .ref-row td.tp-c").length, named: /Labor v/.test(document.querySelector("#list").textContent), name: document.querySelector("[data-basis-name]").textContent, off: document.querySelector("#basis-toggle").disabled, wide: document.documentElement.scrollWidth <= innerWidth }));
     assert(bare.heads.length > 3 && bare.heads.every((h) => h === "Implied,Lean,House lean") && bare.cells.every((n) => n === 3) && bare.ref === 3 && bare.wide, at("no empty Published column: " + JSON.stringify(bare).slice(0, 200)));
+    assert(!bare.named, at("nor the name of its only contest"));
     assert(bare.name === "Implied 2PP" && bare.off, at("and no switch to an empty list"));
     assert.equal(await page.$eval("#method-key", (e) => e.textContent), "Share preferring either major party, after preferences are distributed according to the preference flows at the last election", at("nor a word on published figures in the subtitle"));
     await page.select("#cycle", "current");
