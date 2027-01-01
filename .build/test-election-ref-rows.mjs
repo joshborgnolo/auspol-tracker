@@ -5,7 +5,7 @@ import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
 import { fileURLToPath } from "node:url";
-import { electionRefs } from "./dawn/election-refs.mjs";
+import { electionRefs, polledSmall } from "./dawn/election-refs.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const assets = path.join(ROOT, ".build", "newtracker", "assets");
@@ -40,6 +40,28 @@ for (let i = 0; i < years.length - 1; i++) {
   for (const k of r.folded) assert.equal(r.p[k] ?? null, null, `${close}: a folded party has no figure of its own`);
   if (r.url) assert.match(r.url, /^https:\/\/results\.aec\.gov\.au\//, `${close}: the link is the AEC's`);
 }
+/* the rule (owner, 1 Jan 2027): a party with a column in a term's polls has its own figure in that term's count, whatever
+   its size, in the row and in the opened national line, and the two agree, Others included */
+for (const [open, r] of Object.entries(refs)) {
+  const polled = polledSmall(source[open]), nat = r.ledger.house[0];
+  assert.deepEqual(r.folded, [], `${r.year}: no polled party is left inside Others`);
+  for (const k of polled) {
+    assert.ok(r.p[k] > 0, `${r.year}: the polls list ${k}, so the count gives its figure`);
+    assert.ok(Math.abs(nat.p[k] - r.p[k]) < 0.051, `${r.year} ${k}: the row's ${r.p[k]} is the opened line's ${nat.p[k]}`);
+  }
+  /* the sources themselves differ on the Coalition in 1943, and in 1955 no poll lists the DLP that the opened line names */
+  if (![1943, 1955].includes(r.year)) assert.ok(Math.abs(nat.rest - r.p.oth) < 0.101, `${r.year}: Others is ${r.p.oth} in the row and ${nat.rest} opened`);
+  /* a dash in the opened tables says the party did not stand, so a state where it won votes never has one */
+  for (const [table, chamber] of [["house", "house"], ["sen", "senate"]]) for (const row of r.ledger[table] || []) {
+    const full = (older.elections[r.year] ?? older.aec[r.year])[chamber].views[row.lab === "Australia" ? "Aust" : row.lab];
+    for (const k of polled) if (full[k] != null) assert.ok(row.p[k] != null, `${r.year} ${table} ${row.lab}: ${k} won ${full[k]}%, so it has a figure`);
+  }
+}
+assert.deepEqual(Object.fromEntries([1955, 1958, 1961, 1963, 1966, 1972, 1974, 1975, 1977].map((o) => [refs[o].year, [refs[o].p.dlp, refs[o].p.oth]])),
+  { 1958: [9.4, 1.2], 1961: [8.7, 1.3], 1963: [7.4, 1.1], 1966: [7.3, 2.7], 1969: [6, 3.7], 1974: [1.4, 3.6], 1975: [1.3, 2.8], 1977: [1.4, 1.4], 1980: [0.3, 1.5] }, "the DLP and what is left in Others");
+assert.deepEqual([refs[1990].p.dem, refs[1990].p.oth], [3.8, 5.2], "1993: the Democrats' 3.75%");
+assert.deepEqual([refs[1987].p.grn, refs[1987].p.oth], [1.4, 4.4], "1990: the Greens, whom only the election study lists in that term");
+assert.deepEqual([refs[2004].p.onp, refs[2004].p.oth], [0.3, 6.5], "2007: One Nation's 32,650 votes, 0.26%");
 assert.equal(refs[current], undefined, "the current term has no reference row");
 
 /* 2013 and 2016 carry both elections in their source: the closing one is the row */
@@ -48,12 +70,10 @@ assert.equal(refs[2022].date, elections.e2025.date);
 /* the national record fills a named party below primary-history's 4% chart fold, moving its share out of Others */
 assert.equal(refs[2013].p.onp, 1.3, "2016: One Nation's measured national share is not missing");
 assert.equal(refs[2013].p.oth, 11.7, "2016: One Nation's share comes out of Others");
-assert.equal(refs[2013].ledger.house[0].p.onp, 1.3, "2016: the expanded national row agrees with the summary");
+assert.equal(refs[2013].ledger.house[0].p.onp, 1.29, "2016: the expanded national row agrees with the summary");
 /* a party the term's polls report, split out of Others where the AEC-derived history records it, else named as folded */
 assert.equal(refs[1987].p.dem, Math.round(ph.fed.dem[ph.fed.years.indexOf(1990)] * 10) / 10, "1990: the Democrats from primary-history");
-assert.ok(refs[1955].folded.includes("dlp"), "1958: the compact row folds DLP");
 assert.equal(refs[1954].ledger.sen.find((r) => r.lab === "WA").p.dlp, 3.44, "1955: the expanded Senate ledger keeps WA's sub-4% DLP share");
-assert.ok(refs[1963].folded.includes("dlp"), "1966: the compact row folds DLP");
 assert.equal(refs[1963].ledger.house[0].p.dlp, 7.31, "1966: the expanded national House ledger still shows DLP separately");
 
 /* the page draws it only on a past term, only in Primary (not consideration) and 2PP, and in Seats where the term's
@@ -66,6 +86,7 @@ assert.match(page, /<tr class="ref-row\$\{open\?' can-open':''\}" data-election=
 assert.ok(!/electionRef|ref-row/.test(page.match(/const FACETS=\{[\s\S]*?\n\};/)[0]), "no facet's rows, sort or search read it");
 assert.doesNotMatch(page, /under 4% of that vote/, "the expanded ledger has no obsolete 4% explanatory note");
 assert.match(page, /– means the party did not stand/, "the dash legend explains a party that did not stand");
+assert.match(page, /const v=k==='oth'\?e\.p\.oth\+inOthers:e\.p\[k\];/, "a party the term's polls have no column for stays in the row's Others");
 /* informal, voting population and turnout: every past term's election carries all three, and each figure agrees with
    the committed copy of the source data/election-turnout.json names for it */
 for (const [open, r] of Object.entries(refs)) {

@@ -92,5 +92,21 @@ for (const [y, e] of Object.entries(data.elections)) {
     for (const o of c.others || []) for (const [s, v] of Object.entries(o.at)) assert.ok(v >= FOLD, `${y} ${s}: ${o.party} is named inside Others only from ${FOLD}%`);
   }
 }
+/* One Nation since 2004, at any size: the AEC's own printed national share, and the site's history wherever that is not folded */
+const AEC_YEARS = [2004, 2007, 2010, 2013, 2016, 2019, 2022, 2025];
+assert.deepEqual(Object.keys(data.aec).map(Number), AEC_YEARS, "every election since the Parliamentary Library's counts end");
+for (const y of AEC_YEARS) {
+  const line = fs.readFileSync(path.join(HERE, "aec-flow-src", "fpv", `fpv-house-nat-${y}.csv`), "utf8").split(/\r?\n/).find((l) => /One Nation/.test(l));
+  assert.equal(data.aec[y].house.views.Aust.onp, Number(line.split(",").at(-2)), `House ${y}: One Nation's share is the AEC's printed one`);
+  for (const [chamber, blk] of [["house", ph], ["senate", ph.sen]]) {
+    const views = data.aec[y][chamber].views, same = (b, lab) => {
+      const i = b.years.indexOf(y), v = b.onp?.[i];
+      if (i >= 0 && v != null) assert.ok(Math.abs(views[lab].onp - v) < 0.011, `${chamber} ${y} ${lab}: ${views[lab].onp} is the history's ${v}`);
+    };
+    assert.deepEqual(Object.keys(views).sort(), ["Aust", ...STATES].sort(), `${chamber} ${y}: every state and territory`);
+    same(blk, "Aust");
+    for (const s of STATES) if (blk.states[s.toLowerCase()]) same(blk.states[s.toLowerCase()], s);
+  }
+}
 assert.equal(tpp.states.nsw.years[0], 1996, "the AEC's state two-party counts begin where these end");
 console.log(`state and Senate results 1943 to 2001: ok (${HOUSE_YEARS.length} House, ${Object.keys(senate).length} Senate elections)`);

@@ -136,6 +136,29 @@ try {
       assert.match(old.text, /Estimates: preferences were not all counted until 1983/, `${width}px ${facet}: 1961's two-party figures are called estimates`);
       assert.match(old.link, /federal_elections_to_2010_parl_library\.pdf$/, `${width}px ${facet}: 1961 links its source`);
     }
+    /* every past term (owner, 1 Jan 2027): the count has a figure for each party the term's polls have a column for, and no
+       other, so Others holds the same parties in both; the figures make 100 and agree with the opened national line */
+    if (width < 1024) {
+      await page.$eval("#tabs button[data-f=primary]", (b) => b.click());
+      const terms = await page.$$eval("#cycle option", (o) => o.map((x) => x.value).filter((v) => /^\d{4}$/.test(v)));
+      assert.ok(terms.length > 25, `every past term is in the menu (${terms.length})`);
+      for (const term of terms) {
+        await page.select("#cycle", term);
+        await page.waitForFunction((t) => document.body.dataset.term === t && document.querySelector("#list tr.ref-row") && document.querySelector("#list tr.poll") && !document.querySelector("#list").textContent.includes("Loading "), {}, term);
+        await page.click(".ref-row .expand");
+        const t = await page.evaluate(() => {
+          const words = (root, s) => [...root.querySelectorAll(s)].map((el) => el.textContent.trim()), ref = document.querySelector(".ref-ledger"), opened = ref.querySelector("#d-ref table");
+          return { year: ref.querySelector(".month-title span").textContent.slice(0, 4), heads: words(ref, ".headings .measure-head abbr"), values: words(ref, ".ref-row > td.value"),
+            polled: [...new Set([...document.querySelectorAll("#list table:not(.ref-ledger)")].flatMap((el) => words(el, ".headings .measure-head abbr")))],
+            opened: Object.fromEntries(words(opened, "thead th").map((h, i) => [h, opened.tBodies[0].rows[0].cells[i].textContent])) };
+        });
+        assert.deepEqual([...t.heads].sort(), t.polled.sort(), `${t.year}: the count's parties are the polls' parties`);
+        assert.ok(t.values.every((v) => /^\d/.test(v)), `${t.year}: each has a figure (${t.values})`);
+        assert.ok(Math.abs(t.values.reduce((a, v) => a + Number(v), 0) - 100) < 0.16, `${t.year}: the figures make 100 (${t.values})`);
+        /* 1943's sources differ on the Coalition, as its opened row says */
+        if (t.year !== "1943") t.heads.forEach((h, i) => assert.ok(Math.abs(Number(t.opened[h]) - Number(t.values[i])) < 0.11, `${t.year} ${h}: ${t.values[i]} in the row, ${t.opened[h]} opened`));
+      }
+    }
     await page.close();
   }
   /* a result with fewer parties than its term's polls still fills a phone's width, in as many columns as it has parties

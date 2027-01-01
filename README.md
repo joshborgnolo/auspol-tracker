@@ -55,7 +55,7 @@ Never edit a page the build writes: the next build replaces it.
 | Confidence, vote switching, economy | `confidence.json`, `vote-switching.json`, `macro.json` | `.build/confidence.mjs`, `vote-switching.mjs`, `macro.mjs` |
 | Past terms | `historical-poll-waves.json`, `history-polls-2004-2025.json`, `trove-*`, `newspapers-*`, `newspoll-*` | the one-off imports |
 | Election results and preference flows | `2pp-history.json`, `primary-history.json`, `division-results.json`, `*-flows*.json` | `.build/aec-*.py`, `.build/extract-division-results.mjs` |
-| State and Senate results before 2004, for the polls table's election row | `election-state-results.json` | `.build/election-state-results.mjs`, from the counts in `.build/election-state-src/` |
+| State and Senate results before 2004, and One Nation's share at any size since, for the polls table's election row | `election-state-results.json` | `.build/election-state-results.mjs`, from the counts in `.build/election-state-src/` and the AEC files in `.build/aec-flow-src/fpv/` |
 | Seat models | `seat-model-*`, `external-seat-models.json` | `.build/seat-model-refresh.sh`, `.build/external-seat-models.mjs` |
 | Past terms' MRP seat estimates (the polls table's Seats view, 2019–25) | `past-seat-estimates.json` | By hand, from each MRP's own release |
 | Map and census figures | `*-demo.json`, `*-seifa.json`, `booth-*` | `.build/map/build_*.py`, `.build/analysis/seat-model/derive-booth-*.py` |

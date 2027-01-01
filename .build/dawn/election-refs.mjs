@@ -4,10 +4,13 @@
 
    Figures come from the site's own election records only: the term's Election row in the past-cycle
    source (the same rows the page reads its polls from, with the AEC link where the record has one).
-   A named party's share is split out of Others from data/primary-history.json, or from the national
-   elections record when that chart's 4% fold omitted it. The expanded national row carries the same
-   names. Nothing is typed here. The row is drawn by the page alone: it is never a poll, so no sort,
+   One rule for the small parties (owner, 1 Jan 2027): a party with a column in the term's polls has its own
+   figure in that term's count, whatever its size, so Others means the same in both. Its share is split out of
+   Others from data/primary-history.json or, where that chart's 4% fold or 1972 start leaves it out, from
+   data/election-state-results.json. The opened row's tables are filled the same way. `folded` names any polled
+   party that no record gives; test-election-ref-rows.mjs holds it empty. Nothing is typed here. The row is drawn by the page alone: it is never a poll, so no sort,
    filter, lean, house effect or trend reads it. */
+const SMALL = ["grn", "onp", "dem", "dlp"];
 const round1 = (v) => Math.round(v * 10) / 10;
 /* the Seats view's result row: only in a term whose polls carry seat estimates (the MRPs of 2019–25), with the
    seats each party family won, in the families those estimates use (an independent is Others, as the MRPs count
@@ -21,6 +24,13 @@ const seatsRef = (polls, won) => {
   const rest = Object.entries(won).filter(([k]) => !(k in p)).reduce((a, [, n]) => a + n, 0);
   if (rest) p.oth = (p.oth || 0) + rest;
   return { seats: { p, total: Object.values(won).reduce((a, n) => a + n, 0) } };
+};
+
+/* the small parties a term's table has columns for: the page makes one for a figure in any of the term's rows, the
+   election study's and the quarterly releases' included (setOrder, template-polls.html) */
+export const polledSmall = (src) => {
+  const rows = [...(src.polls || []).filter((p) => p.firm !== "Election"), ...[...(src.quarterlies || []), ...(src.issues || [])].map((r) => r.p || {})];
+  return SMALL.filter((k) => rows.some((r) => r[k] != null));
 };
 
 export function electionRefs(cycleSource, cycles, primaryHistory, turnout, tppHistory, stateResults, elections, seatsWon) {
@@ -39,17 +49,18 @@ export function electionRefs(cycleSource, cycles, primaryHistory, turnout, tppHi
     if (!e || e.alp == null || e.lnp == null) continue;
     const share = (v) => (typeof v === "number" && v > 0 ? v : null);   // a 0 is a party not yet standing
     const p = { alp: share(e.alp), lnp: share(e.lnp), grn: share(e.grn), onp: share(e.onp), oth: share(e.oth) };
-    const folded = [];
-    for (const k of ["grn", "onp", "dem", "dlp"]) {
+    const polled = polledSmall(src), folded = [];
+    const l = ledger(ph, tppHistory?.fed, close, stateResults, polled);
+    let rest = p.oth;   // Others is rounded once, after every share has left it
+    for (const k of SMALL) {
       if (p[k] != null) continue;
-      const v = phAt(k, close) ?? share(elections?.["e" + close]?.[k]);
-      if (v != null && p.oth != null && p.oth - v > 0) { p[k] = round1(v); p.oth = round1(p.oth - p[k]); }
-      else if (polls.some((r) => r[k] != null)) folded.push(k);
+      const v = phAt(k, close) ?? (polled.includes(k) ? share(smallShares(stateResults, close, "house", "Aust")?.[k]) : null) ?? share(elections?.["e" + close]?.[k]);
+      if (v != null && rest != null && rest - v > 0) { p[k] = round1(v); rest -= v; p.oth = round1(rest); }
+      else if (polled.includes(k)) folded.push(k);
     }
-    const l = ledger(primaryHistory?.fed, tppHistory?.fed, close, stateResults);
     if (l?.house) {
       const nat = l.house[0];
-      for (const k of ["grn", "onp", "dem", "dlp"]) if (nat.p[k] == null && p[k] != null) nat.p[k] = p[k];
+      for (const k of SMALL) if (nat.p[k] == null && p[k] != null) nat.p[k] = p[k];
       nat.rest = restOf(nat.p);
     }
     out[open] = {
@@ -75,7 +86,10 @@ export function electionRefs(cycleSource, cycles, primaryHistory, turnout, tppHi
    (under 4% there) has no figure: the page shows it as "–" and leaves its share in Others. */
 const STATES = ["nsw", "vic", "qld", "wa", "sa", "tas", "act", "nt"];
 const SHORT = { nsw: "NSW", vic: "Vic", qld: "Qld", wa: "WA", sa: "SA", tas: "Tas", act: "ACT", nt: "NT" };
-const PARTIES = ["alp", "lnp", "grn", "onp", "dem", "dlp"];
+const PARTIES = ["alp", "lnp", ...SMALL];
+/* one line's small parties at any size: the Parliamentary Library's to 2001, the AEC's from 2004 */
+const smallShares = (stateResults, year, chamber, view) =>
+  (stateResults?.elections?.[String(year)] ?? stateResults?.aec?.[String(year)])?.[chamber]?.views?.[view];
 const restOf = (p) => Math.round((100 - Object.values(p).reduce((a, v) => a + v, 0)) * 100) / 100;
 function shareRow(blk, year, lab) {
   const i = blk?.years?.indexOf(year);
@@ -126,15 +140,22 @@ function senateNotes(year) {
     year === 1955 ? "The DLP is the Anti-Communist Labor Party, as it was then called" : "",
     year === 1958 || year === 1961 ? "The DLP includes the Queensland Labor Party" : "",
     year === 1980 || year === 1983 ? "WA’s breakaway National Party is in L/NP nationally and in Others in the WA line" : "",
+    year === 2007 ? "ON includes Pauline Hanson’s own ticket, which ran apart from One Nation" : "",
     year === 2013 ? "WA’s 2013 Senate election was voided and held again in April 2014; these are the September 2013 figures" : "",
   ];
 }
 const notes = (list) => list.filter(Boolean).join(". ");
 
-export function ledger(ph, tp, year, stateResults) {
+export function ledger(ph, tp, year, stateResults, polled = []) {
   const e = stateResults?.elections?.[String(year)], shares = (p, lab) => ({ lab, p, rest: restOf(p) });
   const house = table(ph, year, shareRow, e?.house?.views, shares), sen = table(ph?.sen, year, shareRow, e?.senate?.views, shares),
     tpp = table(tp, year, tppRow, e?.tpp?.alp, (alp, lab) => ({ lab, alp }));
+  /* a polled party is a column here too, where a dash says it did not stand: a line that the 4% fold took it from gets it back */
+  for (const [chamber, t] of [["house", house], ["senate", sen]]) for (const r of t?.rows || []) {
+    const small = smallShares(stateResults, year, chamber, r.lab === "Australia" ? "Aust" : r.lab);
+    for (const k of polled) if (r.p[k] == null && small?.[k] != null) r.p[k] = small[k];
+    r.rest = restOf(r.p);
+  }
   const out = {}, note = {}, named = {};
   if (house && house.rows.length > 1) {   // the national line alone repeats the row itself
     out.house = house.rows; note.house = notes(houseNotes(year));

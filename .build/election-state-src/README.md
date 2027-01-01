@@ -6,6 +6,11 @@ What the polls table's election row opens to, for the elections the AEC's downlo
 `data/election-state-results.json`; only `.build/dawn/election-refs.mjs` reads that, so
 nothing here can move another page.
 
+From 2004 the row's figures are `data/primary-history.json`'s, which leaves out a party under 4%.
+The same script adds One Nation's share at any size, House and Senate, from the AEC files in
+`.build/aec-flow-src/fpv/`, so that a party with a column in a term's polls always has its figure
+in that term's count. In 2007, for example, it won 32,650 votes, 0.26%.
+
 - `house-votes.csv`, `senate-votes.csv`: first preference votes by party and state.
 - `state-2pp.csv`: Labor's share of the two-party vote by state. `estimate` before 1983,
   when preferences were not all counted; `count` from 1983. None exists for 1943 or 1946.

@@ -2024,8 +2024,10 @@ function refTable(e,labels,colCount,colgroup,key=CYCLE){
       castShort=[e.informal!=null?e.informal.toFixed(1)+'%':'',e.turnout!=null?'from a turnout of '+e.turnout.toFixed(1)+'%':''].filter(Boolean).join(', '),
       fold=castText?' <span class="ref-cast">'+esc(castText)+'</span>':'',
       shortFold=castShort?' <span class="ref-cast">'+esc(castShort)+'</span>':'';
+    /* a party the term's polls have no column for stays in Others here, as it does in theirs and in the opened row */
+    const inOthers=Object.keys(FOLD_NAME).filter(k=>!ORDER.includes(k)).reduce((a,k)=>a+(e.p[k]||0),0);
     cells=parties.map(k=>{
-      const v=e.p[k];
+      const v=k==='oth'?e.p.oth+inOthers:e.p[k];
       if(v==null)return `<td class="value" data-party="${ABBR[k]}" style="--c:var(--${CV[k]})">${readout('<b class="number" style="--c:var(--mute)">–</b>')}</td>`;
       const [whole,fraction]=num(v).split('.');
       return `<td class="value" data-party="${ABBR[k]}" style="--c:var(--${CV[k]})">${readout(`<b class="number">${whole}<span class="fraction">${fraction?'.'+fraction:''}</span></b>`)}</td>`;
