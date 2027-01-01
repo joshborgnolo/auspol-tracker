@@ -313,21 +313,22 @@ try {
   assert.match(dawnIssue, /Education39\.715\.226\.3ALP \+24\.5/);
   assert.match(dawnIssue, /49.5/);
   assert.match(dawnIssue, /No difference/);
-  assert.match(dawnIssue, /Published sample 2,070; question-specific effective sample unreported/);
+  assert.match(dawnIssue, /Conducted on 5 May–5 Sep from a sample of 2,070 \(eff\. unreported\)\./);
   assert.match(dawnIssue, /Published November 2025/);
   assert.match(dawnIssue, /AES 2025 election report/);
-  assert.match(dawnIssue, /1,143.2/);
+  assert.match(dawnIssue, /1,143/);
+  assert.doesNotMatch(dawnIssue, /1,143\.\d/);
   assert.doesNotMatch(dawnIssue, /1,034.5/);
   assert.doesNotMatch(dawnIssue, /Most important (non-)?economic election issues/, "the priority batteries stay out of the ownership view");
   const priorities = await dawnIssueMode("Most important economic election issues");
   assert.match(priorities, /Most important economic election issues/);
   assert.match(priorities, /Most important non-economic election issues/);
   assert.match(priorities, /Cost of living\D{0,40}35\.7/);
-  assert.match(priorities, /Published sample 2,070/);
+  assert.match(priorities, /a sample of 2,070/);
   assert.doesNotMatch(priorities, /Preferred party policy/, "the ownership tables stay out of the priorities view");
 
   await go("/polls/?cycle=2022&facet=demographics&q=AES", "tr.poll");
-  assert.match(await page.$eval("tr.poll td.sample", (e) => e.textContent), /1,957eff\. 1,143\.2/);
+  assert.match(await page.$eval("tr.poll td.sample", (e) => e.textContent), /1,957eff\. 1,143(?!\.)/);
   const dawnDem = await openAndRead("tr.poll");
   assert.match(dawnDem, /Recalled formal House first preferences at the 2025 election/i);
   assert.match(dawnDem, /GREG weight/);
@@ -381,7 +382,7 @@ try {
   assert.match(collapsedAes, /post-election studyPublished Nov(?!ember)/);
   assert.doesNotMatch(collapsedAes, /Later printing/);
   assert.equal(await page.$eval("tr.poll", (r) => r.closest("table")?.querySelector(".month-title h2")?.textContent), "Election result", "the 2025 AES sits under the 2025 result");
-  assert.match(await page.$eval("tr.poll td.sample", (e) => e.textContent), /1,957eff\. 1,143\.2/);
+  assert.match(await page.$eval("tr.poll td.sample", (e) => e.textContent), /1,957eff\. 1,143(?!\.)/);
   const currentPrimary = await openAndRead("tr.poll");
   assert.match(currentPrimary, /First preferences/);
   assert.match(currentPrimary, /Coalition 32.1, One Nation 6.5, Labor 33.5, Greens 12.4, Others 15.5/);
@@ -403,7 +404,7 @@ try {
   await dawnCycle("1987", "twopp");
   const oldTpp = await openAndRead("tr.poll");
   assert.match(oldTpp, /Implied by the 1990 election flows: Labor 50.7 against the Coalition/);
-  assert.match(oldTpp, /1,979; effective sample 1,979/);
+  assert.match(oldTpp, /Conducted after the 24 Mar 1990 election from a sample of 1,979 formal first preferences \(eff\. 1,979\)/);
   assert.doesNotMatch(oldTpp, /One Nation|Published:/);
 
   await page.setViewport({ width: 414, height: 896 });
@@ -430,7 +431,7 @@ try {
     await page.$eval(`#tabs button[data-f=${facet}]`, (b) => b.click());
     await page.$eval("#q", (input) => { input.value = "AES"; input.dispatchEvent(new Event("input", { bubbles: true })); });
     await page.waitForFunction(() => document.querySelectorAll("tr.poll").length === 1 && document.querySelector("tr.poll").textContent.includes("2025 post-election study"));
-    assert.match(await page.$eval("tr.poll td.sample", (e) => e.textContent), facet === "issues" ? /2,070eff\. unreported/ : /1,957eff\. 1,143\.2/);
+    assert.match(await page.$eval("tr.poll td.sample", (e) => e.textContent), facet === "issues" ? /2,070eff\. unreported/ : /1,957eff\. 1,143(?!\.)/);
     assert.match(await openAndRead("tr.poll"), /Australian Election Study 2025 post-election study/);
   }
   await go("/polls/?category=past&cycle=2022&facet=primary&q=AES", "tr.poll");

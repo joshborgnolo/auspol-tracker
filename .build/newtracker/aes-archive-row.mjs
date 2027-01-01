@@ -30,6 +30,16 @@ export function linkable(href) {
   if (typeof href !== "string" || !/^https:\/\/\S+$/.test(href)) return false;
   try { return new URL(href).href.length > 0; } catch { return false; }
 }
+/* When each study was in the field, written as a poll's dates are. A year is listed only where its own documentation
+   gives the dates; the others are told as following their election.
+   2007: CSES Module 3 codebook, Australia election study notes (23 November 2007 to 14 March 2008).
+   2013: CSES Module 4 codebook, dates of fieldwork by polity (6 September 2013 to 6 January 2014).
+   2025: AES 2025 Technical Report (ADA 100279), main fieldwork 5 May to 5 September 2025. */
+export const AES_FIELDWORK = Object.freeze({
+  2007: "23 Nov–14 Mar",
+  2013: "6 Sep–6 Jan",
+  2025: "5 May–5 Sep",
+});
 const isoDay = (iso) => new Date(Date.parse(iso + "T00:00:00Z") + 60 * 86400000).toISOString().slice(0, 10);
 const atPath = (object, path) => path.split(".").reduce((value, key) => value?.[key], object);
 
@@ -112,7 +122,7 @@ export function buildAesArchiveRow({ issues = null, groups, electionDay = null, 
     ? `The study interviewed ${Number(groups.respondents).toLocaleString("en-AU")} respondents, but the published aggregate issue tables do not state each battery’s response-base n or effective sample.`
     : null;
   const demographicSampleNote = demographicEff != null
-    ? `The recalled-vote base is ${Number(demographicN).toLocaleString("en-AU")} formal first-preference respondents${weighted ? `; its Kish effective sample is ${Number(demographicEff).toLocaleString("en-AU")}` : "; unweighted, so its effective sample equals that n"}.`
+    ? `The recalled-vote base is ${Number(demographicN).toLocaleString("en-AU")} formal first-preference respondents${weighted ? `; its Kish effective sample is ${Math.round(demographicEff).toLocaleString("en-AU")}` : "; unweighted, so its effective sample equals that n"}.`
     : "The recalled-vote base has no supported overall effective sample in the committed stores.";
   const primaries = Object.fromEntries(PARTY_ORDER.map((party) => [party, groups.all?.[party] ?? null]));
   const implied2pp = year === 2025 ? impliedAlp2pp(primaries) : impliedLefAlp2pp(FLOW_LEF[year], primaries);
@@ -129,6 +139,7 @@ export function buildAesArchiveRow({ issues = null, groups, electionDay = null, 
     released: isoDay(electionDay),
     ...(release?.published ? { published: release.published } : {}),
     field: `${year} post-election study`, dateLabel: `${year} post-election study`,
+    electionDay, ...(AES_FIELDWORK[year] ? { fielded: AES_FIELDWORK[year] } : {}),
     client: null,
     sample: groups.respondents ?? null,
     sampleBases: {
