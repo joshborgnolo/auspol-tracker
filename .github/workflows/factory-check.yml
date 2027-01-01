@@ -1,0 +1,142 @@
+# The agent factory's gate (i247.yaml): i247 starts it for one exact commit, or for the
+# exact merge of a pull request into main, and delivers nothing until it is green.
+# tests.yml still tests main itself. Same groups of areas as there: test-run-tests.mjs
+# checks both files. Adapted from i247's examples/ci/check.yml; i247 reads the inputs,
+# the run name, the job names and the identity step's name, so keep those as they are.
+name: factory-check
+run-name: "${{ format('{0}{1}', inputs.candidate_batch && format('Batch PR {0} · merge {1} · base {2} · Checks', inputs.candidate_batch, inputs.candidate_short_sha, inputs.base_short_sha) || inputs.expected_merge && format('PR #{0} · merge {1} · head {2} · base {3} · Checks', inputs.candidate_pr, inputs.merge_short_sha, inputs.candidate_short_sha, inputs.base_short_sha) || inputs.candidate_short_sha && format('{0} · {1} · Checks', inputs.candidate_pr && format('PR #{0}', inputs.candidate_pr) || github.ref_name, inputs.candidate_short_sha) || format('{0} · Checks', github.ref_name), inputs.runner_lane == 'candidate' && ' · delivery' || inputs.candidate_pr && ' · ordinary' || '') }}"
+on:
+  workflow_dispatch:
+    inputs:
+      runner_lane:
+        description: CI lane requested by i247
+        type: choice
+        options: [ordinary, candidate]
+        default: ordinary
+        required: false
+      candidate_batch:
+        description: Batch member PR references in merge order, for example #682 #678 #684
+        type: string
+        required: false
+      merge_short_sha:
+        description: Generated from expected_merge by ci-dispatch
+        type: string
+        required: false
+      base_short_sha:
+        description: Generated from expected_base by ci-dispatch
+        type: string
+        required: false
+      expected_merge:
+        description: Exact generated merge SHA, when using merge-result
+        type: string
+        required: false
+      expected_base:
+        description: Exact base used to generate the merge
+        type: string
+        required: false
+      expected_sha:
+        description: Exact locally checked candidate SHA
+        required: true
+        type: string
+      candidate_short_sha:
+        description: Generated from expected_sha by ci-status/pr-check
+        required: true
+        type: string
+      candidate_ref:
+        description: Generated candidate ref (validated against actual run)
+        required: true
+        type: string
+      candidate_pr:
+        description: Actual PR number if available (validated against GitHub)
+        required: false
+        type: string
+permissions:
+  contents: read
+  pull-requests: read
+
+env:
+  RUNNER_LANE: ${{ inputs.runner_lane }}
+  MERGE_SHORT_SHA: ${{ inputs.merge_short_sha }}
+  BASE_SHORT_SHA: ${{ inputs.base_short_sha }}
+  EXPECTED_MERGE: ${{ inputs.expected_merge }}
+  EXPECTED_BASE: ${{ inputs.expected_base }}
+  EXPECTED_SHA: ${{ inputs.expected_sha }}
+  CANDIDATE_SHORT_SHA: ${{ inputs.candidate_short_sha }}
+  CANDIDATE_REF: ${{ inputs.candidate_ref }}
+  CANDIDATE_PR: ${{ inputs.candidate_pr }}
+  CANDIDATE_BATCH: ${{ inputs.candidate_batch }}
+jobs:
+  # proves the checkout is the commit i247 asked for, before anything in it runs
+  identity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          ref: ${{ inputs.expected_merge || github.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: '22'
+      - name: "${{ inputs.candidate_batch && format('Verify candidate identity · Batch PR {0}', inputs.candidate_batch) || inputs.expected_merge && format('Verify candidate identity · PR #{0} · merge {1} · head {2} · base {3} · Checks', inputs.candidate_pr, inputs.expected_merge, inputs.expected_sha, inputs.expected_base) || 'Verify candidate identity' }}"
+        timeout-minutes: 5
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          verifier_dir=$(mktemp -d "$RUNNER_TEMP/i247.XXXXXX")
+          git -C "$verifier_dir" init --quiet
+          git -C "$verifier_dir" fetch --depth=1 https://github.com/maddevsio/i247.git 365a284220f0f30b291176b52369e67a31e55b43
+          git -C "$verifier_dir" checkout --quiet --detach FETCH_HEAD
+          node --experimental-strip-types --input-type=module -e '
+            import { pathToFileURL } from "node:url";
+            const { verifyCandidate } = await import(pathToFileURL(process.argv[1]).href);
+            verifyCandidate(process.env, process.argv[2]);
+          ' "$verifier_dir/src/ci/ci-identity.ts" "$(git rev-parse HEAD)"
+
+  areas:
+    name: ${{ matrix.areas }}
+    needs: identity
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        areas: ${{ fromJSON('["polls history results models", "issues repo", "groups next", "economy mood", "map shell", "front", "pages"]') }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          ref: ${{ inputs.expected_merge || github.sha }}
+          persist-credentials: false
+      - name: Pin Node
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Install what the tests need
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          python3 -m pip install --break-system-packages xlrd==2.0.2
+          sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+      - name: Validate, build, run the tests
+        env:
+          CHROME: /usr/bin/google-chrome
+          AREAS: ${{ matrix.areas }}
+        run: npm test -- area:build $(printf 'area:%s ' $AREAS)
+
+  # one result for i247 to read: green only if every group is
+  check:
+    needs: [identity, areas]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Every group passed
+        env:
+          IDENTITY: ${{ needs.identity.result }}
+          AREAS_RESULT: ${{ needs.areas.result }}
+        run: |
+          echo "identity: $IDENTITY, test groups: $AREAS_RESULT"
+          test "$IDENTITY" = success && test "$AREAS_RESULT" = success

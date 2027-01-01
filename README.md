@@ -70,6 +70,7 @@ Never edit a page the build writes: the next build replaces it.
 - [leader-groups.md](.build/docs/leader-groups.md), [direction-groups.md](.build/docs/direction-groups.md): leader ratings and national direction by group of voters
 - [archives.md](.build/docs/archives.md): the archive pages and old polls
 - [build-notes.md](.build/docs/build-notes.md): page weight, share card, fonts and method
+- [factory.md](.build/docs/factory.md): the agent factory (`i247.yaml`), where Matilda writes and Opus reviews
 - [frozen-pages.md](.build/docs/frozen-pages.md): `/old/` and `/vic/`
 - [MATILDA.md](MATILDA.md): long working notes for coding agents, mostly on the previous design
 - [PRODUCT.md](PRODUCT.md): who the site is for and what it promises

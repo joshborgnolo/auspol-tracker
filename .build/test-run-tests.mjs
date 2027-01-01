@@ -46,7 +46,9 @@ try {
 /* the real list matches the folder, and between them the workflow's jobs run every area once */
 const real = parseList(fs.readFileSync(path.join(import.meta.dirname, "tests.txt"), "utf8"));
 assert.deepEqual(listProblems(real, scripts(import.meta.dirname)), []);
-const flow = fs.readFileSync(path.join(import.meta.dirname, "../.github/workflows/tests.yml"), "utf8");
-const jobs = JSON.parse(/'(\["polls [^']*\])'/.exec(flow)[1]);
-assert.deepEqual(jobs.flatMap((j) => j.split(" ")).sort(), real.areas.filter((a) => a !== "build").sort(), "tests.yml runs every area of tests.txt once");
+for (const name of ["tests.yml", "factory-check.yml"]) {
+  const flow = fs.readFileSync(path.join(import.meta.dirname, "../.github/workflows", name), "utf8");
+  const jobs = JSON.parse(/'(\["polls [^']*\])'/.exec(flow)[1]);
+  assert.deepEqual(jobs.flatMap((j) => j.split(" ")).sort(), real.areas.filter((a) => a !== "build").sort(), `${name} runs every area of tests.txt once`);
+}
 console.log("PASS: run-tests – every listed test runs, failures and hangs are listed at the end, an unlisted test is caught");
