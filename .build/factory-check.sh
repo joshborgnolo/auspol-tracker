@@ -12,6 +12,10 @@ if [ -n "$(git status --porcelain)" ]; then
   git status --short >&2
   exit 2
 fi
+# GitHub tests on the Node in .nvmrc; use it here too when Homebrew has it
+want=$(cat .nvmrc); brewed="/opt/homebrew/opt/node@$want/bin"
+if [ -x "$brewed/node" ]; then export PATH="$brewed:$PATH"; fi
+case "$(node -v)" in v"$want".*) ;; *) echo "factory-check: needs Node $want, found $(node -v)" >&2; exit 2 ;; esac
 if [ ! -e node_modules ]; then npm ci --ignore-scripts --no-audit --no-fund || exit 2; fi
 restore() {
   local changed; changed=$(git diff --name-only)
