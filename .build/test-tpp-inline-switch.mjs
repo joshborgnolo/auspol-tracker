@@ -220,22 +220,22 @@ try {
 
   /* A fresh desktop load never even creates the phone's dynamic button. */
   await page.reload({ waitUntil: "domcontentloaded" });
-  await page.waitForFunction(() => document.querySelectorAll("#flow-svg-lnp .big2").length === 2 && document.querySelectorAll("#flow-svg-on .big2").length === 2);
-  assert.deepEqual(await page.$$eval("#flow-pair h3", (els) => els.map((el) => el.textContent)), ["Labor v Coalition", "Labor v One Nation"], "fresh desktop Sankeys retain both static figure headings after drawing");
+  await page.waitForFunction(() => document.querySelectorAll("#flow-svg-lnp .big2").length === 2 && document.querySelectorAll("#flow-svg-on .big2").length === 2 && document.querySelectorAll("#flow-svg-ln .big2").length === 2);
+  assert.deepEqual(await page.$$eval("#flow-pair h3", (els) => els.map((el) => el.textContent)), ["Labor v Coalition", "Labor v One Nation", "Coalition v One Nation"], "fresh desktop Sankeys retain all three static figure headings after drawing");
   assert.equal(await page.$$eval(".rival-toggle, #flow-ctl, #rival-toggle", (els) => els.length), 0, "fresh desktop contains neither an opponent switch nor the old pill");
-  const beforePanel = await page.$$eval("#flow-lnp, #flow-on", (els) => els.map((el) => el.getBoundingClientRect().height));
-  const beforeTops = await page.$$eval("#flow-lnp, #flow-on", (els) => els.map((el) => el.getBoundingClientRect().top + scrollY));
+  const beforePanel = await page.$$eval("#flow-lnp, #flow-on, #flow-ln", (els) => els.map((el) => el.getBoundingClientRect().height));
+  const beforeTops = await page.$$eval("#flow-lnp, #flow-on, #flow-ln", (els) => els.map((el) => el.getBoundingClientRect().top + scrollY));
   await page.click("#flow-edit");
   await page.waitForFunction(() => !document.querySelector("#flow-pop").hidden);
   await page.$eval("#fp-lnp-grn", (el) => { el.value = Math.max(0, Number(el.value) - 1); el.dispatchEvent(new Event("input", { bubbles: true })); });
   await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
-  const afterPanel = await page.$$eval("#flow-lnp, #flow-on", (els) => els.map((el) => el.getBoundingClientRect().height));
-  const afterTops = await page.$$eval("#flow-lnp, #flow-on", (els) => els.map((el) => el.getBoundingClientRect().top + scrollY));
+  const afterPanel = await page.$$eval("#flow-lnp, #flow-on, #flow-ln", (els) => els.map((el) => el.getBoundingClientRect().height));
+  const afterTops = await page.$$eval("#flow-lnp, #flow-on, #flow-ln", (els) => els.map((el) => el.getBoundingClientRect().top + scrollY));
   afterPanel.forEach((height, i) => assert.ok(height >= beforePanel[i] - 0.1, `the flow panel does not compress desktop Sankey ${i + 1}`));
   afterTops.forEach((top, i) => assert.ok(Math.abs(top - beforeTops[i]) < 0.1, `desktop Sankey ${i + 1} does not move vertically when the dialog opens`));
   await page.click("#flow-pop-done");
   assert.deepEqual(errors, [], "no page errors during phone/desktop opponent switches and redraws");
-  console.log(`PASS: phone inline Coalition ⇄ / One Nation ⇄ switch drives the model lead, Sankey, 2PP and keys; desktop keeps two static pair headings (Coalition ${coalition.margin}, One Nation ${oneNation.margin})`);
+  console.log(`PASS: phone inline Coalition ⇄ / One Nation ⇄ switch drives the model lead, Sankey, 2PP and keys; desktop keeps three static headings (Coalition ${coalition.margin}, One Nation ${oneNation.margin})`);
 } finally {
   await browser.close();
   await new Promise((resolve) => server.close(resolve));
