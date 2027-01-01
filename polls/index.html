@@ -187,7 +187,12 @@ body[data-term="1940"] :is(.e43,.e43-credit){display:block}
   /* the clip keeps the frame's edge out where the crop falls between pixels */
   .eg::before{content:"";position:absolute;inset:0;clip-path:inset(1px 1px 0);background:var(--eg-party);opacity:var(--eg-tint);-webkit-mask:var(--eg) 50% 91.67%/103.71% auto no-repeat;mask:var(--eg) 50% 91.67%/103.71% auto no-repeat}
   .eg:is(.e51,.e54,.e55,.e58,.e61,.e63,.e66,.e69,.e72,.e75,.e77,.e80,.e83,.e98,.e01,.e04,.e07,.e16,.e19,.e22){--eg-party:var(--lnp)}
-  .eg span{display:none}
+  /* each leader's surname, centred under the face in the gap above the tabs, in plain grey: the tint is too faint to read */
+  .eg span{position:absolute;top:calc(100% + 3px);left:23.6%;transform:translateX(-50%);font-size:10.5px;line-height:12px;white-space:nowrap;color:var(--mute)}
+  .eg span:last-child{left:75.7%}
+  .e28 span{left:16.3%}
+  .e28 span:nth-child(2){left:49.5%}
+  .e28 span:last-child{left:84.2%}
   :root[data-theme=dark] .eg{--eg-tint:.28}
   :root[data-theme=dark] .eg::before{-webkit-mask:var(--eg-pale) 0 0/100% 100% no-repeat;mask:var(--eg-pale) 0 0/100% 100% no-repeat}
 }
@@ -198,7 +203,7 @@ body[data-term="1940"] :is(.e43,.e43-credit){display:block}
 @media(max-width:359.98px){
   .eg{bottom:8px;height:113px;aspect-ratio:1.66}
   :root .hd .eg.eg::before{clip-path:none;opacity:calc(var(--eg-tint)*.75);-webkit-mask:var(--eg-year) 100% 100%/contain no-repeat;mask:var(--eg-year) 100% 100%/contain no-repeat}
-  .eg-credit.eg-credit{display:none!important}
+  .eg span,.eg-credit.eg-credit{display:none!important}
 }
 @media(forced-colors:active) and (max-width:64em){.eg.eg{display:none!important}}
 /* facets, search and filters */

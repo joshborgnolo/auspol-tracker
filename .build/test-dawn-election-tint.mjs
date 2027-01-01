@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /* The polls page's election graphic on a small screen: a see-through tint in the colour of the party in
-   government going into that election, no stronger than the 16% of ink it replaced. */
+   government going into that election, no stronger than the 16% of ink it replaced. Each leader's surname sits under the
+   face, in the gap above the tabs, from 360px up (owner, 1 Jan 2027). */
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import http from "node:http";
@@ -66,6 +67,40 @@ try {
     }
   }
   console.log(`PASS: ${elections.length} election graphics are see-through in the governing party's colour, no stronger than the grey was`);
+
+  /* the surnames: whole, in the page's muted grey, clear of the art, the intro's words, the tabs and each other */
+  const names = (id) => page.evaluate((id) => {
+    if (id === "current") delete document.body.dataset.term; else document.body.dataset.term = id;
+    const el = [...document.querySelectorAll(".eg")].find((e) => getComputedStyle(e).display !== "none"), box = (x) => { const { left, right, top, bottom } = x.getBoundingClientRect(); return { left, right, top, bottom }; };
+    const words = document.createRange(), probe = document.createElement("i"); words.selectNodeContents(document.querySelector(".dek"));
+    document.body.append(probe); probe.style.color = "var(--mute)"; const mute = getComputedStyle(probe).color; probe.style.color = "var(--bg)"; const ground = getComputedStyle(probe).color; probe.remove();
+    return { label: el.getAttribute("aria-label"), art: box(el), tabs: box(document.querySelector(".tabs")), intro: [...words.getClientRects()].map(({ left, right, top, bottom }) => ({ left, right, top, bottom })), mute, ground, width: document.documentElement.clientWidth,
+      names: [...el.querySelectorAll("span")].filter((s) => s.getClientRects().length).map((s) => ({ text: s.textContent, colour: getComputedStyle(s).color, size: parseFloat(getComputedStyle(s).fontSize), ...box(s) })) };
+  }, id);
+  const apart = (a, b) => a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top;
+  for (const theme of ["light", "dark"]) {
+    await page.evaluate((t) => { document.documentElement.dataset.theme = t; return document.fonts.ready; }, theme);
+    for (const width of [360, 375, 390, 430, 820, 1024]) {
+      await page.setViewport({ width, height: 844 });
+      for (const { id, art } of elections) {
+        const got = await names(id), at = `${art} at ${width}px, ${theme}`, leaders = got.label.replace(/^.*?: /, "").split(/, | and /).map((n) => n.split(" ").at(-1));
+        assert.deepEqual(got.names.map((n) => n.text), leaders, `${at}: every leader in the drawing is named, left to right`);
+        got.names.forEach((n, i) => {
+          assert.ok(n.size >= 10 && n.colour === got.mute && contrast(rgb(n.colour), rgb(got.ground)) >= 4.5, `${at}: ${n.text} can be read (${n.size}px, ${n.colour})`);
+          assert.ok(n.left >= 0 && n.right <= got.width, `${at}: ${n.text} is not cut off`);
+          assert.ok(n.top >= got.art.bottom && n.bottom <= got.tabs.top, `${at}: ${n.text} is between the drawing and the tabs`);
+          assert.ok(got.intro.every((r) => apart(n, r)), `${at}: ${n.text} is clear of the intro`);
+          if (i) assert.ok(n.left - got.names[i - 1].right >= 6, `${at}: ${n.text} is clear of ${got.names[i - 1].text}`);
+          /* under its own face: the middle of its share of the drawing, give or take */
+          const share = (got.art.right - got.art.left) / leaders.length, off = (n.left + n.right) / 2 - got.art.left - share * (i + 0.5);
+          assert.ok(Math.abs(off) <= share * 0.12, `${at}: ${n.text} is under the face, not ${Math.round(off)}px off`);
+        });
+      }
+    }
+    await page.setViewport({ width: 340, height: 844 });
+    assert.deepEqual((await names("current")).names, [], `no names under 360px, where the year is alone, ${theme}`);
+  }
+  console.log("PASS: every leader is named under the face on small screens, clear of everything around");
 
   /* a phone that is dark by its own setting, not the page's switch, takes the dark tint too */
   await page.setViewport({ width: 390, height: 844 });
