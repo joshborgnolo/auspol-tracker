@@ -52,8 +52,11 @@ audit(votingRows); audit(leadershipRows);
 for (const w of LATER_LEADERSHIP_WAVES) {
   const row = leadershipRows.find((r) => r.cycle === Number(w.cycle) && r.h === w.firm && r.d === w.date);
   const source = laterLeadershipSource(w.cycle, w.firm, w.date, w.pmNet, w.oppNet);
-  assert(row.historyNote.includes(source.sourceNote), `${w.date}: the source note retains each role's own first-publication metadata`);
-  if (!w.pm || !w.opp || w.pm.published === w.opp.published) assert.equal(row.pub, source.published);
+  assert(Object.values(cycleSource).some((t) => (t.approval || []).some((r) => r.firm === w.firm && r.date === w.date && r.sourceNote?.includes(source.sourceNote))), `${w.date}: the record's own note retains each role's first-publication metadata`);
+  /* the day of the earliest report linked, never of a table printed long after */
+  const days = (Date.parse(row.pub) - Date.parse(row.d)) / 864e5;
+  if (row.pub) assert(row.pub <= (source.published || row.pub) && days <= 60, `${w.date}: published ${row.pub}, ${days} days on`);
+  else assert(!source.published || (Date.parse(source.published) - Date.parse(row.d)) / 864e5 > 45, `${w.date}: the source's own day is dropped only when it is a later table's`);
 }
 for (const id of sourceIds) {
   const pdf = `${GALLUP_DOWNLOAD_DIR}/APOP-Gallup-${id}.pdf`, html = `${GALLUP_DOWNLOAD_DIR}/APOP-Gallup-${id}.html`;
@@ -103,8 +106,8 @@ for (const [date, w] of ADDED) {
   const row = votingRows.find((r) => r.d === date), links = row.links.map((l) => l.href), pdf = `https://auspoltracker.com/poll-articles/${w.ourCopy.file}`;
   assert(publicArticles().has(w.ourCopy.file) && links.includes(pdf), `${date}: links our own PDF`);
   assert(links.includes(w.source.url) && links.includes(w.ourCopy.url), `${date}: and the National Library's page`);
-  // where no first printing is known, the date is the leaders' table of the same poll, which the page calls a later printing after 60 days
-  if (w.source.laterTable) assert((Date.parse(row.pub) - Date.parse(date)) / 864e5 > 60, `${date}: a later table isn't called its publication`);
+  // where no first printing is known, no day is given: the leaders' table of the same poll came out months later
+  if (w.source.laterTable) assert(!row.pub || (Date.parse(row.pub) - Date.parse(date)) / 864e5 <= 45, `${date}: a later table isn't called its publication`);
   else assert.equal(row.pub, w.source.published, `${date}: published when The Bulletin first printed it`);
 }
 assert.equal(ADDED.get("1983-02-13").source.laterTable, true, "its first printing hasn't been found");

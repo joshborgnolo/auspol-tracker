@@ -7,7 +7,7 @@ import { parseCsv } from "./build-trove-leadership.mjs";
 import { houseName } from "./dawn/poll-heading.mjs";
 
 const FILE = "data/pollster-sources.csv", SKILL = ".claude/skills/pollster-sources/SKILL.md";
-const HEAD = ["pollster", "years", "published_or_commissioned_by", "original", "original_access", "secondhand",
+const HEAD = ["pollster", "years", "published_or_commissioned_by", "papers", "papers_said", "original", "original_access", "secondhand",
   "secondhand_access", "from", "to", "site_names", "evidence", "notes", "checked"];
 const READABLE = ["free", "partly free", "library login", "subscription"];
 const ACCESS = [...READABLE, "not online", "not established"];
@@ -22,7 +22,9 @@ const rows = cells.map((c, i) => {
 
 for (const r of rows) {
   const at = `${r.pollster}, ${r.years}`;
-  for (const k of HEAD) if (!["to", "notes"].includes(k)) assert.ok(r[k].trim(), `${at}: ${k} is blank`);
+  for (const k of HEAD) if (!["to", "notes", "papers_said"].includes(k)) assert.ok(r[k].trim(), `${at}: ${k} is blank`);
+  /* papers: who published it, as the polls table's links name them ("self" for the pollster); papers_said: how a sentence does */
+  assert.equal(!r.papers_said, r.papers.split("|").includes("self"), `${at}: papers_said is blank when the pollster published its own polls, and only then`);
   assert.ok(ACCESS.includes(r.original_access), `${at}: original_access "${r.original_access}"`);
   assert.ok([...READABLE, "not needed", "not established"].includes(r.secondhand_access), `${at}: secondhand_access "${r.secondhand_access}"`);
   assert.equal(r.secondhand === "Not needed", r.secondhand_access === "not needed", `${at}: secondhand and its access disagree`);

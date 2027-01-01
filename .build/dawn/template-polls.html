@@ -260,6 +260,7 @@ body:is([data-f=issues],[data-f=leaders]) :is(.poll,.ref-row) .f b{color:color-m
 .det .nocaps{white-space:nowrap;text-transform:none}
 .det a{color:var(--ink);text-underline-offset:2px}
 .lk{display:flex;flex-wrap:wrap;gap:6px 16px}
+.lk>span{display:inline-flex;flex-wrap:wrap;gap:2px 12px}
 .lk a.pend{color:var(--mute);text-decoration-style:dotted}
 .det .seat-chart{width:100%;margin-top:2px}
 .det .seat-chart h3{margin:0 0 8px}
@@ -499,7 +500,7 @@ a.ref-name{text-decoration:underline;text-decoration-color:var(--rule2);text-und
 .det details{border-top:1px solid var(--rule);padding-top:9px}
 .det summary{font-weight:500;cursor:pointer}
 .det details>div{display:grid;gap:9px;margin-top:10px}
-.det .lk>a.main{font-weight:600}
+.det .lk a.main{font-weight:600}
 .eff-link{color:inherit;text-decoration:underline;text-underline-offset:2px}
 .det .po-line a{font-weight:600;display:inline-block;padding:4px 0;margin-right:8px}
 .det .vs{width:100%}
@@ -891,6 +892,9 @@ function coupleWaves(rows,alias={},span=null){
   rows.apart=apart;rows.differ=differ;
   return rows;
 }
+/* what a past poll's row says in words (data/poll-notes.json): about its figures, beside them, and about where they came
+   from, under "Sources and fieldwork". The researchers' own sourceNote is never shown. */
+const noteOf=p=>({...(p.readerNote?.figures?{historyNote:p.readerNote.figures}:{}),...(p.readerNote?.source?{sourceNote:p.readerNote.source}:{})});
 function mapHistory(source,cycle){
   const rows=[],confidenceSeen=new Set(),sourceYear=cycleSourceYear(cycle),waveMeta=new Map(),
     houseAlias={Morgan:'Roy Morgan','Roy Morgan':'Roy Morgan','Morgan Gallup':'Roy Morgan',ACNielsen:'Nielsen',Nielsen:'Nielsen','Newspoll-YouGov':'Newspoll','Freshwater Strategy':'Freshwater','Resolve Strategic':'Resolve','RedBridge Group':'RedBridge','RedBridge/Accent':'RedBridge'},
@@ -913,9 +917,10 @@ function mapHistory(source,cycle){
     sourceMeta=p=>{
       const url=p.url||p.releaseUrl,links=[];
       /* what each link is for; ledgerLinks says what it is called, from the page it opens */
-      if(url)links.push({k:'release',href:url});
-      if(p.releaseUrl&&p.releaseUrl!==url)links.push({k:'release',href:p.releaseUrl});
-      for(const s of p.sources||[])if(s.url&&s.url!==url)links.push({k:s.role||'archive',href:s.url});
+      const part=u=>p.urlSays?.[u]?{says:p.urlSays[u]}:{};
+      if(url)links.push({k:'release',href:url,...part(url)});
+      if(p.releaseUrl&&p.releaseUrl!==url)links.push({k:'release',href:p.releaseUrl,...part(p.releaseUrl)});
+      for(const s of p.sources||[])if(s.url&&s.url!==url)links.push({k:s.role||'archive',href:s.url,...(s.says?{says:s.says}:{})});
       if(p.methodUrl&&p.methodUrl!==url)links.push({k:'method',href:p.methodUrl});
       return {c:p.client||null,...(p.outlet?{o:p.outlet}:{}),...(p.noClient||/^self.published$/i.test(p.client||'')?{nc:1}:{}),pub:p.published||null,fieldStart:p.dateStart||null,releaseUrl:url||null,
         ...(p.sources?.length?{sources:p.sources}:{}),...(links.length?{links}:{}),methodUrl:p.methodUrl||null,
@@ -947,18 +952,18 @@ function mapHistory(source,cycle){
         io:p.tppOnImp??null,to:p.tppAlt?.alp??null,
         ...(p.imp_alp!=null?{flowYear:cycleYear}:{}),   // the election that opened the term: its flows, not this term's
         ...((lean.lnp||lean.imp||lean.onp||lean.onimp)?{yd:lean}:{}),
-        start:p.dateStart||null,historyNote:[p.sampleEffNote,p.sourceNote||((src.notes||{})[p.firm]||null)].filter(Boolean).join(' '),cycle:cycleYear,
+        start:p.dateStart||null,...noteOf(p),cycle:cycleYear,
         ...(p.noAggWhy?{na:p.noAggWhy}:{}),...(p.scope?{sc:p.scope}:{}),...(fin?{fin:1}:{}),...(p.seats?{seats:p.seats}:{})});
     }
     /* a house's quarterly releases, each already one whole row */
     for(const q of src.quarterlies||[]){
-      const {url,published,c,historyNote,na,...row}=q;
-      rows.push({...sourceMeta({url,published,client:c,dateStart:row.start}),...row,...(na?{na}:{}),historyNote,cycle:cycleYear});
+      const {url,published,c,na,readerNote,...row}=q;
+      rows.push({...sourceMeta({url,published,client:c,dateStart:row.start}),...row,...(na?{na}:{}),...noteOf(q),cycle:cycleYear});
     }
     (src.approval||[]).forEach((p,i)=>{
       const meta=metaFor(p.firm,p.date),
         rating=(net,split)=>typeof net==='number'||split?{...(typeof net==='number'?{net}:{}),...(split||{})}:null,
-        links=[...(meta?.links||[]),...[p.url,...(p.sources||[]).map(s=>s.url)].map(href=>({k:'leaders',href}))]
+        links=[...(meta?.links||[]),...[{url:p.url},...(p.sources||[])].map(s=>({k:'leaders',href:s.url,...(s.says?{says:s.says}:{})}))]
           .filter((l,j,a)=>l.href&&a.findIndex(x=>x.href===l.href)===j);
       rows.push({...meta,
         ...(meta&&(meta.c||meta.o||meta.nc)?{}:{c:p.client||null,...(p.outlet?{o:p.outlet}:{}),...(p.noClient?{nc:1}:{})}),
@@ -970,7 +975,7 @@ function mapHistory(source,cycle){
         apMetric:p.metric||'approval',
         ...(p.noAggWhy?{na:p.noAggWhy}:{}),...(p.scope?{sc:p.scope}:{}),
         ppms:p.pmPpm!=null||p.oppPpm!=null?[{s:{PM:p.pmPpm,'Opposition':p.oppPpm}}]:[],
-        historyNote:['Leader ratings: '+(p.metric||'approval')+' net. Each number is the term’s own reading.',p.sourceNote].filter(Boolean).join(' '),cycle:cycleYear});
+        ...noteOf(p),cycle:cycleYear});
     });
     (src.issues||[]).forEach((p,i)=>{
       const generic=!!p.batteries?.length,meta=!generic&&p.date?metaFor(p.firm,p.date):null,
@@ -992,7 +997,7 @@ function mapHistory(source,cycle){
         ...(p.sampleBases?{sampleBases:p.sampleBases}:{}),...(p.grp?{grp:p.grp}:{}),
         ...(p.noAggWhy?{na:p.noAggWhy}:{}),
         ...(links.length?{links}:{}),iss:p,
-        historyNote:[p.historyNote||'Published issue tables from this wave. Question wording is shown only where the source states it.',...(p.notes||[]).filter(t=>!(p.batteries||[]).some(b=>b.responseOptions===t))].map(t=>String(t).trim()).filter(Boolean).map(t=>/[.!?”"]$/.test(t)?t:t+'.').join(' '),cycle:cycleYear});
+        ...noteOf(p),cycle:cycleYear});
     });
     (src.direction||[]).forEach((p,i)=>{
       const meta=metaFor(p.firm,p.end),start=p.start||meta?.fieldStart||null,
@@ -1002,7 +1007,7 @@ function mapHistory(source,cycle){
         h:p.firm,d:p.end,start,f:start?fieldSpan(start,p.end,meta?.fieldDays):null,pub:p.published||meta?.pub||null,
         n:p.n??null,se:p.sampleEff??null,dir:{right:p.right,wrong:p.wrong,unsure:p.unsure,...(p.question?{q:p.question}:{})},
         methodUrl:p.methodUrl||null,methodMode:p.methodMode||meta?.methodMode||null,methodSampling:p.methodSampling||meta?.methodSampling||null,methodWeighting:p.methodWeighting||meta?.methodWeighting||null,
-        historyNote:p.note||'',cycle:cycleYear,
+        ...noteOf(p),cycle:cycleYear,
         ...(links.length?{links}:{})});
     });
     (src.confidence||[]).forEach((p,i)=>{
@@ -1018,7 +1023,7 @@ function mapHistory(source,cycle){
         fieldEnd:p.dateEnd||p.fwEnd||null,
         ...(p.sources?.length?{sources:p.sources}:{}),...(links.length?{links}:{}),
         conf:{v:p.v,chg:p.chg,lab:p.lab,business:p.measure==='business',vs:p.neutral},
-        historyNote:p.sourceNote||'A monthly published confidence reading. Its exact fieldwork dates and sample are not recorded in this historical series.',cycle:cycleYear});
+        ...(p.dateStart||p.dateEnd||p.fwEnd||p.n!=null?{}:{sourceNote:'The series gives the month only, not the days or the sample.'}),cycle:cycleYear});
     });
     const demWaves=new Map();
     for(const [dim,sets] of Object.entries(src.demographics?.sets||{}))for(const [group,series] of Object.entries(sets))
@@ -1047,7 +1052,7 @@ function mapHistory(source,cycle){
         ...(links.length?{links}:{}),
         f:fieldSpan(start,w.date),n:w.sample,pub:w.published??meta?.pub??null,
         ...(w.sources.length?{sources:w.sources}:{}),
-        historyNote:'Stored common-group shares from this wave’s historical demographic record; some bands are harmonised rather than directly printed. No subgroup sample is supplied here.',
+        historyNote:'Some age, income, and education groups are joined to match other polls, so they can differ from the ones printed.',
         dem,cycle:cycleYear});
     }
   }
@@ -2536,8 +2541,12 @@ function detail(p){
     else if(p.fieldEnd)b.push('<p>Fieldwork end: '+fdate(p.fieldEnd)+'; start not stated.</p>');
   }
   b.push(methodLine(p));
-  const links=ledgerLinks(p.links,{articles:ARTICLES,methodUrl:p.methodUrl,house:p.h});
-  if(links.length)b.push('<div class="lk">'+links.map((l,i)=>`<a href="${esc(l.href)}" target="_blank" rel="noopener"${l.pending?' class="pend"':i===0&&l.k!=='method'&&l.k!=='client'?' class="main"':''}${l.title?` title="${esc(l.title)}"`:''}>${esc(l.t)}${l.pending?'':'\u00a0↗︎'}</a>`).join('')+'</div>');
+  const publisher=p.conf?null:publisherOf(PUBLISHERS,nameOf(p),p.d),links=ledgerLinks(p.links,{articles:ARTICLES,methodUrl:p.methodUrl,house:p.h,end:p.d,papers:publisher?.papers,pooled:isPooled(p.h)});
+  /* each link a line: what it adds, then the page it opens; another copy of the same article follows on its line */
+  const linkTag=(l,i)=>`<a href="${esc(l.href)}" target="_blank" rel="noopener"${l.pending?' class="pend"':i===0&&l.k!=='method'&&l.k!=='client'?' class="main"':''}${l.title?` title="${esc(l.title)}"`:''}${l.copy?` aria-label="${esc(l.t)}"`:''}>${esc(l.copy?(l.short==='our copy'?'Our copy':'Same page: '+l.short):l.t)}${l.pending?'':'\u00a0↗︎'}</a>`;
+  if(links.length)b.push('<div class="lk">'+links.reduce((lines,l,i)=>{if(l.copy)lines[lines.length-1]+=linkTag(l,i);else lines.push(linkTag(l,i));return lines},[]).map(x=>'<span>'+x+'</span>').join('')+'</div>');
+  const sourceNote=[p.sourceNote,/^No newspaper report/.test(p.sourceNote||'')||!(p.links||[]).length?'':originalMissing(links,publisher)].filter(Boolean).join(' ');
+  if(sourceNote)b.push('<p>'+esc(typographicText(sourceNote))+'</p>');
   if(p.na)b.push(`<p><b>Not counted.</b> ${esc(p.na)}</p>`);
   if(p.conf)sec.push(['confidence',`<h3>${esc(p.conf.lab)}</h3><p>${num(p.conf.v)}${p.conf.chg!=null?', '+sg(p.conf.chg)+' on the release before':''}${p.conf.vs!=null?'; '+num(p.conf.vs)+' is neutral':''}.</p>`]);
   if(p.p&&Object.values(p.p).some(v=>v!=null)){   // a seat model with no vote figures has no first preferences to show
@@ -2636,8 +2645,9 @@ function detail(p){
     let s='<h3>The vote by group</h3><div class="demo-cols" data-cols="'+columns.length+'">'+columns.map((groups,ci)=>'<div class="scroll"><table class="tb"><thead><tr><th></th>'+parties.map(k=>`<th>${ABBR[k]}</th>`).join('')+'</tr></thead><tbody>'+(ci===0?all:'')+groups.map(rows=>rows.map(([lab,v])=>`<tr><td>${esc(lab)+(p.grp.gn?.[lab]!=null?` (n = ${Number(p.grp.gn[lab]).toLocaleString('en-AU')}${p.grp.ge?.[lab]!=null?`; eff. n = ${Number(p.grp.ge[lab]).toLocaleString('en-AU')}`:''})`:'')}</td>${parties.map(k=>cell(lab,v,k)).join('')}</tr>`).join('')).join(`<tr><td colspan="${parties.length+1}" style="height:6px"></td></tr>`)+'</tbody></table></div>').join('')+'</div>';
     s+=`<p class="il-note">${tested?`Shaded where a group’s share differs from all voters’ by more than sampling error allows (95%, corrected across the groups for each party): in the party’s colour if higher, grey if lower. ${flagged} of ${tested} comparisons clear it.`:'No margin of error can be given for these groups, because the poll doesn’t state their sample sizes, so no difference is marked.'}</p>`;
     const words=t=>new Set(String(t||'').toLowerCase().match(/[a-z]{4,}/g)||[]),gw=words(p.grp.note),hw=words(p.historyNote);
-    /* a group note whose words the poll's own note already carries says nothing more */
-    if(p.grp.note&&!(gw.size&&[...gw].filter(w=>hw.has(w)).length/gw.size>=.7))s+='<p>'+esc(p.grp.note)+'</p>';
+    /* a group note whose words the poll's own note already carries says nothing more; a past poll's own note is the
+       reader's version of it (data/poll-notes.json) */
+    if(p.grp.note&&!(p.cycle&&p.historyNote)&&!(gw.size&&[...gw].filter(w=>hw.has(w)).length/gw.size>=.7))s+='<p>'+esc(p.grp.note)+'</p>';
     s+=subgroupMarkup(p);
     sec.push(['demographics',s]);
   }

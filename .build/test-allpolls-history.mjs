@@ -504,7 +504,7 @@ try {
     const row = document.querySelector('tr.poll[data-poll="1940|leader|APOP Gallup|1942-08-01|0"]');
     return row?.nextElementSibling?.querySelector('a[href="https://trove.nla.gov.au/newspaper/article/245198753"]');
   });
-  assert(await page.$eval('tr.poll[data-poll="1940|leader|APOP Gallup|1942-08-01|0"]', (row) => row.nextElementSibling.querySelector('a[href="https://trove.nla.gov.au/newspaper/article/245198753"]')?.textContent.startsWith("The Herald, 10 August 1942")), "the August 1942 expanded poll links its exact Trove article");
+  assert(await page.$eval('tr.poll[data-poll="1940|leader|APOP Gallup|1942-08-01|0"]', (row) => row.nextElementSibling.querySelector('a[href="https://trove.nla.gov.au/newspaper/article/245198753"]')?.textContent.startsWith("Original: The Herald, 10 August 1942")), "the August 1942 expanded poll links its exact Trove article");
   await page.select("#cycle", "current");
   await page.$eval("#tabs button[data-f=primary]", (b) => b.click());
   await page.waitForFunction(() => document.querySelector("#cycle-pick .fd-text").textContent === "next federal election" && document.body.dataset.f === "primary");
@@ -823,8 +823,8 @@ try {
   assert(troveNovember.detail.includes("partial three-issue excerpt"));
   const troveDecember = await openIssueRow("1969", "asrb-1972-pre-election|1972-12-01", "priorities");
   assert.equal(troveDecember.printedRows.length, 8, "all eight ASRB issues reach the December table");
-  assert(troveDecember.sample.includes("2,500") && troveDecember.detail.includes("25 marginal electorates"));
-  assert(troveDecember.detail.includes("Equal first choices were allowed") && !troveDecember.detail.includes("NaN"));
+  assert(troveDecember.sample.includes("2,500") && troveDecember.detail.includes("25 marginal seats"));
+  assert(troveDecember.detail.includes("Some people put issues equal first") && !troveDecember.detail.includes("NaN"));
   const freshwaterRow = await openIssueRow("2022", "freshwater|2022-12|2022-12-18");
   assert(freshwaterRow.detail.includes("Labor net lead on issue management") && /Cost & standard of living[^]*13/.test(freshwaterRow.detail), "December's separately printed net-lead supplement is visible");
   assert.equal(freshwaterRow.tables.filter((t) => t.title === "Best to manage").length, 1, "Best to manage renders once, without its retired duplicate");
@@ -989,13 +989,13 @@ try {
     return row.nextElementSibling.querySelector(".det").textContent;
   }, key);
   const arsDetail = await detailOf("ARS|1998-10-01");
-  assert(arsDetail.includes("Age’s"), "expanded-note possessive apostrophes are curly");
-  assert(!arsDetail.includes("Age's"), "the ledger does not retain flat apostrophes");
+  assert(arsDetail.includes("The figures are from Roy Morgan’s comparison"), "expanded-note possessive apostrophes are curly");
+  assert(!/Morgan's|Age's/.test(arsDetail), "the ledger does not retain flat apostrophes");
   assert(arsDetail.includes("The Bulletin"), "ARS records its true client, not the secondary Age table");
   await page.select("#cycle", "1980");
   await page.waitForSelector('tr.poll[data-poll*="Spectrum|1983-02-23"]');
   const spectrumDetail = await detailOf("Spectrum|1983-02-23");
-  assert(spectrumDetail.includes("‘What the polls show’") && !spectrumDetail.includes("'What the polls show'"), "expanded-note article quoting uses curly opening and closing marks");
+  assert(spectrumDetail.includes("The figures are from a table in The Age of 5 March 1983") && !spectrumDetail.includes("'"), "an opened poll says which table its figures are from, with no flat quote marks");
   await sortBy(page, "fieldwork");
   await page.select("#cycle", "2019");
   await page.waitForFunction(() => document.body.dataset.f === "primary" && document.querySelector("#list").textContent.includes("May 2022"), { timeout: 5000 });

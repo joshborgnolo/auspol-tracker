@@ -10,9 +10,12 @@ export function gapGallupSource(cycle, firm, date) {
   const w = GAP_SOURCES.get(`${cycle}|${firm}|${date}`);
   if (!w) return null;
   const s = w.source;
+  /* a poll no page prints: its link is the database it came from (data/poll-source-links.json) */
+  if (!s) return { sourceNote: w.note, sources: [] };
   return {
-    published: s.published,
-    sourceNote: [w.note, `Evidence: ${s.title}, ${s.publisher}${s.published ? `, ${s.published}` : ""}.`].filter(Boolean).join(" "),
+    // a table Morgan put up years later has the day it went up (tableDated), which is not the poll's own publication
+    ...(s.published ? { published: s.published } : {}),
+    sourceNote: [w.note, `Evidence: ${s.title}, ${s.publisher}${s.published || s.tableDated ? `, ${s.published || s.tableDated}` : ""}.`].filter(Boolean).join(" "),
     sources: [
       { url: s.url, label: s.title, publisher: s.publisher },
     ],

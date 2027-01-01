@@ -3,13 +3,18 @@
    before 1987 are a few kilobytes each and share one.
 
    The table never reads what is dropped here: the monthly lines behind the past terms' vote by group,
-   and the issue records' working notes. The full record stays in .build/newtracker/assets/cycle-source.json. */
+   the issue records' working notes, and the researchers' notes on a poll, whose reader's version is readerNote
+   (data/poll-notes.json). The full record stays in .build/newtracker/assets/cycle-source.json. */
 import { namesFor } from "../article-names.mjs";
 
 const EARLY = 1987;
 const UNREAD = ["adjudications", "sourceRefs", "sourceResolution", "canonicalElectionWaveId"];
 
-export function tableTerm({ trove, demographics, issues, ...term }) {
+export const RESEARCH = ["sourceNote", "sampleEffNote"];
+const forReaders = (rows) => rows.map((p) => Object.fromEntries(Object.entries(p).filter(([k]) => !RESEARCH.includes(k))));
+
+export function tableTerm({ trove, demographics, issues, notes, ...term }) {
+  for (const part of ["polls", "approval", "confidence"]) if (term[part]) term[part] = forReaders(term[part]);
   /* the newspaper articles this term's links open, by name: "The Age, 8 October 1977, page 1" (shared/ledger-links.mjs) */
   const hrefs = JSON.stringify([term.polls, term.approval, term.direction, demographics, issues]).match(/https:[^"\\]+/g) || [], articles = namesFor(new Set(hrefs));
   return {

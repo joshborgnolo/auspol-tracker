@@ -8,20 +8,26 @@ import { parseCsv } from "./build-trove-leadership.mjs";
 
 assert.equal(GAP_WAVES.length, 57);
 assert.equal(new Set(GAP_WAVES.map((w) => `${w.cycle}|${w.date}|${w.firm}`)).size, 57);
-assert.equal(new Set(GAP_WAVES.map((w) => w.source.articleId)).size, 17);
-assert.equal(GAP_WAVES.filter((w) => w.source.capture === "morgan").length, 26);
-assert.equal(GAP_WAVES.filter((w) => w.source.capture === "trove").length, 1);
+const SOURCED = GAP_WAVES.filter((w) => w.source), UNTRACED = GAP_WAVES.filter((w) => !w.source);
+/* 13 polls no page prints: Morgan's table of 1960-72 leaves them out, and stood as their source until 2 January 2027 */
+assert.equal(UNTRACED.length, 13);
+assert(UNTRACED.every((w) => w.relation === "untraced"));
+assert.equal(new Set(SOURCED.map((w) => w.source.articleId)).size, 17);
+assert.equal(SOURCED.filter((w) => w.source.capture === "morgan").length, 13);
+assert.equal(SOURCED.filter((w) => w.source.capture === "trove").length, 1);
+assert(SOURCED.every((w) => !(w.source.capture === "morgan" && w.source.published)), "the day Morgan put the table up is not the day a poll was published");
 const polls = JSON.parse(fs.readFileSync("data/polls.json", "utf8")).cyclePolls;
 for (const w of GAP_WAVES) {
   const row = polls[w.cycle].find((p) => p.firm === w.firm && p.date === w.date);
   assert(row, `${w.cycle}|${w.date}: canonical row exists`);
   for (const key of ["alp", "lnp", "oth", "dlp"]) assert.equal(row[key], w[key], `${w.date}: evidence join preserves ${key}`);
   const enrichment = gapGallupSource(w.cycle, w.firm, w.date);
-  assert(enrichment.sources.some((s) => s.url === w.source.url));
+  if (w.source) assert(enrichment.sources.some((s) => s.url === w.source.url));
+  else assert.deepEqual(enrichment.sources, []);
   assert(enrichment.sourceNote.includes(w.note));
 }
 const hashes = JSON.parse(fs.readFileSync("data/gap-gallup-source-hashes.json", "utf8"));
-for (const id of new Set(GAP_WAVES.map((w) => w.source.articleId))) {
+for (const id of new Set(SOURCED.map((w) => w.source.articleId))) {
   for (const [kind, name] of [["pdf", "pdfSha256"], ["html", "htmlSha256"]]) {
     const file = `${GALLUP_DOWNLOAD_DIR}/APOP-Gallup-${id}.${kind}`;
     assert(fs.existsSync(file), `${id}: ${kind} packet exists`);
@@ -39,7 +45,7 @@ const rendered = vm.runInNewContext(`const PK=['alp','lnp','onp','grn','oth'],MO
 assert.equal(rendered.length, 57);
 for (const row of rendered) {
   assert(!(row.links || []).some((l) => /auspoltracker\.com\/(?:data|downloads)\//.test(l.href)), `${row.d}: no link to a scan the site doesn't publish`);
-  assert((row.links || []).some((l) => /^https:\/\/(?:news\.google\.com\/newspapers|trove\.nla\.gov\.au\/newspaper\/article|web\.archive\.org\/)/.test(l.href)), `${row.d}: exact original source link`);
+  assert((row.links || []).some((l) => /^https:\/\/(?:news\.google\.com\/newspapers|trove\.nla\.gov\.au\/newspaper\/article|web\.archive\.org\/|auspoltracker\.com\/archives\/aeforecasts\/)/.test(l.href)), `${row.d}: exact original source link`);
 }
 const readRows = (file) => {
   const rows = parseCsv(fs.readFileSync(file, "utf8")), header = rows.shift();

@@ -7,7 +7,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import puppeteer from "puppeteer-core";
 import { settled } from "./polls-settled.mjs";
-import { pollTermFiles } from "./dawn/poll-term-files.mjs";
+import { RESEARCH, pollTermFiles } from "./dawn/poll-term-files.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const CHROME = process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
@@ -21,7 +21,8 @@ assert.deepEqual(Object.keys(split), Object.keys(source), "every past term is in
 assert.equal(files.flatMap(([, terms]) => Object.keys(terms)).length, Object.keys(source).length, "and in no more than one");
 const dropped = new Set();
 for (const [year, term] of Object.entries(source)) {
-  for (const part of ["polls", "approval", "direction", "confidence", "notes"]) assert.deepEqual(split[year][part], term[part], `${year} ${part} is untouched`);
+  const shown = (rows) => rows && rows.map((p) => Object.fromEntries(Object.entries(p).filter(([k]) => !RESEARCH.includes(k))));
+  for (const part of ["polls", "approval", "direction", "confidence"]) assert.deepEqual(split[year][part], shown(term[part]), `${year} ${part} is untouched, less our own working notes`);
   (term.issues || []).forEach((p, i) => { for (const k of Object.keys(p)) if (k in split[year].issues[i]) assert.deepEqual(split[year].issues[i][k], p[k]); else dropped.add(k); });
   for (const [dim, groups] of Object.entries(term.demographics?.sets || {})) for (const [group, series] of Object.entries(groups))
     assert.deepEqual(split[year].demographics.sets[dim][group].dots, series.dots, `${year} ${dim} ${group} readings are untouched`);
