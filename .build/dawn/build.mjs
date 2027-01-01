@@ -63,6 +63,7 @@ export function flowTotals(D) {
   return {
     lnp: s.alp + s.grn * F.lnp.grn + s.onp * F.lnp.onp + s.oth * F.lnp.oth + F.cnr,
     on: s.alp + s.grn * F.on.grn + s.lnp * F.on.lnp + s.oth * F.on.oth,
+    ln: s.lnp + s.alp * F.ln.alp + s.grn * F.ln.grn + s.oth * F.ln.oth,
   };
 }
 
@@ -344,7 +345,7 @@ menuThemeSwitch(document.getElementById("menu"));
   const font = fs.readdirSync(path.join(root, "assets", "fonts")).find((f) => /^commissioner-latin\.[0-9a-f]+\.woff2$/.test(f));
   if (!font) throw new Error("dawn: assets/fonts has no commissioner-latin face");
   const C = copyFor(D), T = flowTotals(D);
-  const notes = { lnp: flowNote(D, "lnp", T.lnp), on: flowNote(D, "on", T.on) };
+  const notes = { lnp: flowNote(D, "lnp", T.lnp), on: flowNote(D, "on", T.on), ln: flowNote(D, "ln", T.ln) };
   D.groupMenu = subpopulationMenu(mainData.demographics, popShares(), mainData.demoIncome);
   const json = steady(D).replace(/</g, "\\u003c");
   let html = fs.readFileSync(path.join(HERE, "template.html"), "utf8");

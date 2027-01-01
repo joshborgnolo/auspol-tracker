@@ -61,7 +61,8 @@ try {
       await page.evaluate((r) => {
         if (document.querySelector("#tpp-svg .pickend[aria-pressed=true]")?.dataset.pick === r) return;
         const tag = document.querySelector(`#tpp-svg .pickend[data-pick="${r}"]`);
-        if (tag) tag.dispatchEvent(new MouseEvent("click", { bubbles: true })); else document.querySelector("#flow-pop-contest").click();
+        if (tag) tag.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+        else for (let i = 0; i < 2 && document.querySelector("#tpp-svg .pickend[aria-pressed=true]")?.dataset.pick !== r; i++) document.querySelector("#flow-pop-contest").click();
       }, rival);
       await page.waitForFunction((r) => document.querySelector("#tpp-svg .pickend[aria-pressed=true]")?.dataset.pick === r, {}, rival);
     };

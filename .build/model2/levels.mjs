@@ -11,7 +11,7 @@
    Labor and Greens voters, the Coalition over One Nation: too few counts for a line, so the level is midway (in
    log-odds) between DemosAU's newest wave and Victoria's November 2026 count, to the nearest point. */
 import fs from "node:fs";
-const J = (f) => JSON.parse(fs.readFileSync(f, "utf8"));
+const at = (f) => new URL("../../" + f, import.meta.url), J = (f) => JSON.parse(fs.readFileSync(at(f), "utf8"));
 const lg = (p) => Math.log(p / (1 - p)), il = (x) => 1 / (1 + Math.exp(-x));
 export const yearOf = (iso) => { const y = +iso.slice(0, 4), a = Date.UTC(y, 0, 1); return y + (Date.parse(iso + "T00:00:00Z") - a) / (Date.UTC(y + 1, 0, 1) - a); };
 const FED = { 2016: "2016-07-02", 2019: "2019-05-18", 2022: "2022-05-21", 2025: "2025-05-03" };
@@ -28,7 +28,7 @@ export function evidence() {
     if (s === "act" || s === "nt") continue;
     F.years.forEach((y, i) => { const x = r.onp[i], n = (r.votes.onp[i] || []).reduce((a, b) => a + b, 0); if (FED[y] && x != null && n > 2000) out.push({ kind: "fedstate", d: FED[y], v: x / 100, st: s, e: 0.08 }); });
   }
-  const [head, ...rows] = fs.readFileSync("data/state-flows-est.csv", "utf8").trim().split("\n").map((l) => l.split(",")), col = (r, k) => r[head.indexOf(k)];
+  const [head, ...rows] = fs.readFileSync(at("data/state-flows-est.csv"), "utf8").trim().split("\n").map((l) => l.split(",")), col = (r, k) => r[head.indexOf(k)];
   for (const r of rows) {
     const k = col(r, "jurisdiction") + " " + col(r, "year"); if (col(r, "party") !== "onp" || !STATE[k]) continue;
     const n = +col(r, "est_alp_votes") + +col(r, "est_coal_votes"); if (!(n >= 4000)) continue;

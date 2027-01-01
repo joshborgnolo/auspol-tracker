@@ -1,6 +1,7 @@
 #!/usr/bin/env node
-/* The phone Sankey margin owns the opponent switch; the two desktop pair
-   figures stay static, and every contest view follows the one shared state. */
+/* The phone Sankey margin owns the opponent switch; the three desktop
+   figures stay static. Labor's two contests share their state with the trend
+   chart; Coalition v One Nation is the diagram's own, and the chart stays put. */
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import http from "node:http";
@@ -76,14 +77,13 @@ try {
     };
   });
   const checkPhone = async (expected) => {
-    const s = await phoneState(), rivalName = expected === "lnp" ? "Coalition" : "One Nation", other = expected === "lnp" ? "One Nation" : "Coalition";
+    const s = await phoneState(), rivalName = expected === "lnp" ? "Coalition" : "One Nation", next = expected === "lnp" ? "Labor v One Nation" : "Coalition v One Nation";
     assert.equal(s.rival, expected, "the summary button carries the current opponent");
     assert.equal(s.oldControls, 0, "the old phone pill and its title box are absent");
     assert.equal(s.visibleSwitches, 1, "the phone has exactly one visible opponent switch");
     assert.equal(s.type, "button", "the inline switch is a native button");
-    assert.equal(s.role, "switch", "the inline button retains switch semantics");
-    assert.equal(s.checked, String(expected === "on"), "aria-checked describes the shared opponent state");
-    assert.equal(s.aria, `Switch to ${other}`, "the accessible action names the opponent it switches to");
+    assert.deepEqual([s.role, s.checked], [null, null], "three contests are no on-off switch");
+    assert.equal(s.aria, `Against ${expected === "lnp" ? "the " : ""}${rivalName}. Switch to ${next}`, "the accessible action names the contest it goes to");
     assert.equal(s.name, rivalName, "the stable child span names the current opponent");
     assert.equal(s.buttonText, `${rivalName} ⇄`, "the visible name is followed by the site's switch glyph");
     assert.ok(s.glyphHidden, "the decorative switch glyph stays out of the accessible name");
@@ -131,8 +131,26 @@ try {
     await page.setViewport({ width, height: 844 });
     await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
   }
+  /* the third contest: the diagram's alone */
+  const chart = () => page.evaluate(() => ({ svg: document.querySelector("#tpp-svg").innerHTML, pressed: document.querySelector('#tpp-svg .pickend[aria-pressed="true"]')?.dataset.pick, src: document.querySelector("#tpp-src").textContent }));
+  const chartBefore = await chart();
   await page.click("#flow-margin-head .rival-toggle");
-  await page.waitForFunction(() => document.querySelector("#flow-margin-head .rival-toggle")?.dataset.r === "lnp");
+  await page.waitForFunction(() => document.querySelector("#flow-margin-head .rival-toggle")?.dataset.con === "ln");
+  const ln = await page.evaluate(() => {
+    const text = (s) => document.querySelector(s).textContent.replace(/\s+/g, " ").trim(), M = JSON.parse(document.querySelector("#dawn-data").textContent), S = M.nowShares, F = M.flows.ln;
+    return { coal: S.lnp + S.alp * F.alp + S.grn * F.grn + S.oth * F.oth, head: text("#flow-margin-head"), dek: text("#flow-dek"), note: text("#flow-note"), caption: text("#flow-table caption"),
+      figures: [...document.querySelectorAll("#flow-svg .big2")].map((e) => e.textContent), aria: document.querySelector("#flow-margin-head .rival-toggle").getAttribute("aria-label"), wide: document.documentElement.scrollWidth > innerWidth };
+  });
+  assert.equal(ln.head, `Coalition is ${marginOf(ln.coal)} against One Nation ⇄`, "the summary turns to the Coalition and One Nation");
+  assert.deepEqual(ln.figures, [one(ln.coal) + "%", one(100 - ln.coal) + "%"], "the big figures are the Coalition's and One Nation's");
+  assert.equal(ln.dek, "% of the vote received by the Coalition versus One Nation after preferences are distributed under preference-flow assumptions");
+  assert.equal(ln.caption, "Preference flows, Coalition v One Nation, points of the vote");
+  assert.equal(ln.aria, "Against One Nation. Switch to Labor v Coalition");
+  assert.ok(/the Coalition|One Nation/.test(ln.note) && !/Labor/.test(ln.note), `the line beneath is about these two: ${ln.note}`);
+  assert.equal(ln.wide, false, "and it fits the phone");
+  assert.deepEqual(await chart(), chartBefore, "the trend chart, its tag and its source stay with Labor v One Nation");
+  await page.click("#flow-margin-head .rival-toggle");
+  await page.waitForFunction(() => document.querySelector("#flow-margin-head .rival-toggle")?.dataset.con === "lnp");
   await checkPhone("lnp");
   const phoneSankeyHeight = await page.$eval("#flow-fig", (el) => el.getBoundingClientRect().height);
   const phoneSankeyDocTop = await page.$eval("#flow-fig", (el) => el.getBoundingClientRect().top + scrollY);
@@ -161,8 +179,8 @@ try {
     assert.equal(s.text, `Share of preferences from ${sources} reaching Labor versus ${headingName}`, "the dynamic heading names the flow sources, recipient and opponent in full");
     assert.equal(s.labelledBy, "flow-pop-h", "that complete heading is the dialog's accessible title");
     assert.equal(s.name, switchName, "the panel switch names only the current rival");
-    assert.equal(s.checked, String(expected === "on"), "the panel switch follows the shared rival state");
-    assert.equal(s.aria, `Labor versus ${switchName}`, "the accessible name follows the visible contest");
+    assert.equal(s.checked, null, "three contests are no on-off switch");
+    assert.ok(s.aria.includes(switchName), "the accessible name follows the visible contest");
     assert.deepEqual(s.rows, expected === "lnp" ? ["grn", "on", "oth"] : ["grn", "lnp", "oth"], "the flow inputs put Greens before either Coalition party listed, then the other source");
     assert.equal(s.background, "rgba(0, 0, 0, 0)", "the panel switch has no pill background");
     assert.equal(s.radius, "0px", "the panel switch has no rounded pill outline");
@@ -185,17 +203,20 @@ try {
   await page.click("#flow-pop-contest");
   await checkPanel("on");
   await page.click("#flow-pop-contest");
+  assert.deepEqual(await page.evaluate(() => [document.querySelector("#flow-pop-h").textContent.replace(/\s+/g, " ").trim(), document.querySelector("#flow-pop-contest [data-flow-contest-name]").textContent.replace(/\s+/g, " ").trim(), [...document.querySelectorAll("#flow-rows .fp-row")].map((r) => r.dataset.k).join()]),
+    ["Share of preferences from the Greens, Labor, and others reaching the Coalition versus One Nation", "Coalition v One Nation", "grn,alp,oth"], "the panel's third contest");
+  await page.click("#flow-pop-contest");
   await checkPanel("lnp");
   await page.click("#flow-pop-done");
   assert.equal(await page.$eval("#flow-dek", (el) => getComputedStyle(el).visibility), "visible", "Done restores the explanatory dek and its opener");
 
-  /* Resizing hides the phone's one switch; it never turns the desktop's two
+  /* Resizing hides the phone's one switch; it never turns the desktop's three
      static figure headings into another pair of opponent controls. */
   await page.setViewport({ width: 1280, height: 900 });
   await page.waitForFunction(() => !document.querySelector("#flow-pair").hidden && document.querySelector("#flow-fig").hidden);
   assert.equal(await page.$$eval("#flow-pair .rival-toggle", (els) => els.length), 0, "the desktop pair contains no opponent buttons");
   assert.equal(await page.$$eval(".rival-toggle", (els) => els.filter((el) => el.getClientRects().length).length), 0, "no small-screen switch remains visible on desktop");
-  assert.deepEqual(await page.$$eval("#flow-pair h3", (els) => els.map((el) => el.textContent)), ["Labor v Coalition", "Labor v One Nation"], "the desktop figures keep their ordinary static headings");
+  assert.deepEqual(await page.$$eval("#flow-pair h3", (els) => els.map((el) => el.textContent)), ["Labor v Coalition", "Labor v One Nation", "Coalition v One Nation"], "the desktop figures keep their ordinary static headings");
 
   /* A fresh desktop load never even creates the phone's dynamic button. */
   await page.reload({ waitUntil: "domcontentloaded" });

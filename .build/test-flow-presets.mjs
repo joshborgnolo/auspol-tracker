@@ -17,7 +17,7 @@ import path from "node:path";
 import vm from "node:vm";
 import { fileURLToPath } from "node:url";
 import puppeteer from "puppeteer-core";
-import { flowPresets } from "./newtracker/flow-presets.mjs";
+import { coalitionOnpFlows, flowPresets } from "./newtracker/flow-presets.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const read = (p) => fs.readFileSync(path.join(ROOT, p), "utf8");
@@ -30,7 +30,7 @@ const near = (a, b, tol, m) => { assert.ok(Math.abs(a - b) <= tol, `${m}: ${a} v
 const D = JSON.parse(read(".build/newtracker/assets/dawn-data.json")), P = D.flows.presets;
 eq(P, JSON.parse(JSON.stringify(flowPresets(ROOT))), "the page is built on today's estimates");
 const est = Object.fromEntries(read("data/state-flows-est.csv").trim().split(/\r?\n/).slice(1).map((l) => l.split(",")).map((c) => [c[0] + c[1] + c[2], c]));
-const sets = Object.fromEntries(["lnp", "on"].map((c) => [c, Object.fromEntries(P[c].map((s) => [s.key, s]))]));
+const sets = Object.fromEntries(["lnp", "on", "ln"].map((c) => [c, Object.fromEntries(P[c].map((s) => [s.key, s]))]));
 for (const [key, jur] of [["sa26", "sa2026"], ["vic26", "vic2026"]]) {
   const s = sets.lnp[key];
   for (const [k, party] of [["grn", "grn"], ["on", "onp"], ["oth", "oth"]]) near(s.f[k], +est[jur + party][6], 5.01e-4, `${key} ${k} v the Coalition`);
@@ -41,24 +41,33 @@ const C = JSON.parse(read("data/state-flows-backtest.json")).contests["sa-2026-a
 for (const [k, m] of [["lnp", "lib"], ["grn", "grn"], ["oth", "oth"]]) near(sets.on.sa26.f[k], C.model[m] / 100, 5.01e-4, `SA ${k} v One Nation`);
 eq(sets.on.sa26.seats, C.seats, "SA's Labor v One Nation seats");
 eq(sets.on.vic26.f, null, "no Victorian estimate v One Nation");
+/* Coalition v One Nation: the filed estimate, which reads the other contests as state-flows-est.csv does */
+const LN = JSON.parse(read("data/coalition-onp-flows.json")), V = LN.contests["vic-2026"];
+for (const k of ["alp", "grn", "oth"]) near(sets.ln.vic26.f[k], V.est[k] / 100, 5.01e-4, `Victoria ${k}, Coalition v One Nation`);
+eq([sets.ln.vic26.seats, sets.ln.vic26.seats >= 10], [V.seats, true], "on twenty or so seats");
+eq([sets.ln.sa26.f, sets.ln.sa26.finals.length], [null, LN.contests["sa-2026"].seats], "SA's few such finals are too few");
+for (const [k, party] of [["grn", "grn"], ["onp", "onp"], ["oth", "oth"]]) near(LN.same["vic-2026"][k], +est["vic2026" + party][6] * 100, 0.15, `the same fit still gives Victoria's ${k} v Labor`);
+eq(D.flows.ln, JSON.parse(JSON.stringify(coalitionOnpFlows(ROOT).f)), "the site's own Coalition v One Nation flows");
+ok(Object.values(D.flows.ln).every((f) => f > 0.5 && f < 1), "most of every group's preferences reach the Coalition");
 
 /* ---- naming a set of flows ---- */
 const ctx = vm.createContext({});
 vm.runInContext(read(".build/dawn/flow-custom.js") + "\n;this.FC={fcDefaults,fcPreset,fcPresetNote,fcFormat,fcParse};", ctx);
 const { fcDefaults, fcPreset, fcPresetNote, fcFormat, fcParse } = ctx.FC, DEF = fcDefaults(D.flows);
-for (const c of ["lnp", "on"]) {
+for (const c of ["lnp", "on", "ln"]) {
   eq(fcPreset(c, null, DEF, P), "site", `${c}: untouched flows are the site's`);
   for (const s of P[c].filter((x) => x.f)) {
     eq(fcPreset(c, { ...s.f }, DEF, P), s.key, `${c}: ${s.key} is known by its figures`);
-    const back = fcParse(fcFormat({ lnp: null, on: null, [c]: s.f }), DEF)[c];
+    const back = fcParse(fcFormat({ [c]: s.f }), DEF)[c];
     eq(fcPreset(c, back, DEF, P), s.key, `${c}: a shared ${s.key} link still is`);
     eq(fcPreset(c, { ...s.f, grn: s.f.grn - 0.001 }, DEF, P), null, `${c}: a tenth of a point off ${s.key} is the reader's own`);
   }
 }
-const note = { lnp: fcPresetNote("lnp", P), on: fcPresetNote("on", P) };
+const note = { lnp: fcPresetNote("lnp", P), on: fcPresetNote("on", P), ln: fcPresetNote("ln", P) };
 for (const n of Object.values(note)) ok(/estimated/.test(n) && !/undefined|null|NaN/.test(n), `the note calls them estimates: ${n}`);
 ok(note.lnp.includes(`SA is estimated from ${sets.lnp.sa26.seats} seats`) && note.lnp.includes(`Victoria from ${sets.lnp.vic26.seats}`), "how many seats each rests on");
 ok(sets.on.vic26.finals.every((n) => sets.on.vic26.finals.length > 1 || note.on.includes(n)) && /Victorian seats?\b.* finished this way/.test(note.on), "why Victoria is off");
+ok(note.ln.includes(`Victoria is estimated from ${V.seats} seats, give or take`) && /Only four South Australian seats finished this way/.test(note.ln), "and why SA is, the other way round");
 
 /* ---- the page ---- */
 const CHROME = process.env.CHROME || (os.platform() === "darwin" ? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" : "/usr/bin/google-chrome");
@@ -74,7 +83,8 @@ const server = http.createServer((req, res) => {
 await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
 const browser = await puppeteer.launch({ executablePath: CHROME, headless: true, args: ["--no-sandbox"] });
 const S = D.nowShares, points = (f) => Object.fromEntries(Object.entries(f).map(([k, v]) => [k, Math.round(v * 1000) / 10]));
-const labor = { lnp: (f) => S.alp + f.grn * S.grn + f.on * S.onp + f.oth * S.oth + D.flows.cnr, on: (f) => S.alp + f.lnp * S.lnp + f.grn * S.grn + f.oth * S.oth };
+const labor = { lnp: (f) => S.alp + f.grn * S.grn + f.on * S.onp + f.oth * S.oth + D.flows.cnr, on: (f) => S.alp + f.lnp * S.lnp + f.grn * S.grn + f.oth * S.oth,
+  ln: (f) => S.lnp + f.alp * S.alp + f.grn * S.grn + f.oth * S.oth };
 try {
   const page = await browser.newPage(), errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
@@ -111,8 +121,8 @@ try {
       ok(x.buttons.every((b) => b.h >= 44 && !b.over), `${at} ${what}: full-size buttons, no name cut`);
     };
     fits(s, "v Coalition");
-    for (const c of ["lnp", "on"]) {
-      if (c === "on") { s = await flip("#flow-pop-contest"); fits(s, "v One Nation"); eq(pressed(s), "site", `${at}: One Nation opens on the site's own`); ok(!/election/.test(s.buttons[0].text), `${at}: nobody counted this pair in 2025, and the button doesn't say so`); }
+    for (const c of ["lnp", "on", "ln"]) {
+      if (c !== "lnp") { s = await flip("#flow-pop-contest"); fits(s, c); eq(pressed(s), "site", `${at} ${c}: opens on the site's own`); ok(!/election/.test(s.buttons[0].text), `${at} ${c}: these weren't counted across the country in 2025, and the button doesn't say so`); }
       eq(s.note, note[c], `${at} ${c}: the note`);
       const before = s.bottom;
       for (const set of P[c]) {
@@ -122,7 +132,7 @@ try {
         s = await tap(set.key);
         eq(pressed(s), set.key, `${at} ${c}: ${set.key} is the one in use`);
         eq(s.boxes, points(set.f), `${at} ${c}: one tap fills the three boxes`);
-        near(s.labor, labor[c](set.f), 0.0501, `${at} ${c}: Labor's total under ${set.key}`);
+        near(s.labor, labor[c](set.f), 0.0501, `${at} ${c}: the first party's total under ${set.key}`);
         ok(s.says.startsWith(`Under ${set.of} flows,`) && s.src.includes(`estimates from ${set.of} election`), `${at} ${c}: the words name the state: ${s.says} ${s.src}`);
         eq(s.mine, false, `${at} ${c}: a preset isn't called the reader's own`);
         near(s.bottom, before, 0.5, `${at} ${c}: choosing one doesn't move the panel`);

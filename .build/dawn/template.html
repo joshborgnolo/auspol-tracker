@@ -426,7 +426,7 @@ svg .gv{font-size:11.5px;font-weight:500;stroke-width:3px}
 .flow .note{grid-area:note}
 .flow .src{grid-area:src}
 .flow-pair[hidden]{display:none}
-.flow-pair{grid-area:fig;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:18px;min-height:0}
+.flow-pair{grid-area:fig;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:18px;min-height:0}
 .flow-match{margin:0;display:flex;flex-direction:column;min-height:0}
 .flow-match h3{margin:0 0 10px;font:500 19.5px var(--sans);color:var(--mute)}
 .flow-phone-title{margin:0 0 10px;font:500 19.5px var(--sans)}
@@ -484,6 +484,7 @@ svg .gv{font-size:11.5px;font-weight:500;stroke-width:3px}
 .fp-sets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:2px}
 .fp-sets button{min-width:0;min-height:44px;padding:4px 6px;border:1px solid var(--rule2);border-radius:12px;background:none;color:var(--ink2);font:500 13px/1.2 var(--sans);text-wrap:balance;cursor:pointer}
 .fp-sets button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--ink)}
+.fp-row[data-party=alp]{--fp:var(--alp)}
 .fp-sets button:disabled{border-style:dashed;color:var(--mute);opacity:.7;cursor:default}
 /* the corner note: how far off the election is and what polls that far out have said about results
    (horizon-copy.js). Large screens only, in the sky right of the figures, top-aligned with the title */
@@ -590,7 +591,7 @@ svg .gv{font-size:11.5px;font-weight:500;stroke-width:3px}
       <p class="dek" id="flow-dek"><span id="flow-dek-t">% of the vote received by Labor versus the Coalition after preferences are distributed under</span> <button type="button" class="flow-edit" id="flow-edit" aria-expanded="false" aria-controls="flow-pop" aria-haspopup="dialog">preference-flow assumptions</button></p>
       <div class="flow-pop" id="flow-pop" role="dialog" aria-labelledby="flow-pop-h" hidden>
         <div class="fp-top"><h3 id="flow-pop-h">Share of preferences from <span id="flow-pop-sources">the <span data-party="grn">Greens</span>, <span data-party="on">One Nation</span>, and <span data-party="oth">others</span></span> reaching <span id="flow-recipient" data-party="alp">Labor</span> versus <span id="flow-other" data-party="lnp">the Coalition</span></h3><button type="button" class="fp-x" id="flow-pop-x" aria-label="Close">×</button></div>
-        <div class="fp-contest-row"><button type="button" class="fp-contest" id="flow-pop-contest" role="switch" aria-checked="false" aria-label="Labor versus Coalition" data-r="lnp"><span data-flow-contest-name>Coalition</span> <span aria-hidden="true">⇄</span></button><button type="button" class="fp-invert" id="flow-invert">Invert flows</button></div>
+        <div class="fp-contest-row"><button type="button" class="fp-contest" id="flow-pop-contest" aria-label="Labor versus Coalition" data-r="lnp"><span data-flow-contest-name>Coalition</span> <span aria-hidden="true">⇄</span></button><button type="button" class="fp-invert" id="flow-invert">Invert flows</button></div>
         <div class="fp-sets" id="flow-presets" role="group" aria-label="Fill with the flows of">{{FLOWPRESETS}}</div>
         <p class="flow-mine" id="flow-mine" hidden>Using your assumptions · <button type="button" data-flow-reset>Reset</button></p>
         <div id="flow-rows"></div>
@@ -601,12 +602,13 @@ svg .gv{font-size:11.5px;font-weight:500;stroke-width:3px}
     <div class="flow-pair" id="flow-pair" hidden>
       <figure class="flow-match"><h3><span data-party="alp">Labor</span> v <span data-party="lnp">Coalition</span></h3><div class="fig" id="flow-lnp"><svg id="flow-svg-lnp" role="img" aria-label="Preferences, Labor v Coalition"></svg></div></figure>
       <figure class="flow-match"><h3><span data-party="alp">Labor</span> v <span data-party="on">One Nation</span></h3><div class="fig" id="flow-on"><svg id="flow-svg-on" role="img" aria-label="Preferences, Labor v One Nation"></svg></div></figure>
+      <figure class="flow-match"><h3><span data-party="lnp">Coalition</span> v <span data-party="on">One Nation</span></h3><div class="fig" id="flow-ln"><svg id="flow-svg-ln" role="img" aria-label="Preferences, Coalition v One Nation"></svg></div></figure>
     </div>
     <h3 class="flow-phone-title" id="flow-margin-head" hidden></h3>
     <div class="fig" id="flow-fig"><svg id="flow-svg" role="img" aria-label="Sankey diagram of first preferences flowing to Labor or its rival"></svg></div>
     <p class="note" id="flow-note" aria-live="polite" style="min-height:2.8em">&nbsp;</p>
     <p class="src" id="flow-src"></p>
-    <div class="sr"><table id="flow-table"></table><table id="flow-table-lnp"></table><table id="flow-table-on"></table></div>
+    <div class="sr"><table id="flow-table"></table><table id="flow-table-lnp"></table><table id="flow-table-on"></table><table id="flow-table-ln"></table></div>
   </div>
 </section>
 
@@ -1517,12 +1519,15 @@ function primScene(narrow,W=600){
 
 /* Labor's two-party vote */
 let RIV='lnp',CMP_PUB=false,CMP_EXT=false;
+/* the flow diagram's contest: Labor's rival as the chart below has it, or 'ln', Coalition v One Nation, which
+   is drawn there alone (too few polls have asked it for a line) */
+let FCON='lnp';
 const TPP=DATA.tpp,EXT=DATA.ext;
 /*{{FLOWCUSTOM}}*/
 /* the reader's own preference flows, per contest (null: the site's), read from the address */
 const FDEF=fcDefaults(DATA.flows);
-let MINE=(()=>{try{return fcParse(new URLSearchParams(location.search).get('flows'),FDEF)}catch(e){return {lnp:null,on:null}}})();
-const EDITED={lnp:!!MINE.lnp,on:!!MINE.on},mineEdited=c=>EDITED[c]&&MINE[c];
+let MINE=(()=>{try{return fcParse(new URLSearchParams(location.search).get('flows'),FDEF)}catch(e){return {lnp:null,on:null,ln:null}}})();
+const EDITED={lnp:!!MINE.lnp,on:!!MINE.on,ln:!!MINE.ln},mineEdited=c=>EDITED[c]&&MINE[c];
 /* the preset a contest's flows are ('site', a state's key, or null for the reader's own), and whose
    the charts say they are: a state's by name, otherwise "your" */
 const FPRE=DATA.flows.presets,presetOf=c=>fcPreset(c,MINE[c],FDEF,FPRE),stateOf=c=>FPRE[c].find(s=>s.key===presetOf(c));
@@ -2231,20 +2236,23 @@ tppTable();
 /* ---------- section 4: preference flows (share of each party's preferences reaching Labor) ---------- */
 const FL=DATA.flows;
 const FLOWS={};
-const setFlows=()=>{FLOWS.lnp=MINE.lnp||FDEF.lnp;FLOWS.on=MINE.on||FDEF.on};setFlows();
+const setFlows=()=>{FLOWS.lnp=MINE.lnp||FDEF.lnp;FLOWS.on=MINE.on||FDEF.on;FLOWS.ln=MINE.ln||FDEF.ln};setFlows();
 const FNAME={alp:'Labor',lnp:'Coalition',on:'One Nation',grn:'Greens',oth:'Others'};
 const sankeyClears=new Map();
 /* today's shares, unrounded, so the totals are the two-party figures the chart ends on */
 const PV={alp:DATA.nowShares.alp,lnp:DATA.nowShares.lnp,on:DATA.nowShares.onp,grn:DATA.nowShares.grn,oth:DATA.nowShares.oth};
-/* the three-cornered term: points of the Coalition's own vote that reach Labor where both its parties run */
-const toLab=(k,F,rival=RIV)=>k==='alp'?1:k===rival?(rival==='lnp'?FL.cnr/PV.lnp:0):F[k];
-const rivName=k=>k==='lnp'?'the Coalition':'One Nation';
+/* each contest's first party, whose total is on the left, and its rival */
+const SIDE={lnp:['alp','lnp'],on:['alp','on'],ln:['lnp','on']};
+/* the share of k's vote that the first party ends with. The three-cornered term: points of the Coalition's own
+   vote that reach Labor where both its parties run */
+const toA=(k,F,c)=>k===SIDE[c][0]?1:k===SIDE[c][1]?(c==='lnp'?FL.cnr/PV.lnp:0):F[k];
+const theName=k=>k==='lnp'?'the Coalition':FNAME[k];
 const NOTES={{FLOWNOTES}};
-const labNow=r=>['alp','lnp','on','grn','oth'].reduce((s,k)=>s+PV[k]*toLab(k,FLOWS[r],r),0);
+const labNow=c=>Object.keys(PV).reduce((s,k)=>s+PV[k]*toA(k,FLOWS[c],c),0);
 function flowNote(){
-  if(!mineEdited(RIV)){$('#flow-note').textContent=NOTES[RIV];fitChartNote($('#flow-note'));return}
-  const lab=labNow(RIV);
-  $('#flow-note').textContent=`Under ${ofWhom([RIV])} flows, Labor finishes on ${f1(lab)}% to ${f1(100-lab)}% against ${rivName(RIV)}.`;
+  if(!mineEdited(FCON)){$('#flow-note').textContent=NOTES[FCON];fitChartNote($('#flow-note'));return}
+  const lab=labNow(FCON),[a,b]=SIDE[FCON];
+  $('#flow-note').textContent=`Under ${ofWhom([FCON])} flows, ${theName(a)} finishes on ${f1(lab)}% to ${f1(100-lab)}% against ${theName(b)}.`;
   fitChartNote($('#flow-note'));
 }
 /*@shared spread*/
@@ -2260,32 +2268,36 @@ function spread(a,lo,hi,pad){
 }
 /*@end spread*/
 let flowFull=true;
-/* the flows top to bottom: each party's first preferences along the top, Labor's share of its
+/* the contests in the order their switches step through them */
+const CONS=['lnp','on','ln'],nextCon=c=>CONS[(CONS.indexOf(c)+1)%3],conName=c=>FNAME[SIDE[c][0]]+' v '+FNAME[SIDE[c][1]];
+/* the flows top to bottom: each party's first preferences along the top, the first party's share of its
    preferences peeling left and its rival's right, into the two totals at the foot, set large and facing */
-function sankey(rival=RIV,fig=$('#flow-fig'),svg=$('#flow-svg')){
-  const RIV=rival,W0=fig.clientWidth,H=fig.clientHeight;if(!W0||!H)return;
-  const F=FLOWS[RIV],W=Math.min(W0,860),ox=(W0-W)/2,narrow=W<520,P=v=>v.toFixed(1);
-  const split=Object.keys(F).sort((a,b)=>F[b]-F[a]),src=['alp',...split,RIV];
-  const lab=src.reduce((s,k)=>s+PV[k]*toLab(k,F,RIV),0);
+function sankey(con=FCON,fig=$('#flow-fig'),svg=$('#flow-svg')){
+  const [A,B]=SIDE[con],W0=fig.clientWidth,H=fig.clientHeight;if(!W0||!H)return;
+  const F=FLOWS[con],W=Math.min(W0,860),ox=(W0-W)/2,narrow=W<520,P=v=>v.toFixed(1);
+  const split=Object.keys(F).sort((a,b)=>F[b]-F[a]),src=[A,...split,B];
+  const lab=src.reduce((s,k)=>s+PV[k]*toA(k,F,con),0);
   const gS=narrow?8:12,gD=gS*2.4,k=(W-gS*(src.length-1))/100;
-  const third=s=>{if(s===RIV)return '';const f=toLab(s,F,RIV);return f>0&&f<1?Math.round(f*100)+'% to Labor':''};
+  /* each group's share to the first party, in the fullest words that fit: on a big screen's narrower thirds its chart tag */
+  let to='to '+FNAME[A];const tag={alp:'ALP',lnp:'L/NP'}[A],third=s=>{if(s===B)return '';const f=toA(s,F,con);return f>0&&f<1?Math.round(f*100)+'% '+to:''};
   const nodes={};let xx=ox;src.forEach(s=>{const w=PV[s]*k;nodes[s]={x0:xx,x1:xx+w};xx+=w+gS});
   const fN=narrow?13:14,fV=narrow?15:17,fF=narrow?12:13;
   const mk=full=>src.map(s=>({s,c:(nodes[s].x0+nodes[s].x1)/2,w:Math.max(tw(FNAME[s],`500 ${fN}px`),tw(f1(PV[s])+'%',`600 ${fV}px`),full&&third(s)?tw(third(s),`${fF}px`):0)}));
   let labs=mk(true);flowFull=spread(labs,ox,ox+W,narrow?5:10);
+  if(fig.id!=='flow-fig')for(const t of ['to '+tag,tag]){if(flowFull)break;to=t;labs=mk(true);flowFull=spread(labs,ox,ox+W,narrow?5:10)}
   if(!flowFull){labs=mk(false);spread(labs,ox,ox+W,4)}
   const lines=flowFull&&src.some(s=>third(s))?3:2,yN=fN,yV=yN+fV+3,yF=yV+fF+4,LH=(lines===3?yF:yV)+8;
   const NW=narrow?8:10,yS=LH+6,y0=yS+NW;
-  /* the foot: the two totals, Labor's under the left bar and the rival's under the right, facing */
+  /* the foot: the two totals, the first party's under the left bar and the rival's under the right, facing */
   const fB=Math.round(Math.max(34,Math.min(64,W*.115))),fM=narrow?14:15,DW=narrow?12:14;
   const yBig=H-Math.round(fB*.12),yNm=yBig-fB*.86-6,yD=yNm-fM-10-DW,y1=yD;
   const dx0=ox+(gS*(src.length-1)-gD)/2,dl1=dx0+lab*k,dr0=dl1+gD,dr1=dx0+100*k+gD,ym=(y0+y1)/2;
   const rib=[],tL={c:dx0},tR={c:dr0};
   src.forEach(s=>{
-    const n=nodes[s],f=toLab(s,F,RIV);let c=n.x0;
+    const n=nodes[s],f=toA(s,F,con);let c=n.x0;
     const a=PV[s]*f*k,b=PV[s]*(1-f)*k;
-    if(a>0){rib.push({s,t:'alp',sx0:c,sx1:c+a,tx0:tL.c,tx1:tL.c+a,v:PV[s]*f,f});tL.c+=a;c+=a}
-    if(b>0){rib.push({s,t:RIV,sx0:c,sx1:c+b,tx0:tR.c,tx1:tR.c+b,v:PV[s]*(1-f),f:1-f});tR.c+=b}
+    if(a>0){rib.push({s,t:A,sx0:c,sx1:c+a,tx0:tL.c,tx1:tL.c+a,v:PV[s]*f,f});tL.c+=a;c+=a}
+    if(b>0){rib.push({s,t:B,sx0:c,sx1:c+b,tx0:tR.c,tx1:tR.c+b,v:PV[s]*(1-f),f:1-f});tR.c+=b}
   });
   let o='<g class="ribs">';
   /* a flow under a fifth of a point would be a hairline across the diagram; it stays in the table */
@@ -2296,23 +2308,25 @@ function sankey(rival=RIV,fig=$('#flow-fig'),svg=$('#flow-svg')){
     if(Math.abs(l.x-l.c)>2)o+=`<path d="M${P(l.x)} ${P(LH-4)}L${P(l.c)} ${P(yS-2)}" fill="none" stroke="var(--rule2)"/>`;
     o+=`<text x="${P(l.x)}" y="${yN}" text-anchor="middle" class="nm" style="font-size:${fN}px;fill:var(--${l.s})">${FNAME[l.s]}</text><text x="${P(l.x)}" y="${yV}" text-anchor="middle" class="vl" style="font-size:${fV}px">${f1(PV[l.s])}%</text>`;
     if(t)o+=`<text x="${P(l.x)}" y="${yF}" text-anchor="middle" class="fs" style="font-size:${fF}px">${t}</text>`});
-  o+=`<rect x="${P(dx0)}" y="${P(yD)}" width="${P(dl1-dx0)}" height="${DW}" rx="3" style="fill:var(--alp)"/><rect x="${P(dr0)}" y="${P(yD)}" width="${P(dr1-dr0)}" height="${DW}" rx="3" style="fill:var(--${RIV})"/>`;
-  o+=`<text x="${P(dx0)}" y="${P(yNm)}" class="nm" style="font-size:${fM}px;fill:var(--alp)">${FNAME.alp}</text><text x="${P(dr1)}" y="${P(yNm)}" text-anchor="end" class="nm" style="font-size:${fM}px;fill:var(--${RIV})">${FNAME[RIV]}</text>`;
-  o+=`<text x="${P(dx0-fB*.04)}" y="${P(yBig)}" class="big2" style="font-size:${fB}px;fill:var(--alp)">${f1(lab)}<tspan class="pc" dx="7">%</tspan></text><text x="${P(dr1)}" y="${P(yBig)}" text-anchor="end" class="big2" style="font-size:${fB}px;fill:var(--${RIV})">${f1(100-lab)}<tspan class="pc" dx="7">%</tspan></text>`;
-  o+=`<text x="${P((dl1+dr0)/2)}" y="${P(yBig-fB*.08)}" text-anchor="middle" class="vv" style="font-size:${Math.round(fB*.4)}px">v</text>`;
+  o+=`<rect x="${P(dx0)}" y="${P(yD)}" width="${P(dl1-dx0)}" height="${DW}" rx="3" style="fill:var(--${A})"/><rect x="${P(dr0)}" y="${P(yD)}" width="${P(dr1-dr0)}" height="${DW}" rx="3" style="fill:var(--${B})"/>`;
+  o+=`<text x="${P(dx0)}" y="${P(yNm)}" class="nm" style="font-size:${fM}px;fill:var(--${A})">${FNAME[A]}</text><text x="${P(dr1)}" y="${P(yNm)}" text-anchor="end" class="nm" style="font-size:${fM}px;fill:var(--${B})">${FNAME[B]}</text>`;
+  o+=`<text x="${P(dx0-fB*.04)}" y="${P(yBig)}" class="big2" style="font-size:${fB}px;fill:var(--${A})">${f1(lab)}<tspan class="pc" dx="7">%</tspan></text><text x="${P(dr1)}" y="${P(yBig)}" text-anchor="end" class="big2" style="font-size:${fB}px;fill:var(--${B})">${f1(100-lab)}<tspan class="pc" dx="7">%</tspan></text>`;
+  /* the "v" under the break between the bars, or as near it as the two figures leave room for */
+  const wB=v=>tw(f1(v)+'%',`600 ${fB}px`),vL=dx0+wB(lab)+fB*.35,vR=dr1-wB(100-lab)-fB*.35,vx=vL<vR?Math.max(vL,Math.min(vR,(dl1+dr0)/2)):(vL+vR)/2;
+  o+=`<text x="${P(vx)}" y="${P(yBig-fB*.08)}" text-anchor="middle" class="vv" style="font-size:${Math.round(fB*.4)}px">v</text>`;
   svg.innerHTML=o;
   const header=fig.id==='flow-fig'?$('#flow-margin-head'):null;
   if(header){
     const lead=lab-50;
     header.hidden=false;
-    const margin=Math.abs(lead)<.05?'even':`<span data-margin style="color:var(--${lead>0?'alp':RIV})">${(lead>0?'+':'')+f1(lead)}</span>`;
-    header.innerHTML=`<span data-party="alp" style="color:var(--alp)">Labor</span> is ${margin} against ${RIV==='lnp'?'the ':''}<button type="button" class="rival-toggle" role="switch" aria-checked="${RIV==='on'}" aria-label="Switch to ${RIV==='lnp'?'One Nation':'Coalition'}" data-r="${RIV}"><span data-party="${RIV}" data-rival-name>${FNAME[RIV]}</span> <span aria-hidden="true">⇄</span></button>`;
+    const margin=Math.abs(lead)<.05?'even':`<span data-margin style="color:var(--${lead>0?A:B})">${(lead>0?'+':'')+f1(lead)}</span>`;
+    header.innerHTML=`<span data-party="${A}" style="color:var(--${A})">${FNAME[A]}</span> is ${margin} against ${B==='lnp'?'the ':''}<button type="button" class="rival-toggle" aria-label="Against ${theName(B)}. Switch to ${conName(nextCon(con))}" data-r="${B}" data-con="${con}"><span data-party="${B}" data-rival-name>${FNAME[B]}</span> <span aria-hidden="true">⇄</span></button>`;
     header.style.color='var(--mute)';
   }
-  svg.setAttribute('aria-label',`Sankey diagram: after preferences, Labor ${f1(lab)}%, ${FNAME[RIV]} ${f1(100-lab)}%.`);
+  svg.setAttribute('aria-label',`Sankey diagram: after preferences, ${FNAME[A]} ${f1(lab)}%, ${FNAME[B]} ${f1(100-lab)}%.`);
   const paths=$$('.rb',svg);
   const show=i=>{const r=rib[i];svg.classList.add('dim');paths.forEach(p=>p.classList.toggle('on',+p.dataset.i===i));
-    $('#flow-note').textContent=r.s===r.t?`${FNAME[r.s]}’s own first preferences: ${f1(r.v)} points.`:r.s===RIV&&r.t==='alp'?`${FNAME[r.s]} to Labor: ${f1(r.v)} points, where both Coalition parties run and one is excluded first.`:`${FNAME[r.s]} to ${FNAME[r.t]}: ${f1(r.v)} points, ${Math.round(r.f*100)}% of ${FNAME[r.s]} preferences.`};
+    $('#flow-note').textContent=r.s===r.t?`${FNAME[r.s]}’s own first preferences: ${f1(r.v)} points.`:r.s===B&&r.t===A?`${FNAME[r.s]} to Labor: ${f1(r.v)} points, where both Coalition parties run and one is excluded first.`:`${FNAME[r.s]} to ${FNAME[r.t]}: ${f1(r.v)} points, ${Math.round(r.f*100)}% of ${FNAME[r.s]} preferences.`};
   const hide=()=>{svg.classList.remove('dim');paths.forEach(p=>p.classList.remove('on'));flowNote()};
   let chosen=null;
   const clear=()=>{chosen=null;hide()};
@@ -2329,74 +2343,71 @@ function sankey(rival=RIV,fig=$('#flow-fig'),svg=$('#flow-svg')){
     p.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&chosen===null)show(+p.dataset.i)});
     p.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&chosen===null)hide()});
   });
-  $('#flow-table'+(fig.id==='flow-fig'?'':'-'+RIV)).innerHTML=`<caption>Preference flows, Labor v ${FNAME[RIV]}, points of the vote</caption><tr><th>Party</th><th>First preferences</th><th>To Labor</th><th>To ${FNAME[RIV]}</th></tr>`+src.map(s=>`<tr><td>${FNAME[s]}</td><td>${f1(PV[s])}</td><td>${f1(PV[s]*toLab(s,F,RIV))}</td><td>${f1(PV[s]*(1-toLab(s,F,RIV)))}</td></tr>`).join('')+`<tr><td>Total after preferences</td><td>100</td><td>${f1(lab)}</td><td>${f1(100-lab)}</td></tr>`;
+  $('#flow-table'+(fig.id==='flow-fig'?'':'-'+con)).innerHTML=`<caption>Preference flows, ${conName(con)}, points of the vote</caption><tr><th>Party</th><th>First preferences</th><th>To ${FNAME[A]}</th><th>To ${FNAME[B]}</th></tr>`+src.map(s=>`<tr><td>${FNAME[s]}</td><td>${f1(PV[s])}</td><td>${f1(PV[s]*toA(s,F,con))}</td><td>${f1(PV[s]*(1-toA(s,F,con)))}</td></tr>`).join('')+`<tr><td>Total after preferences</td><td>100</td><td>${f1(lab)}</td><td>${f1(100-lab)}</td></tr>`;
   if(fig.id==='flow-fig')flowSrc();
 }
 document.addEventListener('click',e=>{
   sankeyClears.forEach((clear,svg)=>{if(!svg.contains(e.target))clear()});
 });
 /* where a phone has no room for each party's share to Labor on the drawing, the note under it names them */
-const flowSrc=()=>{$('#flow-src').textContent='Primary votes are the model’s estimates at '+fdate(DATA.asOf)+(mineEdited(RIV)?(stateOf(RIV)?'; the preference flows are this site’s estimates from '+stateOf(RIV).of+' election.':'; the preference flows are yours.'):'; Coalition flows are counted at the 2025 election, One Nation flows are the site’s estimate.')+' Tap or hover over a flow to see its size.';fitChartNote($('#flow-src'))};
+const flowSrc=()=>{$('#flow-src').textContent='Primary votes are the model’s estimates at '+fdate(DATA.asOf)+(mineEdited(FCON)?(stateOf(FCON)?'; the preference flows are this site’s estimates from '+stateOf(FCON).of+' election.':'; the preference flows are yours.'):FCON==='ln'&&$('#flow-pair').hidden?'; the preference flows are this site’s estimates.':'; Coalition flows are counted at the 2025 election, One Nation flows are the site’s estimate.')+' Tap or hover over a flow to see its size.';fitChartNote($('#flow-src'))};
 function drawFlows(){
   const wide=matchMedia('(min-width:900px)').matches;
-  $('#flow-dek-t').textContent='% of the vote received by Labor versus '+(RIV==='lnp'?'the ':'')+FNAME[RIV]+' after preferences are distributed under';
+  /* a big screen draws all three contests, a phone one */
+  $('#flow-dek-t').textContent='% of the vote received by '+(wide?'each party':theName(SIDE[FCON][0])+' versus '+theName(SIDE[FCON][1]))+' after preferences are distributed under';
   $('#flow-fig').hidden=wide;$('#flow-pair').hidden=!wide;
-  if(wide){sankey('lnp',$('#flow-lnp'),$('#flow-svg-lnp'));sankey('on',$('#flow-on'),$('#flow-svg-on'))}
+  if(wide)CONS.forEach(c=>sankey(c,$('#flow-'+c),$('#flow-svg-'+c)));
   else sankey();
   flowNote();flowSrc();
 }
 new ResizeObserver(drawFlows).observe($('#flows'));
-/* the contest: one choice for both lead pages */
-function setRiv(r){
-  $$('.rival-toggle').forEach(toggle=>{toggle.dataset.r=r;const name=toggle.querySelector('[data-rival-name]');if(name)name.textContent=FNAME[r];
-    toggle.setAttribute('aria-checked',String(r==='on'));toggle.setAttribute('aria-label',r==='lnp'?'Switch to One Nation':'Switch to Coalition')});
-  RIV=r;drawFlows();paintKeys();tppSrc();tpp.clear();tpp.draw();paintMine();flowPanel()
-}
+/* the contest: one choice for both lead pages, but for Coalition v One Nation, which leaves the chart as it was */
+function setRiv(r){FCON=RIV=r;drawFlows();paintKeys();tppSrc();tpp.clear();tpp.draw();paintMine();flowPanel()}
+function setCon(c){if(c!=='ln'){setRiv(c);return}FCON=c;drawFlows();paintMine();flowPanel()}
 /* the phone header is redrawn with its Sankey: delegate once, never bind another button per draw */
-document.addEventListener('click',e=>{const toggle=e.target.closest('#flow-margin-head .rival-toggle');if(toggle)setRiv(RIV==='lnp'?'on':'lnp')});
+document.addEventListener('click',e=>{const toggle=e.target.closest('#flow-margin-head .rival-toggle');if(toggle)setCon(nextCon(FCON))});
 drawFlows();paintKeys();tppSrc();
 
 /* ---------- the reader's own preference flows ---------- */
 const fpBtn=$('#flow-edit'),fpPop=$('#flow-pop'),fpRows=$('#flow-rows');
-const FP_LAB={grn:'Greens',on:'One Nation',oth:'Others',lnp:'Coalition'};
-const PANEL_ORDER={lnp:FC_ORDER.lnp,on:['grn','lnp','oth']};
-const INVERT={lnp:false,on:false};
+const FP_LAB={grn:'Greens',on:'One Nation',oth:'Others',lnp:'Coalition',alp:'Labor'};
+const PANEL_ORDER={lnp:FC_ORDER.lnp,on:['grn','lnp','oth'],ln:['grn','alp','oth']};
+const INVERT={lnp:false,on:false,ln:false};
 const pct=x=>Math.round(x*1000)/10;
-const fpDef=(c,k,inverted)=>{const v=inverted?1-FDEF[c][k]:FDEF[c][k];return c==='lnp'?'Counted at the 2025 election: '+pct(v)+'%':'Site’s estimate: '+pct(v)+'% (±'+pct(DATA.flows.onBand[k])+')'};
+const fpDef=(c,k,inverted)=>{const v=inverted?1-FDEF[c][k]:FDEF[c][k];return c==='lnp'?'Counted at the 2025 election: '+pct(v)+'%':'Site’s estimate: '+pct(v)+'% (±'+pct(DATA.flows[c+'Band'][k])+')'};
 let fpURL=0,fpRAF=0;
 function flowsChanged(userEdit=false){
-  if(userEdit)EDITED[RIV]=true;
+  if(userEdit)EDITED[FCON]=true;
   setFlows();
   if(!fpRAF)fpRAF=requestAnimationFrame(()=>{fpRAF=0;drawFlows();tpp.clear();tpp.draw();tppSrc();tppTable();paintMine()});
   clearTimeout(fpURL);fpURL=setTimeout(()=>{const u=new URL(location.href),f=fcFormat(MINE);if(f)u.searchParams.set('flows',f);else u.searchParams.delete('flows');history.replaceState(history.state,'',u)},250);
 }
 function paintMine(){
-  const ed=['lnp','on'].filter(mineEdited),s=whose();
+  const ed=CONS.filter(mineEdited),tp=ed.filter(c=>c!=='ln'),s=whose();
   /* in the panel the pressed preset already says whose they are */
   $('#flow-mine').hidden=!ed.some(c=>!stateOf(c));
-  $('#tpp-mine').hidden=!ed.length;$('#tpp-mine').firstChild.textContent=(s?s.button:'Custom')+' flows · ';
+  $('#tpp-mine').hidden=!tp.length;$('#tpp-mine').firstChild.textContent=(s?s.button:'Custom')+' flows · ';
 }
 /* the presets: which one the boxes hold, and the states this contest has no flows for */
 function paintPresets(){
-  const now=presetOf(RIV);
-  $$('#flow-presets button').forEach(b=>{const k=b.dataset.preset,s=FPRE[RIV].find(x=>x.key===k);
-    if(k==='site')b.textContent=RIV==='lnp'?'2025 election':'Site’s estimate';
+  const now=presetOf(FCON);
+  $$('#flow-presets button').forEach(b=>{const k=b.dataset.preset,s=FPRE[FCON].find(x=>x.key===k);
+    if(k==='site')b.textContent=FCON==='lnp'?'2025 election':'Site’s estimate';
     b.disabled=k!=='site'&&!(s&&s.f);b.setAttribute('aria-pressed',String(k===now));
     if(b.disabled)b.setAttribute('aria-describedby','flow-pop-note');else b.removeAttribute('aria-describedby')});
 }
 function flowPanel(){
   if(fpPop.hidden)return;
-  const c=RIV,F=FLOWS[c],label=c==='lnp'?'the Coalition':'One Nation',switchLabel=c==='lnp'?'Coalition':'One Nation',inverted=INVERT[c],recipient=inverted?label:'Labor',button=$('#flow-pop-contest');
+  const c=FCON,F=FLOWS[c],inverted=INVERT[c],[A,B]=SIDE[c],to=inverted?B:A,over=inverted?A:B,recipient=theName(to),button=$('#flow-pop-contest');
   const recEl=$('#flow-recipient'),otherEl=$('#flow-other');
-  recEl.dataset.party=inverted?c:'alp';recEl.textContent=recipient;
-  otherEl.dataset.party=inverted?'alp':c;otherEl.textContent=inverted?'Labor':label;
-  button.dataset.r=c;
-  button.setAttribute('aria-checked',String(c==='on'));
-  button.setAttribute('aria-label','Labor versus '+switchLabel);
-  button.querySelector('[data-flow-contest-name]').textContent=switchLabel;
-  $('#flow-pop-sources').innerHTML=c==='lnp'
-    ?'the <span data-party="grn">Greens</span>, <span data-party="on">One Nation</span>, and <span data-party="oth">others</span>'
-    :'the <span data-party="grn">Greens</span>, the <span data-party="lnp">Coalition</span>, and <span data-party="oth">others</span>';
+  recEl.dataset.party=to;recEl.textContent=recipient;
+  otherEl.dataset.party=over;otherEl.textContent=theName(over);
+  button.dataset.r=B;
+  button.setAttribute('aria-label',FNAME[A]+' versus '+FNAME[B]);
+  /* Labor's two contests name its rival alone; the third needs both */
+  button.querySelector('[data-flow-contest-name]').innerHTML=A==='alp'?FNAME[B]:`<span style="color:var(--${A})">${FNAME[A]}</span> v ${FNAME[B]}`;
+  const [g,m,o]=PANEL_ORDER[c].map(k=>`<span data-party="${k}">${k==='oth'?'others':FNAME[k]}</span>`);
+  $('#flow-pop-sources').innerHTML=`the ${g}, ${c==='on'?'the ':''}${m}, and ${o}`;
   fpRows.innerHTML=PANEL_ORDER[c].map(k=>{const v=pct(F[k]),id='fp-'+c+'-'+k;
     return `<div class="fp-row" data-k="${k}" data-party="${k}"><span class="fp-n"><input type="number" id="${id}" min="0" max="100" step="0.1" inputmode="decimal" value="${v}" aria-label="${FP_LAB[k]} to ${recipient}, percent"><span aria-hidden="true">%</span></span><label for="${id}">${FP_LAB[k]}</label><span class="fp-def">${fpDef(c,k,inverted)}</span></div>`}).join('');
   $('#flow-pop-note').textContent=fcPresetNote(c,FPRE);
@@ -2405,14 +2416,14 @@ function flowPanel(){
 fpRows.addEventListener('input',e=>{
   const row=e.target.closest('.fp-row');if(!row)return;
   let v=parseFloat(e.target.value);if(!Number.isFinite(v))return;v=Math.max(0,Math.min(100,v));
-  const k=row.dataset.k,c=RIV;
+  const k=row.dataset.k,c=FCON;
   MINE[c]=fcClean(c,{...FLOWS[c],[k]:v/100},FDEF);
   flowsChanged(true);paintPresets();
 });
 /* a preset is its election's flows as they ran, so it turns Invert off */
 $('#flow-presets').addEventListener('click',e=>{
   const b=e.target.closest('[data-preset]');if(!b||b.disabled)return;
-  const c=RIV,s=FPRE[c].find(x=>x.key===b.dataset.preset);
+  const c=FCON,s=FPRE[c].find(x=>x.key===b.dataset.preset);
   INVERT[c]=false;MINE[c]=s?fcClean(c,{...s.f},FDEF):null;EDITED[c]=!!MINE[c];
   flowsChanged();flowPanel();
 });
@@ -2421,13 +2432,13 @@ function closeFlows(back){if(fpPop.hidden)return;fpPop.hidden=true;fpPop.style.t
 fpBtn.addEventListener('click',e=>{e.stopPropagation();if(fpPop.hidden)openFlows();else closeFlows(true)});
 $('#flow-pop-x').addEventListener('click',()=>closeFlows(true));
 $('#flow-pop-done').addEventListener('click',()=>closeFlows(true));
-$('#flow-pop-contest').addEventListener('click',()=>setRiv(RIV==='lnp'?'on':'lnp'));
+$('#flow-pop-contest').addEventListener('click',()=>setCon(nextCon(FCON)));
 $('#flow-invert').addEventListener('click',()=>{
-  const c=RIV,mine={};INVERT[c]=!INVERT[c];for(const k of FC_ORDER[c])mine[k]=1-FLOWS[c][k];
+  const c=FCON,mine={};INVERT[c]=!INVERT[c];for(const k of FC_ORDER[c])mine[k]=1-FLOWS[c][k];
   MINE[c]=fcClean(c,mine,FDEF);flowsChanged();flowPanel();
 });
 document.addEventListener('click',e=>{
-  if(e.target.closest('[data-flow-reset]')){MINE={lnp:null,on:null};INVERT.lnp=INVERT.on=false;EDITED.lnp=EDITED.on=false;flowsChanged();flowPanel();return}
+  if(e.target.closest('[data-flow-reset]')){MINE={lnp:null,on:null,ln:null};CONS.forEach(c=>{INVERT[c]=EDITED[c]=false});flowsChanged();flowPanel();return}
   if(!fpPop.hidden&&!fpPop.contains(e.target)&&e.target!==fpBtn)closeFlows(false);
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!fpPop.hidden){e.preventDefault();closeFlows(true)}});
