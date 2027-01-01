@@ -21,8 +21,11 @@ the commonest jobs. Read it first.
 - Before looking for a poll's original report, read `.claude/skills/pollster-sources/SKILL.md`.
 - Run `npm test -- <words>` for what you touched. A new test goes in `.build/tests.txt`, under
   its area.
-- `main` publishes itself, and updaters push to it all day: fetch and rebase before each push,
-  and never force-push it.
+- `main` publishes itself, and updaters push to it all day. Never push to it directly: commit, then
+  run `bash .build/land.sh` in the background. It rebases, runs the tests on a branch (about
+  10 minutes) and lands the change if they pass; if they fail, fix them and run it again. In a new
+  clone, first run `git config core.hooksPath .githooks`. Never force-push `main`.
+- The issue "Main is broken" lists what is failing on `main` now. If it's open, fix that first.
 - Scans and article PDFs for old polls go in `.build/poll-articles/<Pollster> articles/`, never in `data/` or
   `downloads/`. They aren't published: link the poll to the article's own address outside. The steps,
   and the exception for a scan readers can open nowhere else, are in `.build/poll-articles/README.md`.

@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Nothing goes to main untested: .build/land.sh tests a change on a branch, then pushes
+# it. The pollster updaters (push_main) and land.sh itself set AUSPOL_WRITER=1.
+# Turned on once a clone: git config core.hooksPath .githooks
+[ "${AUSPOL_WRITER:-}" = 1 ] && exit 0
+while read -r _ _ remote_ref _; do
+  if [ "$remote_ref" = refs/heads/main ]; then
+    echo "Not pushed: main takes tested changes only. Commit, then run: bash .build/land.sh" >&2
+    exit 1
+  fi
+done
+exit 0

@@ -86,7 +86,7 @@ push_main() {
     return 0
   fi
   push_main_torn_guard || return 1
-  if git push origin HEAD:main >> "$LOG" 2>&1; then
+  if AUSPOL_WRITER=1 git push origin HEAD:main >> "$LOG" 2>&1; then
     return 0
   fi
   log "push rejected; rebasing onto origin/main (generated files are rebuilt, not merged)"
@@ -134,7 +134,7 @@ push_main() {
     return 1
   fi
   push_main_torn_guard || return 1
-  if ! git push origin HEAD:main >> "$LOG" 2>&1; then
+  if ! AUSPOL_WRITER=1 git push origin HEAD:main >> "$LOG" 2>&1; then
     push_main_rerun "the push after the rebase was rejected too"
     log "FAIL push race: the push after the rebase was rejected too (commit kept locally: $msg)"
     return 1

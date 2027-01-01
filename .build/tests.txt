@@ -369,6 +369,8 @@ test-wayback-save.mjs
 test-site-check.mjs
 test-fetch-cookies.mjs
 test-push-main.mjs
+test-land.mjs
+test-main-alert.mjs
 test-classify-failure.mjs
 test-dispatch-clock.mjs
 test-streaks.mjs

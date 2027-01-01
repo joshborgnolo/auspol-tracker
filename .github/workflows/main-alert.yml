@@ -1,0 +1,52 @@
+# One issue, "Main is broken", in place of an email a failed run: see
+# .build/main-alert.mjs. It lists every workflow that agent-repair doesn't watch;
+# test-workflows.mjs fails when a workflow is on neither list.
+name: main-alert
+
+on:
+  workflow_run:
+    workflows:
+      - tests
+      - site-check
+      - pages-deploy
+      - pages-after-bot
+      - agent-repair
+      - citation-check
+      - election-watch
+      - first-contact
+      - healer
+      - link-check
+      - newspoll-watch
+      - schedule-tune
+    types: [completed]
+    branches: [main]
+  workflow_dispatch: {}
+
+# each run reads how things stand, so only the newest waiting one matters
+concurrency:
+  group: main-alert
+  cancel-in-progress: false
+
+permissions:
+  actions: read
+  contents: read
+  issues: write
+
+jobs:
+  alert:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          ref: main
+          sparse-checkout: |
+            .build/main-alert.mjs
+            .github/workflows/main-alert.yml
+          sparse-checkout-cone-mode: false
+      - name: Open, rewrite or close the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          names="$(sed -n '/^    workflows:/,/^    types:/s/^      - //p' .github/workflows/main-alert.yml)"
+          node .build/main-alert.mjs $names

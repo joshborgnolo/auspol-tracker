@@ -141,6 +141,16 @@ assert.ok(healerList.length >= 2, "healer.yml's watch list parsed");
 for (const w of healerList) assert.ok(names.has(w), `healer watches '${w}', which is no workflow's name`);
 assert.ok(!healerList.includes("healer"), "healer must not watch itself");
 
+// every workflow's failure reaches somebody: agent-repair, or the "Main is broken" issue
+const alertList = listUnder(text["main-alert.yml"], "workflows");
+for (const w of alertList) assert.ok(names.has(w), `main-alert watches '${w}', which is no workflow's name`);
+for (const f of files) {
+  if (["poll-agent.yml", "factory-check.yml", "main-alert.yml"].includes(f)) continue; // called by the updaters; read by i247; itself
+  const w = nameOf(text[f]);
+  assert.equal(f, `${w}.yml`, `${f}: main-alert finds a workflow's runs by its file name, so name and file must match`);
+  assert.ok(repairList.includes(w) !== alertList.includes(w), `${w} must be on agent-repair's list or main-alert's, and not both`);
+}
+
 // ---- 5: every workflow that can push to main is followed by a deploy check -------------
 {
   const after = text["pages-after-bot.yml"];
