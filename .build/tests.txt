@@ -151,6 +151,7 @@ test-social-cohesion.mjs
 newtracker/test-direction-groups.mjs
 test-mood-direction-groups.mjs
 test-mood-groups-browser.mjs
+test-six-month-views.mjs
 test-public-opinion.mjs
 test-poll-direction-questions.mjs
 test-confidence-measure.mjs

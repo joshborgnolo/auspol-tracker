@@ -1545,12 +1545,32 @@ function paintWinBars(els=winBars){
 const WINDOWS=[];
 let ACTIVE=null;
 const useWindow=c=>{WIN=c.win;HIST.terms[0].a=typeof c.lo==='function'?c.lo():c.lo};
-const paintWindow=c=>{useWindow(c);paintWinBars([c.bar]);if(c.painted)c.painted(c.bar)};
+const paintWindow=c=>{useWindow(c);if(c.measured){keepSix(c);useWindow(c)}paintWinBars([c.bar]);if(c.measured)fitSix(c);if(c.painted)c.painted(c.bar)};
+/* Six months is offered only where they hold FEW_MIN measured figures of one line, at different dates: with
+   fewer, all the picture shows is the model or the joins between them. A chart asks for the rule by giving
+   measured(w), the most figures any of its lines has in a window as its present view stands */
+const FEW_MIN=3;
+const isSix=w=>w.kind==='span'&&w.years===.5,sixNow=()=>{const {hi}=REACH();return {kind:'span',years:.5,a:hi-.5,b:hi}};
+/* for a chart that draws each figure as a dot: the different dates under one colour */
+const dotsOf=scene=>w=>{const was=WIN;WIN=w;const S=scene(false,600),by={};WIN=was;
+  for(const d of S.dots)(by[d.color]||=new Set()).add(d.x.toFixed(3));
+  return Math.max(0,...Object.values(by).map(s=>s.size))};
+/* the bar after the shared code has painted it: no button for a view whose latest six months are too thin;
+   and where the button stays, no way from the reader's place to an earlier stretch that is */
+const fitSix=c=>{const six=$('[data-w="6"]',c.bar),thin=w=>w&&isSix(w)&&c.measured(w)<FEW_MIN;
+  six.hidden=thin(sixNow());if(six.hidden)return;
+  if(!isSix(WIN)&&thin(winZoom(WIN,'6')))six.disabled=true;
+  $$('.step',c.bar).forEach(s=>{if(thin(winStep(WIN,+s.dataset.d)))s.disabled=true})};
+/* a view picked while six months are shown, and too thin for them, opens on the term around them; the six
+   months come back with the next view that has them, unless the reader has moved the window since */
+const keepSix=c=>{
+  if(isSix(c.win)){if(c.measured(c.win)<FEW_MIN){const six=c.win;c.win=winZoom(six,'term');c.six={six,at:c.win}}}
+  else if(c.six){if(c.win!==c.six.at)c.six=null;else if(c.measured(c.six.six)>=FEW_MIN){c.win=c.six.six;c.six=null}}};
 /* section: the chart's panel; src(): rewrites the note under it; make(use): builds the chart;
    load(), when present, supplies the extra data a historical window needs before it draws; painted(bar), when
-   present, has the last word on the bar's buttons */
-function windowedChart({section,lo,src,make,load,painted}){
-  const c={bar:section.querySelector('[data-win]'),lo,win:{kind:'term',year:CUR.year},src,load,painted};
+   present, has the last word on the bar's buttons; measured(w), when present, holds the chart to the six-month rule */
+function windowedChart({section,lo,src,make,load,painted,measured}){
+  const c={bar:section.querySelector('[data-win]'),lo,win:{kind:'term',year:CUR.year},src,load,painted,measured};
   c.use=()=>useWindow(c);
   /* capture, so the window is this chart's before the shared bar handler reads it */
   c.bar.parentElement.addEventListener('click',()=>{ACTIVE=c;c.use()},true);
@@ -2362,25 +2382,11 @@ $$('.ecp .src:not(.caption-short)').forEach(src=>{
   document.addEventListener('pointerdown',e=>{if(src.classList.contains('open')&&!src.contains(e.target)&&e.target!==b)set(false)});
 });
 const CH={};
-/* six months is offered only where they hold at least FEW_MIN figures of one line, each of them measured:
-   a quarterly series has two at most, and the rest of the picture would be joins and forecasts.
-   measured(id,w): the most any line of the chart's present view has in a window. A forecast (fc), what is
-   worked out from one (derived), a projection (from projX) and a census don't count */
-const FEW_MIN=3;
+/* the most measured figures any line of a chart's present view has in a window, for the six-month rule
+   (chart-windows.js). A forecast (fc), what is worked out from one (derived), a projection (from projX) and a
+   census don't count */
 const measured=(id,w)=>{const [a,b]=winRange(w);return Math.max(0,...specs[id]().lanes.filter(L=>L.fc==null&&!L.derived&&!L.census)
   .map(L=>(L.dots||L.line).filter(p=>p[0]>=a-1e-6&&p[0]<=b+1e-6&&(L.projX==null||p[0]<L.projX)).length))};
-const isSix=w=>w.kind==='span'&&w.years===.5,sixNow=()=>({kind:'span',years:.5,a:NOWX+.02-.5,b:NOWX+.02});
-/* the bar after the shared code has painted it: no button for a view whose latest six months are too thin;
-   and where the button stays, no way from the reader's place to an earlier stretch that is */
-const fitSix=(id,bar)=>{const six=$('[data-w="6"]',bar),thin=w=>w&&isSix(w)&&measured(id,w)<FEW_MIN;
-  six.hidden=thin(sixNow());if(six.hidden)return;
-  if(!isSix(WIN)&&thin(winZoom(WIN,'6')))six.disabled=true;
-  $$('.step',bar).forEach(s=>{if(thin(winStep(WIN,+s.dataset.d)))s.disabled=true})};
-/* a view picked while six months are shown, and too thin for them, opens on the term around them; the six
-   months come back with the next view that has them, unless the reader has moved the window since */
-const keepSix=id=>{const c=CH[id];c.use();
-  if(isSix(c.win)){if(measured(id,c.win)<FEW_MIN){const six=c.win;c.win=winZoom(six,'term');c.six={six,at:c.win}}}
-  else if(c.six){if(c.win!==c.six.at)c.six=null;else if(measured(id,c.six.six)>=FEW_MIN){c.win=c.six.six;c.six=null}}};
 /* this term for confidence, set beside past terms; ten years for the official series, whose quarters
    leave a term only a handful of points */
 /* population from its first quarter: the long run is its story */
@@ -2389,13 +2395,13 @@ const START={consumers:'term',businesses:'term',inflation:10,living:10,"bulk-bil
   /* the countries' lines start where the window does, so its reach is Australia's own */
   const lo=()=>id==='prices'&&PRICE_V==='countries'?Math.floor(DATA.prices.real[0].line[0][0]):Math.floor(Math.min(...specs[id]().lanes.filter(l=>!l.census).map(l=>l.line[0][0])));
   const c={};
-  const w=windowedChart({section:$('#'+id),lo,src:()=>{if(c.w)notes[id](c.w)},painted:bar=>fitSix(id,bar),make:use=>chart({fig:$('#'+id+'-fig'),svg:$('#'+id+'-svg'),scene:n=>ecScene(specs[id](),n),use,pick:id==='housing'?k=>toggleCountry(k):id==='prices'?k=>togglePrice(k):id==='tax'?k=>toggleTax(k):id==='debt'?k=>toggleDebt(k):id==='spend'?k=>toggleSpend(k):undefined,
+  const w=windowedChart({section:$('#'+id),lo,src:()=>{if(c.w)notes[id](c.w)},measured:w=>measured(id,w),make:use=>chart({fig:$('#'+id+'-fig'),svg:$('#'+id+'-svg'),scene:n=>ecScene(specs[id](),n),use,pick:id==='housing'?k=>toggleCountry(k):id==='prices'?k=>togglePrice(k):id==='tax'?k=>toggleTax(k):id==='debt'?k=>toggleDebt(k):id==='spend'?k=>toggleSpend(k):undefined,
     words:id==='housing'?()=>homeKey()==='stock'?{head:'Every census here',sub:'2001 to 2021'}:winWords(WIN):id==='debt'||id==='spend'||id==='tax'?()=>{const L=specs[id]().lanes;if(L.every(l=>l.fy))return {head:'Every year on file',sub:yrOf(L[0],L[0].dates[0])+' to '+yrOf(L[0],L[0].dates.at(-1))};return {head:'Every year on file',sub:Math.floor(Math.min(...L.map(l=>l.line[0][0])))+' to '+Math.floor(Math.max(...L.map(l=>l.line.at(-1)[0])))}}:undefined})});
   c.w=w;CH[id]=w;
   if(START[id]!=='term'){w.use();w.win=START[id]==='all'?{kind:'all'}:{kind:'span',years:START[id],a:NOWX+.02-START[id],b:NOWX+.02};paintWindow(w)}
   notes[id](w);paintExtra(id);
 });
-const redraw=id=>{keepSix(id);paintWindow(CH[id]);notes[id](CH[id]);paintExtra(id);CH[id].chart.clear();CH[id].chart.draw()};
+const redraw=id=>{paintWindow(CH[id]);notes[id](CH[id]);paintExtra(id);CH[id].chart.clear();CH[id].chart.draw()};
 function togglePrice(id){if(id==='au'||PRICE_V!=='countries')return;if(HPLIT.has(id))HPLIT.delete(id);else{if(HPLIT.size>=COLOURS)return;HPLIT.set(id,[0,2,3,4,5,6,7].find(i=>![...HPLIT.values()].includes(i)))}redraw('prices')}
 $('#prices-reads').addEventListener('click',e=>{const b=e.target.closest('.cy-chip');if(b&&!b.disabled)togglePrice(b.dataset.c)});
 $('#prices-reads').addEventListener('change',e=>{if(e.target.value)togglePrice(e.target.value)});

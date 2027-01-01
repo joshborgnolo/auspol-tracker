@@ -627,9 +627,9 @@ const wRatings=lineChart('ratings',()=>RG?reachOf(RG):DATA.firstX,bar=>$$('.seg 
 let wPpm=null;
 const ppmNotes=()=>{ppmSrc(wPpm);paintRival(wPpm)};
 /* a group's pairings reach back to this term alone, so the longer windows wait for all voters */
-wPpm=windowedChart({section:$('#ppm'),lo:()=>PG?CUR.a:PPM.firstX,painted:bar=>$$('.seg button',bar).forEach(b=>{if(PG&&(b.dataset.w==='10'||b.dataset.w==='all'))b.disabled=true}),src:()=>{if(wPpm)ppmNotes()},make:use=>chart({fig:$('#ppm-fig'),svg:$('#ppm-svg'),scene:ppmScene,use})});
+wPpm=windowedChart({section:$('#ppm'),measured:dotsOf(ppmScene),lo:()=>PG?CUR.a:PPM.firstX,painted:bar=>$$('.seg button',bar).forEach(b=>{if(PG&&(b.dataset.w==='10'||b.dataset.w==='all'))b.disabled=true}),src:()=>{if(wPpm)ppmNotes()},make:use=>chart({fig:$('#ppm-fig'),svg:$('#ppm-svg'),scene:ppmScene,use})});
 ppmNotes();
-$('#ppm-rival').addEventListener('click',()=>{AGAINST=againstNow()==='opp'?'han':'opp';ppmNotes();wPpm.chart.clear();wPpm.chart.draw()});
+$('#ppm-rival').addEventListener('click',()=>{AGAINST=againstNow()==='opp'?'han':'opp';paintWindow(wPpm);ppmNotes();wPpm.chart.clear();wPpm.chart.draw()});
 const wFav=lineChart('fav',FAV.firstX);
 const charts=[ownNote(wRatings,w=>noteFor('ratings',measureOf('ratings'),w)),wPpm.chart,ownNote(wFav,w=>noteFor('fav',FAV,w))];
 sBtns.forEach(b=>b.addEventListener('click',()=>{SMOOTH=!SMOOTH;

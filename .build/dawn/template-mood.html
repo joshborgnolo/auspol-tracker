@@ -493,9 +493,9 @@ const make=(id,scene)=>use=>chart({fig:$('#'+id+'-fig'),svg:$('#'+id+'-svg'),sce
 const lifeFirst=LF.months[0][0];
 let wDir=null,wTrust=null,wLife=null;
 /* a group's figures reach back to this term alone, so the longer windows wait for all voters */
-wDir=windowedChart({section:$('#direction'),lo:()=>CG?CUR.a:dirFirst,painted:bar=>$$('.seg button',bar).forEach(b=>{if(CG&&(b.dataset.w==='10'||b.dataset.w==='all'))b.disabled=true}),src:()=>{if(wDir)dirSrc()},make:make('direction',dirScene)});
-wTrust=windowedChart({section:$('#trust'),lo:trustFirst,src:()=>{if(wTrust)trustSrc()},make:make('trust',trustScene)});
-wLife=windowedChart({section:$('#life'),lo:lifeFirst,src:()=>{if(wLife)lifeSrc()},make:make('life',lifeScene)});
+wDir=windowedChart({section:$('#direction'),measured:dotsOf(dirScene),lo:()=>CG?CUR.a:dirFirst,painted:bar=>$$('.seg button',bar).forEach(b=>{if(CG&&(b.dataset.w==='10'||b.dataset.w==='all'))b.disabled=true}),src:()=>{if(wDir)dirSrc()},make:make('direction',dirScene)});
+wTrust=windowedChart({section:$('#trust'),measured:dotsOf(trustScene),lo:trustFirst,src:()=>{if(wTrust)trustSrc()},make:make('trust',trustScene)});
+wLife=windowedChart({section:$('#life'),measured:dotsOf(lifeScene),lo:lifeFirst,src:()=>{if(wLife)lifeSrc()},make:make('life',lifeScene)});
 dirSrc();trustSrc();lifeSrc();
 const C=DATA.cohesion, view=$('#cohesion-view'), domain=$('#cohesion-domain');
 let cohesionMeasure='sec';
