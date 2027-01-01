@@ -59,3 +59,9 @@ __pycache__/
 # apiece; regenerable via .build/map/harvest-act-src.py). Never committed —
 # only the derived n-act<yy>.geojson era matches carry.
 sed-cache-asgs*.geojson
+
+# the agent factory's local state (i247.yaml): thread bindings, queue, snapshots
+/.i247
+/.i247.snapshot
+/.i247.recovery-original
+/.state

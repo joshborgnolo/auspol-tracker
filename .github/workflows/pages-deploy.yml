@@ -52,6 +52,8 @@ jobs:
             --exclude=/.matilda \
             --exclude=/.matilda-session \
             --exclude=/.worktrees \
+            --exclude=/i247.yaml \
+            --exclude=/Makefile \
             --exclude=/worktrees-seifa-land \
             --exclude=/data/booth-demo-\*.json \
             --exclude=/data/booth-seifa-\*.json \
