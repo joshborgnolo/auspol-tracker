@@ -3071,6 +3071,32 @@
           18
         ]
       }
+    },
+    {
+      "asOf": "2027-01-01",
+      "age": 20,
+      "ousted": {
+        "median": 0.4734,
+        "lo": 0.1817,
+        "hi": 0.6982,
+        "shareOuster": 0.4467
+      },
+      "inSample": 0.4533,
+      "features": {
+        "pmNet": -25.4286,
+        "ppm": 7.6842,
+        "primSw": -8.8725,
+        "tppSw": -6.6737,
+        "govAge": 2,
+        "ageFrac": 0.5479
+      },
+      "ridge": {
+        "liveP": 0.2763,
+        "window": [
+          12,
+          18
+        ]
+      }
     }
   ]
 }
