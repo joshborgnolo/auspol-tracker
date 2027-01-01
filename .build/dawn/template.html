@@ -1067,8 +1067,8 @@ function chart(o){
       s+=`<rect x="${P1(ga)}" y="${MT}" width="${P1(gb-ga)}" height="${PH}" style="fill:${col}" fill-opacity=".075"/>`;
       if(nm)gvs+=`<text x="${P1(cx)}" y="${MT-7-r*14}" text-anchor="middle" class="gv" style="fill:${col};font-size:${GVF}px${GVH?';paint-order:stroke;stroke:var(--bg);stroke-width:5px':''}">${esc(nm)}</text>`});
     ticks.forEach((v,i)=>{const yy=Math.round(y(v))+.5;s+=`<line x1="${ML}" x2="${W-MR+4}" y1="${yy}" y2="${yy}" stroke="var(--rule)"/><text x="${ML-8}" y="${yy}" dy=".35em" text-anchor="end">${tl[i]}</text>`});
-    /* reference lines (50% on the two-party chart) */
-    for(const r of S.refs||[]){const yy=Math.round(y(r.y))+.5;s+=`<line x1="${ML}" x2="${W-MR+4}" y1="${yy}" y2="${yy}" stroke="var(--rule2)" stroke-dasharray="3 3"/>`;if(r.up)s+=`<text x="${ML+6}" y="${yy-7}" class="rf">${esc(r.up)}</text>`;if(r.dn)s+=`<text x="${ML+6}" y="${yy+16}" class="rf">${esc(r.dn)}</text>`}
+    /* reference lines (50% on the two-party chart); one with a `from` starts there */
+    for(const r of S.refs||[]){const yy=Math.round(y(r.y))+.5;s+=`<line x1="${r.from>S.x0?P1(x(r.from)):ML}" x2="${W-MR+4}" y1="${yy}" y2="${yy}" stroke="var(--rule2)" stroke-dasharray="3 3"/>`;if(r.up)s+=`<text x="${ML+6}" y="${yy-7}" class="rf">${esc(r.up)}</text>`;if(r.dn)s+=`<text x="${ML+6}" y="${yy+16}" class="rf">${esc(r.dn)}</text>`}
     /* a group chart's share of voters: faint, long-dashed (the 50% line's dash is short, the events' dotted),
        named where it runs clearest of the party lines */
     if(S.pop){
