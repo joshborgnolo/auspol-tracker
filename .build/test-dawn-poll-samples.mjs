@@ -181,7 +181,7 @@ try {
   await page.setViewport({ width: 1280, height: 900 });
   await page.select("#cycle", "1963");
   await page.waitForFunction(() => /1966 federal election/.test(document.querySelector(".ref-ledger .month-title")?.textContent || ""));
-  assert.equal(await page.$$eval(".ref-ledger .ref-row td[data-party='DLP']", (els) => els.length), 0, "the main 1966 row has no DLP column when DLP is folded");
+  assert.deepEqual(await page.$$eval(".ref-ledger .ref-row td[data-party='DLP']", (els) => els.map((el) => el.textContent.trim())), ["7.3"], "the main 1966 row gives the DLP its own figure, as that term's polls do");
   await page.$eval(".ref-ledger .ref-row", (row) => row.querySelector(".expand").click());
   await page.waitForSelector("#d-ref:not([hidden])");
   const detail1966 = await page.$eval("#d-ref", (el) => el.textContent);
