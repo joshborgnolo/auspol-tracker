@@ -2671,12 +2671,24 @@ function drawList(){
   if(!waiting)$('#count').textContent=count+' '+noun+(all.length===1?'':'s');
   drawNote(confAll);
   const labels=fa.cols(),refColCount=3+labels.length,dateLabel=published?'Published':'Fieldwork';
-  const tables=[],byFamily=F==='demographics'&&SPLIT==='country',ref=electionRef();
-  const refTableFor=(key,e)=>refTable(e,labels,refColCount,`<colgroup><col class="poll-col"><col class="date-col"><col class="sample-col">${labels.map(()=>'<col>').join('')}</colgroup>`,key);
-  let refHtml=ref?refTableFor(CYCLE,ref):'';
+  let ref=electionRef(),refKey=CYCLE;
+  if(!ref&&CYCLE==='current'&&refFacet()){
+    const found=Object.entries(DATA.electionRefs||{}).find(([,e])=>rows.some(p=>p.h==='AES'&&Number(p.period?.year)===Number(e.year)));
+    if(found)[refKey,ref]=found;
+  }
+  const tables=[],byFamily=F==='demographics'&&SPLIT==='country';
+  const refTableFor=(key,e)=>{
+    const studies=rows.filter(p=>p.h==='AES'&&Number(p.period?.year)===Number(e.year));
+    let html=refTable(e,labels,refColCount,`<colgroup><col class="poll-col"><col class="date-col"><col class="sample-col">${labels.map(()=>'<col>').join('')}</colgroup>`,key);
+    if(!studies.length)return html;
+    const parties=F==='primary'?ORDER.filter(k=>e.p[k]!=null):ORDER,colCount=3+FACETS[F].cols(parties).length;
+    return html.replace('</tbody>',studies.map(p=>rowMarkup(p,colCount,null,parties)).join('')+'</tbody>');
+  };
+  let refHtml=ref?refTableFor(refKey,ref):'';
   // ordinarily a result appears only where the filtered table has at least one poll from its cycle
-  const matchedCycles=new Set(rows.map(p=>p.cycle).filter(y=>y!=null)),countsWanted=electionCountSearch(q.value);
-  const allRefs=CYCLE==='all'?Object.entries(DATA.electionRefs||{}).filter(([key,e])=>refFacet(e)&&(countsWanted||matchedCycles.has(Number(key)))):[],refMonths=new Map();
+  const matchedCycles=new Set(rows.map(p=>p.cycle).filter(y=>y!=null)),countsWanted=electionCountSearch(q.value),
+    matchedStudies=new Set(rows.filter(p=>p.h==='AES').map(p=>Number(p.period?.year)));
+  const allRefs=CYCLE==='all'?Object.entries(DATA.electionRefs||{}).filter(([key,e])=>refFacet(e)&&(countsWanted||matchedCycles.has(Number(key))||matchedStudies.has(Number(e.year)))):[],refMonths=new Map();
   for(const [key,e] of allRefs){
     if(columnSort)refHtml+=refTableFor(key,e);
     else{
@@ -2685,7 +2697,8 @@ function drawList(){
       refMonths.get(ym).push([key,e]);
     }
   }
-  const groups=byFamily?OFFCUTS.filter(f=>!offcutSel.value||f.id===offcutSel.value).map(f=>[f,rows.filter(p=>pairOf(p,'country',f.id))]):[[null,rows]];
+  const monthlyRows=refFacet()&&(ref||CYCLE==='all')?rows.filter(p=>p.h!=='AES'):rows,
+    groups=byFamily?OFFCUTS.filter(f=>!offcutSel.value||f.id===offcutSel.value).map(f=>[f,monthlyRows.filter(p=>pairOf(p,'country',f.id))]):[[null,monthlyRows]];
   const long=started&&!byFamily&&rows.length>FIRST_ROWS;
   /* This term's months keep a column for every party the term's polls measured, whatever the search or pollster
      picked: a filter that leaves one figure must not turn five columns into one and move it off its party. A past
@@ -3431,7 +3444,7 @@ function toggle(li,open){
 }
 $('#list').addEventListener('click',e=>{const b=e.target.closest('button[data-sort]');if(!b)return;const key=b.dataset.sort;columnSort=columnSort&&columnSort.key===key?{key,dir:-columnSort.dir}:{key,dir:-1};respond()});
 $('#list').addEventListener('click',e=>{const row=e.target.closest('tr.poll');if(row&&!e.target.closest('.eff-link'))toggle(row)});
-$('#list').addEventListener('click',e=>{const row=e.target.closest('tr.ref-row.can-open'),ref=row&&(CYCLE==='all'?(DATA.electionRefs||{})[row.dataset.election]:electionRef());if(!row||!ref)return;
+$('#list').addEventListener('click',e=>{const row=e.target.closest('tr.ref-row.can-open'),ref=row&&(DATA.electionRefs||{})[row.dataset.election];if(!row||!ref)return;
   const btn=$('.expand',row),x=row.nextElementSibling,on=btn.getAttribute('aria-expanded')!=='true';
   if(on&&!x.firstElementChild.hasChildNodes())x.firstElementChild.innerHTML='<div class="det">'+refDetail(ref)+'</div>';
   row.classList.toggle('open',on);x.hidden=!on;btn.setAttribute('aria-expanded',String(on))});

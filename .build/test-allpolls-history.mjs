@@ -926,7 +926,7 @@ try {
   await page.waitForFunction(() => [...document.querySelectorAll(".det")].some((d) => d.textContent.includes("Interview mode:")));
   assert.equal(await page.$$eval("#list a[href]", (as) => as.some((a) => a.href.includes("newspoll-methodology-statement-2-may-2025-by-pyxis.pdf"))), true, "the primary methodology statement is linked");
   await page.$$eval("#list button[data-sort]", (bs) => bs.find((b) => b.dataset.sort === "party:lnp").click());
-  const pastPrimaries = await page.$$eval(".poll > td.value:nth-child(4) .number", (els) => els.map((e) => Number(e.textContent)).filter((n) => Number.isFinite(n)));
+  const pastPrimaries = await page.$$eval("#list table:not(.ref-ledger) .poll > td.value:nth-child(4) .number", (els) => els.map((e) => Number(e.textContent)).filter((n) => Number.isFinite(n)));
   assert(pastPrimaries.length > 10 && pastPrimaries.every((v, i, a) => i === 0 || a[i - 1] >= v), "historical Coalition figures sort on their heading too");
   await page.select("#cycle", "1996");
   await page.waitForFunction(() => !document.querySelector("#list").textContent.includes("Loading historical"));

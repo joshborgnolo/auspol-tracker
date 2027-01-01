@@ -407,6 +407,7 @@ try {
   assert.doesNotMatch(collapsedAes, /undefined|NaN/, "month-only publication dates never reach the collapsed row formatter");
   assert.match(collapsedAes, /post-election studyPublished Nov(?!ember)/);
   assert.doesNotMatch(collapsedAes, /Later printing/);
+  assert.equal(await page.$eval("tr.poll", (r) => r.closest("table")?.querySelector(".month-title h2")?.textContent), "Election result", "the current 2025 AES joins the 2025 result table in the default view");
   assert.match(await page.$eval("tr.poll td.sample", (e) => e.textContent), /1,957eff\. 1,143\.2/);
   const currentPrimary = await openAndRead("tr.poll");
   assert.match(currentPrimary, /First preferences/);
@@ -434,7 +435,7 @@ try {
 
   await page.setViewport({ width: 414, height: 896 });
   await dawnCycle("2013", "primary");
-  const electionBasis = await page.$$eval(".ref-ledger .basis > .readout > span", (spans) => spans.map((span) => ({ text: span.textContent, visible: getComputedStyle(span).display !== "none" })));
+  const electionBasis = await page.$$eval(".ref-ledger .ref-row .basis > .readout > span", (spans) => spans.map((span) => ({ text: span.textContent, visible: getComputedStyle(span).display !== "none" })));
   assert.equal(electionBasis.filter((span) => span.visible).length, 1, "one election basis label is visible at phone width");
   assert.match(electionBasis.find((span) => span.visible).text, /^\d+\.\d% informal, from a turnout of /, "the phone-visible election basis names the informal share and turnout, not undecided voters");
   await page.setViewport({ width: 800, height: 600 });
@@ -479,6 +480,15 @@ try {
     await dawnCycle("all", facet);
     assert.equal(await page.$$eval("tr.poll", (rs) => rs.length), 14, `${facet}: all 14 AES studies appear once, including 1987 and current 2025`);
     assert.equal(await page.$$eval("tr.poll", (rs) => rs.filter((r) => /2025 post-election study/.test(r.textContent)).length), 1, `${facet}: no historical copy of 2025`);
+    const homes = await page.$$eval("tr.poll", (rs) => rs.map((r) => ({
+      year: r.textContent.match(/(\d{4}) post-election study/)?.[1],
+      table: r.closest("table")?.className || "",
+      heading: r.closest("table")?.querySelector(".month-title h2")?.textContent || "",
+    })));
+    for (const home of homes) {
+      assert.match(home.table, /\bref-ledger\b/, `${facet}: the ${home.year} AES sits in an election-result table`);
+      assert.equal(home.heading, `${home.year} election result`, `${facet}: the ${home.year} AES joins its own election, not its release month`);
+    }
   }
 
   for (const facet of ["leaders", "direction"]) {
