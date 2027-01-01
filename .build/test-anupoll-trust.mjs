@@ -1,15 +1,16 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { pngPixels, confidenceFromPlot } from "./anupoll-trust-image.mjs";
-import { evaluateReport, figurePlacement, plotFromSvg, readLatestTrust } from "./extract-anupoll-trust.mjs";
+import { evaluateReport, axisCrop, figurePlacement, plotFromSvg, readLatestTrust } from "./extract-anupoll-trust.mjs";
 
 const DIR = ".build/anupoll-trust-src";
 const PAGE = "https://polis.cass.anu.edu.au/research/publications/new-low-wellbeing-democratic-attitudes-and-views-population-gender-and";
 const PDF = "https://polis.cass.anu.edu.au/files/docs/2026/12/A-New-Low---October-ANUpoll---For-web_0.pdf";
 const pngBytes = fs.readFileSync(`${DIR}/trust-2026-11.png`);
 const ticks = [
-  { x: 0.148, y: 0.408, w: 0.014, h: 0.01, text: "40" },
-  { x: 0.15, y: 0.44, w: 0.01, h: 0.009, text: "30" },
+  { x: 0.15, y: 0.317, w: 0.011, h: 0.006, text: "70" },
+  { x: 0.149, y: 0.473, w: 0.011, h: 0.005, text: "20" },
+  { x: 0.15, y: 0.504, w: 0.01, h: 0.005, text: "10" },
 ];
 const svgFor = () => `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 594.96 841.92">
   <clipPath id="clip-0"><path d="M 72 236.460938 L 522.957031 236.460938 L 522.957031 494.1875 L 72 494.1875 Z M 72 236.460938"/></clipPath>
@@ -18,6 +19,12 @@ const svgFor = () => `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http:
 const frame = figurePlacement(svgFor());
 assert.equal(frame.width, 522.957031 - 72, "repeated clip-path opening points do not zero its width");
 assert.equal(frame.height, 494.1875 - 236.460938, "the last point of the repeated path does not zero its height");
+assert.deepEqual(axisCrop(svgFor()), {
+  x: frame.x0 / frame.pageWidth,
+  y: frame.y0 / frame.pageHeight,
+  w: 0.14 * frame.width / frame.pageWidth,
+  h: 0.82 * frame.height / frame.pageHeight,
+}, "OCR spends its resolution on the published y-axis, excluding the angled dates");
 const plot = plotFromSvg(svgFor(), ticks);
 assert.equal(plot.png.toString("ascii", 1, 4), "PNG");
 const confidence = confidenceFromPlot(plot.decoded, plot.labels, 26.3);

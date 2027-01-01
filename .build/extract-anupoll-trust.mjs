@@ -54,10 +54,22 @@ export function plotFromSvg(svg, labels) {
   return { png, decoded, labels: labels.map((l) => ({
     ...l,
     x: mapCoordinate(l.x * frame.pageWidth, frame.x0, frame.width),
-    y: mapCoordinate((l.y + l.h / 2) * frame.pageHeight, frame.y0, frame.height),
+    y: mapCoordinate(l.y * frame.pageHeight, frame.y0, frame.height),
+    w: l.w * frame.pageWidth / frame.width,
+    h: l.h * frame.pageHeight / frame.height,
   })) };
 }
 const mapCoordinate = (y, origin, height) => (y - origin) / height;
+
+export function axisCrop(svg) {
+  const frame = figurePlacement(svg);
+  return {
+    x: frame.x0 / frame.pageWidth,
+    y: frame.y0 / frame.pageHeight,
+    w: 0.14 * frame.width / frame.pageWidth,
+    h: 0.82 * frame.height / frame.pageHeight,
+  };
+}
 
 export function applyTrust(store, { date, value, ci, n, field, source, image, scaleProof }) {
   const anu = store.series.find((s) => s.id === "anupoll");
@@ -111,13 +123,23 @@ async function fetchBody(url) {
   return Buffer.from(await response.arrayBuffer());
 }
 
-function chartLabels(pdf, page) {
+function chartLabels(pdf, page, svg) {
   const image = RENDER_PNG(pdf, page);
+  const crop = axisCrop(svg);
+  const lowerNumbers = {
+    x: crop.x + crop.w * (0.025 / 0.14),
+    y: crop.y + crop.h * (0.30 / 0.82),
+    w: crop.w * (0.055 / 0.14),
+    h: crop.h * (0.52 / 0.82),
+  };
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "anupoll-trust-"));
   try {
     const file = path.join(dir, "chart.png");
     fs.writeFileSync(file, image);
-    return JSON.parse(execFileSync("swift", [path.join(ROOT, ".build", "ocr-image.swift"), file, "3"], { maxBuffer: 25 * 1024 * 1024, timeout: 60000 }));
+    return [crop, lowerNumbers].flatMap((part) => JSON.parse(execFileSync("swift", [
+      path.join(ROOT, ".build", "ocr-image.swift"), file, "6", "crop",
+      ...[part.x, part.y, part.w, part.h].map(String),
+    ], { maxBuffer: 25 * 1024 * 1024, timeout: 60000 })));
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 }
 
@@ -139,7 +161,7 @@ export async function readLatestTrust(store = JSON.parse(fs.readFileSync(OUT, "u
     const pageIndex = page.split("\f").findIndex((p) => /Figure 9\s+Con(?:fi|ﬁ)dence in the Federal Government/i.test(p));
     if (pageIndex < 0) throw new Error("cannot find the page carrying Figure 9");
     const svg = tools ? tools.svg(pdf, pageIndex + 1) : RENDER_SVG(pdf, pageIndex + 1);
-    const labels = tools ? tools.labels(pdf, pageIndex + 1) : chartLabels(pdf, pageIndex + 1);
+    const labels = tools ? tools.labels(pdf, pageIndex + 1) : chartLabels(pdf, pageIndex + 1, svg);
     const next = evaluateReport(history, article, page, svg, labels, candidate.url);
     const before = store.series.find((s) => s.id === "anupoll"), after = next.series.find((s) => s.id === "anupoll");
     const oldRow = before.readings.at(-1), newRow = after.readings.at(-1);

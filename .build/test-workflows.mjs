@@ -100,6 +100,8 @@ assert.ok(lifeJob.includes("steps.anu-life.outputs.changed == 'true'") && lifeJo
 assert.ok(lifeJob.includes("contents: write") && lifeJob.includes("issues: write"), "the write job carries only its own write permissions");
 assert.ok(lifeJob.includes("Report a life-satisfaction reader guard") && lifeJob.includes("set +e")
   && lifeJob.includes("steps.abs-life.outputs.code != '0'") && lifeJob.includes("steps.anu-life.outputs.code != '0'"), "either reader's parse failure gets a report, never a publish");
+assert.ok(lifeJob.includes("${DETAIL}") && lifeJob.includes("${GITHUB_RUN_ID}"),
+  "a reader-guard issue includes the individual reader statuses and its workflow run");
 assert.ok(lifeJob.includes("steps.abs-life.outputs.changed == 'true' && steps.abs-life.outputs.code == '0'"), "only a new, valid reading can publish");
 
 // ---- 5: commit before push_main ----------------------------------------------------

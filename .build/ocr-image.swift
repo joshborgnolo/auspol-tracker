@@ -34,9 +34,28 @@ guard let img = NSImage(contentsOf: url),
   FileHandle.standardError.write("ocr-image: cannot read \(url.path)\n".data(using: .utf8)!)
   exit(1)
 }
+var region: CGRect?
+if CommandLine.arguments.count == 8 && CommandLine.arguments[3] == "crop" {
+  guard let x = Double(CommandLine.arguments[4]), let y = Double(CommandLine.arguments[5]),
+        let w = Double(CommandLine.arguments[6]), let h = Double(CommandLine.arguments[7]),
+        x >= 0, y >= 0, w > 0, h > 0, x + w <= 1, y + h <= 1 else {
+    FileHandle.standardError.write("ocr-image: crop must be x y width height as top-left 0..1 fractions\n".data(using: .utf8)!)
+    exit(2)
+  }
+  region = CGRect(x: x, y: y, width: w, height: h)
+}
 var cg = base
+if let region {
+  let rect = CGRect(x: region.minX * CGFloat(base.width), y: region.minY * CGFloat(base.height),
+                    width: region.width * CGFloat(base.width), height: region.height * CGFloat(base.height))
+  guard let cropped = base.cropping(to: rect) else {
+    FileHandle.standardError.write("ocr-image: cropping failed\n".data(using: .utf8)!)
+    exit(1)
+  }
+  cg = cropped
+}
 if scale > 1 {
-  let w = Int(Double(base.width) * scale), h = Int(Double(base.height) * scale)
+  let w = Int(Double(cg.width) * scale), h = Int(Double(cg.height) * scale)
   guard let ctx = CGContext(data: nil, width: w, height: h, bitsPerComponent: 8,
                             bytesPerRow: 0, space: CGColorSpaceCreateDeviceRGB(),
                             bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else {
@@ -44,7 +63,7 @@ if scale > 1 {
     exit(1)
   }
   ctx.interpolationQuality = .high
-  ctx.draw(base, in: CGRect(x: 0, y: 0, width: w, height: h))
+  ctx.draw(cg, in: CGRect(x: 0, y: 0, width: w, height: h))
   guard let scaled = ctx.makeImage() else {
     FileHandle.standardError.write("ocr-image: scaling failed\n".data(using: .utf8)!)
     exit(1)
@@ -64,7 +83,10 @@ for _ in 0..<3 {
       guard let t = o.topCandidates(1).first?.string else { continue }
       let b = o.boundingBox
       let r = { (v: CGFloat) in (Double(v) * 1000).rounded() / 1000 }
-      lines.append(["x": r(b.minX), "y": r(1 - b.maxY), "w": r(b.width), "h": r(b.height), "text": t])
+      let rx = region?.minX ?? 0, ry = region?.minY ?? 0
+      let rw = region?.width ?? 1, rh = region?.height ?? 1
+      lines.append(["x": r(rx + b.minX * rw), "y": r(ry + (1 - b.maxY) * rh),
+                    "w": r(b.width * rw), "h": r(b.height * rh), "text": t])
     }
     lastError = nil
     break

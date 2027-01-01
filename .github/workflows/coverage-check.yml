@@ -291,9 +291,16 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           DETAIL="$(cat abs-life-detail.txt anu-life-detail.txt anu-trust-detail.txt anu-direction-detail.txt oecd-trust-detail.txt 2>/dev/null)"
+          MESSAGE="An ABS or ANUpoll reader found no valid new row. Nothing was changed. Check the publication and report shapes against the reader guards; the remaining surveys are hand-filed.
+
+          [Workflow run](https://github.com/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID})
+
+          \`\`\`
+          ${DETAIL}
+          \`\`\`"
           bash .build/alert-issue.sh \
             "Life satisfaction: an official release could not be read" \
-            "An ABS or ANUpoll reader found no valid new row. Nothing was changed. Check the publication and report shapes against the reader guards; the remaining surveys are hand-filed." || echo "::warning::could not file the life-satisfaction reader alert"
+            "$MESSAGE" || echo "::warning::could not file the life-satisfaction reader alert"
 
   # A blind watchdog. Class 1 is not an alarm, but an unbroken run of it is
   # a parser or a witness that stopped working (Sep 2026: Wikipedia's table
