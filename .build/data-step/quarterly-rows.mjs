@@ -88,7 +88,7 @@ function pastRow(wave) {
     ...(ap.pm || ap.opp ? { ap, apMetric: "approval" } : {}),
     ...(Object.keys(dem).length ? { dem } : {}),
     na: noAggNoteFor({ pollster: HOUSE }),
-    historyNote: wave.note || "Resolve’s quarterly release: three monthly polls read together.",
+    readerNote: { source: wave.note || "Resolve’s quarterly release: three monthly polls read together." },
   }];
 }
 
@@ -124,7 +124,7 @@ export const QUARTERLIES = (() => {
     k: "quarterly|2023-q3", h: HOUSE, d: lastWave(["2023-07-01", "2023-09-30"]), start: "2023-07-01", f: "Jul–Sep", n: null, c: "SMH/The Age",
     url: "https://www.smh.com.au/politics/federal/men-swing-support-to-dutton-as-labor-loses-ground-in-battleground-states-20240503-p5fop3.html",
     published: "2024-05-07", dem: PRINTED_LATER, na: noAggNoteFor({ pollster: HOUSE }),
-    historyNote: "Resolve released no quarterly for July to September 2023. These group figures were printed for comparison in its February to April 2024 release, without a sample size or an all-voters figure.",
+    readerNote: { source: "Resolve released no quarterly for July to September 2023. These group figures were printed for comparison in its February to April 2024 release, without a sample size or an all-voters figure." },
   });
   out[2022].sort((a, b) => a.d.localeCompare(b.d));
   return out;

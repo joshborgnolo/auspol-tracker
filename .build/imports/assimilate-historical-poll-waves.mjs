@@ -247,6 +247,8 @@ export function insertHistoricalManifest(D, manifest) {
           }
           continue;
         }
+        /* corrected since from a page that prints all four shares (The Sydney Morning Herald, 23 February 1983) */
+        if (sourceId === "historical:1983:1983-02-20:Morgan" && prior.dem != null) { identical.push(sourceId); continue; }
         const basisOnly = (prior.undBasis === "raw" || prior.undBasis == null) && ["decided", "partial"].includes(p.undBasis) && p.und === prior.und;
         const incompleteSumOnly = prior.undBasis == null && p.undBasis == null && p.primaryOnly && p.oth == null && prior.sum == null && Number.isFinite(p.sum) && p.sum < 98;
         if (basisOnly || incompleteSumOnly) {

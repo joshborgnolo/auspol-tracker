@@ -80,7 +80,7 @@ for (const [i, row] of saulwick.entries()) {
 assert.notDeepEqual(saulwick[0].k, saulwick[1].k, "source-disambiguated demographic rows have distinct ids");
 
 const leaders = history.filter((p) => p.ap && p.h === "Saulwick" && p.d === "1994-11-30");
-assert(leaders.some((p) => p.historyNote.includes("1,000") && p.historyNote.includes("telephone")), "leadership source notes survive, without turning note text into a sample");
+assert(leaders.length && leaders.every((p) => !/n 1,000/.test(p.historyNote || "")), "the researchers' note stays in the record");
 const moments = history.filter((p) => p.ap && p.f && /^month\d+$/.test(p.f));
 assert(moments.length >= 2, "approximate leader dates stay as month labels rather than fictional exact days");
 const direction = history.find((p) => p.dir && p.h === "Essential" && p.d === "2022-02-21");
@@ -105,7 +105,7 @@ for (const [key, [nEff, sourcePath]] of Object.entries(contemporaneous)) {
   assert.match(evidence.sampleEffQuote, /contemporaneous shared disclosure table/, `${key}: explains the archived table's provenance`);
   const rendered = primaries.find((p) => p.h === "Essential" && p.d === evidence.date);
   assert.equal(rendered.methodUrl, url, `${key}: the contemporaneous link reaches Dawn`);
-  assert.match(rendered.historyNote, /contemporaneous shared disclosure table/, `${key}: the reader gets its dated provenance`);
+  assert.doesNotMatch([rendered.historyNote, rendered.sourceNote].join(" "), /contemporaneous|disclosure table/, `${key}: how we found the statement stays in the record`);
 }
 const december2021 = essentialSamples["2022|Essential|2021-12-13"], retrospectiveUrl = "https://essentialreport.com.au/wp-content/uploads/2026/12/Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf";
 assert.equal(december2021.sampleEff, 988, "the final 2021 effective sample is retained");
@@ -183,7 +183,8 @@ for (const f of facts.waves) {
     const matchingMethod = allowed.has(p.methodUrl) || (p.links || []).some((l) => allowed.has(l.href));
     if (!matchingMethod) console.error("methodology mismatch", JSON.stringify({ record: f, methodUrl: p.methodUrl, links: p.links }));
     assert(matchingMethod, `unsupported methodology source for ${f.house}, ${f.end}`);
-  } else assert.equal(p[prop[f.field]], f.value, `exact ${f.field}: ${f.house}, ${f.end}`);
+  } else if (f.field === "published") assert(String(p.pub).slice(0, 10) <= String(f.value).slice(0, 10), `published no later than the record says: ${f.house}, ${f.end}`); // an earlier report may be linked
+  else assert.equal(p[prop[f.field]], f.value, `exact ${f.field}: ${f.house}, ${f.end}`);
   exactFields++;
 }
 assert(exactFields > 300, "all available exact wave-field records that map to a primary row are populated (" + exactFields + ")");

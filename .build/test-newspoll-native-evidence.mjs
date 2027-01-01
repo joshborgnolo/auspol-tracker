@@ -149,11 +149,13 @@ for (const [end, published] of Object.entries({
 const unverifiedEmission = emitted.find(row => row.date === "1998-12-13");
 assert(unverifiedEmission && unverifiedEmission.published == null, "the unsupported December wave never gains a publication date in the table payload");
 assert(!(unverifiedEmission.sources || []).some(source => source.label === "Self-hosted article PDF"), "the unsupported wave has no placeholder PDF");
-for (const row of emitted) assert.doesNotMatch(row.sourceNote || "", /–null\b/, `${row.date}: a partial fieldwork window never prints a null end`);
-const october2004 = emitted.find(row => row.date === "2004-10-03");
-assert.match(october2004.sourceNote, /Printed fieldwork window: 2004-10-01–2004-10-03\./, "the ledger carries the audited window, not an OCR clipping");
-assert.doesNotMatch(october2004.sourceNote, /just as much chance|TWO-PARTY PREFERRED PERCENTAGE SUPPORT/, "the article's OCR body no longer masquerades as the fieldwork note");
-assert.match(october2004.sourceNote, /No whole-sample size stated in this document\./);
+assert(emitted.every((row) => !("sourceNote" in row)), "the researchers' notes stay in the record, out of the table payload");
+const recorded = Object.values(json(".build/newtracker/assets/cycle-source.json")).flatMap((cycle) => cycle.polls).filter((row) => row.firm === "Newspoll" && row.date <= "2010-10-20");
+for (const row of recorded) assert.doesNotMatch(row.sourceNote || "", /–null\b/, `${row.date}: a partial fieldwork window never prints a null end`);
+const october2004 = emitted.find(row => row.date === "2004-10-03"), note2004 = recorded.find(row => row.date === "2004-10-03").sourceNote;
+assert.match(note2004, /Printed fieldwork window: 2004-10-01–2004-10-03\./, "the ledger carries the audited window, not an OCR clipping");
+assert.doesNotMatch(note2004, /just as much chance|TWO-PARTY PREFERRED PERCENTAGE SUPPORT/, "the article's OCR body no longer masquerades as the fieldwork note");
+assert.match(note2004, /No whole-sample size stated in this document\./);
 assert.equal(october2004.sampleUnreported, true, "the source's affirmative no-sample state survives into the table payload");
 assert.equal(october2004.sample, undefined, "the unreported marker never invents a sample");
 const emittedWithPdfs = ledger.candidates.map(candidate => {

@@ -76,7 +76,8 @@ for (const row of mapped) assert.ok(!row.pub || validPublicationDay(row.pub) !==
 assert(mapped.some((r) => r.h === "AES" && r.pub === "2025-11"), "month-only AES publication stamps stay at their printed precision");
 assert(mapped.length > 6000, "all historical facets are represented");
 assert(mapped.some((r) => r.ap && r.pub === "1990-02-24"));
-assert(mapped.some((r) => r.p && r.pub === "1971-08-31"));
+assert(mapped.some((r) => r.p && r.d === "1972-04-08" && r.pub === "1972-05-07"), "a poll's publication day is its first report's");
+assert(!mapped.some((r) => r.p && r.d === "1971-03-07" && r.pub), "an article six months on that quotes a poll does not date it");
 assert(mapped.some((r) => r.dir && r.h === "SEC Newgate" && r.pub === "2022-03-28"));
 assert(mapped.some((r) => r.conf && r.h === "ANZ–Roy Morgan" && r.pub === "2021-03-16"));
 assert(!mapped.some((r) => r.conf && r.h === "NAB" && r.pub === "2021-03-16"));

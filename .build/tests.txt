@@ -68,6 +68,7 @@ test-trove-coverage.mjs
 test-trove-coverage-ledgers.mjs
 test-poll-articles.mjs
 test-ledger-links.mjs
+test-poll-ledger.mjs
 test-poll-source-links.mjs
 test-fetch-trove-source.mjs
 test-trove-ocr-fetch.mjs

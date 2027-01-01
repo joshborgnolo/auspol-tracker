@@ -18155,18 +18155,18 @@
       {
         "date": "1977-08-27",
         "firm": "Morgan",
-        "lnp": 41,
+        "lnp": 40,
         "alp": 45,
         "grn": null,
         "onp": null,
-        "dem": 7,
-        "dlp": 3,
-        "oth": 4,
+        "dem": 8,
+        "dlp": 2,
+        "oth": 5,
         "tpp_lnp": 48.4,
         "tpp_alp": 51.6,
         "tppEra": "1975",
         "sample": 1734,
-        "sourceNote": "Poll: Labor victory, The Sydney Morning Herald, 1977-09-01 p4 (Morgan Gallup in The Bulletin, weekends of 13 and 20 August 1977, 1,734 voters): ALP 45, Liberal-NCP 41, DLP 3, Australia Party 1, Democrats 7; other is the Australia Party plus the unprinted remainder (3). Fraser approval 39, Whitlam 41. Replaces 40/45/8/2/5."
+        "sourceNote": "The Bulletin, whose poll this was, prints 40 L-NCP, 2 DLP, 45 ALP, 2 Australia Party, 8 Democrats and 3 others in its tables of 10 September, 24 September and 8 October 1977; those figures are stored. The Sydney Morning Herald of 1 September 1977, p4, gave ALP 45, Liberal-NCP 41, DLP 3, Australia Party 1, Democrats 7 for the same 1,734 voters, and was stored from 31 December 2026 to 2 January 2027."
       },
       {
         "date": "1977-09-10",
@@ -18287,7 +18287,7 @@
       {
         "date": "1977-10-30",
         "firm": "Morgan",
-        "lnp": 45,
+        "lnp": 46,
         "alp": 42,
         "grn": null,
         "onp": null,
@@ -18297,7 +18297,8 @@
         "tpp_lnp": 52.9,
         "tpp_alp": 47.1,
         "tppEra": "1975",
-        "sample": 1055
+        "sample": 1055,
+        "sourceNote": "The Bulletin's tables of 12 and 26 November 1977 print 46 L-NCP, 2 DLP, 42 ALP, 2 Australia Party, 6 Democrats and 2 others. Stored as 45 until 2 January 2027, which left the shares adding to 99."
       },
       {
         "date": "1977-11-06",
@@ -21424,23 +21425,22 @@
         "date": "1983-02-20",
         "firm": "Morgan",
         "dateStart": "1983-02-19",
-        "published": "1983-03-02",
+        "published": "1983-02-23",
         "alp": 52,
         "lnp": 42,
         "grn": null,
         "onp": null,
-        "dem": null,
+        "dem": 4,
         "dlp": null,
-        "oth": null,
+        "oth": 2,
         "primaryOnly": true,
         "raw": {
           "alp": 52,
           "lnp": 42
         },
-        "url": "https://trove.nla.gov.au/newspaper/article/116371302",
+        "url": "https://www.proquest.com/docview/3389403326",
         "sourceId": "historical:1983:1983-02-20:Morgan",
-        "sum": 94,
-        "sourceNote": "Hawke cites figures (poll item: Poll shows Labor lead of llpc), The Canberra Times, 1983-03-02; the displayed national voting intention and the figures quoted by that report. Only 94% of the vote is assigned to printed party shares; the unprinted remainder is not assigned to Other or undecided. Saved evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "The Sydney Morning Herald, 23 February 1983, p1, reports this Morgan poll: Labor 52, Coalition 42, Democrats 4, DLP and others 2. The Bulletin's tables of 19 April and 3 May 1983 print the same four figures. The Canberra Times of 2 March 1983 quoted only the two major parties."
       },
       {
         "date": "1983-02-23",
@@ -28952,8 +28952,7 @@
         "onp": null,
         "oth": 13,
         "tpp_lnp": null,
-        "tpp_alp": null,
-        "url": "https://www.proquest.com/docview/2521549662"
+        "tpp_alp": null
       },
       {
         "date": "1992-03-28",
@@ -28964,7 +28963,8 @@
         "onp": null,
         "oth": 15.5,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "url": "https://www.proquest.com/docview/2521549662"
       },
       {
         "date": "1992-03-29",

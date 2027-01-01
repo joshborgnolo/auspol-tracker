@@ -128,5 +128,7 @@ export function pollHeading(p) {
     : !p.c && !p.conf ? (when ? "published" + on + ", " : "") + "client not stated"
     : "published by " + houseName(p.h, p.d).replace(/ \((pooled|MRP|SMS)\)$/, "") + (p.pubBy ? "’s " + p.pubBy : "") + (p.nc ? ", with no client" + (on && ",") : "") + on;
   const field = p.tbc ? "dates TBC" : esc(p.f || (Number(p.d.slice(8, 10)) + " " + MONTH[Number(p.d.slice(5, 7)) - 1]));
-  return `Conducted on ${field} from ${sample}, ${esc(by)}.`;
+  /* a poll known only to its month is "in February"; one whose day nobody printed says so */
+  const taken = p.tbc || /\d/.test(field) ? "on " + field : /unknown/i.test(field) ? "on a day not recorded" : "in " + field;
+  return `Conducted ${taken} from ${sample}, ${esc(by)}.`;
 }

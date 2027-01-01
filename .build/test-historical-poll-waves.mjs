@@ -129,6 +129,9 @@ for (const wave of actualManifest.waves) {
     const kept = published.sources.filter(s => s.label !== "Self-hosted article PDF" || (p.sources || []).some(o => o.url === s.url));
     if (kept.length || p.sources) published.sources = kept; else delete published.sources;
   }
+  /* the page found since prints all four shares (The Sydney Morning Herald, 23 February 1983, page 1); the manifest's
+     Canberra Times story quoted two of them */
+  if (p.sourceId === "historical:1983:1983-02-20:Morgan") { assert.deepEqual([published.alp, published.lnp, published.dem, published.oth], [p.alp, p.lnp, 4, 2]); continue; }
   assert.deepStrictEqual(published, p, `${p.sourceId}: canonical row differs from its verified manifest`);
   if (p.raw?.und != null) assert.equal(p.und, p.raw.und, `${p.sourceId}: raw undecided lost`);
   if (p.dateApprox) {
