@@ -223,7 +223,7 @@ export function admitMcnair() {
     rows[0].sources = (rows[0].sources || []).filter(source => !gone(source.url));
     for (const source of links.values()) if (!rows[0].sources.some(existing => existing.url === source.url)) rows[0].sources.push(source);
     rows[0].releaseUrl ||= doc.sourceUrl;
-    const retainedType = doc.privateDocument ? `a protected NewsBank ${doc.kind === "newsbank-original-pdf" ? "PDF" : "text rendition"} retained privately for verification; redistribution of that PDF is not permitted` : doc.mode === "newsbank" ? "a NewsBank full-text document" : doc.mode === "trove" ? "a text rendition of the public Trove OCR page" : "a Newspapers.com image scan";
+    const retainedType = doc.privateDocument ? `a NewsBank ${doc.kind === "newsbank-original-pdf" ? "PDF" : "text rendition"}` : doc.mode === "newsbank" ? "a NewsBank full-text document" : doc.mode === "trove" ? "a text rendition of the public Trove OCR page" : "a Newspapers.com image scan";
     const sourceNote = `${doc.title}, ${doc.publisher}, ${doc.published}; a contemporary McNair report retained as ${retainedType}.`;
     if (!rows[0].sourceNote) rows[0].sourceNote = sourceNote;
     else if (!rows[0].sourceNote.includes(doc.title)) rows[0].sourceNote += ` ${sourceNote}`;
