@@ -12727,6 +12727,7 @@
       },
       {
         "date": "1958-08-15",
+        "sample": 2000,
         "firm": "Morgan",
         "lnp": 50,
         "alp": 40,
@@ -12747,7 +12748,7 @@
         },
         "und": 14,
         "undBasis": "raw",
-        "sourceNote": "August 1958, soon after the Budget, from the table in The Sun-Herald’s report of the October poll. As answered: Liberal-Country 43, Labor 35, DLP 7, others 1, undecided 14; Gallup gave the undecided to the party each said they voted for last time.",
+        "sourceNote": "Taken while the August 1958 Budget was being debated, among 2,000 electors across Australia. As answered: Liberal-Country 43, Labor 35, DLP 7, others 1, undecided 14; Gallup gave the undecided to the party each said they voted for last time.",
         "published": "1958-08-31",
         "url": "https://www.proquest.com/docview/2524983448"
       },

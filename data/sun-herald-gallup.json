@@ -246,6 +246,7 @@
    "cycle": "1958",
    "era": "1955",
    "date": "1958-08-15",
+   "sample": 2000,
    "month": 1,
    "printed": {
     "lnp": 50,
@@ -264,7 +265,7 @@
     "und": 14
    },
    "undBasis": "raw",
-   "note": "August 1958, soon after the Budget, from the table in The Sun-Herald’s report of the October poll. As answered: Liberal-Country 43, Labor 35, DLP 7, others 1, undecided 14; Gallup gave the undecided to the party each said they voted for last time."
+   "note": "Taken while the August 1958 Budget was being debated, among 2,000 electors across Australia. As answered: Liberal-Country 43, Labor 35, DLP 7, others 1, undecided 14; Gallup gave the undecided to the party each said they voted for last time."
   },
   {
    "cycle": "1958",
