@@ -49,6 +49,15 @@ try {
     const want = { "L/NP": ref.p.lnp, ALP: ref.p.alp, GRN: ref.p.grn, ON: ref.p.onp, OTH: ref.p.oth };
     cols.party.forEach((p, i) => assert.equal(Number(cols.text[i]), want[p], `${width}px Primary: ${p} reads the record`));
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${width}px: no sideways overflow`);
+    /* set apart by a dark line above and larger figures, not a tint: same ground and left edge as a poll (owner, 1 Jan 2027) */
+    const look = await page.evaluate(() => {
+      const ref = document.querySelector(".ref-row"), poll = document.querySelector("#list table:not(.ref-ledger) tr.poll"), css = (el) => getComputedStyle(el);
+      const line = [document.querySelector(".ref-ledger .headings"), document.querySelector(".ref-ledger .headings th")].map(css).find((c) => parseFloat(c.borderBottomWidth) > 0);
+      return { ground: css(ref).backgroundColor, left: ref.querySelector(".expand").getBoundingClientRect().left - poll.querySelector(".expand").getBoundingClientRect().left,
+        bigger: parseFloat(css(ref.querySelector(".number")).fontSize) - parseFloat(css(poll.querySelector(".number")).fontSize), line: line?.borderBottomColor, width: line?.borderBottomWidth, ink: css(document.body).color };
+    });
+    assert.deepEqual([look.ground, look.left, look.line, look.width], ["rgba(0, 0, 0, 0)", 0, look.ink, "2px"], `${width}px: the count sits on the polls' ground and edge under a dark line (${JSON.stringify(look)})`);
+    assert.ok(look.bigger >= 3, `${width}px: its figures are larger than a poll's`);
     /* the compact and phone notes give the informal share and turnout, with the phone naming informal */
     const basis = await page.$eval(".ref-row > td.basis", (td) => {
       const shown = [...td.querySelectorAll(".basis-short,.basis-long")].find((e) => e.getClientRects().length), cast = shown.querySelector(".ref-cast");
