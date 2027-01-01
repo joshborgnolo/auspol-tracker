@@ -423,7 +423,7 @@ menuThemeSwitch(document.getElementById("menu"));})();
         for (const [ab, n] of Object.entries(JSON.parse(fs.readFileSync(f, "utf8")).agg.AUS.seats)) { const k = groupOf(ab) === "ind" ? "oth" : groupOf(ab); by[k] = (by[k] || 0) + n; }
         return by;
       },
-      JSON.parse(fs.readFileSync(path.join(root, "data", "election-winners.json"), "utf8")));
+      fs.existsSync(path.join(root, "data", "election-winners.json")) ? JSON.parse(fs.readFileSync(path.join(root, "data", "election-winners.json"), "utf8")) : null);
     PD.dirQ = directionQuestions();   // each direction house's question, for an opened poll
     PD.issL = ISSUE_NAMES;   // each issue by the name the site gives it
     /* the releases that asked the public opinion page's questions too: each row's way there */
