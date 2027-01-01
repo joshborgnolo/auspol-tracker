@@ -76,11 +76,11 @@ assert.equal(refs[1987].p.dem, Math.round(ph.fed.dem[ph.fed.years.indexOf(1990)]
 assert.equal(refs[1954].ledger.sen.find((r) => r.lab === "WA").p.dlp, 3.44, "1955: the expanded Senate ledger keeps WA's sub-4% DLP share");
 assert.equal(refs[1963].ledger.house[0].p.dlp, 7.31, "1966: the expanded national House ledger still shows DLP separately");
 
-/* the page draws it only on a past term, only in Primary (not consideration) and 2PP, and in Seats where the term's
-   MRPs give it seats to show (test-past-term-seats.mjs), and never as a poll */
+/* the page draws it only on a past term, only in Primary (not consideration) and 2PP, in Seats where the term's
+   MRPs give it seats to show (test-past-term-seats.mjs) and in Demographics split by place, and never as a poll */
 const page = fs.readFileSync(path.join(ROOT, "polls", "index.html"), "utf8");
 assert.match(page, /"electionRefs":\{/, "the polls page carries the reference rows");
-assert.match(page, /const refFacet=e=>\(F==='primary'&&!consideration\)\|\|F==='twopp'\|\|\(F==='seats'&&!!e\?\.seats\);/, "Primary, 2PP, and Seats where the row holds seats");
+assert.match(page, /const refFacet=e=>\(F==='primary'&&!consideration\)\|\|F==='twopp'\|\|\(F==='seats'&&!!e\?\.seats\)\|\|\(F==='demographics'&&SPLIT==='place'&&!!e\?\.place\);/, "Primary, 2PP, Seats where the row holds seats, and Demographics by place where it holds seat types");
 assert.match(page, /const electionRef=\(\)=>\{const e=CYCLE!=='current'&&CYCLE!=='all'\?[^;]+;return e&&refFacet\(e\)\?e:null\}/, "past terms only");
 assert.match(page, /<tr class="ref-row\$\{open\?' can-open':''\}" data-election="\$\{key\}">/, "the row is not a tr.poll, so nothing that reads polls (opening, sorting, tests) takes it for one");
 assert.ok(!/electionRef|ref-row/.test(page.match(/const FACETS=\{[\s\S]*?\n\};/)[0]), "no facet's rows, sort or search read it");
@@ -146,4 +146,16 @@ assert.equal(refs[2022].ledger.house[0].p.alp, ph.fed.alp[ph.fed.years.indexOf(2
 assert.equal(refs[1958].ledger.house[3].p.alp, 48.06, "1961: Labor's Queensland primary, 365,930 of 761,481");
 assert.match(refs[1949].ledger.note.sen, /^A double dissolution/, "1951: a double dissolution");
 assert.ok(refs[1980].ledger.src && !refs[1980].ledger.src.tppAec && refs[1993].ledger.src.tppAec, "1996: the two-party figures are the AEC's");
+/* the count by seat type (Demographics > Place): every election from 1996, agreeing with the chart's series */
+{
+  const places = read(path.join(ROOT, "data", "place-results.json"));
+  const withPlace = electionRefs(source, cycles, ph, turnout, read(path.join(ROOT, "data", "2pp-history.json")), older, elections, undefined, undefined, places);
+  const held = Object.values(withPlace).filter((r) => r.place);
+  assert.deepEqual(held.map((r) => r.year).sort(), ph.fed.classes.inner.years, "a seat-type count for each election from 1996, and none before");
+  for (const r of held) for (const cut of ["inner", "rural"]) {
+    const series = ph.fed.classes[cut], at = series.years.indexOf(r.year);
+    for (const k of ["alp", "lnp"]) assert.equal(r.place[cut][k], series[k][at], `${r.year} ${cut} ${k}`);
+    assert.ok(Math.abs(Object.values(r.place[cut]).reduce((a, v) => a + v, 0) - 100) < 0.05, `${r.year} ${cut}: shares make 100`);
+  }
+}
 console.log("election reference rows: ok");

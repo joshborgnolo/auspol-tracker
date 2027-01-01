@@ -41,7 +41,7 @@ export const polledSmall = (src) => {
 
 /* one election's row, for the table of one term: `close` is its year, `e` its Election row in the record, `src` the polls
    it sits with, which say what small parties get a figure of their own and whether Seats has any to show */
-function electionRow(close, e, src, [, , primaryHistory, turnout, tppHistory, stateResults, elections, seatsWon, winners]) {
+function electionRow(close, e, src, [, , primaryHistory, turnout, tppHistory, stateResults, elections, seatsWon, winners, places]) {
   const ph = primaryHistory?.fed, phAt = (k, year) => {
     const i = ph?.years?.indexOf(year);
     const v = i >= 0 ? ph[k]?.[i] : null;
@@ -71,6 +71,8 @@ function electionRow(close, e, src, [, , primaryHistory, turnout, tppHistory, st
     ...(() => { const t = turnout?.elections?.[String(close)]; return t ? { informal: t.informal ?? null, turnout: t.turnout ?? null } : {}; })(),
     votes: turnout?.votingPopulation?.[String(close)] ?? null,
     ...(l ? { ledger: l } : {}),
+    /* first preferences by seat type, for the row under Demographics > Place (data/place-results.json) */
+    ...(places?.elections?.[String(close)] ? { place: places.elections[String(close)] } : {}),
     url: /^https:\/\/results\.aec\.gov\.au\//.test(e.url || "") ? e.url : null,
     ...seatsRef((src.polls || []).filter((q) => q.firm !== "Election"), seatsWon?.(close)),
   };
@@ -83,7 +85,7 @@ const closingRow = (cycleSource, open, close) => {
 };
 
 /* each past term's closing election, keyed by the year the term opened.
-   args: cycleSource, cycles, primaryHistory, turnout, tppHistory, stateResults, elections, seatsWon, winners */
+   args: cycleSource, cycles, primaryHistory, turnout, tppHistory, stateResults, elections, seatsWon, winners, places */
 export function electionRefs(...args) {
   const [cycleSource, cycles] = args, terms = termYears(cycles), out = {};
   for (let i = 0; i < terms.length - 1; i++) {

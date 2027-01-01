@@ -423,7 +423,8 @@ menuThemeSwitch(document.getElementById("menu"));})();
         for (const [ab, n] of Object.entries(JSON.parse(fs.readFileSync(f, "utf8")).agg.AUS.seats)) { const k = groupOf(ab) === "ind" ? "oth" : groupOf(ab); by[k] = (by[k] || 0) + n; }
         return by;
       },
-      fs.existsSync(path.join(root, "data", "election-winners.json")) ? JSON.parse(fs.readFileSync(path.join(root, "data", "election-winners.json"), "utf8")) : null];
+      fs.existsSync(path.join(root, "data", "election-winners.json")) ? JSON.parse(fs.readFileSync(path.join(root, "data", "election-winners.json"), "utf8")) : null,
+      fs.existsSync(path.join(root, "data", "place-results.json")) ? JSON.parse(fs.readFileSync(path.join(root, "data", "place-results.json"), "utf8")) : null];
     PD.electionRefs = electionRefs(...refArgs);
     PD.openingRefs = openingRefs(PD.polls, PD.electionRefs, ...refArgs);   // and the one that opened each term, below its first poll
     PD.dirQ = directionQuestions();   // each direction house's question, for an opened poll
