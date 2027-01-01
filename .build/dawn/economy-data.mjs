@@ -24,6 +24,7 @@
    - People per home is the people added over a year over the homes completed (or approved) in the
      same year.
    - An average is over the calendar years on file, one reading each, and is the chart's dashed line.
+     Population growth's is over the years from 1946 alone (POP_AVG_FROM), and its line starts there.
 
    The opening screen is three figures, each beside what to judge it by; the tiles below it
    (econ-tiles.mjs) take the rest:
@@ -298,25 +299,30 @@ const people = (k) => (Math.abs(k) >= 1000 ? f1(k / 1000) + " million" : (Math.r
 /* ---------- the long-run heads ---------- */
 export const IN_LINE = 10;
 export const LONG_SINCE = 30;
-/* the mean of the calendar years before the latest reading */
-export function longAverage(series) {
+/* Population growth is set against the years from here, not from the first on file: before the war
+   it was mostly larger families (births less deaths added 1.7% a year, under 0.4% now), and the
+   postwar migration program starts here. The line, and any record, still go back to 1861 */
+export const POP_AVG_FROM = 1946;
+/* the mean of the calendar years before the latest reading, from the year `from` where one is given */
+export function longAverage(series, from = -Infinity) {
   const last = series.at(-1)[0];
-  const calendar = series.filter(([d]) => d.slice(5) === "12-31" && d < last);
+  const calendar = series.filter(([d]) => d.slice(5) === "12-31" && d < last && +d.slice(0, 4) >= from);
   return calendar.reduce((s, q) => s + q[1], 0) / calendar.length;
 }
-/* series: [[date, value]], oldest first, the latest last; subject a plural or singular phrase */
-export function longHead(subject, series, plural) {
+/* series: [[date, value]], oldest first, the latest last; subject a plural or singular phrase.
+   `from` starts the average alone: a record is a record of every year in the series */
+export function longHead(subject, series, plural, from = +series[0][0].slice(0, 4)) {
   const [date, v] = series.at(-1), before = series.slice(0, -1), first = +series[0][0].slice(0, 4);
   const is = plural ? " are " : " is ", its = plural ? "their" : "its";
-  const avg = longAverage(series), pct = Math.round(Math.abs(v / avg - 1) * 100);
-  const off = pct < IN_LINE ? "" : pct + "% " + (v > avg ? "above" : "below") + " " + its + " post-" + first + " average";
+  const avg = longAverage(series, from), pct = Math.round(Math.abs(v / avg - 1) * 100);
+  const off = pct < IN_LINE ? "" : pct + "% " + (v > avg ? "above" : "below") + " " + its + " post-" + from + " average";
   for (const [word, beats] of [["high", (q) => q >= v], ["low", (q) => q <= v]]) {
     const met = [...before].reverse().find(([, q]) => beats(q));
     if (!met) return subject + is + "at a record " + word + (off ? ", " + off : " for the years since " + first);
     const year = +met[0].slice(0, 4);
     if (+date.slice(0, 4) - year >= LONG_SINCE) return subject + is + "the " + word + "est since " + year;
   }
-  return subject + is + (off || "in line with " + its + " post-" + first + " average");
+  return subject + is + (off || "in line with " + its + " post-" + from + " average");
 }
 export const totalsHead = (now, then, year) => "Australia’s population is " + Math.round(now / then) + " times what it was in " + year;
 
@@ -417,10 +423,11 @@ export function populationData(population, history, outlook = null) {
     lanes, sums, outlookNote,
     outlookStops: lanes.filter((L) => L.derived).flatMap((L) => L.line.map((p) => p[0])),
     split: { x: r4(isoX(NOM_RULE.from)), s: "New migration count (+" + NOM_RULE.higher + "%)" },
-    avg: r4(longAverage(grown)),
-    head: longHead("Population growth", grown, false),
+    avg: r4(longAverage(grown, POP_AVG_FROM)),
+    avgFrom: POP_AVG_FROM,
+    head: longHead("Population growth", grown, false, POP_AVG_FROM),
     sumHead: totalsHead(end.pop, totals[0].pop, year0),
-    note: "Calendar years to 1981, then years to each quarter. Aboriginal and Torres Strait Islander people count from 1961. No totals for 1961 or 1971, when counting changed. "
+    note: "Calendar years to 1981, then years to each quarter. The average is of calendar years from " + POP_AVG_FROM + ". Aboriginal and Torres Strait Islander people count from 1961. No totals for 1961 or 1971, when counting changed. "
       + gapNote + " +" + NOM_RULE.higher + "%: new v old migration count, ABS average, late 2003 to September 2006. Earlier years aren’t adjusted." + outlookNote,
     sumNote: "Yearly to 1981, then quarterly. " + sumNote + " Aboriginal and Torres Strait Islander people count from 1961.",
   };

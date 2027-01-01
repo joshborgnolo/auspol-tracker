@@ -3061,6 +3061,15 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   eq(E.longHead("Population growth", yr2([5, 15, ...flat, 5, 15, 7]), false), "Population growth is 30% below its post-1950 average", "long: else the average");
   eq(E.longHead("Home completions", yr2([5, 15, ...flat, 5, 15, 10.5]), true), "Home completions are in line with their post-1950 average", "long: in line");
   eq(E.longAverage([["2000-12-31", 1], ["2001-03-31", 50], ["2001-12-31", 3], ["2002-03-31", 9]]), 2, "long: the average is of calendar years");
+  /* the average may start after the record does; the record is still the whole record */
+  eq(E.longAverage([["1999-12-31", 90], ["2000-12-31", 1], ["2001-12-31", 3], ["2002-03-31", 9]], 2000), 2, "long: an average from a year of its own");
+  eq(E.longHead("Population growth", yr2([30, 2, ...flat, 5, 15, 7]), false, 1952), "Population growth is 30% below its post-1952 average", "long: the average is named for the year it starts");
+  eq(E.longHead("Population growth", yr2([30, 2, ...flat, 31]), false, 1952), "Population growth is at a record high, 210% above its post-1952 average", "long: a record is of every year on file, before the average starts too");
+  eq(E.longHead("Population growth", yr2([30, 2, ...flat, 29]), false, 1952), "Population growth is the highest since 1950", "long: and so is the highest since");
+  eq(PO.avgFrom, 1946, "population: growth is set against the years from 1946");
+  const from46 = PO.lanes[0].dates.map((d, i) => [d, PO.lanes[0].line[i][1]]).filter(([d]) => d.endsWith("-12-31") && d >= "1946" && d < PO.lanes[0].dates.at(-1)).map((q) => q[1]);
+  near(PO.avg, from46.reduce((s, v) => s + v, 0) / from46.length, 0.0002, "population: the dashed line is the mean of the calendar years from 1946");
+  ok(!/post-1861/.test(PO.head) && PO.note.includes("calendar years from 1946"), "population: the head and the note name the same average");
   eq(E.totalsHead(27.9, 1.15, 1860), "Australia’s population is 24 times what it was in 1860", "long: the totals");
   ok(EC.housing.person.every((l) => l.line.length > 190 && l.dates[0].slice(0, 4) <= "1956"), "housing: per person runs from the first homes");
   ok(EC.housing.person.length === 2 && EC.housing.counts.length === 3, "housing: the homes views hold the homes alone");

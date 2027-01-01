@@ -279,7 +279,7 @@
 <section class="sec" id="population" data-sec="economy" aria-labelledby="population-h">
   <i class="snap" aria-hidden="true"></i>
   <div class="wrap votes ecp">
-    <header class="hd"><h2 id="population-h">{{populationHead}}</h2><p class="dek" id="population-dek">% growth over a year and from each source; dashed are the average and migration outlook</p></header>
+    <header class="hd"><h2 id="population-h">{{populationHead}}</h2><p class="dek" id="population-dek">% growth over a year and from each source; dashed are the post-1946 average and migration outlook</p></header>
     <div class="ctl"><div class="win" data-win aria-label="Time window" role="group"></div>
       <div class="opts"><div class="seg" role="radiogroup" aria-label="Measure" id="pop-view"><button type="button" role="radio" data-v="change" aria-checked="true">Growth</button><button type="button" role="radio" data-v="sums" aria-checked="false">Totals</button></div></div></div>
     <div class="ec-reads tri" id="population-reads"></div>
@@ -499,7 +499,8 @@ function ecScene(spec,narrow){
   if(spec.neutral!=null){seen.push(spec.neutral);S.refs.push({y:spec.neutral,up:'▲ Optimists lead',dn:'▼ Pessimists lead'})}
   if(S.band&&S.band.length)seen.push(...S.band.flatMap(r=>[r.lo,r.hi]));
   let lo=Math.min(...seen),hi=Math.max(...seen);
-  if(spec.avg!=null){S.refs.push({y:spec.avg});seen.push(spec.avg);lo=Math.min(lo,spec.avg);hi=Math.max(hi,spec.avg)}
+  /* an average of part of the record is drawn over that part alone, and left out of a window before it */
+  if(spec.avg!=null&&!(spec.avgFrom>=x1)){S.refs.push({y:spec.avg,from:spec.avgFrom});seen.push(spec.avg);lo=Math.min(lo,spec.avg);hi=Math.max(hi,spec.avg)}
   if(spec.zero){lo=Math.min(lo,0);hi=Math.max(hi,0)}
   if(spec.unit==='pct'&&lo>=0&&spec.fromZero)lo=0;
   const st=spec.unit==='gini'?niceStep(hi-lo,[.01,.02,.05,.1]):niceStep(hi-lo,[.5,1,2,5,10,20,25,50,100,200,500,1000,2000,5000,10000,20000,50000],spec.few&&narrow?(long?5:3):6);
@@ -617,7 +618,7 @@ const rebased=()=>{const at=priceBase();return PRICES_ABROAD.map(L=>{const i=L.d
 const priceLit=all=>[...HPLIT.keys()].map(id=>all.find(L=>L.id===id)).filter(Boolean).map(L=>({...L,color:'var(--cy'+HPLIT.get(L.id)+')',w:L.id==='au'?3.2:2,pick:L.id!=='au'}));
 const priceLanes=()=>PRICE_V==='countries'?priceLit(rebased()):DATA.prices[PRICE_V];
 const homeUnit=()=>standingOn()?(HOME_V==='person'?'whole':'two'):HOME_VIEWS[HOME_V][1],homeLanes=()=>HOME_V==='compare'?litLanes():standingOn()?standingView().lanes:homeKey()==='stock'?DATA.housing.stock.lanes:DATA.housing[HOME_V];
-const POP_DEK={change:'% growth over a year and from each source; dashed are the average and migration outlook',sums:'Millions of people, and what each source has added since 1860'};
+const POP_DEK={change:'% growth over a year and from each source; dashed are the post-1946 average and migration outlook',sums:'Millions of people, and what each source has added since 1860'};
 const popUnit=()=>POP==='change'?'pct':'people',popLanes=()=>DATA.population[POP==='change'?'lanes':'sums'];
 const liveM=()=>{if(SPLIT==='sectors'&&DATA.livingSplit[LIVE])return DATA.livingSplit[LIVE][LV];if(LV==='ten'&&DATA.livingTen[LIVE])return DATA.livingTen[LIVE];return LV==='actual'&&DATA.livingActual[LIVE]?DATA.livingActual[LIVE]:DATA.living.find(m=>m.id===LIVE)};
 let JOBS_V='unemployment';
@@ -636,7 +637,7 @@ const specs={
   "bulk-billing":()=>({ev:'bulkBilling',lanes:DATA.bulkBilling.lanes,unit:'pct',dots:'prints',ends:'values'}),
   jobs:()=>({ev:'jobs',lanes:jobsView().lanes,unit:'pct',fromZero:false,zero:JOBS_V==='growth',dots:'prints',ends:'values'}),
   businesses:()=>({ev:'businesses',lanes:DATA.business.lanes,unit:'idx',neutral:100,band:BANDS.businesses?DATA.business.band:null,dots:'conf'}),
-  population:()=>POP==='change'?{ev:'population',lanes:popLanes(),unit:'pct',yearly:true,few:true,avg:DATA.population.avg,dots:'prints',ends:'values',split:DATA.population.split,extraStops:DATA.population.outlookStops}
+  population:()=>POP==='change'?{ev:'population',lanes:popLanes(),unit:'pct',yearly:true,few:true,avg:DATA.population.avg,avgFrom:DATA.population.avgFrom,dots:'prints',ends:'values',split:DATA.population.split,extraStops:DATA.population.outlookStops}
     :{ev:'population',lanes:popLanes(),unit:'people',zero:true,fromZero:true,dots:'prints',ends:'values'},
   housing:()=>standingOn()?{ev:'standing',lanes:homeLanes(),unit:homeUnit(),few:true,dots:'prints',ends:'values',split:standingView().split}:homeKey()==='stock'?{ev:'stock',lanes:homeLanes(),unit:'pct',zero:true,fromZero:true,few:true,census:true,split:DATA.housing.stock.split,dots:'prints',ends:'values',allEnds:true}:({ev:homeKey()==='compareDone'?'compareDone':HOME_VIEWS[HOME_V][2],lanes:homeLanes(),unit:homeUnit(),yearly:true,few:true,fromZero:true,zero:HOME_V!=='ratio'&&HOME_V!=='person',avg:DATA.housing.avg[HOME_V],dots:'prints',ends:'values',...(HOME_V==='compare'?{grey:greyLanes(),allEnds:true}:{})}),
 };
