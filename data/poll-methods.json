@@ -132,6 +132,18 @@
   }
  },
  "waves": {
+  "https://d3nnbamw3dez3b.cloudfront.net/documents/ClimateCouncil_EPBC_Polling_Council_Methodology_Statement_Nov25.pdf": {
+   "mode": "Online",
+   "sampling": "Quota sample from an online panel",
+   "weighting": "Bayesian post-stratification (MRP)",
+   "tier": "stated"
+  },
+  "https://d3nnbamw3dez3b.cloudfront.net/documents/BluePrintInstitute_Jul25poll_051125_methodology_statement_mrp.pdf": {
+   "mode": "Online",
+   "sampling": "Quota sample from an online panel",
+   "weighting": "Bayesian post-stratification (MRP)",
+   "tier": "stated"
+  },
   "https://6b72024e-077a-44e2-88f5-dc1a0ed81099.usrfiles.com/ugd/b86980_22dddd0076194654a4d06ad4b283e3c8.pdf": {
    "mode": "Online",
    "sampling": "Quota sample from an online panel",
