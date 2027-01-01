@@ -879,8 +879,10 @@ const REACH=(grp=typeof GRP!=="undefined"?GRP:'')=>{
   return {lo:(grp?groupFrom(grp):null)??lo,hi:NOWX+.02};
 };
 const SPANS=[{id:'6',label:'6 mo',years:.5},{id:'term',label:'Term'},{id:'10',label:'10 yrs',years:10},{id:'all',label:'All'}];
+/* a bar with data-since="1946" offers everything from that year beside everything on record */
+const barSpans=el=>el.dataset.since?[...SPANS.slice(0,-1),{id:'since',label:'Since '+el.dataset.since,from:+el.dataset.since},SPANS.at(-1)]:SPANS;
 let WIN={kind:'term',year:CUR.year};
-const winRange=(w,grp)=>{const {lo,hi}=REACH(grp);if(w.kind==='term'){const t=TERMS.find(x=>x.year===w.year)||CUR;return [t.a,t.b!=null?t.b:hi]}if(w.kind==='all')return [lo,hi];return [w.a,w.b]};
+const winRange=(w,grp)=>{const {lo,hi}=REACH(grp);if(w.kind==='term'){const t=TERMS.find(x=>x.year===w.year)||CUR;return [t.a,t.b!=null?t.b:hi]}if(w.kind==='all')return [Math.max(lo,w.from??lo),hi];return [w.a,w.b]};
 const inCur=(w,grp)=>winRange(w,grp)[0]>=CUR.a-1e-6;
 function winStep(w,dir){
   const {lo,hi}=REACH();
@@ -889,9 +891,10 @@ function winStep(w,dir){
   const wid=w.b-w.a,a=Math.max(lo,Math.min(hi-wid,w.a+dir*wid));
   return Math.abs(a-w.a)<1e-6?null:{kind:'span',years:w.years,a,b:a+wid};
 }
-function winZoom(w,id){
+function winZoom(w,id,from){
   const {lo,hi}=REACH(),[a0,b0]=winRange(w),atNow=b0>=hi-1/24;
   if(id==='all')return {kind:'all'};
+  if(id==='since')return {kind:'all',from};
   if(id==='term'){if(w.kind==='term')return w;const c=Math.min((a0+b0)/2,hi);const t=atNow?CUR:TERMS.find(x=>c>=x.a&&c<(x.b!=null?x.b:Infinity))||CUR;return {kind:'term',year:t.year}}
   const yrs=SPANS.find(s=>s.id===id).years,wid=Math.min(yrs,hi-lo);
   let a=atNow?hi-wid:(a0+Math.min(b0,hi))/2-wid/2;a=Math.max(lo,Math.min(hi-wid,a));
@@ -903,6 +906,7 @@ function winWords(w,grp){
     const pms=t.pm.split(' → '),names=pms.join(', then '),sameParty=pms.every(n=>PM_ALP.has(n)===PM_ALP.has(pms[0]));
     const nh=sameParty?`<b class="pm" style="color:var(--${PM_ALP.has(pms[0])?'alp':'lnp'})">${esc(names)}</b>`:pms.map(pmName).join(', then '),tail=t.current?', since '+s(t.e):', '+monthSpan(s(t.e),xMonth(t.b));
     return {head:t.current?'This term':'The '+t.year+' term',sub:names+tail,subHtml:nh+esc(tail)}}
+  if(w.from)return {head:'Since '+w.from,sub:''};
   if(w.kind==='all')return {head:'Every year on record',sub:xMonth(a)+' to now'};
   if(nowEnd)return {head:'The last '+(w.years<1?Math.round(w.years*12)+' months':w.years+' years'),sub:xMonth(a)+' to now'};
   return {head:xMonth(a)+' to '+xMonth(b),sub:''};
@@ -910,14 +914,14 @@ function winWords(w,grp){
 /* a term's prime ministers, in their own party's colour, so the caption says who governed */
 const PM_ALP=new Set(['Scullin','Curtin','Forde','Chifley','Whitlam','Hawke','Keating','Rudd','Gillard','Albanese']);
 const pmName=n=>`<b class="pm" style="color:var(--${PM_ALP.has(n)?'alp':'lnp'})">${esc(n)}</b>`;
-const winActive=w=>w.kind==='term'?'term':w.kind==='all'?'all':(SPANS.find(s=>s.years&&Math.abs(s.years-w.years)<1e-6)||{}).id;
+const winActive=w=>w.kind==='term'?'term':w.kind==='all'?(w.from?'since':'all'):(SPANS.find(s=>s.years&&Math.abs(s.years-w.years)<1e-6)||{}).id;
 const winBars=$$('[data-win]');
 const chev=d=>`<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 winBars.forEach(el=>{
-  el.innerHTML=`<button type="button" class="step" data-d="-1">${chev('M10 3.5L5.5 8L10 12.5')}</button><button type="button" class="step" data-d="1">${chev('M6 3.5L10.5 8L6 12.5')}</button><div class="seg" role="radiogroup" aria-label="Window length">${SPANS.map(s=>`<button type="button" role="radio" data-w="${s.id}">${s.label}</button>`).join('')}</div>`;
+  el.innerHTML=`<button type="button" class="step" data-d="-1">${chev('M10 3.5L5.5 8L10 12.5')}</button><button type="button" class="step" data-d="1">${chev('M6 3.5L10.5 8L6 12.5')}</button><div class="seg" role="radiogroup" aria-label="Window length">${barSpans(el).map(s=>`<button type="button" role="radio" data-w="${s.id}"${s.from?` data-from="${s.from}"`:''}>${s.label}</button>`).join('')}</div>`;
   el.addEventListener('click',e=>{
     const b=e.target.closest('button');if(!b||b.disabled)return;
-    const nw=b.dataset.d?winStep(WIN,+b.dataset.d):winZoom(WIN,b.dataset.w);
+    const nw=b.dataset.d?winStep(WIN,+b.dataset.d):winZoom(WIN,b.dataset.w,+b.dataset.from);
     if(!nw)return;
     setWin(nw);
   });

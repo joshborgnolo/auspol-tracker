@@ -621,6 +621,8 @@ svg .gv{font-size:11.5px;font-weight:500;stroke-width:3px}
 .ecp .ctl .opts{margin-top:0}
 #living-view[hidden],#living-view button[hidden],#living-split[hidden]{display:none}
 @media (min-width:900px){.ecp .ctl{margin-top:16px}.ecp .fig{margin-top:8px}}
+/* "Since 1946" is the longest window label: on the narrowest phones its bar still shares a row with the arrows */
+@media(max-width:374px){[data-since] .seg button{padding:0 9.5px}}
 #tax [data-win],#tax .ctl>button,#spend [data-win],#spend .ctl>button,#debt [data-win],#debt .ctl>button{display:none}
 .ecp>.ec-reads{order:1}
 .ecp>.keys{order:2}
@@ -828,7 +830,7 @@ svg .gv{font-size:11.5px;font-weight:500;stroke-width:3px}
   <i class="snap" aria-hidden="true"></i>
   <div class="wrap votes ecp">
     <header class="hd"><h2 id="population-h">Population growth is 13% below its post-1946 average</h2><p class="dek" id="population-dek">% growth over a year and from each source; dashed are the post-1946 average and migration outlook</p></header>
-    <div class="ctl"><div class="win" data-win aria-label="Time window" role="group"></div>
+    <div class="ctl"><div class="win" data-win data-since="1946" aria-label="Time window" role="group"></div>
       <div class="opts"><div class="seg" role="radiogroup" aria-label="Measure" id="pop-view"><button type="button" role="radio" data-v="change" aria-checked="true">Growth</button><button type="button" role="radio" data-v="sums" aria-checked="false">Totals</button></div></div></div>
     <div class="ec-reads tri" id="population-reads"></div>
     <div class="fig" id="population-fig"><div class="tip" aria-live="polite"></div><svg id="population-svg" tabindex="0" aria-label="Line chart of population growth and its observed sources, with the ABS leading migration indicator and Treasury Budget migration forecasts. Use the left and right arrow keys to read values."></svg></div>
@@ -1452,8 +1454,10 @@ const REACH=(grp=typeof GRP!=="undefined"?GRP:'')=>{
   return {lo:(grp?groupFrom(grp):null)??lo,hi:NOWX+.02};
 };
 const SPANS=[{id:'6',label:'6 mo',years:.5},{id:'term',label:'Term'},{id:'10',label:'10 yrs',years:10},{id:'all',label:'All'}];
+/* a bar with data-since="1946" offers everything from that year beside everything on record */
+const barSpans=el=>el.dataset.since?[...SPANS.slice(0,-1),{id:'since',label:'Since '+el.dataset.since,from:+el.dataset.since},SPANS.at(-1)]:SPANS;
 let WIN={kind:'term',year:CUR.year};
-const winRange=(w,grp)=>{const {lo,hi}=REACH(grp);if(w.kind==='term'){const t=TERMS.find(x=>x.year===w.year)||CUR;return [t.a,t.b!=null?t.b:hi]}if(w.kind==='all')return [lo,hi];return [w.a,w.b]};
+const winRange=(w,grp)=>{const {lo,hi}=REACH(grp);if(w.kind==='term'){const t=TERMS.find(x=>x.year===w.year)||CUR;return [t.a,t.b!=null?t.b:hi]}if(w.kind==='all')return [Math.max(lo,w.from??lo),hi];return [w.a,w.b]};
 const inCur=(w,grp)=>winRange(w,grp)[0]>=CUR.a-1e-6;
 function winStep(w,dir){
   const {lo,hi}=REACH();
@@ -1462,9 +1466,10 @@ function winStep(w,dir){
   const wid=w.b-w.a,a=Math.max(lo,Math.min(hi-wid,w.a+dir*wid));
   return Math.abs(a-w.a)<1e-6?null:{kind:'span',years:w.years,a,b:a+wid};
 }
-function winZoom(w,id){
+function winZoom(w,id,from){
   const {lo,hi}=REACH(),[a0,b0]=winRange(w),atNow=b0>=hi-1/24;
   if(id==='all')return {kind:'all'};
+  if(id==='since')return {kind:'all',from};
   if(id==='term'){if(w.kind==='term')return w;const c=Math.min((a0+b0)/2,hi);const t=atNow?CUR:TERMS.find(x=>c>=x.a&&c<(x.b!=null?x.b:Infinity))||CUR;return {kind:'term',year:t.year}}
   const yrs=SPANS.find(s=>s.id===id).years,wid=Math.min(yrs,hi-lo);
   let a=atNow?hi-wid:(a0+Math.min(b0,hi))/2-wid/2;a=Math.max(lo,Math.min(hi-wid,a));
@@ -1476,6 +1481,7 @@ function winWords(w,grp){
     const pms=t.pm.split(' → '),names=pms.join(', then '),sameParty=pms.every(n=>PM_ALP.has(n)===PM_ALP.has(pms[0]));
     const nh=sameParty?`<b class="pm" style="color:var(--${PM_ALP.has(pms[0])?'alp':'lnp'})">${esc(names)}</b>`:pms.map(pmName).join(', then '),tail=t.current?', since '+s(t.e):', '+monthSpan(s(t.e),xMonth(t.b));
     return {head:t.current?'This term':'The '+t.year+' term',sub:names+tail,subHtml:nh+esc(tail)}}
+  if(w.from)return {head:'Since '+w.from,sub:''};
   if(w.kind==='all')return {head:'Every year on record',sub:xMonth(a)+' to now'};
   if(nowEnd)return {head:'The last '+(w.years<1?Math.round(w.years*12)+' months':w.years+' years'),sub:xMonth(a)+' to now'};
   return {head:xMonth(a)+' to '+xMonth(b),sub:''};
@@ -1483,14 +1489,14 @@ function winWords(w,grp){
 /* a term's prime ministers, in their own party's colour, so the caption says who governed */
 const PM_ALP=new Set(['Scullin','Curtin','Forde','Chifley','Whitlam','Hawke','Keating','Rudd','Gillard','Albanese']);
 const pmName=n=>`<b class="pm" style="color:var(--${PM_ALP.has(n)?'alp':'lnp'})">${esc(n)}</b>`;
-const winActive=w=>w.kind==='term'?'term':w.kind==='all'?'all':(SPANS.find(s=>s.years&&Math.abs(s.years-w.years)<1e-6)||{}).id;
+const winActive=w=>w.kind==='term'?'term':w.kind==='all'?(w.from?'since':'all'):(SPANS.find(s=>s.years&&Math.abs(s.years-w.years)<1e-6)||{}).id;
 const winBars=$$('[data-win]');
 const chev=d=>`<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 winBars.forEach(el=>{
-  el.innerHTML=`<button type="button" class="step" data-d="-1">${chev('M10 3.5L5.5 8L10 12.5')}</button><button type="button" class="step" data-d="1">${chev('M6 3.5L10.5 8L6 12.5')}</button><div class="seg" role="radiogroup" aria-label="Window length">${SPANS.map(s=>`<button type="button" role="radio" data-w="${s.id}">${s.label}</button>`).join('')}</div>`;
+  el.innerHTML=`<button type="button" class="step" data-d="-1">${chev('M10 3.5L5.5 8L10 12.5')}</button><button type="button" class="step" data-d="1">${chev('M6 3.5L10.5 8L6 12.5')}</button><div class="seg" role="radiogroup" aria-label="Window length">${barSpans(el).map(s=>`<button type="button" role="radio" data-w="${s.id}"${s.from?` data-from="${s.from}"`:''}>${s.label}</button>`).join('')}</div>`;
   el.addEventListener('click',e=>{
     const b=e.target.closest('button');if(!b||b.disabled)return;
-    const nw=b.dataset.d?winStep(WIN,+b.dataset.d):winZoom(WIN,b.dataset.w);
+    const nw=b.dataset.d?winStep(WIN,+b.dataset.d):winZoom(WIN,b.dataset.w,+b.dataset.from);
     if(!nw)return;
     setWin(nw);
   });
@@ -2133,7 +2139,7 @@ const rebased=()=>{const at=priceBase();return PRICES_ABROAD.map(L=>{const i=L.d
 const priceLit=all=>[...HPLIT.keys()].map(id=>all.find(L=>L.id===id)).filter(Boolean).map(L=>({...L,color:'var(--cy'+HPLIT.get(L.id)+')',w:L.id==='au'?3.2:2,pick:L.id!=='au'}));
 const priceLanes=()=>PRICE_V==='countries'?priceLit(rebased()):DATA.prices[PRICE_V];
 const homeUnit=()=>standingOn()?(HOME_V==='person'?'whole':'two'):HOME_VIEWS[HOME_V][1],homeLanes=()=>HOME_V==='compare'?litLanes():standingOn()?standingView().lanes:homeKey()==='stock'?DATA.housing.stock.lanes:DATA.housing[HOME_V];
-const POP_DEK={change:'% growth over a year and from each source; dashed are the post-1946 average and migration outlook',sums:'Millions of people, and what each source has added since 1860'};
+const POP_DEK={change:'% growth over a year and from each source; dashed are the post-'+DATA.population.avgFrom+' average and migration outlook',sums:'Millions of people, and what each source has added since 1860'};
 const popUnit=()=>POP==='change'?'pct':'people',popLanes=()=>DATA.population[POP==='change'?'lanes':'sums'];
 const liveM=()=>{if(SPLIT==='sectors'&&DATA.livingSplit[LIVE])return DATA.livingSplit[LIVE][LV];if(LV==='ten'&&DATA.livingTen[LIVE])return DATA.livingTen[LIVE];return LV==='actual'&&DATA.livingActual[LIVE]?DATA.livingActual[LIVE]:DATA.living.find(m=>m.id===LIVE)};
 let JOBS_V='unemployment';
@@ -2329,6 +2335,25 @@ $$('.ecp .src:not(.caption-short)').forEach(src=>{
   document.addEventListener('pointerdown',e=>{if(src.classList.contains('open')&&!src.contains(e.target)&&e.target!==b)set(false)});
 });
 const CH={};
+/* six months is offered only where they hold at least FEW_MIN figures of one line, each of them measured:
+   a quarterly series has two at most, and the rest of the picture would be joins and forecasts.
+   measured(id,w): the most any line of the chart's present view has in a window. A forecast (fc), what is
+   worked out from one (derived), a projection (from projX) and a census don't count */
+const FEW_MIN=3;
+const measured=(id,w)=>{const [a,b]=winRange(w);return Math.max(0,...specs[id]().lanes.filter(L=>L.fc==null&&!L.derived&&!L.census)
+  .map(L=>(L.dots||L.line).filter(p=>p[0]>=a-1e-6&&p[0]<=b+1e-6&&(L.projX==null||p[0]<L.projX)).length))};
+const isSix=w=>w.kind==='span'&&w.years===.5,sixNow=()=>({kind:'span',years:.5,a:NOWX+.02-.5,b:NOWX+.02});
+/* the bar after the shared code has painted it: no button for a view whose latest six months are too thin;
+   and where the button stays, no way from the reader's place to an earlier stretch that is */
+const fitSix=(id,bar)=>{const six=$('[data-w="6"]',bar),thin=w=>w&&isSix(w)&&measured(id,w)<FEW_MIN;
+  six.hidden=thin(sixNow());if(six.hidden)return;
+  if(!isSix(WIN)&&thin(winZoom(WIN,'6')))six.disabled=true;
+  $$('.step',bar).forEach(s=>{if(thin(winStep(WIN,+s.dataset.d)))s.disabled=true})};
+/* a view picked while six months are shown, and too thin for them, opens on the term around them; the six
+   months come back with the next view that has them, unless the reader has moved the window since */
+const keepSix=id=>{const c=CH[id];c.use();
+  if(isSix(c.win)){if(measured(id,c.win)<FEW_MIN){const six=c.win;c.win=winZoom(six,'term');c.six={six,at:c.win}}}
+  else if(c.six){if(c.win!==c.six.at)c.six=null;else if(measured(id,c.six.six)>=FEW_MIN){c.win=c.six.six;c.six=null}}};
 /* this term for confidence, set beside past terms; ten years for the official series, whose quarters
    leave a term only a handful of points */
 /* population from its first quarter: the long run is its story */
@@ -2337,13 +2362,13 @@ const START={consumers:'term',businesses:'term',inflation:10,living:10,"bulk-bil
   /* the countries' lines start where the window does, so its reach is Australia's own */
   const lo=()=>id==='prices'&&PRICE_V==='countries'?Math.floor(DATA.prices.real[0].line[0][0]):Math.floor(Math.min(...specs[id]().lanes.filter(l=>!l.census).map(l=>l.line[0][0])));
   const c={};
-  const w=windowedChart({section:$('#'+id),lo,src:()=>{if(c.w)notes[id](c.w)},make:use=>chart({fig:$('#'+id+'-fig'),svg:$('#'+id+'-svg'),scene:n=>ecScene(specs[id](),n),use,pick:id==='housing'?k=>toggleCountry(k):id==='prices'?k=>togglePrice(k):id==='tax'?k=>toggleTax(k):id==='debt'?k=>toggleDebt(k):id==='spend'?k=>toggleSpend(k):undefined,
+  const w=windowedChart({section:$('#'+id),lo,src:()=>{if(c.w)notes[id](c.w)},painted:bar=>fitSix(id,bar),make:use=>chart({fig:$('#'+id+'-fig'),svg:$('#'+id+'-svg'),scene:n=>ecScene(specs[id](),n),use,pick:id==='housing'?k=>toggleCountry(k):id==='prices'?k=>togglePrice(k):id==='tax'?k=>toggleTax(k):id==='debt'?k=>toggleDebt(k):id==='spend'?k=>toggleSpend(k):undefined,
     words:id==='housing'?()=>homeKey()==='stock'?{head:'Every census here',sub:'2001 to 2021'}:winWords(WIN):id==='debt'||id==='spend'||id==='tax'?()=>{const L=specs[id]().lanes;if(L.every(l=>l.fy))return {head:'Every year on file',sub:yrOf(L[0],L[0].dates[0])+' to '+yrOf(L[0],L[0].dates.at(-1))};return {head:'Every year on file',sub:Math.floor(Math.min(...L.map(l=>l.line[0][0])))+' to '+Math.floor(Math.max(...L.map(l=>l.line.at(-1)[0])))}}:undefined})});
   c.w=w;CH[id]=w;
   if(START[id]!=='term'){w.use();w.win=START[id]==='all'?{kind:'all'}:{kind:'span',years:START[id],a:NOWX+.02-START[id],b:NOWX+.02};paintWindow(w)}
   notes[id](w);paintExtra(id);
 });
-const redraw=id=>{paintWindow(CH[id]);notes[id](CH[id]);paintExtra(id);CH[id].chart.clear();CH[id].chart.draw()};
+const redraw=id=>{keepSix(id);paintWindow(CH[id]);notes[id](CH[id]);paintExtra(id);CH[id].chart.clear();CH[id].chart.draw()};
 function togglePrice(id){if(id==='au'||PRICE_V!=='countries')return;if(HPLIT.has(id))HPLIT.delete(id);else{if(HPLIT.size>=COLOURS)return;HPLIT.set(id,[0,2,3,4,5,6,7].find(i=>![...HPLIT.values()].includes(i)))}redraw('prices')}
 $('#prices-reads').addEventListener('click',e=>{const b=e.target.closest('.cy-chip');if(b&&!b.disabled)togglePrice(b.dataset.c)});
 $('#prices-reads').addEventListener('change',e=>{if(e.target.value)togglePrice(e.target.value)});
