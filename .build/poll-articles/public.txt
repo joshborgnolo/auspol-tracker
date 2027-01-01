@@ -1864,3 +1864,4 @@ Gallup_Sun-Herald_1954-11-14_page-12.pdf  # beside its own address: the publishe
 Gallup_Sun-Herald_1955-01-16_page-19.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
 Gallup_Sun-Herald_1955-03-20_page-25.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
 Gallup_Sun-Herald_1958-08-31_page-13.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
+Gallup_Sun-Herald_1962-07-08_page-16.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026

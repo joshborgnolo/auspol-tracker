@@ -9,6 +9,7 @@ import { writeAtomic } from "../atomic-write.mjs";
 
 const apply = process.argv.includes("--apply"), ART = ".build/poll-articles";
 const PAGES = [
+  {"file": "Gallup_Sun-Herald_1962-07-08_page-16.pdf", "dir": "Morgan Gallup articles", "saved": "July_8,_1962_(Page_16_of_93).pdf", "id": "2525189910", "paper": "The Sun-Herald", "on": "8 July 1962", "page": 16, "firm": "Morgan", "dates": ["1962-06-15"]},
   {"file": "Gallup_Sun-Herald_1954-11-14_page-12.pdf", "dir": "Morgan Gallup articles", "saved": "November_14,_1954_(Page_12_of_.pdf", "id": "2525049034", "paper": "The Sun-Herald", "on": "14 November 1954", "page": 12, "firm": "Morgan", "dates": ["1954-10-15"]},
   {"file": "Gallup_Sun-Herald_1955-01-16_page-19.pdf", "dir": "Morgan Gallup articles", "saved": "January_16,_1955_(Page_19_of_6.pdf", "id": "2525123284", "paper": "The Sun-Herald", "on": "16 January 1955", "page": 19, "firm": "Morgan", "dates": ["1954-12-15"]},
   {"file": "Gallup_Sun-Herald_1955-03-20_page-25.pdf", "dir": "Morgan Gallup articles", "saved": "March_20,_1955_(Page_25_of_79).pdf", "id": "2524952244", "paper": "The Sun-Herald", "on": "20 March 1955", "page": 25, "firm": "Morgan", "dates": ["1955-02-15"]},
