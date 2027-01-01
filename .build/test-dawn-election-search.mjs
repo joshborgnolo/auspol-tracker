@@ -42,16 +42,16 @@ try {
 
   await page.select("#cycle", "2010");
   await search("election result");
-  await page.waitForFunction(() => document.querySelectorAll("tr.ref-row").length === 1);
+  await page.waitForFunction(() => document.querySelectorAll("tr.ref-row").length === 2);
   assert.equal(await page.$eval("#cycle", (el) => el.value), "2010", "a term-scoped count search keeps the selected term");
-  assert.equal(await page.$eval("tr.ref-row", (row) => row.dataset.election), "2010", "a term-scoped count search returns that term's count");
-  console.log("PASS: election result within one term returns only that term's count");
+  assert.equal(await page.$$eval("tr.ref-row", (rows) => rows.map((row) => row.dataset.election).join()), "2010,2007", "a term-scoped count search returns the counts at that term's ends");
+  console.log("PASS: election result within one term returns only that term's counts");
 
   await page.select("#cycle", "current");
   await search("Newspoll");
   await page.waitForFunction(() => document.querySelectorAll("tr.poll").length > 0 && !document.querySelector("#list").hasAttribute("aria-busy"));
   assert.equal(await page.$eval("#cycle", (el) => el.value), "current", "an ordinary pollster search does not change election scope");
-  assert.equal(await page.$$eval("tr.ref-row", (rows) => rows.length), 0, "an ordinary pollster search does not invent an election count");
+  assert.equal(await page.$$eval("tr.ref-row", (rows) => rows.map((row) => row.dataset.election).join()), "2022", "an ordinary pollster search leaves the last election below its polls, and adds no other");
   assert.deepEqual(errors, [], "the page has no script errors");
   console.log("PASS: ordinary poll searches retain their existing scope");
 } finally {

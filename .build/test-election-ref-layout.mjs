@@ -1,4 +1,4 @@
-/* the election reference row in the browser: on a past term it heads the Primary and 2PP lists, its
+/* the election reference row in the browser (the one that opened the term has test-dawn-previous-election.mjs): on a past term it heads the Primary and 2PP lists, its
    figures sit in the polls' columns on a laptop and a phone, a tap opens the state and Senate tables, an old election's included, and the current term has none */
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -27,7 +27,7 @@ try {
     page.on("pageerror", (e) => errors.push(String(e)));
     await page.setViewport({ width, height });
     await page.goto(`http://127.0.0.1:${server.address().port}/polls/`, { waitUntil: "networkidle0", timeout: 90000 });
-    assert.equal(await page.$(".ref-ledger"), null, `${width}px: the current term has no election row`);
+    assert.equal(await page.$(".ref-ledger:not(.opens)"), null, `${width}px: the current term has no result of its own`);
     await page.select("#cycle", "2022");
     await page.waitForFunction(() => document.querySelector("#list > .ref-ledger") && !document.querySelector("#list").textContent.includes("Loading historical"));
     const ref = await page.evaluate(() => JSON.parse(document.querySelector("#polls-data").textContent).electionRefs["2022"]);
@@ -39,7 +39,7 @@ try {
     /* Primary: each figure in its party's column, as the first poll below it */
     const cols = await page.evaluate(() => {
       const centre = (el) => { const r = el.getBoundingClientRect(); return (r.left + r.right) / 2; };
-      const refCells = [...document.querySelectorAll(".ref-row > td.value")], poll = document.querySelector("#list table:not(.ref-ledger) tr.poll");
+      const refCells = [...document.querySelector(".ref-row").querySelectorAll(":scope > td.value")], poll = document.querySelector("#list table:not(.ref-ledger) tr.poll");
       const pollCells = [...poll.querySelectorAll(":scope > td.value")];
       return { n: refCells.length, m: pollCells.length, off: refCells.map((c, i) => Math.abs(centre(c) - centre(pollCells[i]))),
         text: refCells.map((c) => c.textContent.trim()), party: refCells.map((c) => c.dataset.party) };
@@ -74,7 +74,7 @@ try {
     /* 2PP: the result's pair, no lean */
     await page.$eval("#tabs button[data-f=twopp]", (b) => b.click());
     await page.waitForFunction(() => document.body.dataset.f === "twopp" && document.querySelector(".ref-ledger"));
-    const tp = await page.$$eval(".ref-row > td.value", (cs) => cs.map((c) => c.textContent.replace(/\s+/g, "")));
+    const tp = await page.$$eval(".ref-ledger:not(.opens) .ref-row > td.value", (cs) => cs.map((c) => c.textContent.replace(/\s+/g, "")));
     assert.equal(tp[0], `${ref.tpp.toFixed(1)}–${(100 - ref.tpp).toFixed(1)}`, `${width}px 2PP: the result's pair`);
     assert.ok(tp.slice(1).every((t) => t === ""), `${width}px 2PP: no lean on the result`);
     /* Leaders: none */
@@ -149,7 +149,8 @@ try {
         const t = await page.evaluate(() => {
           const words = (root, s) => [...root.querySelectorAll(s)].map((el) => el.textContent.trim()), ref = document.querySelector(".ref-ledger"), opened = ref.querySelector("#d-ref table");
           return { year: ref.querySelector(".month-title span").textContent.slice(0, 4), heads: words(ref, ".headings .measure-head abbr"), values: words(ref, ".ref-row > td.value"),
-            polled: [...new Set([...document.querySelectorAll("#list table:not(.ref-ledger)")].flatMap((el) => words(el, ".headings .measure-head abbr")))],
+            /* the election study is in the count's own table, so its parties are read off its row */
+            polled: [...new Set([...[...document.querySelectorAll("#list table:not(.ref-ledger)")].flatMap((el) => words(el, ".headings .measure-head abbr")), ...[...ref.querySelectorAll("tr.poll > td[data-party]")].filter((td) => td.querySelector(".number")).map((td) => td.dataset.party)])],
             opened: Object.fromEntries(words(opened, "thead th").map((h, i) => [h, opened.tBodies[0].rows[0].cells[i].textContent])) };
         });
         assert.deepEqual([...t.heads].sort(), t.polled.sort(), `${t.year}: the count's parties are the polls' parties`);
@@ -162,7 +163,7 @@ try {
     await page.close();
   }
   /* who won, in words beside the heading, in every term and every view with a result (owner, 1 Jan 2027): one line at any
-     width, beside the heading everywhere but the longest, 2010's, on the narrowest phones, and no taller than a month's
+     width, beside the heading everywhere but the longest, 2010's, and the longer "Previous election" on the narrowest phones, and no taller than a month's
      heading; the party's name readable in its colour in both themes, and the table's own name saying it too */
   {
     const page = settled(await browser.newPage());
@@ -184,7 +185,7 @@ try {
           const refs = JSON.parse(document.querySelector("#polls-data").textContent).electionRefs, month = document.querySelector("#list table:not(.ref-ledger) .month-title")?.getBoundingClientRect().height;
           return [...document.querySelectorAll("#list .ref-ledger")].map((t) => {
             const r = refs[t.querySelector(".ref-row").dataset.election], h = t.querySelector("h2").getBoundingClientRect(), span = t.querySelector(".month-title span"), s = span.getBoundingClientRect();
-            return { year: r.year, want: { alp: "Labor", lnp: "Coalition" }[r.won.k] + " " + r.won.how, text: span.innerText, label: t.getAttribute("aria-label"), beside: s.top < h.bottom - 2, lines: span.querySelector("b").getClientRects().length,
+            return { year: r.year, opens: t.matches(".opens"), want: { alp: "Labor", lnp: "Coalition" }[r.won.k] + " " + r.won.how, text: span.innerText, label: t.getAttribute("aria-label"), beside: s.top < h.bottom - 2, lines: span.querySelector("b").getClientRects().length,
               lineH: s.height, right: s.right, tall: t.querySelector(".month-title").getBoundingClientRect().height, month };
           });
         });
@@ -193,7 +194,7 @@ try {
           assert.equal(r.text, year + r.want, `${where}: says who won`);
           assert.ok(r.label.includes(`${r.year}, ${r.want}`), `${where}: so does the table's name (${r.label})`);
           assert.ok(r.lineH < 24 && r.right <= width, `${where}: on one line, on the screen`);
-          assert.ok(r.beside || (r.year === 2010 && width < 375), `${where}: beside the heading`);
+          assert.ok(r.beside || ((r.year === 2010 || r.opens) && width < 375) || (r.opens && r.year === 2010 && width < 430), `${where}: beside the heading`);
           if (r.beside && r.month) assert.ok(Math.abs(r.tall - r.month) < 3, `${where}: as tall as a month's heading (${r.tall} v ${r.month})`);
         }
       }

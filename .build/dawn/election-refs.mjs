@@ -1,6 +1,7 @@
-/* the polls page's reference row: on a past term, the federal election that closed it, pinned above
-   the term's polls in the Primary and 2PP facets. A term is keyed by the year it opened (the cycle
-   menu's value); its label is the year of the election that closed it, and that election is the row.
+/* the polls page's reference rows: on a past term, the federal election that closed it, pinned above
+   the term's polls in the Primary and 2PP facets, and on any term the one that opened it, below its oldest poll
+   (openingRefs). A term is keyed by the year it opened (the cycle menu's value); its label is the year of the
+   election that closed it, and that election is the row.
 
    Figures come from the site's own election records only: the term's Election row in the past-cycle
    source (the same rows the page reads its polls from, with the AEC link where the record has one).
@@ -38,47 +39,74 @@ export const polledSmall = (src) => {
   return SMALL.filter((k) => rows.some((r) => r[k] != null));
 };
 
-export function electionRefs(cycleSource, cycles, primaryHistory, turnout, tppHistory, stateResults, elections, seatsWon, winners) {
-  const terms = (cycles || []).map((c) => c.year).sort((a, b) => a - b), out = {};
+/* one election's row, for the table of one term: `close` is its year, `e` its Election row in the record, `src` the polls
+   it sits with, which say what small parties get a figure of their own and whether Seats has any to show */
+function electionRow(close, e, src, [, , primaryHistory, turnout, tppHistory, stateResults, elections, seatsWon, winners]) {
   const ph = primaryHistory?.fed, phAt = (k, year) => {
     const i = ph?.years?.indexOf(year);
     const v = i >= 0 ? ph[k]?.[i] : null;
     return typeof v === "number" ? v : null;
   };
+  const share = (v) => (typeof v === "number" && v > 0 ? v : null);   // a 0 is a party not yet standing
+  const p = { alp: share(e.alp), lnp: share(e.lnp), grn: share(e.grn), onp: share(e.onp), oth: share(e.oth) };
+  const polled = polledSmall(src), folded = [];
+  const l = ledger(ph, tppHistory?.fed, close, stateResults, polled);
+  let rest = p.oth;   // Others is rounded once, after every share has left it
+  for (const k of SMALL) {
+    if (p[k] != null) continue;
+    const v = phAt(k, close) ?? (polled.includes(k) ? share(smallShares(stateResults, close, "house", "Aust")?.[k]) : null) ?? share(elections?.["e" + close]?.[k]);
+    if (v != null && rest != null && rest - v > 0) { p[k] = round1(v); rest -= v; p.oth = round1(rest); }
+    else if (polled.includes(k)) folded.push(k);
+  }
+  if (l?.house) {
+    const nat = l.house[0];
+    for (const k of SMALL) if (nat.p[k] == null && p[k] != null) nat.p[k] = p[k];
+    nat.rest = restOf(nat.p);
+  }
+  return {
+    date: e.date, year: close, p, folded,
+    tpp: e.tpp_alp ?? null,
+    won: wonRef(winners?.elections?.[String(close)]),
+    /* the House's informal share, voting population and turnout (data/election-turnout.json); absent, not guessed */
+    ...(() => { const t = turnout?.elections?.[String(close)]; return t ? { informal: t.informal ?? null, turnout: t.turnout ?? null } : {}; })(),
+    votes: turnout?.votingPopulation?.[String(close)] ?? null,
+    ...(l ? { ledger: l } : {}),
+    url: /^https:\/\/results\.aec\.gov\.au\//.test(e.url || "") ? e.url : null,
+    ...seatsRef((src.polls || []).filter((q) => q.firm !== "Election"), seatsWon?.(close)),
+  };
+}
+const termYears = (cycles) => (cycles || []).map((c) => c.year).sort((a, b) => a - b);
+/* the election that closed the term opened in `open`, never the one that opened it (2013 and 2016 carry both) */
+const closingRow = (cycleSource, open, close) => {
+  const e = (cycleSource?.[String(open)]?.polls || []).find((p) => p.firm === "Election" && String(p.date).slice(0, 4) === String(close));
+  return e && e.alp != null && e.lnp != null ? e : null;
+};
+
+/* each past term's closing election, keyed by the year the term opened.
+   args: cycleSource, cycles, primaryHistory, turnout, tppHistory, stateResults, elections, seatsWon, winners */
+export function electionRefs(...args) {
+  const [cycleSource, cycles] = args, terms = termYears(cycles), out = {};
   for (let i = 0; i < terms.length - 1; i++) {
-    const open = terms[i], close = terms[i + 1], src = cycleSource?.[String(open)];
-    if (!src) continue;
-    const polls = (src.polls || []).filter((p) => p.firm !== "Election");
-    /* the closing election, never the one that opened the term (2013 and 2016 carry both) */
-    const e = (src.polls || []).find((p) => p.firm === "Election" && String(p.date).slice(0, 4) === String(close));
-    if (!e || e.alp == null || e.lnp == null) continue;
-    const share = (v) => (typeof v === "number" && v > 0 ? v : null);   // a 0 is a party not yet standing
-    const p = { alp: share(e.alp), lnp: share(e.lnp), grn: share(e.grn), onp: share(e.onp), oth: share(e.oth) };
-    const polled = polledSmall(src), folded = [];
-    const l = ledger(ph, tppHistory?.fed, close, stateResults, polled);
-    let rest = p.oth;   // Others is rounded once, after every share has left it
-    for (const k of SMALL) {
-      if (p[k] != null) continue;
-      const v = phAt(k, close) ?? (polled.includes(k) ? share(smallShares(stateResults, close, "house", "Aust")?.[k]) : null) ?? share(elections?.["e" + close]?.[k]);
-      if (v != null && rest != null && rest - v > 0) { p[k] = round1(v); rest -= v; p.oth = round1(rest); }
-      else if (polled.includes(k)) folded.push(k);
-    }
-    if (l?.house) {
-      const nat = l.house[0];
-      for (const k of SMALL) if (nat.p[k] == null && p[k] != null) nat.p[k] = p[k];
-      nat.rest = restOf(nat.p);
-    }
-    out[open] = {
-      date: e.date, year: close, p, folded,
-      tpp: e.tpp_alp ?? null,
-      won: wonRef(winners?.elections?.[String(close)]),
-      /* the House's informal share, voting population and turnout (data/election-turnout.json); absent, not guessed */
-      ...(() => { const t = turnout?.elections?.[String(close)]; return t ? { informal: t.informal ?? null, turnout: t.turnout ?? null } : {}; })(),
-      votes: turnout?.votingPopulation?.[String(close)] ?? null,
-      ...(l ? { ledger: l } : {}),
-      url: /^https:\/\/results\.aec\.gov\.au\//.test(e.url || "") ? e.url : null,
-      ...seatsRef(polls, seatsWon?.(close)),
-    };
+    const e = closingRow(cycleSource, terms[i], terms[i + 1]);
+    if (e) out[terms[i]] = electionRow(terms[i + 1], e, cycleSource[String(terms[i])], args);
+  }
+  return out;
+}
+
+/* the election that opened each term, for the far end of its polls (owner, 1 Jan 2027). It is the row that closed the
+   term before, `of`, and only what this term's own columns change is kept beside that: a party polled in one of the
+   two terms alone is in Others in the other. This term's polls, which the past-cycle source does not hold, come as
+   `current` ({ p, seats } each), and its entry is keyed "current", as the page keys it. The first term has none. */
+export function openingRefs(current, refs, ...args) {
+  const [cycleSource, cycles] = args, terms = termYears(cycles), out = {};
+  for (let i = 1; i < terms.length; i++) {
+    const last = i === terms.length - 1, src = last ? { polls: current.filter((q) => q.seats), issues: current } : cycleSource?.[String(terms[i])];
+    const of = terms[i - 1], e = refs[of] && src && closingRow(cycleSource, of, terms[i]);
+    if (!e) continue;
+    /* a party this term's polls list and that election's record does not had not stood yet (the Democrats in 1975, One
+       Nation in 1996): it is left out of the row, and never said to be inside Others */
+    const row = { seats: null, ...electionRow(terms[i], e, src, args), folded: [] }, was = { seats: null, ...refs[of] };
+    out[last ? "current" : terms[i]] = { of: String(of), ...Object.fromEntries(Object.entries(row).filter(([k, v]) => JSON.stringify(v) !== JSON.stringify(was[k]))) };
   }
   return out;
 }
@@ -153,7 +181,7 @@ function senateNotes(year) {
 const notes = (list) => list.filter(Boolean).join(". ");
 
 export function ledger(ph, tp, year, stateResults, polled = []) {
-  const e = stateResults?.elections?.[String(year)], shares = (p, lab) => ({ lab, p, rest: restOf(p) });
+  const e = stateResults?.elections?.[String(year)], shares = (p, lab) => ({ lab, p: { ...p }, rest: restOf(p) });   // a copy: an election can be a row in two terms
   const house = table(ph, year, shareRow, e?.house?.views, shares), sen = table(ph?.sen, year, shareRow, e?.senate?.views, shares),
     tpp = table(tp, year, tppRow, e?.tpp?.alp, (alp, lab) => ({ lab, alp }));
   /* a polled party is a column here too, where a dash says it did not stand: a line that the 4% fold took it from gets it back */

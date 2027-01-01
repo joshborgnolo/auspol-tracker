@@ -26,7 +26,7 @@ import { cohesionData, cohesionMonths } from "./cohesion-model.mjs";
 import { copyFor, switchGainStory, switchFlowDek, switchOnHead, switchOnDek, switchGainDek, switchOnNote, switchGoHead, switchGoDek, switchGoNote, switchKeptHead, switchKeptDek, switchKeptNote, switchTotalsNote, switchLatest, flowNote, leadersHead, leadersDek, leaderGroupHead, moodGroupHead, moodGroupDek, moodGroupAlone, moodGroupWho, ppmGroupHead, ppmGroupDek, leaderGroupDek, leaderGroupName, favHead, favDek, ppmHead, ppmDek, moodHead, moodDek, trustHead, trustDek, lifeHead, lifeDek, cycleChapeau, cycleStatsHtml, cycleHead, cycleDek, cycleLit, SHARE_KEYS, splitChapeau, splitHead, splitDek, spreadHead, spreadDek, cohesionHead, cohesionDek, cohesionIndexHead, cohesionIndexDek, shiftHead, shiftDek, emapChapeau, emapHead, emapSenateChapeau, opinionLede, fdate, MONF } from "./copy.mjs";
 import { latestPollLine } from "./poll-meta.mjs";
 import { pollHorizon } from "./poll-horizon.mjs";
-import { electionRefs } from "./election-refs.mjs";
+import { electionRefs, openingRefs } from "./election-refs.mjs";
 import { economyData, economyMarkup } from "./economy-data.mjs";
 import { prefsData } from "./prefs-data.mjs";
 import { respondentSeries, overTime, finalErrors, onFlow } from "./respondent-data.mjs";
@@ -409,7 +409,7 @@ menuThemeSwitch(document.getElementById("menu"));})();
     PD.nextElectionYear = ((mainData.cycles || []).find((c) => c.current) || { year: 2025 }).year + 3;
     /* a past term's closing election, pinned above its polls (election-refs.mjs) */
     const phFile = path.join(root, "data", "primary-history.json");   // guarded as gen-data reads it: without it, no party is split out of Others
-    PD.electionRefs = electionRefs(cycleSource, mainData.cycles,
+    const refArgs = [cycleSource, mainData.cycles,
       fs.existsSync(phFile) ? JSON.parse(fs.readFileSync(phFile, "utf8")) : null,
       fs.existsSync(path.join(root, "data", "election-turnout.json")) ? JSON.parse(fs.readFileSync(path.join(root, "data", "election-turnout.json"), "utf8")) : null,
       fs.existsSync(path.join(root, "data", "2pp-history.json")) ? JSON.parse(fs.readFileSync(path.join(root, "data", "2pp-history.json"), "utf8")) : null,
@@ -423,7 +423,9 @@ menuThemeSwitch(document.getElementById("menu"));})();
         for (const [ab, n] of Object.entries(JSON.parse(fs.readFileSync(f, "utf8")).agg.AUS.seats)) { const k = groupOf(ab) === "ind" ? "oth" : groupOf(ab); by[k] = (by[k] || 0) + n; }
         return by;
       },
-      fs.existsSync(path.join(root, "data", "election-winners.json")) ? JSON.parse(fs.readFileSync(path.join(root, "data", "election-winners.json"), "utf8")) : null);
+      fs.existsSync(path.join(root, "data", "election-winners.json")) ? JSON.parse(fs.readFileSync(path.join(root, "data", "election-winners.json"), "utf8")) : null];
+    PD.electionRefs = electionRefs(...refArgs);
+    PD.openingRefs = openingRefs(PD.polls, PD.electionRefs, ...refArgs);   // and the one that opened each term, below its first poll
     PD.dirQ = directionQuestions();   // each direction house's question, for an opened poll
     PD.issL = ISSUE_NAMES;   // each issue by the name the site gives it
     /* the releases that asked the public opinion page's questions too: each row's way there */

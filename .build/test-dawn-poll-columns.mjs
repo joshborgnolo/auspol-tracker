@@ -89,7 +89,7 @@ try {
   for (const k of ["DEM", "DLP"]) assert.ok(orders.some((t) => t.parties.includes(k) && t.parties.includes("OTH")), `some months carry both ${k} and Others`);
   await page.select("#cycle", "1987");
   await page.waitForFunction(() => document.querySelector('#list tr.ref-row[data-election="1987"] td[data-party="DEM"]'));
-  const count1990 = await page.$$eval("#list tr.ref-row td[data-party]", (cells) => cells.map((td) => [td.dataset.party, Number(td.textContent)]));
+  const count1990 = await page.$$eval('#list tr.ref-row[data-election="1987"] td[data-party]', (cells) => cells.map((td) => [td.dataset.party, Number(td.textContent)]));
   assert.deepEqual(count1990.map(([k]) => k), ["L/NP", "ALP", "GRN", "DEM", "OTH"], "1990's result ends with Others");
   assert.ok(Math.abs(count1990.reduce((sum, [, v]) => sum + v, 0) - 100) < 0.25, `1990's result counts the Democrats once: ${JSON.stringify(count1990)}`);
   await page.click("#list tr.ref-row .expand");

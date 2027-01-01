@@ -144,9 +144,10 @@ try {
     assert.equal(await page.$eval("[data-basis-name]", (e) => e.textContent), "Published 2PP", at("published, before"));
     await page.select("#cycle", "2019");
     await page.waitForFunction(() => document.querySelector("#basis-toggle").disabled && document.querySelectorAll("#list table:not(.ref-ledger) tr.poll").length > 20);
+    await page.evaluate(() => finishTables());   // the opening election goes in after the last poll
     const bare = await page.evaluate(() => ({ heads: [...document.querySelectorAll("#list table:not(.ref-ledger)")].map((t) => [...t.querySelectorAll(".measure-head")].map((h) => h.textContent.trim()).join()), cells: [...document.querySelectorAll("#list tr.poll")].slice(0, 30).map((r) => r.querySelectorAll("td.tp-c").length),
-      ref: document.querySelectorAll("#list .ref-row td.tp-c").length, named: /Labor v/.test(document.querySelector("#list").textContent), name: document.querySelector("[data-basis-name]").textContent, off: document.querySelector("#basis-toggle").disabled, wide: document.documentElement.scrollWidth <= innerWidth }));
-    assert(bare.heads.length > 3 && bare.heads.every((h) => h === "Implied,Lean,House lean") && bare.cells.every((n) => n === 3) && bare.ref === 3 && bare.wide, at("no empty Published column: " + JSON.stringify(bare).slice(0, 200)));
+      ref: [...document.querySelectorAll("#list .ref-row")].map((r) => r.querySelectorAll("td.tp-c").length), named: /Labor v/.test(document.querySelector("#list").textContent), name: document.querySelector("[data-basis-name]").textContent, off: document.querySelector("#basis-toggle").disabled, wide: document.documentElement.scrollWidth <= innerWidth }));
+    assert(bare.heads.length > 3 && bare.heads.every((h) => h === "Implied,Lean,House lean") && bare.cells.every((n) => n === 3) && bare.ref.join() === "3,3" && bare.wide, at("no empty Published column: " + JSON.stringify(bare).slice(0, 200)));
     assert(!bare.named, at("nor the name of its only contest"));
     assert(bare.name === "Implied 2PP" && bare.off, at("and no switch to an empty list"));
     assert.equal(await page.$eval("#method-key", (e) => e.textContent), "Share preferring Labor versus the Coalition, after preferences are distributed according to the preference flows at the last election", at("nor a word on published figures in the subtitle"));

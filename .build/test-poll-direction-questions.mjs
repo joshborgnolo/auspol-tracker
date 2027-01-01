@@ -65,14 +65,14 @@ try {
   assert.equal(essential?.q, "Question: “In general, would you say that Australia is heading in the right direction or is it off on the wrong track?”", "a reading's own recorded wording beats the house's current one");
   assert.equal((essential.text.match(/off on the wrong track/g) || []).length, 1, "the question is not repeated in the note");
   console.log("PASS: a reading's own wording (Essential, Feb 2022)");
-  /* voting intention's subtitle: the next-election and all-terms views, and a past term with its election result */
+  /* voting intention's subtitle: the next-election and all-terms views, and a past term with its election results (1943's has no earlier one) */
   const PRIMARY = "Share of lower-house first preferences were an election held now";
-  for (const [cycle, wanted] of [["current", PRIMARY], ["all", PRIMARY], ["2022", PRIMARY + ", and the eventual election result"]]) {
+  for (const [cycle, wanted] of [["current", PRIMARY + ", and the previous election result"], ["all", PRIMARY], ["1940", PRIMARY + ", and the eventual election result"], ["2022", PRIMARY + ", and the previous and eventual election results"]]) {
     await page.goto(`http://127.0.0.1:${server.address().port}/polls/?facet=primary`, { waitUntil: "domcontentloaded" });
     await page.waitForFunction(() => document.body.dataset.f === "primary" && document.querySelectorAll("#list tr.poll").length > 5);
     if (cycle !== "current") {
       await page.select("#cycle", cycle);
-      await page.waitForFunction((c) => document.querySelector("#cycle").value === c && document.querySelectorAll("#list tr.poll").length > 5, {}, cycle);
+      await page.waitForFunction((c) => document.body.dataset.term === c && document.querySelector("#list tr.poll") && !document.querySelector("#list").textContent.includes("Loading historical"), {}, cycle);
     }
     assert.equal(await page.$eval("#method-key", (el) => el.textContent.trim()), wanted, `${cycle}: the voting intention subtitle (owner, 20 Dec 2026)`);
   }

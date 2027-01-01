@@ -82,16 +82,18 @@ try {
           assert.ok(months.every((x, i) => !x.month.includes("unknown") || i >= dated.length), `${name}: undated polls are last`);
           if (cycle === "current" && facet !== "confidence") for (const m of dated)
             assert.ok(m.rows.map((k) => dates[k][by]).every((v, i, a) => !i || sign * a[i - 1].localeCompare(v) <= 0), `${name}: ${m.month}'s polls run in order`);
-          const result = list.findIndex((x) => x.result);
           if (cycle === "all" && ["primary", "twopp"].includes(facet) && by === "fieldwork") {   // every election's count, in with the months in the order they were held
             const counts = list.filter((x) => x.result).map((x) => sign * Number(x.held));
             assert.ok(counts.length > 30 && rising(counts), `${name}: the counts run in order`);
           } else if (cycle !== "all")
-          assert.equal(result, cycle === "2022" && ["primary", "twopp", "seats"].includes(facet) ? (sign < 0 ? 0 : list.length - 1) : -1, `${name}: the count is at the end the term closed on`);
+          {   // the election that closed the term is at the end it closed on, and the one that opened it at the other (owner, 1 Jan 2027)
+            const ends = !["primary", "twopp", "seats"].includes(facet) ? [] : cycle === "2022" ? [[0, "2022"], [list.length - 1, "2019"]] : [[list.length - 1, "2022"]];
+            assert.deepEqual(list.flatMap((x, i) => (x.result ? [[i, x.held]] : [])), sign < 0 ? ends : ends.map(([i, held]) => [list.length - 1 - i, held]).reverse(), `${name}: each count is at its own end of the term`);
+          }
           const apc = list.findIndex((x) => x.apc);
           if (apc >= 0) assert.deepEqual([list[apc - 1].month, list[apc + 1].month], sign < 0 ? ["June 2021", "May 2021"] : ["May 2021", "June 2021"], `${name}: the code of conduct is between the months it came between`);
         }
-        if (up.at(-1).result) assert.ok(await page.$eval("#list .ref-ledger", (e) => e.getBoundingClientRect().top - e.previousElementSibling.getBoundingClientRect().bottom) >= 17, `${name}: the count keeps a month's gap`);
+        if (up.at(-1).result) assert.ok(await page.$$eval("#list .ref-ledger", (es) => es.at(-1)).catch(() => 1) && await page.$$eval("#list .ref-ledger", ([...es], e = es.at(-1)) => e.getBoundingClientRect().top - e.previousElementSibling.getBoundingClientRect().bottom) >= 17, `${name}: the count keeps a month's gap`);
         assert.equal(up.filter((x) => x.apc).length, down.filter((x) => x.apc).length);
         const held = (list) => list.filter((x) => x.rows).map((x) => x.month + ":" + x.rows.slice().sort()).sort();
         assert.deepEqual(held(up), held(down), `${name}: the same polls in the same months`);

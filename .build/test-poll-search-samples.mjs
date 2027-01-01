@@ -195,7 +195,7 @@ try {
   assert(finalPolls.length > 0, "final finds a past term's final polls");
   const taggedFinal = await page.$$eval("#list tr.poll", (els) => els.filter((el) => el.querySelector(".fin")).map((el) => el.dataset.poll).sort());
   assert.deepEqual(finalPolls, taggedFinal, "every poll returned by final carries the final-poll badge");
-  assert.equal(await page.$$eval("#list .ref-row", (els) => els.length), 1, "the election result stays beside them");
+  assert.equal(await page.$$eval("#list .ref-row", (els) => els.map((el) => el.dataset.election).join()), "2022,2019", "the election results stay beside them");
   assert.equal(await page.$eval("#list .ref-ledger h2", (el) => el.textContent), "Election result", "a single term keeps the unnumbered heading");
   assert.equal(await page.$eval("#list .ref-ledger .month-title span", (el) => el.textContent), "2025 federal election: Labor re-elected", "and its winner");
   await page.select("#cycle", "all");

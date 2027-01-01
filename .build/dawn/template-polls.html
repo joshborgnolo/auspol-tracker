@@ -485,7 +485,7 @@ body:is([data-f=direction],[data-f=confidence]) :is(.poll>td.value,.poll>td.valu
 .axis-ends>:first-child{text-align:right}.axis-ends>:last-child{text-align:left}
 .headings .axis-head button{display:block;width:100%}
 .extra>td{padding:0;border-bottom:1px solid var(--rule2)}
-/* a past term's closing election, pinned above its polls: tinted, not a poll, nothing to open */
+/* the election that closed a past term, above its polls, and the one that opened a term, below them: tinted, not polls */
 .ref-ledger .ref-row,.ref-ledger .ref-row:hover{cursor:default;background:color-mix(in srgb,var(--ink) 5%,var(--bg))}
 .ref-ledger .ref-row.can-open,.ref-ledger .ref-row.can-open:hover{cursor:pointer}
 .ref-ledger .ref-row>th,.ref-ledger .ref-row>td{border-bottom:2px solid var(--rule2)}
@@ -569,6 +569,8 @@ body:is([data-f=direction],[data-f=confidence]) .headings .measure-head{display:
 .tp .headings .h-alt{text-align:center}
 .tp-3 :is(.poll,.ref-row,.headings){grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr)}
 .tp .ref-row>.tp-c:empty{display:none}
+/* under this term's Labor v One Nation polls, the last election's pair says that it is Labor v Coalition */
+.ref-ledger.tp.says .headings{display:grid}.ref-ledger.tp.says .measure-head{white-space:nowrap}
 }
 @media(max-width:23em){
 .tp-4 :is(.poll,.ref-row,.headings){column-gap:5px;grid-template-columns:minmax(0,1.2fr) minmax(0,1.15fr) minmax(0,.62fr) minmax(0,.95fr)}
@@ -2003,9 +2005,14 @@ function apcEraDivider(){
 const refFacet=e=>(F==='primary'&&!consideration)||F==='twopp'||(F==='seats'&&!!e?.seats);
 const electionRef=()=>{const e=CYCLE!=='current'&&CYCLE!=='all'?(DATA.electionRefs||{})[CYCLE]||null:null;return e&&refFacet(e)?e:null};
 const FOLD_NAME={grn:'the Greens',onp:'One Nation',dem:'the Democrats',dlp:'the DLP'};
+/* and the election that opened the term, past or present, at the other end: below its oldest poll, or above it where they run oldest
+   first (owner, 1 Jan 2027). It is the row that closed the term before, with this term's columns (openingRefs). Sorted by a
+   column the polls have no first, so it is left out, as it is from all terms, which have every election once */
+const openingOf=term=>{const o=(DATA.openingRefs||{})[term];return o?{...DATA.electionRefs[o.of],...o}:null};
+const openingRef=()=>{const e=CYCLE==='all'||columnSort?null:openingOf(CYCLE);return e&&refFacet(e)?e:null};
 function refTable(e,labels,colCount,colgroup,key=CYCLE){
   const date=fdate(e.date),name=e.year>=1984?'AEC count':'Official count',open=!!e.ledger,
-    detailId=key===CYCLE?'d-ref':'d-ref-'+key,
+    detailId=key===CYCLE?'d-ref':'d-ref-'+key,opens=CYCLE!=='all'&&key!==CYCLE,
     voters=e.votes==null?'–':Number(e.votes).toLocaleString('en-AU'),
     src=open?`<button class="expand" type="button" aria-label="${esc(name+', '+date+(e.ledger.sen?', state and Senate results':', results by state'))}" aria-controls="${detailId}" aria-expanded="false"><span class="chev" aria-hidden="true"></span>${name}</button>`
       :e.url?`<a class="ref-name" href="${esc(e.url)}" target="_blank" rel="noopener">${name} ↗︎</a>`:`<span class="ref-name">${name}</span>`;
@@ -2035,7 +2042,7 @@ function refTable(e,labels,colCount,colgroup,key=CYCLE){
       return `<td class="value" data-party="${ABBR[k]}" style="--c:var(--${CV[k]})">${readout(`<b class="number">${whole}<span class="fraction">${fraction?'.'+fraction:''}</span></b>`)}</td>`;
     }).join('')+`<td class="basis">${readout(`<span class="basis-short">${shortFold.trimStart()}</span><span class="basis-long">${fold.trimStart()}</span>`)}</td>`;
   }else{
-    if(CYCLE==='all'&&LANES()){
+    if(LANES()){
       labels=[tpRival('lnp'),'','','',tpRival('on'),'','',''];
       colgroup=`<colgroup><col class="poll-col"><col class="date-col"><col class="sample-col">${tpCols(labels.length)}</colgroup>`;
       const result=e.tpp==null?tpNil:tpPair(e.tpp,'lnp',true,true);
@@ -2050,7 +2057,7 @@ function refTable(e,labels,colCount,colgroup,key=CYCLE){
   /* like a month's table, the result's phone grid is as many columns as it has parties: with the term's count, a party
      the result has no figure for left a blank column at the right (owner, 1 Jan 2027) */
   const heads=labels.map((label,i)=>`<th scope="col" class="measure-head${F==='twopp'?' h-'+TP[i%TP.length]:''}"><span>${esc(F==='primary'&&i===labels.length-1?'Informal':label)}</span>${F==='primary'&&i<parties.length?`<abbr title="${esc(label)}">${ABBR[parties[i]]}</abbr>`:F==='seats'&&i<parties.length?`<abbr title="${esc(NAME[parties[i]])}">${ABBR[parties[i]]}</abbr>`:''}</th>`).join('');
-  return `<table class="ledger ref-ledger${F==='twopp'?' tp tp-'+TP.length+(LANES()?' lanes':''):''}" style="--partyN:${parties.length}" aria-label="${esc('Election result, '+date+(e.won?', '+NAME[e.won.k]+' '+e.won.how:'')+tpSaid())}">${colgroup}<thead><tr class="month-title"><th colspan="${colCount}"><h2>${CYCLE==='all'?e.year+' election result':'Election result'}</h2><span>${CYCLE==='all'?'':e.year+'<i> federal election</i>'+(e.won?': ':'')}${e.won?`<b style="--c:var(--${CV[e.won.k]})">${NAME[e.won.k]}</b> ${e.won.how}`:''}</span></th></tr><tr class="headings"><th scope="col">Source</th><th scope="col">Election day</th><th scope="col">Voting population</th>${heads}</tr></thead><tbody><tr class="ref-row${open?' can-open':''}" data-election="${key}"><th scope="row">${src}<span class="short-date">${esc(date)}</span><span class="short-sample">${e.votes==null?'':',&ensp;n '+voters}</span></th><td class="date">${esc(date)}<small>Election day</small></td><td class="sample">${voters}</td>${cells}</tr>${open?`<tr class="extra" id="${detailId}" hidden><td colspan="${colCount}"></td></tr>`:''}</tbody></table>`;
+  return `<table class="ledger ref-ledger${opens?' opens':''}${opens&&CYCLE==='current'&&F==='twopp'&&CONTEST==='on'&&!LANES()?' says':''}${F==='twopp'?' tp tp-'+TP.length+(LANES()?' lanes':''):''}" style="--partyN:${parties.length}" aria-label="${esc((opens?'Previous election result, ':'Election result, ')+date+(e.won?', '+NAME[e.won.k]+' '+e.won.how:'')+tpSaid())}">${colgroup}<thead><tr class="month-title"><th colspan="${colCount}"><h2>${CYCLE==='all'?e.year+' election result':opens?'Previous election':'Election result'}</h2><span>${CYCLE==='all'?'':e.year+'<i> federal election</i>'+(e.won?': ':'')}${e.won?`<b style="--c:var(--${CV[e.won.k]})">${NAME[e.won.k]}</b> ${e.won.how}`:''}</span></th></tr><tr class="headings"><th scope="col">Source</th><th scope="col">Election day</th><th scope="col">Voting population</th>${heads}</tr></thead><tbody><tr class="ref-row${open?' can-open':''}" data-election="${key}"><th scope="row">${src}<span class="short-date">${esc(date)}</span><span class="short-sample">${e.votes==null?'':',&ensp;n '+voters}</span></th><td class="date">${esc(date)}<small>Election day</small></td><td class="sample">${voters}</td>${cells}</tr>${open?`<tr class="extra" id="${detailId}" hidden><td colspan="${colCount}"></td></tr>`:''}</tbody></table>`;
 }
 /* the result row opened: the election's House primaries by state, the Senate's, and the two-party vote by state, in
    the polls' party columns. Every named party keeps its share; only unclassified parties sit in Others. The open
@@ -2151,7 +2158,7 @@ function drawControls(){
       theirs='published: '+(!now?'by an earlier election’s flows, respondent-allocated or a mix':on?'respondent-allocated':'wholly or partly respondent-allocated, except in the case of YouGov');
     return `Share preferring ${who}, after preferences are distributed `+(TP.includes('alt')?`(${(BASIS==='pub'?[theirs,own]:[own,theirs]).join('; ')})`:last);
   };
-  $('#method-key').innerHTML=showingConsideration?'Share of voters who say that they <em>would consider</em> supporting each party':F==='primary'?'Share of lower-house first preferences were an election held now'+(CYCLE==='current'||CYCLE==='all'?'':', and the eventual election result'):F==='twopp'?twoppSubtitle():methodSubtitle[F]||'';
+  $('#method-key').innerHTML=showingConsideration?'Share of voters who say that they <em>would consider</em> supporting each party':F==='primary'?'Share of lower-house first preferences were an election held now'+(electionRef()?openingRef()?', and the previous and eventual election results':', and the eventual election result':openingRef()?', and the previous election result':''):F==='twopp'?twoppSubtitle():methodSubtitle[F]||'';
   if(CYCLE!=='current'&&!HISTORY.length&&!historyError)$('#count').textContent='Loading…';
 }
 /* The note under the table explains what the table in view shows: the key to the sample letters its own rows carry, and
@@ -2201,7 +2208,7 @@ function drawList(){
   if(!waiting)$('#count').textContent=count+' '+noun+(all.length===1?'':'s');
   drawNote(confAll);
   const labels=fa.cols(),refColCount=3+labels.length,dateLabel=published?'Published':'Fieldwork';
-  const tables=[],byFamily=F==='demographics'&&SPLIT==='country',ref=electionRef();   // null in this term: no election has closed it
+  const tables=[],byFamily=F==='demographics'&&SPLIT==='country',ref=electionRef(),opener=openingRef();   // no ref in this term: no election has closed it
   const refTableFor=(key,e)=>{
     const studies=rows.filter(p=>p.h==='AES'&&Number(p.period?.year)===Number(e.year));
     let html=refTable(e,labels,refColCount,`<colgroup><col class="poll-col"><col class="date-col"><col class="sample-col">${labels.map(()=>'<col>').join('')}</colgroup>`,key);
@@ -2274,8 +2281,8 @@ function drawList(){
     }
     if(family)tables.push('</section>');
   }
-  const refLast=forward&&rows.length>0;if(refLast&&refHtml)tables.push(refHtml);
-  drawTables(waiting&&CYCLE!=='all'||refLast?'':refHtml,tables,long,waiting,forward);
+  const openHtml=opener?refTableFor(opener.of,opener):'',ends=waiting&&CYCLE!=='all'?['','']:forward?[openHtml,refHtml]:[refHtml,openHtml];
+  drawTables(...ends,tables,long,waiting,forward);
 }
 /* The tables go in at once where they are few. A long past term, or every term's 4,000-odd polls, goes in month by
    month: enough to fill the screen now, the rest in short turns that leave the page free to scroll and tap. The
@@ -2289,19 +2296,20 @@ const ELSEWHERE='<p class="empty">No matches in this term. <button type="button"
 let drawing=null;   // the tables still to go in, while there are some
 let farAll=[];const shut=new Set();   // the months past the first screens, and those of them still shut
 function stopDrawing(){clearTimeout(drawing?.timer);clearTimeout(opening);drawing=null}
-function drawTables(head,tables,long,waiting,forward){
+/* head and foot: the election results at either end of a term's polls, the foot once the last poll is in */
+function drawTables(head,foot,tables,long,waiting,forward){
   const list=$('#list'),html=t=>typeof t==='function'?t():t,{denied}=readQuery(searchTerms(q.value));
   /* what the reader has scrolled to goes in with the first turn, so a list that grows holds its place */
   let seen=0;
   if(long&&list.getBoundingClientRect().top<0)for(const part of parts()){if(part.getBoundingClientRect().top>=innerHeight)break;seen+=$$('tr.poll',part).length}
   const missing=historyError?RETRY:waiting?LOADING:'',tail=forward?'':missing;   // said where the missing polls would go
-  if(forward)head=missing+head;
+  if(forward)head+=missing;
   stopDrawing();farMonths.disconnect();nearMonths.clear();shut.clear();farAll=[];
   /* the old table goes before the page's own styles change, or every one of its rows would be styled again on the way out */
   list.textContent='';if(long)list.setAttribute('aria-busy','true');else list.removeAttribute('aria-busy');
   document.body.dataset.f=F;document.body.style.setProperty('--partyN',ORDER.length);
   if(!long){
-    list.innerHTML=head+(tables.map(html).join('')||(missing?'':denied?`<p class="empty">No poll is recorded as having no ${denied.name}. <button type="button" class="vote-flip" id="search-unknown">Search “unknown ${denied.name}”</button></p>`:cycleForYearQuery(q.value)?ELSEWHERE:'<p class="empty">No matches. Try another pollster or search term.</p>'))+tail;
+    list.innerHTML=head+(tables.map(html).join('')||(missing?'':denied?`<p class="empty">No poll is recorded as having no ${denied.name}. <button type="button" class="vote-flip" id="search-unknown">Search “unknown ${denied.name}”</button></p>`:cycleForYearQuery(q.value)?ELSEWHERE:'<p class="empty">No matches. Try another pollster or search term.</p>'))+tail+foot;
     $('#search-all')?.addEventListener('click',followSearch);
     $('#search-unknown')?.addEventListener('click',()=>{q.value=denied.query;q.dispatchEvent(new Event('input',{bubbles:true}));q.focus()});
   }else{
@@ -2313,7 +2321,7 @@ function drawTables(head,tables,long,waiting,forward){
     if(bodies)$('.mo table',list).insertAdjacentHTML('beforeend',bodies);
     /* a month out of sight keeps the room its rows will take: these rows' own average */
     const mean=a=>a.reduce((sum,e)=>sum+e.getBoundingClientRect().height,0)/a.length;
-    drawing={tables,i,row:mean($$('tr.poll',list)),head:mean($$('.mo thead',list)),tail:list.lastElementChild,after:tail};
+    drawing={tables,i,row:mean($$('tr.poll',list)),head:mean($$('.mo thead',list)),tail:list.lastElementChild,after:tail+foot};
     if(document.hidden)finishTables();else drawing.timer=setTimeout(drawMore,TURN);
   }
   if(historyError)$('#history-retry')?.addEventListener('click',()=>chooseCycle(CYCLE));
@@ -2641,7 +2649,7 @@ function toggle(li,open){
 }
 $('#list').addEventListener('click',e=>{const b=e.target.closest('button[data-sort]');if(!b)return;const key=b.dataset.sort;columnSort=columnSort&&columnSort.key===key?{key,dir:-columnSort.dir}:{key,dir:-1};respond()});
 $('#list').addEventListener('click',e=>{const row=e.target.closest('tr.poll');if(row&&!e.target.closest('.eff-link'))toggle(row)});
-$('#list').addEventListener('click',e=>{const row=e.target.closest('tr.ref-row.can-open'),ref=row&&(DATA.electionRefs||{})[row.dataset.election];if(!row||!ref)return;
+$('#list').addEventListener('click',e=>{const row=e.target.closest('tr.ref-row.can-open'),key=row&&row.dataset.election,ref=row&&(CYCLE==='all'||key===CYCLE?(DATA.electionRefs||{})[key]:openingOf(CYCLE));if(!row||!ref)return;
   const btn=$('.expand',row),x=row.nextElementSibling,on=btn.getAttribute('aria-expanded')!=='true';
   if(on&&!x.firstElementChild.hasChildNodes())x.firstElementChild.innerHTML='<div class="det">'+refDetail(ref)+'</div>';
   row.classList.toggle('open',on);x.hidden=!on;btn.setAttribute('aria-expanded',String(on))});
