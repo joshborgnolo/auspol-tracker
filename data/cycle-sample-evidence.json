@@ -1624,6 +1624,126 @@
    "methodology_url": "https://6b72024e-077a-44e2-88f5-dc1a0ed81099.usrfiles.com/ugd/b86980_cb719d0fe4174e8db63f388494e8ad97.pdf"
   }
  },
+ "2025|YouGov|2023-09-29": {
+  "cycle": "2025",
+  "firm": "YouGov",
+  "date": "2023-09-29",
+  "methodUrl": "https://commercial.yougov.com/rs/464-VHH-988/images/yougov-au-YouGov-Political-Tracker-Public-Polling-Methodology-Statement-Late-Sep23.pdf",
+  "methodSource": "YouGov Public Data APC methodology statement",
+  "sampleEff": 938,
+  "sampleEffSource": "Same statement, Long Methodology Statement",
+  "sampleEffQuote": "Effective sample size after weighting: 938"
+ },
+ "2025|YouGov|2023-10-10": {
+  "cycle": "2025",
+  "firm": "YouGov",
+  "date": "2023-10-10",
+  "methodUrl": "https://commercial.yougov.com/rs/464-VHH-988/images/YouGov-au-Political-Tracker-Public-Polling-Methodology-Statement-Oct-23.pdf",
+  "methodSource": "YouGov Public Data APC methodology statement",
+  "sampleEff": 937,
+  "sampleEffSource": "Same statement, Long Methodology Statement",
+  "sampleEffQuote": "Effective sample size after weighting: 937"
+ },
+ "2025|YouGov|2023-11-14": {
+  "cycle": "2025",
+  "firm": "YouGov",
+  "date": "2023-11-14",
+  "methodUrl": "https://commercial.yougov.com/rs/464-VHH-988/images/YouGov_AU_Public_Data_Public_Polling_Methodolology_Statement_17_11_23.pdf",
+  "methodSource": "YouGov Public Data APC methodology statement",
+  "sampleEff": 929,
+  "sampleEffSource": "Same statement, Long Methodology Statement",
+  "sampleEffQuote": "Effective sample size after weighting: 929"
+ },
+ "2025|YouGov|2023-12-05": {
+  "cycle": "2025",
+  "firm": "YouGov",
+  "date": "2023-12-05",
+  "methodUrl": "https://commercial.yougov.com/rs/464-VHH-988/images/YouGov_AU_Public_Data_Methodolology_StatementDec23.pdf",
+  "methodSource": "YouGov Public Data APC methodology statement",
+  "sampleEff": 931,
+  "sampleEffSource": "Same statement, Long Methodology Statement",
+  "sampleEffQuote": "Effective sample size after weighting: 931"
+ },
+ "2025|YouGov|2024-01-17": {
+  "cycle": "2025",
+  "firm": "YouGov",
+  "date": "2024-01-17",
+  "methodUrl": "https://commercial.yougov.com/rs/464-VHH-988/images/yougov-APC-methodology-statement-Public-data-poll-Jan18th-2024.pdf",
+  "methodSource": "YouGov Public Data APC methodology statement",
+  "sampleEff": 1066,
+  "sampleEffSource": "Same statement, Long Methodology Statement",
+  "sampleEffQuote": "Effective sample size after weighting applied: 1,066"
+ },
+ "2025|YouGov|2024-03-05": {
+  "cycle": "2025",
+  "firm": "YouGov",
+  "date": "2024-03-05",
+  "methodUrl": "https://commercial.yougov.com/rs/464-VHH-988/images/Yougov-public-data-March-APC-statement.pdf",
+  "methodSource": "YouGov Public Data APC methodology statement",
+  "sampleEff": 994,
+  "sampleEffSource": "Same statement, Long Methodology Statement",
+  "sampleEffQuote": "Effective sample size after weighting applied: 994"
+ },
+ "2025|YouGov|2024-03-27": {
+  "cycle": "2025",
+  "firm": "YouGov",
+  "date": "2024-03-27",
+  "methodUrl": "https://commercial.yougov.com/rs/464-VHH-988/images/YouGov_Public_Data_Public_Polling_Methodolology_Statement28_03.pdf",
+  "methodSource": "YouGov Public Data APC methodology statement",
+  "sampleEff": 1005,
+  "sampleEffSource": "Same statement, Long Methodology Statement",
+  "sampleEffQuote": "Effective sample size after weighting applied: 1,005"
+ },
+ "2025|YouGov|2024-05-14": {
+  "cycle": "2025",
+  "firm": "YouGov",
+  "date": "2024-05-14",
+  "methodUrl": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGov_Public_Data_Public_Polling_Methodolology_Statement100424_CQ9xZeM_lBiBmvl.pdf",
+  "methodSource": "YouGov Public Data APC methodology statement",
+  "sampleEff": 861,
+  "sampleEffSource": "Same statement, Long Methodology Statement",
+  "sampleEffQuote": "Effective sample size after weighting applied: 861"
+ },
+ "2025|YouGov|2024-06-04": {
+  "cycle": "2025",
+  "firm": "YouGov",
+  "date": "2024-06-04",
+  "methodUrl": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGov_Public_Data_Public_Polling_Methodolology_Statement24012024_HVXGUaA.pdf",
+  "methodSource": "YouGov Public Data APC methodology statement",
+  "sampleEff": 861,
+  "sampleEffSource": "Same statement, Long Methodology Statement",
+  "sampleEffQuote": "Effective sample size after weighting applied: 861"
+ },
+ "2025|YouGov|2024-08-28": {
+  "cycle": "2025",
+  "firm": "YouGov",
+  "date": "2024-08-28",
+  "methodUrl": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGov_Polling_Methodolology_StatementLateAu24_LKyBv1r.pdf",
+  "methodSource": "YouGov Public Data APC methodology statement",
+  "sampleEff": 869,
+  "sampleEffSource": "Same statement, Long Methodology Statement",
+  "sampleEffQuote": "Effective sample size after weighting applied: 869"
+ },
+ "2025|YouGov|2024-09-19": {
+  "cycle": "2025",
+  "firm": "YouGov",
+  "date": "2024-09-19",
+  "methodUrl": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGov_Polling_Methodolology_Statement_230924_IhfRPc0.pdf",
+  "methodSource": "YouGov Public Data APC methodology statement",
+  "sampleEff": 944,
+  "sampleEffSource": "Same statement; YouGov's 20 September release confirms the same 1,619-person wave ended 19 September, correcting the statement's 20 September misprint",
+  "sampleEffQuote": "Effective sample size after weighting applied: 944. The statement's 20 September fieldwork end is a misprint; YouGov's release confirms 19 September for the same 1,619-person wave."
+ },
+ "2025|YouGov|2024-11-21": {
+  "cycle": "2025",
+  "firm": "YouGov",
+  "date": "2024-11-21",
+  "methodUrl": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGov_Public_Data_Public_Polling_Methodolology_Nov24_71mCBHp.pdf",
+  "methodSource": "YouGov Public Data APC methodology statement",
+  "sampleEff": 908,
+  "sampleEffSource": "Same statement, Long Methodology Statement",
+  "sampleEffQuote": "Effective sample size after weighting applied: 908"
+ },
  "2025|YouGov|2025-01-15": {
   "cycle": "2025",
   "firm": "YouGov",
