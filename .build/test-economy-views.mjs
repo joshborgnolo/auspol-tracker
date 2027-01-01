@@ -178,10 +178,44 @@ try {
     assert.equal((await avgLine()).from, null, 'population: a window before 1946 has no average drawn');
     await page.click('#population [data-w="all"]');
     checks += 4;
-    await page.click('#population [data-w="6"]');
+    /* and the years it covers have a view of their own, in place of six months */
+    const bar = id => page.$$eval(`#${id} [data-win] .seg button`, els => els.filter(b => !b.hidden).map(b => b.textContent));
+    assert.deepEqual(await bar('population'), ['Term', '10 yrs', 'Since 1946', 'All']);
+    await page.click('#population [data-w="since"]');
+    const since = await page.evaluate(() => ({ on: [...document.querySelectorAll('#population [data-win] [aria-checked="true"]')].map(b => b.textContent), tip: document.querySelector('#population .tip').textContent, years: [...document.querySelectorAll('#population-svg text')].map(t => t.textContent).filter(t => /^(18|19|20)\d\d$/.test(t)).map(Number), rows: new Set([...document.querySelectorAll('#population [data-win] > *')].map(e => Math.round(e.getBoundingClientRect().top + e.getBoundingClientRect().height / 2))).size, width: document.documentElement.scrollWidth }));
+    assert.deepEqual(since.on, ['Since 1946']); assert.match(since.tip, /^Since 1946/);
+    assert.ok(Math.min(...since.years) === 1950 && Math.max(...since.years) === 2030, `since 1946 runs on to the last forecast: ${since.years}`);
+    assert.ok(since.rows === 1 && since.width <= width, `the window bar keeps to one row at ${width}`);
+    assert.equal((await avgLine()).from, (await avgLine()).left, 'population: since 1946, the average goes all the way across');
+    checks += 6;
+
+    /* six months are offered only where they hold three measured figures of one line or more */
+    const due6 = await page.evaluate(() => {
+      const D = JSON.parse(document.querySelector('#dawn-data').textContent), year = iso => { const t = Date.parse(iso), y = +iso.slice(0, 4); return y + (t - Date.UTC(y, 0, 1)) / (Date.UTC(y + 1, 0, 1) - Date.UTC(y, 0, 1)); }, now = year(D.asOf);
+      const most = lanes => Math.max(...lanes.filter(L => L.fc == null && !L.derived && !L.census).map(L => (L.dots || L.line).filter(p => p[0] > now - .48 && p[0] <= now + .02).length));
+      return { consumers: most(D.consumer.lanes), inflation: most(D.inflation.rate), 'bulk-billing': most(D.bulkBilling.lanes), jobs: most(D.jobs.lanes), businesses: most(D.business.lanes), living: most(D.living[0].lanes), population: most(D.population.lanes), prices: most(D.prices[D.prices.first]), housing: most(D.housing.person), growth: most(D.employmentGrowth.lanes) };
+    });
+    for (const id of ['consumers', 'inflation', 'bulk-billing', 'jobs', 'businesses', 'living', 'population', 'prices', 'housing']) { assert.equal((await bar(id)).includes('6 mo'), due6[id] >= 3, `${id}: ${due6[id]} measured figures in six months`); checks++; }
+    /* a view with too few opens on the term, and the six months come back with the view that has them */
+    if (due6.jobs >= 3 && due6.growth < 3) {
+      const at = () => page.$eval('#jobs [data-win] [aria-checked="true"]', b => b.textContent);
+      await choose('jobs', 'unemployment'); await page.click('#jobs [data-w="6"]'); assert.equal(await at(), '6 mo');
+      await choose('jobs', 'growth'); assert.equal(await at(), 'Term'); assert.ok(!(await bar('jobs')).includes('6 mo'));
+      await choose('jobs', 'unemployment'); assert.equal(await at(), '6 mo');
+      await choose('jobs', 'growth'); await page.click('#jobs [data-w="all"]'); await choose('jobs', 'unemployment'); assert.equal(await at(), 'All', 'a window the reader picked since is kept');
+      checks += 5;
+    }
+    /* nor can the reader step back to six months that hold too few: inflation is quarterly alone before the
+       OECD's monthly median begins */
+    await page.click('#inflation [data-w="6"]');
+    for (let i = 0; i < 250 && await page.$eval('#inflation .step[data-d="-1"]', b => !b.disabled); i++) await page.$eval('#inflation .step[data-d="-1"]', b => b.click());
+    const stopped = await page.evaluate(() => ({ tip: document.querySelector('#inflation .tip').textContent, rate: JSON.parse(document.querySelector('#dawn-data').textContent).inflation.rate }));
+    const from = +stopped.tip.match(/^\w+ (\d{4}) to/)[1], monthly = stopped.rate.find(L => L.id === 'oecdCpiMed').dates[0].slice(0, 4);
+    assert.ok(stopped.rate[0].dates[0] < '1950' && from >= +monthly - 1 && from <= +monthly + 1, `inflation: six months step back to ${stopped.tip}, and the monthly figures to ${monthly}`); checks++;
+    await page.click('#consumers [data-w="6"]');
     const chartIds = legends.map(({ id }) => id);
     const sixMonths = await page.evaluate((ids) => ({
-      selected: document.querySelector('#population [data-w="6"]').getAttribute('aria-checked'),
+      selected: document.querySelector('#consumers [data-w="6"]').getAttribute('aria-checked'),
       out: ids.map(id => window.__econSceneAt(id, '6')),
     }), chartIds);
     assert.equal(sixMonths.selected, 'true');
