@@ -636,7 +636,7 @@ menuThemeSwitch(document.getElementById("menu"));
     markup: { stats: () => ecMarkup.stats, tiles: () => ecMarkup.tiles, tilesReplay: () => replayControl("Replay the term") },
     fill: { tilesHead: (E) => E.tiles.head.own, tilesDek: (E) => E.tiles.dek.own, consumerHead: (E) => E.consumer.head, inflationHead: (E) => E.inflation.head,
       livingHead: (E) => E.living[0].head, livingDek: (E) => E.living[0].dek, bulkBillingHead: (E) => E.bulkBilling.head, jobsHead: (E) => E.jobs.head, businessHead: (E) => E.business.head,
-      populationHead: (E) => E.population.head, pricesHead: (E) => E.prices.head[E.prices.first], pricesDek: (E) => (E.prices.first === "incomes" ? "House prices against incomes, where 100 is the long-run average" : "House prices after inflation, where 100 is 1970"), housingHead: (E) => E.housing.head.person,
+      populationHead: (E) => E.population.head, populationFrom: (E) => String(E.population.avgFrom), pricesHead: (E) => E.prices.head[E.prices.first], pricesDek: (E) => (E.prices.first === "incomes" ? "House prices against incomes, where 100 is the long-run average" : "House prices after inflation, where 100 is 1970"), housingHead: (E) => E.housing.head.person,
       taxHead: (E) => E.tax.head.share, debtHead: (E) => E.debt.head.long, spendHead: (E) => E.spend.head.federal || E.spend.head.long, budgetHead: (E) => E.budget.head } });
   /* preferences as respondents allocated them, against last-election flows and the counts
      (respondent-data.mjs): for the preference flows page */
