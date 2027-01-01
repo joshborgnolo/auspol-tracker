@@ -42,10 +42,10 @@ for (const [k, m] of [["lnp", "lib"], ["grn", "grn"], ["oth", "oth"]]) near(sets
 eq(sets.on.sa26.seats, C.seats, "SA's Labor v One Nation seats");
 eq(sets.on.vic26.f, null, "no Victorian estimate v One Nation");
 /* Coalition v One Nation: the filed estimate, which reads the other contests as state-flows-est.csv does */
-const LN = JSON.parse(read("data/coalition-onp-flows.json")), V = LN.contests["vic-2026"];
-for (const k of ["alp", "grn", "oth"]) near(sets.ln.vic26.f[k], V.est[k] / 100, 5.01e-4, `Victoria ${k}, Coalition v One Nation`);
+const LN = JSON.parse(read("data/coalition-onp-flows.json")), V = LN.elections["vic-2026"];
+for (const k of ["alp", "grn", "oth"]) near(sets.ln.vic26.f[k], V[k].est / 100, 5.01e-4, `Victoria ${k}, Coalition v One Nation`);
 eq([sets.ln.vic26.seats, sets.ln.vic26.seats >= 10], [V.seats, true], "on twenty or so seats");
-eq([sets.ln.sa26.f, sets.ln.sa26.finals.length], [null, LN.contests["sa-2026"].seats], "SA's few such finals are too few");
+eq([sets.ln.sa26.f, sets.ln.sa26.finals.length], [null, LN.elections["sa-2026"].seats], "SA's few such finals are too few");
 for (const [k, party] of [["grn", "grn"], ["onp", "onp"], ["oth", "oth"]]) near(LN.same["vic-2026"][k], +est["vic2026" + party][6] * 100, 0.15, `the same fit still gives Victoria's ${k} v Labor`);
 eq(D.flows.ln, JSON.parse(JSON.stringify(coalitionOnpFlows(ROOT).f)), "the site's own Coalition v One Nation flows");
 ok(Object.values(D.flows.ln).every((f) => f > 0.5 && f < 1), "most of every group's preferences reach the Coalition");
@@ -168,6 +168,9 @@ try {
   eq([pressed(s), s.tag], ["sa26", "SA 2026 flows · Reset"], "a shared link opens on its preset");
   s = await flip("#flow-pop-contest");
   eq(pressed(s), "sa26", "in both contests");
+  await page.goto(url() + "?flows=" + encodeURIComponent(fcFormat({ ln: sets.ln.vic26.f })), { waitUntil: "domcontentloaded" });
+  await openPanel(); s = await state();
+  eq([pressed(s), s.recipient, s.tag], ["vic26", "the Coalition", null], "a link to Coalition v One Nation opens on it, and Labor's chart says nothing of it");
   eq(errors, [], "no page errors");
 } finally {
   await browser.close();

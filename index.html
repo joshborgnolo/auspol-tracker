@@ -2567,6 +2567,8 @@ function fcParse(s, def) {
 /* the reader's own preference flows, per contest (null: the site's), read from the address */
 const FDEF=fcDefaults(DATA.flows);
 let MINE=(()=>{try{return fcParse(new URLSearchParams(location.search).get('flows'),FDEF)}catch(e){return {lnp:null,on:null,ln:null}}})();
+/* a link that sets Coalition v One Nation alone opens on it: no other contest would show what it changed */
+if(MINE.ln&&!MINE.lnp&&!MINE.on)FCON='ln';
 const EDITED={lnp:!!MINE.lnp,on:!!MINE.on,ln:!!MINE.ln},mineEdited=c=>EDITED[c]&&MINE[c];
 /* the preset a contest's flows are ('site', a state's key, or null for the reader's own), and whose
    the charts say they are: a state's by name, otherwise "your" */
@@ -3365,7 +3367,7 @@ function sankey(con=FCON,fig=$('#flow-fig'),svg=$('#flow-svg')){
     if(t)o+=`<text x="${P(l.x)}" y="${yF}" text-anchor="middle" class="fs" style="font-size:${fF}px">${t}</text>`});
   o+=`<rect x="${P(dx0)}" y="${P(yD)}" width="${P(dl1-dx0)}" height="${DW}" rx="3" style="fill:var(--${A})"/><rect x="${P(dr0)}" y="${P(yD)}" width="${P(dr1-dr0)}" height="${DW}" rx="3" style="fill:var(--${B})"/>`;
   o+=`<text x="${P(dx0)}" y="${P(yNm)}" class="nm" style="font-size:${fM}px;fill:var(--${A})">${FNAME[A]}</text><text x="${P(dr1)}" y="${P(yNm)}" text-anchor="end" class="nm" style="font-size:${fM}px;fill:var(--${B})">${FNAME[B]}</text>`;
-  o+=`<text x="${P(dx0-fB*.04)}" y="${P(yBig)}" class="big2" style="font-size:${fB}px;fill:var(--${A})">${f1(lab)}<tspan class="pc" dx="7">%</tspan></text><text x="${P(dr1)}" y="${P(yBig)}" text-anchor="end" class="big2" style="font-size:${fB}px;fill:var(--${B})">${f1(100-lab)}<tspan class="pc" dx="7">%</tspan></text>`;
+  o+=`<text x="${P(dx0-fB*.04)}" y="${P(yBig)}" class="big2" style="font-size:${fB}px;fill:var(--${A})">${f1(lab)}<tspan class="pc" dx="7.5">%</tspan></text><text x="${P(dr1)}" y="${P(yBig)}" text-anchor="end" class="big2" style="font-size:${fB}px;fill:var(--${B})">${f1(100-lab)}<tspan class="pc" dx="7.5">%</tspan></text>`;
   /* the "v" under the break between the bars, or as near it as the two figures leave room for */
   const wB=v=>tw(f1(v)+'%',`600 ${fB}px`),vL=dx0+wB(lab)+fB*.35,vR=dr1-wB(100-lab)-fB*.35,vx=vL<vR?Math.max(vL,Math.min(vR,(dl1+dr0)/2)):(vL+vR)/2;
   o+=`<text x="${P(vx)}" y="${P(yBig-fB*.08)}" text-anchor="middle" class="vv" style="font-size:${Math.round(fB*.4)}px">v</text>`;
