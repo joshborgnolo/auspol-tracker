@@ -2142,9 +2142,10 @@ function drawControls(){
   /* both figures are on screen, so the subtitle explains each by its column's name, the one the switch puts first leading (owner, 30 Dec 2026) */
   const twoppSubtitle=()=>{
     const now=CYCLE==='current',both=LANES(),on=now&&!both&&CONTEST==='on',
+      /* a past term, and all terms on a phone, have the Coalition's contest alone: naming it says whose figure comes first (owner, 1 Jan 2027) */
       /* all terms beside each other: One Nation's columns start with the first month that has a figure on this basis (owner, 31 Dec 2026) */
       from=both&&!now?archiveRows().filter(hasOnTpp).map(p=>sortDate(p).slice(0,7)).sort()[0]:null,
-      who=from?`Labor versus the Coalition and, since ${monthLabel(from)}, One Nation`:!now?'either major party':'Labor versus '+(both?'its two major rivals':on?'One Nation':'the Coalition'),
+      who=from?`Labor versus the Coalition and, since ${monthLabel(from)}, One Nation`:'Labor versus '+(now&&both?'its two major rivals':on?'One Nation':'the Coalition'),
       last='according to the preference flows at '+(CYCLE==='all'?'the election that opened each term':'the last election'),
       guess='according to preference-flow estimates',
       own=both?`implied, against the Coalition: ${last}; estimated, against One Nation: ${guess}, see <em>votes</em>`:on?`estimated: ${guess}, see <em>votes</em>`:`implied: ${last}`,

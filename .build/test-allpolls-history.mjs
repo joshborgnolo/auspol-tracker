@@ -666,13 +666,13 @@ try {
   await page.setViewport({ width: 390, height: 850 });
   await page.select("#cycle", "2022");
   await page.waitForFunction(() => document.body.dataset.f === "twopp" && document.querySelector("#list .ref-ledger"));
-  assert.equal(await page.$eval("#method-key", (e) => e.textContent), "Share preferring either major party, after preferences are distributed (implied: according to the preference flows at the last election; published: by an earlier election’s flows, respondent-allocated or a mix)", "the 2025-election implied subtitle names either major party and last-election flows");
+  assert.equal(await page.$eval("#method-key", (e) => e.textContent), "Share preferring Labor versus the Coalition, after preferences are distributed (implied: according to the preference flows at the last election; published: by an earlier election’s flows, respondent-allocated or a mix)", "the 2025-election implied subtitle names Labor versus the Coalition and last-election flows");
   await page.click("#basis-toggle");
-  assert.equal(await page.$eval("#method-key", (e) => e.textContent), "Share preferring either major party, after preferences are distributed (published: by an earlier election’s flows, respondent-allocated or a mix; implied: according to the preference flows at the last election)", "the 2025-election published subtitle names pollster publication and respondent-allocated flows");
+  assert.equal(await page.$eval("#method-key", (e) => e.textContent), "Share preferring Labor versus the Coalition, after preferences are distributed (published: by an earlier election’s flows, respondent-allocated or a mix; implied: according to the preference flows at the last election)", "the 2025-election published subtitle names pollster publication and respondent-allocated flows");
   await page.click("#basis-toggle");
   await page.select("#cycle", "all");
   await page.waitForFunction(() => document.body.dataset.f === "twopp" && document.querySelector("#list table:not(.ref-ledger) tr.poll"));
-  assert.equal(await page.$eval("#method-key", (e) => e.textContent), "Share preferring either major party, after preferences are distributed (implied: according to the preference flows at the election that opened each term; published: by an earlier election’s flows, respondent-allocated or a mix)", "All names the election that opened each term");
+  assert.equal(await page.$eval("#method-key", (e) => e.textContent), "Share preferring Labor versus the Coalition, after preferences are distributed (implied: according to the preference flows at the election that opened each term; published: by an earlier election’s flows, respondent-allocated or a mix)", "All names the election that opened each term");
   await page.select("#cycle", "current");
   await page.waitForFunction(() => document.querySelector("#cycle-pick .fd-text").textContent === "next federal election" && document.body.dataset.f === "twopp");
   await page.setViewport({ width: 1280, height: 850 });

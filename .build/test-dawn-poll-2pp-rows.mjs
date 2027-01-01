@@ -149,7 +149,7 @@ try {
     assert(bare.heads.length > 3 && bare.heads.every((h) => h === "Implied,Lean,House lean") && bare.cells.every((n) => n === 3) && bare.ref === 3 && bare.wide, at("no empty Published column: " + JSON.stringify(bare).slice(0, 200)));
     assert(!bare.named, at("nor the name of its only contest"));
     assert(bare.name === "Implied 2PP" && bare.off, at("and no switch to an empty list"));
-    assert.equal(await page.$eval("#method-key", (e) => e.textContent), "Share preferring either major party, after preferences are distributed according to the preference flows at the last election", at("nor a word on published figures in the subtitle"));
+    assert.equal(await page.$eval("#method-key", (e) => e.textContent), "Share preferring Labor versus the Coalition, after preferences are distributed according to the preference flows at the last election", at("nor a word on published figures in the subtitle"));
     await page.select("#cycle", "current");
     await page.waitForFunction(() => document.querySelector("[data-basis-name]").textContent === "Published 2PP" && !document.querySelector("#basis-toggle").disabled);
     if (width === 1280) {

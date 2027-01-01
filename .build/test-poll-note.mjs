@@ -79,7 +79,7 @@ try {
       assert(!/An implied figure/.test(implied.full), at("implied: nothing on the published basis"));
       if (id === "all") assert(implied.full.includes("the AES, asked after an election, uses that election’s"), at("the AES's own flows are named"));
       if (!now) {
-        const flows = "according to the preference flows at " + (id === "all" ? "the election that opened each term" : "the last election"), head = (who = "either major party") => `Share preferring ${who}, after preferences are distributed `;
+        const flows = "according to the preference flows at " + (id === "all" ? "the election that opened each term" : "the last election"), head = (who = "Labor versus the Coalition") => `Share preferring ${who}, after preferences are distributed `;
         /* the subtitle explains the columns on screen: both, or the implied one alone in a term with nothing published.
            All terms on a wide screen has the Labor v One Nation columns too (owner, 30 Dec 2026), and says how those are worked out */
         const both = await page.$eval("#list .tp:not(.ref-ledger)", (t) => !!t.querySelector(".h-alt")), contests = !!(await page.$("#list .tp.lanes"));
