@@ -84,6 +84,20 @@ const finalDemosau = cycleSource["2022"].polls.find((p) => p.firm === "DemosAU" 
 assert.equal(finalDemosau.sampleEff, 2871, "DemosAU's exact printed effective sample");
 const finalEssential = cycleSource["2022"].polls.find((p) => p.firm === "Essential" && p.date === "2025-04-27");
 assert.equal(finalEssential.sampleEff, 1847, "Essential's exact printed effective sample");
+const youGov2025Samples = [
+  ["YouGov", "2025-01-15", 902], ["YouGov MRP", "2025-02-12", 8732],
+  ["YouGov", "2025-02-27", 924], ["YouGov", "2025-03-06", 908],
+  ["YouGov", "2025-03-13", 958], ["YouGov", "2025-03-19", 948],
+  ["YouGov MRP", "2025-03-26", 8732], ["YouGov", "2025-04-03", 968],
+  ["YouGov", "2025-04-15", 959], ["YouGov MRP", "2025-04-29", 10822],
+];
+for (const [firm, date, sampleEff] of youGov2025Samples) {
+  const row = emitted.find((p) => p.firm === firm && p.date === date);
+  assert(row, `${firm} ${date} is present`);
+  assert.equal(row.sampleEff, sampleEff, `${firm} ${date} carries its own statement's effective sample`);
+  assert(row.sampleEffNote.includes(sampleEff.toLocaleString("en-AU")), `${firm} ${date} retains the printed sample evidence`);
+  assert(row.methodUrl.endsWith(".pdf"), `${firm} ${date} links its own methodology statement`);
+}
 const finalYouGov = cycleSource["2022"].polls.find((p) => p.firm === "YouGov" && p.date === "2025-05-01");
 assert.equal(finalYouGov.sampleEff ?? null, null, "final YouGov never inherits the 11–15 April statement's effective sample");
 const pastNewspoll = cycleSource["2019"].polls.find((p) => p.firm === "Newspoll-YouGov" && p.date === "2022-05-19");

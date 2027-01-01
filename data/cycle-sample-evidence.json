@@ -1624,6 +1624,106 @@
    "methodology_url": "https://6b72024e-077a-44e2-88f5-dc1a0ed81099.usrfiles.com/ugd/b86980_cb719d0fe4174e8db63f388494e8ad97.pdf"
   }
  },
+ "2025|YouGov|2025-01-15": {
+  "cycle": "2025",
+  "firm": "YouGov",
+  "date": "2025-01-15",
+  "methodUrl": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGov_Polling_Methodolology_Statement_Jan25_YeCOEVG.pdf",
+  "methodSource": "YouGov Public Data APC methodology statement",
+  "sampleEff": 902,
+  "sampleEffSource": "Same statement, Long Methodology Statement",
+  "sampleEffQuote": "Effective sample size after weighting applied: 902"
+ },
+ "2025|YouGov MRP|2025-02-12": {
+  "cycle": "2025",
+  "firm": "YouGov MRP",
+  "date": "2025-02-12",
+  "methodUrl": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGovMRPFeb162025APCmethodologystatement_BYSxKOx.pdf",
+  "methodSource": "YouGov MRP APC methodology statement",
+  "sampleEff": 8732,
+  "sampleEffSource": "Same statement, Long Methodology Statement",
+  "sampleEffQuote": "Effective sample size: 8,732"
+ },
+ "2025|YouGov|2025-02-27": {
+  "cycle": "2025",
+  "firm": "YouGov",
+  "date": "2025-02-27",
+  "methodUrl": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGovAPCmethodologystatement28022025_2RPXYrC.pdf",
+  "methodSource": "YouGov Public Data APC methodology statement",
+  "sampleEff": 924,
+  "sampleEffSource": "Same statement, Long Methodology Statement",
+  "sampleEffQuote": "Effective sample size after weighting applied: 924"
+ },
+ "2025|YouGov|2025-03-06": {
+  "cycle": "2025",
+  "firm": "YouGov",
+  "date": "2025-03-06",
+  "methodUrl": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGovAPCmethodologystatement07032025_fqyL75t.pdf",
+  "methodSource": "YouGov Public Data APC methodology statement",
+  "sampleEff": 908,
+  "sampleEffSource": "Same statement, Long Methodology Statement",
+  "sampleEffQuote": "Effective sample size after weighting applied: 908"
+ },
+ "2025|YouGov|2025-03-13": {
+  "cycle": "2025",
+  "firm": "YouGov",
+  "date": "2025-03-13",
+  "methodUrl": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGovAPCmethodologystatement14032025_W3FOLJx.pdf",
+  "methodSource": "YouGov Public Data APC methodology statement",
+  "sampleEff": 958,
+  "sampleEffSource": "Same statement, Long Methodology Statement",
+  "sampleEffQuote": "Effective sample size after weighting applied: 958"
+ },
+ "2025|YouGov|2025-03-19": {
+  "cycle": "2025",
+  "firm": "YouGov",
+  "date": "2025-03-19",
+  "methodUrl": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGov_Polling_Methodolology_Statement_210325_5l8xWe9.pdf",
+  "methodSource": "YouGov Public Data APC methodology statement",
+  "sampleEff": 948,
+  "sampleEffSource": "Same statement, Long Methodology Statement",
+  "sampleEffQuote": "Effective sample size after weighting applied: 948"
+ },
+ "2025|YouGov MRP|2025-03-26": {
+  "cycle": "2025",
+  "firm": "YouGov MRP",
+  "date": "2025-03-26",
+  "methodUrl": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGov_MRP_Polling_Methodolology_300325_atdExOI_P3BcmJg.pdf",
+  "methodSource": "YouGov MRP APC methodology statement",
+  "sampleEff": 8732,
+  "sampleEffSource": "Same statement, Long Methodology Statement",
+  "sampleEffQuote": "Effective sample size: 8,732"
+ },
+ "2025|YouGov|2025-04-03": {
+  "cycle": "2025",
+  "firm": "YouGov",
+  "date": "2025-04-03",
+  "methodUrl": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGov_Polling_Methodolology_Statement_040425_lu1SUgb.pdf",
+  "methodSource": "YouGov Public Data APC methodology statement",
+  "sampleEff": 968,
+  "sampleEffSource": "Same statement, Long Methodology Statement",
+  "sampleEffQuote": "Effective sample size after weighting applied: 968"
+ },
+ "2025|YouGov|2025-04-15": {
+  "cycle": "2025",
+  "firm": "YouGov",
+  "date": "2025-04-15",
+  "methodUrl": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGov_Polling_Methodolology_Statement_180425_ekPXPCO.pdf",
+  "methodSource": "YouGov Public Data APC methodology statement",
+  "sampleEff": 959,
+  "sampleEffSource": "Same statement, Long Methodology Statement",
+  "sampleEffQuote": "Effective sample size after weighting applied: 959"
+ },
+ "2025|YouGov MRP|2025-04-29": {
+  "cycle": "2025",
+  "firm": "YouGov MRP",
+  "date": "2025-04-29",
+  "methodUrl": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGov_Public_Data_Public_Polling_Methodolology_StatementMay1st_Yi7MdmN.pdf",
+  "methodSource": "YouGov MRP APC methodology statement",
+  "sampleEff": 10822,
+  "sampleEffSource": "Same statement, Long Methodology Statement",
+  "sampleEffQuote": "Effective sample size: 10,822"
+ },
  "1998|Newspoll|1998-01-18": {
   "cycle": "1998",
   "firm": "Newspoll",
