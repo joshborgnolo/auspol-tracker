@@ -1624,6 +1624,60 @@
    "methodology_url": "https://6b72024e-077a-44e2-88f5-dc1a0ed81099.usrfiles.com/ugd/b86980_cb719d0fe4174e8db63f388494e8ad97.pdf"
   }
  },
+ "2022|Dynata Exit|2022-05-25": {
+  "cycle": "2022",
+  "firm": "Dynata Exit",
+  "date": "2022-05-25",
+  "methodUrl": "https://australiainstitute.org.au/wp-content/uploads/2022/07/Polling-Voting-behaviour-and-gender-WEB-1.pdf",
+  "methodSource": "Australia Institute Voting behaviour and gender report",
+  "sampleEff": 1370,
+  "sampleEffSource": "Same report, methodology appendix",
+  "sampleEffQuote": "This resulted in an effective sample size of 1,370 for the poll in May"
+ },
+ "2025|Dynata|2022-06-17": {
+  "cycle": "2025",
+  "firm": "Dynata",
+  "date": "2022-06-17",
+  "methodUrl": "https://australiainstitute.org.au/wp-content/uploads/2022/07/Polling-Voting-behaviour-and-gender-WEB-1.pdf",
+  "methodSource": "Australia Institute Voting behaviour and gender report",
+  "sampleEff": 996,
+  "sampleEffSource": "Same report, methodology appendix",
+  "sampleEffQuote": "and 996 for the poll in June"
+ },
+ "2025|Essential|2022-12-11": {
+  "cycle": "2025",
+  "firm": "Essential",
+  "date": "2022-12-11",
+  "methodUrl": "https://essentialreport.com.au/wp-content/uploads/2022/12/Essential-Report-Disclosure-Statement-13_12_22-Full-Questionnaire.pdf",
+  "methodSource": "Essential disclosure statement, Individual Survey Details",
+  "sampleEff": 906,
+  "sampleEffSource": "Same disclosure statement, Individual Survey Details",
+  "sampleEffQuote": "13-Dec-22 7-Dec-22 11-Dec22 National 1,042 87% 906 ±3.3%"
+ },
+ "2022|Ipsos|2022-04-02": {
+  "cycle": "2022",
+  "firm": "Ipsos",
+  "date": "2022-04-02",
+  "sampleEff": 2335,
+  "sampleEffSource": "Ipsos AFR APC Methodology Disclosure Statement, Long Methodology Disclosure Statement F2a",
+  "sampleEffQuote": "Effective sample size = Total sample n=2,335"
+ },
+ "2022|Ipsos|2022-04-23": {
+  "cycle": "2022",
+  "firm": "Ipsos",
+  "date": "2022-04-23",
+  "sampleEff": 2097,
+  "sampleEffSource": "Ipsos AFR APC Methodology Disclosure Statement, Long Methodology Disclosure Statement F2a",
+  "sampleEffQuote": "Effective sample size = Total sample n=2,097"
+ },
+ "2022|Ipsos|2022-05-07": {
+  "cycle": "2022",
+  "firm": "Ipsos",
+  "date": "2022-05-07",
+  "sampleEff": 2163,
+  "sampleEffSource": "Ipsos AFR APC Methodology Disclosure Statement, Long Methodology Disclosure Statement F2a",
+  "sampleEffQuote": "Effective sample size = Total sample n=2,163"
+ },
  "2022|YouGov MRP|2022-05-07": {
   "cycle": "2022",
   "firm": "YouGov MRP",
@@ -1632,6 +1686,46 @@
   "methodSource": "YouGov News MRP APC methodology statement",
   "sampleEffSource": "Same statement; no effective sample is published because only modelled estimates are presented",
   "sampleEffQuote": "N/A – weighted results not published, only modelled estimates"
+ },
+ "2025|DemosAU|2024-11-21": {
+  "cycle": "2025",
+  "firm": "DemosAU",
+  "date": "2024-11-21",
+  "methodUrl": "https://demosau.com/wp-content/uploads/2024/11/Fed-Poll-19-21-Nov-2024.pdf",
+  "methodSource": "DemosAU wave report's APC methodology statement",
+  "sampleEff": 540,
+  "sampleEffSource": "Same report, Long Methodology Statement",
+  "sampleEffQuote": "Effective sample size after weighting applied: 540"
+ },
+ "2025|DemosAU|2025-02-01": {
+  "cycle": "2025",
+  "firm": "DemosAU",
+  "date": "2025-02-01",
+  "methodUrl": "https://demosau.com/wp-content/uploads/2025/02/Fed-Poll-28-Jan-1-Feb-2025-Methodology-Statement.pdf",
+  "methodSource": "DemosAU APC methodology statement",
+  "sampleEff": 708,
+  "sampleEffSource": "Same statement, Long Methodology Statement",
+  "sampleEffQuote": "Effective sample size after weighting applied: 708"
+ },
+ "2025|DemosAU|2025-04-23": {
+  "cycle": "2025",
+  "firm": "DemosAU",
+  "date": "2025-04-23",
+  "methodUrl": "https://demosau.com/wp-content/uploads/2025/04/DemosAUQuestionPro-National-Poll-April-22-23-2025-1.pdf",
+  "methodSource": "DemosAU wave report's APC methodology statement",
+  "sampleEff": 659,
+  "sampleEffSource": "Same report, Long Methodology Statement",
+  "sampleEffQuote": "Effective sample size after weighting applied: 659"
+ },
+ "2025|DemosAU|2025-04-29": {
+  "cycle": "2025",
+  "firm": "DemosAU",
+  "date": "2025-04-29",
+  "methodUrl": "https://demosau.com/wp-content/uploads/2025/05/DemosAU-Report-Gazette-National-Poll-April-27-29.pdf",
+  "methodSource": "DemosAU wave report's APC methodology statement",
+  "sampleEff": 1206,
+  "sampleEffSource": "Same report, Long Methodology Statement",
+  "sampleEffQuote": "Effective sample size after weighting applied: 1,206"
  },
  "2025|YouGov|2023-09-29": {
   "cycle": "2025",

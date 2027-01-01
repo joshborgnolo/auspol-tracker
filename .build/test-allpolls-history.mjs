@@ -105,6 +105,18 @@ for (const [firm, date, sampleEff] of youGovHistoricalSamples) {
   assert(row.sampleEffNote.includes(sampleEff.toLocaleString("en-AU")), `${firm} ${date} retains the printed sample evidence`);
   assert(row.methodUrl.endsWith(".pdf"), `${firm} ${date} links its own methodology statement`);
 }
+for (const [firm, date, sampleEff] of [
+  ["Dynata (exit)", "2022-05-25", 1370], ["Dynata", "2022-06-17", 996],
+  ["Essential", "2022-12-11", 906],
+  ["Ipsos", "2022-04-02", 2335], ["Ipsos", "2022-04-23", 2097], ["Ipsos", "2022-05-07", 2163],
+  ["DemosAU", "2024-11-21", 540], ["DemosAU", "2025-02-01", 708],
+  ["DemosAU", "2025-04-23", 659], ["DemosAU", "2025-04-29", 1206],
+]) {
+  const row = emitted.find((p) => p.firm === firm && p.date === date);
+  assert.equal(row.sampleEff, sampleEff, `${firm} ${date}: exact-wave effective sample recovered`);
+  assert(row.sampleEffNote.includes(sampleEff.toLocaleString("en-AU")), `${firm} ${date}: printed sample evidence retained`);
+  assert(row.methodUrl, `${firm} ${date}: matching methodology statement remains linked`);
+}
 assert(emitted.find((p) => p.firm === "YouGov" && p.date === "2024-09-19").sampleEffNote.includes("misprint"), "the September statement's one-day typo stays documented");
 const mrp2022 = emitted.find((p) => p.firm === "YouGov MRP" && p.date === "2022-05-07");
 assert.equal(mrp2022.sampleEff ?? null, null, "the 2022 MRP statement explicitly reports effective sample as N/A");
