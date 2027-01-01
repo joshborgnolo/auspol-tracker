@@ -28,8 +28,8 @@ export function menuThemeSwitch(menu) {
     return b;
   });
   box.append(label, group);
-  const list = menu.querySelector('ul');
-  if (list) list.after(box); else menu.append(box);
+  const foot = menu.querySelector('.menu-foot');
+  if (foot) foot.prepend(box); else menu.append(box);
 
   function set(value, keep) {
     if (value === 'auto') delete root.dataset.theme; else root.dataset.theme = value;

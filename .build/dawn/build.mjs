@@ -41,6 +41,7 @@ import { pollsterLabel } from "./poll-heading.mjs";
 import { heroSlides, newestPublished, rowKey, rowQuestions, pubopCss, pubopApp } from "./po-data.mjs";
 import { ISSUES as ISSUE_NAMES } from "../issues-parse.mjs";
 import { themeHeadScript } from "./theme-toggle.mjs";
+import { fillMenu, menuSky } from "./site-menu.mjs";
 import { ensureGoogleTag } from "../google-tag.mjs";
 import { steady } from "../steady-json.mjs";
 import { pollTermFiles } from "./poll-term-files.mjs";
@@ -260,10 +261,10 @@ export function buildDawn({ root = path.resolve(HERE, "..", ".."), assets = path
   const sharedCard = card ?? (fs.existsSync(cardPath) ? JSON.parse(fs.readFileSync(cardPath, "utf8")) : null);
   const menuShortcuts = fs.readFileSync(path.join(HERE, "menu-shortcuts.mjs"), "utf8").replaceAll("export function", "function");
   const themeSwitch = fs.readFileSync(path.join(HERE, "theme-toggle.mjs"), "utf8").replace(/^export const .*\n/gm, "").replaceAll("export function", "function");
-  const themeStyle = `<style>\n${fs.readFileSync(path.join(HERE, "theme-toggle.css"), "utf8")}</style>\n`;
+  const themeStyle = `<style>\n${fs.readFileSync(path.join(HERE, "site-menu.css"), "utf8")}${fs.readFileSync(path.join(HERE, "theme-toggle.css"), "utf8")}</style>\n`;
   let ticker = "";   // dawn/ticker.<hash>.js, once it is written
   const tickerStyle = `<style>\n${fs.readFileSync(path.join(HERE, "next-ticker.css"), "utf8")}</style>\n`;
-  const withHead = (file, content) => (typeof content === "string" && file.endsWith("index.html")
+  const withHead = (file, raw, content = typeof raw === "string" ? fillMenu(raw) : raw) => (typeof content === "string" && file.endsWith("index.html")
     ? content.replace(/<title>[^<]*<\/title>\n/, (t) => t + headMeta(content, path.relative(root, path.dirname(file)), sharedCard)) : content);
   const write = (file, raw, content = withHead(file, raw)) => {
     const output = typeof content === "string" && file.endsWith("index.html") && content.includes('id="menu"')
@@ -273,7 +274,8 @@ return menuPageShortcuts(document.getElementById("menu"));})();
 </script>
 <script>
 (()=>{${themeSwitch}
-menuThemeSwitch(document.getElementById("menu"));})();
+menuThemeSwitch(document.getElementById("menu"));
+(${menuSky})(document.getElementById("menu"));})();
 </script>
 </body>`)
       : content;
@@ -758,7 +760,7 @@ menuThemeSwitch(document.getElementById("menu"));})();
       caveat: () => CAVEAT.map((t) => "<p>" + esc(t) + "</p>").join(""), yearOptions: (P) => P.primaries.map((c) => `<option value="${c.year}">${c.year}</option>`).join("") } });
   /* the host's 404: one sunrise, with no content-page URL, index entry or legacy chrome */
   const notFoundFile = path.join(out, "404.html");
-  let notFound = withBounce(fs.readFileSync(path.join(HERE, "template-404.html"), "utf8"))
+  let notFound = withBounce(fillMenu(fs.readFileSync(path.join(HERE, "template-404.html"), "utf8")))
     .replace("<!-- THEME_SCRIPT -->", () => themeHeadScript)
     .replace("/*{{SHARED:css}}*/", () => sharedBlock(base, "css"))
     .replace("/*{{SHARED:logo}}*/", () => sharedBlock(base, "logo"))
@@ -769,7 +771,8 @@ return menuPageShortcuts(document.getElementById("menu"));})();
 </script>
 <script>
 (()=>{${themeSwitch}
-menuThemeSwitch(document.getElementById("menu"));})();
+menuThemeSwitch(document.getElementById("menu"));
+(${menuSky})(document.getElementById("menu"));})();
 </script>`)
     .replace("/*{{SHARED:sky}}*/", () => sharedBlock(base, "sky"))
     .replace("/*{{SHARED:nav}}*/", () => sharedBlock(base, "nav"))

@@ -65,7 +65,7 @@ try {
     });
     assert.equal(a.h2, "Contact", `${width}px: the page is called Contact`);
     assert.equal(a.title, "auspol tracker – contact", `${width}px: the document title`);
-    assert.equal(a.current, "contact", `${width}px: the menu marks contact as this page`);
+    assert.equal(a.current, "Contact", `${width}px: the menu marks contact as this page`);
     assert.equal(a.sections, 1, `${width}px: one panel`);
     assert.equal(a.paper, false, `${width}px: no paper section under the sky`);
     assert.equal(a.kinds, 0, `${width}px: no topic chooser`);

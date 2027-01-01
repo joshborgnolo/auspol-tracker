@@ -70,19 +70,6 @@ body{margin:0;touch-action:manipulation;min-height:100%;background:var(--bg);col
 .burger[aria-expanded=true] i:nth-child(2){opacity:0}
 .burger[aria-expanded=true] i:nth-child(3){transform:translateY(-6.6px) rotate(-45deg)}
 
-/* menu */
-.menu{position:fixed;inset:0;z-index:15;background:#0b1433;color:#f3f0ff;padding:calc(var(--navh) + env(safe-area-inset-top) + 20px) var(--g) calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:24px;overflow:auto}
-.menu[hidden]{display:none}
-.menu ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
-.menu a,.menu .soon{font:400 clamp(18px,min(8.6vw,calc((100vh - 140px)/23.6)),44px)/1.18 var(--serif);letter-spacing:-.015em;color:inherit;text-decoration:none;display:flex;align-items:center;gap:12px;white-space:nowrap;min-width:max-content}
-/* seventeen entries: sized by the screen's height on a phone, two columns on a wide screen, so none is
-   a scroll away */
-@media(min-width:900px){.menu ul{grid-template-columns:repeat(2,max-content);grid-template-rows:repeat(10,auto);grid-auto-flow:column;column-gap:96px}.menu a,.menu .soon{font-size:clamp(28px,4.8vh,44px)}}
-.menu .soon{color:#8f95bd}
-.menu .soon small{font:500 12.5px/1 var(--sans);letter-spacing:0;color:#9aa0c6;border:1px solid #39416d;border-radius:99px;padding:5px 9px}
-.menu .menu-page-number{flex:0 0 1.8em;font:500 14px/1 var(--sans);font-variant-numeric:tabular-nums;color:#a9b1d3}
-.menu-shortcut-hint{display:none;margin:0;font:400 13px/1.5 var(--sans);color:#a9b1d3}
-@media(min-width:960px){.menu-shortcut-hint{display:block}}
 
 /* hero */
 @supports (height:100dvh){:root{--tbd:calc(100lvh - 100dvh)}}
@@ -155,8 +142,8 @@ main>section.sec:last-child{--ext:0px}
    behind the bar): WebKit lets a hidden copy fall out of step with the scroll, and out of step it
    leaves the page's pale ground in the bar */
 .attop .twin{opacity:0}
-/* with the menu open the bar is the menu's own ground, so the list scrolls up under it like the page does under the bar */
-.menu-on .twin{opacity:1;background:#0b1433}.menu-on .tsky{opacity:0}
+/* with the menu open the bar shows the menu's own sky, and its list stops at the bar */
+.menu-on .twin{opacity:0}
 .sunk .tsky{opacity:0}
 .tsky{position:absolute;top:0;left:0;width:100%;overflow:hidden;height:calc(100vh + var(--ext));height:calc(100lvh + var(--ext));background:linear-gradient(to bottom,var(--z) 0%,var(--m) 42%,var(--l) 74%,var(--h) 100%)}
 /* one px of scroll is one px of slide; over 8192px the progress (scroll/8192) is exact in binary, so the copy never lands between pixels */
@@ -579,17 +566,69 @@ svg .gv{font-size:11.5px;font-weight:500;stroke-width:3px}
 .dnx-item.dnx-park{display:none}
 </style>
 <style>
+/* the ☰ menu: dusk over the page. The sky is the hero's an hour on, dark enough for white type whatever the hour,
+   with the sun sinking to the room under the list (menuSky). The list scrolls under the bar, on a screen too short for it */
+.menu{--mg:max(18px,env(safe-area-inset-left),calc((100vw - 1180px)/2));--mrow:clamp(44px,5.9vh,54px);--mgap:clamp(4px,1.5vh,16px);--mline:rgb(238 238 255/.24);position:fixed;inset:0;z-index:15;color:#f6f4ff;transition:opacity .3s ease,display .3s allow-discrete}
+.menu[hidden]{display:none;opacity:0;pointer-events:none}
+/* the list comes in once the sky has covered the page's own words */
+.menu-in{transition:opacity .3s ease .14s}
+@starting-style{.menu:not([hidden]),.menu:not([hidden]) .menu-in{opacity:0}}
+/* on a touch screen it runs on behind the browser's toolbar, as the page does */
+.menu-sky{position:absolute;inset:0 0 calc(-1*var(--ext,0px));overflow:clip;pointer-events:none;background:radial-gradient(110% 42% at 50% 104%,rgba(255,120,50,.62) 0%,rgba(250,80,90,.3) 34%,rgba(180,80,160,.13) 60%,transparent 82%),linear-gradient(to bottom,#080d2a 0%,#141d52 42%,#2f2f74 74%,#604082 100%)}
+.menu-sky::after{content:"";position:absolute;inset:0;background:var(--grain,none) 0 0/128px 128px;opacity:.22}
+.menu-sky canvas{position:absolute;inset:0;width:100%;height:100%}
+.menu-sun{--md:min(72vw,38vh);position:absolute;left:calc(50% - var(--md)/2);width:var(--md);height:var(--md);bottom:calc(var(--md)/-2 + var(--ext,0px));transform:translateY(var(--y,20%));will-change:transform}
+.menu-sun i{position:absolute;border-radius:50%}
+.menu-halo{inset:-110%;background:radial-gradient(circle closest-side,rgba(255,150,70,.5) 0%,rgba(255,120,60,.26) 24%,rgba(255,110,90,.09) 46%,transparent 70%)}
+.menu-limb{inset:-16%;background:radial-gradient(circle closest-side,#ff5a1c 0%,#ff6c22 72%,#ff8a2e 79%,#ffa040 84%,rgba(255,160,70,.45) 91%,rgba(255,170,90,0) 100%)}
+.menu-core{inset:0;background:radial-gradient(circle closest-side at 50% 46%,#ec3a24 0%,#d6241e 62%,#ba181a 90%,#ee4420 97%,rgba(255,96,30,0) 100%)}
+.menu-in{position:absolute;inset:calc(var(--navh) + env(safe-area-inset-top)) 0 0;overflow:auto;overscroll-behavior:contain;padding:clamp(2px,1.7vh,20px) var(--mg) calc(12px + env(safe-area-inset-bottom))}
+.menu-gh{margin:0;font:600 14px/20px var(--sans);color:rgb(238 238 255/.74)}
+.menu ul{list-style:none;margin:0;padding:0}
+.menu-group{padding-bottom:var(--mgap)}
+.menu-group+.menu-group{border-top:1px solid var(--mline);padding-top:var(--mgap)}
+/* the first column is the wider: it holds the longest names */
+.menu ul{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);column-gap:28px}
+.menu a{display:flex;align-items:center;height:var(--mrow);font:400 clamp(18px,5.4vw,27px)/1.2 var(--serif);letter-spacing:-.015em;color:inherit;text-decoration:none;white-space:nowrap;min-width:max-content}
+@media(hover:hover){.menu a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}}
+.menu :focus-visible{outline:2px solid #f6f4ff;outline-offset:2px;border-radius:6px}
+/* a small sun marks the page you're on */
+.menu a[aria-current]::after{content:"";flex:none;width:9px;height:9px;margin-left:10px;border-radius:50%;background:#e0301f;box-shadow:0 0 0 2px #ff8a2e,0 0 10px 3px rgba(255,138,46,.5)}
+.menu .menu-page-number{display:none;flex:0 0 30px;font:500 14px/1 var(--sans);letter-spacing:0;font-variant-numeric:tabular-nums;color:rgb(238 238 255/.66)}
+.menu-shortcut-hint{display:none;margin:0;font:400 13px/1.5 var(--sans);color:rgb(238 238 255/.74)}
+@media(min-width:960px){.menu-shortcut-hint{display:block}}
+.menu-foot{display:flex;align-items:center;gap:28px}
+@media(max-width:959px){
+  .menu-site{padding:0}
+  .menu-group+.menu-site{padding-top:0}
+  .menu-site .menu-gh{display:none}
+  .menu-site ul{display:flex;justify-content:space-between}
+  .menu-site a{font:500 16px/1 var(--sans);letter-spacing:0}
+}
+/* a laptop sets the groups side by side, a line between each, with the numbers the keyboard takes */
+@media(min-width:960px){
+  .menu{--mrow:clamp(44px,5.8vh,52px)}
+  .menu-in{padding-top:clamp(12px,4.8vh,44px)}
+  .menu-groups{display:flex;justify-content:space-between}
+  .menu-group{padding:0}
+  .menu-group+.menu-group{border:0;padding:0;position:relative}
+  .menu-group+.menu-group{border-left:1px solid var(--mline);padding-left:clamp(14px,2.6vw,38px)}
+  .menu-gh{padding-left:30px;margin-bottom:8px}
+  .menu ul{display:block}
+  .menu a{font-size:clamp(21px,2.05vw,29px)}
+  .menu .menu-page-number{display:block}
+  .menu-foot{margin-top:clamp(12px,3.6vh,36px);padding-left:30px}
+}
+@media(prefers-reduced-motion:reduce){.menu,.menu-in{transition:none}}
 /* the menu's colour theme switch: Auto follows the device; Light or Dark is kept in localStorage
-   (apt-theme) and set on <html data-theme> by the head script before the first paint */
-.menu-theme{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0}
-.menu-theme-l{font:500 14px/1 var(--sans);color:#a9b1d3}
-.menu-theme-g{display:inline-flex;gap:2px;padding:3px;border:1px solid #39416d;border-radius:99px}
-.menu-theme button{font:500 14px/1 var(--sans);letter-spacing:0;color:#c3c8e4;background:none;border:0;border-radius:99px;padding:8px 14px;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.menu-theme button:hover{color:#fff}
-.menu-theme button[aria-pressed=true]{background:#f3f0ff;color:#0b1433}
-.menu-theme button:focus-visible{outline:2px solid #ffb24e;outline-offset:2px}
-/* the links are sized by the screen's height on a phone: leave room for this row */
-@media(max-width:899px){.menu a,.menu .soon{font-size:clamp(18px,min(8.6vw,calc((100vh - 200px)/23.6)),44px)}}
+   (apt-theme) and set on <html data-theme> by the head script before the first paint. Plain words, the
+   chosen one underlined as the bar underlines the page you're on */
+.menu-theme{display:flex;align-items:center;gap:10px;margin:0}
+.menu-theme-l{font:400 15px/1 var(--sans);color:rgb(238 238 255/.74)}
+.menu-theme-g{display:flex;gap:4px}
+.menu-theme button{font:400 15px/1 var(--sans);letter-spacing:0;color:rgb(238 238 255/.74);background:none;border:0;min-width:44px;height:44px;padding:0 8px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.menu-theme button:hover,.menu-theme button[aria-pressed=true]{color:#fff}
+.menu-theme button[aria-pressed=true]{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:7px}
 </style>
 </head>
 <body>
@@ -603,28 +642,16 @@ svg .gv{font-size:11.5px;font-weight:500;stroke-width:3px}
 </header>
 
 <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="More" hidden>
-  <ul>
-    <li><a href="../#votes">votes</a></li>
-    <li><a href="../polls/">polls</a></li>
-    <li><a href="../vote-switching/">vote switching</a></li>
-    <li><a href="../preference-flows/">preference flows</a></li>
-    <li><a href="../leadership-ratings/">leadership ratings</a></li>
-    <li><a href="../mood/">mood</a></li>
-    <li><a href="../economy/">economy</a></li>
-    <li><a href="../public-opinion/">public opinion</a></li>
-    <li><a href="#top" aria-current="page">AES trends</a></li>
-    <li><a href="../issues/">issues</a></li>
-    <li><a href="../demographics/">demographics</a></li>
-    <li><a href="../past-cycles/">past cycles</a></li>
-    <li><a href="../poll-disagreement/">poll disagreement</a></li>
-    <li><a href="../polls-vs-results/">polls vs results</a></li>
-    <li><a href="../decidedness/">decidedness</a></li>
-    <li><a href="../electoral-map/">electoral map</a></li>
-    <li><span class="soon">method <small>soon</small></span></li>
-    <li><a href="../changelog/">changelog</a></li>
-    <li><a href="../downloads/">downloads</a></li>
-    <li><a href="../contact/">contact</a></li>
-  </ul>
+  <div class="menu-sky" aria-hidden="true"><div class="menu-sun"><i class="menu-halo"></i><i class="menu-limb"></i><i class="menu-core"></i></div></div>
+  <div class="menu-in">
+    <div class="menu-groups">
+      <div class="menu-group menu-vote"><p class="menu-gh" id="menu-gh-vote">The vote</p><ul aria-labelledby="menu-gh-vote"><li><a href="../#votes">Votes</a></li><li><a href="../vote-switching/">Vote switching</a></li><li><a href="../preference-flows/">Preference flows</a></li><li><a href="../demographics/">Demographics</a></li><li><a href="../decidedness/">Decidedness</a></li><li><a href="../electoral-map/">Electoral map</a></li></ul></div>
+      <div class="menu-group menu-country"><p class="menu-gh" id="menu-gh-country">The country</p><ul aria-labelledby="menu-gh-country"><li><a href="../leadership-ratings/">Leadership ratings</a></li><li><a href="../issues/">Issues</a></li><li><a href="../mood/">Mood</a></li><li><a href="../economy/">Economy</a></li><li><a href="../public-opinion/">Public opinion</a></li><li><a href="#top" aria-current="page">AES trends</a></li></ul></div>
+      <div class="menu-group menu-polls"><p class="menu-gh" id="menu-gh-polls">The polls</p><ul aria-labelledby="menu-gh-polls"><li><a href="../polls/">Polls</a></li><li><a href="../past-cycles/">Past cycles</a></li><li><a href="../poll-disagreement/">Poll disagreement</a></li><li><a href="../polls-vs-results/">Polls vs results</a></li></ul></div>
+      <div class="menu-group menu-site"><p class="menu-gh" id="menu-gh-site">This site</p><ul aria-labelledby="menu-gh-site"><li><a href="../changelog/">Changelog</a></li><li><a href="../downloads/">Downloads</a></li><li><a href="../contact/">Contact</a></li></ul></div>
+    </div>
+    <div class="menu-foot"></div>
+  </div>
 </div>
 
 <main>
@@ -2667,7 +2694,7 @@ function menuPageShortcuts(menu) {
   const hint = doc.createElement('p');
   hint.className = 'menu-shortcut-hint';
   hint.textContent = "Type a page's number to go there";
-  menu.append(hint);
+  (menu.querySelector?.('.menu-foot') || menu).append(hint);
 
   let pending = '', timer = null;
   function clear() {
@@ -2729,8 +2756,8 @@ function menuThemeSwitch(menu) {
     return b;
   });
   box.append(label, group);
-  const list = menu.querySelector('ul');
-  if (list) list.after(box); else menu.append(box);
+  const foot = menu.querySelector('.menu-foot');
+  if (foot) foot.prepend(box); else menu.append(box);
 
   function set(value, keep) {
     if (value === 'auto') delete root.dataset.theme; else root.dataset.theme = value;
@@ -2745,7 +2772,55 @@ function menuThemeSwitch(menu) {
   win.addEventListener('storage', (e) => { if (e.key === 'apt-theme' || e.key === null) set(read(), false); });
 }
 
-menuThemeSwitch(document.getElementById("menu"));})();
+menuThemeSwitch(document.getElementById("menu"));
+(function menuSky(menu) {
+  const doc = menu.ownerDocument, win = doc.defaultView;
+  const sky = menu.querySelector('.menu-sky'), sun = menu.querySelector('.menu-sun'), foot = menu.querySelector('.menu-foot');
+  let drawn = 0;
+  /* a few faint stars and the hero's film grain, from one seed */
+  function draw() {
+    const W = sky.clientWidth, H = sky.clientHeight, dpr = Math.min(2, win.devicePixelRatio || 1);
+    if (drawn === W) return;
+    drawn = W;
+    let g = 99;
+    const r = () => (g = g * 16807 % 2147483647) / 2147483647;
+    sky.querySelectorAll('canvas').forEach((c) => c.remove());
+    const c = doc.createElement('canvas');
+    c.width = W * dpr; c.height = H * dpr;
+    const x = c.getContext('2d');
+    if (!x) return;
+    x.scale(dpr, dpr); x.fillStyle = '#fff';
+    for (let i = Math.round(Math.min(130, 30 + W / 14)); i--;) {
+      x.globalAlpha = .12 + r() * .2;
+      x.beginPath(); x.arc(r() * W, r() ** 1.5 * H * .6, .6 + r() * .6, 0, 7); x.fill();
+    }
+    sky.prepend(c);
+    const n = doc.createElement('canvas'), N = n.width = n.height = 256, y = n.getContext('2d'), im = y.createImageData(N, N), d = im.data;
+    for (let i = 0; i < d.length; i += 4) {
+      const v = Math.sqrt(-2 * Math.log(r())) * Math.cos(6.2832 * r());
+      d[i] = d[i + 1] = d[i + 2] = v > 0 ? 255 : 0; d[i + 3] = Math.min(255, Math.abs(v) * (v > 0 ? 26 : 34));
+    }
+    y.putImageData(im, 0, 0);
+    sky.style.setProperty('--grain', `url(${n.toDataURL()})`);
+  }
+  /* the sun rests in the room left under the list, its glow clear of the last row */
+  function place() {
+    const d = sun.offsetWidth, room = menu.clientHeight - (foot.getBoundingClientRect().bottom - menu.querySelector('.menu-in').getBoundingClientRect().top + menu.querySelector('.menu-in').offsetTop);
+    const crest = Math.max(-.3 * d, Math.min(.55 * d, room - .15 * d));
+    sun.style.setProperty('--y', Math.round(d / 2 - crest) + 'px');
+  }
+  function opened() {
+    menu.querySelector('.menu-in').scrollTop = 0;
+    draw(); place();
+    if (!sun.animate || win.matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+    /* it sinks from where the page's own sun stands, when that is on screen */
+    const own = doc.getElementById('sun'), a = own && own.getBoundingClientRect(), b = sun.getBoundingClientRect();
+    const up = a && a.width && a.bottom > 0 && a.top < win.innerHeight ? a.top - b.top : -b.width * .25;
+    sun.animate([{ translate: `0 ${up}px` }, { translate: '0 0' }], { duration: 800, easing: 'cubic-bezier(.3,.8,.3,1)' });
+  }
+  new win.MutationObserver(() => { if (!menu.hidden) opened(); }).observe(menu, { attributes: true, attributeFilter: ['hidden'] });
+  win.addEventListener('resize', () => { if (!menu.hidden) { draw(); place(); } });
+})(document.getElementById("menu"));})();
 </script>
 </body>
 </html>

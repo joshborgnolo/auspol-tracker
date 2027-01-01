@@ -6,7 +6,7 @@
    its own. .edge is that element: it holds the sky's top colour and paints nothing, as its background is clipped
    to a content box with no height. Safari ignores one of 10px or less. */
 .edge{position:fixed;top:0;left:0;right:0;z-index:21;height:0;padding-top:16px;pointer-events:none;background-color:var(--z,#0a1230);background-clip:content-box}
-.menu-on .edge{background-color:#0b1433}
+.menu-on .edge{background-color:#080d2a}
 /* the pull (touch screens). A swipe down on a one-panel page is the page's own: bounce.js lifts the sky, the sun
    and the copy with the finger (--lift) and springs them back when it lets go. Left to Safari it was worse each way:
    its snap turned swipes back and stuck, a script over its scroll shuddered, and its own bounce shows a flat colour

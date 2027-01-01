@@ -15,7 +15,7 @@ export function menuPageShortcuts(menu) {
   const hint = doc.createElement('p');
   hint.className = 'menu-shortcut-hint';
   hint.textContent = "Type a page's number to go there";
-  menu.append(hint);
+  (menu.querySelector?.('.menu-foot') || menu).append(hint);
 
   let pending = '', timer = null;
   function clear() {

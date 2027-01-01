@@ -8,6 +8,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { sharedBlock } from "../dawn/build.mjs";
 import { themeHeadScript } from "../dawn/theme-toggle.mjs";
+import { fillMenu, menuSky } from "../dawn/site-menu.mjs";
 import { ensureGoogleTag } from "../google-tag.mjs";
 import { fdate } from "../dawn/copy.mjs";
 import { RULES } from "./model.mjs";
@@ -60,13 +61,13 @@ export function buildPage() {
     miss15: rms(on15).toFixed(2), miss8: rms(E.finals).toFixed(2), n15: String(on15.length), n8: String(E.finals.length),
   };
   const data = { asOf: R.asOf, R: { ...R, heads: { nowcast: majorityHead(R.nowcast), forecast: majorityHead(R.forecast) } }, E, B };
-  let h = fs.readFileSync(path.join(HERE, "template.html"), "utf8")
+  let h = fillMenu(fs.readFileSync(path.join(HERE, "template.html"), "utf8"))
     .replace(/\/\*\{\{SHARED:([a-z]+)\}\}\*\//g, (m, k) => shared(k)).replace(/\/\*\{\{FILTERSCSS\}\}\*\//g, "").replace("/*{{CAPTIONFIT}}*/", () => T("caption-fit.js").replace(/<\/script/gi, "<\\/script")).replace("/*{{STARS}}*/", () => T("stars.js").trim())
     .replace(/\{\{([A-Za-z0-9]+)\}\}/g, (m, k) => (k in words ? esc(words[k]) : m)).replace("{{DATA}}", () => JSON.stringify(data).replace(/</g, "\\u003c"));
   const left = h.match(/\{\{[A-Za-z0-9:]+\}\}/); if (left) throw new Error("model2: placeholder left unfilled: " + left[0]);
   const menuJs = T("menu-shortcuts.mjs").replaceAll("export function", "function"), theme = T("theme-toggle.mjs").replace(/^export const .*\n/gm, "").replaceAll("export function", "function");
-  h = h.replace("<head>", () => "<head>\n" + themeHeadScript).replace("</head>", () => `<style>\n${T("theme-toggle.css")}</style>\n</head>`)
-    .replace("</body>", () => `<script>const clearPageNumber=(()=>{${menuJs}\nreturn menuPageShortcuts(document.getElementById("menu"));})();\n(()=>{${theme}\nmenuThemeSwitch(document.getElementById("menu"));})();</script>\n</body>`);
+  h = h.replace("<head>", () => "<head>\n" + themeHeadScript).replace("</head>", () => `<style>\n${T("site-menu.css")}${T("theme-toggle.css")}</style>\n</head>`)
+    .replace("</body>", () => `<script>const clearPageNumber=(()=>{${menuJs}\nreturn menuPageShortcuts(document.getElementById("menu"));})();\n(()=>{${theme}\nmenuThemeSwitch(document.getElementById("menu"));\n(${menuSky})(document.getElementById("menu"));})();</script>\n</body>`);
   fs.writeFileSync(path.join(OUT, "index.html"), ensureGoogleTag(h));
   return { bytes: Buffer.byteLength(h), words };
 }

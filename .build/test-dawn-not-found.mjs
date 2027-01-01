@@ -258,7 +258,9 @@ try {
       numbered: document.querySelectorAll("#menu .menu-page-number").length,
       links: document.querySelectorAll("#menu li a").length,
       themeButtons: document.querySelectorAll("#menu .menu-theme-g button").length,
+      smallest: Math.min(...[...document.querySelectorAll("#menu a, #menu button")].map((el) => Math.round(el.getBoundingClientRect().height))),
     }));
+    assert.ok(opened.smallest >= 44, `${width}px: every row and button in the menu is at least 44px tall, not ${opened.smallest}`);
     assert.equal(opened.expanded, "true", `${width}px: the burger opens its menu with the correct aria state`);
     assert.ok(opened.numbered === opened.links && opened.links > 10, `${width}px: every page link gets its keyboard number`);
     assert.ok(opened.themeButtons >= 2, `${width}px: the shared theme selector is constructed`);
