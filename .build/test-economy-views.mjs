@@ -167,7 +167,8 @@ try {
       const at = (el, k) => +el.getAttribute(k), dashed = document.querySelector('#population-svg line[stroke="var(--rule2)"][stroke-dasharray="3 3"]'), grid = document.querySelector('#population-svg line[stroke="var(--rule)"]');
       return { left: at(grid, 'x1'), right: at(grid, 'x2'), from: dashed && at(dashed, 'x1'), to: dashed && at(dashed, 'x2') };
     });
-    const whole = await page.evaluate(() => window.__econSceneAt('population', 'all')), drawn = await avgLine();
+    /* the view of everything runs from the first year to the last forecast */
+    const whole = await page.evaluate(() => { const x = JSON.parse(document.querySelector('#dawn-data').textContent).population.lanes.flatMap(L => L.line.map(p => p[0])); return { start: Math.floor(Math.min(...x)), end: Math.max(...x) + .02 }; }), drawn = await avgLine();
     const share = (drawn.from - drawn.left) / (drawn.right - 4 - drawn.left), due = (1946 - whole.start) / (whole.end - whole.start);
     assert.ok(Math.abs(share - due) < .01, `population: the average starts at 1946 at ${width}: ${share} of the way across, not ${due}`);
     assert.equal(drawn.to, drawn.right);
