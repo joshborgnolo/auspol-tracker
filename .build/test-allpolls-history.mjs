@@ -504,7 +504,7 @@ try {
     const row = document.querySelector('tr.poll[data-poll="1940|leader|APOP Gallup|1942-08-01|0"]');
     return row?.nextElementSibling?.querySelector('a[href="https://trove.nla.gov.au/newspaper/article/245198753"]');
   });
-  assert(await page.$eval('tr.poll[data-poll="1940|leader|APOP Gallup|1942-08-01|0"]', (row) => row.nextElementSibling.querySelector('a[href="https://trove.nla.gov.au/newspaper/article/245198753"]')?.textContent.startsWith("The Herald, 10 August 1942")), "the August 1942 expanded poll links its exact Trove article");
+  assert(await page.$eval('tr.poll[data-poll="1940|leader|APOP Gallup|1942-08-01|0"]', (row) => row.nextElementSibling.querySelector('a[href="https://trove.nla.gov.au/newspaper/article/245198753"]')?.textContent.startsWith("Original: The Herald, 10 August 1942")), "the August 1942 expanded poll links its exact Trove article");
   await page.select("#cycle", "current");
   await page.$eval("#tabs button[data-f=primary]", (b) => b.click());
   await page.waitForFunction(() => document.querySelector("#cycle-pick .fd-text").textContent === "next federal election" && document.body.dataset.f === "primary");

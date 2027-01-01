@@ -47,6 +47,7 @@ import { steady } from "../steady-json.mjs";
 import { pollTermFiles } from "./poll-term-files.mjs";
 import { referencedAssets } from "../asset-refs.mjs";
 import { SCANS } from "../shared/ledger-links.mjs";
+import { publishers } from "../poll-publishers.mjs";
 import { DIRECTION_HOUSE_NOTES, TRUST_HOUSE_NOTES } from "../shared/mood-questions.mjs";
 import { CYC_EVENTS } from "../shared/past-events.mjs";
 import { pollScope } from "../cycle-scope.mjs";
@@ -447,7 +448,7 @@ menuThemeSwitch(document.getElementById("menu"));
       .replace("{{POLLS}}", () => steady(PD).replace(/</g, "\\u003c"))
       .replace("/*{{SIGTRIANGLE}}*/", () => fs.readFileSync(path.join(HERE, "sig-triangle.mjs"), "utf8").replaceAll("export function", "function"))
       .replace("/*{{POLLINTERVALS}}*/", () => fs.readFileSync(path.join(HERE, "poll-intervals.mjs"), "utf8").replaceAll("export function", "function"))
-      .replace("/*{{LEDGERLINKS}}*/", () => "const ledgerLinks=(()=>{" + fs.readFileSync(path.join(HERE, "../shared/ledger-links.mjs"), "utf8").replace(/^export /gm, "") + "return ledgerLinks;})();")
+      .replace("/*{{LEDGERLINKS}}*/", () => "const {ledgerLinks,originalMissing,publisherOf,isPooled}=(()=>{" + fs.readFileSync(path.join(HERE, "../shared/ledger-links.mjs"), "utf8").replace(/^export /gm, "") + "return {ledgerLinks,originalMissing,publisherOf,isPooled};})();const PUBLISHERS=" + JSON.stringify(publishers()) + ";")
       .replace("/*{{POLLHEADING}}*/", () => "const {pollHeading,houseName,sampleBase,effWord,GALLUP_NOTE,outletIn,NOT_OUTLETS,hidePreApcEffective}=(()=>{" + fs.readFileSync(path.join(HERE, "poll-heading.mjs"), "utf8").replace(/^export /gm, "") + "return {pollHeading,houseName,sampleBase,effWord,GALLUP_NOTE,outletIn,NOT_OUTLETS,hidePreApcEffective};})();")
       .replace("/*{{FILTERSCSS}}*/", () => filterStyle)
       .replace("/*{{FILTERSJS}}*/", () => "const filterSelect=(()=>{" + filterScript + "return filterSelect;})();")

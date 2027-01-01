@@ -5,7 +5,9 @@ import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
 import { fileURLToPath } from "node:url";
-import { ledgerLinks } from "./shared/ledger-links.mjs";
+import { houseName } from "./dawn/poll-heading.mjs";
+import { publishers } from "./poll-publishers.mjs";
+import { isPooled, ledgerLinks, publisherOf } from "./shared/ledger-links.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."), read = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
 
@@ -19,7 +21,8 @@ export function ledgerRows() {
 ${tpl.slice(start, end)};mapHistory(${JSON.stringify(terms)},"all")`, { console });
   const articles = Object.assign({}, ...Object.values(terms).map((t) => t.articles || {}));
   const rows = [...D.polls, ...D.conf, ...past];
-  return { page, rows, articles, linksOf: (p) => ledgerLinks(p.links, { articles, methodUrl: p.methodUrl, house: p.h }) };
+  const publisher = (p) => p.conf ? null : publisherOf(publishers(), houseName(p.h, p.release ? p.release[1] : p.d, p.release ? p.release[0] : p.fieldStart || p.start), p.d);
+  return { page, rows, articles, publisher, linksOf: (p) => ledgerLinks(p.links, { articles, methodUrl: p.methodUrl, house: p.h, end: p.d, papers: publisher(p)?.papers, pooled: isPooled(p.h) }) };
 }
 /* does an opened poll show a page that prints it? Not one that only says who paid for it, how it was done, or where
    its whole series is kept. */

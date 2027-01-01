@@ -2411,6 +2411,71 @@
     "now|leader|Morning Consult|2026-04-04": {
      "pmNet": -12,
      "at": "p2026-04-04-morning-consult"
+    },
+    "1955|vote|Morgan|1956-02-15": {
+     "alp": 47,
+     "lnp": 52,
+     "at": "p1956-02-15-f2f-morgan"
+    },
+    "1955|vote|Morgan|1956-03-15": {
+     "alp": 47,
+     "lnp": 53,
+     "at": "p1956-03-15-f2f-morgan"
+    },
+    "1955|vote|Morgan|1956-07-15": {
+     "alp": 48,
+     "lnp": 51,
+     "at": "p1956-07-15-f2f-morgan"
+    },
+    "1955|vote|Morgan|1956-12-15": {
+     "alp": 50,
+     "lnp": 49,
+     "at": "p1956-12-15-f2f-morgan"
+    },
+    "1955|vote|Morgan|1957-04-15": {
+     "alp": 45,
+     "lnp": 46,
+     "at": "p1957-04-15-f2f-morgan"
+    },
+    "1955|vote|Morgan|1957-09-15": {
+     "alp": 41,
+     "lnp": 47,
+     "at": "p1957-09-15-f2f-morgan"
+    },
+    "1955|vote|Morgan|1958-02-15": {
+     "alp": 42,
+     "lnp": 49,
+     "at": "p1958-02-15-f2f-morgan"
+    },
+    "1958|vote|Morgan|1959-02-15": {
+     "alp": 45,
+     "lnp": 48,
+     "at": "p1959-02-15-f2f-morgan"
+    },
+    "1958|vote|Morgan|1959-08-15": {
+     "alp": 44,
+     "lnp": 50,
+     "at": "p1959-08-15-f2f-morgan"
+    },
+    "1958|vote|Morgan|1959-10-15": {
+     "alp": 44,
+     "lnp": 51,
+     "at": "p1959-10-15-f2f-morgan"
+    },
+    "1958|vote|Morgan|1960-04-15": {
+     "alp": 48,
+     "lnp": 47,
+     "at": "p1960-04-15-f2f-morgan"
+    },
+    "1963|vote|Morgan|1965-07-15": {
+     "alp": 44,
+     "lnp": 47,
+     "at": "p1965-07-15-f2f-morgan"
+    },
+    "1966|vote|Morgan|1967-11-15": {
+     "alp": 45,
+     "lnp": 43,
+     "at": "p1967-11-15-f2f-morgan"
     }
    }
   },
@@ -8856,6 +8921,805 @@
     "1974|vote|Morgan|1975-11-22": {
      "alp": 42,
      "lnp": 48
+    }
+   }
+  },
+  {
+   "url": "https://nla.gov.au/nla.obj-1336595172",
+   "publisher": "The Bulletin",
+   "published": "1974-04-27",
+   "read": "The Morgan Gallup table in this issue, read from our copy of the page; the earliest issue held that prints the poll",
+   "polls": {
+    "1972|vote|Morgan|1974-04-05": {
+     "alp": 45,
+     "lnp": 46
+    }
+   }
+  },
+  {
+   "url": "https://nla.gov.au/nla.obj-1381695996",
+   "publisher": "The Bulletin",
+   "published": "1975-03-08",
+   "read": "The Morgan Gallup table in this issue, read from our copy of the page; the earliest issue held that prints the poll",
+   "polls": {
+    "1974|vote|Morgan|1975-02-08": {
+     "alp": 43,
+     "lnp": 52
+    },
+    "1974|vote|Morgan|1975-02-22": {
+     "alp": 44,
+     "lnp": 48
+    }
+   }
+  },
+  {
+   "url": "https://nla.gov.au/nla.obj-1440177514",
+   "publisher": "The Bulletin",
+   "published": "1975-05-17",
+   "read": "The Morgan Gallup table in this issue, read from our copy of the page; the earliest issue held that prints the poll",
+   "polls": {
+    "1974|vote|Morgan|1975-03-08": {
+     "alp": 43,
+     "lnp": 49
+    },
+    "1974|vote|Morgan|1975-03-22": {
+     "alp": 49,
+     "lnp": 44
+    },
+    "1974|vote|Morgan|1975-04-05": {
+     "alp": 44,
+     "lnp": 49
+    },
+    "1974|vote|Morgan|1975-04-19": {
+     "alp": 40,
+     "lnp": 53
+    },
+    "1974|vote|Morgan|1975-05-03": {
+     "alp": 44,
+     "lnp": 49
+    }
+   }
+  },
+  {
+   "url": "https://nla.gov.au/nla.obj-1442880036",
+   "publisher": "The Bulletin",
+   "published": "1975-08-02",
+   "read": "The Morgan Gallup table in this issue, read from our copy of the page; the earliest issue held that prints the poll",
+   "polls": {
+    "1974|vote|Morgan|1975-06-14": {
+     "alp": 38,
+     "lnp": 53
+    },
+    "1974|vote|Morgan|1975-06-28": {
+     "alp": 39,
+     "lnp": 52
+    },
+    "1974|vote|Morgan|1975-07-06": {
+     "alp": 33,
+     "lnp": 60
+    },
+    "1974|vote|Morgan|1975-07-19": {
+     "alp": 36,
+     "lnp": 56
+    }
+   }
+  },
+  {
+   "url": "https://nla.gov.au/nla.obj-1442886661",
+   "publisher": "The Bulletin",
+   "published": "1975-08-30",
+   "read": "The Morgan Gallup table in this issue, read from our copy of the page; the earliest issue held that prints the poll",
+   "polls": {
+    "1974|vote|Morgan|1975-08-02": {
+     "alp": 36,
+     "lnp": 57
+    },
+    "1974|vote|Morgan|1975-08-16": {
+     "alp": 35,
+     "lnp": 56
+    }
+   }
+  },
+  {
+   "url": "https://nla.gov.au/nla.obj-1442890080",
+   "publisher": "The Bulletin",
+   "published": "1975-09-13",
+   "read": "The Morgan Gallup table in this issue, read from our copy of the page; the earliest issue held that prints the poll",
+   "polls": {
+    "1974|vote|Morgan|1975-08-30": {
+     "alp": 37,
+     "lnp": 54
+    }
+   }
+  },
+  {
+   "url": "https://nla.gov.au/nla.obj-1558460938",
+   "publisher": "The Bulletin",
+   "published": "1975-10-25",
+   "read": "The Morgan Gallup table in this issue, read from our copy of the page; the earliest issue held that prints the poll",
+   "polls": {
+    "1974|vote|Morgan|1975-09-13": {
+     "alp": 34,
+     "lnp": 57
+    },
+    "1974|vote|Morgan|1975-09-27": {
+     "alp": 35,
+     "lnp": 57
+    },
+    "1974|vote|Morgan|1975-10-11": {
+     "alp": 39,
+     "lnp": 54
+    }
+   }
+  },
+  {
+   "url": "https://nla.gov.au/nla.obj-1447551522",
+   "publisher": "The Bulletin",
+   "published": "1976-02-07",
+   "read": "The Morgan Gallup table in this issue, read from our copy of the page; the earliest issue held that prints the poll",
+   "polls": {
+    "1974|vote|Morgan|1975-11-29": {
+     "alp": 42,
+     "lnp": 53
+    }
+   }
+  },
+  {
+   "url": "https://nla.gov.au/nla.obj-1429041513",
+   "publisher": "The Bulletin",
+   "published": "1976-05-15",
+   "read": "The Morgan Gallup table in this issue, read from our copy of the page; the earliest issue held that prints the poll",
+   "polls": {
+    "1975|vote|Morgan|1976-03-06": {
+     "alp": 41,
+     "lnp": 49
+    },
+    "1975|vote|Morgan|1976-04-17": {
+     "alp": 41,
+     "lnp": 51
+    }
+   }
+  },
+  {
+   "url": "https://nla.gov.au/nla.obj-1430456878",
+   "publisher": "The Bulletin",
+   "published": "1976-07-03",
+   "read": "The Morgan Gallup table in this issue, read from our copy of the page; the earliest issue held that prints the poll",
+   "polls": {
+    "1975|vote|Morgan|1976-06-12": {
+     "alp": 44,
+     "lnp": 50
+    }
+   }
+  },
+  {
+   "url": "https://nla.gov.au/nla.obj-1588647523",
+   "publisher": "The Bulletin",
+   "published": "1976-10-09",
+   "read": "The Morgan Gallup table in this issue, read from our copy of the page; the earliest issue held that prints the poll",
+   "polls": {
+    "1975|vote|Morgan|1976-09-18": {
+     "alp": 43,
+     "lnp": 51
+    }
+   }
+  },
+  {
+   "url": "https://nla.gov.au/nla.obj-1588648872",
+   "publisher": "The Bulletin",
+   "published": "1976-11-06",
+   "read": "The Morgan Gallup table in this issue, read from our copy of the page; the earliest issue held that prints the poll",
+   "polls": {
+    "1974|vote|Morgan|1975-10-19": {
+     "alp": 43,
+     "lnp": 50
+    }
+   }
+  },
+  {
+   "url": "https://nla.gov.au/nla.obj-1604012309",
+   "publisher": "The Bulletin",
+   "published": "1977-03-05",
+   "read": "The Morgan Gallup table in this issue, read from our copy of the page; the earliest issue held that prints the poll",
+   "polls": {
+    "1975|vote|Morgan|1977-01-22": {
+     "alp": 43,
+     "lnp": 49
+    },
+    "1975|vote|Morgan|1977-02-19": {
+     "alp": 47,
+     "lnp": 46
+    }
+   }
+  },
+  {
+   "url": "https://nla.gov.au/nla.obj-1541332181",
+   "publisher": "The Bulletin",
+   "published": "1977-04-02",
+   "read": "The Morgan Gallup table in this issue, read from our copy of the page; the earliest issue held that prints the poll",
+   "polls": {
+    "1975|vote|Morgan|1977-03-03": {
+     "alp": 45,
+     "lnp": 49
+    }
+   }
+  },
+  {
+   "url": "https://nla.gov.au/nla.obj-1541335100",
+   "publisher": "The Bulletin",
+   "published": "1977-05-14",
+   "read": "The Morgan Gallup table in this issue, read from our copy of the page; the earliest issue held that prints the poll",
+   "polls": {
+    "1975|vote|Morgan|1977-04-16": {
+     "alp": 44,
+     "lnp": 47
+    }
+   }
+  },
+  {
+   "url": "https://nla.gov.au/nla.obj-1544326966",
+   "publisher": "The Bulletin",
+   "published": "1977-07-30",
+   "read": "The Morgan Gallup table in this issue, read from our copy of the page; the earliest issue held that prints the poll",
+   "polls": {
+    "1975|vote|Morgan|1977-07-09": {
+     "alp": 41,
+     "lnp": 44
+    }
+   }
+  },
+  {
+   "url": "https://nla.gov.au/nla.obj-1544328455",
+   "publisher": "The Bulletin",
+   "published": "1977-09-10",
+   "read": "The Morgan Gallup table in this issue, read from our copy of the page; the earliest issue held that prints the poll",
+   "polls": {
+    "1975|vote|Morgan|1977-08-13": {
+     "alp": 44,
+     "lnp": 43
+    },
+    "1975|vote|Morgan|1977-08-27": {
+     "alp": 45,
+     "lnp": 40
+    }
+   }
+  },
+  {
+   "url": "https://nla.gov.au/nla.obj-1550242493",
+   "publisher": "The Bulletin",
+   "published": "1977-10-08",
+   "read": "The Morgan Gallup table in this issue, read from our copy of the page; the earliest issue held that prints the poll",
+   "polls": {
+    "1975|vote|Morgan|1977-09-24": {
+     "alp": 43,
+     "lnp": 43
+    }
+   }
+  },
+  {
+   "url": "https://nla.gov.au/nla.obj-1550242860",
+   "publisher": "The Bulletin",
+   "published": "1977-10-22",
+   "read": "The Morgan Gallup table in this issue, read from our copy of the page; the earliest issue held that prints the poll",
+   "polls": {
+    "1975|vote|Morgan|1977-10-08": {
+     "alp": 43,
+     "lnp": 44
+    }
+   }
+  },
+  {
+   "url": "https://nla.gov.au/nla.obj-1550243279",
+   "publisher": "The Bulletin",
+   "published": "1977-11-05",
+   "read": "The Morgan Gallup table in this issue, read from our copy of the page; the earliest issue held that prints the poll",
+   "polls": {
+    "1975|vote|Morgan|1977-10-22": {
+     "alp": 44,
+     "lnp": 44
+    }
+   }
+  },
+  {
+   "url": "https://nla.gov.au/nla.obj-1550243620",
+   "publisher": "The Bulletin",
+   "published": "1977-11-12",
+   "read": "The Morgan Gallup table in this issue, read from our copy of the page; the earliest issue held that prints the poll",
+   "polls": {
+    "1975|vote|Morgan|1977-10-30": {
+     "alp": 42,
+     "lnp": 46
+    }
+   }
+  },
+  {
+   "url": "https://nla.gov.au/nla.obj-1550243810",
+   "publisher": "The Bulletin",
+   "published": "1977-11-19",
+   "read": "The Morgan Gallup table in this issue, read from our copy of the page; the earliest issue held that prints the poll",
+   "polls": {
+    "1975|vote|Morgan|1977-11-06": {
+     "alp": 40,
+     "lnp": 47
+    }
+   }
+  },
+  {
+   "url": "https://nla.gov.au/nla.obj-1550243981",
+   "publisher": "The Bulletin",
+   "published": "1977-11-26",
+   "read": "The Morgan Gallup table in this issue, read from our copy of the page; the earliest issue held that prints the poll",
+   "polls": {
+    "1975|vote|Morgan|1977-11-13": {
+     "alp": 45,
+     "lnp": 40
+    }
+   }
+  },
+  {
+   "url": "https://nla.gov.au/nla.obj-1550244183",
+   "publisher": "The Bulletin",
+   "published": "1977-12-03",
+   "read": "The Morgan Gallup table in this issue, read from our copy of the page; the earliest issue held that prints the poll",
+   "polls": {
+    "1975|vote|Morgan|1977-11-20": {
+     "alp": 46,
+     "lnp": 42
+    }
+   }
+  },
+  {
+   "url": "https://nla.gov.au/nla.obj-1550244333",
+   "publisher": "The Bulletin",
+   "published": "1977-12-10",
+   "read": "The Morgan Gallup table in this issue, read from our copy of the page; the earliest issue held that prints the poll",
+   "polls": {
+    "1975|vote|Morgan|1977-11-27": {
+     "alp": 43,
+     "lnp": 45
+    }
+   }
+  },
+  {
+   "url": "https://nla.gov.au/nla.obj-1551207854",
+   "publisher": "The Bulletin",
+   "published": "1978-02-14",
+   "read": "The Morgan Gallup table in this issue, read from our copy of the page; the earliest issue held that prints the poll",
+   "polls": {
+    "1977|vote|Morgan|1978-01-21": {
+     "alp": 39,
+     "lnp": 47
+    },
+    "1977|vote|Morgan|1978-02-04": {
+     "alp": 36,
+     "lnp": 51
+    }
+   }
+  },
+  {
+   "url": "https://nla.gov.au/nla.obj-1551211918",
+   "publisher": "The Bulletin",
+   "published": "1978-06-20",
+   "read": "The Morgan Gallup table in this issue, read from our copy of the page; the earliest issue held that prints the poll",
+   "polls": {
+    "1977|vote|Morgan|1978-04-22": {
+     "alp": 41,
+     "lnp": 49
+    }
+   }
+  },
+  {
+   "url": "https://nla.gov.au/nla.obj-1606057733",
+   "publisher": "The Bulletin",
+   "published": "1978-08-08",
+   "read": "The Morgan Gallup table in this issue, read from our copy of the page; the earliest issue held that prints the poll",
+   "polls": {
+    "1977|vote|Morgan|1978-07-15": {
+     "alp": 42,
+     "lnp": 45
+    }
+   }
+  },
+  {
+   "url": "https://nla.gov.au/nla.obj-1589770979",
+   "publisher": "The Bulletin",
+   "published": "1978-10-24",
+   "read": "The Morgan Gallup table in this issue, read from our copy of the page; the earliest issue held that prints the poll",
+   "polls": {
+    "1977|vote|Morgan|1978-09-30": {
+     "alp": 47,
+     "lnp": 42
+    }
+   }
+  },
+  {
+   "url": "https://nla.gov.au/nla.obj-1589771550",
+   "publisher": "The Bulletin",
+   "published": "1978-11-07",
+   "read": "The Morgan Gallup table in this issue, read from our copy of the page; the earliest issue held that prints the poll",
+   "polls": {
+    "1977|vote|Morgan|1978-10-14": {
+     "alp": 49,
+     "lnp": 42
+    }
+   }
+  },
+  {
+   "url": "https://nla.gov.au/nla.obj-1397359241",
+   "publisher": "The Bulletin",
+   "published": "1979-01-16",
+   "read": "The Morgan Gallup table in this issue, read from our copy of the page; the earliest issue held that prints the poll",
+   "polls": {
+    "1977|vote|Morgan|1978-08-12": {
+     "alp": 42,
+     "lnp": 48
+    }
+   }
+  },
+  {
+   "url": "https://nla.gov.au/nla.obj-1397363031",
+   "publisher": "The Bulletin",
+   "published": "1979-02-27",
+   "read": "The Morgan Gallup table in this issue, read from our copy of the page; the earliest issue held that prints the poll",
+   "polls": {
+    "1977|vote|Morgan|1979-02-03": {
+     "alp": 47,
+     "lnp": 45
+    }
+   }
+  },
+  {
+   "url": "https://nla.gov.au/nla.obj-1397364786",
+   "publisher": "The Bulletin",
+   "published": "1979-03-27",
+   "read": "The Morgan Gallup table in this issue, read from our copy of the page; the earliest issue held that prints the poll",
+   "polls": {
+    "1977|vote|Morgan|1979-03-03": {
+     "alp": 47,
+     "lnp": 44
+    }
+   }
+  },
+  {
+   "url": "https://nla.gov.au/nla.obj-1590955401",
+   "publisher": "The Bulletin",
+   "published": "1979-05-22",
+   "read": "The Morgan Gallup table in this issue, read from our copy of the page; the earliest issue held that prints the poll",
+   "polls": {
+    "1977|vote|Morgan|1979-04-14": {
+     "alp": 48,
+     "lnp": 43
+    }
+   }
+  },
+  {
+   "url": "https://nla.gov.au/nla.obj-1552763710",
+   "publisher": "The Bulletin",
+   "published": "1979-07-03",
+   "read": "The Morgan Gallup table in this issue, read from our copy of the page; the earliest issue held that prints the poll",
+   "polls": {
+    "1977|vote|Morgan|1979-06-09": {
+     "alp": 51,
+     "lnp": 40
+    }
+   }
+  },
+  {
+   "url": "https://nla.gov.au/nla.obj-1552767939",
+   "publisher": "The Bulletin",
+   "published": "1979-09-11",
+   "read": "The Morgan Gallup table in this issue, read from our copy of the page; the earliest issue held that prints the poll",
+   "polls": {
+    "1977|vote|Morgan|1979-07-07": {
+     "alp": 50,
+     "lnp": 43
+    },
+    "1977|vote|Morgan|1979-08-18": {
+     "alp": 50,
+     "lnp": 40
+    }
+   }
+  },
+  {
+   "url": "https://nla.gov.au/nla.obj-1599249950",
+   "publisher": "The Bulletin",
+   "published": "1979-10-09",
+   "read": "The Morgan Gallup table in this issue, read from our copy of the page; the earliest issue held that prints the poll",
+   "polls": {
+    "1977|vote|Morgan|1979-09-22": {
+     "alp": 49,
+     "lnp": 43
+    }
+   }
+  },
+  {
+   "url": "https://nla.gov.au/nla.obj-1593492362",
+   "publisher": "The Bulletin",
+   "published": "1979-12-25",
+   "read": "The Morgan Gallup table in this issue, read from our copy of the page; the earliest issue held that prints the poll",
+   "polls": {
+    "1977|vote|Morgan|1979-12-01": {
+     "alp": 48,
+     "lnp": 43
+    }
+   }
+  },
+  {
+   "url": "https://nla.gov.au/nla.obj-1280172792",
+   "publisher": "The Bulletin",
+   "published": "1980-02-26",
+   "read": "The Morgan Gallup table in this issue, read from our copy of the page; the earliest issue held that prints the poll",
+   "polls": {
+    "1977|vote|Morgan|1980-02-02": {
+     "alp": 49,
+     "lnp": 45
+    }
+   }
+  },
+  {
+   "url": "https://nla.gov.au/nla.obj-1193173834",
+   "publisher": "The Bulletin",
+   "published": "1980-05-20",
+   "read": "The Morgan Gallup table in this issue, read from our copy of the page; the earliest issue held that prints the poll",
+   "polls": {
+    "1977|vote|Morgan|1980-03-30": {
+     "alp": 45,
+     "lnp": 47
+    },
+    "1977|vote|Morgan|1980-04-27": {
+     "alp": 44,
+     "lnp": 45
+    }
+   }
+  },
+  {
+   "url": "https://nla.gov.au/nla.obj-1438900823",
+   "publisher": "The Bulletin",
+   "published": "1980-08-12",
+   "read": "The Morgan Gallup table in this issue, read from our copy of the page; the earliest issue held that prints the poll",
+   "polls": {
+    "1977|vote|Morgan|1980-07-20": {
+     "alp": 46,
+     "lnp": 46
+    }
+   }
+  },
+  {
+   "url": "https://nla.gov.au/nla.obj-1400927193",
+   "publisher": "The Bulletin",
+   "published": "1982-03-30",
+   "read": "The Morgan Gallup table in this issue, read from our copy of the page; the earliest issue held that prints the poll",
+   "polls": {
+    "1980|vote|Morgan|1981-12-05": {
+     "alp": 47,
+     "lnp": 41
+    },
+    "1980|vote|Morgan|1982-03-13": {
+     "alp": 49,
+     "lnp": 40
+    }
+   }
+  },
+  {
+   "url": "https://nla.gov.au/nla.obj-1445016463",
+   "publisher": "The Bulletin",
+   "published": "1982-09-28",
+   "read": "The Morgan Gallup table in this issue, read from our copy of the page; the earliest issue held that prints the poll",
+   "polls": {
+    "1980|vote|Morgan|1982-08-28": {
+     "alp": 49,
+     "lnp": 43
+    }
+   }
+  },
+  {
+   "url": "https://nla.gov.au/nla.obj-1453683391",
+   "publisher": "The Bulletin",
+   "published": "1983-02-01",
+   "read": "The Morgan Gallup table in this issue, read from our copy of the page; the earliest issue held that prints the poll",
+   "polls": {
+    "1980|vote|Morgan|1983-01-15": {
+     "alp": 48,
+     "lnp": 44
+    }
+   }
+  },
+  {
+   "url": "https://nla.gov.au/nla.obj-1311899419",
+   "publisher": "The Bulletin",
+   "published": "1983-04-19",
+   "read": "The Morgan Gallup table in this issue, read from our copy of the page; the earliest issue held that prints the poll",
+   "polls": {
+    "1980|vote|Morgan|1983-02-06": {
+     "alp": 52,
+     "lnp": 41
+    },
+    "1980|vote|Morgan|1983-02-13": {
+     "alp": 52,
+     "lnp": 41
+    },
+    "1980|vote|Morgan|1983-02-20": {
+     "alp": 52,
+     "lnp": 42
+    },
+    "1980|vote|Morgan|1983-02-27": {
+     "alp": 52,
+     "lnp": 41
+    },
+    "1983|vote|Morgan|1983-03-19": {
+     "alp": 54,
+     "lnp": 39
+    }
+   }
+  },
+  {
+   "url": "https://nla.gov.au/nla.obj-1923534194",
+   "publisher": "The Bulletin",
+   "published": "1983-05-03",
+   "read": "The Morgan Gallup table in this issue, read from our copy of the page; the earliest issue held that prints the poll",
+   "polls": {
+    "1980|vote|Morgan|1983-03-03": {
+     "alp": 50,
+     "lnp": 43
+    },
+    "1983|vote|Morgan|1983-04-16": {
+     "alp": 56,
+     "lnp": 37
+    }
+   }
+  },
+  {
+   "url": "https://nla.gov.au/nla.obj-1401699600",
+   "publisher": "The Bulletin",
+   "published": "1983-08-02",
+   "read": "The Morgan Gallup table in this issue, read from our copy of the page; the earliest issue held that prints the poll",
+   "polls": {
+    "1983|vote|Morgan|1983-07-16": {
+     "alp": 51,
+     "lnp": 42
+    }
+   }
+  },
+  {
+   "url": "https://nla.gov.au/nla.obj-1923509119",
+   "publisher": "The Bulletin",
+   "published": "1983-09-13",
+   "read": "The Morgan Gallup table in this issue, read from our copy of the page; the earliest issue held that prints the poll",
+   "polls": {
+    "1983|vote|Morgan|1983-08-21": {
+     "alp": 50,
+     "lnp": 43
+    }
+   }
+  },
+  {
+   "url": "https://nla.gov.au/nla.obj-1453497372",
+   "publisher": "The Bulletin",
+   "published": "1983-10-11",
+   "read": "The Morgan Gallup table in this issue, read from our copy of the page; the earliest issue held that prints the poll",
+   "polls": {
+    "1983|vote|Morgan|1983-09-24": {
+     "alp": 51,
+     "lnp": 42
+    }
+   }
+  },
+  {
+   "url": "https://nla.gov.au/nla.obj-1314073794",
+   "publisher": "The Bulletin",
+   "published": "1983-11-22",
+   "read": "The Morgan Gallup table in this issue, read from our copy of the page; the earliest issue held that prints the poll",
+   "polls": {
+    "1983|vote|Morgan|1983-10-22": {
+     "alp": 51,
+     "lnp": 42
+    }
+   }
+  },
+  {
+   "url": "https://nla.gov.au/nla.obj-1453622183",
+   "publisher": "The Bulletin",
+   "published": "1984-01-10",
+   "read": "The Morgan Gallup table in this issue, read from our copy of the page; the earliest issue held that prints the poll",
+   "polls": {
+    "1983|vote|Morgan|1983-12-17": {
+     "alp": 52,
+     "lnp": 41
+    }
+   }
+  },
+  {
+   "url": "https://nla.gov.au/nla.obj-1315483362",
+   "publisher": "The Bulletin",
+   "published": "1984-02-28",
+   "read": "The Morgan Gallup table in this issue, read from our copy of the page; the earliest issue held that prints the poll",
+   "polls": {
+    "1983|vote|Morgan|1984-02-11": {
+     "alp": 57,
+     "lnp": 37
+    }
+   }
+  },
+  {
+   "url": "https://nla.gov.au/nla.obj-1315862696",
+   "publisher": "The Bulletin",
+   "published": "1984-03-27",
+   "read": "The Morgan Gallup table in this issue, read from our copy of the page; the earliest issue held that prints the poll",
+   "polls": {
+    "1983|vote|Morgan|1984-03-10": {
+     "alp": 55,
+     "lnp": 39
+    }
+   }
+  },
+  {
+   "url": "https://nla.gov.au/nla.obj-1323584871",
+   "publisher": "The Bulletin",
+   "published": "1984-04-24",
+   "read": "The Morgan Gallup table in this issue, read from our copy of the page; the earliest issue held that prints the poll",
+   "polls": {
+    "1983|vote|Morgan|1984-03-24": {
+     "alp": 57,
+     "lnp": 37
+    }
+   }
+  },
+  {
+   "url": "https://nla.gov.au/nla.obj-1323663064",
+   "publisher": "The Bulletin",
+   "published": "1984-05-22",
+   "read": "The Morgan Gallup table in this issue, read from our copy of the page; the earliest issue held that prints the poll",
+   "polls": {
+    "1983|vote|Morgan|1984-04-21": {
+     "alp": 55,
+     "lnp": 39
+    }
+   }
+  },
+  {
+   "url": "https://nla.gov.au/nla.obj-1323778776",
+   "publisher": "The Bulletin",
+   "published": "1984-06-05",
+   "read": "The Morgan Gallup table in this issue, read from our copy of the page; the earliest issue held that prints the poll",
+   "polls": {
+    "1983|vote|Morgan|1984-05-19": {
+     "alp": 54,
+     "lnp": 39
+    }
+   }
+  },
+  {
+   "url": "https://nla.gov.au/nla.obj-1505582795",
+   "publisher": "The Bulletin",
+   "published": "1984-11-06",
+   "read": "The Morgan Gallup table in this issue, read from our copy of the page; the earliest issue held that prints the poll",
+   "polls": {
+    "1983|vote|Morgan|1984-10-21": {
+     "alp": 50,
+     "lnp": 41
+    }
+   }
+  },
+  {
+   "url": "https://nla.gov.au/nla.obj-1505765037",
+   "publisher": "The Bulletin",
+   "published": "1984-11-20",
+   "read": "The Morgan Gallup table in this issue, read from our copy of the page; the earliest issue held that prints the poll",
+   "polls": {
+    "1983|vote|Morgan|1984-11-04": {
+     "alp": 52,
+     "lnp": 38
+    }
+   }
+  },
+  {
+   "url": "https://trove.nla.gov.au/newspaper/article/116371302",
+   "publisher": "The Canberra Times",
+   "read": "Hawke cites figures, The Canberra Times, 2 March 1983, page 1, which quotes the Morgan poll of 19-20 February",
+   "polls": {
+    "1980|vote|Morgan|1983-02-20": {
+     "alp": 52,
+     "lnp": 42
     }
    }
   }

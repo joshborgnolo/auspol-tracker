@@ -1,0 +1,20 @@
+{
+ "about": "Pages that print only part of a poll they are linked to, read one by one. says is what part, as the link shows it: \"Also reported, leaders only: SMH, 23 December 1991\". A page is named by any one of its addresses; its other copies follow. polls: term's opening year, kind, pollster, last day of fieldwork.",
+ "parts": [
+  {"pages": ["https://auspoltracker.com/poll-articles/Saulwick_Age_1975-12-08_page-1.pdf"], "says": "Senate vote only", "polls": ["1974|vote|Saulwick|1975-11-30"]},
+  {"pages": ["https://trove.nla.gov.au/newspaper/article/250325431"], "says": "two-party vote only", "polls": ["1975|vote|ANOP|1977-12-02"]},
+  {"pages": ["https://auspoltracker.com/poll-articles/Saulwick_Age_1982-09-11_page-1.pdf"], "says": "front-page summary", "polls": ["1980|vote|Saulwick|1982-08-29"]},
+  {"pages": ["https://auspoltracker.com/poll-articles/Saulwick_Age_1984-08-11_page-1.pdf"], "says": "front-page summary", "polls": ["1983|vote|Saulwick|1984-07-29"]},
+  {"pages": ["https://auspoltracker.com/poll-articles/Spectrum_Age_1984-12-01_page-1.pdf"], "says": "swing only", "polls": ["1983|vote|Spectrum|1984-11-25"]},
+  {"pages": ["https://auspoltracker.com/poll-articles/Spectrum_SMH_1984-11-30_page-1.pdf"], "says": "two-party vote only", "polls": ["1983|vote|Spectrum|1984-11-25"]},
+  {"pages": ["https://auspoltracker.com/poll-articles/Saulwick_Age_1986-12-06_page-1.pdf"], "says": "front-page summary", "polls": ["1984|vote|Saulwick|1986-11-30"]},
+  {"pages": ["https://auspoltracker.com/poll-articles/Quadrant_SMH_1991-12-23_page-3.pdf"], "says": "leaders only", "polls": ["1990|vote|Quadrant|1991-12-21"]},
+  {"pages": ["https://auspoltracker.com/poll-articles/AGB-McNair_SMH_1992-06-29_page-1.pdf"], "says": "leaders only", "polls": ["1990|vote|AGB McNair|1992-06-17"]},
+  {"pages": ["https://trove.nla.gov.au/newspaper/article/126971578"], "says": "two-party vote only", "polls": ["1990|vote|Morgan|1993-01-09"]},
+  {"pages": ["https://auspoltracker.com/poll-articles/AGB-McNair_Age_1993-02-24_page-1.pdf"], "says": "the lead, not the shares", "polls": ["1990|vote|AGB McNair|1993-02-13"]},
+  {"pages": ["https://auspoltracker.com/poll-articles/AGB-McNair_Age_1993-09-01_page-1.pdf"], "says": "the lead, not the shares", "polls": ["1993|vote|AGB McNair|1993-08-17"]},
+  {"pages": ["https://auspoltracker.com/poll-articles/AGB-McNair_Age_1994-01-17_page-3.pdf"], "says": "leaders only", "polls": ["1993|vote|AGB McNair|1994-01-05"]},
+  {"pages": ["https://auspoltracker.com/poll-articles/Morgan_SMH_1994-08-29_page-5.pdf"], "says": "leaders only", "polls": ["1993|vote|Morgan|1994-08-07"]},
+  {"pages": ["https://www.pollbludger.net/2011/03/25/morgan-phone-poll-54-46/"], "says": "two-party vote only", "polls": ["2010|vote|Morgan|2011-03-10"]}
+ ]
+}
