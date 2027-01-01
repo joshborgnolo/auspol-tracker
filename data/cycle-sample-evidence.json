@@ -1624,6 +1624,15 @@
    "methodology_url": "https://6b72024e-077a-44e2-88f5-dc1a0ed81099.usrfiles.com/ugd/b86980_cb719d0fe4174e8db63f388494e8ad97.pdf"
   }
  },
+ "2022|YouGov MRP|2022-05-07": {
+  "cycle": "2022",
+  "firm": "YouGov MRP",
+  "date": "2022-05-07",
+  "methodUrl": "https://commercial.yougov.com/rs/464-VHH-988/images/yougov-au-News-MRP-Australian-Polling-Council-Methodology-Statement-may-2022.pdf",
+  "methodSource": "YouGov News MRP APC methodology statement",
+  "sampleEffSource": "Same statement; no effective sample is published because only modelled estimates are presented",
+  "sampleEffQuote": "N/A – weighted results not published, only modelled estimates"
+ },
  "2025|YouGov|2023-09-29": {
   "cycle": "2025",
   "firm": "YouGov",
@@ -1673,6 +1682,16 @@
   "sampleEff": 1066,
   "sampleEffSource": "Same statement, Long Methodology Statement",
   "sampleEffQuote": "Effective sample size after weighting applied: 1,066"
+ },
+ "2025|YouGov|2024-02-07": {
+  "cycle": "2025",
+  "firm": "YouGov",
+  "date": "2024-02-07",
+  "methodUrl": "https://commercial.yougov.com/rs/464-VHH-988/images/YouGov_Public_Data_Public_Polling_Methodolology_Statement080224.pdf",
+  "methodSource": "YouGov Public Data APC methodology statement, image scan read at source",
+  "sampleEff": 954,
+  "sampleEffSource": "Same statement, Long Methodology Statement",
+  "sampleEffQuote": "Effective sample size after weighting applied: 954"
  },
  "2025|YouGov|2024-03-05": {
   "cycle": "2025",

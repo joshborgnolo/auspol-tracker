@@ -87,11 +87,12 @@ assert.equal(finalEssential.sampleEff, 1847, "Essential's exact printed effectiv
 const youGovHistoricalSamples = [
   ["YouGov", "2023-09-29", 938], ["YouGov", "2023-10-10", 937],
   ["YouGov", "2023-11-14", 929], ["YouGov", "2023-12-05", 931],
-  ["YouGov", "2024-01-17", 1066], ["YouGov", "2024-03-05", 994],
-  ["YouGov", "2024-03-27", 1005], ["YouGov", "2024-05-14", 861],
-  ["YouGov", "2024-06-04", 861], ["YouGov", "2024-08-28", 869],
-  ["YouGov", "2024-09-19", 944], ["YouGov", "2024-11-21", 908],
-  ["YouGov", "2025-01-15", 902], ["YouGov MRP", "2025-02-12", 8732],
+  ["YouGov", "2024-01-17", 1066], ["YouGov", "2024-02-07", 954],
+  ["YouGov", "2024-03-05", 994], ["YouGov", "2024-03-27", 1005],
+  ["YouGov", "2024-05-14", 861], ["YouGov", "2024-06-04", 861],
+  ["YouGov", "2024-08-28", 869], ["YouGov", "2024-09-19", 944],
+  ["YouGov", "2024-11-21", 908], ["YouGov", "2025-01-15", 902],
+  ["YouGov MRP", "2025-02-12", 8732],
   ["YouGov", "2025-02-27", 924], ["YouGov", "2025-03-06", 908],
   ["YouGov", "2025-03-13", 958], ["YouGov", "2025-03-19", 948],
   ["YouGov MRP", "2025-03-26", 8732], ["YouGov", "2025-04-03", 968],
@@ -105,6 +106,10 @@ for (const [firm, date, sampleEff] of youGovHistoricalSamples) {
   assert(row.methodUrl.endsWith(".pdf"), `${firm} ${date} links its own methodology statement`);
 }
 assert(emitted.find((p) => p.firm === "YouGov" && p.date === "2024-09-19").sampleEffNote.includes("misprint"), "the September statement's one-day typo stays documented");
+const mrp2022 = emitted.find((p) => p.firm === "YouGov MRP" && p.date === "2022-05-07");
+assert.equal(mrp2022.sampleEff ?? null, null, "the 2022 MRP statement explicitly reports effective sample as N/A");
+assert(mrp2022.sampleEffNote.includes("only modelled estimates"), "that N/A explanation stays attached to the MRP");
+assert(mrp2022.methodUrl.includes("News-MRP-Australian-Polling-Council-Methodology-Statement-may-2022.pdf"), "the 2022 MRP links its exact APC statement");
 const finalYouGov = cycleSource["2022"].polls.find((p) => p.firm === "YouGov" && p.date === "2025-05-01");
 assert.equal(finalYouGov.sampleEff ?? null, null, "final YouGov never inherits the 11–15 April statement's effective sample");
 const pastNewspoll = cycleSource["2019"].polls.find((p) => p.firm === "Newspoll-YouGov" && p.date === "2022-05-19");

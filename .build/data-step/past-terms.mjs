@@ -488,6 +488,7 @@ const withPastSeats = (polls, c, mo) => {
       ...(s.sources?.length || link.length ? { sources: [...(s.sources || []), ...link] } : {}),
       ...(s.dateStart ? { dateStart: s.dateStart } : {}), ...(s.sample != null ? { sample: s.sample } : {}),
       ...(s.published ? { published: s.published } : {}),
+      ...cycSampleEvidence(s, c),
       alp: null, lnp: null, grn: null, onp: null, oth: null,
       ...(s.sourceNote ? { sourceNote: s.sourceNote } : {}),
       ...(s.url ? { url: s.url } : {}), ...(s.releaseUrl ? { releaseUrl: s.releaseUrl } : {}),
