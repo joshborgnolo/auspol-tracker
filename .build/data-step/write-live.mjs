@@ -1,4 +1,5 @@
 /* write-live.mjs: Writes the data the live site reads (assets/dawn-*.json). */
+import { noteNow } from "../poll-ledger.mjs";
 import { voteHistoryStamp } from "../past-undecided.mjs";
 import fs from "node:fs";
 import path from "node:path";
@@ -357,8 +358,9 @@ if (!JUR && PRIMM && TPM) {
       if (q.sample != null) o.n = q.sample;
       if (q.sample != null && SAMPLE_NOT_STATED.has(q.released + "|" + q.pollster)) o.ns = 1;
       if (q.sampleEff != null) o.se = q.sampleEff;
-      if (q.sampleEffNote) o.historyNote = q.sampleEffNote;
-      if (q.historyNote) o.historyNote = q.historyNote;
+      const words = noteNow("vote", q.pollster, q.released);   // in a reader's words; sampleEffNote is our own working note
+      if (words?.figures || q.historyNote) o.historyNote = words?.figures || q.historyNote;
+      if (words?.source) o.sourceNote = words.source;
       if (q.period) o.period = q.period;
       if (q.studyKey) o.studyKey = q.studyKey;
       if (q.sampleBases) o.sampleBases = q.sampleBases;

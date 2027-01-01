@@ -4,7 +4,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { ledgerRows } from "./ledger-rows.mjs";
-import { SCANS, ledgerLinks, linkKey, linkName } from "./shared/ledger-links.mjs";
+import { SCANS, ledgerLinks, linkKey, linkName, originalMissing } from "./shared/ledger-links.mjs";
 
 /* ---- the rule, a page at a time ---- */
 const articles = { "ours:Polls_Age_1977-10-08_page-1.pdf": "The Age, 8 October 1977, page 1", "nla:nla.obj-1335338114": "The Bulletin, 1 December 1973" };
@@ -35,9 +35,23 @@ assert.deepEqual(names([{ k: "direction", href: "https://www.secnewgate.com.au/x
 assert.deepEqual(names([{ k: "release", href: "https://www.pollbludger.net/2012/03/19/a/" }, { k: "release", href: "https://www.pollbludger.net/2012/03/20/b/" }]),
   ["Poll Bludger post, 19 March 2012", "Poll Bludger post, 20 March 2012"], "two pages of one name are told apart by their dates");
 
+/* ---- which link is the original, and what the others add ---- */
+const placed = (links, more) => ledgerLinks(links, { articles: { ...articles, "ours:b.pdf": "SMH, 8 October 1977, page 2", "ours:c.pdf": "The Age, 20 December 1977, page 4", "trove:1": "The Canberra Times, 10 October 1977", "proquest.com/docview/5": "The Age, 8 October 1977, page 1" }, end: "1977-10-02", papers: ["The Age", "SMH"], ...more });
+const COPY = "https://auspoltracker.com/poll-articles/", set = [{ k: "cite", href: COPY + "c.pdf" }, { k: "cite", href: "https://trove.nla.gov.au/newspaper/article/1" }, { k: "cite", href: COPY + "b.pdf" },
+  { k: "cite", href: "https://www.proquest.com/docview/5" }, { k: "cite", href: COPY + "Polls_Age_1977-10-08_page-1.pdf" }, { k: "release", href: "https://www.roymorgan.com/findings/x" }, { k: "client", href: "https://insidestory.org.au/who-controls-opinion-polling-in-australia/" }];
+const order = ["Original: The Age, 8 October 1977, page 1 (our copy)", "Original: The Age, 8 October 1977, page 1 (ProQuest, library sign-in)", "Also published: SMH, 8 October 1977, page 2 (our copy)", "Pollster’s own figures: Roy Morgan’s release",
+  "Also reported: The Canberra Times, 10 October 1977 (Trove)", "Later report: The Age, 20 December 1977, page 4 (our copy)", "Who commissioned it: Inside Story"];
+assert.deepEqual(placed(set).map((l) => l.t), order, "the first paper that published the poll is the original, and each other link says what it is beside it");
+assert.deepEqual(placed(set).map((l) => !!l.copy), [false, true, false, false, false, false, false], "one article kept in two places is one entry");
+assert.equal(placed(set)[1].short, "ProQuest, library sign-in");
+assert.equal(placed(set, { papers: ["self"] })[0].t, "Original: Roy Morgan’s release", "a pollster that published its own poll is the original");
+assert.equal(originalMissing(placed([set[0]]), { said: "The Age", access: "not online" }), "The original report, in The Age, isn’t online.", "a table printed ten weeks later is not the original");
+assert.equal(originalMissing(placed(set), { said: "The Age" }), "");
+assert.equal(placed([{ ...set[2], says: "leaders only" }, set[4]])[1].t, "Also published, leaders only: SMH, 8 October 1977, page 2 (our copy)", "a page that prints part of the poll says which");
+
 /* ---- every row the page can draw ---- */
 const { page, rows: all, linksOf } = ledgerRows();
-assert.ok(page.includes("const ledgerLinks=(()=>{") && page.includes("ledgerLinks(p.links,"), "the page names its links with this same file");
+assert.ok(page.includes("const {ledgerLinks,originalMissing,publisherOf,isPooled}=(()=>{") && page.includes("ledgerLinks(p.links,"), "the page names its links with this same file");
 const KEPT = [[/^https:\/\/auspoltracker\.com\//, "our copy"], [/^https?:\/\/web\.archive\.org\//, "archived copy"], [/^https:\/\/trove\.nla\.gov\.au\//, "Trove"],
   [/^https:\/\/nla\.gov\.au\//, "National Library of Australia"], [/^https:\/\/news\.google\.com\//, "Google News"], [/^https:\/\/www\.newspapers\.com\//, "Newspapers.com, subscription"],
   [/^https:\/\/infoweb-newsbank-com\./, "NewsBank, library sign-in"], [/^https:\/\/www\.proquest\.com\//, "ProQuest, library sign-in"], [/^https:\/\/drive\.google\.com\//, "Google Drive"]];

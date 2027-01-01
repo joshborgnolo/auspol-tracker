@@ -91,12 +91,13 @@ export function copiesOf(href) {
   }
   return byAddress.get(linkKey(href)) || [];
 }
-/* a list of sources with our copy after each article we publish */
+/* a list of sources with our copy after each article we publish. A page that only says who a poll was for keeps that
+   role on its copy: without it, one Canberra Times story stood as the report of 24 polls it doesn't print */
 export function withCopies(sources) {
   const have = new Set(sources.map((s) => s.url)), out = [];
   for (const s of sources) {
     out.push(s);
-    for (const { url } of s.url ? copiesOf(s.url) : []) if (!have.has(url)) { have.add(url); out.push({ label: "Self-hosted article PDF", url, ...(s.publisher && s.publisher !== "NewsBank" ? { publisher: s.publisher } : {}) }); }
+    for (const { url } of s.url ? copiesOf(s.url) : []) if (!have.has(url)) { have.add(url); out.push({ label: "Self-hosted article PDF", url, ...(s.publisher && s.publisher !== "NewsBank" ? { publisher: s.publisher } : {}), ...(s.role ? { role: s.role } : {}) }); }
   }
   return out;
 }

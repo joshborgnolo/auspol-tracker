@@ -4,6 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { applyHistoricalPublicationDates } from "../historical-publication-dates.mjs";
 import { earlyGallupTableSource } from "../early-gallup-table-sources.mjs";
+import { finishLedger } from "../poll-ledger.mjs";
 import { copiesOf, publicCopy, withCopies } from "../poll-articles.mjs";
 import { laterVotingSource } from "../later-voting-sources.mjs";
 import { laterLeadershipSource } from "../later-leadership-sources.mjs";
@@ -625,8 +626,8 @@ if (!JUR) {
       if (all.length > cited.length) r.sources = all;
     }
     issues.forEach((w, i) => {
-      const links = w.links || [], more = links.flatMap((l) => (l.href ? copiesOf(l.href) : [])).filter((c) => !links.some((l) => l.href === c.url));
-      if (more.length) issues[i] = { ...w, links: [...links, ...more.map(({ url }) => ({ k: "release", href: url }))] };
+      const links = w.links || [], more = links.flatMap((l) => (l.href ? copiesOf(l.href).map((c) => ({ ...c, k: l.k || "release" })) : [])).filter((c) => !links.some((l) => l.href === c.url));
+      if (more.length) issues[i] = { ...w, links: [...links, ...more.map(({ url, k }) => ({ k, href: url }))] };
     });
     for (const sets of Object.values(demographics?.sets || {})) for (const { dots = [] } of Object.values(sets)) for (const dot of dots) {
       const info = dot[15], cited = info?.sources?.length ? info.sources : info?.source && /^https:/.test(info.source) ? [{ label: "Source report", url: info.source }] : [];
@@ -634,6 +635,7 @@ if (!JUR) {
       if (all.length > cited.length) info.sources = all;
     }
   }
+  finishLedger(cycleSource);
   let shown = 0;
   for (const [r, w] of cycUndReadings(cycleSource)) {
     if (r.undShown) continue;
