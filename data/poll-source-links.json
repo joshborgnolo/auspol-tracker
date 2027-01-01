@@ -66,36 +66,6 @@
      "lnp": 46,
      "at": "p1974-04-05-f2f-morgan"
     },
-    "1974|vote|Morgan|1974-07-15": {
-     "alp": 43,
-     "lnp": 52,
-     "at": "p1974-07-15-f2f-morgan"
-    },
-    "1974|vote|Morgan|1974-08-15": {
-     "alp": 42,
-     "lnp": 53,
-     "at": "p1974-08-15-f2f-morgan"
-    },
-    "1974|vote|Morgan|1974-09-14": {
-     "alp": 43,
-     "lnp": 52,
-     "at": "p1974-09-14-f2f-morgan"
-    },
-    "1974|vote|Morgan|1974-09-21": {
-     "alp": 41,
-     "lnp": 54,
-     "at": "p1974-09-21-f2f-morgan"
-    },
-    "1974|vote|Morgan|1974-10-08": {
-     "alp": 39,
-     "lnp": 56,
-     "at": "p1974-10-08-f2f-morgan"
-    },
-    "1974|vote|Morgan|1974-10-22": {
-     "alp": 39,
-     "lnp": 53,
-     "at": "p1974-10-22-f2f-morgan"
-    },
     "1977|vote|Morgan|1979-10-30": {
      "alp": 49,
      "lnp": 44,
@@ -5292,48 +5262,6 @@
    }
   },
   {
-   "url": "https://web.archive.org/web/20010215041721id_/http://www.roymorgan.com.au:80/polls/trend/vote74_75.html",
-   "publisher": "Roy Morgan",
-   "read": "Roy Morgan's table for the term, quoted line by line in .build/analysis/csv-fill/research/morgan.json",
-   "polls": {
-    "1974|vote|Morgan|1975-05-17": {
-     "alp": 40,
-     "lnp": 56,
-     "line": "1975 'May 10/17'"
-    },
-    "1974|vote|Morgan|1975-05-31": {
-     "alp": 40,
-     "lnp": 54,
-     "line": "1975 'May 24/31'"
-    },
-    "1974|vote|Morgan|1975-10-19": {
-     "alp": 43,
-     "lnp": 52,
-     "line": "1975 'October 18/19'"
-    },
-    "1974|vote|Morgan|1975-10-26": {
-     "alp": 44,
-     "lnp": 50,
-     "line": "1975 'October 25/26'"
-    },
-    "1974|vote|Morgan|1975-11-08": {
-     "alp": 47,
-     "lnp": 46,
-     "line": "1975 'November 8'"
-    },
-    "1974|vote|Morgan|1975-11-15": {
-     "alp": 44,
-     "lnp": 49,
-     "line": "1975 'November 15'"
-    },
-    "1974|vote|Morgan|1975-11-22": {
-     "alp": 42,
-     "lnp": 51,
-     "line": "1975 'November 22'"
-    }
-   }
-  },
-  {
    "url": "https://web.archive.org/web/20010215041753id_/http://www.roymorgan.com.au:80/polls/trend/vote75_77.html",
    "publisher": "Roy Morgan",
    "read": "Roy Morgan's table for the term, quoted line by line in .build/analysis/csv-fill/research/morgan.json",
@@ -8693,19 +8621,23 @@
    "polls": {
     "1974|vote|Morgan|1974-07-15": {
      "alp": 43,
-     "lnp": 52
+     "lnp": 50
     },
     "1974|vote|Morgan|1974-08-15": {
      "alp": 42,
-     "lnp": 53
+     "lnp": 50
     },
     "1974|vote|Morgan|1974-09-14": {
      "alp": 43,
-     "lnp": 52
+     "lnp": 50
     },
     "1974|vote|Morgan|1974-09-21": {
      "alp": 41,
-     "lnp": 54
+     "lnp": 50
+    },
+    "1974|vote|Morgan|1974-06-15": {
+     "alp": 47,
+     "lnp": 47
     }
    }
   },
@@ -8717,8 +8649,8 @@
    "read": "Read on the National Library's page image; matched on both first-preference figures",
    "polls": {
     "1974|vote|Morgan|1974-10-22": {
-     "alp": 39,
-     "lnp": 53
+     "alp": 42,
+     "lnp": 51
     }
    }
   },
@@ -8745,6 +8677,185 @@
     "1980|vote|Morgan|1981-09-07": {
      "alp": 50,
      "lnp": 38
+    }
+   }
+  },
+  {
+   "url": "https://nla.gov.au/nla.obj-1383066499",
+   "publisher": "The Bulletin",
+   "date": "1974-12-07",
+   "page": 12,
+   "read": "Read on the National Library's page image; matched on both first-preference figures",
+   "polls": {
+    "1974|vote|Morgan|1974-09-14": {
+     "alp": 43,
+     "lnp": 50
+    },
+    "1974|vote|Morgan|1974-09-21": {
+     "alp": 41,
+     "lnp": 50
+    },
+    "1974|vote|Morgan|1974-10-08": {
+     "alp": 39,
+     "lnp": 53
+    },
+    "1974|vote|Morgan|1974-10-22": {
+     "alp": 42,
+     "lnp": 51
+    },
+    "1974|vote|Morgan|1974-11-08": {
+     "alp": 40,
+     "lnp": 52
+    },
+    "1974|vote|Morgan|1974-11-23": {
+     "alp": 38,
+     "lnp": 53
+    }
+   }
+  },
+  {
+   "url": "https://nla.gov.au/nla.obj-1381722105",
+   "publisher": "The Bulletin",
+   "date": "1975-01-04",
+   "page": 22,
+   "read": "Read on the National Library's page image; matched on both first-preference figures",
+   "polls": {
+    "1974|vote|Morgan|1974-12-15": {
+     "alp": 38,
+     "lnp": 55
+    }
+   }
+  },
+  {
+   "url": "https://nla.gov.au/nla.obj-1440480807",
+   "publisher": "The Bulletin",
+   "date": "1975-06-28",
+   "page": 20,
+   "read": "Read on the National Library's page image; matched on both first-preference figures",
+   "polls": {
+    "1974|vote|Morgan|1975-01-15": {
+     "alp": 40,
+     "lnp": 53
+    },
+    "1974|vote|Morgan|1975-02-22": {
+     "alp": 44,
+     "lnp": 48
+    },
+    "1974|vote|Morgan|1975-03-22": {
+     "alp": 49,
+     "lnp": 44
+    },
+    "1974|vote|Morgan|1975-04-05": {
+     "alp": 44,
+     "lnp": 49
+    },
+    "1974|vote|Morgan|1975-04-19": {
+     "alp": 40,
+     "lnp": 53
+    },
+    "1974|vote|Morgan|1975-05-03": {
+     "alp": 44,
+     "lnp": 49
+    },
+    "1974|vote|Morgan|1975-05-17": {
+     "alp": 40,
+     "lnp": 53
+    },
+    "1974|vote|Morgan|1975-05-31": {
+     "alp": 40,
+     "lnp": 51
+    },
+    "1974|vote|Morgan|1975-06-14": {
+     "alp": 38,
+     "lnp": 53
+    }
+   }
+  },
+  {
+   "url": "https://nla.gov.au/nla.obj-1381915167",
+   "publisher": "The Bulletin",
+   "date": "1975-03-08",
+   "page": 13,
+   "read": "Read on the National Library's page image; matched on both first-preference figures",
+   "polls": {
+    "1974|vote|Morgan|1975-02-08": {
+     "alp": 43,
+     "lnp": 52
+    }
+   }
+  },
+  {
+   "url": "https://nla.gov.au/nla.obj-1443273744",
+   "publisher": "The Bulletin",
+   "date": "1975-09-27",
+   "page": 20,
+   "read": "Read on the National Library's page image; matched on both first-preference figures",
+   "polls": {
+    "1974|vote|Morgan|1975-07-06": {
+     "alp": 33,
+     "lnp": 60
+    },
+    "1974|vote|Morgan|1975-07-19": {
+     "alp": 36,
+     "lnp": 56
+    },
+    "1974|vote|Morgan|1975-08-02": {
+     "alp": 36,
+     "lnp": 57
+    },
+    "1974|vote|Morgan|1975-08-16": {
+     "alp": 35,
+     "lnp": 56
+    },
+    "1974|vote|Morgan|1975-08-30": {
+     "alp": 37,
+     "lnp": 54
+    },
+    "1974|vote|Morgan|1975-09-13": {
+     "alp": 34,
+     "lnp": 57
+    }
+   }
+  },
+  {
+   "url": "https://nla.gov.au/nla.obj-1558730554",
+   "publisher": "The Bulletin",
+   "date": "1975-11-15",
+   "page": 13,
+   "read": "Read on the National Library's page image; matched on both first-preference figures",
+   "polls": {
+    "1974|vote|Morgan|1975-10-11": {
+     "alp": 39,
+     "lnp": 54
+    },
+    "1974|vote|Morgan|1975-10-19": {
+     "alp": 43,
+     "lnp": 50
+    },
+    "1974|vote|Morgan|1975-10-26": {
+     "alp": 44,
+     "lnp": 49
+    }
+   }
+  },
+  {
+   "url": "https://nla.gov.au/nla.obj-1558929596",
+   "publisher": "The Bulletin",
+   "date": "1975-12-06",
+   "page": 18,
+   "read": "Read on the National Library's page image; matched on both first-preference figures",
+   "polls": {
+    "1974|vote|Morgan|1975-11-08": {
+     "alp": 47,
+     "lnp": 43
+    },
+    "1974|vote|Morgan|1975-11-15": {
+     "alp": 44,
+     "lnp": 46
+    },
+    "1974|vote|Morgan|1975-11-22": {
+     "alp": 42,
+     "lnp": 48
     }
    }
   }
