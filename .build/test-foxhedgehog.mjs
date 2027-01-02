@@ -44,6 +44,17 @@ try {
   await loadWave("legacy", links, []);
   assert.equal(calls, 0, "the migrated cache is subsequently offline");
 
+  globalThis.fetch = async (url) => {
+    calls++;
+    const page = url === "https://tiny.test/report";
+    return { ok: true, url: page ? "https://drive.google.com/file/d/document-id/view?usp=sharing" : url,
+      arrayBuffer: async () => Buffer.from(page ? "<html>drive landing page" : "%PDF-offline-fixture") };
+  };
+  const drive = await loadWave("drive", { ...links, report: "https://tiny.test/report" }, []);
+  assert.equal(calls, 2, "the Drive landing page and its PDF each need one fetch");
+  assert.equal(drive.methodUrl, "https://drive.google.com/file/d/document-id/view", "the download URL must not replace the document URL");
+
+  calls = 0;
   writeFileSync(join(tmp, "separate-report.txt"), "cached separate text\n");
   writeFileSync(join(tmp, "separate-method.txt"), "cached methodology text\n");
   writeFileSync(join(tmp, "separate.json"), JSON.stringify({ report: links.report, method: "https://example.test/method", combined: false }));

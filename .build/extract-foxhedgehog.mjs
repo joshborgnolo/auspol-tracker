@@ -77,7 +77,8 @@ async function fetchPdf(url) {
     ({ buf } = await fetchBuffer(new URL(m[1], dl).href.replaceAll("&amp;", "&")));
   }
   if (buf.subarray(0, 5).toString("latin1") !== "%PDF-") throw new Error(`no pdf behind ${url}`);
-  return { buf, finalUrl: driveId ? dl : finalUrl };
+  // The download address is fetch-only; its query-stripped form loses Drive's id.
+  return { buf, finalUrl };
 }
 
 // ------------------------------------------------------------ text helpers

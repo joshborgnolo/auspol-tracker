@@ -109,10 +109,10 @@
 //   - --check computes everything, prints RB_STATUS, never writes
 //   - writes are atomic (.tmp + rename)
 import { readFileSync, writeFileSync, renameSync, mkdirSync, existsSync, mkdtempSync, rmSync } from "node:fs";
-import { spawn, execFileSync } from "node:child_process";
+import { spawn } from "node:child_process";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { fetchBuffer as sharedFetchBuffer } from "./extract-common.mjs";
+import { fetchBuffer as sharedFetchBuffer, pdfToText as sharedPdfToText } from "./extract-common.mjs";
 
 const argv = process.argv.slice(2);
 const CHECK = argv.includes("--check");
@@ -304,21 +304,7 @@ async function scrapeProjectPage(url) {
 }
 
 // --------------------------------------------------------------- pdf text
-function pdfToText(buf, slug) {
-  const pdfPath = join(tmpdir(), `redbridge-${slug}.pdf`);
-  writeFileSync(pdfPath, buf);
-  const bins = ["pdftotext", "/opt/homebrew/bin/pdftotext", "/usr/local/bin/pdftotext", "/usr/bin/pdftotext"];
-  let lastErr;
-  for (const bin of bins) {
-    try {
-      return execFileSync(bin, ["-layout", pdfPath, "-"], { encoding: "utf8", maxBuffer: 1 << 26 });
-    } catch (err) {
-      if (err.code === "ENOENT") { lastErr = err; continue; }
-      throw new Error(`pdftotext failed on ${slug}: ${err.message.slice(0, 200)}`);
-    }
-  }
-  throw lastErr;
-}
+const pdfToText = (buf, slug) => sharedPdfToText(buf, slug, "redbridge");
 
 // ------------------------------------------------------------ text helpers
 const MONTHS = { january: 0, jan: 0, february: 1, feb: 1, march: 2, mar: 2, april: 3, apr: 3,

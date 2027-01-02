@@ -269,7 +269,7 @@ fi
 # a fingerprint that moved without any data change is committed on its own —
 # otherwise every following slot re-crawls the whole site for nothing.
 FP=.build/essential-src/site-fingerprint.json
-if [ "$DATA_CHANGED" = false ] && [ -f "$FP" ] && { ! git diff --quiet -- "$FP" || [ -n "$(git ls-files --others --exclude-standard "$FP")" ]; }; then
+if [ "$DATA_CHANGED" = false ] && [ "$EDIR_MOVED" = false ] && [ "$ONEOFF_MOVED" = false ] && [ -f "$FP" ] && { ! git diff --quiet -- "$FP" || [ -n "$(git ls-files --others --exclude-standard "$FP")" ]; }; then
   log "site fingerprint moved with no data change; committing it alone"
   git add "$FP"
   FP_MSG="Refresh Essential site fingerprint $(date '+%Y-%m-%d')"

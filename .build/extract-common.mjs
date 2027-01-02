@@ -72,7 +72,7 @@ export async function fetchBuffer(url, { tries = FETCH_TRIES, timeoutMs = 60_000
 export function pdfToText(buf, slug, prefix) {
   const pdfPath = join(tmpdir(), `${prefix}-${slug}.pdf`);
   writeFileSync(pdfPath, buf);
-  const bins = ["pdftotext", "/opt/homebrew/bin/pdftotext", "/usr/local/bin/pdftotext"];
+  const bins = ["pdftotext", "/opt/homebrew/bin/pdftotext", "/usr/local/bin/pdftotext", "/usr/bin/pdftotext"];
   let lastErr;
   for (const bin of bins) {
     try {
