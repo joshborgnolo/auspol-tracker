@@ -26,6 +26,7 @@ assert.match(body, /if\(sourceNote\)b\.push\(/, "the source note is drawn inside
 /* ---- a build can't finish with a fault ---- */
 for (const f of ["newtracker/build.mjs", "dawn/build.mjs"]) assert.match(text(f), /^\s*stopOnLedgerFaults\(\);\s*\}?\s*$/m, `${f} ends by asking for faults`);
 assert.match(text("git-push-main.sh"), /node \.build\/newtracker\/build\.mjs/, "the updaters' shared step is the full build");
+for (const rule of ["\\.build/ledger-faults\\.mjs$", "data/poll-shared-pages\\.json$"]) assert.ok(text("../.github/workflows/agent-repair.yml").includes(rule), "an automatic repair can't loosen the rules to get a build through: " + rule);
 
 /* ---- each fault, planted ---- */
 const row = (key) => rows.find((r) => r.k.startsWith(key + "|")) || assert.fail(key), swap = (key, change) => { const p = row(key); return { ...inputs, rows: rows.map((r) => (r === p ? { ...p, ...change } : r)) }; };
