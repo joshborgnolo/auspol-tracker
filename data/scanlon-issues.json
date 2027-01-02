@@ -2711,7 +2711,7 @@
       "wave": "2020-july",
       "question": "What do you think is the most important problem facing Australia today?",
       "responseFormat": "Open-ended; first-mentioned problem",
-      "mentionRule": "Open-ended first problem; the July wave is not combined with November.",
+      "mentionRule": "The first problem people named, in their own words, in July. November was asked separately.",
       "sampleDesign": {
         "mode": "Life in Australia panel, online and telephone",
         "tableModeColumn": "July 2020",
@@ -2923,7 +2923,7 @@
       "wave": "2020-november",
       "question": "What do you think is the most important problem facing Australia today?",
       "responseFormat": "Open-ended; first-mentioned problem",
-      "mentionRule": "Open-ended first problem; the November wave is not combined with July.",
+      "mentionRule": "The first problem people named, in their own words, in November. July was asked separately.",
       "sampleDesign": {
         "mode": "Life in Australia panel, online and telephone",
         "tableModeColumn": "November 2020",

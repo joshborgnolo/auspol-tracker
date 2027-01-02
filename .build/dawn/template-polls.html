@@ -2441,7 +2441,7 @@ function historyIssueHeading(p){
   const basis=facetSample(p),votes=aes&&F!=='issues',
     sample=basis.sample!=null?'a sample of '+Number(basis.sample).toLocaleString('en-AU')+(votes?' formal first preferences':'')+(basis.sampleEff!=null?' (eff. '+effN(basis.sampleEff)+')':p.sampleBases?' (eff. unreported)':''):null;
   const joined=dates||p.iss?.date||(aes&&p.iss?.electionDay);
-  return when+(joined&&sample?' from '+sample:'. '+(sample?sample[0].toUpperCase()+sample.slice(1):'Sample not stated in this source wave'))+'.'+(p.pub?' Published '+esc(p.pub.length===7?monthLabel(p.pub):fday(p.pub))+'.':' Publication date not stated.');
+  return when+(joined&&sample?' from '+sample:'. '+(sample?sample[0].toUpperCase()+sample.slice(1):'Sample not stated'))+'.'+(p.pub?' Published '+esc(p.pub.length===7?monthLabel(p.pub):fday(p.pub))+'.':' Publication date not stated.');
 }
 function issueDetailTable(rows,options=[],singleLabel='% of respondents',firstHeading='Issue',verdict=true,p=null){
   /* Every lead and every order below carries its own test. A lead is a gap between two shares of one sample, so its
@@ -2656,7 +2656,7 @@ function detail(p){
   if(p.cons){
     const names={...NAME,ind:'Independent',none:'None'};
     const readings=ranges(p).map(([shares,label])=>'<p><b>'+esc(label)+'</b> · '+Object.entries(shares).map(([k,v])=>{const ci=considerationInterval(p,v,shares);return esc(names[k]||k)+' '+num(v)+'%'+(ci?' ('+ci+'%)':'')}).join(', ')+'.</p>').join('');
-    sec.splice(F==='primary'&&consideration?0:sec.length,0,['consideration','<h3>Voting consideration</h3>'+readings+'<p>'+ (considerationInterval(p,Object.values(p.cons)[0],p.cons)?'Parentheses show approximate 95% credible intervals for each response, using the effective sample size and allowing for rounding.':'95% credible intervals are unavailable for this wave.')+'</p>']);
+    sec.splice(F==='primary'&&consideration?0:sec.length,0,['consideration','<h3>Voting consideration</h3>'+readings+'<p>'+ (considerationInterval(p,Object.values(p.cons)[0],p.cons)?'Parentheses show approximate 95% credible intervals for each response, using the effective sample size and allowing for rounding.':'95% credible intervals can’t be given for this poll.')+'</p>']);
   }
   const first=sec.shift();
   /* under two-party figures, the preferences behind them open too */

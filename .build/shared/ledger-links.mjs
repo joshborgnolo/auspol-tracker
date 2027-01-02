@@ -184,6 +184,20 @@ const LINK_KINDS = [
 /* how long after its fieldwork a poll still counts as newly published: The Bulletin printed two polls at a time, the
    earlier of them six weeks old */
 export const FRESH_DAYS = 45;
+/* a pollster's page that gives no day of its own but prints polls months apart is a table of its later ones, not the first
+   report of the earlier: the last day of fieldwork it prints, or the day it came out. ledger-faults.mjs finds one that
+   belongs here (2 January 2027) */
+const LINK_NOT_BEFORE = [
+  [/roymorgan\.com(\.au)?(:80)?\/news\/polls\/2007\/4259\//, "2007-11-18"], [/roymorgan\.com(\.au)?(:80)?\/news\/polls\/2008\/4343\//, "2008-12-07"],
+  [/newspoll\.com\.au(:80)?\/image_uploads\/0703%20state/, "2007-07-22"], [/newspoll\.com\.au(:80)?\/image_uploads\/1201%20State/, "2008-12-07"],
+  [/roymorgan\.com\/findings\/economic-issues-still-biggest-problems-facing-australia-38-/, "2015-01-29"],
+  [/roymorgan\.com\/findings\/economic-issues-led-by-unemployment-and-the-economy-easily-the-most-important-problems-facing-turnbull-/, "2017-03-31"],
+  [/roymorgan\.com\/findings\/9797-/, "2025-01-23"],
+];
+export function notBefore(href) {
+  const m = /^https?:\/\/resources\.news\.com\.au(?::80)?\/files\/(20\d\d)\/(\d\d)\/(\d\d)\//.exec(capturedPage(href) || href);
+  return m ? m.slice(1).join("-") : LINK_NOT_BEFORE.find(([re]) => re.test(href))?.[1] || null;
+}
 const daysAfter = (date, end) => (date && end ? (Date.parse(date) - Date.parse(end)) / 864e5 : null);
 
 /* the order in an opened poll: what its figures were read from, then more of the same poll, then how it was done and for whom */
@@ -229,7 +243,7 @@ export function ledgerLinks(links, { articles = {}, methodUrl = null, house = nu
     const says = part === "method" ? "Methodology" : LINK_PART[part];
     return says && (whole || ["client", "method", "series"].includes(part)) ? { ...l, apart: true, t: says + ": " + l.t } : l;
   }).sort((a, b) => rank(a.k) - rank(b.k));
-  out = papers ? placeLinks(out, { articles, end: pooled ? null : end, papers }) : out.map(({ apart, own, ...l }) => l);
+  out = papers ? placeLinks(out, { articles, end: pooled ? null : end, last: end, papers }) : out.map(({ apart, own, ...l }) => l);
   /* two pages of one name: the date in the address tells them apart, or a number does */
   const same = new Map();
   for (const l of out) same.set(l.t, [...(same.get(l.t) || []), l]);
@@ -248,14 +262,14 @@ export function ledgerLinks(links, { articles = {}, methodUrl = null, house = nu
 /* which link is the original, and what each of the others adds */
 const shortOf = (t) => /\(([^()]*)\)$/.exec(t)?.[1] || "the paper’s own site";
 const SETTLED = new Set(["method", "client", "series", "interactive", "overview"]);
-function placeLinks(links, { articles, end, papers }) {
+function placeLinks(links, { articles, end, last, papers }) {
   const self = papers.includes("self"), rest = [], polls = [], partKey = (l) => { const at = linkPaper(l.href, articles); return at?.date ? [/^[^:]+/.exec(l.t)[0], at.paper, at.date, at.page].join("|") : null; };
   for (const { apart, own, ...l } of links) {
     const key = apart && partKey(l), had = key && rest.findIndex((x) => partKey(x) === key);
     if (key && had >= 0) { rest.splice(had + 1, 0, { ...l, copy: true, short: shortOf(l.t) }); continue; }
     if (l.k === "client") { rest.push({ ...l, near: own || papers.includes(linkPaper(l.href, articles)?.paper) }); continue; }
     if (apart || l.pending || SETTLED.has(l.k) || (l.k === "tables" && /tables$/.test(l.t) && !LINK_KINDS.some(([re]) => re.test(l.t)))) { rest.push(l); continue; }
-    const kind = LINK_KINDS.find(([re]) => re.test(l.t)), at = kind ? null : linkPaper(l.href, articles), late = daysAfter(at?.date, end);
+    const kind = LINK_KINDS.find(([re]) => re.test(l.t)), at = kind ? null : linkPaper(l.href, articles), late = daysAfter(at?.date, end) ?? daysAfter(notBefore(l.href), last);
     polls.push({ l, own: own && !kind, kind: kind ? kind[1] : null, at, late,
       paper: !!at && papers.includes(at.paper), fresh: late == null || late <= FRESH_DAYS });
   }
@@ -268,11 +282,13 @@ function placeLinks(links, { articles, end, papers }) {
   for (const g of groups) { const page = g.find((x) => x.at?.page)?.at.page; g.sort((a, b) => shut(a) - shut(b)); if (page) g[0].at.page ??= page; }
   const inPaper = groups.filter((g) => g[0].paper && g[0].fresh).sort((a, b) => !!a[0].l.says - !!b[0].l.says || (a[0].late ?? 0) - (b[0].late ?? 0)
       || papers.indexOf(a[0].at.paper) - papers.indexOf(b[0].at.paper) || (a[0].at.page || 99) - (b[0].at.page || 99)),
-    own = groups.filter((g) => g[0].own && !g[0].l.says), tables = groups.filter((g) => g[0].kind === "Published tables"),
+    own = groups.filter((g) => g[0].own && g[0].fresh && !g[0].l.says), tables = groups.filter((g) => g[0].kind === "Published tables" && g[0].fresh),
     original = (self ? own[0] || inPaper[0] : inPaper[0] || tables[0] || own[0]) || null, first = original?.[0];
   const role = (x) => {
     if (x === first) return [0, "Original"];
+    if (x.own && !x.fresh) return [5, "Later report"];
     if (x.own) return [2, first?.own ? "Also from the pollster" : "Pollster’s own figures"];
+    if (x.kind === "Published tables" && !x.fresh) return [5, "Later report"];
     if (x.kind != null) return [{ "Published tables": 2, Summary: 4, "All its polls": 5 }[x.kind] ?? (/^(Quotes|The report’s graph)/.test(x.l.t) ? 1 : 6), x.kind];
     if (!x.fresh) return [5, "Later report"];
     if (first?.at && x.at?.paper === first.at.paper && x.at.date && x.at.date === first.at.date) return [1, "Same edition"];

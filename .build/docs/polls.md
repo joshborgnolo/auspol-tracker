@@ -135,6 +135,13 @@ by their statements; and YouGov's of 30 September 2025, whose statement is filed
   release. Resolve carries one too — SMH's Resolve Political Monitor page
   in `pollsterRules.Resolve.releaseHub`; any house with a living
   collection page gets the same link the same way.
+- **Notes, links, and dates are checked before a poll goes up** (Josh, 2 January 2027: "make it so that there's no future
+  regression on this front"). `.build/ledger-faults.mjs` holds the rules below, and both builds end by running it on every
+  poll in the table: a fault stops the build, so an updater never commits it. The message says what to fix; never loosen
+  a rule to get a build through. `test-poll-ledger.mjs` plants each fault to see it caught, opens every poll to read its
+  words, and holds how many polls have an original and a note, so none is lost. What no check can know is whether an
+  article prints the poll it is linked to: open it before linking it. A page linked to three past polls or more has its
+  count in `data/poll-shared-pages.json`, raised only after reading the page.
 - **What a poll's links are called.** Never by hand: `.build/shared/ledger-links.mjs` names every link in an opened
   poll from the page it opens, this term's and past terms' alike. The label says whose page it is ("AFR report", "Roy
   Morgan's release"), then in brackets where it is kept when that isn't the publisher's own site ("(our copy)", "(Trove)",
@@ -142,7 +149,7 @@ by their statements; and YouGov's of 30 September 2025, whose statement is filed
   "Leader ratings: …"). Newspaper pages get their paper, date and page from `.build/article-names.mjs`.
   A new site needs a line in the first file; `test-ledger-links.mjs` fails until it has one.
 - **A poll is filed once**, in `cyclePolls` under the election that closed its term, never also under the next.
-  `test-poll-ledger.mjs` fails on one filed before its term opened.
+  The build stops on one filed before its term opened.
 - **Who a poll was for** (Josh, 2 January 2027). A page that says only that is never listed with the poll's reports: it is
   linked in the sentence above them, on the words it backs ("commissioned and published by The Bulletin"). A second page
   goes on "commissioned" or "with no client", and a third isn't shown. `clientLinks` in the same file picks them, and
@@ -154,6 +161,8 @@ by their statements; and YouGov's of 30 September 2025, whose statement is filed
   share its line. Who published whom, and when, is the column `papers` of `data/pollster-sources.csv`, spelt as the links
   spell it ("SMH"; `self` for the pollster); `papers_said` is how a sentence names them when the original isn't linked.
   A page that prints only part of a poll says which part, in `data/poll-link-parts.json`.
+  A pollster's own page with no day on it that also prints polls of months later is a "Later report": its day goes in
+  `LINK_NOT_BEFORE` in the same file, and the build says when one is missing.
 - **What an opened past poll says in words** is `data/poll-notes.json`, for readers: `figures` stands beside the figures it
   explains (how the undecided were treated, what others holds), `source` under "Sources and fieldwork". The `sourceNote` on
   a record is the researchers' working note and is never shown, so write a reader's note too where a reader needs one.

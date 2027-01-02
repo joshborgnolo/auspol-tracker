@@ -380,7 +380,7 @@ export function adaptIssueSources(stores, { historicalPolls = [], directionHisto
       const q = sw.questions?.[side];
       if (!q?.responses?.length) continue;
       addBattery(w, tableFromRows(side, side === "first" ? "Most important problem" : "Second most important problem", q.prompt, q.responses, {
-        measure: side === "first" ? "First response" : "Second response; never added to the first-response battery",
+        measure: side === "first" ? "First response" : "Second response, counted apart from the first",
         coverage: q.coverage, base: q.base || null,
       }));
     }
@@ -562,7 +562,7 @@ export function adaptIssueSources(stores, { historicalPolls = [], directionHisto
             derived.push({ issue, share: Math.round(firstThree.reduce((sum, a) => sum + values.get(a), 0) * 100) / 100 });
         }
         addBattery(w, questionBattery(sw.questionId + "-top3-derived", title + " — top-three total", sw.question, derived, {
-          kind: "salience", derived: "Derived deterministically as printed Rank 1 + Rank 2 + Rank 3; all printed ranks remain in the separate raw battery above.",
+          kind: "salience", derived: "The published first, second, and third choices added together.",
         }));
       }
     }

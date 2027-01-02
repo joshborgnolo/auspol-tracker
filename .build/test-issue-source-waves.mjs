@@ -148,7 +148,7 @@ console.log("4. Reprints, month-only waves and retrospective sources never gain 
 const essential = family("essential").find((w) => w.published === "2026-07-28" && w.batteries.some((b) => b.derived));
 assert(essential);
 const ranks = essential.batteries.find((b) => b.kind === "ranks"), derived = essential.batteries.find((b) => b.derived);
-assert.match(derived.derived, /Rank 1 \+ Rank 2 \+ Rank 3/);
+assert.match(derived.derived, /first, second, and third choices added together/);
 const inflation = derived.rows.find((r) => r.issue === "Inflation and cost of living");
 assert.equal(inflation.share, 79);
 const at = ranks.responseOptions.map((o, i) => [o, i]);

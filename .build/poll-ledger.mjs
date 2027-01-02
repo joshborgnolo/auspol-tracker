@@ -51,7 +51,12 @@ export function finishLedger(cycleSource) {
         if (wrong) { delete row.published; counts.dropped++; }
         if (printed && (!row.published || days(row.published, printed) > 0)) { row.published = printed; counts.dated++; }
       }
-    (src.issues || []).forEach((p, i) => note(p, `${year}|issues|${p.id || p.firm + "|" + p.date + "|" + i}`));
+    (src.issues || []).forEach((p, i) => {
+      note(p, `${year}|issues|${p.id || p.firm + "|" + p.date + "|" + i}`);
+      /* a study's data comes out long after its fieldwork; a poll's own table doesn't */
+      const end = p.date || p.period?.sort;
+      if (p.published && end && p.recordType !== "election-study" && !/^aes|Election Study/i.test(p.id || p.firm) && days(String(p.published).slice(0, 10), end) > FRESH_DAYS + 31) { delete p.published; counts.dropped++; }
+    });
   }
   const left = Object.keys(readerNotes()).filter((k) => !used.has(k) && !k.startsWith("now|"));
   if (left.length) throw new Error(`data/poll-notes.json: no poll for ${left.slice(0, 5).join("; ")}${left.length > 5 ? ` and ${left.length - 5} more` : ""}`);

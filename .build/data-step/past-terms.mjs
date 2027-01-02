@@ -471,7 +471,7 @@ const cycFacetData = (c) => {
    seats to the cyclePolls row of the same firm and date; any other is a seat model with no stored vote figures,
    appended (after every cyclePolls row, so the finals' indices hold) for the Seats view alone. */
 const PAST_SEATS = JUR ? {} : JSON.parse(fs.readFileSync(path.join(ROOT, "data", "past-seat-estimates.json"), "utf8"));
-const SEATS_ONLY_NOTE = "A seat model whose national vote figures aren’t stored here, so it counts in no average; it appears in the Seats view only.";
+const SEATS_ONLY_NOTE = "A seat model whose national vote figures aren’t listed here, so it counts in no average; it appears in the Seats view only.";
 const seatsOut = ({ source, ...seats }) => seats;
 /* the client the house rules give a poll of that firm and day (cycleClient), unless the entry names one */
 const seatClient = (s, c) => {

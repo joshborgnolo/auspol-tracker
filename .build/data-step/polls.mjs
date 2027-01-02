@@ -187,7 +187,7 @@ export const NO_AGG_HOUSES = new Set(["Roy Morgan (SMS)", "Roy Morgan (pooled)",
    cadence house gate) stay on the suffix set alone, since a flagged row
    publishes no figures those series could read. */
 const NO_AGG_ROW_NOTE = {
-  shifts: "Because this super-poll release (n=5,563) published state and demographic breakdowns only - no national headline figures - it does not count towards any aggregates.",
+  shifts: "This release of 5,563 interviews gave figures by state and by group only, and none for the whole country, so it does not count towards any aggregates.",
 };
 /* DemosAU confirmed on 21 Dec 2026 that all its regular national-poll
    responses are included in its MRPs. Respondents are de-duplicated within

@@ -13,6 +13,7 @@ import path from "node:path";
 import vm from "node:vm";
 import { execFileSync } from "node:child_process";
 import { referencedAssets } from "../asset-refs.mjs";
+import { stopOnLedgerFaults } from "../ledger-faults.mjs";
 import { writeAtomic } from "../atomic-write.mjs";
 import { readShared, sharedFile } from "../shared/read.mjs";
 import { mainChrome, shellCss, shellDrift, shellJs } from "../site-shell.mjs";
@@ -349,3 +350,6 @@ const r = buildDawn({ root: ROOT, assets: GEN_OUT, card: { url: cardUrl, alt: ca
 console.log(`built index.html · ${(r.bytes / 1024).toFixed(0)} KB · ${r.weeks} weeks`);
 console.log(`built feed.xml · ${waves.length} waves, newest ${waves[0].date} ${waves[0].house}`);
 console.log(`built sitemap.xml · lastmod ${dataStamp}`);
+
+/* ---- 7. no poll goes up with our own notes, a wrong link or a wrong date ---- */
+stopOnLedgerFaults();

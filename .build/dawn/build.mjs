@@ -829,4 +829,6 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   try { named = referencedAssets("HEAD", path.resolve(HERE, "..", "..")); } catch { /* no git: keep every sidecar */ }
   const r = buildDawn({ keep: (rel) => named === null || named.has(rel) });
   console.log(`built index.html · ${(r.bytes / 1024).toFixed(0)} KB · ${r.weeks} weeks · ${r.hist}`);
+  const { stopOnLedgerFaults } = await import("../ledger-faults.mjs");   // the same last check as the full build's
+  stopOnLedgerFaults();
 }

@@ -57,7 +57,7 @@ for (const [year, aes] of rows) {
   assert.equal(aes.sampleBases.primary.sampleEff, aes.grp.sampleEff);
   assert.equal(aes.sampleBases.twopp.sample, all.n);
   assert.equal(aes.sampleBases.twopp.sampleEff, aes.grp.sampleEff);
-  assert.match(aes.noAggWhy, /post-election recalled-vote study/);
+  assert.match(aes.noAggWhy, /asks people after the election how they voted/);
   assert.match(aes.noAggWhy, /not an election-day exit poll/);
   assert.match(aes.historyNote, /AES publishes no two-party figure/);
   assert.equal(aes.grp.v.length, 0, `${year}: no pooled demographic readings`);
@@ -386,7 +386,7 @@ try {
   const currentPrimary = await openAndRead("tr.poll");
   assert.match(currentPrimary, /First preferences/);
   assert.match(currentPrimary, /Coalition 32.1, One Nation 6.5, Labor 33.5, Greens 12.4, Others 15.5/);
-  assert.match(currentPrimary, /post-election recalled-vote study/);
+  assert.match(currentPrimary, /asks people after the election how they voted/);
   assert.doesNotMatch(currentPrimary, /Published:/);
   await go("/polls/?cycle=2022&facet=twopp&q=AES", "tr.poll");
   const currentTpp = await openAndRead("tr.poll");
@@ -417,7 +417,7 @@ try {
   await dawnCycle("2013", "twopp");
   const midTpp = await openAndRead("tr.poll");
   assert.match(midTpp, /Implied by the 2016 election flows: Labor 49.6 against the Coalition/);
-  assert.match(midTpp, /post-election recalled-vote study/);
+  assert.match(midTpp, /asks people after the election how they voted/);
   assert.doesNotMatch(midTpp, /Published against One Nation/);
 
   await go("/polls/?cycle=2022&q=AES", "tr.poll");
