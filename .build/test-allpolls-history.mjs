@@ -248,10 +248,10 @@ assert.deepEqual(Array.from(earlyCurtin, (p) => [p.d, p.ap.pm.net, p.pub]), [
   ["1943-08-15", 44, "1943-09-03"],
 ], "the historical polls adapter carries all three national Curtin readings with publication dates");
 assert.deepEqual(Array.from(earlyCurtin, (p) => Array.from(p.links || [], (l) => l.href)), [
-  ["https://trove.nla.gov.au/newspaper/article/245198753"],
-  ["https://trove.nla.gov.au/newspaper/article/230585805"],
-  ["https://trove.nla.gov.au/newspaper/article/46768091"],
-], "leadership-only historical rows link their original Trove article, once");
+  ["https://trove.nla.gov.au/newspaper/article/245198753", "https://auspoltracker.com/poll-articles/APOP-Gallup-245198753.pdf"],
+  ["https://trove.nla.gov.au/newspaper/article/230585805", "https://auspoltracker.com/poll-articles/trove-The-Sun-1942-12-28-230585805.pdf"],
+  ["https://trove.nla.gov.au/newspaper/article/46768091", "https://auspoltracker.com/poll-articles/trove-1943-09-03-46768091.pdf"],
+], "leadership-only historical rows link their original Trove article and saved scan, once each");
 assert(!adaptHistory(cycleSource, "all").some((p) => p.d.startsWith("1941-")), "wartime government performance is not silently relabelled as Curtin approval");
 const aesDawn2025 = adaptHistory({ 2022: cycleSource["2022"] }, "2022").find((p) => p.studyKey === "aes|2025");
 assert(aesDawn2025, "Dawn selected-2022 carries the shared 2025 AES record");
