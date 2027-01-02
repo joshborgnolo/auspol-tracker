@@ -64,12 +64,13 @@ jobs:
             ./ pagesite/
       # any scan or article PDF outside its place, evidence text no page links
       # to, and the map's duplicate files. Links to saved articles go to their own
-      # Pages site (joshborgnolo/auspol-tracker-articles), whose live list of files is
-      # read here; an article missing from it ships with this site (stage-site.mjs)
+      # Pages site (joshborgnolo/auspol-tracker-articles), whose list is read from raw
+      # git content (a Pages custom domain redirects its github.io address); an
+      # article missing from it ships with this site (stage-site.mjs)
       - name: Leave out what nothing links to
         run: |
           curl -fsS --retry 5 --retry-all-errors --max-time 60 -o "$RUNNER_TEMP/scans.txt" \
-            "https://joshborgnolo.github.io/auspol-tracker-articles/files.txt?run=$GITHUB_RUN_ID" \
+            "https://raw.githubusercontent.com/joshborgnolo/auspol-tracker-articles/main/files.txt?run=$GITHUB_RUN_ID" \
             || echo "::warning::the scans site's list could not be read: this deploy carries every saved article"
           node .build/stage-site.mjs pagesite --scans="$RUNNER_TEMP/scans.txt"
       - name: Size gate (Pages publishes 1 GB max)
