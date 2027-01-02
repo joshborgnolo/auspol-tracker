@@ -76,7 +76,38 @@ try {
       assert.match(got.head, head); assert.match(got.note, note); assert.doesNotMatch(got.note, /undefined/);
       assert.ok(got.paths > 0 && got.width <= width, `${value} at ${width}`); checks += 4;
     }
-    /* the ten-year view stays on from one measure to the next, and gives way where there is none */
+    /* productivity opens on its ten-year average and nothing else does (Josh, 2 Jan 2027). That opening isn't
+       carried to another measure; a view the reader presses is, through a measure that hasn't got it and back */
+    const living = () => page.evaluate(() => ({ view: document.querySelector('#living-view [aria-checked="true"]').dataset.v, head: document.querySelector("#living-h").textContent, dek: document.querySelector("#living-dek").textContent, note: document.querySelector("#living-src").textContent, six: !document.querySelector('#living [data-w="6"]').hidden }));
+    const press = (sel) => page.$eval(sel, (b) => b.click());
+    const opens = async (id, view, why) => { await choose("living", id); assert.equal((await living()).view, view, `${id} ${why} at ${width}`); checks++; };
+    assert.equal((await living()).view, "rate"); checks++;
+    await opens("prod", "ten", "opens on ten years");
+    const opened = await living();
+    assert.match(opened.head, /^Productivity has .* over the past ten years$/); assert.match(opened.dek, /ten years to each quarter/);
+    assert.match(opened.note, /averaged over ten years/); assert.equal(opened.six, false); checks += 4;
+    await press('#living-split [data-v="sectors"]');
+    assert.match((await living()).head, /^Market productivity .* over the past ten years; non-market/); checks++;
+    await press('#living-split [data-v="countries"]');
+    for (const id of ["earn", "gdppc", "rents", "earnNominal", "gdpFy", "gini", "hhdi"]) await opens(id, "rate", "after productivity");
+    await opens("prod", "ten", "again");
+    await press('#living-view [data-v="rate"]');
+    await opens("earn", "rate", "after Increase was pressed");
+    await opens("prod", "rate", "keeps the view pressed");
+    await press('#living-view [data-v="actual"]');
+    await opens("earn", "actual", "takes the view pressed");
+    await opens("gini", "rate", "has one view");
+    await opens("prod", "actual", "has the view pressed back");
+    /* a tile opens its own figure's view, and leaves nothing pressed */
+    await press('.ect[data-view="prod"]');
+    assert.equal((await living()).view, "ten"); checks++;
+    await opens("gdppc", "rate", "after productivity's tile");
+    await press('.ect[data-view="earn"]');
+    assert.equal((await living()).view, "rate"); checks++;
+    await opens("prod", "ten", "after the wages tile");
+    await opens("hhdi", "rate", "last");
+
+    /* the ten-year view, pressed, stays on from one measure to the next, and gives way where there is none */
     for (const id of ["hhdi", "earn", "gdppc", "rents", "prod"]) {
       await choose("living", id);
       await page.evaluate(() => { const b = document.querySelector('#living-view [data-v="ten"]'); if (b.getAttribute("aria-checked") !== "true") b.click(); });

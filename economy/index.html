@@ -2091,7 +2091,14 @@ const BANDS={consumers:true,businesses:true};
 const dotsNote=c=>{useWindow(c);const [a,b]=winRange(WIN);return b-a<=4.6};
 const bandNote=(c,id)=>{useWindow(c);const [a]=winRange(WIN),n=DATA[id==='consumers'?'consumer':'business'].bandTerms;return WIN.kind==='term'&&a>=CUR.a-1e-6&&BANDS[id]?' The grey band is the middle half of the '+n+' earlier terms on file, at the same point after their elections; their average is dashed.':''};
 const confNote=(c,id,extra)=>{const d=dotsNote(c);$('#'+id+'-src').textContent='Lines are each survey’s releases smoothed, with its monthly history before them.'+(d?' Dots are releases as printed.':'')+bandNote(c,id)+extra};
-let INFL='rate',LIVE=DATA.living[0].id,LV='rate',SPLIT='countries',POP='change',HOME_V='person';
+let INFL='rate',LIVE=DATA.living[0].id,SPLIT='countries',POP='change',HOME_V='person';
+/* the living-standards chart's view. Productivity opens on its ten-year average, since a year of it is mostly
+   noise, and every other measure on its year's increase. A view the reader presses goes with them from measure
+   to measure, and waits while they are on one that hasn't got it; with none pressed, each opens on its own */
+const LIVE_OPENS={prod:'ten'},hasView=(id,v)=>v==='rate'||!!(v==='ten'?DATA.livingTen:DATA.livingActual)[id];
+const opensOn=id=>{const v=LIVE_OPENS[id]||'rate';return hasView(id,v)?v:'rate'};
+let LV_PICK=null,LV=opensOn(LIVE);
+const showLiving=id=>{LIVE=id;LV=LV_PICK&&hasView(id,LV_PICK)?LV_PICK:opensOn(id)};
 /* the housing chart's views: [name in the menu, unit, events, dek, the table's caption] */
 const HOME_VIEWS={person:['Homes per person','ratio','homes','New homes a year per 1,000 residents; the dashed line is average completions','New homes per 1,000 residents'],
   ratio:['People per home','ratio','housing','People added in a year for each new home; dashed is the average, the ringed line is household size','People added per new home'],
@@ -2487,15 +2494,17 @@ $('#infl-view').addEventListener('click',e=>{const b=e.target.closest('button');
     $('#living-split').hidden=!DATA.livingSplit[LIVE];
     $$('#living-split button').forEach(q=>q.setAttribute('aria-checked',String(q.dataset.v===SPLIT)));
     $$('#living-view button').forEach(q=>q.setAttribute('aria-checked',String(q.dataset.v===LV)))};
-  const chooseLiving = (v) => { if(v&&v!==LIVE){LIVE=v;if(LV==='ten'&&!DATA.livingTen[v])LV='rate';paint();redraw('living')} };
+  const chooseLiving = (v) => { if(v&&v!==LIVE){showLiving(v);paint();redraw('living')} };
   filterSelect({trigger:btn,popup:pop,textElement:name,label:'Measure',multiple:false,
     options:()=>DATA.living.map(m=>({label:m.chip,value:m.id,data:{h:m.id}})),selected:()=>new Set([LIVE]),summary:()=>liveM().chip,
     onPick:chooseLiving });
-  $$('.ect[href="#living"]').forEach(a=>a.addEventListener('click',()=>{const v=a.dataset.lv||'rate';if(LV===v&&SPLIT==='countries'&&LIVE===a.dataset.view)return;LV=v;SPLIT='countries';LIVE=a.dataset.view;paint();redraw('living')}));
+  /* a tile opens the view its figure is from; where that is the measure's own, it isn't a pick to carry on */
+  $$('.ect[href="#living"]').forEach(a=>a.addEventListener('click',()=>{const id=a.dataset.view,v=a.dataset.lv||'rate',same=LV===v&&SPLIT==='countries'&&LIVE===id;
+    LV_PICK=v===opensOn(id)?null:v;if(same)return;SPLIT='countries';showLiving(id);paint();redraw('living')}));
   $('#living-split').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.v===SPLIT)return;
     SPLIT=b.dataset.v;paint();redraw('living')});
   $('#living-view').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.v===LV)return;
-    LV=b.dataset.v;paint();redraw('living')});
+    LV=LV_PICK=b.dataset.v;paint();redraw('living')});
   paint();
 }
 paintBandKeys();
