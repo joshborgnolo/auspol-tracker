@@ -511,7 +511,7 @@ for (const c of CYC_META) {
     if (b && p.tppEra == null && (base.und != null || base.sum != null)) notes[firm] = typeof b === "string" ? b : b.note;
     const clientFields = cycleClient(p, c), earlyGallup = earlyGallupTableSource(c.src, p.firm, p.date) || gapGallupSource(c.src, p.firm, p.date) || laterVotingSource(c.src, p.firm, p.date);
     // a saved article we publish is filed on the poll itself (imports/publish-nielsen-scans.mjs)
-    const ours = (p.sources || []).filter((s) => s.label === "Self-hosted article PDF" && !/\/trove-demographics-/.test(s.url));
+    const ours = (p.sources || []).filter((s) => (s.label === "Self-hosted article PDF" && !/\/trove-demographics-/.test(s.url)) || copiesOf(s.url).length);
     // new Map keeps the LAST entry for a URL, so the exact per-wave report wins over generic and older evidence.
     const sources = [...new Map([...(clientFields.sources || []), ...(earlyGallup?.sources || []), ...(cycReportLinks(p, c).sources || []), ...ours].map((s) => [s.url, s])).values()];
     const row = {
@@ -621,7 +621,8 @@ if (!JUR) {
     // our copy of each saved article, after the address it stands for (poll-articles/README.md)
     const direction = cycleSource[term].direction || [];
     for (const r of [...polls, ...approval, ...direction]) {
-      const cited = [...[r.url, r.releaseUrl].filter((u) => u && copiesOf(u).length && !(r.sources || []).some((x) => x.url === u)).map((url) => ({ url, label: "Source report" })), ...(r.sources || [])];
+      const cited = [...[r.url, r.releaseUrl].filter((u) => u && copiesOf(u).length && !(r.sources || []).some((x) => x.url === u)).map((url) => ({ url, label: "Source report" })),
+        ...(r.methodUrl && copiesOf(r.methodUrl).length && !(r.sources || []).some((x) => x.url === r.methodUrl) ? [{ url: r.methodUrl, label: "Methodology" }] : []), ...(r.sources || [])];
       const all = withCopies(cited);
       if (all.length > cited.length) r.sources = all;
     }
