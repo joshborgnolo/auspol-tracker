@@ -12,4 +12,4 @@ for (const series of [altAON, altLON]) {
     assert.equal(d.k, r.n);
   }
 }
-console.log("PASS: alternative 2PP monthly estimates reuse estimator results without changing figures");
+console.log("PASS: monthlyAdj preserves its default output and can retain the estimator's standard error");

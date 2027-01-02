@@ -754,16 +754,16 @@ export const voteHistory = JUR ? null : (() => {
       const yms = [...new Set(rows.map((r) => r.ym))].sort();
       out.series[k] = yms.map((ym) => {
         const m = monthWithSe(rows, he, ym);
-        const inM = rows.filter((r) => r.ym === ym);
         let x = mx(ym);
         /* a month's point sits mid-month unless that puts it on the far
            side of the election the month's polls follow or precede; then
            it sits at their mean date */
         if (x > xC - 1 / 365 || x < xO + 1 / 365) {
+          const inM = rows.filter((r) => r.ym === ym);
           const mean = inM.reduce((s, r) => s + r.mid, 0) / inM.length;
           x = Math.min(xC - 0.5 / 365, Math.max(xO + 0.5 / 365, isoX(mean)));
         }
-        return { ym, x: +x.toFixed(4), raw: m.v, se: m.se, k: inM.length };
+        return { ym, x: +x.toFixed(4), raw: m.v, se: m.se, k: m.n };
       });
     }
     terms.push(out);

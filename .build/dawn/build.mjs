@@ -53,6 +53,7 @@ import { pollScope } from "../cycle-scope.mjs";
 import { readShared, sharedFile } from "../shared/read.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
+const dataFile = (name) => JSON.parse(fs.readFileSync(path.resolve(HERE, "../../data", name), "utf8"));
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const hash8 = (buf) => crypto.createHash("sha256").update(buf).digest("hex").slice(0, 8);
 
@@ -161,7 +162,7 @@ function directionQuestions() {
 }
 
 function moodQuestionPanels() {
-  const read = file => JSON.parse(fs.readFileSync(path.resolve(HERE, "../../data", file), "utf8"));
+  const read = dataFile;
   const trustNotes = TRUST_HOUSE_NOTES;
   const cohesion = cohesionData(read("social-cohesion.json"), read("sec-social-cohesion.json"), read("scanlon-cohesion.json"));
   const groups = {
@@ -282,8 +283,8 @@ menuThemeSwitch(document.getElementById("menu"));
       : content;
     return writeFile(file, typeof output === "string" && file.endsWith("index.html") ? ensureGoogleTag(output) : output);
   };
-  const D = JSON.parse(fs.readFileSync(path.join(assets, "dawn-data.json"), "utf8"));
-  const pollsData = JSON.parse(fs.readFileSync(path.resolve(HERE, "../../data/polls.json"), "utf8"));
+  const dawnData = JSON.parse(fs.readFileSync(path.join(assets, "dawn-data.json"), "utf8")), D = { ...dawnData };
+  const pollsData = dataFile("polls.json");
   /* the hero's corner note: the poll-horizon backtest over the record's past terms */
   D.horizon = pollHorizon(pollsData);
   const out = root;
@@ -418,7 +419,7 @@ menuThemeSwitch(document.getElementById("menu"));
       fs.existsSync(path.join(root, "data", "election-turnout.json")) ? JSON.parse(fs.readFileSync(path.join(root, "data", "election-turnout.json"), "utf8")) : null,
       fs.existsSync(path.join(root, "data", "2pp-history.json")) ? JSON.parse(fs.readFileSync(path.join(root, "data", "2pp-history.json"), "utf8")) : null,
       fs.existsSync(path.join(root, "data", "election-state-results.json")) ? JSON.parse(fs.readFileSync(path.join(root, "data", "election-state-results.json"), "utf8")) : null,
-      JSON.parse(fs.readFileSync(path.join(root, "data", "polls.json"), "utf8")).elections,
+      pollsData.elections,
       /* each federal election's House seats won, by party family, from the map's AEC count (map/data/core-<year>.json) */
       (year) => {
         const f = path.join(root, "map", "data", `core-${year}.json`);
@@ -528,7 +529,7 @@ menuThemeSwitch(document.getElementById("menu"));
   /* the who's-moving panel, from the rankings the federal build writes (data/demographic-loss-rankings.json) */
   const lossFile = path.resolve(HERE, "../../data/demographic-loss-rankings.json");
   const moving = movingMarkup(fs.existsSync(lossFile) ? JSON.parse(fs.readFileSync(lossFile, "utf8")) : null);
-  const demographics = sunPage({ asset: "dawn-data.json", dir: "demographics", template: "template-demographics.html",
+  const demographics = sunPage({ data: () => dawnData, dir: "demographics", template: "template-demographics.html",
     fill: { shiftHead: () => (firstShift ? firstShift.head : "No demographic gap has shifted since the election"),
             shiftDek: () => (firstShift ? firstShift.dek : "No pair of groups has changed by more than the models’ uncertainty allows for.") },
     markup: { ...demographicsMarkup(mainData.demographics, D.asOf, JSON.parse(fs.readFileSync(path.resolve(HERE, "../../data/group-pop-shares.json"), "utf8")), mainData.demoIncome, JSON.parse(fs.readFileSync(path.join(assets, "dawn-group-gaps.json"), "utf8"))),
@@ -536,7 +537,7 @@ menuThemeSwitch(document.getElementById("menu"));
       shiftOptions: () => shiftSets.map((set) => `<optgroup label="${esc(set.label)}">${set.pairs.map((p) => `<option value="${esc(p.id)}">${esc(p.a)} v ${esc(p.b)}</option>`).join("")}</optgroup>`).join(""),
       shiftData: (D0) => steady({ asOf: D0.asOf, election: D0.election, terms: D0.terms, events: D0.events, sets: shiftSets }).replace(/</g, "\\u003c") } });
   /* the contact page (template-contact.html): one sunrise panel with the form on its sky; it prints no data */
-  const contact = sunPage({ asset: "dawn-data.json", dir: "contact", template: "template-contact.html", fill: {} });
+  const contact = sunPage({ data: () => dawnData, dir: "contact", template: "template-contact.html", fill: {} });
   /* /feedback/ was the contact page's address until 21 Dec 2026: a stub there sends links on, ?msg= and all */
   if (contact) {
     fs.mkdirSync(path.join(out, "feedback"), { recursive: true });
@@ -559,7 +560,7 @@ menuThemeSwitch(document.getElementById("menu"));
 `));
   }
   /* the downloads page (template-downloads.html): every dataset as CSV; the poll files are built in the browser from data/*.json when pressed */
-  const downloads = sunPage({ asset: "dawn-data.json", dir: "downloads", template: "template-downloads.html", fill: {} });
+  const downloads = sunPage({ data: () => dawnData, dir: "downloads", template: "template-downloads.html", fill: {} });
   /* the AES trends page (template-aes-trends.html): ten lead charts and one that opens any other question; the headings, question list and
      opening figures are written here from data/aes-all/, and the figures behind a chart are read in the browser as it nears the screen */
   const AES = aesTrendsData(root, D), AESM = aesTrendsMarkup(AES);
@@ -568,7 +569,7 @@ menuThemeSwitch(document.getElementById("menu"));
     markup: { stats: () => AESM.stats, sections: () => AESM.sections, aesLib: () => AESM.lib } });
   const issueHist = side("issues-history.json", "issueshist");
   const issueData = withEarlierTwoWay(mainData.issues, JSON.parse(fs.readFileSync(path.join(assets, "issues-history.json"), "utf8")), D.terms.find((t) => t.current).e);
-  const issues = sunPage({ asset: "dawn-data.json", dir: "issues", template: "template-issues.html",
+  const issues = sunPage({ data: () => dawnData, dir: "issues", template: "template-issues.html",
     fill: { issuesHist: () => "/" + issueHist },
     markup: { ...issuesMarkup(mainData.issues), issueData: () => steady(issueHeads(issueData)).replace(/</g, "\\u003c") } });
   const named = (rows) => rows.map(([d, firm, ...r]) => [d, pollsterLabel(firm, d), ...r]);
@@ -593,7 +594,7 @@ menuThemeSwitch(document.getElementById("menu"));
     }).replace(/</g, "\\u003c") } });
   const moodFile = sunPage({ asset: "dawn-mood.json", template: "template-mood.html", dir: "mood",
     extra: (raw) => {
-      const read = name => JSON.parse(fs.readFileSync(path.resolve(HERE, "../../data", name), "utf8"));
+      const read = dataFile;
       const cohesion = cohesionData(read("social-cohesion.json"), read("sec-social-cohesion.json"), read("scanlon-cohesion.json"));
       const polls = pollsData.direction.filter(r => r.pollster === "SEC Newgate");
       const waves = cohesion.sec.map(([date, good, poor]) => {
@@ -628,7 +629,6 @@ menuThemeSwitch(document.getElementById("menu"));
       goneHead: (S) => switchGoHead(S, "lnp"), goneDek: (S) => switchGoDek(S, "lnp") } });
   /* the economy page (template-economy.html): the main site's Economic sentiment figures
      (economy-data.mjs), its opening screen written here */
-  const dataFile = (name) => JSON.parse(fs.readFileSync(path.resolve(HERE, "../../data", name), "utf8"));
   const EC = economyData(mainData, D, dataFile("population.json"), dataFile("population-history.json"), dataFile("homes-peers.json"), dataFile("house-prices.json"), dataFile("tax-burden.json"), dataFile("public-debt.json"), dataFile("gov-spending.json"), dataFile("nom-outlook.json"), dataFile("bulk-billing.json"), dataFile("spend-functions.json"));
   const ecMarkup = economyMarkup(EC);
   const economyFile = sunPage({ data: () => EC, dir: "economy", template: "template-economy.html",
@@ -707,8 +707,8 @@ menuThemeSwitch(document.getElementById("menu"));
   let decidedFile = null;
   if (fs.existsSync(path.join(assets, "9f09dca2-bd46-49a8-8ae1-51847608cf92.js"))) {
     const rows = pollsPath && fs.existsSync(pollsPath) ? new Set(JSON.parse(fs.readFileSync(pollsPath, "utf8")).polls.map((p) => p.k)) : new Set();
-    const DC = decidedData(assets, { keys: rows, key: (h, released) => h.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + "-" + released }, sharedEngine);
-    DC.terms = (JSON.parse(fs.readFileSync(path.join(assets, "dawn-data.json"), "utf8")).terms);
+    const DC = decidedData(assets, { keys: rows, shared: sharedEngine, key: (h, released) => h.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + "-" + released });
+    DC.terms = D.terms;
     DC.events = D.events;
     const words = { FONT: "/assets/fonts/" + font, asOf: esc(fdate(DC.asOf)), latestPoll: esc(latestPollLine(DC)),
       undecidedHead: esc(DC.story.head), undecidedDek: esc(DC.story.dek), softHead: "Voters who named a party but might change their mind", softDek: "% of those who named a party calling their vote soft, as two pollsters ask it",
