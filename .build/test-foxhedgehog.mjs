@@ -55,6 +55,16 @@ try {
   assert.equal(drive.methodUrl, "https://drive.google.com/file/d/document-id/view", "the download URL must not replace the document URL");
 
   calls = 0;
+  globalThis.fetch = async (url) => {
+    calls++;
+    return { ok: true, url,
+      arrayBuffer: async () => Buffer.from(url.includes("confirm=") ? "%PDF-offline-fixture" : '<a href="/uc?export=download&confirm=yes">') };
+  };
+  const nonDrive = await loadWave("non-drive", { ...links, report: "https://tiny.test/interstitial" }, []);
+  assert.equal(calls, 2, "the existing landing response must not be fetched again before confirmation");
+  assert.equal(nonDrive.methodUrl, "https://tiny.test/interstitial");
+
+  calls = 0;
   writeFileSync(join(tmp, "separate-report.txt"), "cached separate text\n");
   writeFileSync(join(tmp, "separate-method.txt"), "cached methodology text\n");
   writeFileSync(join(tmp, "separate.json"), JSON.stringify({ report: links.report, method: "https://example.test/method", combined: false }));

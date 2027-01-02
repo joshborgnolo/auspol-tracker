@@ -161,10 +161,10 @@ function directionQuestions() {
   return { q: Object.fromEntries(Object.entries(DIRECTION_HOUSE_NOTES).map(([house, n]) => [house, n.question])), unverified: DIRECTION_UNVERIFIED };
 }
 
-function moodQuestionPanels() {
+function moodQuestionPanels(builtCohesion) {
   const read = dataFile;
   const trustNotes = TRUST_HOUSE_NOTES;
-  const cohesion = cohesionData(read("social-cohesion.json"), read("sec-social-cohesion.json"), read("scanlon-cohesion.json"));
+  const cohesion = builtCohesion || cohesionData(read("social-cohesion.json"), read("sec-social-cohesion.json"), read("scanlon-cohesion.json"));
   const groups = {
     direction: Object.entries(DIRECTION_HOUSE_NOTES).map(([house, q]) => ({ house, ...q })),
     trust: read("trust-government.json").series.filter(s => trustNotes[s.id])
@@ -322,7 +322,8 @@ menuThemeSwitch(document.getElementById("menu"));
   /* the past polls' readouts name each pollster as the polls page does (poll-heading.mjs) */
   const histName = side("dawn-hist.json", "hist", (h) => ({ ...h, polls: Object.fromEntries(Object.entries(h.polls).map(([y, rows]) => [y, rows.map(([d, firm, ...r]) => [d, pollsterLabel(firm, d), ...r])])) }));
   /* each group's share of enrolled voters travels with the group figures, drawn faint on the group chart */
-  const popShares = () => { const p = JSON.parse(fs.readFileSync(path.resolve(HERE, "../../data/group-pop-shares.json"), "utf8")); return { latest: p.latest, series: p.series, fixed: p.fixed, estimated: p.estimated, notes: p.notes }; };
+  const popData = dataFile("group-pop-shares.json");
+  const popShares = () => { const p = popData; return { latest: p.latest, series: p.series, fixed: p.fixed, estimated: p.estimated, notes: p.notes }; };
   const groupsName = fs.existsSync(path.join(assets, "dawn-groups.json")) ? side("dawn-groups.json", "groups", (g) => g && { ...g, pop: popShares() }) : "";
   /* a group's past terms: gen-data's group-history.json, the file the site's
      own pages fetch, in a sidecar of this page's own. Pointing at the site's
@@ -378,11 +379,12 @@ menuThemeSwitch(document.getElementById("menu"));
   if (left) throw new Error("dawn: template placeholder left unfilled: " + left[0]);
   write(path.join(out, "index.html"), html);
   /* the polls page (template-polls.html): every poll this term, newest first, the parties in today's order */
-  const pollsPath = path.join(assets, "dawn-polls.json");
+  const pollsPath = path.join(assets, "dawn-polls.json"), pollRows = fs.existsSync(pollsPath) ? JSON.parse(fs.readFileSync(pollsPath, "utf8")) : null;
+  const pollRowKeys = new Set((pollRows?.polls || []).map((p) => p.k));
   let pollsFile = null;
-  if (fs.existsSync(pollsPath)) {
+  if (pollRows) {
     const cycleSource = JSON.parse(fs.readFileSync(path.join(assets, "cycle-source.json"), "utf8"));
-    const PD = JSON.parse(fs.readFileSync(pollsPath, "utf8")), PL = PD.polls, L = D.weeks.length - 1;
+    const PD = pollRows, PL = PD.polls, L = D.weeks.length - 1;
     PD.cycleSources = {};   // each past term, and the file its polls are in
     for (const [stem, terms] of pollTermFiles(cycleSource)) {
       const name = sideFile(Buffer.from(steady(terms)), stem);
@@ -532,7 +534,7 @@ menuThemeSwitch(document.getElementById("menu"));
   const demographics = sunPage({ data: () => dawnData, dir: "demographics", template: "template-demographics.html",
     fill: { shiftHead: () => (firstShift ? firstShift.head : "No demographic gap has shifted since the election"),
             shiftDek: () => (firstShift ? firstShift.dek : "No pair of groups has changed by more than the models’ uncertainty allows for.") },
-    markup: { ...demographicsMarkup(mainData.demographics, D.asOf, JSON.parse(fs.readFileSync(path.resolve(HERE, "../../data/group-pop-shares.json"), "utf8")), mainData.demoIncome, JSON.parse(fs.readFileSync(path.join(assets, "dawn-group-gaps.json"), "utf8"))),
+    markup: { ...demographicsMarkup(mainData.demographics, D.asOf, popData, mainData.demoIncome, JSON.parse(fs.readFileSync(path.join(assets, "dawn-group-gaps.json"), "utf8"))),
       ...(moving || { moveOptions: () => "", moveSeg: () => "", moveBlocks: () => "", moveAsOf: () => "", moveRecent: () => "", moveSince: () => "" }),
       shiftOptions: () => shiftSets.map((set) => `<optgroup label="${esc(set.label)}">${set.pairs.map((p) => `<option value="${esc(p.id)}">${esc(p.a)} v ${esc(p.b)}</option>`).join("")}</optgroup>`).join(""),
       shiftData: (D0) => steady({ asOf: D0.asOf, election: D0.election, terms: D0.terms, events: D0.events, sets: shiftSets }).replace(/</g, "\\u003c") } });
@@ -610,7 +612,7 @@ menuThemeSwitch(document.getElementById("menu"));
         groups: raw.groups.map((g) => { const name = grpName(g.group), alone = moodGroupAlone(g), who = moodGroupWho(g); return { ...g, head: moodGroupHead(g, name), dek: moodGroupDek(g, name, raw.weeks), ...(alone ? { alone } : {}), ...(who ? { who } : {}) }; }),
         groupMenu: Object.entries(GROUP_SETS).map(([set, label]) => ({ label, groups: raw.groups.filter((g) => g.set === set).map((g) => g.group) })).filter((t) => t.groups.length) };
     },
-    markup: { questionPanels: moodQuestionPanels },
+    markup: { questionPanels: (M) => moodQuestionPanels(M.cohesion) },
     fill: { dirHead: moodHead, dirDek: moodDek, trustHead, trustDek, lifeHead, lifeDek,
       cohesionHead: (M) => M.cohesion.heads.sec, cohesionDek: (M) => M.cohesion.heads.secDek } });
   /* the vote switching page (template-switching.html): the switching model's rows, rates and table
@@ -706,8 +708,7 @@ menuThemeSwitch(document.getElementById("menu"));
      poll where the polls page has a row for it */
   let decidedFile = null;
   if (fs.existsSync(path.join(assets, "9f09dca2-bd46-49a8-8ae1-51847608cf92.js"))) {
-    const rows = pollsPath && fs.existsSync(pollsPath) ? new Set(JSON.parse(fs.readFileSync(pollsPath, "utf8")).polls.map((p) => p.k)) : new Set();
-    const DC = decidedData(assets, { keys: rows, shared: sharedEngine, key: (h, released) => h.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + "-" + released });
+    const DC = decidedData(assets, { keys: pollRowKeys, shared: sharedEngine, key: (h, released) => h.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + "-" + released });
     DC.terms = D.terms;
     DC.events = D.events;
     const words = { FONT: "/assets/fonts/" + font, asOf: esc(fdate(DC.asOf)), latestPoll: esc(latestPollLine(DC)),
@@ -798,7 +799,7 @@ menuThemeSwitch(document.getElementById("menu"));
     };
     const poJson = hashed("po", "json", fs.readFileSync(oneOffsPath, "utf8"));
     const poApp = hashed("po-app", "js", pubopApp(path.join(newtracker, "vendor")));
-    const rows = fs.existsSync(pollsPath) ? JSON.parse(fs.readFileSync(pollsPath, "utf8")).polls.map((p) => p.k) : [];
+    const rows = [...pollRowKeys];
     const linked = new Set(src.topics.flatMap((t) => t.blocks.flatMap((b) => (b.panels || []).flatMap((p) => p.points.filter((q) => q.rk)
       .map((q) => rowKey(q.rk))))));
     const immigration = src.topics.find(t=>t.id==="immigration")?.blocks.find(b=>b.id==="immigration-less");

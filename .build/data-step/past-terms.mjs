@@ -751,15 +751,18 @@ export const voteHistory = JUR ? null : (() => {
       const day = weightedWithSe(nowcastPts(rows.filter((r) => !r.approx), he, tC, HEADLINE_K));
       out.miss[k] = day && out.close[k] != null ? r2(day.v - out.close[k]) : null;
       if (day) out.missK = Math.max(out.missK || 0, day.n);
-      const yms = [...new Set(rows.map((r) => r.ym))].sort();
-      out.series[k] = yms.map((ym) => {
-        const m = monthWithSe(rows, he, ym);
+      const byMonth = new Map();
+      for (const r of rows) {
+        if (!byMonth.has(r.ym)) byMonth.set(r.ym, []);
+        byMonth.get(r.ym).push(r);
+      }
+      out.series[k] = [...byMonth.keys()].sort().map((ym) => {
+        const inM = byMonth.get(ym), m = monthWithSe(inM, he, ym);
         let x = mx(ym);
         /* a month's point sits mid-month unless that puts it on the far
            side of the election the month's polls follow or precede; then
            it sits at their mean date */
         if (x > xC - 1 / 365 || x < xO + 1 / 365) {
-          const inM = rows.filter((r) => r.ym === ym);
           const mean = inM.reduce((s, r) => s + r.mid, 0) / inM.length;
           x = Math.min(xC - 0.5 / 365, Math.max(xO + 0.5 / 365, isoX(mean)));
         }

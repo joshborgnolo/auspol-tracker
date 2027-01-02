@@ -69,7 +69,8 @@ async function fetchPdf(url) {
   if (landing.subarray(0, 5).toString("latin1") === "%PDF-") return { buf: landing, finalUrl };
   const driveId = finalUrl.match(/drive\.google\.com\/file\/d\/([\w-]+)/)?.[1];
   const dl = driveId ? `https://drive.google.com/uc?export=download&id=${driveId}` : finalUrl;
-  let { buf } = await fetchBuffer(dl);
+  let buf = landing;
+  if (dl !== finalUrl) ({ buf } = await fetchBuffer(dl));
   if (buf.subarray(0, 5).toString("latin1") !== "%PDF-") {
     // large files get a virus-scan interstitial with a confirm link
     const m = buf.toString("utf8").match(/href="(\/uc[^"]*download[^"]*)"/);
