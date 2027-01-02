@@ -348,6 +348,11 @@
       "date": "1946-09-07",
       "firm": "Morgan",
       "dateStart": "1946-09-07",
+      "dateEnd": "1946-09-08",
+      "fieldDays": [
+        "1946-09-07",
+        "1946-09-08"
+      ],
       "fieldworkEvidence": {
         "relative": "last-weekend",
         "quote": "rJAD the Federal election been held last weekend Labour prob ably would have received the same percentage of first pre-ference votes as at the 1943 election"

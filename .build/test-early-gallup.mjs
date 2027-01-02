@@ -31,6 +31,8 @@ assert.equal(D.cyclePolls["1943"].find((p) => p.sourceId === "early-gallup:1943-
 assert.equal(D.cyclePolls["1946"].find((p) => p.sourceId === "early-gallup:1946-09-07Morgan").alp, 54);
 assert.deepEqual(["sample", "sampleApprox"].map((key) => D.cyclePolls["1946"].find((p) => p.sourceId === "early-gallup:1946-09-07Morgan")[key]), [2000, true], "nearly 2,000 is retained as an approximate penultimate sample");
 assert.equal(D.cyclePolls["1946"].find((p) => p.sourceId === "early-gallup:1946-09-07Morgan").dateStart, "1946-09-07", "the contemporary table's Saturday identification is retained");
+assert.equal(D.cyclePolls["1946"].find((p) => p.sourceId === "early-gallup:1946-09-07Morgan").dateEnd, "1946-09-08", "last weekend completes on Sunday without replacing the printed identification day");
+assert.deepEqual(D.cyclePolls["1946"].find((p) => p.sourceId === "early-gallup:1946-09-07Morgan").fieldDays, ["1946-09-07", "1946-09-08"], "both days of the 7–8 September weekend are filed");
 assert.equal(D.cyclePolls["1955"].find((p) => p.date === "1955-10-15").sample, 2000, "the corroborated October sample reaches the canonical row");
 assert.equal(D.cyclePolls["1949"].find((p) => p.date === "1949-11-13").dateStart, "1949-11-11", "the explicit Nov. 11–13 table supports the start without borrowing December's sample or weekend");
 assert.equal(D.cyclePolls["1955"].find((p) => p.date === "1955-10-15").dateStart, "1955-10-15", "the report names the exact day interviewing began");
@@ -127,6 +129,8 @@ assert.equal(cycleSource["1940"].polls.find((p) => p.date === "1943-08-14").alp,
 assert.equal(cycleSource["1940"].polls.find((p) => p.date === "1943-08-14").dateStart, "1943-07-31", "the exact printed start reaches the source payload");
 assert.equal(cycleSource["1946"].polls.find((p) => p.date === "1949-11-13").dateStart, "1949-11-11", "November's printed span survives independently of December's fieldwork");
 assert.deepEqual(["sample", "sampleApprox"].map((key) => cycleSource["1943"].polls.find((p) => p.date === "1946-09-07")[key]), [2000, true], "the approximate penultimate sample reaches the source payload");
+assert.equal(cycleSource["1943"].polls.find((p) => p.date === "1946-09-07").dateEnd, "1946-09-08", "the full 7–8 September fieldwork span reaches the source payload");
+assert.deepEqual(cycleSource["1943"].polls.find((p) => p.date === "1946-09-07").fieldDays, ["1946-09-07", "1946-09-08"], "both interviewing days survive the fieldwork export");
 assert.equal(cycleSource["1954"].polls.find((p) => p.date === "1955-10-15").und, 10, "the raw October 1955 undecided share reaches the source payload");
 assert.equal(cycleSource["1954"].polls.find((p) => p.date === "1955-10-15").sample, 2000, "the corroborated October sample reaches the source payload");
 assert.equal(cycleSource["1966"].polls.find((p) => p.date === "1969-10-05").und, 5);

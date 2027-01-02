@@ -153,10 +153,15 @@ const SAMPLES = {
 };
 for (const w of waves) Object.assign(w, SAMPLES[w.id]);
 const FIELDWORK = {
-  "1946-09-21Morgan": { dateStart: "1946-09-21", fieldworkEvidence: { relative: "last-weekend", quote: "Judging by a nation-wide Gallup Poll last weekend, features of the first preference vote tomorrow will be:" } },
+  "1946-09-21Morgan": { dateStart: "1946-09-21", dateEnd: "1946-09-22", fieldDays: ["1946-09-21", "1946-09-22"], fieldworkEvidence: { relative: "last-weekend", quote: "Judging by a nation-wide Gallup Poll last weekend, features of the first preference vote tomorrow will be:" } },
   "1949-12-04Morgan": { dateStart: "1949-12-02", fieldworkEvidence: { relative: "last-weekend", quote: "Last weekend the Austra- lian Gallup Poll interviewed 1900 people throughout all six States", startQuote: "Percentages in the preceding table and in the following table are based on answers December 2 to 4." } },
   "1951-04-22Morgan": { dateStart: "1951-04-21", fieldworkEvidence: { relative: "last-weekend", quote: "Last week-end the Australian Gallup Poll interviewed 1,700 people throughout all six States" } },
   "1954-05-23Morgan": { dateStart: "1954-05-22", fieldworkEvidence: { relative: "last-weekend", quote: "In an Australian- wide poll ?last weekend, nearly 2000 people were, ' intei viewed ' in tne 114 seats being contested." } },
+  "1946-03-31Morgan": { dateEnd: "1946-03-31", dateApprox: "end-of-month", fieldworkEvidence: { relative: "end-of-month", quote: "early in February and at the end of March show" } },
+  "1946-07-15Morgan": { dateEnd: "1946-07-31", dateApprox: "end-of-month", fieldworkEvidence: { relative: "end-of-month", quote: "The survey was made at the end of July, and voting intentions were given as:" } },
+  "1949-03-15Morgan": { dateEnd: "1949-03-31", dateApprox: "end-of-month", fieldworkEvidence: { relative: "end-of-month", quote: "the Gullup Poll asked people at the end of March:" } },
+  "1949-07-15Morgan": { dateEnd: "1949-07-31", dateApprox: "end-of-month", fieldworkEvidence: { relative: "end-of-month", quote: "When the survey was taken at the end of July Queensland gave" } },
+  "1955-05-15Morgan": { dateEnd: "1955-05-31", dateApprox: "end-of-month", fieldworkEvidence: { relative: "end-of-month", quote: "ot ; a record high level at the end of May, the Gallup Poll announces." } },
 };
 for (const w of waves) Object.assign(w, FIELDWORK[w.id]);
 
@@ -198,6 +203,9 @@ export function earlyGallupTableSource(cycle, firm, date) {
   return {
     published: s.published,
     ...(w.dateStart ? { dateStart: w.dateStart } : {}),
+    ...(w.dateEnd ? { dateEnd: w.dateEnd } : {}),
+    ...(w.fieldDays ? { fieldDays: w.fieldDays } : {}),
+    ...(w.dateApprox ? { dateApprox: w.dateApprox } : {}),
     ...(w.sample == null ? {} : { sample: w.sample }),
     ...(w.sampleApprox ? { sampleApprox: true } : {}),
     sourceNote: [w.note, `Evidence: ${s.title}, ${s.publisher}, ${s.published}.`].filter(Boolean).join(" "),

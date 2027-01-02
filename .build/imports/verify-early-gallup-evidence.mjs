@@ -44,13 +44,33 @@ function hasToken(text, token) {
 function sha256(file) { return createHash("sha256").update(readFileSync(file)).digest("hex"); }
 const DAY_MS = 86400000;
 function verifyFieldwork(w, sources, sourceText) {
-  if (w.dateStart == null) return;
-  assert(/^\d{4}-\d{2}-\d{2}$/.test(w.dateStart), `${w.id}: fieldwork starts on a real ISO day`);
+  if (w.dateStart == null && w.dateApprox !== "end-of-month") return;
+  if (w.dateStart != null) assert(/^\d{4}-\d{2}-\d{2}$/.test(w.dateStart), `${w.id}: fieldwork starts on a real ISO day`);
+  if (w.dateEnd != null) {
+    assert(/^\d{4}-\d{2}-\d{2}$/.test(w.dateEnd), `${w.id}: fieldwork ends on a real ISO day`);
+    assert((!w.dateStart || w.dateEnd >= w.dateStart) && w.dateEnd >= w.date, `${w.id}: fieldwork end follows both its start and identification day`);
+  }
+  if (w.fieldDays) {
+    assert(Array.isArray(w.fieldDays) && w.fieldDays.length > 0, `${w.id}: named interviewing days present`);
+    for (const day of w.fieldDays) {
+      assert(/^\d{4}-\d{2}-\d{2}$/.test(day), `${w.id}: interviewing day is a real ISO date`);
+      if (w.dateStart) assert(day >= w.dateStart, `${w.id}: interviewing day before fieldwork start`);
+      if (w.dateEnd) assert(day <= w.dateEnd, `${w.id}: interviewing day after fieldwork end`);
+    }
+    if (w.dateStart) assert.equal(w.fieldDays[0], w.dateStart, `${w.id}: days start correctly`);
+    assert.equal(w.fieldDays.at(-1), w.dateEnd || w.date, `${w.id}: day's end matches its fieldwork end`);
+  }
   const proof = w.fieldworkEvidence;
   assert(proof?.quote?.length >= 25, `${w.id}: fieldwork has its own quotation`);
   const id = proof.source || w.source, text = sourceText.get(id);
   assert(text, `${w.id}: fieldwork quotation's source exists`);
   assert(text.includes(normaliseEvidence(proof.quote)), `${w.id}: verbatim fieldwork quotation`);
+  if (proof.relative === "end-of-month") {
+    assert.equal(w.dateApprox, "end-of-month", `${w.id}: an explicitly printed end-of-month needs its qualifier too`);
+    const month = new Date(`${w.date}T00:00:00Z`).toLocaleDateString("en-AU", { month: "long", timeZone: "UTC" });
+    assert(proof.quote.includes(`end of ${month}`), `${w.id}: the source explicitly says end of ${month}`);
+    return;
+  }
   if (proof.relative === "printed-start") {
     const startQuote = proof.startQuote || proof.quote;
     assert(startQuote && text.includes(normaliseEvidence(startQuote)), `${w.id}: verbatim printed fieldwork-start quotation`);
@@ -113,7 +133,12 @@ export function verifyEarlyGallupEvidence(E, { digest = false, evidencePrefix = 
     assert(/^\d{4}$/.test(w.cycle) && /^\d{4}-\d{2}-\d{2}$/.test(w.date), `${w.id}: cycle/date shape`);
     assert.equal(w.firm, "Morgan", `${w.id}: historical house`);
     assert(w.source && sourceText.has(w.source), `${w.id}: primary source exists`);
-    if (w.dateApprox) assert.equal(w.dateApprox, "month", `${w.id}: only month approximation is supported`);
+    if (w.dateApprox) assert(["month", "end-of-month"].includes(w.dateApprox), `${w.id}: only month and end-of-month approximation is supported`);
+    if (w.dateApprox === "end-of-month") {
+      const [y, m] = w.date.split("-").map(Number);
+      const last = new Date(Date.UTC(y, m, 0)).toISOString().slice(0, 10);
+      assert.equal(w.dateEnd || w.date, last, `${w.id}: the fieldwork end must fall on the month's actual last day`);
+    }
     for (const key of ["alp", "lnp", "dlp", "oth"]) assert(w[key] == null || Number.isFinite(w[key]), `${w.id}: ${key}`);
     assert(Array.isArray(w.evidence) && w.evidence.length, `${w.id}: evidence quotes present`);
     let otherPartsProven = false;

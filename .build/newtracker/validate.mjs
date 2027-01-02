@@ -693,12 +693,13 @@ export function validate(D) {
      property, set by .build/fix-1943-58-cycles.mjs and the assimilator; a
      primary-only row (no 2PP era to carry) may also be month-approximate
      when its source prints the wave only in a later comparison table.
+     "end-of-month" marks the analogous explicit end of that calendar month.
      "final" marks an election's last poll whose fieldwork day no source gives. */
   for (const [cycle, rows] of Object.entries(D.cyclePolls || {}))
     for (const p of rows)
-      if (p.dateApprox != null && (!["month", "final"].includes(p.dateApprox) || (p.tppEra == null && p.primaryOnly !== true)))
+      if (p.dateApprox != null && (!["month", "final", "end-of-month"].includes(p.dateApprox) || (p.tppEra == null && p.primaryOnly !== true)))
         errors.push({ type: "date-approx", poll: `cyclePolls.${cycle} ${p.date} ${p.firm}`,
-          detail: `dateApprox ${JSON.stringify(p.dateApprox)} – only "month" or "final", and only on a tppEra row or a primary-only row` });
+          detail: `dateApprox ${JSON.stringify(p.dateApprox)} – only "month", "end-of-month" or "final", and only on a tppEra row or a primary-only row` });
   orientation(D.polls.filter((p) => !p.isElection), "polls[] (current term)", "alp", "tpp_alp");
   for (const [cycle, rows] of Object.entries(D.cyclePolls || {}))
     orientation(rows.filter((p) => p.firm !== "Election"), `cyclePolls.${cycle}`, "alp", "tpp_alp");
@@ -784,9 +785,11 @@ export function validate(D) {
       }
       if (p.dateStart != null && (!validISO(p.dateStart) || p.dateStart > p.date))
         errors.push({ type: "fieldwork-dates", poll: where, detail: `dateStart ${p.dateStart} must be a real day no later than ${p.date}` });
+      if (p.dateEnd != null && (!validISO(p.dateEnd) || (p.dateStart && p.dateEnd < p.dateStart) || p.dateEnd < p.date))
+        errors.push({ type: "fieldwork-dates", poll: where, detail: `dateEnd ${p.dateEnd} must be a real day after ${p.dateStart || p.date} and after ${p.date}` });
       const d = p.fieldDays;
-      if (d != null && (!Array.isArray(d) || d.length < 2 || !d.every(validISO) || d.some((x, i) => i && x <= d[i - 1]) || d[0] !== p.dateStart || d[d.length - 1] !== p.date))
-        errors.push({ type: "field-days", poll: where, detail: "fieldDays must list each interview day in order, from dateStart to date" });
+      if (d != null && (!Array.isArray(d) || d.length < 2 || !d.every(validISO) || d.some((x, i) => i && x <= d[i - 1]) || d[0] !== p.dateStart || d[d.length - 1] !== (p.dateEnd || p.date)))
+        errors.push({ type: "field-days", poll: where, detail: `fieldDays must list each interview day in order, from dateStart to ${p.dateEnd || p.date}` });
       if (p.und != null && !(Number.isFinite(p.und) && p.und >= 0 && p.und <= 30))
         errors.push({ type: "und-range", poll: where, detail: `und = ${p.und} (bounds 0–30; printed historical undecided only)` });
       if (p.undBasis != null && !["raw", "decided", "partial"].includes(p.undBasis))

@@ -26,10 +26,21 @@ for (const w of GALLUP_EVIDENCE.waves) {
 const badSample = structuredClone(GALLUP_EVIDENCE);
 badSample.waves.find((w) => w.sample != null).sampleEvidence.quote = "a sample quotation which is not in the saved article";
 assert.throws(() => verifyEarlyGallupEvidence(badSample), /verbatim sample quotation/, "a sample cannot pass without its verbatim quotation");
-assert.deepEqual(GALLUP_EVIDENCE.waves.filter((w) => w.dateStart).map((w) => [w.dateStart, w.date]), [
-  ["1946-09-21", "1946-09-21"], ["1949-12-02", "1949-12-04"], ["1951-04-21", "1951-04-22"], ["1954-05-22", "1954-05-23"],
-], "derived fieldwork includes both ordinary and source-named weekend spans");
-for (const w of GALLUP_EVIDENCE.waves) assert.equal(earlyGallupTableSource(w.cycle, w.firm, w.date).dateStart, w.dateStart, `${w.id}: verified fieldwork start reaches the cycle join`);
+assert.deepEqual(GALLUP_EVIDENCE.waves.filter((w) => w.dateStart || w.dateApprox === "end-of-month").map((w) => [w.dateStart ?? null, w.date, w.dateEnd ?? null, w.dateApprox ?? null]), [
+  [null, "1946-03-31", "1946-03-31", "end-of-month"],
+  [null, "1946-07-15", "1946-07-31", "end-of-month"],
+  ["1946-09-21", "1946-09-21", "1946-09-22", null],
+  [null, "1949-03-15", "1949-03-31", "end-of-month"],
+  [null, "1949-07-15", "1949-07-31", "end-of-month"],
+  ["1949-12-02", "1949-12-04", null, null],
+  ["1951-04-21", "1951-04-22", null, null],
+  ["1954-05-22", "1954-05-23", null, null],
+  [null, "1955-05-15", "1955-05-31", "end-of-month"],
+], "source-supported fieldwork starts, weekends and month-ends");
+for (const w of GALLUP_EVIDENCE.waves) {
+  const output = earlyGallupTableSource(w.cycle, w.firm, w.date);
+  for (const key of ["dateStart", "dateEnd", "fieldDays", "dateApprox"]) assert.deepEqual(output[key], w[key], `${w.id}: ${key} reaches the cycle join`);
+}
 const badFieldwork = structuredClone(GALLUP_EVIDENCE);
 badFieldwork.waves.find((w) => w.id === "1951-04-22Morgan").dateStart = "1951-04-20";
 assert.throws(() => verifyEarlyGallupEvidence(badFieldwork), /preceding Saturday/, "a wrong ordinary weekend start cannot pass");
@@ -38,6 +49,12 @@ assert.throws(() => verifyEarlyGallupEvidence(badFieldwork), /verbatim fieldwork
 const badAbsoluteStart = JSON.parse(fs.readFileSync("data/early-gallup-waves.json", "utf8"));
 badAbsoluteStart.waves.find((w) => w.id === "1943-08-14Morgan").dateStart = "1943-08-01";
 assert.throws(() => verifyEarlyGallupEvidence(badAbsoluteStart), /start names August/, "an absolute printed start cannot drift from its quoted day");
+const badMonthEnd = structuredClone(GALLUP_EVIDENCE);
+badMonthEnd.waves.find((w) => w.id === "1946-07-15Morgan").dateEnd = "1946-07-15";
+assert.throws(() => verifyEarlyGallupEvidence(badMonthEnd), /month's actual last day/, "end-of-month cannot be promoted from the mid-month discovery key");
+const badWeekend = structuredClone(GALLUP_EVIDENCE);
+badWeekend.waves.find((w) => w.id === "1946-09-21Morgan").fieldDays = ["1946-09-21"];
+assert.throws(() => verifyEarlyGallupEvidence(badWeekend), /day's end matches its fieldwork end/, "a one-day list cannot masquerade as the full weekend");
 
 const polls = JSON.parse(fs.readFileSync("data/polls.json", "utf8"));
 for (const w of GALLUP_EVIDENCE.waves) {
@@ -75,7 +92,7 @@ assert.equal(Math.round(proxy.raw.alp / (proxy.raw.alp + proxy.raw.lnp) * 99), p
 const cycleSource = JSON.parse(fs.readFileSync(".build/newtracker/assets/cycle-source.json", "utf8"));
 const html = fs.readFileSync(".build/dawn/template-polls.html", "utf8");
 const mapper = html.slice(html.indexOf("const WAVE_META="), html.indexOf("const archiveRows="));
-const rows = vm.runInNewContext(`const PK=['alp','lnp','onp','grn','oth'],MONF=[],cycleSourceYear=id=>id,FINALS=new Set(),fday=iso=>Number(iso.slice(8,10))+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][Number(iso.slice(5,7))-1];${mapper};mapHistory(${JSON.stringify(cycleSource)},'all')`);
+const rows = vm.runInNewContext(`const PK=['alp','lnp','onp','grn','oth'],MONF=['January','February','March','April','May','June','July','August','September','October','November','December'],cycleSourceYear=id=>id,FINALS=new Set(),fday=iso=>Number(iso.slice(8,10))+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][Number(iso.slice(5,7))-1];${mapper};mapHistory(${JSON.stringify(cycleSource)},'all')`);
 const gallupRows = rows.filter((p) => p.d >= "1943-01-01" && p.d <= "1955-12-31");
 assert.equal(gallupRows.length, 62);
 for (const row of gallupRows) {
@@ -85,4 +102,12 @@ for (const row of gallupRows) {
 assert.deepEqual(Array.from(gallupRows.filter((r) => r.h === "Morgan" && r.d === "1946-09-21"), (r) => [r.n, !!r.sampleApprox]), [[2000, true]], "the final's nearly-2,000 statement survives as an approximate sample");
 assert.deepEqual(Array.from(gallupRows.filter((r) => r.h === "Morgan" && r.d === "1949-12-04"), (r) => [r.n, !!r.sampleApprox]), [[1900, false]], "the Sun's exact 1,900 sample reaches the table model");
 assert.deepEqual(Array.from(gallupRows.filter((r) => r.h === "Morgan" && r.d === "1954-05-23"), (r) => [r.n, !!r.sampleApprox]), [[2000, true]], "another approximate sample keeps its qualifier");
+for (const [date, label] of [
+  ["1946-03-31", "End of March"], ["1946-07-15", "End of July"],
+  ["1946-09-07", "7–8 Sep"], ["1946-09-21", "21–22 Sep"],
+  ["1949-03-15", "End of March"], ["1949-07-15", "End of July"], ["1955-05-15", "End of May"],
+]) {
+  const row = gallupRows.find((r) => r.h === "Morgan" && r.d === date);
+  assert.equal(row.f, label, `${date}: the complete fieldwork interval survives formatting`);
+}
 console.log("PASS: all 62 Gallup rows, 1943–55, link to their original Trove articles; 47 evidence enrichments verified");

@@ -517,12 +517,13 @@ for (const c of CYC_META) {
     // new Map keeps the LAST entry for a URL, so the exact per-wave report wins over generic and older evidence.
     const sources = [...new Map([...(clientFields.sources || []), ...(earlyGallup?.sources || []), ...(cycReportLinks(p, c).sources || []), ...ours].map((s) => [s.url, s])).values()];
     const row = {
-      date: p.date, ...(p.dateApprox ? { dateApprox: p.dateApprox } : {}), firm, m: mo(p.date),
+      date: p.date, ...(earlyGallup?.dateApprox || p.dateApprox ? { dateApprox: earlyGallup?.dateApprox || p.dateApprox } : {}), firm, m: mo(p.date),
       ...(/exit/i.test(p.firm || "") ? { noAgg: true, noAggWhy: CYC_EXIT_NOTE } : {}),
       client: clientLabel(p.client) || clientFields.client || null, ...(clientFields.outlet ? { outlet: clientFields.outlet } : {}), ...(clientFields.noClient ? { noClient: true } : {}),
       ...(sources.length ? { sources } : {}),
       ...(p.dateStart ? { dateStart: p.dateStart } : earlyGallup?.dateStart ? { dateStart: earlyGallup.dateStart } : {}),
-      ...(p.fieldDays ? { fieldDays: p.fieldDays } : {}),
+      ...(p.dateEnd ? { dateEnd: p.dateEnd } : earlyGallup?.dateEnd ? { dateEnd: earlyGallup.dateEnd } : {}),
+      ...(p.fieldDays ? { fieldDays: p.fieldDays } : earlyGallup?.fieldDays ? { fieldDays: earlyGallup.fieldDays } : {}),
       ...(p.sample != null ? { sample: p.sample } : earlyGallup?.sample != null ? { sample: earlyGallup.sample } : {}),
       ...(p.sampleApprox || (p.sample == null && earlyGallup?.sampleApprox) ? { sampleApprox: true } : {}),
       ...(p.sampleEff != null ? { sampleEff: p.sampleEff } : {}),
