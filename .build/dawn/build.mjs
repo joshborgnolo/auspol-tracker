@@ -449,7 +449,7 @@ menuThemeSwitch(document.getElementById("menu"));
       .replace("{{POLLS}}", () => steady(PD).replace(/</g, "\\u003c"))
       .replace("/*{{SIGTRIANGLE}}*/", () => fs.readFileSync(path.join(HERE, "sig-triangle.mjs"), "utf8").replaceAll("export function", "function"))
       .replace("/*{{POLLINTERVALS}}*/", () => fs.readFileSync(path.join(HERE, "poll-intervals.mjs"), "utf8").replaceAll("export function", "function"))
-      .replace("/*{{LEDGERLINKS}}*/", () => "const {ledgerLinks,originalMissing,publisherOf,isPooled}=(()=>{" + fs.readFileSync(path.join(HERE, "../shared/ledger-links.mjs"), "utf8").replace(/^export /gm, "") + "return {ledgerLinks,originalMissing,publisherOf,isPooled};})();const PUBLISHERS=" + JSON.stringify(publishers()) + ";")
+      .replace("/*{{LEDGERLINKS}}*/", () => "const {ledgerLinks,clientLinks,originalMissing,publisherOf,isPooled}=(()=>{" + fs.readFileSync(path.join(HERE, "../shared/ledger-links.mjs"), "utf8").replace(/^export /gm, "") + "return {ledgerLinks,clientLinks,originalMissing,publisherOf,isPooled};})();const PUBLISHERS=" + JSON.stringify(publishers()) + ";")
       .replace("/*{{POLLHEADING}}*/", () => "const {pollHeading,houseName,sampleBase,effWord,GALLUP_NOTE,outletIn,NOT_OUTLETS,hidePreApcEffective}=(()=>{" + fs.readFileSync(path.join(HERE, "poll-heading.mjs"), "utf8").replace(/^export /gm, "") + "return {pollHeading,houseName,sampleBase,effWord,GALLUP_NOTE,outletIn,NOT_OUTLETS,hidePreApcEffective};})();")
       .replace("/*{{FILTERSCSS}}*/", () => filterStyle)
       .replace("/*{{FILTERSJS}}*/", () => "const filterSelect=(()=>{" + filterScript + "return filterSelect;})();")
