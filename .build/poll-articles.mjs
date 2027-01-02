@@ -7,7 +7,7 @@
    our copy. Every original article is published, one copy each: public.txt names them,
    written here as /poll-articles/<file name>. They are served from a site of their own, SCANS
    (imports/send-articles.mjs), and the deploy swaps in that address (stage-site.mjs). What isn't:
-   second copies, and files we made ourselves from an article's words.
+   second copies, and derived evidence no linked poll needs as its only retained copy.
    How to add one: .build/poll-articles/README.md. */
 import fs from "node:fs";
 import path from "node:path";
@@ -121,6 +121,34 @@ export function unpublishedOriginals() {
   for (const copies of groups.values()) {
     if (copies.some((c) => publicArticles().has(c.name))) continue;
     out.push(copies.sort((a, b) => dated(b.name) - dated(a.name) || b.size - a.size || (a.name < b.name ? -1 : 1))[0].name);
+  }
+  return out.sort();
+}
+/* poll-linked originals missed when the saved packet is a browser print or an OCR rendition rather than
+   the source's own PDF. One public copy per linked address; prefer a page capture, then a dated or fuller file. */
+export function unpublishedPollSources() {
+  const held = new Map();
+  for (const [name, url] of Object.entries(articleAddresses())) if (url && /\.pdf$/i.test(name)) {
+    const key = linkKey(url), size = fs.statSync(path.join(ROOT, articleFiles().get(name))).size;
+    held.set(key, [...(held.get(key) || []), { name, size }]);
+  }
+  const used = new Set(), walk = (x) => {
+    if (!x || typeof x !== "object") return;
+    if (Array.isArray(x)) { x.forEach(walk); return; }
+    for (const [key, value] of Object.entries(x)) {
+      if (typeof value === "string" && /^https?:/.test(value) && /url/i.test(key)) used.add(linkKey(value));
+      else if (value && typeof value === "object") walk(value);
+    }
+  };
+  for (const file of ["data/polls.json", ".build/newtracker/assets/cycle-source.json"])
+    walk(JSON.parse(fs.readFileSync(path.join(ROOT, file), "utf8")));
+  const out = [], open = publicArticles();
+  for (const key of used) {
+    const copies = held.get(key) || [];
+    if (!copies.length || copies.some((c) => open.has(c.name))) continue;
+    const derived = (c) => /evidence|-OCR-/i.test(c.name), dated = (c) => /\d{4}-\d\d-\d\d/.test(c.name);
+    copies.sort((a, b) => derived(a) - derived(b) || dated(b) - dated(a) || b.size - a.size || a.name.localeCompare(b.name));
+    out.push(copies[0].name);
   }
   return out.sort();
 }

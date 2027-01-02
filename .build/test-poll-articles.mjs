@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
-import { ARTICLES, PUBLIC_DIR, SCAN, SITE, articleAddresses, articleFiles, articleLink, newsBankReceipt, parsePublic, publicArticles, unpublishedOriginals, WEB_COPIES, withCopies } from "./poll-articles.mjs";
+import { ARTICLES, PUBLIC_DIR, SCAN, SITE, articleAddresses, articleFiles, articleLink, newsBankReceipt, parsePublic, publicArticles, unpublishedOriginals, unpublishedPollSources, WEB_COPIES, withCopies } from "./poll-articles.mjs";
 import { savedArticlesCsv } from "./article-names.mjs";
 import { NOT_SITE } from "./asset-refs.mjs";
 import { SHIPS } from "./stage-site.mjs";
@@ -30,6 +30,7 @@ for (const { name, why } of parsePublic(fs.readFileSync(path.join(ROOT, ARTICLES
 
 const again = "run node .build/imports/publish-article-scans.mjs --apply";
 assert.deepEqual(unpublishedOriginals(), [], `every original article is published: ${again}`);
+assert.deepEqual(unpublishedPollSources(), [], `every linked poll article with a retained copy is published: ${again}`);
 assert.equal(fs.readFileSync(path.join(ROOT, "data/saved-articles.csv"), "utf8"), savedArticlesCsv(), `the downloads page lists the articles as they are: ${again}`);
 for (const n of fs.readdirSync(path.join(ROOT, WEB_COPIES))) assert.ok(open.has(n), `${WEB_COPIES}/${n} is a lighter copy of a published article`);
 

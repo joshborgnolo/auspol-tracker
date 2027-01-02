@@ -15,12 +15,12 @@ import path from "node:path";
 import os from "node:os";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
-import { ARTICLES, WEB_COPIES, articleAddresses, articleFiles, parsePublic, unpublishedOriginals } from "../poll-articles.mjs";
+import { ARTICLES, WEB_COPIES, articleAddresses, articleFiles, parsePublic, unpublishedOriginals, unpublishedPollSources } from "../poll-articles.mjs";
 
 const run = promisify(execFile), APPLY = process.argv.includes("--apply");
 const HEAVY = 500 * 1024, WORTH = 0.85;
 const publicFile = `${ARTICLES}/public.txt`, files = articleFiles();
-const added = unpublishedOriginals();
+const added = [...new Set([...unpublishedOriginals(), ...unpublishedPollSources()])].sort();
 if (APPLY && added.length) fs.appendFileSync(publicFile, added.map((n) => `${n}  # ${articleAddresses()[n] ? "beside its own address: " : ""}the publisher's own article, published by the owner's request of 30 December 2026\n`).join(""));
 
 /* the same page at the same size in pixels, its pictures saved again at a lighter setting; the words on top are kept */

@@ -77,6 +77,7 @@ const LINK_PAGES = [
   [/Report-of-the-Inquiry-into-the-Performance-of-the-Opinion-Polls-at-the-2019/, "2019 polling inquiry’s report (markpack.org.uk)"],
   [/^https:\/\/silo\.tips\/download\/theessentialreport/, "Essential’s release (silo.tips)", true],
   [/poll-articles\/Morgan_Finding_2396_1993-03-10\.pdf$/, "Roy Morgan’s release, 10 March 1993 (our copy)", true],
+  [/poll-articles\/APOP-Gallup-roymorgan-vote\d\d_\d\d\.pdf$/, "Roy Morgan’s table of past results (our copy)"],
   [/academia\.edu\/figures\/45506816/, "Table of 1998 polls’ errors (Academia.edu)"],
   [/pollbludger\.net\/fed2025\/bludgertrack\/xml/, "Poll Bludger’s poll data"],
   [/adb\.anu\.edu\.au\/biography\/morgan-roy/, "Australian Dictionary of Biography"],

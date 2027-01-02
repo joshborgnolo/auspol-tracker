@@ -5,7 +5,8 @@ it.
 
 **Every original article is published** (the owner's rule, 30 December 2026): if the PDF is the publisher's own article,
 whether a scan of the page or the text NewsBank holds, readers get it, even where they could also open it on Trove or
-Newspapers.com. Not published: a second copy of the same article, and files we made ourselves from an article's words.
+Newspapers.com. Browser-printed page captures count too; a retained OCR rendition is the fallback where linked poll
+sources have no page capture. Not published: a second copy of the same article, or derived evidence that no poll links.
 
 - One folder for each pollster or archive. `Several pollsters` holds pages that report more than one, or whose file name
   doesn't say. File names are unique across all the folders, so code finds an article by name alone.
