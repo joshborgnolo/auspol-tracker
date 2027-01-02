@@ -30,6 +30,16 @@ const records = rows.map((row) => {
   assert.equal(row.length, header.length, `column count for ${row[0]} / ${row.at(-2)}`);
   return Object.fromEntries(header.map((key, i) => [key, row[i]]));
 });
+const may1946 = records.find((r) => r.date === "1946-05-15");
+assert.equal(may1946.article_id, "26189404", "May's raw row links its contemporary report");
+for (const [date, articleId, conflict] of [
+  ["1946-02-15", "26174586", "43/39/2/16"],
+  ["1946-03-31", "26182088", "44/39/2/15"],
+]) {
+  const row = records.find((r) => r.date === date);
+  assert.equal(row.article_id, "49356258", `${date}: retained later raw basis is not silently overwritten`);
+  assert(row.note.includes(articleId) && row.note.includes(conflict), `${date}: the contemporary raw disagreement stays documented`);
+}
 for (const r of records) {
   assert.match(r.date, /^\d{4}-\d{2}-\d{2}$/);
   assert.match(r.article_id, /^\d+$/);

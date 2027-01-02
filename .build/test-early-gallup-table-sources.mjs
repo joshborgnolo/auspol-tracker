@@ -9,7 +9,13 @@ assert.equal(verified.waves, 47);
 assert.equal(verified.sources, Object.keys(GALLUP_EVIDENCE.sources).length);
 assert.equal(new Set(GALLUP_EVIDENCE.waves.map((w) => w.id)).size, 47);
 for (const w of GALLUP_EVIDENCE.waves) assert(!/conflict/.test(w.relation), `${w.id}: no row is left with an unsettled conflict`);
-assert.equal(GALLUP_DOWNLOAD_IDS.length, 49);
+assert.equal(GALLUP_DOWNLOAD_IDS.length, 52);
+assert.deepEqual(GALLUP_EVIDENCE.waves.filter((w) => ["1946-02-15", "1946-03-31", "1946-05-15", "1946-06-15"].includes(w.date)).map((w) => [w.date, w.source, GALLUP_EVIDENCE.sources[w.source].published]), [
+  ["1946-02-15", "26174586", "1946-03-09"],
+  ["1946-03-31", "26182088", "1946-04-19"],
+  ["1946-05-15", "26189404", "1946-06-01"],
+  ["1946-06-15", "231573822", "1946-07-03"],
+], "1946 waves cite their contemporary reports rather than later retrospective tables");
 assert.deepEqual(GALLUP_EVIDENCE.waves.filter((w) => w.sample != null).map((w) => [w.id, w.sample, !!w.sampleApprox]), [
   ["1946-06-15Morgan", 2000, true], ["1946-07-15Morgan", 2000, false], ["1946-09-21Morgan", 2000, true],
   ["1948-05-15Morgan", 2000, false], ["1949-03-15Morgan", 1700, false], ["1949-07-15Morgan", 1800, false],

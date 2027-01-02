@@ -38,14 +38,14 @@ const CHECKS = {
 };
 
 const waves = [
-  wave("1946", "1946-02-15", 52, 43, 5, "77823503", "1946, February 52 43 5 April . . . . . 53 43 4 May . . . . . 53 42 5 June . . . . 54 42 4", CHECKS.a52c43o5, { relation: "allocated" }),
+  wave("1946", "1946-02-15", 52, 43, 5, "26174586", "Allotting the 16 pc of \"undecided\" according to how they remembered .voting in 1943, the prospective vote is: Labour, 52 pc; Liberal-Country, 43 pc; Independents, 5 pc.", CHECKS.a52c43o5, { relation: "allocated", note: "The contemporary raw table is 43/39/2 with 16 undecided; a later table prints 44/38/2/16. Both give the allocated 52/43/5." }),
   wave("1946", "1946-03-31", 53, 43, 4, "26182088", "the prospective vote in September is: Labour, 53 pc; Lib-eral-Country, 43 pc; Independents, 4 pc.", CHECKS.a53c43o4, { relation: "allocated", evidence: [
     q("the prospective vote in September is: Labour, 53 pc; Lib-eral-Country, 43 pc; Independents, 4 pc.", CHECKS.a53c43o4),
     q("ducted early in February and at the end of March", {}),
     q("1946, February 52 43 5 April . . . . . 53 43 4 May . . . . . 53 42 5 June . . . . 54 42 4", CHECKS.a53c43o4, { source: "77823503" }),
   ], note: "Interviewed at the end of March 1946; Gallup's later tables call it April. It was once listed twice here, as March and as April." }),
-  wave("1946", "1946-05-15", 53, 42, 5, "77823503", "1946, February 52 43 5 April . . . . . 53 43 4 May . . . . . 53 42 5 June . . . . 54 42 4", CHECKS.a53c42o5, { relation: "allocated" }),
-  wave("1946", "1946-06-15", 54, 42, 4, "77823503", "1946, February 52 43 5 April . . . . . 53 43 4 May . . . . . 53 42 5 June . . . . 54 42 4", CHECKS.a54c42o4, { relation: "allocated" }),
+  wave("1946", "1946-05-15", 53, 42, 5, "26189404", "the prospective vote in Sep- tember is: Labour .53 pc Liberal-Country .42 pc Independents . 5 pc", CHECKS.a53c42o5, { relation: "allocated" }),
+  wave("1946", "1946-06-15", 54, 42, 4, "231573822", "the prospective vote in Sentember Is: Labor 54 per cent. Liberal-Country 42 « Independent 4 .,", CHECKS.a54c42o4, { relation: "allocated" }),
   wave("1946", "1946-07-15", 55, 40, 5, "245553875", "July survey with undecided divided: (a) Proportion-ately . . 54 42 4 (b) By 1943 vote 55 40 5", CHECKS.a55c40o5, { relation: "allocated" }),
   wave("1946", "1946-09-21", 54, 44, 2, "78267350", "VOTING INTENTIONS Labour ? 54 per cent. Liberal-Country . . 44 per cent. Independents, etc. . 2 per cent.", CHECKS.a54c44o2, { relation: "decided-base", evidence: [
     q("VOTING INTENTIONS Labour ? 54 per cent. Liberal-Country . . 44 per cent. Independents, etc. . 2 per cent.", CHECKS.a54c44o2),
@@ -131,7 +131,7 @@ const waves = [
 
 /* A retrospective article's count belongs only to the survey its quotation identifies. */
 const SAMPLES = {
-  "1946-06-15Morgan": { sample: 2000, sampleApprox: true, sampleEvidence: { quote: "A cross-section of nearly 2000 men and women gave their pre sent voting intentions as:" } },
+  "1946-06-15Morgan": { sample: 2000, sampleApprox: true, sampleEvidence: { quote: "A cross-section of nearly 2000 men and women gave their present voting Intentions as:" } },
   "1946-07-15Morgan": { sample: 2000, sampleEvidence: { quote: "Two thousand typical men and women voters were interviewed", token: "Two thousand" } },
   "1946-09-21Morgan": { sample: 2000, sampleApprox: true, sampleEvidence: { quote: "Nearly 2000 people were interviewed, and all except 84 of them answered:" } },
   "1948-05-15Morgan": { sample: 2000, sampleEvidence: { quote: "As usual in Gallup Polls, 2000 were interviewed in nearly 200 districts throughout all six States." } },

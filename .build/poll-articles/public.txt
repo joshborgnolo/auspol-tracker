@@ -2013,3 +2013,6 @@ trove-demographics-127232220.pdf  # beside its own address: the publisher's own 
 trove-demographics-137172156.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
 trove-remaining-b-126956855.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
 trove-remaining-b-127200349.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
+APOP-Gallup-231573822.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
+APOP-Gallup-26174586.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026
+APOP-Gallup-26189404.pdf  # beside its own address: the publisher's own article, published by the owner's request of 30 December 2026

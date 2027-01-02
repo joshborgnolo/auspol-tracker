@@ -1,9 +1,21 @@
 {
+  "26174586": {
+    "articleId": "26174586",
+    "header": "Mercury (Hobart, Tas. : 1860 - 1954), Saturday 9 March 1946, page 6",
+    "htmlSha256": "bd2e0413765e7c82b15e8150c3bceef8d71c61850c9dcfd87c8b70dd31b109f7",
+    "pdfSha256": "7c1b519e7e46df7b1a44ba3d2b50a61ae893c3441f81345ed9c57bd40176b303"
+  },
   "26182088": {
     "articleId": "26182088",
     "header": "Mercury (Hobart, Tas. : 1860 - 1954), Friday 19 April 1946, page 4",
     "htmlSha256": "ed77e1f51f7868d74b5450557f8a3e5aee70d21223db0f4fcd585ec5eca5578a",
     "pdfSha256": "c6eda57b5e10e3d7984e169535143d7d4c48943b4578edd6b82ae362d1033e7f"
+  },
+  "26189404": {
+    "articleId": "26189404",
+    "header": "Mercury (Hobart, Tas. : 1860 - 1954), Saturday 1 June 1946, page 8",
+    "htmlSha256": "5ebd9e088065585f555f9876adb1c6ee973d27dd0cf7890b43c5976c386091e5",
+    "pdfSha256": "4defb23883e85ac4c581cb5c90e68f948a4459e20fc8a11b8d90ae95226ec837"
   },
   "26357517": {
     "articleId": "26357517",
@@ -178,6 +190,12 @@
     "header": "Sun (Sydney, NSW : 1910 - 1954), Thursday 28 February 1952, page 11",
     "htmlSha256": "e4a0a1e39e0a71e1e8cedfb79422e09c7b75d44ca312bb19ad64ea495fad12c1",
     "pdfSha256": "d5cd5939b61411d011e7ed79f647eeaf569834ce884bc84a0eb7dcf1bd6f26fd"
+  },
+  "231573822": {
+    "articleId": "231573822",
+    "header": "Sun (Sydney, NSW : 1910 - 1954), Wednesday 3 July 1946, page 7",
+    "htmlSha256": "08ee81876f8534fc3ff5d390560c93546f2a5083a466271667fe07fa91e297cb",
+    "pdfSha256": "cda7553cf43a91a1808e57d7e3b2fccb75859b1e947d4d639b6a9078c967b389"
   },
   "244164133": {
     "articleId": "244164133",
