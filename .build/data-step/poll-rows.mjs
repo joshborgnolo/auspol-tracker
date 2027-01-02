@@ -145,7 +145,7 @@ export const linksOf = (p) => {
   }
   // a page found since for a poll that cites none (data/poll-source-links.json)
   for (const kind of ["vote", "leader"]) for (const { url } of sourcesFor("now", kind, p.pollster, p.date))
-    out.push({ k: "cite", t: linkName(url).t, href: url, title: "A page that prints this poll’s figures" });
+    out.push({ k: linkName(url).own ? "release" : "cite", t: linkName(url).t, href: url, title: "A page that prints this poll’s figures" });
   // the archived copy rides on the link it falls back for (§6a header)
   for (const l of out) waybackAnnotate(l);
   return out;

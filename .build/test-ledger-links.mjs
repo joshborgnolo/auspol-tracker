@@ -75,6 +75,21 @@ for (const p of all) {
     for (const [re, says] of KEPT) if (l.t.includes(`(${says})`)) assert.match(l.href, re, `${where}: "${l.t}" promises ${says}`);
   }
 }
+/* verified original publications recovered for the current term: pollster registrations, archived Morning Consult
+   releases, YouGov's self-published X posts, and Resolve's SMH report */
+for (const id of [
+  "sec-newgate-2025-07-16", "sec-newgate-2025-09-15", "sec-newgate-2025-11-03", "sec-newgate-2026-02-09",
+  "sec-newgate-2026-05-18", "sec-newgate-2026-07-13", "sec-newgate-2026-09-14", "sec-newgate-2026-11-23",
+  "ipsos-2025-12-07", "ipsos-2026-01-13", "ipsos-2026-02-09", "ipsos-2026-03-10", "ipsos-2026-04-15",
+  "ipsos-2026-05-20", "ipsos-2026-06-12", "ipsos-2026-07-14", "ipsos-2026-08-13", "ipsos-2026-09-16",
+  "ipsos-2026-10-15", "ipsos-2026-11-17", "morning-consult-2025-05-08", "morning-consult-2025-07-10",
+  "yougov-2025-09-30", "yougov-pooled-2025-10-29", "resolve-2026-02-12",
+]) {
+  const p = all.find((r) => r.k === id);
+  assert.ok(p, `${id}: current-term row is readable`);
+  assert.ok(linksOf(p).some((l) => l.original), `${id}: its verified original publication is labelled Original`);
+}
+
 /* a saved article filed on a poll reaches its row */
 const drawn = new Set(all.flatMap((p) => linksOf(p).map((l) => l.href)));
 const filed = Object.values(JSON.parse(fs.readFileSync(new URL("../data/polls.json", import.meta.url), "utf8")).cyclePolls).flat()

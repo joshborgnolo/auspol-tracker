@@ -7625,6 +7625,18 @@
    }
   },
   {
+   "url": "https://www.smh.com.au/politics/federal/one-nation-hunts-down-the-coalition-but-voters-give-taylor-some-ground-20260215-p5o2eh.html",
+   "publisher": "SMH",
+   "read": "SMH, 15 February 2026, and its Resolve Political Monitor embed: the poll ran 8–14 February and included the Sussan Ley counterfactual (27 to 50; preferred prime minister 38 to 22)",
+   "polls": {
+    "now|leader|Resolve|2026-02-12": {
+     "oppNet": -23,
+     "pmPpm": 38,
+     "oppPpm": 22
+    }
+   }
+  },
+  {
    "url": "https://www.pollbludger.net/2026/02/15/resolve-strategic-labor-32-coalition-23-one-nation-23-greens-11-open-thread/",
    "publisher": "Poll Bludger",
    "read": "Read on the page, 25 December 2026: Ley 27 to 50, preferred prime minister 38 to 22",
