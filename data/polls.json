@@ -58235,44 +58235,6 @@
     ],
     "2016": [
       {
-        "date": "2013-09-05",
-        "firm": "Newspoll",
-        "lnp": 46,
-        "alp": 33,
-        "grn": 9,
-        "onp": null,
-        "oth": 12,
-        "tpp_lnp": 54,
-        "tpp_alp": 46,
-        "url": "https://resources.news.com.au/files/2013/09/07/1226713/866636-aus-news-file-federal-newspoll-130907.pdf",
-        "releaseUrl": "https://www.pollbludger.net/2013/09/07/newspoll-and-nielsen-54-46-morgan-53-5-46-5/",
-        "published": "2013-09-07"
-      },
-      {
-        "date": "2013-09-05",
-        "firm": "ReachTEL",
-        "lnp": 43.5,
-        "alp": 33.7,
-        "grn": 10.2,
-        "onp": null,
-        "oth": 12.6,
-        "tpp_lnp": 53,
-        "tpp_alp": 47,
-        "url": "https://www.pollbludger.net/2013/09/06/galaxy-and-reachtel-53-47-essential-research-52-48/"
-      },
-      {
-        "date": "2013-09-06",
-        "firm": "Morgan",
-        "lnp": 45,
-        "alp": 31.5,
-        "grn": 9.5,
-        "onp": null,
-        "oth": 14,
-        "tpp_lnp": 54.5,
-        "tpp_alp": 45.5,
-        "url": "https://www.pollbludger.net/2013/09/06/galaxy-and-reachtel-53-47-essential-research-52-48/"
-      },
-      {
         "date": "2013-09-07",
         "firm": "Election",
         "lnp": 45.6,
@@ -63012,81 +62974,6 @@
       }
     ],
     "2019": [
-      {
-        "date": "2016-06-29",
-        "firm": "Galaxy",
-        "lnp": 43,
-        "alp": 36,
-        "grn": 10,
-        "onp": null,
-        "oth": 11,
-        "tpp_lnp": 51,
-        "tpp_alp": 49,
-        "url": "https://www.pollbludger.net/2016/06/30/fairfax-ipsos-50-50-3/"
-      },
-      {
-        "date": "2016-06-29",
-        "firm": "Ipsos",
-        "lnp": 40,
-        "alp": 33,
-        "grn": 13,
-        "onp": null,
-        "oth": 14,
-        "tpp_lnp": 50,
-        "tpp_alp": 50,
-        "url": "https://www.theage.com.au/federal-politics/federal-election-2016/fairfaxipsos-poll-dead-heat-on-election-eve--coalition-faces-shock-loss-20160630-gpvmom.html",
-        "sources": [
-          {
-            "label": "Self-hosted article PDF",
-            "url": "https://auspoltracker.com/poll-articles/Ipsos_CanberraTimes_2016-07-01_page-1.pdf",
-            "publisher": "The Canberra Times"
-          }
-        ]
-      },
-      {
-        "date": "2016-06-30",
-        "firm": "Essential",
-        "lnp": 42.5,
-        "alp": 34.5,
-        "grn": 11.5,
-        "onp": null,
-        "oth": 12,
-        "tpp_lnp": 50.5,
-        "tpp_alp": 49.5,
-        "url": "https://www.essentialvision.com.au/wp-content/uploads/2016/07/Essential-Report_160701.pdf"
-      },
-      {
-        "date": "2016-06-30",
-        "firm": "ReachTEL",
-        "lnp": 42.8,
-        "alp": 34.6,
-        "grn": 10.7,
-        "onp": null,
-        "oth": 12,
-        "tpp_lnp": 51,
-        "tpp_alp": 49,
-        "url": "https://www.pollbludger.net/2016/07/01/reachtel-51-49-coalition-essential-research-50-5-49-5/",
-        "sources": [
-          {
-            "label": "Self-hosted article PDF",
-            "url": "https://auspoltracker.com/poll-articles/ReachTEL_AAP_2016-07-02_page-none.pdf",
-            "publisher": "AAP"
-          }
-        ]
-      },
-      {
-        "date": "2016-07-01",
-        "firm": "Newspoll",
-        "lnp": 42,
-        "alp": 35,
-        "grn": 10,
-        "onp": null,
-        "oth": 13,
-        "tpp_lnp": 50.5,
-        "tpp_alp": 49.5,
-        "url": "https://www.theaustralian.com.au/federal-election-2016/federal-election-2016-turnbull-clings-to-narrow-lead/news-story/ec670a4d0b0e5643bfeb868266061734",
-        "published": "2016-07-01"
-      },
       {
         "date": "2016-07-02",
         "firm": "Election",

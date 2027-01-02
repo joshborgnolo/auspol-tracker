@@ -137,7 +137,7 @@ export function applyNewspoll2019Metadata({ polls, history, finalLinks }) {
   polls.cycleApproval["2016"].sort((a, b) => a.date.localeCompare(b.date) || a.firm.localeCompare(b.firm));
 
   const national = polls.cyclePolls["2019"].filter((p) => p.firm === "Newspoll");
-  if (national.length !== 59) throw new Error(`expected 59 2019-cycle Newspoll rows, found ${national.length}`);
+  if (national.length !== 58) throw new Error(`expected 58 2019-cycle Newspoll rows, found ${national.length}`);
   for (const row of national) {
     const h = one(history.polls, (p) => p.house === "Newspoll" && p.end === row.date, `history match ${row.date}`);
     if (NEWSPOLL_2019_PUBLICATIONS[row.date]) {
@@ -190,7 +190,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     const file = `data/${name}`, before = fs.readFileSync(path.join(ROOT, file), "utf8"), after = correctNewspollCsvDates(before);
     return [file, { before, after, changed: before !== after }];
   }));
-  console.log(JSON.stringify({ apply: process.argv.includes("--apply"), rows: 59, publications: Object.keys(NEWSPOLL_2019_PUBLICATIONS).length, changes, csv: Object.fromEntries(Object.entries(csv).map(([k, v]) => [k, v.changed])) }, null, 2));
+  console.log(JSON.stringify({ apply: process.argv.includes("--apply"), rows: 58, publications: Object.keys(NEWSPOLL_2019_PUBLICATIONS).length, changes, csv: Object.fromEntries(Object.entries(csv).map(([k, v]) => [k, v.changed])) }, null, 2));
   if (process.argv.includes("--apply")) {
     if (changes.length) {
       writeAtomic(path.join(ROOT, "data/polls.json"), JSON.stringify(polls, null, 2) + "\n");

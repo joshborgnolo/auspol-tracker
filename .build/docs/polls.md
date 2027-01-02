@@ -141,6 +141,8 @@ by their statements; and YouGov's of 30 September 2025, whose statement is filed
   "(NewsBank, library sign-in)"). A page that backs only part of the poll says which first ("Direction figures: …",
   "Leader ratings: …"). Newspaper pages get their paper, date and page from `.build/article-names.mjs`.
   A new site needs a line in the first file; `test-ledger-links.mjs` fails until it has one.
+- **A poll is filed once**, in `cyclePolls` under the election that closed its term, never also under the next.
+  `test-poll-ledger.mjs` fails on one filed before its term opened.
 - **Who a poll was for** (Josh, 2 January 2027). A page that says only that is never listed with the poll's reports: it is
   linked in the sentence above them, on the words it backs ("commissioned and published by The Bulletin"). A second page
   goes on "commissioned" or "with no client", and a third isn't shown. `clientLinks` in the same file picks them, and

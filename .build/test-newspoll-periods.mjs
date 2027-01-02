@@ -10,7 +10,7 @@ const history = JSON.parse(fs.readFileSync("data/history-polls-2004-2025.json", 
 const byEnd = new Map(history.polls.filter((h) => h.house === "Newspoll").map((h) => [h.end, h]));
 assert.deepEqual(await alignNewspollPeriods({ apply: false }).then((r) => r.changes), [], "all period corrections and publication joins are idempotent");
 
-for (const [year, expected] of [["2016", 58], ["2019", 59], ["2022", 52], ["2025", 42]]) {
+for (const [year, expected] of [["2016", 57], ["2019", 58], ["2022", 52], ["2025", 42]]) {
   const rows = data.cyclePolls[year].filter((p) => ["Newspoll", "Newspoll-YouGov"].includes(p.firm));
   assert.equal(rows.length, expected);
   for (const p of rows) {
@@ -94,4 +94,4 @@ for (const [date, url] of NEWSPOLL_SUPPLIED_PRIMARY_URLS) {
 assert.equal(data.cyclePolls["2025"].find((p) => p.firm === "Newspoll" && p.date === "2023-10-06").releaseUrl,
   "https://www.pollbludger.net/2023/10/08/newspoll-53-47-to-labor-open-thread-2/",
   "October 2023 uses the confirmed 8 October Poll Bludger witness");
-console.log(`PASS: ${58 + 59 + 52 + 42} historical Newspoll rows and ${live.length} current rows, sample/effective sample fields and source links, plus verified date aliases; every scoped publication date is assigned`);
+console.log(`PASS: ${57 + 58 + 52 + 42} historical Newspoll rows and ${live.length} current rows, sample/effective sample fields and source links, plus verified date aliases; every scoped publication date is assigned`);
