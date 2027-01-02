@@ -66,6 +66,7 @@ const LINK_STORES = [
 ];
 /* pages whose own title is the only good name for them */
 const LINK_PAGES = [
+  [/\/MCPI_MethodologyPrimer_Global\.pdf$/i, "Morning Consult’s global methodology primer"],
   [/^https:\/\/e\.infogram\.com\/federal_newspoll_archive/, "Federal Newspoll Archive, primary vote (Infogram)"],
   [/infogram\.com\/federal-newspoll-archive-/, "Federal Newspoll Archive, 1985–1994 (Infogram)"],
   [/^https:\/\/auspoltracker\.com\/data\/historical-polls\/tables\/Newspoll_Federal_Archive/, "Federal Newspoll Archive (our copy)"],

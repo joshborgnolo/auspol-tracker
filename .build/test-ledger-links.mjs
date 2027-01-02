@@ -21,6 +21,9 @@ for (const [href, says] of [
   [SCANS + "Polls_Age_1977-10-08_page-1.pdf", "The Age, 8 October 1977, page 1 (our copy)"],
 ]) assert.equal(linkName(href, articles).t, says, href);
 assert.equal(linkKey(SCANS + "x.pdf"), linkKey("https://auspoltracker.com/poll-articles/x.pdf"), "a copy is one page at either address");
+const primer = linkName("https://pro-assets.morningconsult.com/wp-uploads/2023/10/MCPI_MethodologyPrimer_Global.pdf");
+assert.equal(primer.t, "Morning Consult’s global methodology primer", "the house's primer is named for itself, not a one-wave APC statement");
+assert.equal(primer.statement, undefined, "the general primer never enters the wave-statement category");
 
 const names = (links, more) => ledgerLinks(links, { articles, ...more }).map((l) => l.t);
 assert.deepEqual(names([
