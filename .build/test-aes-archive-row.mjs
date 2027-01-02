@@ -58,12 +58,12 @@ for (const [year, aes] of rows) {
   assert.equal(aes.sampleBases.twopp.sample, all.n);
   assert.equal(aes.sampleBases.twopp.sampleEff, aes.grp.sampleEff);
   assert.match(aes.noAggWhy, /asks people after the election how they voted/);
-  assert.match(aes.noAggWhy, /not an election-day exit poll/);
+  assert.match(aes.noAggWhy, /neither an exit poll nor a poll of voting intention/);
   assert.match(aes.historyNote, /AES publishes no two-party figure/);
   assert.equal(aes.grp.v.length, 0, `${year}: no pooled demographic readings`);
   assert.equal(aes.sampleBases.issues?.sampleEff ?? null, null, `${year}: no unrelated one-off effective sample leaks onto issue batteries`);
   assert.equal(aes.grp.sampleEff, aes.sampleBases.demographics.sampleEff);
-  assert.ok(aes.noAgg && /joins no aggregate/.test(aes.noAggWhy));
+  assert.ok(aes.noAgg && /does not count towards any aggregates/.test(aes.noAggWhy));
   const sourceIds = issues.series.filter((s) => s.rows.some((r) => r.year === year)).map((s) => s.id);
   assert.deepEqual(aes.batteries.map((b) => b.id), sourceIds, `${year}: every printed battery is retained in source order`);
   for (const b of aes.batteries) for (const nativeRow of b.rows) {
