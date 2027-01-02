@@ -175,33 +175,6 @@ else
   fi
 fi
 
-if [ "$DATA_CHANGED" = false ] && [ "$EDIR_MOVED" = true ]; then
-  # Sidecar wave: mood breakdowns banked on an otherwise quiet slot. They
-  # land in the page build, so validate + rebuild exactly like a poll change
-  # and commit the store alone.
-  log "direction-groups store moved; running validate/build/commit/push"
-  if ! node .build/newtracker/validate.mjs >> "$LOG" 2>&1; then
-    log "FAIL validate (direction-groups); no commit made"
-    exit 1
-  fi
-  if ! refresh_site; then
-    log "FAIL build (direction-groups); no commit made"
-    exit 1
-  fi
-  EDIR_FILES=(data/essential-direction-groups.json "${SITE_FILES[@]}")
-  git add "${EDIR_FILES[@]}" || { log "FAIL git add"; exit 1; }
-  EDIR_MSG="Update Essential mood breakdowns $(date '+%Y-%m-%d')"
-  if ! git commit -m "$EDIR_MSG" >> "$LOG" 2>&1; then
-    log "FAIL git commit (direction-groups)"
-    exit 1
-  fi
-  if ! push_main "$EDIR_MSG" "${EDIR_FILES[@]}"; then
-    exit 1
-  fi
-  log "OK committed + pushed: $EDIR_MSG"
-  EDIR_MOVED=false
-fi
-
 # Public-opinion one-offs pass: .build/essential-oneoffs.mjs rebuilds
 # data/essential-one-offs.json (the /public-opinion/ page's Essential
 # catalogue) from the same committed CSV the extractor refreshed. Warn-only
@@ -291,34 +264,6 @@ else
   log "WARN one-offs builder guard/failure (exit $ONEOFF_CODE): $(echo "$ONEOFF_OUT" | tail -1)"
 fi
 
-if [ "$DATA_CHANGED" = false ] && [ "$ONEOFF_MOVED" = true ]; then
-  # Sidecar wave: the catalogue moved on an otherwise quiet slot. It lands
-  # in the page build, so validate + rebuild exactly like a poll change.
-  log "one-offs store moved; running validate/build/commit/push"
-  if ! node .build/newtracker/validate.mjs >> "$LOG" 2>&1; then
-    log "FAIL validate (one-offs); no commit made"
-    exit 1
-  fi
-  if ! refresh_site; then
-    log "FAIL build (one-offs); no commit made"
-    exit 1
-  fi
-  ONEOFF_FILES=(data/essential-one-offs.json .build/newtracker/assets/oneoffs-source.json "${SITE_FILES[@]}")
-  [ -f "$OO_LEDGER" ] && ONEOFF_FILES+=("$OO_LEDGER")
-  [ -f "$OO_QIDX" ] && ONEOFF_FILES+=("$OO_QIDX")
-  git add "${ONEOFF_FILES[@]}" || { log "FAIL git add"; exit 1; }
-  ONEOFF_MSG="Update Essential public-opinion one-offs $(date '+%Y-%m-%d')"
-  if ! git commit -m "$ONEOFF_MSG" >> "$LOG" 2>&1; then
-    log "FAIL git commit (one-offs)"
-    exit 1
-  fi
-  if ! push_main "$ONEOFF_MSG" "${ONEOFF_FILES[@]}"; then
-    exit 1
-  fi
-  log "OK committed + pushed: $ONEOFF_MSG"
-  ONEOFF_MOVED=false
-fi
-
 # The crawl preflight's fingerprint (extract-essential-report.mjs) lives in
 # the repo: a fresh CI runner has no other memory of what it last read, so
 # a fingerprint that moved without any data change is committed on its own —
@@ -337,8 +282,8 @@ if [ "$DATA_CHANGED" = false ] && [ -f "$FP" ] && { ! git diff --quiet -- "$FP" 
   fi
 fi
 
-if [ "$DATA_CHANGED" = false ]; then
-  # No new CSV wave and no retro-fill changes: give the skip-confirm a go.
+if [ "$DATA_CHANGED" = false ] && [ "$EDIR_MOVED" = false ] && [ "$ONEOFF_MOVED" = false ]; then
+  # No new CSV wave, retro-fill or sidecar changes: give the skip-confirm a go.
   # It verifies — from the
   # extractor's own status emitted a moment ago, not a cached state file —
   # that the publisher's newest report predates a passed projection slot and
@@ -387,6 +332,16 @@ if [ "$DATA_CHANGED" = false ]; then
   exit 0
 fi
 
+if [ "$DATA_CHANGED" = false ]; then
+  if [ "$EDIR_MOVED" = true ] && [ "$ONEOFF_MOVED" = true ]; then
+    MSG="Update Essential mood breakdowns and public-opinion one-offs $(date '+%Y-%m-%d')"
+  elif [ "$EDIR_MOVED" = true ]; then
+    MSG="Update Essential mood breakdowns $(date '+%Y-%m-%d')"
+  else
+    MSG="Update Essential public-opinion one-offs $(date '+%Y-%m-%d')"
+  fi
+fi
+
 if ! node .build/newtracker/validate.mjs >> "$LOG" 2>&1; then
   log "FAIL validate (errors above); no commit made"
   exit 1
@@ -401,10 +356,11 @@ fi
 # essential-src has no tracked files (the extractor writes the CSV directly);
 # add it only if this run produced snapshots, so a fresh checkout doesn't fail
 # the add with "pathspec did not match". The direction-groups and one-offs
-# stores ride the poll commit when their waves land together; the adjudicated
-# ledger rides either when Matilda's routing call settled this run.
-ESS_FILES=(data/essential-report.csv data/polls.json data/essential-direction-groups.json data/essential-one-offs.json "${SITE_FILES[@]}")
+# stores, their generated assets and the adjudication records ride whichever
+# single publish this run needs, whether or not the polls also moved.
+ESS_FILES=(data/essential-report.csv data/polls.json data/essential-direction-groups.json data/essential-one-offs.json .build/newtracker/assets/oneoffs-source.json "${SITE_FILES[@]}")
 [ -f "$OO_LEDGER" ] && ESS_FILES+=("$OO_LEDGER")
+[ -f "$OO_QIDX" ] && ESS_FILES+=("$OO_QIDX")
 git add "${ESS_FILES[@]}" || { log "FAIL git add"; exit 1; }
 [ -d .build/essential-src ] && git add .build/essential-src/ || true
 if ! git commit -m "$MSG" >> "$LOG" 2>&1; then

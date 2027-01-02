@@ -35,6 +35,7 @@ test-resolve-oneoffs-file.mjs
 test-essential-series.mjs
 test-essential-datawrapper.mjs
 test-assimilate-essential.mjs
+test-essential-updater.mjs
 test-redate-poll.mjs
 test-essential-question-anchors.mjs
 test-leader-splits.mjs
