@@ -22,7 +22,7 @@ const D = clone(structure), E = clone(originalE), L = clone(originalL);
 L.polls = L.polls.filter((r) => ![1943, 1955].includes(r.year));
 const first = applyEarlyGallup(D, E);
 assert.equal(first.inserted.length + first.moved.length + first.corrected.length + first.unchanged.length, E.waves.length, "every curated wave is applied, corrected where already owned, or accounted for");
-assert.equal(first.inserted.filter((x) => x.cycle === "1943").length + first.unchanged.filter((id) => id.startsWith("1943-")).length, 4);
+assert.equal(first.inserted.filter((x) => x.cycle === "1943").length + first.corrected.filter((x) => x.id.startsWith("1943-")).length + first.unchanged.filter((id) => id.startsWith("1943-")).length, 4);
 assert.equal(first.inserted.filter((x) => x.cycle === "1943" && x.date === "1943-08-14").length + D.cyclePolls["1943"].filter((p) => p.date === "1943-08-14" && p.firm === "Morgan").length >= 1, true);
 const lastMorgan1943 = D.cyclePolls["1943"].filter((p) => p.firm === "Morgan").at(-1);
 assert.equal(lastMorgan1943.date, "1943-08-20", "the true 20 Aug final, not the 14 Aug non-final wave, is the cycle's right edge");
@@ -106,6 +106,12 @@ assert.equal(finalSources.find((r) => r.year === 1955).n, 2160);
 assert.equal(finalSources.find((r) => r.year === 1943).n, undefined, "unreported sample is absent, not invented");
 assert.equal(applyEarlyGallupFinalSources(L, E).length, 0, "final-source insertion is idempotent");
 for (const e of E.waves) assert.ok(E.sources[e.source].url === E.sources[e.source].articleUrl, `${e.id} links to its article on Trove`);
+
+const may1943 = E.waves.find((w) => w.id === "1943-05Morgan");
+assert.equal(may1943.source, "278573908", "May 1943 links its contemporary report");
+assert.equal(E.sources[may1943.source].published, "1943-06-07");
+assert.equal(may1943.oth, 27);
+assert.equal(may1943.evidence[0].tokens.oth, "three per cent. ! selected the Communist Party, and j 24 per cent", "Other 27 stays explicitly tied to the printed 3 Communist plus 24 other parties");
 
 const methods = JSON.parse(readFileSync("data/final-poll-methods.json", "utf8"));
 methods.polls = methods.polls.filter((r) => !([1943, 1955].includes(r.year) && r.firm === "Roy Morgan"));

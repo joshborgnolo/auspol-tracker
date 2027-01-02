@@ -245,6 +245,12 @@
     "htmlSha256": "28aad70c7bf646828126115f6f85a86542e241b5b52653fe6d8a10e3e65599f3",
     "pdfSha256": "d40f34bdf98ba5ad09165af933659f697fdfa9bc7fa24add28b81540e5cb6c65"
   },
+  "248334390": {
+    "articleId": "248334390",
+    "header": "Herald (Melbourne, Vic. : 1861 - 1954), Thursday 30 September 1954, page 7",
+    "htmlSha256": "e6e221da3b971b8c1130be8f8c4ea1f49853f46af48e1a0f591dae94c6579cb4",
+    "pdfSha256": "cbc0a5873386f28b0ff3e59a37b28d006099b3e6ebb5ba813241cd6683bbe2fc"
+  },
   "248925231": {
     "articleId": "248925231",
     "header": "Herald (Melbourne, Vic. : 1861 - 1954), Thursday 7 April 1949, page 9",
@@ -268,6 +274,12 @@
     "header": "Daily News (Perth, WA : 1882 - 1955), Tuesday 15 February 1955, page 4",
     "htmlSha256": "c0dd44d5051079e9d76d3dd3ad9c86e120d79f3fadc12e487335719e15817296",
     "pdfSha256": "b12598c837a258447814a7313bd8efb1c50aaa13cb44df27fb30f0e9082822c0"
+  },
+  "266320831": {
+    "articleId": "266320831",
+    "header": "Daily News (Perth, WA : 1882 - 1955), Saturday 7 May 1955, page 4",
+    "htmlSha256": "51472c7b45cdffeb5d4315c051932f9bc107deda24ec16f9e0463bc089b3b5b0",
+    "pdfSha256": "e5aa4ca546fb81623660718ee6ee8339fb48aad09ea2c7a5031c75bac2d5666e"
   },
   "266325253": {
     "articleId": "266325253",
@@ -298,6 +310,12 @@
     "header": "Daily News (Perth, WA : 1882 - 1955), Friday 9 December 1955, page 1",
     "htmlSha256": "270ce3451294f13c65081e27adead32d33a908489890cce543e0c96b0fe14adf",
     "pdfSha256": "ae4376306a2d44c5810e3ebadee8a6cf2bb4266ee8721f6b608aa6a30fa2db3c"
+  },
+  "278573908": {
+    "articleId": "278573908",
+    "header": "Sun News-Pictorial (Melbourne, Vic. : 1922 - 1954; 1956), Monday 7 June 1943, page 5",
+    "htmlSha256": "66f4e67003cf8b53b02ac66e56e4fca36305caaae83f7c8e06d97361cc3ccd54",
+    "pdfSha256": "c8f8427228f2d4795b3caf6db7346cd15e52d5476f5d7a0cd7706c3814e97027"
   },
   "279517740": {
     "articleId": "279517740",

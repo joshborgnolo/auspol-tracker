@@ -111,13 +111,21 @@ const waves = [
     q("Labor ... .. . 49:9 54.7 51 pc ' I -CP . . . . . 49.6 43.6 48 pc Ind. '. . . 0.5. 1.7 1 pc", { alp: 51, lnp: 48, oth: 1 }),
     q("They said they would vote: '.' Labor, 48 per cent. .. 'Liberal-CP, 46 per cent. ? Oihers, 1 per cent. Undecided, 5 per cent.", { alp: 48, lnp: 46, oth: 1, und: 5 }, { basis: "raw" }),
   ], note: "Gallup's forecast for polling day, with its 5% undecided shared out by how they said they last voted. The answers themselves were Labor 48, Coalition 46, others 1. It covers the 114 seats that were contested." }),
-  wave("1955", "1954-09-15", 48, 52, 0, "266300910", "Sept. . 52 48 —", CHECKS.a48c52o0, { relation: "retrospective", evidence: [q("Sept. . 52 48 — j! Oct. . . 53 47 — <! |; Dec. . . 53 46 1 ' <!", CHECKS.a48c52o0, { tokens: { oth: "—" } })] }),
+  wave("1955", "1954-09-15", 48, 52, 0, "248334390", "present party support becomes: —Liberal-CP Liberal-CP 52 per cent. Labor . . . . 48 per cent.", { alp: 48, lnp: 52 }, { relation: "allocated", raw: raw(43, 47, 0, 10), also: ["266300910"], evidence: [
+    q("1800 electors answered Liberal-CP 47 per cent. Labor . . 43 per cent. Undecided . 10 per cent.", { alp: 43, lnp: 47, und: 10 }, { basis: "raw" }),
+    q("present party support becomes: —Liberal-CP Liberal-CP 52 per cent. Labor . . . . 48 per cent.", { alp: 48, lnp: 52 }),
+    q("Sept. . 52 48 — j! Oct. . . 53 47 — <! |; Dec. . . 53 46 1 ' <!", { oth: 0 }, { source: "266300910", tokens: { oth: "—" } }),
+  ], note: "The contemporary September report prints the major-party shares. Gallup's 15 February 1955 table supplies the explicit dash for Other." }),
   wave("1955", "1954-10-15", 47, 53, 0, "266300910", "Oct. . . 53 47 —", CHECKS.a47c53o0, { relation: "retrospective", evidence: [q("Oct. . . 53 47 — <! |; Dec. . . 53 46 1 ' <!", CHECKS.a47c53o0, { tokens: { oth: "—" } })] }),
   wave("1955", "1954-12-15", 46, 53, 1, "266300910", "", {}, { relation: "allocated", raw: raw(41, 48, 1, 10), evidence: [
     q("Sept. . 52 48 — j! Oct. . . 53 47 — <! |; Dec. . . 53 46 1 ' <!", CHECKS.a46c53o1),
     q("Liberal-CP, said . 48 p.c. ! Labour 4Ip.c.!; Independent . .. lp.e.j! Undecided .. .. 10 p.c.", { alp: 41, lnp: 48, oth: 1, und: 10 }, { basis: "raw", tokens: { alp: "4I", oth: "lp.e." } }),
   ], note: "Published in Perth on 15 February 1955, but the report's own table labels it December, and a Sydney weekly had the finding on 21 January." }),
-  wave("1955", "1955-04-15", 48, 52, 0, "266335911", "April 52 48 —", CHECKS.a48c52o0, { relation: "retrospective", evidence: [q("April 52 48 — <i May 56 f 1 ? ji July 57 lfZ 1 y", CHECKS.a48c52o0, { tokens: { oth: "—" } })] }),
+  wave("1955", "1955-04-15", 48, 52, 0, "266320831", "present party support may be estimated as: Liberal-CP . 52 per cent. Labour . 48 per cent.", { alp: 48, lnp: 52 }, { relation: "allocated", raw: raw(42, 47, 0, 11), also: ["266335911"], evidence: [
+    q("47 p.c. said L-CP. x 42 p.c. said Labour, and 11 p.c. said Undecided.", { alp: 42, lnp: 47, und: 11 }, { basis: "raw" }),
+    q("present party support may be estimated as: Liberal-CP . 52 per cent. Labour . 48 per cent.", { alp: 48, lnp: 52 }),
+    q("April 52 48 — <i May 56 f 1 ? ji July 57 lfZ 1 y", { oth: 0 }, { source: "266335911", tokens: { oth: "—" } }),
+  ], note: "The contemporary April report prints the major-party shares. Gallup's later table supplies the explicit dash for Other." }),
   wave("1955", "1955-05-15", 43, 56, 1, "266325253", "Further questioning of the un-decided people indicated that pre-; sent party support is: Liberal-CP . . , . &bdquo; , &bdquo; . 56 per cent Labour &bdquo; 43 per cent ' Independents .... &bdquo; 1 per cent", CHECKS.a43c56o1, { relation: "allocated" }),
   wave("1955", "1955-07-15", 42, 57, 1, "266335911", "55 p.c. named Mr. Menzies or some other LCP leader. j» !; 40 p.c. named Dr. Evatt or some other Labour leader. <! i; and ;> <! 5 p.c. did not name anyone.", { alp: 40, lnp: 55, und: 5 }, { relation: "leader-question", raw: raw(40, 55, null, 5), evidence: [q("55 p.c. named Mr. Menzies or some other LCP leader. j» !; 40 p.c. named Dr. Evatt or some other Labour leader. <! i; and ;> <! 5 p.c. did not name anyone.", { alp: 40, lnp: 55, und: 5 }, { basis: "raw" })], note: "Not a direct voting question. Gallup asked whom people wanted as leader in Federal Parliament, and read party support from the answers: 55% named a Coalition leader, 40% a Labor one. It printed the result, 42/57/1, in the same series as its other polls, as it did in October 1953." }),
   wave("1955", "1955-02-15", 44, 56, 0, "266325253", "", {}, { relation: "retrospective", also: ["266320831", "266335911"], evidence: [

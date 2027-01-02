@@ -30,8 +30,14 @@ const records = rows.map((row) => {
   assert.equal(row.length, header.length, `column count for ${row[0]} / ${row.at(-2)}`);
   return Object.fromEntries(header.map((key, i) => [key, row[i]]));
 });
-const may1946 = records.find((r) => r.date === "1946-05-15");
-assert.equal(may1946.article_id, "26189404", "May's raw row links its contemporary report");
+for (const [date, articleId] of [
+  ["1943-05-15", "278573908"], ["1946-05-15", "26189404"],
+  ["1949-05-15", "248930343"], ["1949-06-15", "26638908"],
+  ["1951-08-15", "230232412"], ["1953-09-15", "266144603"], ["1954-12-15", "266300910"],
+]) {
+  const rows = records.filter((r) => r.date === date);
+  assert(rows.length > 0 && rows.every((r) => r.article_id === articleId), `${date}: every basis links its contemporary report`);
+}
 for (const [date, articleId, conflict] of [
   ["1946-02-15", "26174586", "43/39/2/16"],
   ["1946-03-31", "26182088", "44/39/2/15"],
@@ -39,6 +45,12 @@ for (const [date, articleId, conflict] of [
   const row = records.find((r) => r.date === date);
   assert.equal(row.article_id, "49356258", `${date}: retained later raw basis is not silently overwritten`);
   assert(row.note.includes(articleId) && row.note.includes(conflict), `${date}: the contemporary raw disagreement stays documented`);
+}
+for (const file of [".build/trove-coverage-review-1948-1954.json", ".build/trove-coverage-review-remaining-residue.json"]) {
+  const ledger = JSON.parse(fs.readFileSync(file, "utf8"));
+  const review = (ledger.sources || ledger.records).find((source) => source.id === "69230165");
+  assert.equal(review.status, "non_eligible", `${file}: the incentive-payments column is not a December 1950 VI source`);
+  for (const key of ["measure", "base", "wave", "representedBy", "representedWave"]) assert.equal(review[key], undefined, `${file}: false ${key} metadata removed`);
 }
 for (const r of records) {
   assert.match(r.date, /^\d{4}-\d{2}-\d{2}$/);
@@ -102,11 +114,11 @@ assert.deepEqual(cells(one("230354385"), ["alp", "coalition", "independents", "u
 assert.match(one("230354385").note, /n=1,700/);
 assert.deepEqual(cells(one("27159883"), ["alp", "coalition", "independents", "undecided"]), ["54", "45", "1", ""]);
 assert.match(one("27159883").note, /recall allocation/);
-assert.deepEqual(cells(one("266144603"), ["alp", "coalition", "independents", "undecided"]), ["50", "41", "1", "8"]);
-const allocatedSeptember = byArticle("47569753").find((r) => r.date === "1953-09-15");
-assert.ok(allocatedSeptember, "existing allocated September row preserved beside raw September");
+assert.deepEqual(cells(byArticle("266144603").find((r) => r.alp === "50"), ["alp", "coalition", "independents", "undecided"]), ["50", "41", "1", "8"]);
+const allocatedSeptember = byArticle("266144603").find((r) => r.date === "1953-09-15" && r.alp === "54");
+assert.ok(allocatedSeptember, "existing allocated September row preserved beside raw September under their shared contemporary source");
 assert.deepEqual(cells(allocatedSeptember, ["alp", "coalition", "other", "undecided"]), ["54", "45", "1", ""]);
-assert.match(allocatedSeptember.note, /allocated/);
+assert.match(allocatedSeptember.note, /allocat/);
 const apop1954 = byArticle("50605326");
 assert.equal(apop1954.length, 3, "March raw, early-May raw and recall allocation are distinct rows");
 assert(apop1954.some((r) => cells(r, ["date", "alp", "coalition", "independents", "undecided"]).join("|") === "1954-03-15|45|44|2|9"));

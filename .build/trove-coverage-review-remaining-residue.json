@@ -60963,11 +60963,9 @@
       "url": "https://trove.nla.gov.au/newspaper/article/69230165",
       "sourceDate": "1951-01-20",
       "year": 1951,
-      "status": "duplicate/already_represented",
-      "reason": "Duplicate/already represented: December 1950, federal first-preference voting intention, Liberal-CP 47, Labor 42, Independent 1, undecided 10; allocated 52/47/1; already covered by 50096714. Reprint or commentary adds no extra wave.",
-      "evidence": "? OVERWHELMING APPROVAL. —The Opinion Research Corpor-ation, commercial associate of the Australian Gallup Poll, reported recently that a survey it made showed overwhelmingly approval of incentive payments in indus-try. This is supported by the experience of organisations which have operated incentive schemes in one form or another in Aus-tralia. It was supported, too, by a man thoroughly versed in labor prob-lems in Mr. Jack McLeay, former Lord Mayor of Adelaide and now Liberal member for Booth",
-      "representedBy": "50096714",
-      "representedWave": "December 1950"
+      "status": "non_eligible",
+      "reason": "Non-eligible: the source is an incentive-payments column. Its previously attached December 1950 voting-intention metadata is not printed here; review corrected 2 January 2027.",
+      "evidence": "? OVERWHELMING APPROVAL. —The Opinion Research Corpor-ation, commercial associate of the Australian Gallup Poll, reported recently that a survey it made showed overwhelmingly approval of incentive payments in indus-try. This is supported by the experience of organisations which have operated incentive schemes in one form or another in Aus-tralia. It was supported, too, by a man thoroughly versed in labor prob-lems in Mr. Jack McLeay, former Lord Mayor of Adelaide and now Liberal member for Booth"
     },
     {
       "id": "69294491",

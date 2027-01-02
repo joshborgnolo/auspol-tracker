@@ -219,6 +219,19 @@
       "htmlSha256": "270ce3451294f13c65081e27adead32d33a908489890cce543e0c96b0fe14adf",
       "pdfSha256": "1a4c0b4c06fd5521fa67c53727a00e7e072c96aef30bbee1e6c3cddac933f4ac"
     },
+    "278573908": {
+      "articleId": "278573908",
+      "title": "Poll Favors Labor Party",
+      "publisher": "Sun News-Pictorial (Melbourne, Vic.)",
+      "published": "1943-06-07",
+      "header": "Sun News-Pictorial (Melbourne, Vic. : 1922 - 1954; 1956), Monday 7 June 1943, page 5",
+      "html": ".build/poll-articles/Morgan Gallup articles/APOP-Gallup-278573908.html",
+      "pdf": ".build/poll-articles/Morgan Gallup articles/APOP-Gallup-278573908.pdf",
+      "url": "https://trove.nla.gov.au/newspaper/article/278573908",
+      "articleUrl": "https://trove.nla.gov.au/newspaper/article/278573908",
+      "htmlSha256": "66f4e67003cf8b53b02ac66e56e4fca36305caaae83f7c8e06d97361cc3ccd54",
+      "pdfSha256": "c8f8427228f2d4795b3caf6db7346cd15e52d5476f5d7a0cd7706c3814e97027"
+    },
     "279906591": {
       "articleId": "279906591",
       "title": "Slight swing to L.C.P. seen in Gallup Poll",
@@ -244,15 +257,20 @@
       "lnp": 35,
       "dlp": null,
       "oth": 27,
-      "basis": "Raw selections: the printed Others includes undecided respondents as well as other parties; no separate allocation or undecided figure is available.",
-      "source": "46765952",
+      "basis": "Raw selections: the contemporary report itemises 3% Communist and 24% other parties, which combine to Other 27. No separate undecided figure is printed.",
+      "source": "278573908",
       "evidence": [
         {
-          "quote": "The following comparison of answers with previous findings in May and June shows that most \"wanderers\" have returned to the major parties: May. June. Latest. pc. pc. pc. Labour . . . . 38 37 46 UAP-CP .. .. 35 31 42 Others . . .. 27 32 12",
+          "quote": "I rPHIRTY-EIGHT per cent, of Aus! 1 trallans would like to see Labor 'win the Federal elections, a recent i nation-wide Gallup Poll revealed. I Thirty-five per cent, favored the I U.A.P or the C.P., three per cent. ! selected the Communist Party, and j 24 per cent, named other parties.",
           "check": {
             "alp": 38,
             "lnp": 35,
             "oth": 27
+          },
+          "tokens": {
+            "alp": "rPHIRTY-EIGHT",
+            "lnp": "Thirty-five",
+            "oth": "three per cent. ! selected the Communist Party, and j 24 per cent"
           }
         }
       ]
