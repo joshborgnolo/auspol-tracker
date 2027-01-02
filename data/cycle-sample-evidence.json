@@ -4846,5 +4846,197 @@
   "sample": 1145,
   "sourceReceipt": ".build/poll-articles/Newspoll articles/Newspoll_WeekendAustralian_2007-05-26_page-6.receipt.json",
   "fieldworkQuote": null
+ },
+ "1972|Morgan|1972-04-29": {
+  "cycle": "1972",
+  "firm": "Morgan",
+  "date": "1972-04-29",
+  "published": "1972-05-13",
+  "methodUrl": "https://trove.nla.gov.au/newspaper/article/102021218",
+  "sample": 1874,
+  "sampleQuote": "Of 1.874 electors who gave their voting intention in this Australia-wide survey.",
+  "sourceFile": ".build/poll-articles/Morgan Gallup articles/APOP-Gallup-102021218.html"
+ },
+ "1975|Morgan|1975-03-22": {
+  "cycle": "1975",
+  "firm": "Morgan",
+  "date": "1975-03-22",
+  "published": "1975-04-01",
+  "methodUrl": "https://trove.nla.gov.au/newspaper/article/116340727",
+  "publicationQuote": "The Australian Labor Government would retain office if an election was held now a Morgan Gallup poll issued in Canberra last night shows.",
+  "sourceFile": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1975-04-02-116340727.html"
+ },
+ "1975|Morgan|1975-06-28": {
+  "cycle": "1975",
+  "firm": "Morgan",
+  "date": "1975-06-28",
+  "dateStart": "1975-06-21",
+  "published": "1975-07-12",
+  "methodUrl": "https://nla.gov.au/nla.obj-1646123381",
+  "sample": 2000,
+  "sampleApprox": true,
+  "sampleQuote": "In the poll, taken on the weekends of June 21 and June 28, about 2000 people were asked their first preference “if the Opposition forced an election soon.”",
+  "sourceFile": ".build/poll-articles/Bulletin articles/nla-obj-1646123381-poll-evidence.html"
+ },
+ "1984|Morgan|1984-07-22": {
+  "cycle": "1984",
+  "firm": "Morgan",
+  "date": "1984-07-22",
+  "dateStart": "1984-07-21",
+  "published": "1984-08-14",
+  "methodUrl": "https://nla.gov.au/nla.obj-1768793357",
+  "sample": 936,
+  "sampleQuote": "These results came from asking 936 electors on the weekend of July 21/22 and 988 electors on July 28/29",
+  "sourceFile": ".build/poll-articles/Morgan Gallup articles/APOP-Gallup-nla.obj-1768793357.html"
+ },
+ "1984|Morgan|1984-07-29": {
+  "cycle": "1984",
+  "firm": "Morgan",
+  "date": "1984-07-29",
+  "dateStart": "1984-07-28",
+  "published": "1984-08-14",
+  "methodUrl": "https://nla.gov.au/nla.obj-1768793357",
+  "sample": 988,
+  "sampleQuote": "These results came from asking 936 electors on the weekend of July 21/22 and 988 electors on July 28/29",
+  "sourceFile": ".build/poll-articles/Morgan Gallup articles/APOP-Gallup-nla.obj-1768793357.html"
+ },
+ "1987|Morgan|1986-01-29": {
+  "cycle": "1987",
+  "firm": "Morgan",
+  "date": "1986-01-29",
+  "published": "1986-02-12",
+  "methodUrl": "https://trove.nla.gov.au/newspaper/article/118204647",
+  "sample": 3000,
+  "sampleApprox": true,
+  "sampleQuote": "Of almost 3,000 voters polled, 50 per cent supported the Government and 42 per cent preferred the coalition.",
+  "publicationQuote": "The polls, published in yesterday's Bulletin, showed support for the Labor Federal Government remained steady at its highest level since it won the December, 1984, election.",
+  "sourceFile": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1986-02-13-118204647.html"
+ },
+ "1987|Morgan|1987-05-24": {
+  "cycle": "1987",
+  "firm": "Morgan",
+  "date": "1987-05-24",
+  "published": "1987-06-03",
+  "methodUrl": "https://trove.nla.gov.au/newspaper/article/118295925",
+  "publicationQuote": "The Labor Government is well ahead of the Opposition in the lead-up to next month's election, according to the latest Morgan Gallup Poll published yesterday.",
+  "sourceFile": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1987-06-04-118295925.html"
+ },
+ "1990|Morgan|1988-04-09": {
+  "cycle": "1990",
+  "firm": "Morgan",
+  "date": "1988-04-09",
+  "published": "1988-04-27",
+  "methodUrl": "https://trove.nla.gov.au/newspaper/article/102083047",
+  "sample": 1782,
+  "sampleQuote": "A national survey of 1782 people rated support for the Coalition at 47 per cent, compared with the ALP's 40 per cent.",
+  "sourceFile": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1988-04-27-102083047.html"
+ },
+ "1990|Morgan|1989-05-12": {
+  "cycle": "1990",
+  "firm": "Morgan",
+  "date": "1989-05-12",
+  "published": "1989-05-17",
+  "methodUrl": "https://trove.nla.gov.au/newspaper/article/122263064",
+  "publicationQuote": "published in The Bulletin today",
+  "sourceFile": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1989-05-17-122263064.html"
+ },
+ "1990|Morgan|1989-08-06": {
+  "cycle": "1990",
+  "firm": "Morgan",
+  "date": "1989-08-06",
+  "dateStart": "1989-08-05",
+  "published": "1989-08-16",
+  "methodUrl": "https://trove.nla.gov.au/newspaper/article/122276562",
+  "sample": 1144,
+  "sampleQuote": "The poll of 1144 electors interviewed on August 5 and 6",
+  "sourceFile": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1989-08-16-122276562.html"
+ },
+ "1990|Morgan|1989-09-09": {
+  "cycle": "1990",
+  "firm": "Morgan",
+  "date": "1989-09-09",
+  "dateStart": "1989-09-02",
+  "published": "1989-09-23",
+  "methodUrl": "https://trove.nla.gov.au/newspaper/article/120854728",
+  "sample": 1861,
+  "sampleQuote": "The poll, taken between September 2 and 9 and involving 1861 voters Australia-wide",
+  "sourceFile": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1989-09-23-120854728.html"
+ },
+ "1990|Morgan|1989-11-04": {
+  "cycle": "1990",
+  "firm": "Morgan",
+  "date": "1989-11-04",
+  "dateStart": "1989-10-28",
+  "published": "1989-11-15",
+  "methodUrl": "https://trove.nla.gov.au/newspaper/article/120860034",
+  "sample": 2499,
+  "sampleQuote": "The poll of 2499 electors was taken over the weekends of October 28 and 29 and November 4 and 5.",
+  "sourceFile": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1989-11-15-120860034.html"
+ },
+ "1990|Morgan|1989-11-18": {
+  "cycle": "1990",
+  "firm": "Morgan",
+  "date": "1989-11-18",
+  "dateStart": "1989-11-11",
+  "published": "1989-12-02",
+  "methodUrl": "https://trove.nla.gov.au/newspaper/article/120863946",
+  "sample": 2167,
+  "sampleQuote": "The poll of 2167 voters showed the Coalition up 3 per cent on the beginning of November to 45 per cent, while the Labor Government remained steady at 43 per cent.",
+  "sourceFile": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1989-12-02-120863946.html"
+ },
+ "1990|Morgan|1990-03-04": {
+  "cycle": "1990",
+  "firm": "Morgan",
+  "date": "1990-03-04",
+  "dateStart": "1990-03-03",
+  "published": "1990-03-07",
+  "methodUrl": "https://trove.nla.gov.au/newspaper/article/120883079",
+  "sample": 2490,
+  "sampleQuote": "The poll shows support for the Coalition down from 40 per cent to 39 per cent of a sample of 2490 voters.",
+  "publicationQuote": "according to the Morgan Gallup, poll in today's Bulletin.",
+  "sourceFile": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1990-03-07-120883079.html"
+ },
+ "1993|Morgan|1991-06-15": {
+  "cycle": "1993",
+  "firm": "Morgan",
+  "date": "1991-06-15",
+  "dateStart": "1991-06-08",
+  "published": "1991-06-29",
+  "methodUrl": "https://trove.nla.gov.au/newspaper/article/118154637",
+  "sample": 2484,
+  "sampleQuote": "The poll of 2484 people published in this week's Bulletin",
+  "sourceFile": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1991-06-29-118154637.html"
+ },
+ "1993|Morgan|1992-07-04": {
+  "cycle": "1993",
+  "firm": "Morgan",
+  "date": "1992-07-04",
+  "dateStart": "1992-06-27",
+  "methodUrl": "https://trove.nla.gov.au/newspaper/article/126936385",
+  "sample": 3170,
+  "sampleQuote": "The poll, of 3170 electors interviewed face-to-face was taken before the release of the latest unemployment statistics.",
+  "sourceFile": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1992-07-18-126936385.html"
+ },
+ "1993|Morgan|1992-11-21": {
+  "cycle": "1993",
+  "firm": "Morgan",
+  "date": "1992-11-21",
+  "dateStart": "1992-11-14",
+  "published": "1992-11-30",
+  "methodUrl": "https://trove.nla.gov.au/newspaper/article/126958678",
+  "sample": 3245,
+  "sampleQuote": "3245 people interviewed around Austra-lia.",
+  "sourceFile": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1992-11-30-126958678.html"
+ },
+ "1993|Morgan|1993-01-30": {
+  "cycle": "1993",
+  "firm": "Morgan",
+  "date": "1993-01-30",
+  "dateStart": "1993-01-23",
+  "published": "1993-02-08",
+  "methodUrl": "https://trove.nla.gov.au/newspaper/article/126974562",
+  "sample": 2513,
+  "sampleQuote": "The poll of 2513 voters was taken on the weekends of January 23-24 and 30-31.",
+  "sourceFile": ".build/poll-articles/Trove articles/trove-The-Canberra-Times-1993-02-08-126974562.html"
  }
 }

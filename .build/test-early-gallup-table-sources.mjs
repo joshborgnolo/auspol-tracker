@@ -16,7 +16,7 @@ assert.deepEqual(GALLUP_EVIDENCE.waves.filter((w) => w.sample != null).map((w) =
   ["1949-12-04Morgan", 1900, false], ["1950-02-15Morgan", 1600, false], ["1950-11-15Morgan", 1550, false],
   ["1951-04-22Morgan", 1700, false], ["1951-08-15Morgan", 1600, false], ["1952-05-15Morgan", 1800, false],
   ["1952-10-15Morgan", 1700, false], ["1953-02-15Morgan", 1600, false], ["1953-06-15Morgan", 1700, false],
-  ["1954-05-01Morgan", 2000, false], ["1954-05-23Morgan", 2000, true], ["1955-08-15Morgan", 2000, false],
+  ["1954-02-15Morgan", 1900, false], ["1954-05-01Morgan", 2000, false], ["1954-05-23Morgan", 2000, true], ["1955-08-15Morgan", 2000, false],
 ], "only directly quoted, correctly qualified samples join their own waves");
 for (const w of GALLUP_EVIDENCE.waves) {
   const enriched = earlyGallupTableSource(w.cycle, w.firm, w.date);
@@ -35,6 +35,9 @@ badFieldwork.waves.find((w) => w.id === "1951-04-22Morgan").dateStart = "1951-04
 assert.throws(() => verifyEarlyGallupEvidence(badFieldwork), /preceding Saturday/, "a wrong ordinary weekend start cannot pass");
 badFieldwork.waves.find((w) => w.id === "1951-04-22Morgan").fieldworkEvidence.quote = "last weekend, but with wording that is not in the retained article";
 assert.throws(() => verifyEarlyGallupEvidence(badFieldwork), /verbatim fieldwork quotation/, "an unquoted relative weekend cannot pass");
+const badAbsoluteStart = JSON.parse(fs.readFileSync("data/early-gallup-waves.json", "utf8"));
+badAbsoluteStart.waves.find((w) => w.id === "1943-08-14Morgan").dateStart = "1943-08-01";
+assert.throws(() => verifyEarlyGallupEvidence(badAbsoluteStart), /start names August/, "an absolute printed start cannot drift from its quoted day");
 
 const polls = JSON.parse(fs.readFileSync("data/polls.json", "utf8"));
 for (const w of GALLUP_EVIDENCE.waves) {

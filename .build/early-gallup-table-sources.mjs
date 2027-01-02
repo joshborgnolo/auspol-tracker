@@ -146,6 +146,7 @@ const SAMPLES = {
   "1952-10-15Morgan": { sample: 1700, sampleEvidence: { quote: "This is how the 1700 people Interviewed said they would vote." } },
   "1953-02-15Morgan": { sample: 1600, sampleEvidence: { quote: "The Gallup Poll's Australia-wide sample of 1600 interviews is" } },
   "1953-06-15Morgan": { sample: 1700, sampleEvidence: { quote: "That is the finding of the latest Gallup Poll, in which 1,700 people were asked:", token: "1,700" } },
+  "1954-02-15Morgan": { sample: 1900, sampleEvidence: { quote: "One thousand nine hundrec people answered:", token: "One thousand nine hundrec" } },
   "1954-05-01Morgan": { sample: 2000, sampleEvidence: { quote: "Two thousand elector throughout Australia were interviewed in this Gallup Poll early in May", token: "Two thousand" } },
   "1954-05-23Morgan": { sample: 2000, sampleApprox: true, sampleEvidence: { quote: "In an Australian- wide poll ?last weekend, nearly 2000 people were, ' intei viewed ' in tne 114 seats being contested." } },
   "1955-08-15Morgan": { sample: 2000, sampleEvidence: { source: "266353272", quote: "confirming Australia- 2 wide Gallup Polls, each . 2 of 2000 interviews, made 2 in August and October." } },

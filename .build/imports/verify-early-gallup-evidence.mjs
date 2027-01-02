@@ -51,6 +51,17 @@ function verifyFieldwork(w, sources, sourceText) {
   const id = proof.source || w.source, text = sourceText.get(id);
   assert(text, `${w.id}: fieldwork quotation's source exists`);
   assert(text.includes(normaliseEvidence(proof.quote)), `${w.id}: verbatim fieldwork quotation`);
+  if (proof.relative === "printed-start") {
+    const startQuote = proof.startQuote || proof.quote;
+    assert(startQuote && text.includes(normaliseEvidence(startQuote)), `${w.id}: verbatim printed fieldwork-start quotation`);
+    const month = new Date(`${w.dateStart}T00:00:00Z`).toLocaleDateString("en-AU", { month: "long", timeZone: "UTC" });
+    const day = Number(w.dateStart.slice(-2));
+    const abbr = new Date(`${w.dateStart}T00:00:00Z`).toLocaleDateString("en-AU", { month: "short", timeZone: "UTC" });
+    assert(startQuote.includes(month) || startQuote.includes(abbr + "."), `${w.id}: the printed fieldwork start names ${month}`);
+    assert(hasToken(normaliseEvidence(startQuote), day), `${w.id}: the printed fieldwork start names day ${day}`);
+    assert(w.date >= w.dateStart, `${w.id}: fieldwork ends after it starts`);
+    return;
+  }
   const weekend = { "last-weekend": 1, "weekend-before-last": 2 }[proof.relative];
   assert(weekend, `${w.id}: only an explicitly relative weekend can derive fieldwork`);
   const pub = sources[id].published;

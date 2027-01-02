@@ -175,6 +175,7 @@ const cycSampleEvidence = (p, c) => {
     ...(p.dateStart == null && e.dateStart ? { dateStart: e.dateStart } : {}),
     ...(!p.published && e.published ? { published: e.published } : {}),
     ...(p.sample == null && e.sample != null ? { sample: e.sample } : {}),
+    ...(e.sampleApprox ? { sampleApprox: true } : {}),
     ...(p.sampleEff == null && e.sampleEff != null ? { sampleEff: e.sampleEff } : {}),
     ...(e.sampleEffQuote ? { sampleEffNote: e.sampleEffQuote } : {}),
     ...(e.methodUrl ? { methodUrl: e.methodUrl } : {}),

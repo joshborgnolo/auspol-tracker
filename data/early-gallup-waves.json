@@ -285,6 +285,11 @@
       "cycle": "1943",
       "date": "1943-08-14",
       "firm": "Morgan",
+      "dateStart": "1943-07-31",
+      "fieldworkEvidence": {
+        "relative": "printed-start",
+        "quote": "On Saturday, July 31, immediately after nominations closed, about 200 interviewers for Australian Public Opinion Polls (The Gallup Method) began asking people"
+      },
       "alp": 46,
       "lnp": 42,
       "dlp": null,
@@ -387,6 +392,11 @@
       "cycle": "1949",
       "date": "1949-11-13",
       "firm": "Morgan",
+      "dateStart": "1949-11-11",
+      "fieldworkEvidence": {
+        "relative": "printed-start",
+        "quote": "Gallup Polls: Nov. 11-13 . . 52 46 2 Dec. 2-4 50 48 2"
+      },
       "alp": 46,
       "lnp": 52,
       "dlp": null,
@@ -498,6 +508,11 @@
       "cycle": "1955",
       "date": "1955-10-15",
       "firm": "Morgan",
+      "dateStart": "1955-10-15",
+      "fieldworkEvidence": {
+        "relative": "printed-start",
+        "quote": "On October 15, 190 Gallup Poll interviewers began asking people which party, they \" would vote for if an election were then being held."
+      },
       "alp": 46,
       "lnp": 53,
       "dlp": null,

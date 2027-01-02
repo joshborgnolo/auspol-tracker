@@ -11558,6 +11558,7 @@
       {
         "firm": "Morgan",
         "date": "1943-08-14",
+        "dateStart": "1943-07-31",
         "alp": 46,
         "lnp": 42,
         "grn": null,
@@ -11901,6 +11902,7 @@
       {
         "firm": "Morgan",
         "date": "1949-11-13",
+        "dateStart": "1949-11-11",
         "alp": 46,
         "lnp": 52,
         "grn": null,
@@ -12483,6 +12485,7 @@
       {
         "firm": "Morgan",
         "date": "1955-10-15",
+        "dateStart": "1955-10-15",
         "alp": 46,
         "lnp": 53,
         "grn": null,
