@@ -51,7 +51,7 @@ assert.equal(placed([{ ...set[2], says: "leaders only" }, set[4]])[1].t, "Also p
 
 /* ---- every row the page can draw ---- */
 const { page, rows: all, linksOf } = ledgerRows();
-assert.ok(page.includes("const {ledgerLinks,originalMissing,publisherOf,isPooled}=(()=>{") && page.includes("ledgerLinks(p.links,"), "the page names its links with this same file");
+assert.ok(page.includes("const {ledgerLinks,clientLinks,originalMissing,publisherOf,isPooled}=(()=>{") && page.includes("ledgerLinks(p.links,"), "the page names its links with this same file");
 const KEPT = [[/^https:\/\/auspoltracker\.com\//, "our copy"], [/^https?:\/\/web\.archive\.org\//, "archived copy"], [/^https:\/\/trove\.nla\.gov\.au\//, "Trove"],
   [/^https:\/\/nla\.gov\.au\//, "National Library of Australia"], [/^https:\/\/news\.google\.com\//, "Google News"], [/^https:\/\/www\.newspapers\.com\//, "Newspapers.com, subscription"],
   [/^https:\/\/infoweb-newsbank-com\./, "NewsBank, library sign-in"], [/^https:\/\/www\.proquest\.com\//, "ProQuest, library sign-in"], [/^https:\/\/drive\.google\.com\//, "Google Drive"]];

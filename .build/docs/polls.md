@@ -139,8 +139,12 @@ by their statements; and YouGov's of 30 September 2025, whose statement is filed
   poll from the page it opens, this term's and past terms' alike. The label says whose page it is ("AFR report", "Roy
   Morgan's release"), then in brackets where it is kept when that isn't the publisher's own site ("(our copy)", "(Trove)",
   "(NewsBank, library sign-in)"). A page that backs only part of the poll says which first ("Direction figures: …",
-  "Who commissioned it: …"). Newspaper pages get their paper, date and page from `.build/article-names.mjs`.
+  "Leader ratings: …"). Newspaper pages get their paper, date and page from `.build/article-names.mjs`.
   A new site needs a line in the first file; `test-ledger-links.mjs` fails until it has one.
+- **Who a poll was for** (Josh, 2 January 2027). A page that says only that is never listed with the poll's reports: it is
+  linked in the sentence above them, on the words it backs ("commissioned and published by The Bulletin"). A second page
+  goes on "commissioned" or "with no client", and a third isn't shown. `clientLinks` in the same file picks them, and
+  the link is never a bare name, which would read as that paper's own page. The pages come from `data/poll-eras.json`.
 - **Which link is the original, and what the others add** (Josh, 1 January 2027). The same file decides it. The original is
   the earliest report, within 45 days, in a paper that published that pollster then, or the pollster's own release where
   it published its own; it comes first. Every other link opens with what it is: "Also published", "Pollster's own

@@ -4,6 +4,8 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { ledgerRows } from "./ledger-rows.mjs";
+import { clientLinks } from "./shared/ledger-links.mjs";
+import { pollHeading } from "./dawn/poll-heading.mjs";
 
 const tpl = fs.readFileSync(new URL("dawn/template-polls.html", import.meta.url), "utf8");
 const store = JSON.parse(fs.readFileSync(new URL("../data/poll-notes.json", import.meta.url), "utf8")).notes;
@@ -50,6 +52,20 @@ for (const p of rows) {
     if (m) { const on = Date.UTC(m[4], MONTHS.indexOf(m[3]), m[2]) / 864e5; assert.ok(on >= day(p.d) - 1 || MONTH_ONLY.has(id(p)), `${p.k}: ${l.t} was printed before the poll was taken`); }
   }
 }
+
+/* who a poll was for is linked in the sentence that says it, never listed among its reports (Josh, 2 January 2027: "Move them") */
+let cited = 0;
+for (const p of rows) {
+  const all = linksOf(p), { listed, who } = clientLinks(all), pages = all.filter((l) => l.k === "client" && !l.copy);
+  assert.ok(!listed.some((l) => /^Who commissioned/.test(l.t)), `${p.k}: who commissioned it is listed as a report`);
+  if (!pages.length) { assert.deepEqual(who, {}, p.k); continue; }
+  cited++;
+  const said = pollHeading(p, who), at = [...said.matchAll(/<a href="([^"]+)"[^>]*title="Who commissioned it[^>]*>([^<]+)<\/a>/g)];
+  assert.equal(at.length, Math.min(pages.length, p.nc || !/^self/i.test(p.c) ? 2 : 1), `${p.k}: ${pages.length} pages say who it was for, and ${at.length} are linked: ${said}`);
+  assert.ok(at.some(([, , words]) => /(published|commissioned) /.test(words)), `${p.k}: the link is a bare name, which reads as that paper's own page: ${said}`);
+  assert.equal(said.replace(/<\/?a\b[^>]*>/g, ""), pollHeading(p).replace(/<\/?a\b[^>]*>/g, ""), `${p.k}: a link changes no word of the sentence`);
+}
+assert.ok(cited > 4000, cited + " polls link who they were for");
 
 /* 5. three articles that stood on 18 polls they don't print, and a table on 13 it leaves out */
 const shows = (key, bit) => { const p = rows.find((r) => r.k.startsWith(key + "|")); assert.ok(p, key); return linksOf(p).filter((l) => l.href.includes(bit) && !/^Who commissioned/.test(l.t)); };

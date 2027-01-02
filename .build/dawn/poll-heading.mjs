@@ -105,8 +105,10 @@ export function effWord(p) {
 /* The main ledger's rdPollHead, over Dawn's schema. An effective sample is
    shown only when the house publishes it. A firm publishes its own poll, not
    one of its series: "by YouGov", not "by YouGov (pooled)". Where only one of its people put the poll out,
-   that person is named with it: "by YouGov’s Amir Daftari". */
-export function pollHeading(p) {
+   that person is named with it: "by YouGov’s Amir Daftari".
+   who: the pages that back who the poll was for (clientLinks in ../shared/ledger-links.mjs), linked on the words they back. */
+export function pollHeading(p, who = {}) {
+  const cite = (k, words) => who[k] ? `\u0001${k}\u0002${words}\u0003` : words, both = (words) => who.why ? words : cite("by", words);
   let sample = "an unpublished sample";
   if (p.n != null) {
     // ns: the release stated no sample; n is the house's usual count
@@ -123,12 +125,14 @@ export function pollHeading(p) {
      Amplify, published in the AFR". "With no client" only where a source shows there was none (nc 1); "client not stated"
      where nobody has recorded one. A missing outlet is not mentioned. The date comes last, as in the sentence he approved:
      "published by YouGov's Amir Daftari, with no client, on Tue 4 Nov, 9:38 am." */
-  const by = p.o ? (p.c && !self ? "commissioned by " + client(p.c) + ", " : "") + "published " + outletIn(p.o) + (p.nc ? ", with no client" + (on && ",") : "") + on + (p.c || p.conf ? "" : ", client not stated")
-    : p.c && !self ? (NOT_OUTLETS[p.c] ? "commissioned by " + client(p.c) + (on && ", published") : "commissioned and published by " + client(p.c)) + on
+  const noClient = p.nc ? ", " + cite("why", "with no client") : "", split = (words) => who.why ? cite("by", words) : words;
+  const by = p.o ? (p.c && !self ? cite("why", "commissioned by " + client(p.c)) + ", " : "") + both(split("published " + outletIn(p.o)) + noClient) + (p.nc ? on && "," : "") + on + (p.c || p.conf ? "" : ", client not stated")
+    : p.c && !self ? (NOT_OUTLETS[p.c] ? cite("by", "commissioned by " + client(p.c)) + (on && ", published") : both(cite("why", "commissioned") + " and " + split("published by " + client(p.c)))) + on
     : !p.c && !p.conf ? (when ? "published" + on + ", " : "") + "client not stated"
-    : "published by " + houseName(p.h, p.d).replace(/ \((pooled|MRP|SMS)\)$/, "") + (p.pubBy ? "’s " + p.pubBy : "") + (p.nc ? ", with no client" + (on && ",") : "") + on;
+    : both(split("published by " + houseName(p.h, p.d).replace(/ \((pooled|MRP|SMS)\)$/, "") + (p.pubBy ? "’s " + p.pubBy : "")) + noClient) + (p.nc ? on && "," : "") + on;
+  const linked = esc(by).replace(/\u0001(by|why)\u0002([^\u0003]*)\u0003/g, (_, k, words) => `<a href="${esc(who[k].href)}" target="_blank" rel="noopener" title="${esc(who[k].t)}">${words}</a>`);
   const field = p.tbc ? "dates TBC" : esc(p.f || (Number(p.d.slice(8, 10)) + " " + MONTH[Number(p.d.slice(5, 7)) - 1]));
   /* a poll known only to its month is "in February"; one whose day nobody printed says so */
   const taken = p.tbc || /\d/.test(field) ? "on " + field : /unknown/i.test(field) ? "on a day not recorded" : "in " + field;
-  return `Conducted ${taken} from ${sample}, ${esc(by)}.`;
+  return `Conducted ${taken} from ${sample}, ${linked}.`;
 }
