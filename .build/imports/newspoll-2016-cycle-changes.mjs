@@ -1,5 +1,4 @@
 export const NEWSPOLL_2016_CHANGES = [
-  { date: "2013-09-05", published: "2013-09-07", primary: "https://resources.news.com.au/files/2013/09/07/1226713/866636-aus-news-file-federal-newspoll-130907.pdf", sample: 2511, pubProof: "https://www.sbs.com.au/news/article/newspoll-tips-40-seat-win-for-abbott/isyca4eck" },
   { date: "2013-10-27", published: "2013-10-29", primary: "https://resources.news.com.au/files/2013/10/29/1226748/632385-291013-newspoll.pdf", pubProof: "https://www.sbs.com.au/news/article/abbotts-popularity-grows-newspoll/cjbas7pdb" },
   { date: "2013-11-10", published: "2013-11-12", primary: "https://www.theaustralian.com.au/national-affairs/bill-shorten-makes-up-ground-on-tony-abbott-in-latest-newspoll/story-fn59niix-1226757704590", pubProof: "https://www.sbs.com.au/news/article/shorten-makes-ground-on-abbott-newspoll/nmfx3h1zp" },
   { date: "2013-11-24", published: "2013-11-26", pubProof: "https://www.abc.net.au/news/2013-11-26/abbotts-personal-support-drops-according-to-latest-newspoll/5116214" },

@@ -36,6 +36,19 @@ assert.deepEqual(late, [], "a later table's day is shown as the day the poll was
 const early = past.filter((p) => p.pub && day(p.pub) < day(p.d) - 1 && !MONTH_ONLY.has(id(p))).map((p) => `${id(p)} ${p.pub}`);
 assert.deepEqual(early, [], "published before its fieldwork ended: the date of one or the other is wrong");
 
+/* a poll belongs to the term it was taken in, and to no other: eight finals of 2013 and 2016 stood in the next term too,
+   one of them with an earlier release's figures (Josh, 2 January 2027) */
+const CYCLES = JSON.parse(fs.readFileSync(new URL("../data/polls.json", import.meta.url), "utf8")).cyclePolls;
+const elections = Object.keys(CYCLES).filter((k) => /^\d{4}$/.test(k)).sort(), held = (k) => CYCLES[k].filter((p) => p.firm === "Election").map((p) => p.date).sort().at(-1);
+for (const [i, k] of elections.entries()) if (i) {
+  const opened = held(elections[i - 1]);
+  assert.ok(opened, elections[i - 1] + " has no count");
+  assert.deepEqual(CYCLES[k].filter((p) => p.firm !== "Election" && p.date < opened).map((p) => `${p.firm} ${p.date}`), [], `polls taken before the election of ${opened} are filed in the term after it`);
+}
+const termsOf = new Map();
+for (const p of past) { const at = p.k.split("|")[0], poll = `${/\|leader\|/.test(p.k) ? "leader " : ""}${p.h} ${p.d}`; termsOf.set(poll, (termsOf.get(poll) || new Set()).add(at)); }
+assert.deepEqual([...termsOf].filter(([, t]) => t.size > 1).map(([poll]) => poll), [], "a poll is listed in two terms");
+
 /* 4. one original at most, first in the list; a newspaper's page isn't the report of a poll taken after it was printed */
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 let originals = 0, links = 0;

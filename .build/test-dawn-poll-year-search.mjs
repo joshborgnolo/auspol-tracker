@@ -62,7 +62,8 @@ assert.match(periodHeading({ period: { label: "DEC 2018" } }), /^Dec 2018;/, "DE
 console.log(`PASS: Sources and fieldwork sentence-case months – ${uppercasePeriods.length} uppercase source periods`);
 
 const primary = Object.entries(cycleSource).flatMap(([cycle, source]) => [
-  ...(source.polls || []).filter((p) => p.firm !== "Election").map((p) => ({ ...p, cycle: Number(cycle) })),
+  // a seat model with no vote figures is a row of the Seats view alone
+  ...(source.polls || []).filter((p) => p.firm !== "Election" && !(p.seats && p.lnp == null && p.alp == null)).map((p) => ({ ...p, cycle: Number(cycle) })),
   // quarterly releases that print primaries are rows of their term
   ...(source.quarterlies || []).filter((p) => p.p).map((p) => ({ ...p, cycle: Number(cycle), date: p.d, dateStart: p.start })),
   ...(source.issues || []).filter((p) => p.family === "aes" && p.released).map((p) => ({ ...p, cycle: Number(cycle), date: p.released, dateStart: null, published: null })),
@@ -86,6 +87,7 @@ const expectedRecentMultiTerm = expectedRange("2020", "2025");
 const expectedOneDigit = expectedRange("2004", "2005");
 assert(expected2010 > 10 && expected2013 > 0 && expected2013 < expected2010, "the 2010–13 fixture has both full-range and single-year counts");
 assert(expectedMultiTerm > 100 && expectedRecentMultiTerm > 100, "the arbitrary-range fixtures cover substantial multi-term archives");
+assert(Math.abs(expectedOneDigit - expectedRecentMultiTerm) > 50, "searches run one after the other expect counts that can't be mistaken for each other");
 assert(expectedOneDigit > 10, "2004-5 has a single-term browser fixture");
 
 const CHROME = process.env.CHROME || ["/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/usr/bin/google-chrome-stable", "/usr/bin/google-chrome"].find((p) => fs.existsSync(p));
@@ -157,8 +159,10 @@ try {
   const cycles = await page.$$eval("tr.poll", (rows) => [...new Set(rows.map((row) => row.dataset.poll.split("|")[0]))]);
   assert(cycles.includes("1984") && cycles.includes("1996") && cycles.length >= 5, "1985–1999 spans multiple parliamentary terms rather than looking up one term");
   await searchCount("2010-13", expectedAll2010, "all");
-  await searchCount("2020-5", expectedRecentMultiTerm, "all");
+  /* 2004-5 goes between: 2010-13 and 2020-5 once had the same expected count, so the list still showing the first passed
+     for the second */
   await searchCount("2004-5", expectedOneDigit, "all");
+  await searchCount("2020-5", expectedRecentMultiTerm, "all");
 
   /* the owner's report of 24 Dec 2026, on his phone. Typed as a reader types it, one key at a time: this test used to
      put the whole search in at once and count only ranges, so it saw neither the stray samples nor the wrong views */

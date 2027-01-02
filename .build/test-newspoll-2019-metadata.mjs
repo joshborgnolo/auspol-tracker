@@ -43,7 +43,7 @@ assert(changes.length > 0, "the damaged baseline admits all evidence-backed repa
 assert.deepEqual(applyNewspoll2019Metadata(stale), [], "reapplying the repairs is a no-op");
 
 const national = stale.polls.cyclePolls["2019"].filter((p) => p.firm === "Newspoll");
-assert.equal(national.length, 59);
+assert.equal(national.length, 58);
 const voteKeys = ["alp", "lnp", "grn", "onp", "oth", "tpp_lnp", "tpp_alp"];
 const originalVotes = new Map(current.polls.cyclePolls["2019"].filter((p) => p.firm === "Newspoll").map((p) => {
   const fixed = NEWSPOLL_2019_FIELDWORK_FIXES.find((f) => previousFieldworkDates(f).includes(p.date));
@@ -90,4 +90,4 @@ for (const file of ["newspoll-primary-vote.csv", "newspoll-two-party-preferred.c
   assert.equal(correctNewspollCsvDates(damaged), committed, `${file}: all four newspaper series dates reconcile exactly`);
   assert.equal(correctNewspollCsvDates(committed), committed, `${file}: committed dates are idempotent`);
 }
-console.log(`PASS: all 59 2019-cycle Newspolls have fieldwork, raw sample and publication metadata; ${NEWSPOLL_2019_FIELDWORK_FIXES.length} date and three sample corrections are sourced and idempotent`);
+console.log(`PASS: all 58 2019-cycle Newspolls have fieldwork, raw sample and publication metadata; ${NEWSPOLL_2019_FIELDWORK_FIXES.length} date and three sample corrections are sourced and idempotent`);
