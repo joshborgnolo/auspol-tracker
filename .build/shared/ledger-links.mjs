@@ -32,6 +32,7 @@ const LINK_OWNERS = [
   [/(^|\.)demosau\.com$/, "DemosAU"], [/(^|\.)freshwaterstrategy\.com$/, "Freshwater"], [/(^|\.)foxhedgehog\.com\.au$/, "Fox & Hedgehog"],
   [/(^|\.)accent-research\.com$|\.usrfiles\.com$/, "Accent"], [/(^|\.)redbridgegroup\.com\.au$/, "RedBridge"],
   [/(^|\.)spectrestrategy\.com$/, "Spectre"], [/(^|\.)resolvestrategic\.com$/, "Resolve"], [/(^|\.)secnewgate\.com\.au$/, "SEC Newgate"],
+  [/(^|\.)morningconsult\.com$/, "Morning Consult"],
   [/(^|\.)jwsresearch\.com$/, "JWS"], [/(^|\.)emrs\.com\.au$/, "EMRS"], [/(^|\.)wolfandsmith\.com$/, "Wolf & Smith"],
   [/(^|\.)nab\.com\.au$/, "NAB"], [/(^|\.)westpaciq\.com\.au$/, "Westpac–MI"], [/(^|\.)(polis|csrm)\.cass\.anu\.edu\.au$/, "ANU"],
 ];

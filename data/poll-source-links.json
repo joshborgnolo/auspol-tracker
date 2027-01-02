@@ -3763,13 +3763,20 @@
    }
   },
   {
-   "url": "https://en.wikipedia.org/wiki/Leadership_approval_opinion_polling_for_the_next_Australian_federal_election",
-   "publisher": "Wikipedia",
-   "read": "Read on the page, 25 December 2026: 57 to 33, and 54 to 35",
+   "url": "https://web.archive.org/web/20250516203026/https://pro.morningconsult.com/trackers/global-leader-approval",
+   "publisher": "Morning Consult",
+   "read": "Global Leader Approval Rating Tracker, archived 16 May 2025: Albanese 57 approve to 33 disapprove over 2–8 May",
    "polls": {
     "now|leader|Morning Consult|2025-05-08": {
      "pmNet": 24
-    },
+    }
+   }
+  },
+  {
+   "url": "https://web.archive.org/web/20250711144738/https://pro.morningconsult.com/trackers/global-leader-approval",
+   "publisher": "Morning Consult",
+   "read": "Global Leader Approval Rating Tracker, archived 11 July 2025: Albanese 54 approve to 35 disapprove over 4–10 July",
+   "polls": {
     "now|leader|Morning Consult|2025-07-10": {
      "pmNet": 19
     }
