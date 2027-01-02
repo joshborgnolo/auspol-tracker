@@ -945,6 +945,7 @@ function mapHistory(source,cycle){
       rows.push({...sourceMeta(p),k:year+'|'+p.firm+'|'+p.date+'|'+rows.length,h:p.firm,d:p.date,
         f:p.dateStart?fieldSpan(p.dateStart,p.date,p.fieldDays):(p.dateApprox==='month'?MONF[Number(p.date.slice(5,7))-1]:p.dateApprox==='final'?'Day unknown':null),
         n:p.sample??null,se:p.sampleEff??null,b:p.sampleBase||null,
+        ...(p.sampleApprox?{sampleApprox:true}:{}),
         ...(p.sampleUnreported?{sampleUnreported:true}:{}),
         p:{alp:p.alp,lnp:p.lnp,grn:p.grn,onp:p.onp,oth:p.oth,...(p.dem==null?{}:{dem:p.dem}),...(p.dlp==null?{}:{dlp:p.dlp})},
         u:p.undShown||null,

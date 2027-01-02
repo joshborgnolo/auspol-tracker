@@ -28,6 +28,8 @@ const lastMorgan1943 = D.cyclePolls["1943"].filter((p) => p.firm === "Morgan").a
 assert.equal(lastMorgan1943.date, "1943-08-20", "the true 20 Aug final, not the 14 Aug non-final wave, is the cycle's right edge");
 assert.equal(lastMorgan1943.alp, 45);
 assert.equal(D.cyclePolls["1946"].find((p) => p.sourceId === "early-gallup:1946-09-07Morgan").alp, 54);
+assert.deepEqual(["sample", "sampleApprox"].map((key) => D.cyclePolls["1946"].find((p) => p.sourceId === "early-gallup:1946-09-07Morgan")[key]), [2000, true], "nearly 2,000 is retained as an approximate penultimate sample");
+assert.equal(D.cyclePolls["1955"].find((p) => p.date === "1955-10-15").sample, 2000, "the corroborated October sample reaches the canonical row");
 assert.equal(D.cyclePolls["1949"].find((p) => p.date === "1949-11-13").alp, 46, ".row uses allocated Labor 46");
 assert.equal(D.cyclePolls["1949"].find((p) => p.date === "1949-11-13").raw.alp, 43, "raw Labor43 survives distinctly");
 assert.equal(D.cyclePolls["1949"].find((p) => p.date === "1949-11-13").und, 5);
@@ -115,7 +117,9 @@ const sidecar = ".build/newtracker/assets/cycle-source.json";
 assert.ok(existsSync(sidecar), "cycle-source.json is generated before the export test runs");
 const cycleSource = JSON.parse(readFileSync(sidecar, "utf8"));
 assert.equal(cycleSource["1940"].polls.find((p) => p.date === "1943-08-14").alp, 46, "the new term exports its penultimate wave");
+assert.deepEqual(["sample", "sampleApprox"].map((key) => cycleSource["1943"].polls.find((p) => p.date === "1946-09-07")[key]), [2000, true], "the approximate penultimate sample reaches the source payload");
 assert.equal(cycleSource["1954"].polls.find((p) => p.date === "1955-10-15").und, 10, "the raw October 1955 undecided share reaches the source payload");
+assert.equal(cycleSource["1954"].polls.find((p) => p.date === "1955-10-15").sample, 2000, "the corroborated October sample reaches the source payload");
 assert.equal(cycleSource["1966"].polls.find((p) => p.date === "1969-10-05").und, 5);
 const bad = clone(originalE);
 bad.waves[0].evidence[0].quote = "not an actual quote in the source";

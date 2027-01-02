@@ -180,6 +180,19 @@
       "htmlSha256": "c0dd44d5051079e9d76d3dd3ad9c86e120d79f3fadc12e487335719e15817296",
       "pdfSha256": "b12598c837a258447814a7313bd8efb1c50aaa13cb44df27fb30f0e9082822c0"
     },
+    "266353272": {
+      "articleId": "266353272",
+      "title": "Right Now The Swing Is 4 p.c.",
+      "publisher": "Daily News (Perth, WA : 1882 - 1955)",
+      "published": "1955-11-26",
+      "header": "Daily News (Perth, WA : 1882 - 1955), Saturday 26 November 1955, page 13",
+      "html": ".build/poll-articles/Morgan Gallup articles/APOP-Gallup-266353272.html",
+      "pdf": ".build/poll-articles/Morgan Gallup articles/APOP-Gallup-266353272.pdf",
+      "url": "https://trove.nla.gov.au/newspaper/article/266353272",
+      "articleUrl": "https://trove.nla.gov.au/newspaper/article/266353272",
+      "htmlSha256": "e2b5cea783e9253578be0faf5c5b5ede61d6b9460ca89ac27aa0add9d3012266",
+      "pdfSha256": "959b5cc6e87ee60521c8516ea6d3b1f6958d61805c270c3f0229a274375a2839"
+    },
     "266353697": {
       "articleId": "266353697",
       "title": "Gallup Pool tips a Govt. win",
@@ -333,6 +346,12 @@
       "lnp": 43,
       "dlp": null,
       "oth": 3,
+      "sample": 2000,
+      "sampleApprox": true,
+      "sampleEvidence": {
+        "quote": "I In its second last pre-election surI vey - another will be made next I weekend - the Gallup Poll asked nearly 2,000 men and women:",
+        "token": "2,000"
+      },
       "basis": "Penultimate survey, explicitly dated 7 September in the retrospective table. A small but unquantified share refused to answer; undecided is unknown, not zero.",
       "source": "26357517",
       "evidence": [
@@ -478,6 +497,11 @@
       "lnp": 53,
       "dlp": null,
       "oth": 1,
+      "sample": 2000,
+      "sampleEvidence": {
+        "source": "266353272",
+        "quote": "confirming Australia- 2 wide Gallup Polls, each . 2 of 2000 interviews, made 2 in August and October."
+      },
       "raw": {
         "alp": 41,
         "lnp": 48,
@@ -526,6 +550,9 @@
       "dlp": null,
       "oth": 5,
       "sample": 2160,
+      "sampleEvidence": {
+        "quote": "When asked how the'' - would vote for the House o Representatives, a cross-sec tion of 2160 electors answer ed:"
+      },
       "printed": {
         "alp": 45,
         "lnp": 50,

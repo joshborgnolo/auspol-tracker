@@ -129,6 +129,29 @@ const waves = [
   ], note: "The figures are printed on the graph in Gallup's report of 9 November 1955: August, Coalition 52%, Labor 47%. The 1 for others is what is left. A later report gives the interviews as 2,000." }),
 ];
 
+/* A retrospective article's count belongs only to the survey its quotation identifies. */
+const SAMPLES = {
+  "1946-06-15Morgan": { sample: 2000, sampleApprox: true, sampleEvidence: { quote: "A cross-section of nearly 2000 men and women gave their pre sent voting intentions as:" } },
+  "1946-07-15Morgan": { sample: 2000, sampleEvidence: { quote: "Two thousand typical men and women voters were interviewed", token: "Two thousand" } },
+  "1946-09-21Morgan": { sample: 2000, sampleApprox: true, sampleEvidence: { quote: "Nearly 2000 people were interviewed, and all except 84 of them answered:" } },
+  "1948-05-15Morgan": { sample: 2000, sampleEvidence: { quote: "As usual in Gallup Polls, 2000 were interviewed in nearly 200 districts throughout all six States." } },
+  "1949-03-15Morgan": { sample: 1700, sampleEvidence: { quote: "In all six States a total of 1700 people were Interviewed." } },
+  "1949-07-15Morgan": { sample: 1800, sampleEvidence: { quote: "The answers of the 1800 interviewed throughout Australia were" } },
+  "1949-12-04Morgan": { sample: 1900, sampleEvidence: { quote: "Last weekend the Austra- lian Gallup Poll interviewed 1900 people throughout all six States" } },
+  "1950-02-15Morgan": { sample: 1600, sampleEvidence: { quote: "All sections of the community were correctly represented in the 1600 pebple interviewed" } },
+  "1950-11-15Morgan": { sample: 1550, sampleEvidence: { quote: "In the last three weeks 1550 were Interviewed." } },
+  "1951-04-22Morgan": { sample: 1700, sampleEvidence: { quote: "Last week-end the Australian Gallup Poll interviewed 1,700 people throughout all six States", token: "1,700" } },
+  "1951-08-15Morgan": { sample: 1600, sampleEvidence: { quote: "The Gallup Poll asked 1600 people:" } },
+  "1952-05-15Morgan": { sample: 1800, sampleEvidence: { quote: "This is revealed by a Gallup Poll based on interviews with 1800 people throughout Au.tr. lia." } },
+  "1952-10-15Morgan": { sample: 1700, sampleEvidence: { quote: "This is how the 1700 people Interviewed said they would vote." } },
+  "1953-02-15Morgan": { sample: 1600, sampleEvidence: { quote: "The Gallup Poll's Australia-wide sample of 1600 interviews is" } },
+  "1953-06-15Morgan": { sample: 1700, sampleEvidence: { quote: "That is the finding of the latest Gallup Poll, in which 1,700 people were asked:", token: "1,700" } },
+  "1954-05-01Morgan": { sample: 2000, sampleEvidence: { quote: "Two thousand elector throughout Australia were interviewed in this Gallup Poll early in May", token: "Two thousand" } },
+  "1954-05-23Morgan": { sample: 2000, sampleApprox: true, sampleEvidence: { quote: "In an Australian- wide poll ?last weekend, nearly 2000 people were, ' intei viewed ' in tne 114 seats being contested." } },
+  "1955-08-15Morgan": { sample: 2000, sampleEvidence: { source: "266353272", quote: "confirming Australia- 2 wide Gallup Polls, each . 2 of 2000 interviews, made 2 in August and October." } },
+};
+for (const w of waves) Object.assign(w, SAMPLES[w.id]);
+
 function sourceRecord(id) {
   const doc = articles.get(id);
   if (!doc) throw new Error(`Gallup source ${id}: missing from Trove article index`);
@@ -166,6 +189,8 @@ export function earlyGallupTableSource(cycle, firm, date) {
   const s = GALLUP_EVIDENCE.sources[w.source];
   return {
     published: s.published,
+    ...(w.sample == null ? {} : { sample: w.sample }),
+    ...(w.sampleApprox ? { sampleApprox: true } : {}),
     sourceNote: [w.note, `Evidence: ${s.title}, ${s.publisher}, ${s.published}.`].filter(Boolean).join(" "),
     sources: [
       { url: s.articleUrl, label: s.title, publisher: s.publisher },

@@ -12,7 +12,7 @@ import { writeAtomic } from "../atomic-write.mjs";
 const ROUND = (v) => Math.round((v + Number.EPSILON) * 10) / 10;
 const ERA = { 1943: "1940", 1946: "1943", 1949: "1946", 1951: "1949", 1954: "1951", 1955: "1954", 1969: "1966" };
 const SORT = (a, b) => a.date.localeCompare(b.date) || (a.firm === "Election" ? 1 : b.firm === "Election" ? -1 : a.firm.localeCompare(b.firm));
-const MATCH_FIELDS = ["date", "firm", "alp", "lnp", "dlp", "oth", "sample", "dateApprox", "tppEra", "url", "sourceId", "sourceNote", "raw", "und", "undBasis"];
+const MATCH_FIELDS = ["date", "firm", "alp", "lnp", "dlp", "oth", "sample", "sampleApprox", "dateApprox", "tppEra", "url", "sourceId", "sourceNote", "raw", "und", "undBasis"];
 
 const NOTE_EDITS = {
   "1943|Morgan": "The 1940 baseline and Mackerras-estimated 2PP endpoints are saved with the other evidence under .build/poll-articles/ (Psephos_1940_reps1.txt and Mackerras_Julia2010_ch26.pdf), with the +4.08 next-election miss kept explicit; it is never counted as an era backtest match.",
@@ -36,6 +36,7 @@ function pollFor(w, sources) {
     alp: w.alp, lnp: w.lnp,
     grn: null, onp: null, dem: null, dlp: w.dlp ?? null, oth: w.oth,
     ...(w.sample == null ? {} : { sample: w.sample }),
+    ...(w.sampleApprox ? { sampleApprox: true } : {}),
     ...(w.raw?.und == null ? {} : { und: w.raw.und, undBasis: "raw" }),
     tppEra: era, tpp_alp: ROUND(alp2pp), tpp_lnp: ROUND(100 - alp2pp),
     url: sources[w.source].url, sourceId: `early-gallup:${w.id}`,

@@ -3,46 +3,95 @@
   "moved": [],
   "corrected": [
     {
-      "id": "1947-11Morgan",
+      "id": "1946-09-07Morgan",
       "before": {
-        "date": "1947-11-15",
         "firm": "Morgan",
-        "lnp": 50,
-        "alp": 46,
+        "date": "1946-09-07",
+        "alp": 54,
+        "lnp": 43,
         "grn": null,
         "onp": null,
         "dem": null,
         "dlp": null,
-        "oth": 4,
-        "tpp_lnp": 51.4,
-        "tpp_alp": 48.6,
-        "tppEra": "1946",
-        "dateApprox": "month"
+        "oth": 3,
+        "tppEra": "1943",
+        "tpp_alp": 55.3,
+        "tpp_lnp": 44.7,
+        "url": "https://trove.nla.gov.au/newspaper/article/26357517",
+        "sourceId": "early-gallup:1946-09-07Morgan",
+        "sourceNote": "Penultimate survey, explicitly dated 7 September in the retrospective table. A small but unquantified share refused to answer; undecided is unknown, not zero."
       },
       "after": {
         "firm": "Morgan",
-        "date": "1947-11-15",
-        "dateApprox": "month",
-        "alp": 46,
-        "lnp": 50,
+        "date": "1946-09-07",
+        "alp": 54,
+        "lnp": 43,
         "grn": null,
         "onp": null,
         "dem": null,
         "dlp": null,
-        "oth": 4,
-        "und": 8,
+        "oth": 3,
+        "sample": 2000,
+        "sampleApprox": true,
+        "tppEra": "1943",
+        "tpp_alp": 55.3,
+        "tpp_lnp": 44.7,
+        "url": "https://trove.nla.gov.au/newspaper/article/26357517",
+        "sourceId": "early-gallup:1946-09-07Morgan",
+        "sourceNote": "Penultimate survey, explicitly dated 7 September in the retrospective table. A small but unquantified share refused to answer; undecided is unknown, not zero."
+      }
+    },
+    {
+      "id": "1955-10-15Morgan",
+      "before": {
+        "firm": "Morgan",
+        "date": "1955-10-15",
+        "alp": 46,
+        "lnp": 53,
+        "grn": null,
+        "onp": null,
+        "dem": null,
+        "dlp": null,
+        "oth": 1,
+        "und": 10,
         "undBasis": "raw",
-        "tppEra": "1946",
-        "tpp_alp": 48.6,
-        "tpp_lnp": 51.4,
-        "url": "https://trove.nla.gov.au/newspaper/article/103713636",
-        "sourceId": "early-gallup:1947-11Morgan",
-        "sourceNote": "The canonical series retains the pollster's later adjusted November 1947 estimate: Labor 46, Liberal-Country 50, Independents 4. The January 1948 retrospective explicitly says July and November were adjusted to comply with latest statistics. The contemporaneous 10 November source instead prints raw 44/45/3 with eight uncertain and an original recall allocation of 49/48/3; those bases are separately retained, not added as another aggregate wave. The later Mercury table keeps November and December as distinct observations. Month approximation only: the contemporaneous source says the survey covered the last fortnight, without exact fieldwork dates or a sample size.",
+        "tppEra": "1954",
+        "tpp_alp": 46.2,
+        "tpp_lnp": 53.8,
+        "url": "https://trove.nla.gov.au/newspaper/article/266353697",
+        "sourceId": "early-gallup:1955-10-15Morgan",
+        "sourceNote": "A new survey whose interviewers began 15 October, before the election announcement—not a February duplicate. DLP is null because ALP and Anti-Communist Labour were combined.",
         "raw": {
-          "alp": 44,
-          "lnp": 45,
+          "alp": 41,
+          "lnp": 48,
           "dlp": null,
-          "oth": 3
+          "oth": 1
+        }
+      },
+      "after": {
+        "firm": "Morgan",
+        "date": "1955-10-15",
+        "alp": 46,
+        "lnp": 53,
+        "grn": null,
+        "onp": null,
+        "dem": null,
+        "dlp": null,
+        "oth": 1,
+        "sample": 2000,
+        "und": 10,
+        "undBasis": "raw",
+        "tppEra": "1954",
+        "tpp_alp": 46.2,
+        "tpp_lnp": 53.8,
+        "url": "https://trove.nla.gov.au/newspaper/article/266353697",
+        "sourceId": "early-gallup:1955-10-15Morgan",
+        "sourceNote": "A new survey whose interviewers began 15 October, before the election announcement—not a February duplicate. DLP is null because ALP and Anti-Communist Labour were combined.",
+        "raw": {
+          "alp": 41,
+          "lnp": 48,
+          "dlp": null,
+          "oth": 1
         }
       }
     }
@@ -52,15 +101,12 @@
     "1943-06Morgan",
     "1943-08-14Morgan",
     "1943-08-20Morgan",
-    "1946-09-07Morgan",
     "1949-11-13Morgan",
     "1951-03-15Morgan",
     "1953-10-15Morgan",
-    "1954-01-15Morgan",
-    "1955-02-15Morgan",
-    "1955-10-15Morgan",
     "1955-12-09Morgan",
-    "1969-10-05Morgan"
+    "1969-10-05Morgan",
+    "1947-11Morgan"
   ],
   "notes": [],
   "hashes": {
@@ -86,6 +132,8 @@
     "230739836.pdf": "ceb7c276b0c925af8b61afafe7c49f274012b942821bf491200b4a1556b96cc9",
     "266300910.html": "c0dd44d5051079e9d76d3dd3ad9c86e120d79f3fadc12e487335719e15817296",
     "266300910.pdf": "b12598c837a258447814a7313bd8efb1c50aaa13cb44df27fb30f0e9082822c0",
+    "266353272.html": "e2b5cea783e9253578be0faf5c5b5ede61d6b9460ca89ac27aa0add9d3012266",
+    "266353272.pdf": "959b5cc6e87ee60521c8516ea6d3b1f6958d61805c270c3f0229a274375a2839",
     "266353697.html": "b227e10f9f5543dabf6e5e982f46cf4477973b878ebc796ee24f93907c194f95",
     "266353697.pdf": "13543b7d6b21943884845e8196f8e77272d37eb7df406969d34fa80ec03cdcd8",
     "266354012.html": "270ce3451294f13c65081e27adead32d33a908489890cce543e0c96b0fe14adf",
@@ -98,11 +146,19 @@
   "exclusions": [
     {
       "id": "1947-10-15",
-      "reason": "Contemporaneous October/November allocation and later retrospective month labels conflict. No additional October row is inserted or existing mirror row silently rekeyed."
+      "reason": "One survey, not two (settled 24 December 2026). The report of 10 November 1947 covers a survey \"taken in the last fortnight\", the first since July; the January 1948 report calls its own the third in six months, after July and November. The mirror's October row (49/48/3) was that November survey under its first allocation, so it was removed; November keeps Gallup's adjusted 46/50/4."
     },
     {
       "id": "1948-01-15",
       "reason": "Later retrospective places the identical allocated result in December 1947, with a separately described first-week-of-February survey. Not a corroborated January wave."
+    },
+    {
+      "id": "1954-01-15",
+      "reason": "Not a separate survey (settled 24 December 2026). The Mercury, Advertiser and Daily News printings of the March 1954 report end their table \"Jan. 47 52 1\"; the Herald's printing of the same report (Trove 245132663, 6 March 1954) labels that line \"Feb.\", and the April 1954 table goes from December to February. It is the February survey."
+    },
+    {
+      "id": "1955-02-15-as-46/53/1",
+      "reason": "The report published 15 February 1955 (46/53/1) is the December 1954 survey: its table ends \"Dec. 53 46 1\", and a Sydney weekly carried the finding on 21 January. February 1955 was 44/56, printed in May, June, August and November 1955, and is filed from those."
     },
     {
       "id": "1953-04/05",
@@ -131,7 +187,7 @@
     {
       "id": "1947-11-conflict-230560271",
       "source": "230560271",
-      "reason": "Contemporaneous nationwide all-State report, published 10 November 1947, gives an allocated 49/48/3 and separately raw 44/45/3 with eight uncertain. The existing month-approximate mirror row for 1947-11-15 is 46/50/4. Same-month identity and the allocation bases have not been proved, so no existing canonical value has been overwritten and no second aggregate wave has been inserted. Raw and allocated source readings remain separately represented in data/trove-primary-vote.csv. Further corroboration or chronology must resolve the identity conflict before a canonical change.",
+      "reason": "Contemporaneous nationwide all-State report, published 10 November 1947, gives an allocated 49/48/3 and separately raw 44/45/3 with eight uncertain. The existing month-approximate mirror row for 1947-11-15 is 46/50/4. Same-month identity and the allocation bases have not been proved, so no existing canonical value has been overwritten and no second aggregate wave has been inserted. Raw and allocated source readings remain separately represented in data/trove-primary-vote.csv. Further corroboration or chronology must resolve the identity conflict before a canonical change. Settled 24 December 2026: the same survey; see 1947-10-15.",
       "candidate": {
         "id": "1947-11Morgan",
         "cycle": "1949",
@@ -322,6 +378,19 @@
       "articleUrl": "https://trove.nla.gov.au/newspaper/article/266300910",
       "htmlSha256": "c0dd44d5051079e9d76d3dd3ad9c86e120d79f3fadc12e487335719e15817296",
       "pdfSha256": "b12598c837a258447814a7313bd8efb1c50aaa13cb44df27fb30f0e9082822c0"
+    },
+    "266353272": {
+      "articleId": "266353272",
+      "title": "Right Now The Swing Is 4 p.c.",
+      "publisher": "Daily News (Perth, WA : 1882 - 1955)",
+      "published": "1955-11-26",
+      "header": "Daily News (Perth, WA : 1882 - 1955), Saturday 26 November 1955, page 13",
+      "html": ".build/poll-articles/Morgan Gallup articles/APOP-Gallup-266353272.html",
+      "pdf": ".build/poll-articles/Morgan Gallup articles/APOP-Gallup-266353272.pdf",
+      "url": "https://trove.nla.gov.au/newspaper/article/266353272",
+      "articleUrl": "https://trove.nla.gov.au/newspaper/article/266353272",
+      "htmlSha256": "e2b5cea783e9253578be0faf5c5b5ede61d6b9460ca89ac27aa0add9d3012266",
+      "pdfSha256": "959b5cc6e87ee60521c8516ea6d3b1f6958d61805c270c3f0229a274375a2839"
     },
     "266353697": {
       "articleId": "266353697",

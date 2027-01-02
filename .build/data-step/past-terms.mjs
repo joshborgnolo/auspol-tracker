@@ -141,7 +141,8 @@ const cycFinalMeta = (p, c) => {
   if (!ends.length || ends.some((end) => end !== p.date)) return {};
   return {
     ...(!p.dateStart && l.fieldStart ? { dateStart: l.fieldStart } : {}),
-    ...(p.sample == null && n.n != null ? { sample: n.n } : {}),
+    ...(p.sample == null && (n.n ?? l.n) != null ? { sample: n.n ?? l.n } : {}),
+    ...(p.sample == null && n.n == null && l.nApprox ? { sampleApprox: true } : {}),
     ...(p.sampleEff == null && m.sampleEff != null ? { sampleEff: m.sampleEff } : {}),
     ...(p.sampleBase == null && b.code ? { sampleBase: b.code } : {}),
     ...(p.firm === "Ipsos" && p.und == null && l.und != null ? { und: l.und } : {}),
@@ -521,7 +522,9 @@ for (const c of CYC_META) {
       ...(sources.length ? { sources } : {}),
       ...(p.dateStart ? { dateStart: p.dateStart } : {}),
       ...(p.fieldDays ? { fieldDays: p.fieldDays } : {}),
-      ...(p.sample != null ? { sample: p.sample } : {}), ...(p.sampleEff != null ? { sampleEff: p.sampleEff } : {}),
+      ...(p.sample != null ? { sample: p.sample } : earlyGallup?.sample != null ? { sample: earlyGallup.sample } : {}),
+      ...(p.sampleApprox || (p.sample == null && earlyGallup?.sampleApprox) ? { sampleApprox: true } : {}),
+      ...(p.sampleEff != null ? { sampleEff: p.sampleEff } : {}),
       ...(p.sampleUnreported ? { sampleUnreported: true } : {}),
       ...(p.sampleBase ? { sampleBase: p.sampleBase } : {}), ...(p.published ? { published: p.published } : earlyGallup?.published ? { published: earlyGallup.published } : {}),
       ...cycHistoryMeta(p), ...cycWaveFacts(p, c), ...finalMeta, ...cycSampleEvidence(p, c),

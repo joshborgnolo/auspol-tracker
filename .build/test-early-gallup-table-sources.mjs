@@ -10,6 +10,22 @@ assert.equal(verified.sources, Object.keys(GALLUP_EVIDENCE.sources).length);
 assert.equal(new Set(GALLUP_EVIDENCE.waves.map((w) => w.id)).size, 47);
 for (const w of GALLUP_EVIDENCE.waves) assert(!/conflict/.test(w.relation), `${w.id}: no row is left with an unsettled conflict`);
 assert.equal(GALLUP_DOWNLOAD_IDS.length, 49);
+assert.deepEqual(GALLUP_EVIDENCE.waves.filter((w) => w.sample != null).map((w) => [w.id, w.sample, !!w.sampleApprox]), [
+  ["1946-06-15Morgan", 2000, true], ["1946-07-15Morgan", 2000, false], ["1946-09-21Morgan", 2000, true],
+  ["1948-05-15Morgan", 2000, false], ["1949-03-15Morgan", 1700, false], ["1949-07-15Morgan", 1800, false],
+  ["1949-12-04Morgan", 1900, false], ["1950-02-15Morgan", 1600, false], ["1950-11-15Morgan", 1550, false],
+  ["1951-04-22Morgan", 1700, false], ["1951-08-15Morgan", 1600, false], ["1952-05-15Morgan", 1800, false],
+  ["1952-10-15Morgan", 1700, false], ["1953-02-15Morgan", 1600, false], ["1953-06-15Morgan", 1700, false],
+  ["1954-05-01Morgan", 2000, false], ["1954-05-23Morgan", 2000, true], ["1955-08-15Morgan", 2000, false],
+], "only directly quoted, correctly qualified samples join their own waves");
+for (const w of GALLUP_EVIDENCE.waves) {
+  const enriched = earlyGallupTableSource(w.cycle, w.firm, w.date);
+  assert.equal(enriched.sample, w.sample, `${w.id}: verified sample reaches the cycle join`);
+  assert.equal(!!enriched.sampleApprox, !!w.sampleApprox, `${w.id}: approximate wording is preserved`);
+}
+const badSample = structuredClone(GALLUP_EVIDENCE);
+badSample.waves.find((w) => w.sample != null).sampleEvidence.quote = "a sample quotation which is not in the saved article";
+assert.throws(() => verifyEarlyGallupEvidence(badSample), /verbatim sample quotation/, "a sample cannot pass without its verbatim quotation");
 
 const polls = JSON.parse(fs.readFileSync("data/polls.json", "utf8"));
 for (const w of GALLUP_EVIDENCE.waves) {
@@ -54,4 +70,7 @@ for (const row of gallupRows) {
   assert((row.links || []).some((l) => /^https:\/\/trove\.nla\.gov\.au\/newspaper\/article\/\d+$/.test(l.href)), `${row.k}: original Trove article link`);
   assert(!(row.links || []).some((l) => /auspoltracker\.com\/(?:data|downloads)\//.test(l.href)), `${row.k}: no link to a scan the site doesn't publish`);
 }
+assert.deepEqual(Array.from(gallupRows.filter((r) => r.h === "Morgan" && r.d === "1946-09-21"), (r) => [r.n, !!r.sampleApprox]), [[2000, true]], "the final's nearly-2,000 statement survives as an approximate sample");
+assert.deepEqual(Array.from(gallupRows.filter((r) => r.h === "Morgan" && r.d === "1949-12-04"), (r) => [r.n, !!r.sampleApprox]), [[1900, false]], "the Sun's exact 1,900 sample reaches the table model");
+assert.deepEqual(Array.from(gallupRows.filter((r) => r.h === "Morgan" && r.d === "1954-05-23"), (r) => [r.n, !!r.sampleApprox]), [[2000, true]], "another approximate sample keeps its qualifier");
 console.log("PASS: all 62 Gallup rows, 1943–55, link to their original Trove articles; 47 evidence enrichments verified");

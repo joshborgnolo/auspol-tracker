@@ -99,7 +99,15 @@ export function verifyEarlyGallupEvidence(E, { digest = false, evidencePrefix = 
       }
     }
     if (w.sample != null) {
-      assert(sourceText.get(w.source).includes(String(w.sample)), `${w.id}: sample ${w.sample} is in the primary source`);
+      assert(Number.isInteger(w.sample) && w.sample > 0, `${w.id}: positive whole-number sample`);
+      assert(w.sampleApprox == null || w.sampleApprox === true, `${w.id}: sample approximation is an explicit flag`);
+      const proof = w.sampleEvidence;
+      assert(proof?.quote?.length >= 25, `${w.id}: sample has its own quotation`);
+      const text = sourceText.get(proof.source || w.source);
+      assert(text, `${w.id}: sample quotation's source exists`);
+      assert(text.includes(normaliseEvidence(proof.quote)), `${w.id}: verbatim sample quotation`);
+      assert(hasToken(normaliseEvidence(proof.quote), proof.token ?? w.sample), `${w.id}: sample ${w.sample} is in its quotation`);
+      if (w.sampleApprox) assert(/nearly|about|approximately/i.test(proof.quote), `${w.id}: approximate sample keeps the source's qualifier`);
     }
     if (w.id === "1969-10-05Morgan") {
       assert(otherPartsProven, `${w.id}: derived Other needs its explicitly printed components`);
