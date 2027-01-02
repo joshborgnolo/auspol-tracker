@@ -6,7 +6,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { execFileSync, spawnSync } from "node:child_process";
-import { SHIPS, addPublicArticles, brokenLinks, listFiles, plan, pointAtScans } from "./stage-site.mjs";
+import { SHIPS, SCANS_INVENTORY, addPublicArticles, brokenLinks, listFiles, plan, pointAtScans } from "./stage-site.mjs";
 import { articleFiles, blobId, parseList, publicArticles, SCAN, SCANS } from "./poll-articles.mjs";
 
 const ROOT = path.resolve(import.meta.dirname, ".."), CLI = path.join(import.meta.dirname, "stage-site.mjs");
@@ -76,7 +76,7 @@ const app = fs.readFileSync(path.join(ROOT, "map/map.js"), "utf8");
 assert.ok(/if \(\w+\.handbook\) \w+\.geoHi = \w+\.geo;/.test(app), "map.js draws a Handbook frame's lo outline at every zoom, so its hi file is never fetched");
 const flow = fs.readFileSync(path.join(ROOT, ".github/workflows/pages-deploy.yml"), "utf8");
 assert.ok(flow.indexOf("rsync -a") < flow.indexOf("stage-site.mjs pagesite") && flow.indexOf("stage-site.mjs pagesite") < flow.search(/test "\$mb" -lt \d+/), "pages-deploy prunes the stage before it weighs it");
-assert.ok(flow.includes(`${SCANS}files.txt`), "the deploy reads the scans site's own list");
+assert.ok(flow.includes(`${SCANS_INVENTORY}files.txt`), "the deploy reads the scans site's own list");
 assert.ok(fs.readFileSync(path.join(ROOT, "404.html"), "utf8").includes(`location.replace('${SCANS}'+location.pathname.slice(15)`), "an old link to a scan follows it");
 assert.ok(flow.includes("--exclude=/.build"), "nothing under .build ships");
 console.log("PASS: stage-site – saved scans, unlinked receipts and duplicate outlines stay out of the deploy, linked files stay in, a cut link fails it");

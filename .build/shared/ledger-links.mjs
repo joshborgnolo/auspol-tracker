@@ -94,9 +94,9 @@ const capturedPage = (href) => {
   const m = /^https?:\/\/web\.archive\.org\/web\/\d+[a-z_]*\/(.+)$/.exec(String(href).trim());
   return m ? (/^https?:/.test(m[1]) ? m[1] : "http://" + m[1]) : null;
 };
-/* our copies of newspaper pages are served from a site of their own. The repo writes their address as
-   auspoltracker.com/poll-articles/<file name>, and the deploy swaps in this one (stage-site.mjs) */
-export const SCANS = "https://joshborgnolo.github.io/auspol-tracker-articles/";
+/* our copies of newspaper pages are served from a site of their own, on the site's own domain. The repo writes their
+   address as auspoltracker.com/poll-articles/<file name>, and the deploy swaps in this one (stage-site.mjs) */
+export const SCANS = "https://articles.auspoltracker.com/";
 const ourCopy = (href) => href.startsWith(SCANS) ? "https://auspoltracker.com/poll-articles/" + href.slice(SCANS.length) : href;
 /* one page, one key: the same article under http and https, with and without www, or as two NewsBank searches;
    a Roy Morgan finding and its print version */

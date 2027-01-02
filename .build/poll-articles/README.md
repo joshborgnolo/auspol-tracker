@@ -12,7 +12,8 @@ Newspapers.com. Not published: a second copy of the same article, and files we m
 - `addresses.json` gives each scan the address of the same article elsewhere: Trove, Google News, Newspapers.com, or
   NewsBank. That address is what a poll links to. `null` means we don't know of one.
 - `public.txt` names the published files, with the reason. Those, and only those, are served from their own site,
-  `https://joshborgnolo.github.io/auspol-tracker-articles/<file name>` (the repo `joshborgnolo/auspol-tracker-articles`).
+  `https://articles.auspoltracker.com/<file name>` (the repo `joshborgnolo/auspol-tracker-articles`, with that custom
+  domain configured in GitHub Pages and a Squarespace `articles` CNAME pointing to `joshborgnolo.github.io`).
   In this repo, write the address as `https://auspoltracker.com/poll-articles/<file name>`: the deploy swaps in the other
   one, and the 404 page forwards old links. If the site gains readers, the owner may ask for those links to
   come off the polls, leaving the address only.

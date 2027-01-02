@@ -35,6 +35,7 @@ import { dirname, join } from "node:path";
 import { execFile, execFileSync } from "node:child_process";
 import { promisify } from "node:util";
 import { fileURLToPath } from "node:url";
+import { SCANS } from "./shared/ledger-links.mjs";
 import { pointAtScans } from "./stage-site.mjs";
 
 const execFileP = promisify(execFile);
@@ -185,7 +186,8 @@ const close = (server, ...dirs) => server.close(() => dirs.forEach((d) => rmSync
   writeFileSync(join(stage, "page.html"), page);
   const links = pointAtScans(stage, new Set(["Polls_Age_1977-10-08_page-1.pdf"])), served = readFileSync(join(stage, "page.html"), "utf8");
   ok("article links: the deploy's own step changed both", links === 2 && !served.includes("poll-articles"), served);
-  for (const [name, live, code] of [["pointed at the articles' site", served, 0], ["another article", served.replace("page-1.pdf\"", "page-2.pdf\""), 2], ["other text", served.replace(">scan<", ">scam<"), 2]]) {
+  const escapedOnly = served.replace(`href="${SCANS}Polls_Age_1977-10-08_page-1.pdf"`, `href="${ours}"`);
+  for (const [name, live, code] of [["pointed at the articles' site", served, 0], ["escaped URLs only", escapedOnly, 0], ["another article", served.replace("page-1.pdf\"", "page-2.pdf\""), 2], ["other text", served.replace(">scan<", ">scam<"), 2]]) {
     const { server, url } = await serve(wholeSite({ "archives/house/index.html": Buffer.from(live) }));
     const root = rootWith({ "archives/house/index.html": page });
     const r = await run(url, root, { SITE_CHECK_GRACE_MS: "1800" });

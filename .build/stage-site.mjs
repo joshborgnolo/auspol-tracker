@@ -33,6 +33,8 @@ import { fileURLToPath } from "node:url";
 import { ARTICLES, PUBLIC_DIR, SCAN, SCANS, WEB_COPIES, blobId, parseList, parsePublic } from "./poll-articles.mjs";
 
 export const EVIDENCE = /^data\/historical-polls\/.+$/;
+/* the article host's GitHub Pages address supplies its deploy inventory independently of the custom-domain DNS */
+export const SCANS_INVENTORY = "https://joshborgnolo.github.io/auspol-tracker-articles/";
 /* the only places a PDF or picture ships from */
 export const SHIPS = /^(?:assets|data\/acnielsen|poll-articles)\/[^/]+$/;
 const TEXT = /\.(?:html|js|mjs|css|json|jsonl|csv|tsv|txt|md|xml)$/i;

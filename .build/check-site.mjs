@@ -156,7 +156,7 @@ function firstDiff(a, b) {
 
 /* a page with its article links as the repo writes them, plain or with a script's escaped slashes */
 const OURS = "https://auspoltracker.com/poll-articles/", escaped = (s) => s.replaceAll("/", "\\/");
-const asWritten = (buf) => buf.includes("auspol-tracker-articles")
+const asWritten = (buf) => buf.includes(SCANS) || buf.includes(escaped(SCANS))
   ? Buffer.from(buf.toString("latin1").replaceAll(SCANS, OURS).replaceAll(escaped(SCANS), escaped(OURS)), "latin1") : buf;
 const samePage = (live, local) => live.equals(local) || asWritten(live).equals(asWritten(local));
 
