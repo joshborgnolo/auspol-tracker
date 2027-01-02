@@ -314,10 +314,10 @@ export const whoAt = (iso) => ({ alb: holderOf("alb", iso), opp: holderOf("opp",
 // sample-weighted, house-effect-adjusted monthly mean of a row set - the
 // plain-value twin of monthWithSe, so one construction carries both and no
 // series can drift onto its own weighting rule again
-export function monthlyAdj(rows, he) {
+export function monthlyAdj(rows, he, withSe = false) {
   return MONTHS.map((ym) => {
     const r = monthWithSe(rows, he, ym);
-    return r && { ym, x: mx(ym), v: r.v, k: r.n };
+    return r && { ym, x: mx(ym), v: r.v, k: r.n, ...(withSe ? { se: r.se } : {}) };
   }).filter(Boolean);
 }
 // trailing recency-weighted nowcast (same window/half-life as the headline 2PP)
@@ -843,10 +843,7 @@ function altSeries(field) {
      the only branch that gets a trend line at all: a series too thin to
      debias is too thin to say how well it is known. */
   const monthly = adjusted
-    ? monthlyAdj(rows, he).map((d) => {
-        const r = monthWithSe(rows, he, d.ym);
-        return { ym: d.ym, x: d.x, a: r1(d.v), b: r1(100 - d.v), ci95: r1(1.96 * r.se), k: r.n };
-      })
+    ? monthlyAdj(rows, he, true).map((d) => ({ ym: d.ym, x: d.x, a: r1(d.v), b: r1(100 - d.v), ci95: r1(1.96 * d.se), k: d.k }))
     : MONTHS.map((ym) => {
         const rs = rows.filter((r) => r.ym === ym);
         if (!rs.length) return null;

@@ -51,6 +51,7 @@ newtracker/test-primary-order.mjs
 newtracker/test-acc-basis.mjs
 newtracker/deff-backtest.mjs
 test-disagreement-sampling.mjs
+test-alt-series.mjs
 test-essential-oneoffs-adjudicate.mjs
 test-adjudicate.mjs
 newtracker/test-allpolls-und.mjs
