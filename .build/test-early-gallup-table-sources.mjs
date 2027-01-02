@@ -26,6 +26,15 @@ for (const w of GALLUP_EVIDENCE.waves) {
 const badSample = structuredClone(GALLUP_EVIDENCE);
 badSample.waves.find((w) => w.sample != null).sampleEvidence.quote = "a sample quotation which is not in the saved article";
 assert.throws(() => verifyEarlyGallupEvidence(badSample), /verbatim sample quotation/, "a sample cannot pass without its verbatim quotation");
+assert.deepEqual(GALLUP_EVIDENCE.waves.filter((w) => w.dateStart).map((w) => [w.dateStart, w.date]), [
+  ["1946-09-21", "1946-09-21"], ["1949-12-02", "1949-12-04"], ["1951-04-21", "1951-04-22"], ["1954-05-22", "1954-05-23"],
+], "derived fieldwork includes both ordinary and source-named weekend spans");
+for (const w of GALLUP_EVIDENCE.waves) assert.equal(earlyGallupTableSource(w.cycle, w.firm, w.date).dateStart, w.dateStart, `${w.id}: verified fieldwork start reaches the cycle join`);
+const badFieldwork = structuredClone(GALLUP_EVIDENCE);
+badFieldwork.waves.find((w) => w.id === "1951-04-22Morgan").dateStart = "1951-04-20";
+assert.throws(() => verifyEarlyGallupEvidence(badFieldwork), /preceding Saturday/, "a wrong ordinary weekend start cannot pass");
+badFieldwork.waves.find((w) => w.id === "1951-04-22Morgan").fieldworkEvidence.quote = "last weekend, but with wording that is not in the retained article";
+assert.throws(() => verifyEarlyGallupEvidence(badFieldwork), /verbatim fieldwork quotation/, "an unquoted relative weekend cannot pass");
 
 const polls = JSON.parse(fs.readFileSync("data/polls.json", "utf8"));
 for (const w of GALLUP_EVIDENCE.waves) {

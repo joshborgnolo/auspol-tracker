@@ -42,6 +42,34 @@ function hasToken(text, token) {
   return text.includes(token);
 }
 function sha256(file) { return createHash("sha256").update(readFileSync(file)).digest("hex"); }
+const DAY_MS = 86400000;
+function verifyFieldwork(w, sources, sourceText) {
+  if (w.dateStart == null) return;
+  assert(/^\d{4}-\d{2}-\d{2}$/.test(w.dateStart), `${w.id}: fieldwork starts on a real ISO day`);
+  const proof = w.fieldworkEvidence;
+  assert(proof?.quote?.length >= 25, `${w.id}: fieldwork has its own quotation`);
+  const id = proof.source || w.source, text = sourceText.get(id);
+  assert(text, `${w.id}: fieldwork quotation's source exists`);
+  assert(text.includes(normaliseEvidence(proof.quote)), `${w.id}: verbatim fieldwork quotation`);
+  const weekend = { "last-weekend": 1, "weekend-before-last": 2 }[proof.relative];
+  assert(weekend, `${w.id}: only an explicitly relative weekend can derive fieldwork`);
+  const pub = sources[id].published;
+  assert(/^\d{4}-\d{2}-\d{2}$/.test(pub || ""), `${w.id}: publication day for the relative weekend`);
+  const pubMs = Date.parse(`${pub}T00:00:00Z`), weekday = new Date(pubMs).getUTCDay();
+  const ago = (weekday === 0 ? 7 : weekday) + (weekend - 1) * 7;
+  const endMs = pubMs - ago * DAY_MS;
+  const iso = (ms) => new Date(ms).toISOString().slice(0, 10), end = iso(endMs), start = iso(endMs - DAY_MS);
+  /* A retrospective table can identify the Saturday rather than the weekend's Sunday end. */
+  assert(w.date >= start && w.date <= end, `${w.id}: the printed identification day lies inside the report's relative weekend`);
+  if (proof.startQuote) {
+    assert(text.includes(normaliseEvidence(proof.startQuote)), `${w.id}: verbatim fieldwork-start quotation`);
+    const month = new Date(`${w.dateStart}T00:00:00Z`).toLocaleDateString("en-AU", { month: "long", timeZone: "UTC" });
+    assert(proof.startQuote.includes(month), `${w.id}: the fieldwork-start quote names ${month}`);
+    assert(hasToken(normaliseEvidence(proof.startQuote), Number(w.dateStart.slice(-2))), `${w.id}: the fieldwork-start quote names its start day`);
+  } else {
+    assert.equal(w.dateStart, start, `${w.id}: the weekend starts on the preceding Saturday`);
+  }
+}
 
 export function verifyEarlyGallupEvidence(E, { digest = false, evidencePrefix = `${ARTICLES}/` } = {}) {
   assert(E?.sources && Array.isArray(E.waves), "evidence store has sources and waves");
@@ -109,6 +137,7 @@ export function verifyEarlyGallupEvidence(E, { digest = false, evidencePrefix = 
       assert(hasToken(normaliseEvidence(proof.quote), proof.token ?? w.sample), `${w.id}: sample ${w.sample} is in its quotation`);
       if (w.sampleApprox) assert(/nearly|about|approximately/i.test(proof.quote), `${w.id}: approximate sample keeps the source's qualifier`);
     }
+    verifyFieldwork(w, E.sources, sourceText);
     if (w.id === "1969-10-05Morgan") {
       assert(otherPartsProven, `${w.id}: derived Other needs its explicitly printed components`);
     }

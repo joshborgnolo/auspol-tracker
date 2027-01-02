@@ -151,6 +151,13 @@ const SAMPLES = {
   "1955-08-15Morgan": { sample: 2000, sampleEvidence: { source: "266353272", quote: "confirming Australia- 2 wide Gallup Polls, each . 2 of 2000 interviews, made 2 in August and October." } },
 };
 for (const w of waves) Object.assign(w, SAMPLES[w.id]);
+const FIELDWORK = {
+  "1946-09-21Morgan": { dateStart: "1946-09-21", fieldworkEvidence: { relative: "last-weekend", quote: "Judging by a nation-wide Gallup Poll last weekend, features of the first preference vote tomorrow will be:" } },
+  "1949-12-04Morgan": { dateStart: "1949-12-02", fieldworkEvidence: { relative: "last-weekend", quote: "Last weekend the Austra- lian Gallup Poll interviewed 1900 people throughout all six States", startQuote: "Percentages in the preceding table and in the following table are based on answers December 2 to 4." } },
+  "1951-04-22Morgan": { dateStart: "1951-04-21", fieldworkEvidence: { relative: "last-weekend", quote: "Last week-end the Australian Gallup Poll interviewed 1,700 people throughout all six States" } },
+  "1954-05-23Morgan": { dateStart: "1954-05-22", fieldworkEvidence: { relative: "last-weekend", quote: "In an Australian- wide poll ?last weekend, nearly 2000 people were, ' intei viewed ' in tne 114 seats being contested." } },
+};
+for (const w of waves) Object.assign(w, FIELDWORK[w.id]);
 
 function sourceRecord(id) {
   const doc = articles.get(id);
@@ -189,6 +196,7 @@ export function earlyGallupTableSource(cycle, firm, date) {
   const s = GALLUP_EVIDENCE.sources[w.source];
   return {
     published: s.published,
+    ...(w.dateStart ? { dateStart: w.dateStart } : {}),
     ...(w.sample == null ? {} : { sample: w.sample }),
     ...(w.sampleApprox ? { sampleApprox: true } : {}),
     sourceNote: [w.note, `Evidence: ${s.title}, ${s.publisher}, ${s.published}.`].filter(Boolean).join(" "),

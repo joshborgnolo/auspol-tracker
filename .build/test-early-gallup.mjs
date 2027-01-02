@@ -29,7 +29,10 @@ assert.equal(lastMorgan1943.date, "1943-08-20", "the true 20 Aug final, not the 
 assert.equal(lastMorgan1943.alp, 45);
 assert.equal(D.cyclePolls["1946"].find((p) => p.sourceId === "early-gallup:1946-09-07Morgan").alp, 54);
 assert.deepEqual(["sample", "sampleApprox"].map((key) => D.cyclePolls["1946"].find((p) => p.sourceId === "early-gallup:1946-09-07Morgan")[key]), [2000, true], "nearly 2,000 is retained as an approximate penultimate sample");
+assert.equal(D.cyclePolls["1946"].find((p) => p.sourceId === "early-gallup:1946-09-07Morgan").dateStart, "1946-09-07", "the contemporary table's Saturday identification is retained");
 assert.equal(D.cyclePolls["1955"].find((p) => p.date === "1955-10-15").sample, 2000, "the corroborated October sample reaches the canonical row");
+assert.equal(D.cyclePolls["1969"].find((p) => p.date === "1969-10-05").dateStart, "1969-10-04", "weekend-before-last yields the exact 4–5 October weekend");
+assert.match(D.cyclePolls["1969"].find((p) => p.date === "1969-10-05").sourceNote, /published 13 October/, "the publication note agrees with the retained page header");
 assert.equal(D.cyclePolls["1949"].find((p) => p.date === "1949-11-13").alp, 46, ".row uses allocated Labor 46");
 assert.equal(D.cyclePolls["1949"].find((p) => p.date === "1949-11-13").raw.alp, 43, "raw Labor43 survives distinctly");
 assert.equal(D.cyclePolls["1949"].find((p) => p.date === "1949-11-13").und, 5);
@@ -85,6 +88,7 @@ alreadySourced.cyclePolls["1949"].find(p => p.date === "1947-11-15" && p.firm ==
 assert.throws(() => applyEarlyGallup(alreadySourced, clone(E)), /existing source identity cannot be replaced/, "mirror supplementation cannot displace an existing citation");
 
 const second = applyEarlyGallup(D, E);
+assert.equal(first.notes.length, 0, "already documented source markers do not append duplicate basis notes");
 assert.equal(second.inserted.length, 0, "second application inserts nothing");
 assert.equal(second.moved.length, 0, "second application rekeys nothing");
 assert.equal(second.unchanged.length, E.waves.length, "second application is wholly idempotent");
@@ -121,6 +125,7 @@ assert.deepEqual(["sample", "sampleApprox"].map((key) => cycleSource["1943"].pol
 assert.equal(cycleSource["1954"].polls.find((p) => p.date === "1955-10-15").und, 10, "the raw October 1955 undecided share reaches the source payload");
 assert.equal(cycleSource["1954"].polls.find((p) => p.date === "1955-10-15").sample, 2000, "the corroborated October sample reaches the source payload");
 assert.equal(cycleSource["1966"].polls.find((p) => p.date === "1969-10-05").und, 5);
+assert.equal(cycleSource["1966"].polls.find((p) => p.date === "1969-10-05").dateStart, "1969-10-04", "the exact weekend start reaches the source payload");
 const bad = clone(originalE);
 bad.waves[0].evidence[0].quote = "not an actual quote in the source";
 assert.throws(() => verifyEarlyGallupEvidence(bad), /verbatim quotation/, "an edited fabricated quote cannot file");

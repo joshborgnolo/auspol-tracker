@@ -342,6 +342,11 @@
       "cycle": "1946",
       "date": "1946-09-07",
       "firm": "Morgan",
+      "dateStart": "1946-09-07",
+      "fieldworkEvidence": {
+        "relative": "last-weekend",
+        "quote": "rJAD the Federal election been held last weekend Labour prob ably would have received the same percentage of first pre-ference votes as at the 1943 election"
+      },
       "alp": 54,
       "lnp": 43,
       "dlp": null,
@@ -608,6 +613,11 @@
       "cycle": "1969",
       "date": "1969-10-05",
       "firm": "Morgan",
+      "dateStart": "1969-10-04",
+      "fieldworkEvidence": {
+        "relative": "weekend-before-last",
+        "quote": "The poll was taken the weekend before last, after Mr Whitlam's policy speech, but before Mr Gorton's television opening last Wednesday."
+      },
       "alp": 45,
       "lnp": 42,
       "dlp": 5,
@@ -619,7 +629,7 @@
         "oth": 3,
         "und": 5
       },
-      "basis": "Fieldwork on the explicitly identified 4–5 October weekend, published 11 October. Raw House figures: No State Aid 1 + Independent 2 = Other 3; five no-answer remain undecided, not renormalised or folded into Other.",
+      "basis": "Fieldwork on the explicitly identified 4–5 October weekend, published 13 October. Raw House figures: No State Aid 1 + Independent 2 = Other 3; five no-answer remain undecided, not renormalised or folded into Other.",
       "source": "107897499",
       "evidence": [
         {

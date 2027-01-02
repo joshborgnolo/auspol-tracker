@@ -12,7 +12,7 @@ import { writeAtomic } from "../atomic-write.mjs";
 const ROUND = (v) => Math.round((v + Number.EPSILON) * 10) / 10;
 const ERA = { 1943: "1940", 1946: "1943", 1949: "1946", 1951: "1949", 1954: "1951", 1955: "1954", 1969: "1966" };
 const SORT = (a, b) => a.date.localeCompare(b.date) || (a.firm === "Election" ? 1 : b.firm === "Election" ? -1 : a.firm.localeCompare(b.firm));
-const MATCH_FIELDS = ["date", "firm", "alp", "lnp", "dlp", "oth", "sample", "sampleApprox", "dateApprox", "tppEra", "url", "sourceId", "sourceNote", "raw", "und", "undBasis"];
+const MATCH_FIELDS = ["date", "dateStart", "firm", "alp", "lnp", "dlp", "oth", "sample", "sampleApprox", "dateApprox", "tppEra", "url", "sourceId", "sourceNote", "raw", "und", "undBasis"];
 
 const NOTE_EDITS = {
   "1943|Morgan": "The 1940 baseline and Mackerras-estimated 2PP endpoints are saved with the other evidence under .build/poll-articles/ (Psephos_1940_reps1.txt and Mackerras_Julia2010_ch26.pdf), with the +4.08 next-election miss kept explicit; it is never counted as an era backtest match.",
@@ -23,6 +23,11 @@ const NOTE_EDITS = {
   "1955|Morgan": "Contemporaneous Feb and Oct surveys both file allocated 46/53/1 (raw 41/48/1 plus ten undecided); Oct's question combines Labour and Anti-Communist Labour, so DLP is null there. The 9 Dec final rekeys the mirror's 15 Dec NEXT-TERM placeholder to 1955-12-09 in THIS bucket, with Anti-Communist Labor4 retained in its raw fields and included in the canonical OTH5, since FLOW_ERAS[1954] has no distinct DLP coefficient; publication-report dating and N=2160 (Trove 266354012).",
   "1969|Morgan": "The 13 Oct Canberra Times source (Trove 107897499) establishes a distinct 4–5 Oct raw House wave before the existing 15 Oct retrospective placeholder and 18 Oct final: ALP45/L-CP42/DLP5, No State Aid1 + Independent2 = OTH3, No answer5 recorded as und, never as OTH.",
 };
+const NOTE_MARKERS = {
+  "1943|Morgan": ["Psephos_1940_reps1.txt", "Mackerras_Julia2010_ch26.pdf"],
+  "1946|Morgan": ["26357517"], "1949|Morgan": ["230739836"], "1951|Morgan": ["50096714"],
+  "1954|Morgan": ["27211202"], "1955|Morgan": ["266354012"], "1969|Morgan": ["107897499"],
+};
 
 function pollFor(w, sources) {
   const era = ERA[w.cycle];
@@ -32,6 +37,7 @@ function pollFor(w, sources) {
   const alp2pp = impliedEraAlp2pp(FLOW_ERAS[era], { alp: w.alp, dlp: w.dlp, oth: w.oth }) / (1 - undIn / 100);
   return {
     firm: w.firm, date: w.date,
+    ...(w.dateStart ? { dateStart: w.dateStart } : {}),
     ...(w.dateApprox ? { dateApprox: w.dateApprox } : {}),
     alp: w.alp, lnp: w.lnp,
     grn: null, onp: null, dem: null, dlp: w.dlp ?? null, oth: w.oth,
@@ -64,6 +70,8 @@ function noteSources(D, cycle, report) {
   if (!existing) {
     D.cyclePollBases[key] = `Morgan Gallup historic wave sources are itemised in data/early-gallup-waves.json and saved under .build/poll-articles/. Implied LEF 2PP uses FLOW_ERAS and tppEra. ${text}`;
     report.notes.push(key);
+  } else if (NOTE_MARKERS[key].every((marker) => existing.includes(marker))) {
+    D.cyclePollBases[key] = existing;
   } else if (!existing.includes(text)) {
     D.cyclePollBases[key] = `${existing} ${text}`;
     report.notes.push(key);

@@ -11678,6 +11678,7 @@
       {
         "firm": "Morgan",
         "date": "1946-09-07",
+        "dateStart": "1946-09-07",
         "alp": 54,
         "lnp": 43,
         "grn": null,
@@ -13893,6 +13894,7 @@
       {
         "firm": "Morgan",
         "date": "1969-10-05",
+        "dateStart": "1969-10-04",
         "alp": 45,
         "lnp": 42,
         "grn": null,
@@ -13907,7 +13909,7 @@
         "tpp_lnp": 49.8,
         "url": "https://trove.nla.gov.au/newspaper/article/107897499",
         "sourceId": "early-gallup:1969-10-05Morgan",
-        "sourceNote": "Fieldwork on the explicitly identified 4–5 October weekend, published 11 October. Raw House figures: No State Aid 1 + Independent 2 = Other 3; five no-answer remain undecided, not renormalised or folded into Other.",
+        "sourceNote": "Fieldwork on the explicitly identified 4–5 October weekend, published 13 October. Raw House figures: No State Aid 1 + Independent 2 = Other 3; five no-answer remain undecided, not renormalised or folded into Other.",
         "raw": {
           "alp": 45,
           "lnp": 42,

@@ -520,7 +520,7 @@ for (const c of CYC_META) {
       ...(/exit/i.test(p.firm || "") ? { noAgg: true, noAggWhy: CYC_EXIT_NOTE } : {}),
       client: clientLabel(p.client) || clientFields.client || null, ...(clientFields.outlet ? { outlet: clientFields.outlet } : {}), ...(clientFields.noClient ? { noClient: true } : {}),
       ...(sources.length ? { sources } : {}),
-      ...(p.dateStart ? { dateStart: p.dateStart } : {}),
+      ...(p.dateStart ? { dateStart: p.dateStart } : earlyGallup?.dateStart ? { dateStart: earlyGallup.dateStart } : {}),
       ...(p.fieldDays ? { fieldDays: p.fieldDays } : {}),
       ...(p.sample != null ? { sample: p.sample } : earlyGallup?.sample != null ? { sample: earlyGallup.sample } : {}),
       ...(p.sampleApprox || (p.sample == null && earlyGallup?.sampleApprox) ? { sampleApprox: true } : {}),
