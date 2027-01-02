@@ -18,7 +18,6 @@ import { GRP_HEADS, grpName } from "./group-labels.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
-import vm from "node:vm";
 import { fileURLToPath } from "node:url";
 import { immigrationModel } from "./immigration-model.mjs";
 import { trumpModel } from "./trump-model.mjs";
@@ -284,8 +283,9 @@ menuThemeSwitch(document.getElementById("menu"));
     return writeFile(file, typeof output === "string" && file.endsWith("index.html") ? ensureGoogleTag(output) : output);
   };
   const D = JSON.parse(fs.readFileSync(path.join(assets, "dawn-data.json"), "utf8"));
+  const pollsData = JSON.parse(fs.readFileSync(path.resolve(HERE, "../../data/polls.json"), "utf8"));
   /* the hero's corner note: the poll-horizon backtest over the record's past terms */
-  D.horizon = pollHorizon(JSON.parse(fs.readFileSync(path.resolve(HERE, "../../data/polls.json"), "utf8")));
+  D.horizon = pollHorizon(pollsData);
   const out = root;
   /* the sidecars, hashed so a browser keeps each until it changes: the past
      terms (read once the page is idle) and the vote by group (read when a
@@ -301,9 +301,7 @@ menuThemeSwitch(document.getElementById("menu"));
       if (new RegExp(`^${stem}\\.[0-9a-f]{8}\\.json$`).test(f) && f !== name && !keep(f)) fs.unlinkSync(path.join(out, f));
     return name;
   };
-  const modelContext = { window: {} };
-  vm.runInNewContext(fs.readFileSync(path.join(assets, "9f09dca2-bd46-49a8-8ae1-51847608cf92.js"), "utf8"), modelContext);
-  const mainData = modelContext.window.AUSPOL;
+  const sharedEngine = siteEngine(assets), mainData = sharedEngine.D;
   /* the bar's next-polls countdown, one script for every page (next-ticker.js) */
   const nextData = path.join(assets, "dawn-next.json"), projPath = sharedFile("np-project.js");
   if (fs.existsSync(nextData) && fs.existsSync(projPath)) {
@@ -597,7 +595,7 @@ menuThemeSwitch(document.getElementById("menu"));
     extra: (raw) => {
       const read = name => JSON.parse(fs.readFileSync(path.resolve(HERE, "../../data", name), "utf8"));
       const cohesion = cohesionData(read("social-cohesion.json"), read("sec-social-cohesion.json"), read("scanlon-cohesion.json"));
-      const polls = read("polls.json").direction.filter(r => r.pollster === "SEC Newgate");
+      const polls = pollsData.direction.filter(r => r.pollster === "SEC Newgate");
       const waves = cohesion.sec.map(([date, good, poor]) => {
         const poll = polls.find(r => r.date.startsWith(date));
         return [date, good, poor, poll?.sampleEff || (poll?.sample || 1500) / 1.6];
@@ -642,11 +640,11 @@ menuThemeSwitch(document.getElementById("menu"));
   /* preferences as respondents allocated them, against last-election flows and the counts
      (respondent-data.mjs): for the preference flows page */
   const csvFile = (name) => fs.readFileSync(path.resolve(HERE, "../../data", name), "utf8");
-  const RS = respondentSeries({ polls: dataFile("polls.json"), lef: dataFile("flow-lef.json"), morganPrimary: csvFile("roymorgan-primary-vote.csv"),
+  const RS = respondentSeries({ polls: pollsData, lef: dataFile("flow-lef.json"), morganPrimary: csvFile("roymorgan-primary-vote.csv"),
     morganTpp: csvFile("roymorgan-two-party-preferred.csv"), acnielsen: csvFile("acnielsen-polls.csv"), history: dataFile("history-polls-2004-2025.json") });
   /* the preference flows page (template-prefs.html): what voters say they would do with their
      preferences, beside the site's assumptions and the counts (prefs-data.mjs) */
-  const PF0 = prefsData(assets, D), PF = PF0 && { ...PF0, finals: finalErrors(RS), flows: overTime(RS),
+  const PF0 = prefsData(assets, D, sharedEngine), PF = PF0 && { ...PF0, finals: finalErrors(RS), flows: overTime(RS),
     onNow: onFlow(JSON.parse(fs.readFileSync(path.resolve(HERE, "../../model2/data/evidence.json"), "utf8")), FLOW.onp,
       JSON.parse(fs.readFileSync(path.resolve(HERE, "../../data/onp-flow-past.json"), "utf8")).readings) };
   if (PF) { PF.onNow.coal = PF.coal; delete PF.coal; }
@@ -659,7 +657,7 @@ menuThemeSwitch(document.getElementById("menu"));
      each entry's first line cut the way the main site's menu cuts it */
   const logPath = path.resolve(HERE, "../../data/changelog.json");
   const CL = changelogData(fs.existsSync(logPath) ? JSON.parse(fs.readFileSync(logPath, "utf8")) : null,
-    siteEngine(assets).AP.changelogGist);
+    sharedEngine.AP.changelogGist);
   const changelogFile = sunPage({ data: () => ({ asOf: D.asOf }), dir: "changelog", template: "template-changelog.html",
     markup: { filters: () => CL.filters, log: () => CL.markup }, fill: { lede: () => CL.lede } });
   const cyclesFile = sunPage({ asset: "dawn-cycles.json", template: "template-cycles.html", dir: "past-cycles",
@@ -709,7 +707,7 @@ menuThemeSwitch(document.getElementById("menu"));
   let decidedFile = null;
   if (fs.existsSync(path.join(assets, "9f09dca2-bd46-49a8-8ae1-51847608cf92.js"))) {
     const rows = pollsPath && fs.existsSync(pollsPath) ? new Set(JSON.parse(fs.readFileSync(pollsPath, "utf8")).polls.map((p) => p.k)) : new Set();
-    const DC = decidedData(assets, { keys: rows, key: (h, released) => h.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + "-" + released });
+    const DC = decidedData(assets, { keys: rows, key: (h, released) => h.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + "-" + released }, sharedEngine);
     DC.terms = (JSON.parse(fs.readFileSync(path.join(assets, "dawn-data.json"), "utf8")).terms);
     DC.events = D.events;
     const words = { FONT: "/assets/fonts/" + font, asOf: esc(fdate(DC.asOf)), latestPoll: esc(latestPollLine(DC)),
@@ -734,7 +732,7 @@ menuThemeSwitch(document.getElementById("menu"));
   /* the poll disagreement page: the main site's own figures, its engine run here (disagree-data.mjs) */
   let disagreeFile = null;
   if (fs.existsSync(path.join(assets, "9f09dca2-bd46-49a8-8ae1-51847608cf92.js"))) {
-    const PD = disagreeData(assets);
+    const PD = disagreeData(assets, sharedEngine);
     const tmpl = fs.readFileSync(path.join(HERE, "template-disagree.html"), "utf8");
     const words = { FONT: "/assets/fonts/" + font, chapeau: esc(splitChapeau(PD)), splitHead: esc(splitHead(PD)), splitDek: esc(splitDek(PD)), spreadHead: esc(spreadHead(PD)), spreadDek: esc(spreadDek(PD)),
                     leansHead: esc(PD.leans["tpp-lnp-imp"].head), leansDek: esc(PD.leans["tpp-lnp-imp"].dek) };
@@ -751,7 +749,7 @@ menuThemeSwitch(document.getElementById("menu"));
     write(disagreeFile, h);
   }
   /* the polls vs results page (results-data.mjs): the main site's How the final polls have done */
-  const PV = mainData.accuracy ? resultsData(mainData, JSON.parse(fs.readFileSync(path.resolve(HERE, "../../data/polls.json"), "utf8")), JSON.parse(fs.readFileSync(path.resolve(HERE, "../../data/final-poll-sizes.json"), "utf8")), JSON.parse(fs.readFileSync(path.resolve(HERE, "../../data/final-poll-bases.json"), "utf8")), JSON.parse(fs.readFileSync(path.resolve(HERE, "../../data/final-poll-links.json"), "utf8")), JSON.parse(fs.readFileSync(path.resolve(HERE, "../../data/final-poll-methods.json"), "utf8")), JSON.parse(fs.readFileSync(path.resolve(HERE, "../../data/state-final-elections.json"), "utf8")), JSON.parse(fs.readFileSync(path.resolve(HERE, "../../data/vic-polls.json"), "utf8"))) : null;
+  const PV = mainData.accuracy ? resultsData(mainData, pollsData, JSON.parse(fs.readFileSync(path.resolve(HERE, "../../data/final-poll-sizes.json"), "utf8")), JSON.parse(fs.readFileSync(path.resolve(HERE, "../../data/final-poll-bases.json"), "utf8")), JSON.parse(fs.readFileSync(path.resolve(HERE, "../../data/final-poll-links.json"), "utf8")), JSON.parse(fs.readFileSync(path.resolve(HERE, "../../data/final-poll-methods.json"), "utf8")), JSON.parse(fs.readFileSync(path.resolve(HERE, "../../data/state-final-elections.json"), "utf8")), JSON.parse(fs.readFileSync(path.resolve(HERE, "../../data/vic-polls.json"), "utf8"))) : null;
   const resultsFile = !PV ? null : sunPage({ data: () => PV, dir: "polls-vs-results", template: "template-results.html",
     fill: { lede: (P) => resultsMarkup(P).lede, chapeau: (P) => resultsMarkup(P).chapeau, tally: (P) => resultsMarkup(P).tally,
       recordHead: (P) => P.heads.pub.elections.head, recordDek: (P) => P.heads.pub.elections.dek,

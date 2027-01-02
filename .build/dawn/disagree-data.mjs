@@ -35,8 +35,8 @@ const TWOPP = [["rd_on_imp", "Labor v One Nation", "var(--on)"], ["tpp_alpon", "
   ["rd_lnp_imp", "Labor v Coalition", "var(--lnp)"], ["tpp_alp", "Labor v Coalition, as published", "var(--lnp)", 1]];
 export const PARTIES = { alp: "Labor", lnp: "Coalition", onp: "One Nation", grn: "Greens", oth: "Others" };
 
-export function disagreeData(assets) {
-  const E = engine(assets), { AP, D } = E;
+export function disagreeData(assets, shared) {
+  const E = shared || engine(assets), { AP, D } = E;
   const S = engine(assets);
   S.D.flowTables = { ...S.D.flowTables, lnp: { onp: 1, lnp: -1, alp: 0, grn: 0, oth: 0, cnr: 0 } };
   S.AP.discordFacet("rd").find((m) => m.id === "rd_lnp_imp").val = (p) => (p.p && p.p.onp != null && p.p.lnp != null ? p.p.onp - p.p.lnp : null);
