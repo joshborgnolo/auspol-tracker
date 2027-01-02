@@ -36,10 +36,15 @@ export const AGE_DIST = (() => {
 export const harmonize = (w) => harmonizeRaw(w, { ageDist: AGE_DIST });
 // the wave's poll row: its own date, or – Resolve's series date sits a day or
 // so off its polls.json row – the nearest row of that house within four days
+const demoPollCache = new Map();   // POLLS is immutable for this generation
 export const demoPollOf = (w) => {
+  const key = w.pollster + "|" + w.date;
+  if (demoPollCache.has(key)) return demoPollCache.get(key);
   const ms = Date.parse(w.date);
-  return POLLS.filter((q) => q.pollster === w.pollster && Math.abs(Date.parse(q.date) - ms) <= 4 * 86400000)
+  const poll = POLLS.filter((q) => q.pollster === w.pollster && Math.abs(Date.parse(q.date) - ms) <= 4 * 86400000)
     .sort((a, b) => Math.abs(Date.parse(a.date) - ms) - Math.abs(Date.parse(b.date) - ms))[0] || null;
+  demoPollCache.set(key, poll);
+  return poll;
 };
 /* Pooled releases (Newspoll's ~75-day quarterly tables, n≈5,000; Roy
    Morgan's seven-month country-of-birth pool, n≈26,000) combine a house's
