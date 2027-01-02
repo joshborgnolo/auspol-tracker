@@ -231,6 +231,8 @@ export function ledgerLinks(links, { articles = {}, methodUrl = null, house = nu
   const same = new Map();
   for (const l of out) same.set(l.t, [...(same.get(l.t) || []), l]);
   for (const group of same.values()) if (group.length > 1) {
+    /* the same page twice under one name is the original and its copy, which has its own words on the line */
+    if (group.filter((l) => !l.copy).length === 1) { group.filter((l) => l.copy).forEach((l, i, all) => { l.t += ", another copy" + (all.length > 1 ? ` ${i + 1}` : ""); }); continue; }
     const pdf = group.map((l) => /\.pdf$/i.test(l.href));
     if (group.length === 2 && pdf[0] !== pdf[1]) { group.forEach((l, i) => { l.t += pdf[i] ? ", PDF" : ", web page"; }); continue; }
     const dates = group.map((l) => { const m = /\/(20\d\d)\/(\d\d)\/(\d\d)\//.exec(capturedPage(l.href) || l.href); return m ? `${+m[3]} ${LINK_MONTHS[m[2] - 1]} ${m[1]}` : null; });
@@ -248,6 +250,7 @@ function placeLinks(links, { articles, end, papers }) {
   for (const { apart, own, ...l } of links) {
     const key = apart && partKey(l), had = key && rest.findIndex((x) => partKey(x) === key);
     if (key && had >= 0) { rest.splice(had + 1, 0, { ...l, copy: true, short: shortOf(l.t) }); continue; }
+    if (l.k === "client") { rest.push({ ...l, near: own || papers.includes(linkPaper(l.href, articles)?.paper) }); continue; }
     if (apart || l.pending || SETTLED.has(l.k) || (l.k === "tables" && /tables$/.test(l.t) && !LINK_KINDS.some(([re]) => re.test(l.t)))) { rest.push(l); continue; }
     const kind = LINK_KINDS.find(([re]) => re.test(l.t)), at = kind ? null : linkPaper(l.href, articles), late = daysAfter(at?.date, end);
     polls.push({ l, own: own && !kind, kind: kind ? kind[1] : null, at, late,
@@ -280,6 +283,16 @@ function placeLinks(links, { articles, end, papers }) {
       ...(i ? { copy: true, short: shortOf(x.l.t) } : {}) });
   });
   return out.concat(rest);
+}
+/* A page that says who a poll was for backs the sentence above the links, and says nothing else of the poll, so it is
+   linked there and not listed (Josh, 2 January 2027). by: the words on who published it; why: "commissioned" or "with no
+   client", where a second page backs them. The pollster's or the paper's own page goes on the publishing; of three pages,
+   the first and that one are linked. The link is the claim and not a bare name: "The Guardian" once opened Mediaweek. */
+export function clientLinks(links) {
+  /* two copies of one article are one page, though one names its page number and the other doesn't */
+  const article = (l) => l.t.replace(/ \([^()]*\)$/, "").replace(/, page \d+$/, ""), all = links.filter((l) => l.k === "client" && !l.copy),
+    pages = all.filter((l, i) => all.findIndex((x) => article(x) === article(l)) === i), by = pages.find((l) => l.near) || pages.at(-1), why = pages.find((l) => l !== by);
+  return { listed: links.filter((l) => l.k !== "client"), who: { ...(by ? { by } : {}), ...(why ? { why } : {}) } };
 }
 /* the sentence for a poll whose original isn't among its links. publisher: { papers, said, access } from pollster-sources.csv */
 export function originalMissing(links, publisher) {
