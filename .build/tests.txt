@@ -21,6 +21,7 @@ test-news24-restamp.mjs
 test-redbridge.mjs
 test-redbridge-afr.mjs
 test-spectre.mjs
+test-foxhedgehog.mjs
 test-leaner-details.mjs
 test-yougov-undecided.mjs
 test-yougov-pooled.mjs

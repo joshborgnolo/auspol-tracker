@@ -346,10 +346,12 @@ async function loadWave(slug, links, notes) {
   const linkPath = join(SRC_DIR, `${slug}.json`);
   const prev = !FORCE && existsSync(linkPath) ? JSON.parse(readFileSync(linkPath, "utf8")) : null;
 
+  let reportFinalUrl = links.combined && !FORCE ? prev?.resolvedReportUrl : null;
   let reportTxt;
   if (!FORCE && prev?.report === links.report && existsSync(reportPath)) reportTxt = readFileSync(reportPath, "utf8");
   else {
-    const { buf } = await fetchPdf(links.report);
+    const { buf, finalUrl } = await fetchPdf(links.report);
+    reportFinalUrl = finalUrl;
     reportTxt = pdfToText(buf, `${slug}-report`);
     if (!CHECK) writeFileSync(reportPath, reportTxt);
   }
@@ -370,11 +372,12 @@ async function loadWave(slug, links, notes) {
   }
 
   // the canonical methodUrl: printed methodology link when the house links
-  // the LLC statement separately; the resolved drive URL when combined
+  // the LLC statement separately; the resolved drive URL when combined.
+  // A pre-resolved-URL cache needs one last lookup to fill the new field.
   let methodUrl = null;
   if (links.combined) {
-    const { finalUrl } = await fetchBuffer(links.report);
-    methodUrl = finalUrl.split("?")[0];
+    if (!reportFinalUrl) ({ finalUrl: reportFinalUrl } = await fetchBuffer(links.report));
+    methodUrl = reportFinalUrl.split("?")[0];
   } else if (links.method) methodUrl = links.method;
 
   const w = parseReport(reportTxt, slug);
@@ -397,10 +400,11 @@ async function loadWave(slug, links, notes) {
   // after each no-change run (the wrapper commits only on a new wave),
   // and a dirty tree makes every laptop wrapper refuse its slot.
   const linksMoved = prev?.report !== links.report || (prev?.method ?? null) !== (links.method ?? null)
-    || prev?.combined !== links.combined;
+    || prev?.combined !== links.combined || (links.combined && prev?.resolvedReportUrl !== methodUrl);
   if (!CHECK && linksMoved)
     writeFileSync(linkPath, JSON.stringify({ report: links.report, method: links.method ?? null,
-      combined: links.combined, cachedAt: new Date().toISOString() }) + "\n");
+      combined: links.combined, ...(links.combined ? { resolvedReportUrl: methodUrl } : {}),
+      cachedAt: new Date().toISOString() }) + "\n");
   return w;
 }
 
@@ -509,10 +513,13 @@ function pollRows(w, item) {
   return rows;
 }
 
+// FH_LIB=1 lets the offline cache test import the loader without starting it.
+export { loadWave };
+
 // -------------------------------------------------------------------- main
 const status = { changed: false, check: CHECK, added: [], verified: [], mismatches: [],
   notes: [], skipped_items: [], item_errors: [] };
-try {
+if (process.env.FH_LIB !== "1") try {
   const orig = readFileSync(OUT, "utf8");
   const D = JSON.parse(orig);
   const existing = D.polls.filter((p) => p.pollster === "Fox & Hedgehog");
