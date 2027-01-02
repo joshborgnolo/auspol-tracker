@@ -20,6 +20,7 @@ test-news24-oneoffs-audit.mjs
 test-news24-restamp.mjs
 test-redbridge.mjs
 test-redbridge-afr.mjs
+test-extract-common.mjs
 test-spectre.mjs
 test-foxhedgehog.mjs
 test-leaner-details.mjs

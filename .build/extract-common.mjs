@@ -5,6 +5,9 @@
 // Melbourne-date helpers ride along so a watcher or extractor can import
 // one module for both text and date conventions.
 import { writeFileSync, renameSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 export { melbourneDate, melbourneMinute } from "./melbourne-time.mjs";
 
 export const FETCH_TIMEOUT_MS = 30_000;
@@ -40,6 +43,43 @@ export async function fetchText(url,
       lastErr = err;
       if (fatalStatuses.includes(err.status)) break;
       if (i < tries) await new Promise((r) => setTimeout(r, 1500 * i));
+    }
+  }
+  throw lastErr;
+}
+
+// fetchText's binary counterpart for the PDF-report agents, including the
+// redirect target and their existing 60-second, retry-every-status behaviour.
+export async function fetchBuffer(url, { tries = FETCH_TRIES, timeoutMs = 60_000, ua = TRACKER_UA } = {}) {
+  let lastErr;
+  for (let i = 1; i <= tries; i++) {
+    try {
+      const res = await fetch(url, {
+        headers: { "user-agent": ua },
+        signal: AbortSignal.timeout(timeoutMs),
+        redirect: "follow",
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return { buf: Buffer.from(await res.arrayBuffer()), finalUrl: res.url || url };
+    } catch (err) {
+      lastErr = err;
+      if (i < tries) await new Promise((r) => setTimeout(r, 1500 * i));
+    }
+  }
+  throw new Error(`fetch failed: ${url}: ${lastErr.message}`);
+}
+
+export function pdfToText(buf, slug, prefix) {
+  const pdfPath = join(tmpdir(), `${prefix}-${slug}.pdf`);
+  writeFileSync(pdfPath, buf);
+  const bins = ["pdftotext", "/opt/homebrew/bin/pdftotext", "/usr/local/bin/pdftotext"];
+  let lastErr;
+  for (const bin of bins) {
+    try {
+      return execFileSync(bin, ["-layout", pdfPath, "-"], { encoding: "utf8", maxBuffer: 1 << 26 });
+    } catch (err) {
+      if (err.code === "ENOENT") { lastErr = err; continue; }
+      throw new Error(`pdftotext failed on ${slug}: ${err.message.slice(0, 200)}`);
     }
   }
   throw lastErr;

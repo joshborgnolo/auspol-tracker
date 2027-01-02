@@ -112,6 +112,7 @@ import { readFileSync, writeFileSync, renameSync, mkdirSync, existsSync, mkdtemp
 import { spawn, execFileSync } from "node:child_process";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { fetchBuffer as sharedFetchBuffer } from "./extract-common.mjs";
 
 const argv = process.argv.slice(2);
 const CHECK = argv.includes("--check");
@@ -123,7 +124,6 @@ const POLLSTER = "RedBridge/Accent";
 const CYCLE_START = "2025-05-04";
 const FETCH_TIMEOUT_MS = 60_000;
 const PDF_TIMEOUT_MS = 180_000;
-const FETCH_TRIES = 3;
 // Every other .build script and poll-agent.yml agree on CHROME; RB_CHROME
 // (set by nothing) predates the CI move — keep it only as a back-compat alias.
 const CHROME = process.env.CHROME || process.env.RB_CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
@@ -138,21 +138,7 @@ const AFR_TOPIC = process.env.RB_AFR_TOPIC || "https://www.afr.com/topic/redbrid
 
 // ---------------------------------------------------------------- fetching
 async function fetchBuffer(url, timeoutMs = FETCH_TIMEOUT_MS) {
-  let lastErr;
-  for (let i = 1; i <= FETCH_TRIES; i++) {
-    try {
-      const res = await fetch(url, {
-        headers: { "user-agent": "Mozilla/5.0 (auspol-tracker data update)" },
-        signal: AbortSignal.timeout(timeoutMs),
-      });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      return Buffer.from(await res.arrayBuffer());
-    } catch (err) {
-      lastErr = err;
-      if (i < FETCH_TRIES) await new Promise((r) => setTimeout(r, 1500 * i));
-    }
-  }
-  throw new Error(`fetch failed after ${FETCH_TRIES} tries: ${url}: ${lastErr.message}`);
+  return (await sharedFetchBuffer(url, { timeoutMs })).buf;
 }
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

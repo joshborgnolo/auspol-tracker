@@ -67,9 +67,8 @@
 // release, print to stdout, touch nothing. test-spectre.mjs imports the
 // parser directly without running the fetch/write main.
 import { readFileSync, writeFileSync, renameSync, mkdirSync, existsSync } from "node:fs";
-import { execFileSync } from "node:child_process";
-import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { fetchBuffer, pdfToText } from "./extract-common.mjs";
 import { melbourneMinute } from "./melbourne-time.mjs";
 import { NO_CLIENT, NAMES_A_CLIENT } from "./poll-client.mjs";
 
@@ -82,51 +81,15 @@ const RSS_URL = "https://www.spectrestrategy.com/blog-3-1?format=rss";
 const OUT = process.env.SPECTRE_OUT || "data/polls.json";
 const SRC_DIR = process.env.SPECTRE_SRC_DIR || ".build/spectre-src";
 const CYCLE_START = "2025-05-04";
-const FETCH_TIMEOUT_MS = 60_000;
 const POLLSTER = "Spectre Strategy";
 
 // ---------------------------------------------------------------- fetching
-async function fetchBuffer(url) {
-  let lastErr;
-  for (let i = 1; i <= 3; i++) {
-    try {
-      const res = await fetch(url, {
-        headers: { "user-agent": "Mozilla/5.0 (auspol-tracker data update)" },
-        signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
-        redirect: "follow",
-      });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      return { buf: Buffer.from(await res.arrayBuffer()), finalUrl: res.url || url };
-    } catch (err) {
-      lastErr = err;
-      if (i < 3) await new Promise((r) => setTimeout(r, 1500 * i));
-    }
-  }
-  throw new Error(`fetch failed: ${url}: ${lastErr.message}`);
-}
-
 // Squarespace serves the PDF bytes directly — nothing to resolve except
 // following redirects; still confirm the magic.
 async function fetchPdf(url) {
   const { buf } = await fetchBuffer(url);
   if (buf.subarray(0, 5).toString("latin1") !== "%PDF-") throw new Error(`no pdf behind ${url}`);
   return buf;
-}
-
-function pdfToText(buf, slug) {
-  const pdfPath = join(tmpdir(), `spectre-${slug}.pdf`);
-  writeFileSync(pdfPath, buf);
-  const bins = ["pdftotext", "/opt/homebrew/bin/pdftotext", "/usr/local/bin/pdftotext"];
-  let lastErr;
-  for (const bin of bins) {
-    try {
-      return execFileSync(bin, ["-layout", pdfPath, "-"], { encoding: "utf8", maxBuffer: 1 << 26 });
-    } catch (err) {
-      if (err.code === "ENOENT") { lastErr = err; continue; }
-      throw new Error(`pdftotext failed on ${slug}: ${err.message.slice(0, 200)}`);
-    }
-  }
-  throw lastErr;
 }
 
 // ------------------------------------------------------------ text helpers
@@ -537,7 +500,7 @@ if (process.env.SPECTRE_LIB !== "1") try {
       if (prev?.pdf === pdfUrl && existsSync(txtPath)) reportTxt = readFileSync(txtPath, "utf8");
       else {
         const buf = await fetchPdf(pdfUrl);
-        reportTxt = pdfToText(buf, `${slug}-report`);
+        reportTxt = pdfToText(buf, `${slug}-report`, "spectre");
         if (!CHECK) writeFileSync(txtPath, reportTxt);
       }
       // Rewrite the link record only when the PDF behind the wave moved.

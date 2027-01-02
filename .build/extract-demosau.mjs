@@ -136,10 +136,9 @@
 //   - --check computes everything, prints DEMOSAU_STATUS, never writes
 //   - writes are atomic (.tmp + rename)
 import { readFileSync, writeFileSync, renameSync, mkdirSync, existsSync } from "node:fs";
-import { execFileSync } from "node:child_process";
-import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fetchBuffer, passSgCaptcha, FETCH_TRIES } from "./demosau-fetch.mjs";
+import { pdfToText } from "./extract-common.mjs";
 import { readDemosau, planCapitalBrief } from "./demosau-read.mjs";
 import { parseSeats } from "./demosau-seats.mjs";
 import { statementClient } from "./poll-client.mjs";
@@ -164,22 +163,6 @@ const ELEC_2025 = { alp: 34.6, lnp: 31.8, grn: 12.2, onp: 6.4, ind: 15.0 };
 // ---------------------------------------------------------------- fetching
 // fetchBuffer (retries, timeout, the shared cookie jar) and the SiteGround
 // wall's solver live in demosau-fetch.mjs, shared with crosstab-sources.mjs.
-
-function pdfToText(buf, slug) {
-  const pdfPath = join(tmpdir(), `demosau-${slug}.pdf`);
-  writeFileSync(pdfPath, buf);
-  const bins = ["pdftotext", "/opt/homebrew/bin/pdftotext", "/usr/local/bin/pdftotext"];
-  let lastErr;
-  for (const bin of bins) {
-    try {
-      return execFileSync(bin, ["-layout", pdfPath, "-"], { encoding: "utf8", maxBuffer: 1 << 26 });
-    } catch (err) {
-      if (err.code === "ENOENT") { lastErr = err; continue; }
-      throw new Error(`pdftotext failed on ${slug}: ${err.message.slice(0, 200)}`);
-    }
-  }
-  throw lastErr;
-}
 
 // ------------------------------------------------------------ text helpers
 const MONTHS = { january: 0, jan: 0, february: 1, feb: 1, march: 2, mar: 2, april: 3, apr: 3,
@@ -648,7 +631,7 @@ async function loadWave(url, slug, isMRP) {
   if (FORCE || !w || w.cacheV !== CACHE_VER) {
     let txt;
     if (!FORCE && existsSync(txtPath)) txt = readFileSync(txtPath, "utf8");
-    else { txt = pdfToText(await fetchBuffer(url), slug); writeFileSync(txtPath, txt); }
+    else { txt = pdfToText(await fetchBuffer(url), slug, "demosau"); writeFileSync(txtPath, txt); }
     const prev = w?.extractedAt;
     w = parseWave(txt, slug, isMRP);
     w.extractedAt = prev || new Date().toISOString();
