@@ -192,8 +192,12 @@ const CYC_REPORT_LINKS = (() => {
     if (!out.has(key)) out.set(key, []);
     if (!out.get(key).some((x) => x.url === url)) out.get(key).push({ url, label: label || "Source report", ...(publisher ? { publisher } : {}) });
   };
-  const cycleForSourceId = (sourceId, cycle) => CYC_META.find((c) => (D.cyclePolls[c.src] || []).some((p) => p.sourceId === sourceId))?.src
-    ?? CYC_META.find((c) => String(c.src) === String(cycle))?.src;
+  const sourceCycles = new Map(), namedCycles = new Map();
+  for (const c of CYC_META) {
+    namedCycles.set(String(c.src), c.src);
+    for (const p of D.cyclePolls[c.src] || []) if (!sourceCycles.has(p.sourceId)) sourceCycles.set(p.sourceId, c.src);
+  }
+  const cycleForSourceId = (sourceId, cycle) => sourceCycles.get(sourceId) ?? namedCycles.get(String(cycle));
   if (!JUR) {
     for (const w of (JSON.parse(fs.readFileSync(path.join(ROOT, "data", "historical-poll-waves.json"), "utf8")).waves || [])) {
       const s = w.poll?.sourceId || w.sourceId || "";
